@@ -187,6 +187,11 @@ export class DaemonSupervisor {
     };
   }
 
+  async restart(graceTimeoutMs = 4000): Promise<DaemonEnsureResult> {
+    await this.stop(graceTimeoutMs);
+    return this.ensureRunning();
+  }
+
   async stop(graceTimeoutMs = 4000): Promise<void> {
     if (!this.managedByUs || !this.child) {
       return;

@@ -95,6 +95,89 @@ export interface DaemonHealthResponse {
 }
 
 // ============================================================================
+// Desktop Settings, Workspace, Pi Ecosystem & Diagnostics Models (Phase 2)
+// ============================================================================
+
+export type DesktopThemePreference = "light" | "dark" | "system";
+export type DesktopDensity = "compact" | "comfortable";
+export type DesktopEditor = "cursor" | "vscode" | "zed" | "finder" | "terminal";
+
+export interface DesktopSettings {
+  theme: DesktopThemePreference;
+  fontSize: number;
+  codeFontSize: number;
+  density: DesktopDensity;
+  reduceMotion: boolean;
+  defaultEditor: DesktopEditor;
+  defaultCwd?: string;
+  defaultModel?: {
+    provider: string;
+    id: string;
+  };
+  defaultThinkingLevel?: ThinkingLevel;
+  sidebarWidth: number;
+  inspectorWidth: number;
+  showArchivedSessions: boolean;
+}
+
+export interface WorkspaceFileEntry {
+  relativePath: string;
+  name: string;
+  isDirectory: boolean;
+  size?: number;
+  extension?: string;
+}
+
+export interface GitBranchInfo {
+  name: string;
+  current: boolean;
+  upstream?: string;
+  ahead?: number;
+  behind?: number;
+}
+
+export type PiResourceScope = "global" | "project";
+export type PiResourceKind = "skill" | "extension" | "prompt" | "theme";
+
+export interface PiResourceItem {
+  name: string;
+  description?: string;
+  path: string;
+  scope: PiResourceScope;
+  kind: PiResourceKind;
+}
+
+export type PiProviderAuthType = "oauth" | "api_key" | "custom" | "unknown";
+
+/** Non-sensitive provider auth status. Raw keys, tokens, and secrets are NEVER included. */
+export interface PiProviderAuthStatus {
+  provider: string;
+  configured: boolean;
+  authType: PiProviderAuthType;
+  modelCount?: number;
+}
+
+export interface PiResourcesSnapshot {
+  agentDir: string;
+  skills: PiResourceItem[];
+  extensions: PiResourceItem[];
+  prompts: PiResourceItem[];
+  themes: PiResourceItem[];
+  providers: PiProviderAuthStatus[];
+  piSettings?: Record<string, unknown>;
+}
+
+export type DaemonLogLevel = "info" | "warn" | "error";
+
+export interface DaemonLogEntry {
+  id: number;
+  timestamp: string;
+  level: DaemonLogLevel;
+  source: string;
+  message: string;
+}
+
+// ============================================================================
 // Error Envelope
 // ============================================================================
 
@@ -261,6 +344,153 @@ export interface DaemonMethodMap {
       restoredFiles: string[];
     };
   };
+  "sessions.rename": {
+    params: {
+      sessionPath: string;
+      name: string;
+    };
+    result: {
+      sessionPath: string;
+      name: string;
+    };
+  };
+  "sessions.delete": {
+    params: {
+      sessionPaths: string[];
+    };
+    result: {
+      deletedPaths: string[];
+      trashToken: string;
+      count: number;
+    };
+  };
+  "sessions.restore": {
+    params: {
+      trashToken: string;
+    };
+    result: {
+      restoredPaths: string[];
+      count: number;
+    };
+  };
+  "sessions.update_meta": {
+    params: {
+      sessionPath: string;
+      pinned?: boolean;
+      archived?: boolean;
+      customTitle?: string | null;
+    };
+    result: {
+      sessionPath: string;
+      pinned: boolean;
+      archived: boolean;
+      customTitle?: string;
+    };
+  };
+  "sessions.export_markdown": {
+    params: {
+      sessionPath: string;
+    };
+    result: {
+      filename: string;
+      markdown: string;
+    };
+  };
+  "projects.add": {
+    params: {
+      cwd: string;
+    };
+    result: {
+      project: ProjectSummary;
+    };
+  };
+  "projects.remove": {
+    params: {
+      cwd: string;
+    };
+    result: {
+      cwd: string;
+      removed: boolean;
+    };
+  };
+  "projects.update_meta": {
+    params: {
+      cwd: string;
+      pinned?: boolean;
+      hidden?: boolean;
+    };
+    result: {
+      cwd: string;
+      pinned: boolean;
+      hidden: boolean;
+    };
+  };
+  "workspace.list_files": {
+    params: {
+      cwd: string;
+      query?: string;
+      maxResults?: number;
+      includeDirectories?: boolean;
+    };
+    result: {
+      cwd: string;
+      files: WorkspaceFileEntry[];
+      truncated: boolean;
+    };
+  };
+  "workspace.read_file": {
+    params: {
+      cwd: string;
+      relativePath: string;
+      maxBytes?: number;
+    };
+    result: {
+      relativePath: string;
+      content: string;
+      truncated: boolean;
+      binary: boolean;
+      size: number;
+    };
+  };
+  "workspace.git_branches": {
+    params: {
+      cwd: string;
+    };
+    result: {
+      isGitRepo: boolean;
+      currentBranch?: string;
+      branches: GitBranchInfo[];
+    };
+  };
+  "settings.get": {
+    params: Record<string, never>;
+    result: {
+      settings: DesktopSettings;
+      settingsPath: string;
+    };
+  };
+  "settings.update": {
+    params: {
+      patch: Partial<DesktopSettings>;
+    };
+    result: {
+      settings: DesktopSettings;
+    };
+  };
+  "pi.resources": {
+    params: {
+      cwd?: string;
+    };
+    result: PiResourcesSnapshot;
+  };
+  "daemon.logs": {
+    params: {
+      limit?: number;
+    };
+    result: {
+      entries: DaemonLogEntry[];
+    };
+  };
 }
 
 export type DaemonMethod = keyof DaemonMethodMap;
@@ -356,6 +586,9 @@ export interface DaemonEventPayloadMap {
   "projects.updated": {
     reason: "session_created" | "session_modified" | "session_deleted" | "rescan";
   };
+  "settings.updated": {
+    settings: DesktopSettings;
+  };
 }
 
 export type DaemonEventName = keyof DaemonEventPayloadMap;
@@ -393,6 +626,21 @@ const DAEMON_METHODS: ReadonlySet<DaemonMethod> = new Set<DaemonMethod>([
   "timeline.get_git_status",
   "git.revert",
   "git.checkout",
+  "sessions.rename",
+  "sessions.delete",
+  "sessions.restore",
+  "sessions.update_meta",
+  "sessions.export_markdown",
+  "projects.add",
+  "projects.remove",
+  "projects.update_meta",
+  "workspace.list_files",
+  "workspace.read_file",
+  "workspace.git_branches",
+  "settings.get",
+  "settings.update",
+  "pi.resources",
+  "daemon.logs",
 ]);
 
 const DAEMON_EVENT_NAMES: ReadonlySet<DaemonEventName> = new Set<DaemonEventName>([
@@ -405,6 +653,7 @@ const DAEMON_EVENT_NAMES: ReadonlySet<DaemonEventName> = new Set<DaemonEventName
   "session.tree_updated",
   "timeline.turn_diff_updated",
   "projects.updated",
+  "settings.updated",
 ]);
 
 function isRecord(value: unknown): value is Record<string, unknown> {

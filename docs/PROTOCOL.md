@@ -120,6 +120,21 @@ Error:
 | `timeline.get_git_status` | Return `GitWorkingTreeStatus` for a workspace `cwd` |
 | `git.revert` | Safely revert a file, turn, or hunk using pre-turn snapshot ref |
 | `git.checkout` | Checkout a git ref or restore paths within a workspace |
+| `sessions.rename` | Rename a session in desktop metadata and safely append Pi v3 `session_info` when not busy |
+| `sessions.delete` | Soft-delete session JSONL file(s) into `.pi-desktop-trash/<trashToken>/` (closing live RPC sessions first) |
+| `sessions.restore` | Restore soft-deleted session file(s) from a `trashToken` batch |
+| `sessions.update_meta` | Persist desktop sidebar metadata (`pinned`, `archived`, `customTitle`) for a session |
+| `sessions.export_markdown` | Render the active branch of a Pi v3 session tree as clean Markdown |
+| `projects.add` | Register a workspace directory in desktop metadata (even with 0 existing sessions) |
+| `projects.remove` | Remove a custom-added workspace directory from desktop metadata |
+| `projects.update_meta` | Persist desktop sidebar metadata (`pinned`, `hidden`) for a project workspace |
+| `workspace.list_files` | List workspace files (`git ls-files` or safe recursive walk) with fuzzy/substring query filter |
+| `workspace.read_file` | Read a UTF-8 file inside `cwd` with strict symlink/traversal checks, binary detection, and byte cap |
+| `workspace.git_branches` | Inspect local Git branches, upstream tracking info, and ahead/behind counts |
+| `settings.get` | Return persisted `DesktopSettings` and `settingsPath` |
+| `settings.update` | Atomically persist a partial `DesktopSettings` patch and broadcast `settings.updated` |
+| `pi.resources` | Inspect Pi skills/extensions/prompts/themes, sanitized settings, and non-sensitive provider auth status |
+| `daemon.logs` | Return recent structured `DaemonLogEntry` diagnostics from the daemon ring buffer |
 
 ### 3.5 Push Event Matrix
 | Event | Payload Summary |
@@ -132,7 +147,8 @@ Error:
 | `pi.process_exit` | `sessionId`, `exitCode`, `signal`, `unexpected`, optional `stderrTail` |
 | `session.tree_updated` | `sessionId`, `sessionPath?`, `leafId`, `entryCount` |
 | `timeline.turn_diff_updated` | `sessionId` + updated `TurnDiffSnapshot` |
-| `projects.updated` | Filesystem watcher notification when `~/.pi/agent/sessions/` changes |
+| `projects.updated` | Filesystem watcher or mutation notification when projects/sessions change |
+| `settings.updated` | Updated `DesktopSettings` broadcast after `settings.update` |
 
 ---
 
@@ -224,3 +240,21 @@ To power the Code Timeline & Review UI without interfering with the user's Git r
 3. **Safe Revert Contract (`git.revert`)**
    - Before modifying working-tree files for a `file`, `turn`, or `hunk` revert, capture a `backupTreeRef` of the current working tree so the user can undo any revert.
    - If the target file has diverged from `afterTreeRef` (i.e., user or later turns modified it) and `confirmDirtyOverwrite !== true`, reject with `GIT_ERROR` and details listing conflicting paths.
+
+---
+
+## 7. Phase 2 Desktop Persistence, Workspace Security & Electron Native IPC
+
+1. **Atomic Desktop Metadata & Settings (`<agentDir>`)**
+   - `pi-desktop-settings.json` stores `DesktopSettings` atomically via temp-file + `rename`.
+   - `pi-desktop-meta.json` stores per-session metadata (`pinned`, `archived`, `customTitle`) and per-project metadata (`pinned`, `hidden`, `customAdded`), merged transparently into `sessions.list` (`cleanTitle`, `pinned`, `archived`) and `projects.list` (`pinned`, `hidden`, `customAdded`).
+   - Soft-deleted sessions live in `<sessionsDir>/.pi-desktop-trash/<trashToken>/` alongside `manifest.json` and are strictly ignored by the session indexer and filesystem watcher.
+
+2. **Strict Path Containment & Secret Hygiene**
+   - All session file mutations (`sessions.rename`, `sessions.delete`, `sessions.restore`, `sessions.update_meta`, `sessions.export_markdown`) enforce canonical `realpath` containment within `sessionsDir`.
+   - `workspace.read_file` enforces canonical `realpath` containment within `cwd`, rejects symlink escapes, detects binary files via null bytes in the first 4KB, and bounds reads to `maxBytes` (default 256KB).
+   - `pi.resources` reads `<agentDir>/auth.json`, `<agentDir>/models.json`, and `<agentDir>/settings.json` strictly redacting all credential values, API keys, and OAuth tokens — exposing only provider names, `configured` booleans, `authType`, and model counts.
+
+3. **Electron Preload Bridge (`window.piDesktop`)**
+   - Native desktop actions exposed over context-isolated IPC: `openInEditor(targetPath, editor)`, `revealInFinder(targetPath)`, `exportMarkdownFile(defaultFilename, content)`, `restartDaemon()`, and `setWindowTheme(theme)` (neutral `#f5f5f5` / `#0a0a0a` backing).
+   - Menu accelerators (`CmdOrCtrl+,` Settings, `CmdOrCtrl+I` Toggle Inspector, `CmdOrCtrl+N` New Session, `CmdOrCtrl+B` Toggle Sidebar, `CmdOrCtrl+K` Command Palette) dispatch through `onShortcut` and dedicated subscriptions (`onOpenSettings`, `onToggleInspector`, `onNewSession`, `onToggleSidebar`, `onCommandPalette`).
