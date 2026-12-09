@@ -1,0 +1,591 @@
+/* ==========================================================================
+   Pi Desktop — Design System Tokens & Base Primitives
+   Aesthetic Ethos: "Vernier & Folio" (Optical Instrument & Drafting Desk)
+   Zero external build dependencies — pure modern CSS.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Primitive Scales (Theme-Invariant Geometry, Typography & Layout)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Typography Families — macOS native sharpness with crisp cross-platform fallbacks */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter",
+    "Helvetica Neue", system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter",
+    "Helvetica Neue", system-ui, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", "Berkeley Mono", ui-monospace,
+    Menlo, Monaco, "Cascadia Code", monospace;
+
+  /* Type Scale */
+  --text-2xs: 0.65625rem; /* 10.5px — micro telemetry, keycaps, diff gutter */
+  --text-xs: 0.71875rem;  /* 11.5px — tool headers, rail meta, timestamps */
+  --text-sm: 0.796875rem; /* 12.75px — thinking trace, code, secondary UI */
+  --text-code: 0.78125rem;/* 12.5px — calibrated monospace optical match */
+  --text-base: 0.875rem;  /* 14px — primary prose reading body */
+  --text-md: 0.96875rem;  /* 15.5px — user prompt anchor, section heads */
+  --text-lg: 1.125rem;    /* 18px — markdown H2, dialog headers */
+  --text-xl: 1.375rem;    /* 22px — markdown H1, empty workspace title */
+
+  /* Line Heights */
+  --leading-tight: 1.25;
+  --leading-snug: 1.4;
+  --leading-normal: 1.54;
+  --leading-prose: 1.64;
+  --leading-code: 1.56;
+
+  /* Letter Spacing (Tracking) */
+  --tracking-tight: -0.02em;
+  --tracking-snug: -0.01em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.04em;
+  --tracking-caps: 0.08em;
+
+  /* Font Weights */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* Spacing Scale (4px harmonic base with half-step 2px / 6px precision) */
+  --space-0: 0px;
+  --space-0_5: 2px;
+  --space-1: 4px;
+  --space-1_5: 6px;
+  --space-2: 8px;
+  --space-2_5: 10px;
+  --space-3: 12px;
+  --space-3_5: 14px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Radii — Architectural precision, never bloated pill soup */
+  --radius-xs: 4px;       /* keycaps, micro badges, diff line highlight */
+  --radius-sm: 6px;       /* inline code, buttons, compact pills */
+  --radius-md: 9px;       /* tool cards, extension prompts, popovers */
+  --radius-lg: 12px;      /* composer dock, floating overlays, dialogs */
+  --radius-xl: 16px;      /* desktop window frame / large modal */
+  --radius-full: 9999px;  /* status dots, radio indicators, pill toggles */
+
+  /* Spatial Layout Dimensions */
+  --titlebar-height: 40px;
+  --traffic-light-clearance: 76px;
+  --rail-tree-width: 256px;
+  --rail-diff-width: 368px;
+  --canvas-measure: 760px;
+  --prose-measure: 68ch;
+  --composer-max-width: 760px;
+
+  /* Z-Index Strata */
+  --z-base: 0;
+  --z-sticky: 10;
+  --z-composer: 20;
+  --z-rail: 30;
+  --z-titlebar: 40;
+  --z-popover: 60;
+  --z-modal: 80;
+  --z-toast: 100;
+
+  /* Default color scheme hint */
+  color-scheme: dark light;
+}
+
+/* --------------------------------------------------------------------------
+   2. Obsidian Studio Dark Theme (Default)
+      Warm anodized-graphite surfaces, parchment ink, mineral signals.
+   -------------------------------------------------------------------------- */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* 5-Step Surface Elevation Hierarchy */
+  --surface-0: #111110; /* Recessed well, chrome titlebar, spatial rails, terminal well */
+  --surface-1: #161614; /* Primary drafting canvas & conversation reading surface */
+  --surface-2: #1D1C1A; /* Raised cards: tool instruments, user prompt, composer dock */
+  --surface-3: #262522; /* Elevated interactive controls, hover fills, popovers */
+  --surface-4: #312F2B; /* Active pressed states, floating tooltips, drag targets */
+
+  /* Translucent Glass & Scrims */
+  --surface-glass: rgba(22, 22, 20, 0.82);
+  --surface-glass-strong: rgba(29, 28, 26, 0.90);
+  --surface-canvas-fade: linear-gradient(
+    to bottom,
+    rgba(22, 22, 20, 0) 0%,
+    rgba(22, 22, 20, 0.88) 42%,
+    #161614 100%
+  );
+  --scrim-backdrop: rgba(8, 8, 7, 0.62);
+
+  /* 4-Step Ink Hierarchy (WCAG AA+ calibrated) */
+  --ink-primary: #EFECE6;   /* 15.1:1 on surface-1 — headings, prose, code primary */
+  --ink-secondary: #B4AFA5; /* 8.1:1 on surface-1 — secondary body, tool metadata */
+  --ink-tertiary: #8D887E;  /* 4.8:1 on surface-2 — labels, collapsed summaries, captions */
+  --ink-muted: #656159;     /* decorative rules, gutter line numbers, disabled states */
+  --ink-inverse: #141311;   /* ink on solid accent/signal fills */
+
+  /* Hairline & Optical Catchlight Borders */
+  --border-hairline: rgba(239, 236, 230, 0.065);
+  --border-subtle: rgba(239, 236, 230, 0.11);
+  --border-strong: rgba(239, 236, 230, 0.19);
+  --border-highlight: rgba(255, 252, 245, 0.055);
+  --border-focus: #DF9A57;
+
+  /* Semantic Signal 1: Burnished Brass — Focus, Active Tree Path, Primary Intent */
+  --signal-accent: #DF9A57;
+  --signal-accent-ink: #EBB37A;
+  --signal-accent-tint: rgba(223, 154, 87, 0.12);
+  --signal-accent-border: rgba(223, 154, 87, 0.32);
+
+  /* Semantic Signal 2: Mineral Slate-Cobalt — Thinking / Reasoning / Compacting */
+  --signal-thinking: #8BA3C7;
+  --signal-thinking-ink: #A7BCDB;
+  --signal-thinking-tint: rgba(139, 163, 199, 0.10);
+  --signal-thinking-border: rgba(139, 163, 199, 0.25);
+
+  /* Semantic Signal 3: Oxidized Verdigris — Streaming, Running Tool, !bash Shell */
+  --signal-live: #5BB5A2;
+  --signal-live-ink: #7ACAB9;
+  --signal-live-tint: rgba(91, 181, 162, 0.11);
+  --signal-live-border: rgba(91, 181, 162, 0.30);
+
+  /* Semantic Signal 4: Signal Vermilion — Mid-flight Steer Interrupt */
+  --signal-steer: #E87A5D;
+  --signal-steer-ink: #F29B83;
+  --signal-steer-tint: rgba(232, 122, 93, 0.13);
+  --signal-steer-border: rgba(232, 122, 93, 0.40);
+
+  /* Semantic Signal 5: Warm Ochre — Follow-up Queue, Approval Required, Retry */
+  --signal-queue: #D8AE5E;
+  --signal-queue-ink: #E6C37E;
+  --signal-queue-tint: rgba(216, 174, 94, 0.12);
+  --signal-queue-border: rgba(216, 174, 94, 0.32);
+
+  /* Semantic Signal 6: Botanical Sage — Diff Add / Success / Exit 0 */
+  --signal-add: #63B37B;
+  --signal-add-ink: #84CC9A;
+  --signal-add-tint: rgba(99, 179, 123, 0.12);
+  --signal-add-gutter: rgba(99, 179, 123, 0.22);
+  --signal-add-border: rgba(99, 179, 123, 0.28);
+
+  /* Semantic Signal 7: Cinnabar — Diff Delete / Error / Exit Non-zero */
+  --signal-del: #DF6C6C;
+  --signal-del-ink: #EF9090;
+  --signal-del-tint: rgba(223, 108, 108, 0.13);
+  --signal-del-gutter: rgba(223, 108, 108, 0.24);
+  --signal-del-border: rgba(223, 108, 108, 0.30);
+
+  /* Diff Hunk Header */
+  --signal-hunk-bg: rgba(139, 163, 199, 0.08);
+  --signal-hunk-ink: #97AECE;
+
+  /* Syntax Highlighting (Restrained, High-Contrast Mineral Palette) */
+  --syntax-keyword: #DF9A57;
+  --syntax-string: #84CC9A;
+  --syntax-number: #E6C37E;
+  --syntax-func: #A7BCDB;
+  --syntax-type: #7ACAB9;
+  --syntax-comment: #767168;
+  --syntax-operator: #B4AFA5;
+
+  /* Optical Elevation & Shadows */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.32), 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.44), 0 2px 6px rgba(0, 0, 0, 0.28);
+  --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.58), 0 4px 12px rgba(0, 0, 0, 0.34);
+  --shadow-composer: 0 12px 32px rgba(0, 0, 0, 0.50),
+    0 2px 8px rgba(0, 0, 0, 0.30),
+    inset 0 1px 0 var(--border-highlight);
+  --ring-focus: 0 0 0 2px var(--surface-1), 0 0 0 3.5px var(--border-focus);
+
+  /* Selection & Scrollbar */
+  --selection-bg: rgba(223, 154, 87, 0.26);
+  --selection-ink: #FAF7F2;
+  --scrollbar-thumb: rgba(239, 236, 230, 0.14);
+  --scrollbar-thumb-hover: rgba(239, 236, 230, 0.26);
+}
+
+/* --------------------------------------------------------------------------
+   3. Atelier Paper Light Theme
+      Archival warm paper, sumi carbon ink, hairline rules, delicate elevation.
+   -------------------------------------------------------------------------- */
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* 5-Step Surface Elevation Hierarchy */
+  --surface-0: #EDEAE3; /* Warm stone-linen chrome, titlebar, spatial rails */
+  --surface-1: #F7F5F0; /* Archival warm paper primary reading desk */
+  --surface-2: #FDFCFA; /* Crisp vellum raised cards: tool strips, user prompt, composer */
+  --surface-3: #FFFFFF; /* Pure elevated popovers, floating controls, active cards */
+  --surface-4: #E3DFD6; /* Recessed pressed wells, active tracks, subtle indents */
+
+  /* Translucent Glass & Scrims */
+  --surface-glass: rgba(247, 245, 240, 0.84);
+  --surface-glass-strong: rgba(253, 252, 250, 0.92);
+  --surface-canvas-fade: linear-gradient(
+    to bottom,
+    rgba(247, 245, 240, 0) 0%,
+    rgba(247, 245, 240, 0.90) 44%,
+    #F7F5F0 100%
+  );
+  --scrim-backdrop: rgba(27, 26, 23, 0.30);
+
+  /* 4-Step Ink Hierarchy (WCAG AA+ calibrated) */
+  --ink-primary: #1B1A17;   /* 16.0:1 on surface-1 — crisp carbon ink */
+  --ink-secondary: #534F46; /* 7.5:1 on surface-1 — secondary body, tool metadata */
+  --ink-tertiary: #716C62;  /* 4.8:1 on surface-1 — labels, collapsed summaries */
+  --ink-muted: #989286;     /* line numbers, structural ticks, disabled */
+  --ink-inverse: #FDFCFA;   /* ink on solid accent/signal fills */
+
+  /* Hairline & Optical Catchlight Borders */
+  --border-hairline: rgba(27, 26, 23, 0.075);
+  --border-subtle: rgba(27, 26, 23, 0.13);
+  --border-strong: rgba(27, 26, 23, 0.22);
+  --border-highlight: rgba(255, 255, 255, 0.85);
+  --border-focus: #B3621E;
+
+  /* Semantic Signal 1: Burnished Ochre */
+  --signal-accent: #B3621E;
+  --signal-accent-ink: #964F13;
+  --signal-accent-tint: rgba(179, 98, 30, 0.09);
+  --signal-accent-border: rgba(179, 98, 30, 0.28);
+
+  /* Semantic Signal 2: Fountain-Pen Indigo-Slate */
+  --signal-thinking: #4A658A;
+  --signal-thinking-ink: #385073;
+  --signal-thinking-tint: rgba(74, 101, 138, 0.08);
+  --signal-thinking-border: rgba(74, 101, 138, 0.24);
+
+  /* Semantic Signal 3: Deep Verdigris */
+  --signal-live: #1F7A68;
+  --signal-live-ink: #166152;
+  --signal-live-tint: rgba(31, 122, 104, 0.09);
+  --signal-live-border: rgba(31, 122, 104, 0.26);
+
+  /* Semantic Signal 4: Architectural Vermilion */
+  --signal-steer: #C84B2A;
+  --signal-steer-ink: #A83A1D;
+  --signal-steer-tint: rgba(200, 75, 42, 0.09);
+  --signal-steer-border: rgba(200, 75, 42, 0.34);
+
+  /* Semantic Signal 5: Raw Sienna / Amber */
+  --signal-queue: #9E7116;
+  --signal-queue-ink: #7F590D;
+  --signal-queue-tint: rgba(158, 113, 22, 0.09);
+  --signal-queue-border: rgba(158, 113, 22, 0.28);
+
+  /* Semantic Signal 6: Deep Moss */
+  --signal-add: #267340;
+  --signal-add-ink: #1C5C32;
+  --signal-add-tint: rgba(38, 115, 64, 0.09);
+  --signal-add-gutter: rgba(38, 115, 64, 0.16);
+  --signal-add-border: rgba(38, 115, 64, 0.24);
+
+  /* Semantic Signal 7: Cinnabar Ink */
+  --signal-del: #BD3636;
+  --signal-del-ink: #9B2828;
+  --signal-del-tint: rgba(189, 54, 54, 0.09);
+  --signal-del-gutter: rgba(189, 54, 54, 0.16);
+  --signal-del-border: rgba(189, 54, 54, 0.26);
+
+  /* Diff Hunk Header */
+  --signal-hunk-bg: rgba(74, 101, 138, 0.07);
+  --signal-hunk-ink: #3E587C;
+
+  /* Syntax Highlighting (Editorial Print Ink) */
+  --syntax-keyword: #A45314;
+  --syntax-string: #1F6638;
+  --syntax-number: #8B5E0B;
+  --syntax-func: #35547E;
+  --syntax-type: #176656;
+  --syntax-comment: #857F74;
+  --syntax-operator: #534F46;
+
+  /* Optical Elevation & Shadows (Soft Ambient Paper Shadows) */
+  --shadow-xs: 0 1px 2px rgba(27, 26, 23, 0.05);
+  --shadow-sm: 0 2px 6px rgba(27, 26, 23, 0.06), 0 1px 2px rgba(27, 26, 23, 0.04);
+  --shadow-md: 0 8px 22px rgba(27, 26, 23, 0.09), 0 2px 6px rgba(27, 26, 23, 0.05);
+  --shadow-lg: 0 18px 42px rgba(27, 26, 23, 0.13), 0 4px 12px rgba(27, 26, 23, 0.06);
+  --shadow-composer: 0 10px 28px rgba(27, 26, 23, 0.09),
+    0 2px 6px rgba(27, 26, 23, 0.05),
+    inset 0 1px 0 var(--border-highlight);
+  --ring-focus: 0 0 0 2px var(--surface-1), 0 0 0 3.5px var(--border-focus);
+
+  /* Selection & Scrollbar */
+  --selection-bg: rgba(179, 98, 30, 0.18);
+  --selection-ink: #1B1A17;
+  --scrollbar-thumb: rgba(27, 26, 23, 0.14);
+  --scrollbar-thumb-hover: rgba(27, 26, 23, 0.28);
+}
+
+/* Automatic OS light-mode adoption when no explicit data-theme is set */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+    --surface-0: #EDEAE3;
+    --surface-1: #F7F5F0;
+    --surface-2: #FDFCFA;
+    --surface-3: #FFFFFF;
+    --surface-4: #E3DFD6;
+    --surface-glass: rgba(247, 245, 240, 0.84);
+    --surface-glass-strong: rgba(253, 252, 250, 0.92);
+    --surface-canvas-fade: linear-gradient(
+      to bottom,
+      rgba(247, 245, 240, 0) 0%,
+      rgba(247, 245, 240, 0.90) 44%,
+      #F7F5F0 100%
+    );
+    --scrim-backdrop: rgba(27, 26, 23, 0.30);
+    --ink-primary: #1B1A17;
+    --ink-secondary: #534F46;
+    --ink-tertiary: #716C62;
+    --ink-muted: #989286;
+    --ink-inverse: #FDFCFA;
+    --border-hairline: rgba(27, 26, 23, 0.075);
+    --border-subtle: rgba(27, 26, 23, 0.13);
+    --border-strong: rgba(27, 26, 23, 0.22);
+    --border-highlight: rgba(255, 255, 255, 0.85);
+    --border-focus: #B3621E;
+    --signal-accent: #B3621E;
+    --signal-accent-ink: #964F13;
+    --signal-accent-tint: rgba(179, 98, 30, 0.09);
+    --signal-accent-border: rgba(179, 98, 30, 0.28);
+    --signal-thinking: #4A658A;
+    --signal-thinking-ink: #385073;
+    --signal-thinking-tint: rgba(74, 101, 138, 0.08);
+    --signal-thinking-border: rgba(74, 101, 138, 0.24);
+    --signal-live: #1F7A68;
+    --signal-live-ink: #166152;
+    --signal-live-tint: rgba(31, 122, 104, 0.09);
+    --signal-live-border: rgba(31, 122, 104, 0.26);
+    --signal-steer: #C84B2A;
+    --signal-steer-ink: #A83A1D;
+    --signal-steer-tint: rgba(200, 75, 42, 0.09);
+    --signal-steer-border: rgba(200, 75, 42, 0.34);
+    --signal-queue: #9E7116;
+    --signal-queue-ink: #7F590D;
+    --signal-queue-tint: rgba(158, 113, 22, 0.09);
+    --signal-queue-border: rgba(158, 113, 22, 0.28);
+    --signal-add: #267340;
+    --signal-add-ink: #1C5C32;
+    --signal-add-tint: rgba(38, 115, 64, 0.09);
+    --signal-add-gutter: rgba(38, 115, 64, 0.16);
+    --signal-add-border: rgba(38, 115, 64, 0.24);
+    --signal-del: #BD3636;
+    --signal-del-ink: #9B2828;
+    --signal-del-tint: rgba(189, 54, 54, 0.09);
+    --signal-del-gutter: rgba(189, 54, 54, 0.16);
+    --signal-del-border: rgba(189, 54, 54, 0.26);
+    --signal-hunk-bg: rgba(74, 101, 138, 0.07);
+    --signal-hunk-ink: #3E587C;
+    --syntax-keyword: #A45314;
+    --syntax-string: #1F6638;
+    --syntax-number: #8B5E0B;
+    --syntax-func: #35547E;
+    --syntax-type: #176656;
+    --syntax-comment: #857F74;
+    --syntax-operator: #534F46;
+    --shadow-xs: 0 1px 2px rgba(27, 26, 23, 0.05);
+    --shadow-sm: 0 2px 6px rgba(27, 26, 23, 0.06), 0 1px 2px rgba(27, 26, 23, 0.04);
+    --shadow-md: 0 8px 22px rgba(27, 26, 23, 0.09), 0 2px 6px rgba(27, 26, 23, 0.05);
+    --shadow-lg: 0 18px 42px rgba(27, 26, 23, 0.13), 0 4px 12px rgba(27, 26, 23, 0.06);
+    --shadow-composer: 0 10px 28px rgba(27, 26, 23, 0.09),
+      0 2px 6px rgba(27, 26, 23, 0.05),
+      inset 0 1px 0 var(--border-highlight);
+    --ring-focus: 0 0 0 2px var(--surface-1), 0 0 0 3.5px var(--border-focus);
+    --selection-bg: rgba(179, 98, 30, 0.18);
+    --selection-ink: #1B1A17;
+    --scrollbar-thumb: rgba(27, 26, 23, 0.14);
+    --scrollbar-thumb-hover: rgba(27, 26, 23, 0.28);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Base Reset & Native Desktop Rendering Foundations
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background-color: var(--surface-0);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+::selection {
+  background-color: var(--selection-bg);
+  color: var(--selection-ink);
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+a {
+  color: var(--signal-accent-ink);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Keyboard-only optical focus ring */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--ring-focus);
+}
+
+/* --------------------------------------------------------------------------
+   5. Refined Desktop Scrollbars (Subtle, Non-intrusive)
+   -------------------------------------------------------------------------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: var(--radius-full);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+/* --------------------------------------------------------------------------
+   6. Surface, Glass, Typography & Optical Utility Classes
+   -------------------------------------------------------------------------- */
+.pi-surface-0 {
+  background-color: var(--surface-0);
+}
+
+.pi-surface-1 {
+  background-color: var(--surface-1);
+}
+
+.pi-surface-2 {
+  background-color: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-xs), inset 0 1px 0 var(--border-highlight);
+}
+
+.pi-surface-3 {
+  background-color: var(--surface-3);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 var(--border-highlight);
+}
+
+.pi-glass {
+  background-color: var(--surface-glass);
+  backdrop-filter: blur(18px) saturate(1.15);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+}
+
+.pi-glass-strong {
+  background-color: var(--surface-glass-strong);
+  backdrop-filter: blur(22px) saturate(1.2);
+  -webkit-backdrop-filter: blur(22px) saturate(1.2);
+}
+
+.pi-mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-code);
+  line-height: var(--leading-code);
+}
+
+.pi-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.pi-label-caps {
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--ink-tertiary);
+}
+
+.pi-prose {
+  max-width: var(--prose-measure);
+  font-size: var(--text-base);
+  line-height: var(--leading-prose);
+  color: var(--ink-primary);
+}
+
+.pi-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 1px 5px;
+  border-radius: var(--radius-xs);
+  background-color: var(--surface-2);
+  border: 1px solid var(--border-hairline);
+  color: var(--ink-primary);
+}
+
+.pi-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-xs);
+  background-color: var(--surface-3);
+  border: 1px solid var(--border-subtle);
+  box-shadow: inset 0 -1px 0 var(--border-hairline);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  color: var(--ink-secondary);
+}
+
+/* Electron frameless titlebar drag regions */
+.pi-drag-region {
+  -webkit-app-region: drag;
+  user-select: none;
+}
+
+.pi-no-drag {
+  -webkit-app-region: no-drag;
+}
