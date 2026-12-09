@@ -1,51 +1,53 @@
+@import "@fontsource-variable/geist";
+
 /* ==========================================================================
-   Pi Desktop — Design System Tokens & Base Primitives
-   Aesthetic Ethos: "Vernier & Folio" (Optical Instrument & Drafting Desk)
-   Zero external build dependencies — pure modern CSS.
+   Pi Desktop — Orca (MIT) Monochrome Design Foundation
+   Pure neutral chrome in Light & Dark modes. Color is strictly reserved for
+   real semantic state (destructive, git diff, working warning, focus/info).
+   Chat surfaces derive cleanly via color-mix() — zero warm casts or AI slop.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. Primitive Scales (Theme-Invariant Geometry, Typography & Layout)
+   1. Theme-Invariant Typography, Scale, Radius & Shell Geometry
    -------------------------------------------------------------------------- */
 :root {
-  /* Typography Families — macOS native sharpness with crisp cross-platform fallbacks */
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter",
-    "Helvetica Neue", system-ui, sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter",
-    "Helvetica Neue", system-ui, sans-serif;
-  --font-mono: "SF Mono", "JetBrains Mono", "Berkeley Mono", ui-monospace,
-    Menlo, Monaco, "Cascadia Code", monospace;
+  /* Typography Families */
+  --font-sans: 'Geist Variable', 'Geist', -apple-system, BlinkMacSystemFont,
+    'SF Pro Text', sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: 'SF Mono', SFMono-Regular, ui-monospace, 'JetBrains Mono', Menlo,
+    Consolas, monospace;
 
   /* Type Scale */
   --text-2xs: 0.65625rem; /* 10.5px — micro telemetry, keycaps, diff gutter */
-  --text-xs: 0.71875rem;  /* 11.5px — tool headers, rail meta, timestamps */
-  --text-sm: 0.796875rem; /* 12.75px — thinking trace, code, secondary UI */
+  --text-xs: 0.75rem;     /* 12px — tool headers, rail meta, timestamps */
+  --text-sm: 0.8125rem;   /* 13px — secondary UI, thinking trace, controls */
   --text-code: 0.78125rem;/* 12.5px — calibrated monospace optical match */
   --text-base: 0.875rem;  /* 14px — primary prose reading body */
-  --text-md: 0.96875rem;  /* 15.5px — user prompt anchor, section heads */
+  --text-md: 0.9375rem;   /* 15px — user prompt anchor, section heads */
   --text-lg: 1.125rem;    /* 18px — markdown H2, dialog headers */
   --text-xl: 1.375rem;    /* 22px — markdown H1, empty workspace title */
 
   /* Line Heights */
   --leading-tight: 1.25;
   --leading-snug: 1.4;
-  --leading-normal: 1.54;
-  --leading-prose: 1.64;
-  --leading-code: 1.56;
+  --leading-normal: 1.5;
+  --leading-prose: 1.62;
+  --leading-code: 1.55;
 
   /* Letter Spacing (Tracking) */
   --tracking-tight: -0.02em;
   --tracking-snug: -0.01em;
   --tracking-normal: 0em;
   --tracking-wide: 0.04em;
-  --tracking-caps: 0.08em;
+  --tracking-caps: 0.07em;
 
   /* Font Weights */
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
 
-  /* Spacing Scale (4px harmonic base with half-step 2px / 6px precision) */
+  /* Spacing Scale (4px harmonic base with surgical half-steps) */
   --space-0: 0px;
   --space-0_5: 2px;
   --space-1: 4px;
@@ -62,22 +64,32 @@
   --space-10: 40px;
   --space-12: 48px;
 
-  /* Radii — Architectural precision, never bloated pill soup */
-  --radius-xs: 4px;       /* keycaps, micro badges, diff line highlight */
-  --radius-sm: 6px;       /* inline code, buttons, compact pills */
-  --radius-md: 9px;       /* tool cards, extension prompts, popovers */
-  --radius-lg: 12px;      /* composer dock, floating overlays, dialogs */
-  --radius-xl: 16px;      /* desktop window frame / large modal */
-  --radius-full: 9999px;  /* status dots, radio indicators, pill toggles */
+  /* Radius Ladder (Orca MIT) */
+  --radius: 0.625rem;     /* 10px base radius */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-2xl: 18px;
+  --radius-full: 9999px;
 
-  /* Spatial Layout Dimensions */
-  --titlebar-height: 40px;
-  --traffic-light-clearance: 76px;
-  --rail-tree-width: 256px;
-  --rail-diff-width: 368px;
-  --canvas-measure: 760px;
+  /* Shell Framing Geometry (Orca Floating Workspace Card Architecture) */
+  --app-header-height: 38px;
+  --traffic-light-clearance: 78px;
+  --shell-card-radius: 10px;
+  --shell-card-inset: 6px;
+  --sidebar-width: 264px;
+  --inspector-width: 340px;
+  --chat-content-max-width: 46rem; /* 736px */
+
+  /* Legacy Spatial Dimension Aliases (Wave 1 -> Wave 2 compatibility) */
+  --titlebar-height: var(--app-header-height);
+  --rail-tree-width: var(--sidebar-width);
+  --rail-diff-width: var(--inspector-width);
+  --canvas-measure: var(--chat-content-max-width);
   --prose-measure: 68ch;
-  --composer-max-width: 760px;
+  --composer-max-width: var(--chat-content-max-width);
 
   /* Z-Index Strata */
   --z-base: 0;
@@ -89,317 +101,357 @@
   --z-modal: 80;
   --z-toast: 100;
 
-  /* Default color scheme hint */
-  color-scheme: dark light;
+  color-scheme: light dark;
 }
 
 /* --------------------------------------------------------------------------
-   2. Obsidian Studio Dark Theme (Default)
-      Warm anodized-graphite surfaces, parchment ink, mineral signals.
+   2. Orca MIT Light Mode (Default — Pure Neutral, ZERO Warm/Yellow Cast)
    -------------------------------------------------------------------------- */
 :root,
-[data-theme="dark"] {
-  color-scheme: dark;
-
-  /* 5-Step Surface Elevation Hierarchy */
-  --surface-0: #111110; /* Recessed well, chrome titlebar, spatial rails, terminal well */
-  --surface-1: #161614; /* Primary drafting canvas & conversation reading surface */
-  --surface-2: #1D1C1A; /* Raised cards: tool instruments, user prompt, composer dock */
-  --surface-3: #262522; /* Elevated interactive controls, hover fills, popovers */
-  --surface-4: #312F2B; /* Active pressed states, floating tooltips, drag targets */
-
-  /* Translucent Glass & Scrims */
-  --surface-glass: rgba(22, 22, 20, 0.82);
-  --surface-glass-strong: rgba(29, 28, 26, 0.90);
-  --surface-canvas-fade: linear-gradient(
-    to bottom,
-    rgba(22, 22, 20, 0) 0%,
-    rgba(22, 22, 20, 0.88) 42%,
-    #161614 100%
-  );
-  --scrim-backdrop: rgba(8, 8, 7, 0.62);
-
-  /* 4-Step Ink Hierarchy (WCAG AA+ calibrated) */
-  --ink-primary: #EFECE6;   /* 15.1:1 on surface-1 — headings, prose, code primary */
-  --ink-secondary: #B4AFA5; /* 8.1:1 on surface-1 — secondary body, tool metadata */
-  --ink-tertiary: #8D887E;  /* 4.8:1 on surface-2 — labels, collapsed summaries, captions */
-  --ink-muted: #656159;     /* decorative rules, gutter line numbers, disabled states */
-  --ink-inverse: #141311;   /* ink on solid accent/signal fills */
-
-  /* Hairline & Optical Catchlight Borders */
-  --border-hairline: rgba(239, 236, 230, 0.065);
-  --border-subtle: rgba(239, 236, 230, 0.11);
-  --border-strong: rgba(239, 236, 230, 0.19);
-  --border-highlight: rgba(255, 252, 245, 0.055);
-  --border-focus: #DF9A57;
-
-  /* Semantic Signal 1: Burnished Brass — Focus, Active Tree Path, Primary Intent */
-  --signal-accent: #DF9A57;
-  --signal-accent-ink: #EBB37A;
-  --signal-accent-tint: rgba(223, 154, 87, 0.12);
-  --signal-accent-border: rgba(223, 154, 87, 0.32);
-
-  /* Semantic Signal 2: Mineral Slate-Cobalt — Thinking / Reasoning / Compacting */
-  --signal-thinking: #8BA3C7;
-  --signal-thinking-ink: #A7BCDB;
-  --signal-thinking-tint: rgba(139, 163, 199, 0.10);
-  --signal-thinking-border: rgba(139, 163, 199, 0.25);
-
-  /* Semantic Signal 3: Oxidized Verdigris — Streaming, Running Tool, !bash Shell */
-  --signal-live: #5BB5A2;
-  --signal-live-ink: #7ACAB9;
-  --signal-live-tint: rgba(91, 181, 162, 0.11);
-  --signal-live-border: rgba(91, 181, 162, 0.30);
-
-  /* Semantic Signal 4: Signal Vermilion — Mid-flight Steer Interrupt */
-  --signal-steer: #E87A5D;
-  --signal-steer-ink: #F29B83;
-  --signal-steer-tint: rgba(232, 122, 93, 0.13);
-  --signal-steer-border: rgba(232, 122, 93, 0.40);
-
-  /* Semantic Signal 5: Warm Ochre — Follow-up Queue, Approval Required, Retry */
-  --signal-queue: #D8AE5E;
-  --signal-queue-ink: #E6C37E;
-  --signal-queue-tint: rgba(216, 174, 94, 0.12);
-  --signal-queue-border: rgba(216, 174, 94, 0.32);
-
-  /* Semantic Signal 6: Botanical Sage — Diff Add / Success / Exit 0 */
-  --signal-add: #63B37B;
-  --signal-add-ink: #84CC9A;
-  --signal-add-tint: rgba(99, 179, 123, 0.12);
-  --signal-add-gutter: rgba(99, 179, 123, 0.22);
-  --signal-add-border: rgba(99, 179, 123, 0.28);
-
-  /* Semantic Signal 7: Cinnabar — Diff Delete / Error / Exit Non-zero */
-  --signal-del: #DF6C6C;
-  --signal-del-ink: #EF9090;
-  --signal-del-tint: rgba(223, 108, 108, 0.13);
-  --signal-del-gutter: rgba(223, 108, 108, 0.24);
-  --signal-del-border: rgba(223, 108, 108, 0.30);
-
-  /* Diff Hunk Header */
-  --signal-hunk-bg: rgba(139, 163, 199, 0.08);
-  --signal-hunk-ink: #97AECE;
-
-  /* Syntax Highlighting (Restrained, High-Contrast Mineral Palette) */
-  --syntax-keyword: #DF9A57;
-  --syntax-string: #84CC9A;
-  --syntax-number: #E6C37E;
-  --syntax-func: #A7BCDB;
-  --syntax-type: #7ACAB9;
-  --syntax-comment: #767168;
-  --syntax-operator: #B4AFA5;
-
-  /* Optical Elevation & Shadows */
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
-  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.32), 0 1px 2px rgba(0, 0, 0, 0.24);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.44), 0 2px 6px rgba(0, 0, 0, 0.28);
-  --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.58), 0 4px 12px rgba(0, 0, 0, 0.34);
-  --shadow-composer: 0 12px 32px rgba(0, 0, 0, 0.50),
-    0 2px 8px rgba(0, 0, 0, 0.30),
-    inset 0 1px 0 var(--border-highlight);
-  --ring-focus: 0 0 0 2px var(--surface-1), 0 0 0 3.5px var(--border-focus);
-
-  /* Selection & Scrollbar */
-  --selection-bg: rgba(223, 154, 87, 0.26);
-  --selection-ink: #FAF7F2;
-  --scrollbar-thumb: rgba(239, 236, 230, 0.14);
-  --scrollbar-thumb-hover: rgba(239, 236, 230, 0.26);
-}
-
-/* --------------------------------------------------------------------------
-   3. Atelier Paper Light Theme
-      Archival warm paper, sumi carbon ink, hairline rules, delicate elevation.
-   -------------------------------------------------------------------------- */
 [data-theme="light"] {
   color-scheme: light;
 
-  /* 5-Step Surface Elevation Hierarchy */
-  --surface-0: #EDEAE3; /* Warm stone-linen chrome, titlebar, spatial rails */
-  --surface-1: #F7F5F0; /* Archival warm paper primary reading desk */
-  --surface-2: #FDFCFA; /* Crisp vellum raised cards: tool strips, user prompt, composer */
-  --surface-3: #FFFFFF; /* Pure elevated popovers, floating controls, active cards */
-  --surface-4: #E3DFD6; /* Recessed pressed wells, active tracks, subtle indents */
+  /* Core Neutral Palette */
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --shell-frame: #f5f5f5;
+  --sidebar: #f5f5f5;
+  --sidebar-elevated: #fafafa;
+  --sidebar-foreground: #0a0a0a;
+  --sidebar-accent: #eaeaea;
+  --sidebar-accent-foreground: #171717;
+  --sidebar-border: #e5e5e5;
+  --sidebar-section-divider: #d4d4d8;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --floating-surface: rgba(255, 255, 255, 0.88);
+  --dialog-surface: rgba(255, 255, 255, 0.96);
+  --floating-border: rgb(0 0 0 / 0.12);
+  --menu-border: rgb(0 0 0 / 0.08);
+  --menu-separator: rgb(0 0 0 / 0.07);
+  --primary: #171717;
+  --primary-foreground: #fafafa;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #171717;
+  --muted: #f5f5f5;
+  --muted-foreground: #696969;
+  --accent: #f2f2f2;
+  --accent-foreground: #171717;
+  --border: #e5e5e5;
+  --border-strong: #d4d4d4;
+  --input: #e5e5e5;
+  --ring: #a1a1a1;
+  --editor-surface: #ffffff;
 
-  /* Translucent Glass & Scrims */
-  --surface-glass: rgba(247, 245, 240, 0.84);
-  --surface-glass-strong: rgba(253, 252, 250, 0.92);
-  --surface-canvas-fade: linear-gradient(
-    to bottom,
-    rgba(247, 245, 240, 0) 0%,
-    rgba(247, 245, 240, 0.90) 44%,
-    #F7F5F0 100%
-  );
-  --scrim-backdrop: rgba(27, 26, 23, 0.30);
+  /* Semantic State (Strictly Reserved for Real Operational State) */
+  --destructive: #e40014;
+  --destructive-foreground: #ffffff;
+  --destructive-surface: color-mix(in srgb, #e40014 8%, transparent);
+  --destructive-border: color-mix(in srgb, #e40014 18%, transparent);
+  --status-success: #147638;
+  --status-success-bg: color-mix(in srgb, #147638 10%, transparent);
+  --status-success-border: color-mix(in srgb, #147638 22%, transparent);
+  --status-warning: #ca8a04;
+  --status-warning-text: color-mix(in srgb, #ca8a04 72%, #0a0a0a);
+  --status-warning-bg: color-mix(in srgb, #ca8a04 10%, transparent);
+  --status-info: #0969da;
+  --status-info-bg: color-mix(in srgb, #0969da 10%, transparent);
 
-  /* 4-Step Ink Hierarchy (WCAG AA+ calibrated) */
-  --ink-primary: #1B1A17;   /* 16.0:1 on surface-1 — crisp carbon ink */
-  --ink-secondary: #534F46; /* 7.5:1 on surface-1 — secondary body, tool metadata */
-  --ink-tertiary: #716C62;  /* 4.8:1 on surface-1 — labels, collapsed summaries */
-  --ink-muted: #989286;     /* line numbers, structural ticks, disabled */
-  --ink-inverse: #FDFCFA;   /* ink on solid accent/signal fills */
+  /* Git & Diff Semantics */
+  --git-added: #587c0c;
+  --git-modified: #895503;
+  --git-deleted: #ad0707;
+  --git-renamed: #007acc;
+  --git-untracked: #007100;
+  --diff-added-bg: color-mix(in srgb, var(--git-added) 12%, transparent);
+  --diff-removed-bg: color-mix(in srgb, var(--git-deleted) 10%, transparent);
 
-  /* Hairline & Optical Catchlight Borders */
-  --border-hairline: rgba(27, 26, 23, 0.075);
-  --border-subtle: rgba(27, 26, 23, 0.13);
-  --border-strong: rgba(27, 26, 23, 0.22);
-  --border-highlight: rgba(255, 255, 255, 0.85);
-  --border-focus: #B3621E;
+  /* Chat Derived Surfaces (Orca color-mix Formula) */
+  --chat-foreground: color-mix(in srgb, var(--foreground) 88%, var(--background));
+  --chat-foreground-strong: color-mix(in srgb, var(--foreground) 98%, var(--background));
+  --chat-foreground-faint: var(--muted-foreground);
+  --chat-user-surface: color-mix(in srgb, var(--foreground) 4%, var(--background));
+  --chat-user-border: color-mix(in srgb, var(--foreground) 7%, var(--background));
+  --chat-code-surface: color-mix(in srgb, var(--foreground) 2.5%, var(--background));
+  --chat-code-border: color-mix(in srgb, var(--foreground) 8%, var(--background));
+  --chat-inline-code-surface: color-mix(in srgb, var(--foreground) 4.5%, var(--background));
+  --chat-composer-surface: #ffffff;
+  --chat-composer-border: color-mix(in srgb, var(--foreground) 12%, var(--background));
+  --palette-selection-surface: color-mix(in srgb, var(--foreground) 6.5%, var(--popover));
+  --palette-selection-ring: color-mix(in srgb, var(--foreground) 11%, transparent);
 
-  /* Semantic Signal 1: Burnished Ochre */
-  --signal-accent: #B3621E;
-  --signal-accent-ink: #964F13;
-  --signal-accent-tint: rgba(179, 98, 30, 0.09);
-  --signal-accent-border: rgba(179, 98, 30, 0.28);
-
-  /* Semantic Signal 2: Fountain-Pen Indigo-Slate */
-  --signal-thinking: #4A658A;
-  --signal-thinking-ink: #385073;
-  --signal-thinking-tint: rgba(74, 101, 138, 0.08);
-  --signal-thinking-border: rgba(74, 101, 138, 0.24);
-
-  /* Semantic Signal 3: Deep Verdigris */
-  --signal-live: #1F7A68;
-  --signal-live-ink: #166152;
-  --signal-live-tint: rgba(31, 122, 104, 0.09);
-  --signal-live-border: rgba(31, 122, 104, 0.26);
-
-  /* Semantic Signal 4: Architectural Vermilion */
-  --signal-steer: #C84B2A;
-  --signal-steer-ink: #A83A1D;
-  --signal-steer-tint: rgba(200, 75, 42, 0.09);
-  --signal-steer-border: rgba(200, 75, 42, 0.34);
-
-  /* Semantic Signal 5: Raw Sienna / Amber */
-  --signal-queue: #9E7116;
-  --signal-queue-ink: #7F590D;
-  --signal-queue-tint: rgba(158, 113, 22, 0.09);
-  --signal-queue-border: rgba(158, 113, 22, 0.28);
-
-  /* Semantic Signal 6: Deep Moss */
-  --signal-add: #267340;
-  --signal-add-ink: #1C5C32;
-  --signal-add-tint: rgba(38, 115, 64, 0.09);
-  --signal-add-gutter: rgba(38, 115, 64, 0.16);
-  --signal-add-border: rgba(38, 115, 64, 0.24);
-
-  /* Semantic Signal 7: Cinnabar Ink */
-  --signal-del: #BD3636;
-  --signal-del-ink: #9B2828;
-  --signal-del-tint: rgba(189, 54, 54, 0.09);
-  --signal-del-gutter: rgba(189, 54, 54, 0.16);
-  --signal-del-border: rgba(189, 54, 54, 0.26);
-
-  /* Diff Hunk Header */
-  --signal-hunk-bg: rgba(74, 101, 138, 0.07);
-  --signal-hunk-ink: #3E587C;
-
-  /* Syntax Highlighting (Editorial Print Ink) */
-  --syntax-keyword: #A45314;
-  --syntax-string: #1F6638;
-  --syntax-number: #8B5E0B;
-  --syntax-func: #35547E;
-  --syntax-type: #176656;
-  --syntax-comment: #857F74;
-  --syntax-operator: #534F46;
-
-  /* Optical Elevation & Shadows (Soft Ambient Paper Shadows) */
-  --shadow-xs: 0 1px 2px rgba(27, 26, 23, 0.05);
-  --shadow-sm: 0 2px 6px rgba(27, 26, 23, 0.06), 0 1px 2px rgba(27, 26, 23, 0.04);
-  --shadow-md: 0 8px 22px rgba(27, 26, 23, 0.09), 0 2px 6px rgba(27, 26, 23, 0.05);
-  --shadow-lg: 0 18px 42px rgba(27, 26, 23, 0.13), 0 4px 12px rgba(27, 26, 23, 0.06);
-  --shadow-composer: 0 10px 28px rgba(27, 26, 23, 0.09),
-    0 2px 6px rgba(27, 26, 23, 0.05),
-    inset 0 1px 0 var(--border-highlight);
-  --ring-focus: 0 0 0 2px var(--surface-1), 0 0 0 3.5px var(--border-focus);
+  /* Tactile Elevation & Shadows */
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.04);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 16px -4px rgb(0 0 0 / 0.06);
+  --shadow-floating: 0 12px 32px -6px rgb(0 0 0 / 0.14), 0 2px 6px rgb(0 0 0 / 0.06);
+  --shadow-pill: 0 1px 2px rgb(0 0 0 / 0.06), 0 0 0 0.5px rgb(0 0 0 / 0.05);
 
   /* Selection & Scrollbar */
-  --selection-bg: rgba(179, 98, 30, 0.18);
-  --selection-ink: #1B1A17;
-  --scrollbar-thumb: rgba(27, 26, 23, 0.14);
-  --scrollbar-thumb-hover: rgba(27, 26, 23, 0.28);
+  --selection-bg: color-mix(in srgb, var(--status-info) 16%, transparent);
+  --selection-ink: var(--foreground);
+  --scrollbar-thumb: rgb(0 0 0 / 0.14);
+  --scrollbar-thumb-hover: rgb(0 0 0 / 0.28);
+
+  /* Syntax Highlighting (Restrained Monochrome + Crisp Semantic Accents) */
+  --syntax-keyword: #171717;
+  --syntax-string: #147638;
+  --syntax-number: #0969da;
+  --syntax-func: #262626;
+  --syntax-type: #007acc;
+  --syntax-comment: #737373;
+  --syntax-operator: #525252;
+
+  /* ------------------------------------------------------------------------
+     Legacy Phase 1 Token Aliases (Mapped Cleanly to Orca Monochrome)
+     ------------------------------------------------------------------------ */
+  --surface-0: var(--shell-frame);
+  --surface-1: var(--background);
+  --surface-2: var(--card);
+  --surface-3: var(--secondary);
+  --surface-4: var(--accent);
+  --surface-glass: var(--floating-surface);
+  --surface-glass-strong: var(--dialog-surface);
+  --surface-canvas-fade: linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 0) 0%,
+    rgb(255 255 255 / 0.9) 44%,
+    #ffffff 100%
+  );
+  --scrim-backdrop: rgb(0 0 0 / 0.28);
+
+  --ink-primary: var(--foreground);
+  --ink-secondary: color-mix(in srgb, var(--foreground) 72%, var(--background));
+  --ink-tertiary: var(--muted-foreground);
+  --ink-muted: color-mix(in srgb, var(--muted-foreground) 70%, var(--background));
+  --ink-inverse: var(--primary-foreground);
+
+  --border-hairline: var(--menu-separator);
+  --border-subtle: var(--border);
+  --border-highlight: rgb(255 255 255 / 0.85);
+  --border-focus: var(--ring);
+  --ring-focus: 0 0 0 2px var(--background), 0 0 0 3.5px var(--ring);
+
+  --signal-accent: var(--primary);
+  --signal-accent-ink: var(--foreground);
+  --signal-accent-tint: color-mix(in srgb, var(--foreground) 6%, transparent);
+  --signal-accent-border: color-mix(in srgb, var(--foreground) 16%, transparent);
+
+  --signal-thinking: var(--muted-foreground);
+  --signal-thinking-ink: var(--foreground);
+  --signal-thinking-tint: color-mix(in srgb, var(--foreground) 4.5%, transparent);
+  --signal-thinking-border: color-mix(in srgb, var(--foreground) 14%, transparent);
+
+  --signal-live: var(--status-info);
+  --signal-live-ink: var(--status-info);
+  --signal-live-tint: var(--status-info-bg);
+  --signal-live-border: color-mix(in srgb, var(--status-info) 26%, transparent);
+
+  --signal-steer: var(--destructive);
+  --signal-steer-ink: var(--destructive);
+  --signal-steer-tint: var(--destructive-surface);
+  --signal-steer-border: var(--destructive-border);
+
+  --signal-queue: var(--status-warning);
+  --signal-queue-ink: var(--status-warning-text);
+  --signal-queue-tint: var(--status-warning-bg);
+  --signal-queue-border: color-mix(in srgb, var(--status-warning) 28%, transparent);
+
+  --signal-add: var(--status-success);
+  --signal-add-ink: var(--status-success);
+  --signal-add-tint: var(--diff-added-bg);
+  --signal-add-gutter: color-mix(in srgb, var(--git-added) 18%, transparent);
+  --signal-add-border: var(--status-success-border);
+
+  --signal-del: var(--destructive);
+  --signal-del-ink: var(--destructive);
+  --signal-del-tint: var(--diff-removed-bg);
+  --signal-del-gutter: color-mix(in srgb, var(--git-deleted) 18%, transparent);
+  --signal-del-border: var(--destructive-border);
+
+  --signal-hunk-bg: color-mix(in srgb, var(--foreground) 4%, transparent);
+  --signal-hunk-ink: var(--muted-foreground);
+
+  --shadow-sm: var(--shadow-card);
+  --shadow-md: var(--shadow-floating);
+  --shadow-lg: var(--shadow-floating);
+  --shadow-composer: var(--shadow-card);
 }
 
-/* Automatic OS light-mode adoption when no explicit data-theme is set */
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) {
-    color-scheme: light;
-    --surface-0: #EDEAE3;
-    --surface-1: #F7F5F0;
-    --surface-2: #FDFCFA;
-    --surface-3: #FFFFFF;
-    --surface-4: #E3DFD6;
-    --surface-glass: rgba(247, 245, 240, 0.84);
-    --surface-glass-strong: rgba(253, 252, 250, 0.92);
-    --surface-canvas-fade: linear-gradient(
-      to bottom,
-      rgba(247, 245, 240, 0) 0%,
-      rgba(247, 245, 240, 0.90) 44%,
-      #F7F5F0 100%
-    );
-    --scrim-backdrop: rgba(27, 26, 23, 0.30);
-    --ink-primary: #1B1A17;
-    --ink-secondary: #534F46;
-    --ink-tertiary: #716C62;
-    --ink-muted: #989286;
-    --ink-inverse: #FDFCFA;
-    --border-hairline: rgba(27, 26, 23, 0.075);
-    --border-subtle: rgba(27, 26, 23, 0.13);
-    --border-strong: rgba(27, 26, 23, 0.22);
-    --border-highlight: rgba(255, 255, 255, 0.85);
-    --border-focus: #B3621E;
-    --signal-accent: #B3621E;
-    --signal-accent-ink: #964F13;
-    --signal-accent-tint: rgba(179, 98, 30, 0.09);
-    --signal-accent-border: rgba(179, 98, 30, 0.28);
-    --signal-thinking: #4A658A;
-    --signal-thinking-ink: #385073;
-    --signal-thinking-tint: rgba(74, 101, 138, 0.08);
-    --signal-thinking-border: rgba(74, 101, 138, 0.24);
-    --signal-live: #1F7A68;
-    --signal-live-ink: #166152;
-    --signal-live-tint: rgba(31, 122, 104, 0.09);
-    --signal-live-border: rgba(31, 122, 104, 0.26);
-    --signal-steer: #C84B2A;
-    --signal-steer-ink: #A83A1D;
-    --signal-steer-tint: rgba(200, 75, 42, 0.09);
-    --signal-steer-border: rgba(200, 75, 42, 0.34);
-    --signal-queue: #9E7116;
-    --signal-queue-ink: #7F590D;
-    --signal-queue-tint: rgba(158, 113, 22, 0.09);
-    --signal-queue-border: rgba(158, 113, 22, 0.28);
-    --signal-add: #267340;
-    --signal-add-ink: #1C5C32;
-    --signal-add-tint: rgba(38, 115, 64, 0.09);
-    --signal-add-gutter: rgba(38, 115, 64, 0.16);
-    --signal-add-border: rgba(38, 115, 64, 0.24);
-    --signal-del: #BD3636;
-    --signal-del-ink: #9B2828;
-    --signal-del-tint: rgba(189, 54, 54, 0.09);
-    --signal-del-gutter: rgba(189, 54, 54, 0.16);
-    --signal-del-border: rgba(189, 54, 54, 0.26);
-    --signal-hunk-bg: rgba(74, 101, 138, 0.07);
-    --signal-hunk-ink: #3E587C;
-    --syntax-keyword: #A45314;
-    --syntax-string: #1F6638;
-    --syntax-number: #8B5E0B;
-    --syntax-func: #35547E;
-    --syntax-type: #176656;
-    --syntax-comment: #857F74;
-    --syntax-operator: #534F46;
-    --shadow-xs: 0 1px 2px rgba(27, 26, 23, 0.05);
-    --shadow-sm: 0 2px 6px rgba(27, 26, 23, 0.06), 0 1px 2px rgba(27, 26, 23, 0.04);
-    --shadow-md: 0 8px 22px rgba(27, 26, 23, 0.09), 0 2px 6px rgba(27, 26, 23, 0.05);
-    --shadow-lg: 0 18px 42px rgba(27, 26, 23, 0.13), 0 4px 12px rgba(27, 26, 23, 0.06);
-    --shadow-composer: 0 10px 28px rgba(27, 26, 23, 0.09),
-      0 2px 6px rgba(27, 26, 23, 0.05),
-      inset 0 1px 0 var(--border-highlight);
-    --ring-focus: 0 0 0 2px var(--surface-1), 0 0 0 3.5px var(--border-focus);
-    --selection-bg: rgba(179, 98, 30, 0.18);
-    --selection-ink: #1B1A17;
-    --scrollbar-thumb: rgba(27, 26, 23, 0.14);
-    --scrollbar-thumb-hover: rgba(27, 26, 23, 0.28);
-  }
+/* --------------------------------------------------------------------------
+   3. Orca MIT Dark Mode — Pure Neutral Obsidian/Graphite, ZERO Warm/Purple
+   -------------------------------------------------------------------------- */
+[data-theme="dark"],
+.dark {
+  color-scheme: dark;
+
+  /* Core Neutral Palette */
+  --background: #0a0a0a;
+  --foreground: #f0f0f0;
+  --shell-frame: #0f0f0f;
+  --sidebar: #141414;
+  --sidebar-elevated: #1b1b1b;
+  --sidebar-foreground: #f0f0f0;
+  --sidebar-accent: #242424;
+  --sidebar-accent-foreground: #f5f5f5;
+  --sidebar-border: rgb(255 255 255 / 0.07);
+  --sidebar-section-divider: rgb(255 255 255 / 0.13);
+  --card: #141414;
+  --card-foreground: #f0f0f0;
+  --popover: #171717;
+  --popover-foreground: #f0f0f0;
+  --floating-surface: rgba(20, 20, 20, 0.86);
+  --dialog-surface: rgba(20, 20, 20, 0.96);
+  --floating-border: rgb(255 255 255 / 0.13);
+  --menu-border: rgb(255 255 255 / 0.09);
+  --menu-separator: rgb(255 255 255 / 0.08);
+  --primary: #ededed;
+  --primary-foreground: #141414;
+  --secondary: #222222;
+  --secondary-foreground: #f0f0f0;
+  --muted: #202020;
+  --muted-foreground: #9e9e9e;
+  --accent: #2a2a2a;
+  --accent-foreground: #f5f5f5;
+  --border: rgb(255 255 255 / 0.08);
+  --border-strong: rgb(255 255 255 / 0.15);
+  --input: rgb(255 255 255 / 0.14);
+  --ring: #737373;
+  --editor-surface: #121212;
+
+  /* Semantic State (Strictly Reserved for Real Operational State) */
+  --destructive: #ff6568;
+  --destructive-foreground: #3b0a0a;
+  --destructive-surface: color-mix(in srgb, #ff6568 12%, transparent);
+  --destructive-border: color-mix(in srgb, #ff6568 24%, transparent);
+  --status-success: #86efac;
+  --status-success-bg: color-mix(in srgb, #86efac 11%, transparent);
+  --status-success-border: color-mix(in srgb, #86efac 22%, transparent);
+  --status-warning: #eab308;
+  --status-warning-text: #eab308;
+  --status-warning-bg: color-mix(in srgb, #eab308 11%, transparent);
+  --status-info: #4493f8;
+  --status-info-bg: color-mix(in srgb, #4493f8 12%, transparent);
+
+  /* Git & Diff Semantics */
+  --git-added: #81b88b;
+  --git-modified: #e2c08d;
+  --git-deleted: #c74e39;
+  --git-renamed: #73c991;
+  --git-untracked: #73c991;
+  --diff-added-bg: color-mix(in srgb, var(--git-added) 15%, transparent);
+  --diff-removed-bg: color-mix(in srgb, var(--git-deleted) 17%, transparent);
+
+  /* Chat Derived Surfaces (Orca color-mix Formula) */
+  --chat-foreground: color-mix(in srgb, var(--foreground) 90%, var(--background));
+  --chat-foreground-strong: #ffffff;
+  --chat-foreground-faint: #9a9a9a;
+  --chat-user-surface: color-mix(in srgb, var(--foreground) 6.5%, var(--background));
+  --chat-user-border: color-mix(in srgb, var(--foreground) 8%, var(--background));
+  --chat-code-surface: #111111;
+  --chat-code-border: rgb(255 255 255 / 0.08);
+  --chat-inline-code-surface: rgb(255 255 255 / 0.07);
+  --chat-composer-surface: #141414;
+  --chat-composer-border: rgb(255 255 255 / 0.11);
+  --palette-selection-surface: color-mix(in srgb, var(--foreground) 9%, var(--popover));
+  --palette-selection-ring: color-mix(in srgb, var(--foreground) 14%, transparent);
+
+  /* Tactile Elevation & Shadows */
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.25);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -6px rgb(0 0 0 / 0.45);
+  --shadow-floating: 0 16px 40px -8px rgb(0 0 0 / 0.6), 0 3px 8px rgb(0 0 0 / 0.35);
+  --shadow-pill: 0 1px 2px rgb(0 0 0 / 0.35), 0 0 0 0.5px rgb(255 255 255 / 0.08);
+
+  /* Selection & Scrollbar */
+  --selection-bg: color-mix(in srgb, var(--status-info) 26%, transparent);
+  --selection-ink: #ffffff;
+  --scrollbar-thumb: rgb(255 255 255 / 0.14);
+  --scrollbar-thumb-hover: rgb(255 255 255 / 0.28);
+
+  /* Syntax Highlighting (Restrained Neutral Obsidian Palette) */
+  --syntax-keyword: #f0f0f0;
+  --syntax-string: #86efac;
+  --syntax-number: #93c5fd;
+  --syntax-func: #e5e5e5;
+  --syntax-type: #7dd3fc;
+  --syntax-comment: #737373;
+  --syntax-operator: #a3a3a3;
+
+  /* ------------------------------------------------------------------------
+     Legacy Phase 1 Token Aliases (Mapped Cleanly to Orca Dark Monochrome)
+     ------------------------------------------------------------------------ */
+  --surface-0: var(--shell-frame);
+  --surface-1: var(--background);
+  --surface-2: var(--card);
+  --surface-3: var(--secondary);
+  --surface-4: var(--accent);
+  --surface-glass: var(--floating-surface);
+  --surface-glass-strong: var(--dialog-surface);
+  --surface-canvas-fade: linear-gradient(
+    to bottom,
+    rgb(10 10 10 / 0) 0%,
+    rgb(10 10 10 / 0.9) 44%,
+    #0a0a0a 100%
+  );
+  --scrim-backdrop: rgb(0 0 0 / 0.62);
+
+  --ink-primary: var(--foreground);
+  --ink-secondary: color-mix(in srgb, var(--foreground) 76%, var(--background));
+  --ink-tertiary: var(--muted-foreground);
+  --ink-muted: color-mix(in srgb, var(--muted-foreground) 68%, var(--background));
+  --ink-inverse: var(--primary-foreground);
+
+  --border-hairline: var(--menu-separator);
+  --border-subtle: var(--border);
+  --border-highlight: rgb(255 255 255 / 0.05);
+  --border-focus: var(--ring);
+  --ring-focus: 0 0 0 2px var(--background), 0 0 0 3.5px var(--ring);
+
+  --signal-accent: var(--primary);
+  --signal-accent-ink: var(--foreground);
+  --signal-accent-tint: color-mix(in srgb, var(--foreground) 8%, transparent);
+  --signal-accent-border: color-mix(in srgb, var(--foreground) 18%, transparent);
+
+  --signal-thinking: var(--muted-foreground);
+  --signal-thinking-ink: var(--foreground);
+  --signal-thinking-tint: color-mix(in srgb, var(--foreground) 6%, transparent);
+  --signal-thinking-border: color-mix(in srgb, var(--foreground) 14%, transparent);
+
+  --signal-live: var(--status-info);
+  --signal-live-ink: var(--status-info);
+  --signal-live-tint: var(--status-info-bg);
+  --signal-live-border: color-mix(in srgb, var(--status-info) 28%, transparent);
+
+  --signal-steer: var(--destructive);
+  --signal-steer-ink: var(--destructive);
+  --signal-steer-tint: var(--destructive-surface);
+  --signal-steer-border: var(--destructive-border);
+
+  --signal-queue: var(--status-warning);
+  --signal-queue-ink: var(--status-warning-text);
+  --signal-queue-tint: var(--status-warning-bg);
+  --signal-queue-border: color-mix(in srgb, var(--status-warning) 30%, transparent);
+
+  --signal-add: var(--status-success);
+  --signal-add-ink: var(--status-success);
+  --signal-add-tint: var(--diff-added-bg);
+  --signal-add-gutter: color-mix(in srgb, var(--git-added) 20%, transparent);
+  --signal-add-border: var(--status-success-border);
+
+  --signal-del: var(--destructive);
+  --signal-del-ink: var(--destructive);
+  --signal-del-tint: var(--diff-removed-bg);
+  --signal-del-gutter: color-mix(in srgb, var(--git-deleted) 22%, transparent);
+  --signal-del-border: var(--destructive-border);
+
+  --signal-hunk-bg: color-mix(in srgb, var(--foreground) 5%, transparent);
+  --signal-hunk-ink: var(--muted-foreground);
+
+  --shadow-sm: var(--shadow-card);
+  --shadow-md: var(--shadow-floating);
+  --shadow-lg: var(--shadow-floating);
+  --shadow-composer: var(--shadow-card);
 }
 
 /* --------------------------------------------------------------------------
@@ -416,15 +468,14 @@ body {
   margin: 0;
   padding: 0;
   height: 100%;
-  background-color: var(--surface-0);
-  color: var(--ink-primary);
+  background-color: var(--shell-frame);
+  color: var(--foreground);
   font-family: var(--font-sans);
   font-size: var(--text-base);
   line-height: var(--leading-normal);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
 ::selection {
@@ -449,7 +500,7 @@ button {
 }
 
 a {
-  color: var(--signal-accent-ink);
+  color: var(--status-info);
   text-decoration: none;
 }
 
@@ -458,14 +509,19 @@ a:hover {
   text-underline-offset: 2px;
 }
 
-/* Keyboard-only optical focus ring */
 :focus-visible {
   outline: none;
   box-shadow: var(--ring-focus);
 }
 
+/* Disable transitions cleanly during programmatic theme swaps */
+.theme-transition-disabled,
+.theme-transition-disabled * {
+  transition: none !important;
+}
+
 /* --------------------------------------------------------------------------
-   5. Refined Desktop Scrollbars (Subtle, Non-intrusive)
+   5. Sleek Scrollbars (Global & .scrollbar-sleek opt-in)
    -------------------------------------------------------------------------- */
 * {
   scrollbar-width: thin;
@@ -473,8 +529,8 @@ a:hover {
 }
 
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -484,7 +540,7 @@ a:hover {
 ::-webkit-scrollbar-thumb {
   background-color: var(--scrollbar-thumb);
   border-radius: var(--radius-full);
-  border: 2px solid transparent;
+  border: 1.5px solid transparent;
   background-clip: content-box;
 }
 
@@ -492,39 +548,45 @@ a:hover {
   background-color: var(--scrollbar-thumb-hover);
 }
 
+.scrollbar-sleek {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.scrollbar-sleek:hover {
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+.scrollbar-sleek::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-sleek::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-sleek::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  border-radius: var(--radius-full);
+  border: 1.5px solid transparent;
+  background-clip: content-box;
+  transition: background-color 150ms ease;
+}
+
+.scrollbar-sleek:hover::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+}
+
+.scrollbar-sleek::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
 /* --------------------------------------------------------------------------
-   6. Surface, Glass, Typography & Optical Utility Classes
+   6. Core Typography, Shimmer & Surface Utilities
    -------------------------------------------------------------------------- */
-.pi-surface-0 {
-  background-color: var(--surface-0);
-}
-
-.pi-surface-1 {
-  background-color: var(--surface-1);
-}
-
-.pi-surface-2 {
-  background-color: var(--surface-2);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-xs), inset 0 1px 0 var(--border-highlight);
-}
-
-.pi-surface-3 {
-  background-color: var(--surface-3);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-sm), inset 0 1px 0 var(--border-highlight);
-}
-
-.pi-glass {
-  background-color: var(--surface-glass);
-  backdrop-filter: blur(18px) saturate(1.15);
-  -webkit-backdrop-filter: blur(18px) saturate(1.15);
-}
-
-.pi-glass-strong {
-  background-color: var(--surface-glass-strong);
-  backdrop-filter: blur(22px) saturate(1.2);
-  -webkit-backdrop-filter: blur(22px) saturate(1.2);
+.pi-tabular {
+  font-variant-numeric: tabular-nums;
 }
 
 .pi-mono {
@@ -533,33 +595,99 @@ a:hover {
   line-height: var(--leading-code);
 }
 
-.pi-tabular {
-  font-variant-numeric: tabular-nums;
-}
-
 .pi-label-caps {
   font-size: var(--text-2xs);
   font-weight: var(--weight-semibold);
   letter-spacing: var(--tracking-caps);
   text-transform: uppercase;
-  color: var(--ink-tertiary);
+  color: var(--muted-foreground);
+}
+
+/* Orca Monochrome Shimmer Text — whisper-quiet sweep across muted ink */
+@keyframes pi-monochrome-shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: -100% 50%;
+  }
+}
+
+.pi-shimmer-text {
+  display: inline-block;
+  color: var(--muted-foreground);
+  background-image: linear-gradient(
+    90deg,
+    var(--muted-foreground) 0%,
+    var(--muted-foreground) 38%,
+    var(--foreground) 50%,
+    var(--muted-foreground) 62%,
+    var(--muted-foreground) 100%
+  );
+  background-size: 240% 100%;
+  background-position: 100% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: pi-monochrome-shimmer 2.1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pi-shimmer-text {
+    animation: none;
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+    color: var(--muted-foreground);
+  }
+}
+
+.pi-surface-0 {
+  background-color: var(--shell-frame);
+}
+
+.pi-surface-1 {
+  background-color: var(--background);
+}
+
+.pi-surface-2 {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-xs);
+}
+
+.pi-surface-3 {
+  background-color: var(--popover);
+  border: 1px solid var(--floating-border);
+  box-shadow: var(--shadow-card);
+}
+
+.pi-glass {
+  background-color: var(--floating-surface);
+  backdrop-filter: blur(16px) saturate(1.1);
+  -webkit-backdrop-filter: blur(16px) saturate(1.1);
+}
+
+.pi-glass-strong {
+  background-color: var(--dialog-surface);
+  backdrop-filter: blur(20px) saturate(1.15);
+  -webkit-backdrop-filter: blur(20px) saturate(1.15);
 }
 
 .pi-prose {
   max-width: var(--prose-measure);
   font-size: var(--text-base);
   line-height: var(--leading-prose);
-  color: var(--ink-primary);
+  color: var(--chat-foreground);
 }
 
 .pi-prose code {
   font-family: var(--font-mono);
-  font-size: 0.88em;
+  font-size: 0.875em;
   padding: 1px 5px;
   border-radius: var(--radius-xs);
-  background-color: var(--surface-2);
-  border: 1px solid var(--border-hairline);
-  color: var(--ink-primary);
+  background-color: var(--chat-inline-code-surface);
+  border: 1px solid var(--chat-code-border);
+  color: var(--chat-foreground-strong);
 }
 
 .pi-kbd {
@@ -570,14 +698,13 @@ a:hover {
   height: 18px;
   padding: 0 5px;
   border-radius: var(--radius-xs);
-  background-color: var(--surface-3);
-  border: 1px solid var(--border-subtle);
-  box-shadow: inset 0 -1px 0 var(--border-hairline);
+  background-color: var(--secondary);
+  border: 1px solid var(--border);
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   font-weight: var(--weight-medium);
   line-height: 1;
-  color: var(--ink-secondary);
+  color: var(--muted-foreground);
 }
 
 /* Electron frameless titlebar drag regions */

@@ -15,7 +15,10 @@
     "start:electron": "npm run build && electron ."
   },
   "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
     "@pi-desktop/shared": "0.1.0",
+    "lucide-react": "^1.89.0",
+    "motion": "^15.0.2",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },
