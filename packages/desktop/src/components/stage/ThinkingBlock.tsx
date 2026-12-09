@@ -1,19 +1,15 @@
 import { memo, useEffect, useMemo, useRef, useState } from "react";
+import { ChevronRight, Sparkles } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import {
+  OdometerNumber,
+  resolveSpring,
+  ShimmerText,
+  SPRING_SNAPPY,
+  SpringCollapse,
+} from "../primitives/index.js";
 import { formatDurationMs } from "./format.js";
-import { ChevronRightIcon } from "./icons.js";
 import type { ThinkingBlockProps } from "./types.js";
-
-function extractPreviewLine(thinking: string, redacted?: boolean): string {
-  if (redacted) return "Reasoning signature retained (redacted by provider)";
-  const lines = thinking
-    .replace(/\r\n/g, "\n")
-    .split("\n")
-    .map((line) => line.trim())
-    .filter((line) => line.length > 0);
-  if (lines.length === 0) return "";
-  const latest = lines[lines.length - 1] ?? "";
-  return latest.length > 140 ? `${latest.slice(0, 137)}…` : latest;
-}
 
 function splitReasoningParagraphs(thinking: string): string[] {
   return thinking
@@ -32,11 +28,13 @@ export const ThinkingBlock = memo(function ThinkingBlock({
   durationMs,
   defaultOpen,
 }: ThinkingBlockProps) {
+  const reducedMotion = useReducedMotion();
+  const chevronTransition = resolveSpring(SPRING_SNAPPY, reducedMotion);
+
   const [isOpen, setIsOpen] = useState<boolean>(() => defaultOpen ?? isStreaming);
   const userToggledRef = useRef(false);
   const prevStreamingRef = useRef(isStreaming);
 
-  // Track live elapsed time cleanly only while actively thinking
   const fallbackStartRef = useRef<number>(startedAt ?? Date.now());
   const [liveNow, setLiveNow] = useState<number>(() => Date.now());
 
@@ -51,12 +49,10 @@ export const ThinkingBlock = memo(function ThinkingBlock({
     setLiveNow(Date.now());
     const intervalId = window.setInterval(() => {
       setLiveNow(Date.now());
-    }, 100);
+    }, 120);
     return () => window.clearInterval(intervalId);
   }, [isStreaming]);
 
-  // Smoothly auto-expand while actively thinking and auto-collapse when done
-  // unless the user explicitly took manual control.
   useEffect(() => {
     const wasStreaming = prevStreamingRef.current;
     prevStreamingRef.current = isStreaming;
@@ -82,11 +78,6 @@ export const ThinkingBlock = memo(function ThinkingBlock({
     return undefined;
   }, [durationMs, endedAt, isStreaming, liveNow, startedAt]);
 
-  const previewLine = useMemo(
-    () => extractPreviewLine(thinking, redacted),
-    [thinking, redacted],
-  );
-
   const paragraphs = useMemo(
     () => (redacted ? [] : splitReasoningParagraphs(thinking)),
     [thinking, redacted],
@@ -97,72 +88,64 @@ export const ThinkingBlock = memo(function ThinkingBlock({
     setIsOpen((prev) => !prev);
   };
 
-  const labelText = isStreaming
-    ? effectiveDurationMs !== undefined
-      ? `Thinking · ${formatDurationMs(effectiveDurationMs)}`
-      : "Thinking…"
-    : effectiveDurationMs !== undefined
-      ? `Thought for ${formatDurationMs(effectiveDurationMs)}`
-      : redacted
-        ? "Reasoning redacted"
-        : "Thought";
+  const formattedDuration =
+    effectiveDurationMs !== undefined ? formatDurationMs(effectiveDurationMs) : undefined;
 
   return (
     <div className="pi-thinking" data-streaming={isStreaming ? "true" : "false"}>
       <button
         type="button"
-        className="pi-thinking-toggle pi-interactive"
+        className="pi-thinking-toggle"
         onClick={handleToggle}
         aria-expanded={isOpen}
       >
-        <ChevronRightIcon size={12} className="pi-chevron" />
-        {isStreaming ? (
-          <span className="pi-beacon pi-thinking-beacon" data-pulse="true" aria-hidden="true" />
-        ) : (
-          <span className="pi-thinking-dot-settled" aria-hidden="true" />
-        )}
-        <span className={`pi-thinking-label pi-tabular${isStreaming ? " pi-thinking-text-active" : ""}`}>
-          {labelText}
-        </span>
-        {!isOpen && previewLine ? (
-          <span className="pi-thinking-preview">— {previewLine}</span>
+        <Sparkles size={13} strokeWidth={1.6} className="pi-thinking-icon" aria-hidden="true" />
+        <ShimmerText active={isStreaming} className="pi-thinking-label">
+          {isStreaming ? "Thinking" : redacted ? "Reasoning redacted" : "Thought"}
+        </ShimmerText>
+        {formattedDuration ? (
+          <span className="pi-thinking-duration">
+            {isStreaming ? (
+              <OdometerNumber value={formattedDuration} />
+            ) : (
+              <>
+                for <OdometerNumber value={formattedDuration} />
+              </>
+            )}
+          </span>
         ) : null}
+        <motion.span
+          className="pi-thinking-chevron"
+          animate={{ rotate: isOpen ? 90 : 0 }}
+          transition={chevronTransition}
+          aria-hidden="true"
+        >
+          <ChevronRight size={13} strokeWidth={1.6} />
+        </motion.span>
       </button>
 
-      <div className="pi-collapsible" data-open={isOpen ? "true" : "false"}>
-        <div className="pi-collapsible-inner">
-          <div className="pi-thinking-body">
-            <div
-              className={`pi-thinking-rail${isStreaming ? " pi-thinking-rail-active" : ""}`}
-              aria-hidden="true"
-            />
-            <div className="pi-thinking-content">
-              {redacted ? (
-                <p className="pi-thinking-redacted">
-                  Provider safety filters redacted the raw reasoning trace while preserving replay integrity.
+      <SpringCollapse open={isOpen}>
+        <div className="pi-thinking-body">
+          <div className="pi-thinking-content">
+            {redacted ? (
+              <p className="pi-thinking-muted">
+                Provider safety filters redacted the raw reasoning trace while preserving replay
+                integrity.
+              </p>
+            ) : paragraphs.length === 0 ? (
+              <p className="pi-thinking-muted">
+                {isStreaming ? "Formulating plan…" : "No reasoning text recorded."}
+              </p>
+            ) : (
+              paragraphs.map((para, idx) => (
+                <p key={idx} className="pi-thinking-para">
+                  {para}
                 </p>
-              ) : paragraphs.length === 0 ? (
-                <p className="pi-thinking-empty">
-                  {isStreaming ? "Formulating plan…" : "No reasoning text recorded."}
-                </p>
-              ) : paragraphs.length > 1 ? (
-                <div className="pi-thinking-steps">
-                  {paragraphs.map((para, idx) => (
-                    <div key={idx} className="pi-thinking-step">
-                      <span className="pi-thinking-idx pi-tabular">
-                        {String(idx + 1).padStart(2, "0")}
-                      </span>
-                      <p className="pi-thinking-para">{para}</p>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <p className="pi-thinking-para">{paragraphs[0]}</p>
-              )}
-            </div>
+              ))
+            )}
           </div>
         </div>
-      </div>
+      </SpringCollapse>
     </div>
   );
 });

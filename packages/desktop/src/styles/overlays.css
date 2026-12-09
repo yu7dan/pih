@@ -1,21 +1,21 @@
 /* ==========================================================================
-   Pi Desktop — Vernier & Folio Overlays Stylesheet
-   ExtensionUIHost (select / confirm / input / editor), ToastStack,
-   and CommandPalette (⌘K).
-   Strict compliance: consumes tokens.css & motion.css variables exclusively.
-   Zero hardcoded hex colors, zero arbitrary curves, zero raw ms durations.
+   Pi Desktop — Tactile Overlays Stylesheet
+   CommandPalette (⌘K), ExtensionUIHost (select / confirm / input / editor),
+   and ToastStack with Undo Action Support.
+   Strict compliance: Orca tokens from tokens.css & motion.css ONLY.
+   Zero hardcoded hex/rgb/rgba/bezier values. Zero legacy --surface/--ink/--signal.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. Shared Modal Backdrop & Precision Buttons
+   1. Shared Overlay Backdrop & Monochrome Buttons
    -------------------------------------------------------------------------- */
 .pi-overlay-backdrop {
   position: fixed;
   inset: 0;
   z-index: var(--z-modal);
-  background-color: var(--scrim-backdrop);
-  backdrop-filter: blur(10px) saturate(1.1);
-  -webkit-backdrop-filter: blur(10px) saturate(1.1);
+  background-color: color-mix(in srgb, var(--shell-frame) 56%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -33,90 +33,335 @@
   justify-content: center;
 }
 
-.pi-overlay-btn {
+.pi-overlay-btn-ghost {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-1_5);
   height: 30px;
   padding: 0 var(--space-3);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   font-size: var(--text-xs);
   font-weight: var(--weight-medium);
-  background-color: var(--surface-3);
-  border: 1px solid var(--border-subtle);
-  color: var(--ink-primary);
-  box-shadow: var(--shadow-xs), inset 0 1px 0 var(--border-highlight);
+  background-color: transparent;
+  border: 1px solid transparent;
+  color: var(--muted-foreground);
   white-space: nowrap;
+  transition:
+    background-color var(--dur-micro) var(--ease-out-quart),
+    color var(--dur-micro) var(--ease-out-quart);
 }
 
-.pi-overlay-btn:hover {
-  background-color: var(--surface-4);
-  border-color: var(--border-strong);
+.pi-overlay-btn-ghost:hover {
+  background-color: var(--accent);
+  color: var(--foreground);
 }
 
 .pi-overlay-btn-primary {
-  background-color: var(--signal-accent);
-  border-color: var(--signal-accent);
-  color: var(--ink-inverse);
-  font-weight: var(--weight-semibold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1_5);
+  height: 30px;
+  padding: 0 var(--space-3_5);
+  border-radius: var(--radius-md);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  background-color: var(--primary);
+  border: 1px solid var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: var(--shadow-xs);
+  white-space: nowrap;
+  transition: opacity var(--dur-micro) var(--ease-out-quart);
 }
 
 .pi-overlay-btn-primary:hover {
-  background-color: var(--signal-accent);
-  border-color: var(--signal-accent);
-  filter: brightness(1.06);
+  opacity: 0.9;
 }
 
 .pi-kbd-on-solid {
-  background-color: var(--surface-0);
-  border-color: transparent;
-  color: var(--ink-primary);
-  opacity: 0.85;
+  background-color: color-mix(in srgb, var(--primary-foreground) 16%, transparent);
+  border-color: color-mix(in srgb, var(--primary-foreground) 22%, transparent);
+  color: var(--primary-foreground);
 }
 
 .pi-match-mark {
-  background-color: var(--signal-accent-tint);
-  color: var(--signal-accent-ink);
-  border-radius: 2px;
-  padding: 0 1px;
+  background-color: transparent;
+  color: var(--foreground);
   font-weight: var(--weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: var(--border-strong);
 }
 
 /* --------------------------------------------------------------------------
-   2. ExtensionUIHost Dialogs (select / confirm / input / editor)
+   2. Command Palette (⌘K) — Glassmorphic Orca Dialog & Selection Recipe
+   -------------------------------------------------------------------------- */
+.pi-palette {
+  width: 100%;
+  max-width: 580px;
+  border-radius: var(--radius-xl);
+  background-color: var(--dialog-surface);
+  backdrop-filter: blur(20px) saturate(1.15);
+  -webkit-backdrop-filter: blur(20px) saturate(1.15);
+  border: 1px solid var(--floating-border);
+  box-shadow: var(--shadow-floating);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  color: var(--popover-foreground);
+}
+
+.pi-palette-search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2_5);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--menu-separator);
+}
+
+.pi-palette-search-icon {
+  color: var(--muted-foreground);
+  flex-shrink: 0;
+}
+
+.pi-palette-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--foreground);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  outline: none;
+}
+
+.pi-palette-input:focus-visible {
+  box-shadow: none;
+}
+
+.pi-palette-input::placeholder {
+  color: var(--muted-foreground);
+}
+
+.pi-palette-list {
+  max-height: min(56vh, 420px);
+  overflow-y: auto;
+  padding: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.pi-palette-empty {
+  padding: var(--space-8) var(--space-4);
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--muted-foreground);
+}
+
+.pi-palette-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0_5);
+}
+
+.pi-palette-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-1) var(--space-2_5) var(--space-1);
+}
+
+.pi-palette-group-title {
+  font-size: 11px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.pi-palette-group-count {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--muted-foreground);
+}
+
+.pi-palette-item {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-2_5);
+  text-align: left;
+  color: var(--popover-foreground);
+}
+
+.pi-palette-item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Orca's exact keyboard-selection recipe: visible on both light & dark */
+.pi-palette-active-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background-color: var(--palette-selection-surface);
+  box-shadow: inset 0 0 0 1px var(--palette-selection-ring);
+}
+
+.pi-palette-item-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2_5);
+  width: 100%;
+  min-width: 0;
+}
+
+.pi-palette-item-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  background-color: var(--secondary);
+  border: 1px solid var(--border);
+  color: var(--muted-foreground);
+  flex-shrink: 0;
+}
+
+.pi-palette-item[data-selected="true"] .pi-palette-item-icon {
+  color: var(--foreground);
+  border-color: var(--border-strong);
+}
+
+.pi-palette-item-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.pi-palette-item-title {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pi-palette-item-sub {
+  font-size: var(--text-xs);
+  color: var(--muted-foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pi-palette-item-right {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.pi-palette-badge {
+  padding: 1px var(--space-1_5);
+  border-radius: var(--radius-xs);
+  background-color: var(--secondary);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--muted-foreground);
+}
+
+.pi-palette-badge[data-tone="steer"] {
+  background-color: var(--destructive-surface);
+  border-color: var(--destructive-border);
+  color: var(--destructive);
+}
+
+.pi-palette-active-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--foreground);
+}
+
+.pi-palette-shortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.pi-palette-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border-top: 1px solid var(--menu-separator);
+  background-color: color-mix(in srgb, var(--foreground) 2%, var(--popover));
+  font-size: var(--text-2xs);
+  color: var(--muted-foreground);
+}
+
+.pi-palette-footer-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2_5);
+  min-width: 0;
+}
+
+.pi-palette-context {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 240px;
+}
+
+/* --------------------------------------------------------------------------
+   3. ExtensionUIHost Dialogs (Orca Security-Chrome Modals)
    -------------------------------------------------------------------------- */
 .pi-ext-modal {
   position: relative;
   width: 100%;
-  max-width: 500px;
-  background-color: var(--surface-2);
-  border: 1px solid var(--border-strong);
-  border-top: 2px solid var(--signal-queue);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg), inset 0 1px 0 var(--border-highlight);
+  max-width: 480px;
+  border-radius: var(--radius-xl);
+  background-color: var(--dialog-surface);
+  backdrop-filter: blur(20px) saturate(1.15);
+  -webkit-backdrop-filter: blur(20px) saturate(1.15);
+  border: 1px solid var(--floating-border);
+  box-shadow: var(--shadow-floating);
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  color: var(--popover-foreground);
 }
 
 .pi-ext-modal-editor {
-  max-width: 680px;
-  border-top-color: var(--signal-accent);
+  max-width: 660px;
 }
 
 .pi-ext-timeout-track {
   position: relative;
   width: 100%;
   height: 2px;
-  background-color: var(--border-hairline);
+  background-color: var(--border);
   overflow: hidden;
 }
 
 .pi-ext-timeout-fill {
   height: 100%;
   width: 100%;
-  background-color: var(--signal-queue);
+  background-color: var(--foreground);
   transform-origin: left center;
   transition: transform var(--dur-micro) var(--ease-out-quart);
 }
@@ -126,7 +371,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  padding: var(--space-3) var(--space-4) var(--space-1_5);
+  padding: var(--space-3_5) var(--space-4) var(--space-1_5);
 }
 
 .pi-ext-header-left,
@@ -136,75 +381,63 @@
   gap: var(--space-2);
 }
 
+.pi-ext-kind-label {
+  font-size: 11px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
 .pi-ext-queue-count,
 .pi-ext-countdown {
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
-  color: var(--ink-tertiary);
+  color: var(--muted-foreground);
 }
 
-.pi-ext-countdown {
-  color: var(--signal-queue-ink);
-}
-
-.pi-ext-close {
+.pi-ext-close,
+.pi-ext-clear-btn {
   width: 24px;
   height: 24px;
   border-radius: var(--radius-xs);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--ink-tertiary);
+  color: var(--muted-foreground);
 }
 
-.pi-ext-close:hover {
-  background-color: var(--surface-3);
-  color: var(--ink-primary);
-}
-
-.pi-ext-mode-toggle {
-  height: 22px;
-  padding: 0 var(--space-2);
-  border-radius: var(--radius-xs);
-  background-color: var(--surface-3);
-  border: 1px solid var(--border-subtle);
-  font-family: var(--font-mono);
-  font-size: var(--text-2xs);
-  color: var(--ink-secondary);
-}
-
-.pi-ext-mode-toggle:hover {
-  border-color: var(--border-strong);
-  color: var(--ink-primary);
+.pi-ext-close:hover,
+.pi-ext-clear-btn:hover {
+  background-color: var(--accent);
+  color: var(--foreground);
 }
 
 .pi-ext-title {
   margin: 0;
-  padding: 0 var(--space-4) var(--space-2_5);
-  font-family: var(--font-display);
+  padding: 0 var(--space-4) var(--space-3);
   font-size: var(--text-lg);
   font-weight: var(--weight-semibold);
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-tight);
-  color: var(--ink-primary);
+  color: var(--foreground);
 }
 
 .pi-ext-message {
-  margin: 0 var(--space-4) var(--space-3_5);
-  padding: var(--space-2_5) var(--space-3);
-  border-radius: var(--radius-sm);
-  background-color: var(--surface-0);
-  border: 1px solid var(--border-hairline);
+  margin: 0 var(--space-4) var(--space-4);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background-color: var(--chat-code-surface);
+  border: 1px solid var(--chat-code-border);
   font-size: var(--text-sm);
   line-height: var(--leading-normal);
-  color: var(--ink-secondary);
+  color: var(--chat-foreground);
   white-space: pre-wrap;
   word-break: break-word;
   max-height: 240px;
   overflow-y: auto;
 }
 
-/* Select Filter + Options List */
 .pi-ext-search-row {
   display: flex;
   align-items: center;
@@ -212,18 +445,18 @@
   margin: 0 var(--space-4) var(--space-2);
   padding: 0 var(--space-2_5);
   height: 34px;
-  border-radius: var(--radius-sm);
-  background-color: var(--surface-0);
-  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--card);
+  border: 1px solid var(--input);
   transition: border-color var(--dur-micro) var(--ease-out-quart);
 }
 
 .pi-ext-search-row:focus-within {
-  border-color: var(--border-focus);
+  border-color: var(--ring);
 }
 
 .pi-ext-search-icon {
-  color: var(--ink-tertiary);
+  color: var(--muted-foreground);
   flex-shrink: 0;
 }
 
@@ -232,7 +465,7 @@
   min-width: 0;
   border: none;
   background: transparent;
-  color: var(--ink-primary);
+  color: var(--foreground);
   font-size: var(--text-sm);
   outline: none;
 }
@@ -242,72 +475,51 @@
 }
 
 .pi-ext-search-input::placeholder {
-  color: var(--ink-tertiary);
-}
-
-.pi-ext-clear-btn {
-  width: 20px;
-  height: 20px;
-  border-radius: var(--radius-xs);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--ink-tertiary);
-}
-
-.pi-ext-clear-btn:hover {
-  background-color: var(--surface-3);
-  color: var(--ink-primary);
+  color: var(--muted-foreground);
 }
 
 .pi-ext-option-list {
   max-height: 280px;
   overflow-y: auto;
-  padding: var(--space-1) var(--space-2_5) var(--space-2_5);
+  padding: 0 var(--space-3) var(--space-3);
   display: flex;
   flex-direction: column;
   gap: var(--space-0_5);
 }
 
+.pi-ext-empty {
+  padding: var(--space-6) var(--space-3);
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--muted-foreground);
+}
+
 .pi-ext-option {
+  position: relative;
   width: 100%;
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-2_5);
+  text-align: left;
+  color: var(--foreground);
+}
+
+.pi-ext-option-inner {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-2_5);
-  padding: var(--space-2) var(--space-2_5);
-  border-radius: var(--radius-sm);
-  border: 1px solid transparent;
-  border-left: 2px solid transparent;
-  text-align: left;
-  font-size: var(--text-sm);
-  color: var(--ink-secondary);
-}
-
-.pi-ext-option[data-selected="true"] {
-  background-color: var(--surface-3);
-  border-color: var(--border-subtle);
-  border-left-color: var(--signal-accent);
-  color: var(--ink-primary);
+  gap: var(--space-2);
+  width: 100%;
 }
 
 .pi-ext-option-label {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
 }
 
-.pi-ext-empty {
-  padding: var(--space-6) var(--space-4);
-  text-align: center;
-  font-size: var(--text-xs);
-  color: var(--ink-tertiary);
-}
-
-/* Input & Editor Controls */
 .pi-ext-field-group {
-  padding: 0 var(--space-4) var(--space-3_5);
+  padding: 0 var(--space-4) var(--space-4);
   display: flex;
   flex-direction: column;
   gap: var(--space-1_5);
@@ -317,53 +529,53 @@
   width: 100%;
   height: 36px;
   padding: 0 var(--space-3);
-  border-radius: var(--radius-sm);
-  background-color: var(--surface-0);
-  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--card);
+  border: 1px solid var(--input);
+  color: var(--foreground);
   font-size: var(--text-sm);
-  color: var(--ink-primary);
+  outline: none;
   transition: border-color var(--dur-micro) var(--ease-out-quart);
 }
 
 .pi-ext-text-input:focus {
-  outline: none;
-  border-color: var(--border-focus);
+  border-color: var(--ring);
 }
 
 .pi-ext-text-input[aria-invalid="true"] {
-  border-color: var(--signal-del);
+  border-color: var(--destructive);
 }
 
 .pi-ext-validation {
   margin: 0;
   font-size: var(--text-xs);
-  color: var(--signal-del-ink);
+  color: var(--destructive);
 }
 
 .pi-ext-editor-textarea {
-  margin: 0 var(--space-4) var(--space-3);
-  min-height: 240px;
-  max-height: 56vh;
-  padding: var(--space-3);
-  border-radius: var(--radius-sm);
-  background-color: var(--surface-0);
-  border: 1px solid var(--border-subtle);
-  color: var(--ink-primary);
+  margin: 0 var(--space-4) var(--space-4);
+  min-height: 220px;
+  max-height: 50vh;
   resize: vertical;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background-color: var(--editor-surface);
+  border: 1px solid var(--input);
+  color: var(--foreground);
+  font-family: var(--font-sans);
   font-size: var(--text-sm);
   line-height: var(--leading-prose);
-  transition: border-color var(--dur-micro) var(--ease-out-quart);
+  outline: none;
 }
 
 .pi-ext-editor-textarea[data-mono="true"] {
   font-family: var(--font-mono);
-  font-size: var(--text-code);
+  font-size: var(--user-code-font-size, 12px);
   line-height: var(--leading-code);
 }
 
 .pi-ext-editor-textarea:focus {
-  outline: none;
-  border-color: var(--border-focus);
+  border-color: var(--ring);
 }
 
 .pi-ext-footer {
@@ -372,13 +584,13 @@
   justify-content: space-between;
   gap: var(--space-3);
   padding: var(--space-2_5) var(--space-4);
-  background-color: var(--surface-0);
-  border-top: 1px solid var(--border-hairline);
+  border-top: 1px solid var(--menu-separator);
+  background-color: color-mix(in srgb, var(--foreground) 2%, var(--popover));
 }
 
 .pi-ext-footer-note {
   font-size: var(--text-xs);
-  color: var(--ink-tertiary);
+  color: var(--muted-foreground);
 }
 
 .pi-ext-hints {
@@ -386,7 +598,7 @@
   align-items: center;
   gap: var(--space-3);
   font-size: var(--text-2xs);
-  color: var(--ink-tertiary);
+  color: var(--muted-foreground);
 }
 
 .pi-ext-hints > span {
@@ -402,281 +614,94 @@
 }
 
 /* --------------------------------------------------------------------------
-   3. Non-Blocking Toast Stack (`notify`)
+   4. Tactile ToastStack with First-Class Undo Action
    -------------------------------------------------------------------------- */
 .pi-toast-stack {
   position: fixed;
-  right: var(--space-4);
-  bottom: var(--space-4);
+  right: var(--space-5);
+  bottom: var(--space-5);
   z-index: var(--z-toast);
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: var(--space-2);
+  max-width: min(400px, calc(100vw - var(--space-8)));
   pointer-events: none;
-  max-width: min(380px, calc(100vw - var(--space-8)));
 }
 
 .pi-toast {
   pointer-events: auto;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--space-2_5);
-  width: 100%;
   padding: var(--space-2_5) var(--space-3);
-  border-radius: var(--radius-md);
-  background-color: var(--surface-3);
-  border: 1px solid var(--border-strong);
-  border-left: 3px solid var(--signal-accent);
-  box-shadow: var(--shadow-lg), inset 0 1px 0 var(--border-highlight);
+  border-radius: var(--radius-lg);
+  background-color: var(--popover);
+  border: 1px solid var(--floating-border);
+  box-shadow: var(--shadow-floating);
+  color: var(--popover-foreground);
   font-size: var(--text-xs);
-  line-height: var(--leading-normal);
-  color: var(--ink-primary);
-}
-
-.pi-toast[data-tone="info"] {
-  border-left-color: var(--signal-thinking);
-}
-
-.pi-toast[data-tone="warning"] {
-  border-left-color: var(--signal-queue);
+  line-height: var(--leading-snug);
 }
 
 .pi-toast[data-tone="error"] {
-  border-left-color: var(--signal-del);
+  border-color: var(--destructive-border);
 }
 
 .pi-toast-icon {
-  margin-top: 1px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-  color: var(--signal-thinking-ink);
+  color: var(--muted-foreground);
 }
 
 .pi-toast[data-tone="warning"] .pi-toast-icon {
-  color: var(--signal-queue-ink);
+  color: var(--status-warning-text);
 }
 
 .pi-toast[data-tone="error"] .pi-toast-icon {
-  color: var(--signal-del-ink);
+  color: var(--destructive);
 }
 
 .pi-toast-message {
   flex: 1;
   min-width: 0;
+  color: var(--foreground);
   word-break: break-word;
 }
 
+.pi-toast-action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: 24px;
+  padding: 0 var(--space-2_5);
+  border-radius: var(--radius-sm);
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  flex-shrink: 0;
+  transition: opacity var(--dur-micro) var(--ease-out-quart);
+}
+
+.pi-toast-action:hover {
+  opacity: 0.88;
+}
+
 .pi-toast-close {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   border-radius: var(--radius-xs);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--ink-tertiary);
+  color: var(--muted-foreground);
   flex-shrink: 0;
 }
 
 .pi-toast-close:hover {
-  background-color: var(--surface-4);
-  color: var(--ink-primary);
-}
-
-/* --------------------------------------------------------------------------
-   4. Command Palette (⌘K)
-   -------------------------------------------------------------------------- */
-.pi-palette {
-  width: 100%;
-  max-width: 600px;
-  background-color: var(--surface-3);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg), inset 0 1px 0 var(--border-highlight);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-.pi-palette-search {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2_5);
-  height: 46px;
-  padding: 0 var(--space-3_5);
-  border-bottom: 1px solid var(--border-hairline);
-  background-color: var(--surface-2);
-}
-
-.pi-palette-search-icon {
-  color: var(--signal-accent-ink);
-  flex-shrink: 0;
-}
-
-.pi-palette-input {
-  flex: 1;
-  min-width: 0;
-  border: none;
-  background: transparent;
-  font-size: var(--text-base);
-  color: var(--ink-primary);
-  outline: none;
-}
-
-.pi-palette-input:focus-visible {
-  box-shadow: none;
-}
-
-.pi-palette-input::placeholder {
-  color: var(--ink-tertiary);
-}
-
-.pi-palette-list {
-  max-height: min(420px, 58vh);
-  overflow-y: auto;
-  padding: var(--space-2);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2_5);
-}
-
-.pi-palette-empty {
-  padding: var(--space-8) var(--space-4);
-  text-align: center;
-  font-size: var(--text-sm);
-  color: var(--ink-tertiary);
-}
-
-.pi-palette-group {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-0_5);
-}
-
-.pi-palette-group-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: var(--space-1) var(--space-2_5);
-}
-
-.pi-palette-group-count {
-  font-family: var(--font-mono);
-  font-size: var(--text-2xs);
-  color: var(--ink-muted);
-}
-
-.pi-palette-item {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: var(--space-2_5);
-  padding: var(--space-2) var(--space-2_5);
-  border-radius: var(--radius-sm);
-  border: 1px solid transparent;
-  border-left: 2px solid transparent;
-  text-align: left;
-  color: var(--ink-secondary);
-}
-
-.pi-palette-item:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-.pi-palette-item[data-selected="true"] {
-  background-color: var(--surface-2);
-  border-color: var(--border-subtle);
-  border-left-color: var(--signal-accent);
-  color: var(--ink-primary);
-  box-shadow: var(--shadow-xs);
-}
-
-.pi-palette-item-icon {
-  width: 24px;
-  height: 24px;
-  border-radius: var(--radius-xs);
-  background-color: var(--surface-2);
-  border: 1px solid var(--border-hairline);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--ink-tertiary);
-  flex-shrink: 0;
-}
-
-.pi-palette-item[data-selected="true"] .pi-palette-item-icon {
-  background-color: var(--signal-accent-tint);
-  border-color: var(--signal-accent-border);
-  color: var(--signal-accent-ink);
-}
-
-.pi-palette-item-main {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-
-.pi-palette-item-title {
-  font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
-  color: var(--ink-primary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.pi-palette-item-sub {
-  font-size: var(--text-xs);
-  color: var(--ink-tertiary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.pi-palette-item-right {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  flex-shrink: 0;
-}
-
-.pi-palette-active-check {
-  display: inline-flex;
-  align-items: center;
-  color: var(--signal-add-ink);
-}
-
-.pi-palette-shortcut {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-0_5);
-}
-
-.pi-palette-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding: var(--space-2) var(--space-3_5);
-  background-color: var(--surface-2);
-  border-top: 1px solid var(--border-hairline);
-}
-
-.pi-palette-footer-meta {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2_5);
-  font-family: var(--font-mono);
-  font-size: var(--text-2xs);
-  color: var(--ink-tertiary);
-}
-
-.pi-palette-context {
-  color: var(--ink-secondary);
-  max-width: 260px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  background-color: var(--accent);
+  color: var(--foreground);
 }

@@ -1,43 +1,75 @@
 import { memo, useEffect, useState } from "react";
-import { formatCostUsd, formatDurationMs, formatTokenCount } from "./format.js";
-import { CloseIcon, StopIcon } from "./icons.js";
-import type { StagePhase, TurnStatusBarProps } from "./types.js";
+import { AlertCircle, Square, X } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+  OdometerNumber,
+  ProgressRing,
+  resolveSpring,
+  ShimmerText,
+  SPRING_SMOOTH,
+  SPRING_SNAPPY,
+  TACTILE_TAP,
+} from "../primitives/index.js";
+import { formatDurationMs } from "./format.js";
+import type { StageLiveStatus, StagePhase, TurnStatusBarProps } from "./types.js";
 
-function phaseDescriptor(
-  phase: StagePhase,
-  activeToolName?: string,
-  activeToolTarget?: string,
-  retryAttempt?: number,
-  retryMax?: number,
-): { label: string; tone: string; pulsing: boolean } {
-  switch (phase) {
+/**
+ * TurnStatusBar renders ONLY when something is actually active:
+ * - active streaming, thinking, tool execution, compaction, retry, awaiting_ui, or error
+ * - non-empty steer or follow-up queue
+ * - extension above-editor widgets
+ *
+ * When idle with empty queues and no widgets, returns false so zero vertical
+ * chrome is wasted on a redundant "Ready" bar.
+ */
+export function shouldRenderTurnStatusBar(liveStatus: StageLiveStatus): boolean {
+  if (liveStatus.phase !== "idle") return true;
+  if (liveStatus.queuedSteers.length > 0) return true;
+  if (liveStatus.queuedFollowUps.length > 0) return true;
+  if (liveStatus.widgets.length > 0) return true;
+  return false;
+}
+
+function isRunningPhase(phase: StagePhase): boolean {
+  return (
+    phase === "thinking" ||
+    phase === "streaming" ||
+    phase === "tool" ||
+    phase === "compacting" ||
+    phase === "retrying"
+  );
+}
+
+function describeActivePhase(liveStatus: StageLiveStatus): string {
+  switch (liveStatus.phase) {
     case "thinking":
-      return { label: "Thinking", tone: "thinking", pulsing: true };
+      return "Thinking";
     case "streaming":
-      return { label: "Writing", tone: "live", pulsing: true };
+      return "Writing response";
     case "tool": {
-      const toolLabel = activeToolName ? `Running ${activeToolName}` : "Running tool";
-      const suffix = activeToolTarget ? ` · ${activeToolTarget}` : "";
-      return { label: `${toolLabel}${suffix}`, tone: "live", pulsing: true };
+      const toolLabel = liveStatus.activeToolName
+        ? `Running ${liveStatus.activeToolName}`
+        : "Running tool";
+      return liveStatus.activeToolTarget
+        ? `${toolLabel} · ${liveStatus.activeToolTarget}`
+        : toolLabel;
     }
     case "compacting":
-      return { label: "Compacting context", tone: "thinking", pulsing: true };
+      return "Compacting context";
     case "retrying": {
-      const attemptPart =
-        retryAttempt !== undefined && retryMax !== undefined
-          ? ` ${retryAttempt}/${retryMax}`
-          : retryAttempt !== undefined
-            ? ` #${retryAttempt}`
-            : "";
-      return { label: `Retrying${attemptPart}`, tone: "queue", pulsing: true };
+      const { retryAttempt, retryMax } = liveStatus;
+      if (retryAttempt !== undefined && retryMax !== undefined) {
+        return `Retrying (${retryAttempt}/${retryMax})`;
+      }
+      return retryAttempt !== undefined ? `Retrying (#${retryAttempt})` : "Retrying";
     }
     case "awaiting_ui":
-      return { label: "Awaiting input", tone: "queue", pulsing: true };
+      return "Awaiting input";
     case "error":
-      return { label: "Run error", tone: "del", pulsing: false };
+      return liveStatus.errorMessage || "Run error";
     case "idle":
     default:
-      return { label: "Ready", tone: "neutral", pulsing: false };
+      return "";
   }
 }
 
@@ -47,64 +79,38 @@ export const TurnStatusBar = memo(function TurnStatusBar({
   onAbort,
   className,
 }: TurnStatusBarProps) {
-  const {
-    phase,
-    activeToolName,
-    activeToolTarget,
-    startedAt,
-    retryAttempt,
-    retryMax,
-    retryReason,
-    queuedSteers,
-    queuedFollowUps,
-    statusPills,
-    widgets,
-    usage,
-    contextPercent,
-    errorMessage,
-  } = liveStatus;
+  const reducedMotion = useReducedMotion();
+  const smoothSpring = resolveSpring(SPRING_SMOOTH, reducedMotion);
+  const snappySpring = resolveSpring(SPRING_SNAPPY, reducedMotion);
 
-  const isActive =
-    phase === "thinking" ||
-    phase === "streaming" ||
-    phase === "tool" ||
-    phase === "compacting" ||
-    phase === "retrying";
-
+  const isActive = isRunningPhase(liveStatus.phase);
   const [now, setNow] = useState<number>(() => Date.now());
 
   useEffect(() => {
-    if (!isActive || startedAt === undefined) return;
+    if (!isActive || liveStatus.startedAt === undefined) return;
     setNow(Date.now());
     const id = window.setInterval(() => setNow(Date.now()), 200);
     return () => window.clearInterval(id);
-  }, [isActive, startedAt]);
+  }, [isActive, liveStatus.startedAt]);
 
-  const hasQueue = queuedSteers.length > 0 || queuedFollowUps.length > 0;
-  const hasTelemetry =
-    phase !== "idle" ||
-    hasQueue ||
-    statusPills.length > 0 ||
-    widgets.length > 0 ||
-    usage !== undefined;
-
-  if (!hasTelemetry) {
+  if (!shouldRenderTurnStatusBar(liveStatus)) {
     return null;
   }
 
-  const descriptor = phaseDescriptor(
-    phase,
-    activeToolName,
-    activeToolTarget,
-    retryAttempt,
-    retryMax,
-  );
-
+  const { queuedSteers, queuedFollowUps, widgets, phase, startedAt, retryReason } = liveStatus;
+  const hasQueue = queuedSteers.length > 0 || queuedFollowUps.length > 0;
   const elapsedMs =
     isActive && startedAt !== undefined ? Math.max(0, now - startedAt) : undefined;
+  const phaseLabel = phase !== "idle" ? describeActivePhase(liveStatus) : "";
 
   return (
-    <div className={`pi-status-bar-shell${className ? ` ${className}` : ""}`}>
+    <motion.div
+      className={`pi-status-bar-shell${className ? ` ${className}` : ""}`}
+      initial={reducedMotion ? false : { opacity: 0, y: 6 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={reducedMotion ? undefined : { opacity: 0, y: 4 }}
+      transition={smoothSpring}
+    >
       {/* Pi Extension Widgets (setWidget) */}
       {widgets.length > 0 ? (
         <div className="pi-widget-stack" aria-label="Extension widgets">
@@ -123,125 +129,120 @@ export const TurnStatusBar = memo(function TurnStatusBar({
         </div>
       ) : null}
 
-      {/* Queued Steer / Follow-Up Chips */}
+      {/* Queued Steer / Follow-Up Pills */}
       {hasQueue ? (
         <div className="pi-queue-strip" aria-label="Queued messages">
           <div className="pi-queue-chips">
-            {queuedSteers.map((msg, idx) => (
-              <div key={`steer-${idx}`} className="pi-queue-chip pi-anim-queue-item" data-tone="steer">
-                <span className="pi-micro-badge" data-tone="steer">
-                  STEER
-                </span>
-                <span className="pi-queue-chip-text" title={msg}>
-                  {msg}
-                </span>
-              </div>
-            ))}
-            {queuedFollowUps.map((msg, idx) => (
-              <div key={`follow-${idx}`} className="pi-queue-chip pi-anim-queue-item" data-tone="queue">
-                <span className="pi-micro-badge" data-tone="queue">
-                  FOLLOW-UP
-                </span>
-                <span className="pi-queue-chip-text" title={msg}>
-                  {msg}
-                </span>
-              </div>
-            ))}
+            <AnimatePresence mode="popLayout" initial={false}>
+              {queuedSteers.map((msg, idx) => (
+                <motion.div
+                  key={`steer-${idx}-${msg.slice(0, 24)}`}
+                  layout={!reducedMotion}
+                  initial={reducedMotion ? false : { opacity: 0, scale: 0.96, y: 4 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={reducedMotion ? undefined : { opacity: 0, scale: 0.95, y: -4 }}
+                  transition={snappySpring}
+                  className="pi-queue-chip"
+                  data-kind="steer"
+                >
+                  <span className="pi-queue-tag">Steer</span>
+                  <span className="pi-queue-chip-text" title={msg}>
+                    {msg}
+                  </span>
+                </motion.div>
+              ))}
+              {queuedFollowUps.map((msg, idx) => (
+                <motion.div
+                  key={`follow-${idx}-${msg.slice(0, 24)}`}
+                  layout={!reducedMotion}
+                  initial={reducedMotion ? false : { opacity: 0, scale: 0.96, y: 4 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={reducedMotion ? undefined : { opacity: 0, scale: 0.95, y: -4 }}
+                  transition={snappySpring}
+                  className="pi-queue-chip"
+                  data-kind="follow_up"
+                >
+                  <span className="pi-queue-tag">Queued</span>
+                  <span className="pi-queue-chip-text" title={msg}>
+                    {msg}
+                  </span>
+                </motion.div>
+              ))}
+            </AnimatePresence>
           </div>
           {onClearQueue ? (
-            <button
+            <motion.button
               type="button"
-              className="pi-status-clear-btn pi-interactive"
+              className="pi-status-clear-btn"
+              whileTap={reducedMotion ? undefined : TACTILE_TAP}
               onClick={onClearQueue}
               title="Clear queued messages"
+              aria-label="Clear queued messages"
             >
-              <CloseIcon size={11} />
-              <span>Clear</span>
-            </button>
+              <X size={12} strokeWidth={1.7} />
+            </motion.button>
           ) : null}
         </div>
       ) : null}
 
-      {/* Main Instrument Telemetry Bar */}
-      <div className="pi-status-bar" data-tone={descriptor.tone} role="status" aria-live="polite">
-        <div className="pi-status-bar-left">
-          <span className="pi-status-phase" data-tone={descriptor.tone}>
-            {phase === "compacting" ? (
-              <span className="pi-compact-bar pi-status-compact-pill" aria-hidden="true" />
-            ) : (
-              <span
-                className="pi-beacon"
-                data-pulse={descriptor.pulsing ? "true" : "false"}
-                aria-hidden="true"
+      {/* Whisper-quiet Active Status Row */}
+      {phase !== "idle" ? (
+        <div
+          className="pi-status-bar"
+          data-phase={phase}
+          role="status"
+          aria-live="polite"
+        >
+          <div className="pi-status-bar-left">
+            {isActive ? (
+              <ProgressRing
+                progress={0}
+                indeterminate
+                size={13}
+                strokeWidth={1.75}
+                tone={phase === "retrying" ? "warning" : "neutral"}
+                ariaLabel={phaseLabel}
               />
+            ) : phase === "error" ? (
+              <AlertCircle size={13} strokeWidth={1.75} className="pi-status-icon-error" />
+            ) : (
+              <span className="pi-status-dot" aria-hidden="true" />
             )}
-            <span className="pi-status-phase-label">{descriptor.label}</span>
-          </span>
 
-          {elapsedMs !== undefined ? (
-            <span className="pi-status-metric pi-tabular">{formatDurationMs(elapsedMs)}</span>
-          ) : null}
+            <ShimmerText active={isActive} className="pi-status-phase-label">
+              {phaseLabel}
+            </ShimmerText>
 
-          {phase === "retrying" && retryReason ? (
-            <span className="pi-status-reason" title={retryReason}>
-              {retryReason}
-            </span>
-          ) : null}
+            {phase === "retrying" && retryReason ? (
+              <span className="pi-status-reason" title={retryReason}>
+                {retryReason}
+              </span>
+            ) : null}
+          </div>
 
-          {phase === "error" && errorMessage ? (
-            <span className="pi-status-reason" data-tone="del" title={errorMessage}>
-              {errorMessage}
-            </span>
-          ) : null}
+          <div className="pi-status-bar-right pi-tabular">
+            {elapsedMs !== undefined ? (
+              <OdometerNumber
+                value={formatDurationMs(elapsedMs)}
+                className="pi-status-metric"
+              />
+            ) : null}
 
-          {/* Pi Extension Status Pills (setStatus) */}
-          {statusPills.length > 0 ? (
-            <div className="pi-status-pills">
-              {statusPills.map((pill) => (
-                <span key={pill.key} className="pi-ext-status-pill" title={`${pill.key}: ${pill.text}`}>
-                  <span className="pi-ext-status-key">{pill.key}</span>
-                  <span className="pi-ext-status-val">{pill.text}</span>
-                </span>
-              ))}
-            </div>
-          ) : null}
+            {isActive && onAbort ? (
+              <motion.button
+                type="button"
+                className="pi-status-abort-btn"
+                whileTap={reducedMotion ? undefined : TACTILE_TAP}
+                onClick={onAbort}
+                title="Stop active run"
+              >
+                <Square size={9} strokeWidth={1.8} fill="currentColor" />
+                <span>Stop</span>
+              </motion.button>
+            ) : null}
+          </div>
         </div>
-
-        <div className="pi-status-bar-right pi-tabular">
-          {usage ? (
-            <span
-              className="pi-status-usage"
-              title={`Input: ${usage.input.toLocaleString()} · Output: ${usage.output.toLocaleString()} · Cache read: ${usage.cacheRead.toLocaleString()}`}
-            >
-              {formatTokenCount(usage.totalTokens)} tok
-              {usage.cost.total > 0 ? ` · ${formatCostUsd(usage.cost.total)}` : ""}
-            </span>
-          ) : null}
-
-          {typeof contextPercent === "number" ? (
-            <span
-              className="pi-status-ctx"
-              data-level={
-                contextPercent >= 90 ? "high" : contextPercent >= 75 ? "warn" : "normal"
-              }
-            >
-              ctx {Math.round(contextPercent)}%
-            </span>
-          ) : null}
-
-          {isActive && onAbort ? (
-            <button
-              type="button"
-              className="pi-status-abort-btn pi-interactive"
-              onClick={onAbort}
-              title="Abort active run"
-            >
-              <StopIcon size={10} />
-              <span>Stop</span>
-            </button>
-          ) : null}
-        </div>
-      </div>
-    </div>
+      ) : null}
+    </motion.div>
   );
 });
