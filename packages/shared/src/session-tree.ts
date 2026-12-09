@@ -240,6 +240,12 @@ export interface SessionSummary {
   };
   isLive: boolean;
   liveStatus?: LiveSessionStatus;
+  /** Smart sanitized display title derived from custom name, session_info, or cleaned first prompt. */
+  cleanTitle?: string;
+  /** Whether the session is pinned in desktop sidebar metadata. */
+  pinned?: boolean;
+  /** Whether the session is archived in desktop sidebar metadata. */
+  archived?: boolean;
 }
 
 export interface ProjectSummary {
@@ -259,6 +265,12 @@ export interface ProjectSummary {
   /** ISO 8601 timestamp of the most recently active session in this project. */
   lastActivityAt?: string;
   sessions?: SessionSummary[];
+  /** Whether the project is pinned in desktop sidebar metadata. */
+  pinned?: boolean;
+  /** Whether the project is hidden in desktop sidebar metadata. */
+  hidden?: boolean;
+  /** Whether the project was explicitly added by the user via `projects.add`. */
+  customAdded?: boolean;
 }
 
 // ============================================================================

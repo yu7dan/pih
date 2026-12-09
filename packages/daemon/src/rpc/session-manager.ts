@@ -201,6 +201,28 @@ export class PiSessionManager {
     return { closed: true };
   }
 
+  hasLiveBySessionPath(sessionPath: string): boolean {
+    const normalized = normalizePathSafe(sessionPath);
+    return this.findActiveBySessionPath(normalized) !== undefined;
+  }
+
+  async closeBySessionPath(sessionPath: string, force = false): Promise<boolean> {
+    const normalized = normalizePathSafe(sessionPath);
+    const matchingIds: string[] = [];
+    for (const [id, managed] of this.sessions.entries()) {
+      if (!managed.process.isRunning) continue;
+      const currentPath = managed.process.currentSessionPath;
+      if (currentPath && normalizePathSafe(currentPath) === normalized) {
+        matchingIds.push(id);
+      }
+    }
+    if (matchingIds.length === 0) return false;
+    for (const id of matchingIds) {
+      await this.close(id, force).catch(() => {});
+    }
+    return true;
+  }
+
   async sendCommand(
     sessionId: string,
     command: RpcCommandPayload,

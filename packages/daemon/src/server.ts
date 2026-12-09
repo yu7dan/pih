@@ -19,10 +19,19 @@ import {
   type DaemonToClientMessage,
 } from "@pi-desktop/shared";
 import { isDaemonError } from "./errors.js";
+import { DaemonLogBuffer } from "./logs/log-buffer.js";
+import { DesktopStore } from "./meta/desktop-store.js";
+import { inspectPiResources } from "./resources/pi-resources.js";
 import { detectPiVersion, resolvePiBinary } from "./rpc/pi-binary.js";
 import { PiSessionManager } from "./rpc/session-manager.js";
 import { SessionIndexer } from "./sessions/indexer.js";
+import { SessionOperations } from "./sessions/session-ops.js";
 import { TimelineTracker } from "./timeline/tracker.js";
+import {
+  getWorkspaceGitBranches,
+  listWorkspaceFiles,
+  readWorkspaceFile,
+} from "./workspace/workspace-ops.js";
 
 export interface DaemonServerOptions {
   host?: string;
@@ -98,6 +107,8 @@ export function createDaemonServer(options: DaemonServerOptions = {}): DaemonSer
 
   let clientSeq = 0;
   const clients = new Map<string, WebSocket>();
+  const logBuffer = new DaemonLogBuffer();
+  const desktopStore = new DesktopStore(agentDir);
 
   const broadcast = (message: DaemonToClientMessage): void => {
     for (const client of clients.values()) {
@@ -141,6 +152,14 @@ export function createDaemonServer(options: DaemonServerOptions = {}): DaemonSer
     },
     {
       onLifecycle: (session, reason, targetClientId) => {
+        if (reason === "started" || reason === "closed" || reason === "exited" || reason === "error") {
+          const level = reason === "error" ? "error" : "info";
+          logBuffer.log(
+            level,
+            "rpc",
+            `Session ${session.sessionId} ${reason} (cwd=${session.cwd}, status=${session.status}${session.lastError ? `, err=${session.lastError}` : ""})`,
+          );
+        }
         const event = createDaemonEvent("session.lifecycle", { session, reason });
         if (targetClientId) {
           sendToClient(targetClientId, event);
@@ -167,12 +186,21 @@ export function createDaemonServer(options: DaemonServerOptions = {}): DaemonSer
         }
       },
       onStderr: (sessionId, chunk, subscriberIds) => {
+        const lines = chunk.split(/\r?\n/).filter((l) => l.trim().length > 0);
+        for (const line of lines) {
+          logBuffer.warn(`pi:${sessionId}`, line);
+        }
         sendToSubscribers(subscriberIds, createDaemonEvent("pi.stderr", { sessionId, chunk }));
       },
       onTreeUpdated: (info, subscriberIds) => {
         sendToSubscribers(subscriberIds, createDaemonEvent("session.tree_updated", info));
       },
       onProcessExit: (info, subscriberIds) => {
+        logBuffer.log(
+          info.unexpected ? "error" : "info",
+          "rpc",
+          `Pi process exited for ${info.sessionId} (code=${String(info.exitCode)}, signal=${String(info.signal)}, unexpected=${String(info.unexpected)})`,
+        );
         sendToSubscribers(subscriberIds, createDaemonEvent("pi.process_exit", info));
       },
       onSessionAttached: (sessionId, cwd) => {
@@ -183,12 +211,24 @@ export function createDaemonServer(options: DaemonServerOptions = {}): DaemonSer
 
   const sessionIndexer = new SessionIndexer({
     sessionsDir,
+    desktopStore,
     getLiveSessions: () => sessionManager.listLive(),
     onProjectsUpdated: (reason) => {
       broadcast(createDaemonEvent("projects.updated", { reason }));
     },
     onSessionFileUpdated: (info) => {
       broadcast(createDaemonEvent("session.tree_updated", info));
+    },
+  });
+
+  const sessionOps = new SessionOperations({
+    sessionsDir,
+    desktopStore,
+    isSessionPathLive: (sessionPath) => sessionManager.hasLiveBySessionPath(sessionPath),
+    closeLiveBySessionPath: (sessionPath) => sessionManager.closeBySessionPath(sessionPath),
+    invalidateSessionCache: (sessionPath) => sessionIndexer.invalidateCache(sessionPath),
+    notifyProjectsUpdated: (reason) => {
+      broadcast(createDaemonEvent("projects.updated", { reason }));
     },
   });
 
@@ -306,9 +346,101 @@ export function createDaemonServer(options: DaemonServerOptions = {}): DaemonSer
           const result = await timelineTracker.checkout(request.params);
           return createDaemonSuccessResponse(request.requestId, "git.checkout", result);
         }
+
+        case "sessions.rename": {
+          const result = await sessionOps.renameSession(request.params);
+          logBuffer.info("sessions", `Renamed session ${result.sessionPath} -> "${result.name}"`);
+          return createDaemonSuccessResponse(request.requestId, "sessions.rename", result);
+        }
+
+        case "sessions.delete": {
+          const result = await sessionOps.deleteSessions(request.params);
+          logBuffer.info(
+            "sessions",
+            `Moved ${result.count} session(s) to trash (${result.trashToken})`,
+          );
+          return createDaemonSuccessResponse(request.requestId, "sessions.delete", result);
+        }
+
+        case "sessions.restore": {
+          const result = await sessionOps.restoreSessions(request.params);
+          logBuffer.info(
+            "sessions",
+            `Restored ${result.count} session(s) from trash (${request.params.trashToken})`,
+          );
+          return createDaemonSuccessResponse(request.requestId, "sessions.restore", result);
+        }
+
+        case "sessions.update_meta": {
+          const result = await sessionOps.updateSessionMeta(request.params);
+          return createDaemonSuccessResponse(request.requestId, "sessions.update_meta", result);
+        }
+
+        case "sessions.export_markdown": {
+          const result = await sessionOps.exportMarkdown(request.params);
+          return createDaemonSuccessResponse(
+            request.requestId,
+            "sessions.export_markdown",
+            result,
+          );
+        }
+
+        case "projects.add": {
+          const result = await sessionIndexer.addProject(request.params);
+          logBuffer.info("projects", `Added project workspace ${result.project.cwd}`);
+          return createDaemonSuccessResponse(request.requestId, "projects.add", result);
+        }
+
+        case "projects.remove": {
+          const result = await sessionIndexer.removeProject(request.params);
+          logBuffer.info("projects", `Removed project workspace ${result.cwd} (removed=${result.removed})`);
+          return createDaemonSuccessResponse(request.requestId, "projects.remove", result);
+        }
+
+        case "projects.update_meta": {
+          const result = await sessionIndexer.updateProjectMeta(request.params);
+          return createDaemonSuccessResponse(request.requestId, "projects.update_meta", result);
+        }
+
+        case "workspace.list_files": {
+          const result = await listWorkspaceFiles(request.params);
+          return createDaemonSuccessResponse(request.requestId, "workspace.list_files", result);
+        }
+
+        case "workspace.read_file": {
+          const result = await readWorkspaceFile(request.params);
+          return createDaemonSuccessResponse(request.requestId, "workspace.read_file", result);
+        }
+
+        case "workspace.git_branches": {
+          const result = await getWorkspaceGitBranches(request.params);
+          return createDaemonSuccessResponse(request.requestId, "workspace.git_branches", result);
+        }
+
+        case "settings.get": {
+          const result = await desktopStore.getSettings();
+          return createDaemonSuccessResponse(request.requestId, "settings.get", result);
+        }
+
+        case "settings.update": {
+          const settings = await desktopStore.updateSettings(request.params.patch);
+          broadcast(createDaemonEvent("settings.updated", { settings }));
+          return createDaemonSuccessResponse(request.requestId, "settings.update", { settings });
+        }
+
+        case "pi.resources": {
+          const result = await inspectPiResources(agentDir, request.params.cwd);
+          return createDaemonSuccessResponse(request.requestId, "pi.resources", result);
+        }
+
+        case "daemon.logs": {
+          const entries = logBuffer.getEntries(request.params.limit);
+          return createDaemonSuccessResponse(request.requestId, "daemon.logs", { entries });
+        }
       }
     } catch (err) {
       if (isDaemonError(err)) {
+        logBuffer.warn("rpc-method", `${request.method} failed (${err.code}): ${err.message}`);
         return createDaemonErrorResponse(
           request.requestId,
           request.method,
@@ -317,11 +449,13 @@ export function createDaemonServer(options: DaemonServerOptions = {}): DaemonSer
           err.details,
         );
       }
+      const message = err instanceof Error ? err.message : String(err);
+      logBuffer.error("rpc-method", `${request.method} internal error: ${message}`);
       return createDaemonErrorResponse(
         request.requestId,
         request.method,
         "INTERNAL_ERROR",
-        err instanceof Error ? err.message : String(err),
+        message,
       );
     }
   };
@@ -373,6 +507,7 @@ export function createDaemonServer(options: DaemonServerOptions = {}): DaemonSer
   wss.on("connection", (ws: WebSocket) => {
     const clientId = `client-${++clientSeq}`;
     clients.set(clientId, ws);
+    logBuffer.info("ws", `Client connected: ${clientId} (total=${clients.size})`);
 
     sendJson(ws, createDaemonEvent("daemon.ready", { info: getInfo() }));
 
@@ -400,6 +535,7 @@ export function createDaemonServer(options: DaemonServerOptions = {}): DaemonSer
     ws.on("close", () => {
       clients.delete(clientId);
       sessionManager.removeClient(clientId);
+      logBuffer.info("ws", `Client disconnected: ${clientId} (total=${clients.size})`);
     });
   });
 
@@ -417,6 +553,7 @@ export function createDaemonServer(options: DaemonServerOptions = {}): DaemonSer
     return new Promise((resolvePromise, rejectPromise) => {
       const onError = (err: Error) => {
         server.off("listening", onListening);
+        logBuffer.error("daemon", `Server failed to start: ${err.message}`);
         rejectPromise(err);
       };
       const onListening = () => {
@@ -425,6 +562,10 @@ export function createDaemonServer(options: DaemonServerOptions = {}): DaemonSer
         if (addr && typeof addr === "object") {
           boundPort = addr.port;
         }
+        logBuffer.info(
+          "daemon",
+          `Daemon started on http://${host}:${boundPort} (agentDir=${agentDir})`,
+        );
         resolvePromise({ host, port: boundPort });
       };
 
@@ -435,6 +576,7 @@ export function createDaemonServer(options: DaemonServerOptions = {}): DaemonSer
   };
 
   const stop = async (): Promise<void> => {
+    logBuffer.info("daemon", "Daemon stopping...");
     sessionIndexer.stopWatching();
     await sessionManager.closeAll();
 

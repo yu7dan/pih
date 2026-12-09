@@ -16,6 +16,8 @@ import {
   type UserContentBlock,
 } from "@pi-desktop/shared";
 import { DaemonError } from "../errors.js";
+import type { DesktopStore } from "../meta/desktop-store.js";
+import { TRASH_DIR_NAME, cleanSessionTitle } from "./session-ops.js";
 import { buildSessionTree, parseSessionJsonl } from "./tree-builder.js";
 
 const execFileAsync = promisify(execFile);
@@ -23,6 +25,7 @@ const FIRST_USER_MSG_MAX_LEN = 200;
 
 export interface SessionIndexerOptions {
   sessionsDir: string;
+  desktopStore?: DesktopStore;
   getLiveSessions?: () => LiveSessionDescriptor[];
   onProjectsUpdated?: (
     reason: "session_created" | "session_modified" | "session_deleted" | "rescan",
@@ -74,8 +77,13 @@ function normalizeCwd(cwd: string): string {
   return resolve(cwd);
 }
 
+function isIgnoredSessionDir(name: string): boolean {
+  return name === TRASH_DIR_NAME || name.startsWith(".");
+}
+
 export class SessionIndexer {
   private readonly sessionsDir: string;
+  private readonly desktopStore?: DesktopStore;
   private readonly getLiveSessions: () => LiveSessionDescriptor[];
   private readonly onProjectsUpdated?: SessionIndexerOptions["onProjectsUpdated"];
   private readonly onSessionFileUpdated?: SessionIndexerOptions["onSessionFileUpdated"];
@@ -91,9 +99,130 @@ export class SessionIndexer {
 
   constructor(options: SessionIndexerOptions) {
     this.sessionsDir = resolve(options.sessionsDir);
+    this.desktopStore = options.desktopStore;
     this.getLiveSessions = options.getLiveSessions ?? (() => []);
     this.onProjectsUpdated = options.onProjectsUpdated;
     this.onSessionFileUpdated = options.onSessionFileUpdated;
+  }
+
+  invalidateCache(sessionPath?: string): void {
+    if (sessionPath) {
+      this.scanCache.delete(resolve(sessionPath));
+    } else {
+      this.scanCache.clear();
+    }
+  }
+
+  invalidateProjectCache(cwd?: string): void {
+    if (cwd) {
+      this.projectMetaCache.delete(resolve(cwd));
+    } else {
+      this.projectMetaCache.clear();
+    }
+  }
+
+  async addProject(
+    params: DaemonMethodMap["projects.add"]["params"],
+  ): Promise<DaemonMethodMap["projects.add"]["result"]> {
+    if (typeof params.cwd !== "string" || params.cwd.trim().length === 0 || params.cwd.includes("\0")) {
+      throw new DaemonError("INVALID_PARAMS", "projects.add requires a non-empty 'cwd' string");
+    }
+    const resolvedCwd = normalizeCwd(params.cwd);
+    try {
+      const s = await stat(resolvedCwd);
+      if (!s.isDirectory()) {
+        throw new DaemonError("FS_ERROR", `Project path is not a directory: '${resolvedCwd}'`);
+      }
+    } catch (err) {
+      if (err instanceof DaemonError) throw err;
+      throw new DaemonError("FS_ERROR", `Project directory not found: '${resolvedCwd}'`);
+    }
+
+    if (this.desktopStore) {
+      await this.desktopStore.addProject(resolvedCwd);
+    }
+    this.invalidateProjectCache(resolvedCwd);
+
+    const { projects } = await this.listProjects({ includeSessions: true });
+    const encoded = encodePiSessionDirName(resolvedCwd);
+    const matched = projects.find(
+      (p) => normalizeCwd(p.cwd) === resolvedCwd || p.encodedSessionDir === encoded,
+    );
+
+    let project: ProjectSummary;
+    if (matched) {
+      project = matched;
+    } else {
+      const probe = await this.probeProjectMeta(resolvedCwd);
+      project = {
+        id: encoded,
+        cwd: resolvedCwd,
+        name: basename(resolvedCwd) || resolvedCwd,
+        encodedSessionDir: encoded,
+        sessionDirPath: join(this.sessionsDir, encoded),
+        exists: probe.exists,
+        isGitRepo: probe.isGitRepo,
+        sessionCount: 0,
+        liveSessionCount: 0,
+        pinned: false,
+        hidden: false,
+        customAdded: true,
+        sessions: [],
+      };
+      if (probe.gitBranch !== undefined) {
+        project.gitBranch = probe.gitBranch;
+      }
+    }
+
+    this.onProjectsUpdated?.("rescan");
+    return { project };
+  }
+
+  async removeProject(
+    params: DaemonMethodMap["projects.remove"]["params"],
+  ): Promise<DaemonMethodMap["projects.remove"]["result"]> {
+    if (typeof params.cwd !== "string" || params.cwd.trim().length === 0) {
+      throw new DaemonError("INVALID_PARAMS", "projects.remove requires a non-empty 'cwd' string");
+    }
+    const resolvedCwd = normalizeCwd(params.cwd);
+    const removed = this.desktopStore ? await this.desktopStore.removeProject(resolvedCwd) : false;
+    this.invalidateProjectCache(resolvedCwd);
+    if (removed) {
+      this.onProjectsUpdated?.("rescan");
+    }
+    return { cwd: resolvedCwd, removed };
+  }
+
+  async updateProjectMeta(
+    params: DaemonMethodMap["projects.update_meta"]["params"],
+  ): Promise<DaemonMethodMap["projects.update_meta"]["result"]> {
+    if (typeof params.cwd !== "string" || params.cwd.trim().length === 0) {
+      throw new DaemonError(
+        "INVALID_PARAMS",
+        "projects.update_meta requires a non-empty 'cwd' string",
+      );
+    }
+    if (params.pinned !== undefined && typeof params.pinned !== "boolean") {
+      throw new DaemonError("INVALID_PARAMS", "pinned must be a boolean");
+    }
+    if (params.hidden !== undefined && typeof params.hidden !== "boolean") {
+      throw new DaemonError("INVALID_PARAMS", "hidden must be a boolean");
+    }
+
+    const resolvedCwd = normalizeCwd(params.cwd);
+    const updated = this.desktopStore
+      ? await this.desktopStore.updateProjectMeta(resolvedCwd, {
+          pinned: params.pinned,
+          hidden: params.hidden,
+        })
+      : {
+          cwd: resolvedCwd,
+          pinned: Boolean(params.pinned),
+          hidden: Boolean(params.hidden),
+        };
+
+    this.onProjectsUpdated?.("rescan");
+    return updated;
   }
 
   /**
@@ -105,6 +234,7 @@ export class SessionIndexer {
   ): Promise<DaemonMethodMap["projects.list"]["result"]> {
     const allSessions = await this.scanAllSessions();
     const liveSessions = this.getLiveSessions();
+    const desktopMeta = this.desktopStore ? await this.desktopStore.getMeta() : null;
 
     // Group sessions by encodedProjectDir (canonical key) and track cwd.
     const groups = new Map<
@@ -116,6 +246,7 @@ export class SessionIndexer {
         sessions: SessionSummary[];
         liveCount: number;
         lastActivityAt?: string;
+        customAdded?: boolean;
       }
     >();
 
@@ -123,7 +254,7 @@ export class SessionIndexer {
     if (params.includeEmpty) {
       const dirEntries = await this.safeReadDir(this.sessionsDir);
       for (const entry of dirEntries) {
-        if (!entry.isDirectory()) continue;
+        if (!entry.isDirectory() || isIgnoredSessionDir(entry.name)) continue;
         if (!groups.has(entry.name)) {
           groups.set(entry.name, {
             encodedSessionDir: entry.name,
@@ -132,6 +263,30 @@ export class SessionIndexer {
             sessions: [],
             liveCount: 0,
           });
+        }
+      }
+    }
+
+    // Include custom-added projects from desktop metadata even if they have no sessions yet.
+    if (desktopMeta) {
+      for (const rec of Object.values(desktopMeta.projects)) {
+        if (!rec.customAdded) continue;
+        const encoded = encodePiSessionDirName(rec.cwd);
+        const existing = groups.get(encoded);
+        if (!existing) {
+          groups.set(encoded, {
+            encodedSessionDir: encoded,
+            cwd: rec.cwd,
+            sessionDirPath: join(this.sessionsDir, encoded),
+            sessions: [],
+            liveCount: 0,
+            customAdded: true,
+          });
+        } else {
+          existing.customAdded = true;
+          if (existing.cwd === existing.encodedSessionDir) {
+            existing.cwd = rec.cwd;
+          }
         }
       }
     }
@@ -180,12 +335,18 @@ export class SessionIndexer {
     const projects: ProjectSummary[] = [];
 
     for (const group of groups.values()) {
-      if (!params.includeEmpty && group.sessions.length === 0 && group.liveCount === 0) {
+      if (
+        !params.includeEmpty &&
+        !group.customAdded &&
+        group.sessions.length === 0 &&
+        group.liveCount === 0
+      ) {
         continue;
       }
 
       group.sessions.sort((a, b) => b.modifiedAt.localeCompare(a.modifiedAt));
       const meta = await this.probeProjectMeta(group.cwd);
+      const projectMetaRec = desktopMeta?.projects[normalizeCwd(group.cwd)];
 
       const summary: ProjectSummary = {
         id: group.encodedSessionDir,
@@ -197,6 +358,9 @@ export class SessionIndexer {
         isGitRepo: meta.isGitRepo,
         sessionCount: group.sessions.length,
         liveSessionCount: group.liveCount,
+        pinned: Boolean(projectMetaRec?.pinned),
+        hidden: Boolean(projectMetaRec?.hidden),
+        customAdded: Boolean(projectMetaRec?.customAdded ?? group.customAdded),
       };
       if (meta.gitBranch !== undefined) {
         summary.gitBranch = meta.gitBranch;
@@ -211,6 +375,8 @@ export class SessionIndexer {
     }
 
     projects.sort((a, b) => {
+      const pinCmp = (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0);
+      if (pinCmp !== 0) return pinCmp;
       const timeCmp = (b.lastActivityAt ?? "").localeCompare(a.lastActivityAt ?? "");
       if (timeCmp !== 0) return timeCmp;
       return a.name.localeCompare(b.name);
@@ -315,7 +481,15 @@ export class SessionIndexer {
           this.scheduleWatchFlush("__rescan__");
           return;
         }
-        const fullPath = resolve(this.sessionsDir, filename.toString());
+        const relStr = filename.toString();
+        if (
+          relStr === TRASH_DIR_NAME ||
+          relStr.startsWith(`${TRASH_DIR_NAME}/`) ||
+          relStr.startsWith(`${TRASH_DIR_NAME}\\`)
+        ) {
+          return;
+        }
+        const fullPath = resolve(this.sessionsDir, relStr);
         if (fullPath.endsWith(".jsonl")) {
           this.scheduleWatchFlush(fullPath);
         } else {
@@ -424,7 +598,7 @@ export class SessionIndexer {
     const next = new Set<string>();
     const projectDirs = await this.safeReadDir(this.sessionsDir);
     for (const dirEntry of projectDirs) {
-      if (!dirEntry.isDirectory()) continue;
+      if (!dirEntry.isDirectory() || isIgnoredSessionDir(dirEntry.name)) continue;
       const dirPath = join(this.sessionsDir, dirEntry.name);
       const files = await this.safeReadDir(dirPath);
       for (const fileEntry of files) {
@@ -438,6 +612,7 @@ export class SessionIndexer {
 
   private async scanAllSessions(): Promise<SessionSummary[]> {
     const liveSessions = this.getLiveSessions();
+    const desktopMeta = this.desktopStore ? await this.desktopStore.getMeta() : null;
     const liveByPath = new Map<string, LiveSessionDescriptor>();
     const liveByPiId = new Map<string, LiveSessionDescriptor>();
 
@@ -455,7 +630,7 @@ export class SessionIndexer {
     const projectDirs = await this.safeReadDir(this.sessionsDir);
 
     for (const dirEntry of projectDirs) {
-      if (!dirEntry.isDirectory()) continue;
+      if (!dirEntry.isDirectory() || isIgnoredSessionDir(dirEntry.name)) continue;
       const encodedProjectDir = dirEntry.name;
       const dirPath = join(this.sessionsDir, encodedProjectDir);
       const files = await this.safeReadDir(dirPath);
@@ -469,15 +644,25 @@ export class SessionIndexer {
         if (!scanned) continue;
 
         const live = liveByPath.get(fullPath) ?? liveByPiId.get(scanned.summary.sessionId);
+        const sessionMeta = desktopMeta?.sessions[fullPath];
         const summary: SessionSummary = {
           ...scanned.summary,
           isLive: live !== undefined,
+          pinned: Boolean(sessionMeta?.pinned),
+          archived: Boolean(sessionMeta?.archived),
         };
         if (live) {
           summary.liveStatus = live.status;
           if (live.sessionName && !summary.name) {
             summary.name = live.sessionName;
           }
+        }
+        if (sessionMeta?.customTitle) {
+          summary.name = sessionMeta.customTitle;
+        }
+        const computedCleanTitle = cleanSessionTitle(summary.firstUserMessage, summary.name);
+        if (computedCleanTitle.length > 0) {
+          summary.cleanTitle = computedCleanTitle;
         }
         results.push(summary);
       }

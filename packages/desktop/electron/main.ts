@@ -9,25 +9,33 @@ import {
   type BrowserWindowConstructorOptions,
   type MenuItemConstructorOptions,
 } from "electron";
-import { dirname, join } from "node:path";
+import { execFile } from "node:child_process";
+import { stat, writeFile } from "node:fs/promises";
+import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
 import {
   DAEMON_HEALTH_PATH,
   DAEMON_WS_PATH,
   DEFAULT_DAEMON_HOST,
   DEFAULT_DAEMON_PORT,
+  type DesktopEditor,
 } from "@pi-desktop/shared";
 import { DaemonSupervisor } from "./daemon-supervisor.js";
 
+const execFileAsync = promisify(execFile);
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const isMac = process.platform === "darwin";
 
 export type DesktopTheme = "dark" | "light";
+export type DesktopThemeInput = DesktopTheme | "system";
 
 export type DesktopShortcutAction =
   | "command-palette"
   | "new-session"
   | "toggle-sidebar"
+  | "toggle-inspector"
+  | "open-settings"
   | "abort-stream"
   | "toggle-theme";
 
@@ -39,8 +47,35 @@ export interface DaemonConnectionConfig {
   wsUrl: string;
 }
 
-const SURFACE_0_DARK = "#111110";
-const SURFACE_0_LIGHT = "#EDEAE3";
+export interface DaemonRestartResult extends DaemonConnectionConfig {
+  healthy: boolean;
+  managedByUs: boolean;
+  pid?: number;
+  error?: string;
+}
+
+export interface OpenInEditorResult {
+  ok: boolean;
+  error?: string;
+}
+
+export interface ExportMarkdownResult {
+  saved: boolean;
+  filePath?: string;
+  canceled?: boolean;
+  error?: string;
+}
+
+const VALID_EDITORS: ReadonlySet<DesktopEditor> = new Set([
+  "cursor",
+  "vscode",
+  "zed",
+  "finder",
+  "terminal",
+]);
+
+const SURFACE_0_DARK = "#0a0a0a";
+const SURFACE_0_LIGHT = "#f5f5f5";
 
 let currentTheme: DesktopTheme = nativeTheme.shouldUseDarkColors ? "dark" : "light";
 let mainWindow: BrowserWindow | null = null;
@@ -89,6 +124,12 @@ function buildApplicationMenu(): Menu {
       submenu: [
         { role: "about" },
         { type: "separator" },
+        {
+          label: "Settings…",
+          accelerator: "CmdOrCtrl+,",
+          click: () => dispatchShortcut("open-settings"),
+        },
+        { type: "separator" },
         { role: "services" },
         { type: "separator" },
         { role: "hide" },
@@ -114,6 +155,16 @@ function buildApplicationMenu(): Menu {
           accelerator: "CmdOrCtrl+K",
           click: () => dispatchShortcut("command-palette"),
         },
+        ...(!isMac
+          ? [
+              { type: "separator" as const },
+              {
+                label: "Settings…",
+                accelerator: "CmdOrCtrl+,",
+                click: () => dispatchShortcut("open-settings"),
+              },
+            ]
+          : []),
         { type: "separator" },
         {
           label: "Abort Active Run",
@@ -140,9 +191,14 @@ function buildApplicationMenu(): Menu {
       label: "View",
       submenu: [
         {
-          label: "Toggle Folio Rail",
+          label: "Toggle Sidebar",
           accelerator: "CmdOrCtrl+B",
           click: () => dispatchShortcut("toggle-sidebar"),
+        },
+        {
+          label: "Toggle Inspector",
+          accelerator: "CmdOrCtrl+I",
+          click: () => dispatchShortcut("toggle-inspector"),
         },
         {
           label: "Toggle Dark / Light Theme",
@@ -238,9 +294,81 @@ function isAllowedExternalUrl(rawUrl: string): boolean {
   }
 }
 
+function isValidTargetPath(value: unknown): value is string {
+  return typeof value === "string" && value.trim().length > 0 && !value.includes("\0");
+}
+
+async function openTargetInEditor(
+  targetPath: string,
+  editor: DesktopEditor,
+): Promise<OpenInEditorResult> {
+  const resolvedPath = resolve(targetPath);
+
+  try {
+    if (editor === "finder") {
+      let isDir = false;
+      try {
+        const s = await stat(resolvedPath);
+        isDir = s.isDirectory();
+      } catch {
+        isDir = false;
+      }
+      if (isDir) {
+        const errMsg = await shell.openPath(resolvedPath);
+        return errMsg ? { ok: false, error: errMsg } : { ok: true };
+      }
+      shell.showItemInFolder(resolvedPath);
+      return { ok: true };
+    }
+
+    if (isMac) {
+      const appMap: Record<Exclude<DesktopEditor, "finder">, string> = {
+        cursor: "Cursor",
+        vscode: "Visual Studio Code",
+        zed: "Zed",
+        terminal: "Terminal",
+      };
+      await execFileAsync("open", ["-a", appMap[editor], resolvedPath], {
+        timeout: 8000,
+      });
+      return { ok: true };
+    }
+
+    const cliMap: Partial<Record<DesktopEditor, string>> = {
+      cursor: "cursor",
+      vscode: "code",
+      zed: "zed",
+    };
+    const cliBin = cliMap[editor];
+    if (cliBin) {
+      await execFileAsync(cliBin, [resolvedPath], { timeout: 8000, windowsHide: true });
+      return { ok: true };
+    }
+
+    const errMsg = await shell.openPath(resolvedPath);
+    return errMsg ? { ok: false, error: errMsg } : { ok: true };
+  } catch (err) {
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : String(err),
+    };
+  }
+}
+
 function registerIpcHandlers(): void {
   ipcMain.handle("daemon:get-config", () => daemonConfig);
   ipcMain.handle("daemon:ensure-running", () => daemonSupervisor.ensureRunning());
+  ipcMain.handle("daemon:restart", async (): Promise<DaemonRestartResult> => {
+    const status = await daemonSupervisor.restart();
+    const freshConfig = resolveDaemonConfig();
+    return {
+      ...freshConfig,
+      healthy: status.healthy,
+      managedByUs: status.managedByUs,
+      pid: status.pid,
+      error: status.error,
+    };
+  });
 
   ipcMain.handle("window:get-platform", () => ({
     platform: process.platform,
@@ -248,12 +376,14 @@ function registerIpcHandlers(): void {
   }));
 
   ipcMain.handle("window:set-theme", (_event, theme: unknown) => {
-    if (theme !== "dark" && theme !== "light") {
+    if (theme !== "dark" && theme !== "light" && theme !== "system") {
       return;
     }
-    currentTheme = theme;
     nativeTheme.themeSource = theme;
-    const bg = getWindowBackgroundColor(theme);
+    const effective: DesktopTheme =
+      theme === "system" ? (nativeTheme.shouldUseDarkColors ? "dark" : "light") : theme;
+    currentTheme = effective;
+    const bg = getWindowBackgroundColor(effective);
     for (const win of BrowserWindow.getAllWindows()) {
       if (!win.isDestroyed()) {
         win.setBackgroundColor(bg);
@@ -275,6 +405,58 @@ function registerIpcHandlers(): void {
       return null;
     }
     return result.filePaths[0] ?? null;
+  });
+
+  ipcMain.handle(
+    "dialog:export-markdown",
+    async (event, defaultFilename: unknown, content: unknown): Promise<ExportMarkdownResult> => {
+      if (typeof defaultFilename !== "string" || typeof content !== "string") {
+        return { saved: false, error: "Invalid export parameters" };
+      }
+      const win = BrowserWindow.fromWebContents(event.sender) ?? mainWindow;
+      const safeDefaultName = basename(defaultFilename.trim()) || "session.md";
+      const saveOptions: Electron.SaveDialogOptions = {
+        title: "Export Session as Markdown",
+        defaultPath: safeDefaultName.endsWith(".md") ? safeDefaultName : `${safeDefaultName}.md`,
+        filters: [{ name: "Markdown", extensions: ["md", "markdown"] }],
+      };
+      const result = win
+        ? await dialog.showSaveDialog(win, saveOptions)
+        : await dialog.showSaveDialog(saveOptions);
+      if (result.canceled || !result.filePath) {
+        return { saved: false, canceled: true };
+      }
+      try {
+        await writeFile(result.filePath, content, "utf8");
+        return { saved: true, filePath: result.filePath };
+      } catch (err) {
+        return {
+          saved: false,
+          error: err instanceof Error ? err.message : String(err),
+        };
+      }
+    },
+  );
+
+  ipcMain.handle(
+    "shell:open-in-editor",
+    async (_event, targetPath: unknown, editor: unknown): Promise<OpenInEditorResult> => {
+      if (!isValidTargetPath(targetPath)) {
+        return { ok: false, error: "Invalid target path" };
+      }
+      if (typeof editor !== "string" || !VALID_EDITORS.has(editor as DesktopEditor)) {
+        return { ok: false, error: `Unsupported editor: ${String(editor)}` };
+      }
+      return openTargetInEditor(targetPath, editor as DesktopEditor);
+    },
+  );
+
+  ipcMain.handle("shell:reveal-in-finder", (_event, targetPath: unknown): boolean => {
+    if (!isValidTargetPath(targetPath)) {
+      return false;
+    }
+    shell.showItemInFolder(resolve(targetPath));
+    return true;
   });
 
   ipcMain.handle("shell:open-external", async (_event, url: unknown) => {

@@ -7,8 +7,11 @@ import {
   createDaemonSuccessResponse,
   encodePiSessionDirName,
   isDaemonEvent,
+  isDaemonEventName,
+  isDaemonMethod,
   isDaemonRequest,
   isDaemonResponse,
+  type DaemonMethod,
   isFileEntry,
   isPiRpcEvent,
   isPiRpcStdoutRecord,
@@ -267,5 +270,57 @@ describe("Daemon protocol envelopes", () => {
       expect(unknownMethod.code).toBe("UNKNOWN_METHOD");
       expect(unknownMethod.requestId).toBe("r-2");
     }
+  });
+
+  it("validates all Phase 2 daemon methods and settings.updated event", () => {
+    const phase2Methods: DaemonMethod[] = [
+      "sessions.rename",
+      "sessions.delete",
+      "sessions.restore",
+      "sessions.update_meta",
+      "sessions.export_markdown",
+      "projects.add",
+      "projects.remove",
+      "projects.update_meta",
+      "workspace.list_files",
+      "workspace.read_file",
+      "workspace.git_branches",
+      "settings.get",
+      "settings.update",
+      "pi.resources",
+      "daemon.logs",
+    ];
+
+    for (const method of phase2Methods) {
+      expect(isDaemonMethod(method)).toBe(true);
+      const parsed = parseClientMessage(
+        JSON.stringify({
+          kind: "request",
+          version: DAEMON_PROTOCOL_VERSION,
+          requestId: `req-${method}`,
+          method,
+          params: {},
+        }),
+      );
+      expect(parsed.ok).toBe(true);
+    }
+
+    expect(isDaemonEventName("settings.updated")).toBe(true);
+    const settingsEv = createDaemonEvent("settings.updated", {
+      settings: {
+        theme: "light",
+        fontSize: 13,
+        codeFontSize: 12,
+        density: "comfortable",
+        reduceMotion: false,
+        defaultEditor: "cursor",
+        sidebarWidth: 264,
+        inspectorWidth: 340,
+        showArchivedSessions: false,
+      },
+    });
+    expect(isDaemonEvent(settingsEv)).toBe(true);
+    const parsedEv = parseDaemonMessage(JSON.stringify(settingsEv));
+    expect(parsedEv.ok).toBe(true);
   });
 });
