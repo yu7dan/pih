@@ -69,7 +69,12 @@ function readImageFile(file: File): Promise<AttachedImage | null> {
   });
 }
 
-export function Composer() {
+export interface ComposerProps {
+  /** Hide widgets/queue/status pills already rendered by ConversationStage's TurnStatusBar. */
+  hideStageTelemetry?: boolean;
+}
+
+export function Composer({ hideStageTelemetry = false }: ComposerProps = {}) {
   const {
     activeSession,
     connectionStatus,
@@ -379,7 +384,7 @@ export function Composer() {
     <div className="pi-composer-dock">
       <div className="pi-composer-column">
         {/* Extension Widgets Above Editor */}
-        {aboveWidgets.length > 0 ? (
+        {!hideStageTelemetry && aboveWidgets.length > 0 ? (
           <div className="pi-widget-stack">
             {aboveWidgets.map((w) => (
               <div key={w.key} className="pi-widget-strip pi-mono">
@@ -392,7 +397,7 @@ export function Composer() {
         ) : null}
 
         {/* Queued Steers / Follow-ups Banner */}
-        {totalQueued > 0 ? (
+        {!hideStageTelemetry && totalQueued > 0 ? (
           <div className="pi-queue-banner" aria-label="Queued messages">
             {queuedSteers.map((msg, idx) => (
               <div key={`steer-${idx}`} className="pi-queue-card pi-anim-queue-item" data-kind="steer">
@@ -645,9 +650,9 @@ export function Composer() {
         </div>
 
         {/* Status Pills & Below-Editor Widgets */}
-        {statusPills.length > 0 || belowWidgets.length > 0 ? (
+        {(!hideStageTelemetry && statusPills.length > 0) || belowWidgets.length > 0 ? (
           <div className="pi-composer-below-meta">
-            {statusPills.length > 0 ? (
+            {!hideStageTelemetry && statusPills.length > 0 ? (
               <div className="pi-status-pills-row">
                 {statusPills.map((pill) => (
                   <span key={pill.key} className="pi-ext-status-pill pi-mono">

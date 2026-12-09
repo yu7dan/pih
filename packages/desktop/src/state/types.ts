@@ -385,6 +385,7 @@ export interface PiDesktopContextValue {
   ) => Promise<PromptDisposition | null>;
   sendSteer: (message: string, images?: ImageContent[]) => Promise<QueuedInputDisposition | null>;
   sendFollowUp: (message: string, images?: ImageContent[]) => Promise<QueuedInputDisposition | null>;
+  clearQueue: () => Promise<RestoredQueueText>;
   abortRun: () => Promise<RestoredQueueText>;
   runBash: (command: string, excludeFromContext?: boolean) => Promise<void>;
   abortBash: () => Promise<void>;

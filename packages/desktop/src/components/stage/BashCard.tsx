@@ -92,7 +92,11 @@ export const BashCard = memo(function BashCard({
     return undefined;
   }, [durationMs, endedAt, isRunning, liveNow, startedAt]);
 
-  const parsedLines = useMemo(() => parseAnsiLines(output), [output]);
+  const normalizedOutput = useMemo(
+    () => (output.endsWith("\n") ? output.replace(/\r?\n$/, "") : output),
+    [output],
+  );
+  const parsedLines = useMemo(() => parseAnsiLines(normalizedOutput), [normalizedOutput]);
   const totalLines = parsedLines.length;
   const shouldFoldLongOutput = !isRunning && !showAllLines && totalLines > COLLAPSE_LINE_THRESHOLD;
 

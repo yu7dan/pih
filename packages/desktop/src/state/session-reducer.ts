@@ -872,6 +872,37 @@ function reducePiEvent(
       }
 
       if (msg.role === "bashExecution") {
+        // Deduplicate against optimistic BASH_STARTED / BASH_FINISHED items
+        const nextItems = [...state.items];
+        for (let i = nextItems.length - 1; i >= 0; i -= 1) {
+          const existing = nextItems[i];
+          if (
+            existing?.kind === "bash" &&
+            existing.bash.command === msg.command &&
+            (existing.bash.status === "running" ||
+              Math.abs((msg.timestamp || now) - existing.bash.timestamp) < 5000)
+          ) {
+            nextItems[i] = {
+              ...existing,
+              bash: {
+                ...existing.bash,
+                output: msg.output,
+                exitCode: msg.exitCode,
+                cancelled: msg.cancelled,
+                truncated: msg.truncated,
+                fullOutputPath: msg.fullOutputPath,
+                excludeFromContext: msg.excludeFromContext,
+                status: msg.cancelled
+                  ? "cancelled"
+                  : msg.exitCode !== undefined && msg.exitCode !== 0
+                    ? "error"
+                    : "done",
+              },
+            };
+            return { ...state, items: nextItems };
+          }
+        }
+
         const bashItem: BashTurnItem = {
           kind: "bash",
           id: nextId("bash"),
@@ -1281,22 +1312,32 @@ function reducePiEvent(
 
     case "bash_execution_update": {
       const nextItems = [...state.items];
+      // Prefer exact id match, otherwise attach streaming delta to the active running bash turn
+      // (the daemon assigns its own RPC correlation id that differs from the optimistic local id).
+      let matchIdx = -1;
       for (let i = nextItems.length - 1; i >= 0; i -= 1) {
         const item = nextItems[i];
-        if (
-          item?.kind === "bash" &&
-          item.bash.status === "running" &&
-          (!event.id || item.bash.id === event.id)
-        ) {
-          nextItems[i] = {
-            ...item,
-            bash: {
-              ...item.bash,
-              output: item.bash.output + event.delta,
-            },
-          };
-          return { ...state, items: nextItems };
+        if (item?.kind === "bash" && item.bash.status === "running") {
+          if (event.id && item.bash.id === event.id) {
+            matchIdx = i;
+            break;
+          }
+          if (matchIdx === -1) {
+            matchIdx = i;
+          }
         }
+      }
+
+      if (matchIdx !== -1) {
+        const item = nextItems[matchIdx] as BashTurnItem;
+        nextItems[matchIdx] = {
+          ...item,
+          bash: {
+            ...item.bash,
+            output: item.bash.output + event.delta,
+          },
+        };
+        return { ...state, items: nextItems };
       }
 
       // If no running bash turn exists yet, create one defensively

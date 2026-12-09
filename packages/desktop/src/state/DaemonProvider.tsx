@@ -723,16 +723,14 @@ export function DaemonProvider({ children }: DaemonProviderProps) {
     [dispatchSession, sendPiCommand],
   );
 
-  const abortRun = useCallback(async (): Promise<RestoredQueueText> => {
+  const clearQueue = useCallback(async (): Promise<RestoredQueueText> => {
     const sessionId = activeSessionIdRef.current;
     if (!sessionId) return { steering: [], followUp: [] };
 
-    let restored: RestoredQueueText = { steering: [], followUp: [] };
     try {
-      // Pi 1.7.0 Esc-to-cancel contract: clear_queue before abort & restore queued text
       const clearRes = await sendPiCommand(sessionId, { type: "clear_queue" });
       if (clearRes.success && clearRes.command === "clear_queue") {
-        restored = {
+        const restored: RestoredQueueText = {
           steering: [...clearRes.data.steering],
           followUp: [...clearRes.data.followUp],
         };
@@ -742,10 +740,20 @@ export function DaemonProvider({ children }: DaemonProviderProps) {
           draftSeqRef.current += 1;
           setRestoredDraft({ text: combined, seq: draftSeqRef.current });
         }
+        return restored;
       }
     } catch {
-      // Continue to abort even if clear_queue fails
+      // Non-fatal: caller may still proceed to abort
     }
+    return { steering: [], followUp: [] };
+  }, [dispatchSession, sendPiCommand]);
+
+  const abortRun = useCallback(async (): Promise<RestoredQueueText> => {
+    const sessionId = activeSessionIdRef.current;
+    if (!sessionId) return { steering: [], followUp: [] };
+
+    // Pi 1.7.0 Esc-to-cancel contract: clear_queue before abort & restore queued text
+    const restored = await clearQueue();
 
     try {
       await sendPiCommand(sessionId, { type: "abort" });
@@ -757,7 +765,7 @@ export function DaemonProvider({ children }: DaemonProviderProps) {
     }
 
     return restored;
-  }, [dispatchSession, sendPiCommand]);
+  }, [clearQueue, dispatchSession, sendPiCommand]);
 
   const runBash = useCallback(
     async (command: string, excludeFromContext = false): Promise<void> => {
@@ -1086,6 +1094,7 @@ export function DaemonProvider({ children }: DaemonProviderProps) {
       sendPrompt,
       sendSteer,
       sendFollowUp,
+      clearQueue,
       abortRun,
       runBash,
       abortBash,
@@ -1131,6 +1140,7 @@ export function DaemonProvider({ children }: DaemonProviderProps) {
       sendPrompt,
       sendSteer,
       sendFollowUp,
+      clearQueue,
       abortRun,
       runBash,
       abortBash,

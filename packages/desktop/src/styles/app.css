@@ -635,10 +635,26 @@
   border: 1px solid var(--border-hairline);
   font-size: var(--text-2xs);
   color: var(--ink-tertiary);
-  max-width: 84px;
+  max-width: 88px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.pi-folio-branch-tag > svg {
+  flex-shrink: 0;
+}
+
+.pi-folio-branch-tag > span {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.pi-welcome-project-top .pi-folio-branch-tag {
+  max-width: 116px;
 }
 
 .pi-folio-project-actions {
@@ -688,9 +704,9 @@
 }
 
 /* --------------------------------------------------------------------------
-   4. Main Stage & Welcome Folio
+   4. Main Workspace Host & Welcome Folio
    -------------------------------------------------------------------------- */
-.pi-stage {
+.pi-workspace-main {
   flex: 1;
   min-width: 0;
   height: 100%;
@@ -949,7 +965,7 @@
   gap: var(--space-1_5);
 }
 
-.pi-widget-stack {
+.pi-composer-dock .pi-widget-stack {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
@@ -1316,7 +1332,7 @@
   gap: var(--space-1_5);
 }
 
-.pi-ext-status-pill {
+.pi-composer-dock .pi-ext-status-pill {
   padding: 2px var(--space-2);
   border-radius: var(--radius-xs);
   background-color: var(--surface-2);
@@ -1633,476 +1649,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   7. Lightweight Fallback Stage, Extension Dialog & Command Palette
-      (Swapped cleanly for Worker 3 Stage/Overlays during Phase 1 Integration)
-   -------------------------------------------------------------------------- */
-.pi-stage-scroll {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  padding: var(--space-6) var(--space-6) var(--space-2);
-}
-
-.pi-stage-column {
-  width: 100%;
-  max-width: var(--canvas-measure);
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
-}
-
-.pi-stage-empty {
-  padding: var(--space-8) var(--space-4);
-  text-align: center;
-  color: var(--ink-tertiary);
-  font-size: var(--text-sm);
-}
-
-.pi-stage-empty code {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  padding: 1px 5px;
-  border-radius: var(--radius-xs);
-  background-color: var(--surface-2);
-  border: 1px solid var(--border-hairline);
-}
-
-.pi-fallback-turn {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2_5);
-}
-
-.pi-fallback-turn-meta {
-  font-size: var(--text-2xs);
-  color: var(--ink-tertiary);
-}
-
-.pi-fallback-user-card {
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-md);
-  background-color: var(--surface-2);
-  border: 1px solid var(--border-subtle);
-  border-left: 2px solid var(--signal-accent);
-  box-shadow: var(--shadow-xs), inset 0 1px 0 var(--border-highlight);
-}
-
-.pi-fallback-user-text {
-  font-size: var(--text-md);
-  font-weight: var(--weight-medium);
-  line-height: var(--leading-snug);
-  color: var(--ink-primary);
-  white-space: pre-wrap;
-}
-
-.pi-fallback-user-imgs {
-  margin-top: var(--space-2);
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1);
-}
-
-.pi-fallback-img-pill {
-  padding: 2px var(--space-1_5);
-  border-radius: var(--radius-xs);
-  background-color: var(--surface-3);
-  border: 1px solid var(--border-hairline);
-  font-size: var(--text-2xs);
-  color: var(--ink-secondary);
-}
-
-.pi-fallback-prose {
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-
-.pi-fallback-thinking {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-}
-
-.pi-fallback-thinking-head {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1_5);
-  font-size: var(--text-xs);
-  color: var(--signal-thinking-ink);
-  width: fit-content;
-}
-
-.pi-fallback-thinking-body {
-  display: flex;
-  gap: var(--space-3);
-  padding: var(--space-1) 0 var(--space-1_5);
-}
-
-.pi-fallback-thinking-rail {
-  width: 2px;
-  border-radius: var(--radius-full);
-  background-color: var(--signal-thinking-border);
-  flex-shrink: 0;
-}
-
-.pi-fallback-thinking-text {
-  font-size: var(--text-sm);
-  line-height: var(--leading-normal);
-  color: var(--ink-secondary);
-  white-space: pre-wrap;
-}
-
-.pi-fallback-tool-card {
-  border-radius: var(--radius-md);
-  background-color: var(--surface-2);
-  border: 1px solid var(--border-subtle);
-  overflow: hidden;
-}
-
-.pi-fallback-tool-card[data-nested="true"] {
-  background-color: var(--surface-1);
-  border-color: var(--border-hairline);
-}
-
-.pi-fallback-tool-head {
-  width: 100%;
-  height: 34px;
-  padding: 0 var(--space-2_5);
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  text-align: left;
-}
-
-.pi-fallback-tool-status {
-  width: 7px;
-  height: 7px;
-  border-radius: var(--radius-full);
-  background-color: var(--ink-muted);
-  flex-shrink: 0;
-}
-
-.pi-fallback-tool-status[data-status="running"] {
-  background-color: var(--signal-live);
-}
-
-.pi-fallback-tool-status[data-status="done"] {
-  background-color: var(--signal-add);
-}
-
-.pi-fallback-tool-status[data-status="error"] {
-  background-color: var(--signal-del);
-}
-
-.pi-fallback-tool-verb {
-  padding: 1px var(--space-1_5);
-  border-radius: var(--radius-xs);
-  background-color: var(--surface-3);
-  font-size: var(--text-2xs);
-  color: var(--ink-secondary);
-  flex-shrink: 0;
-}
-
-.pi-fallback-tool-arg {
-  flex: 1;
-  min-width: 0;
-  font-size: var(--text-xs);
-  color: var(--ink-primary);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.pi-fallback-tool-right {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1_5);
-  font-size: var(--text-2xs);
-  color: var(--ink-tertiary);
-  flex-shrink: 0;
-}
-
-.pi-fallback-tool-body {
-  padding: var(--space-2_5);
-  border-top: 1px solid var(--border-hairline);
-  background-color: var(--surface-0);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.pi-fallback-nested-tools {
-  padding: 0 var(--space-2_5) var(--space-2_5) var(--space-5);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1_5);
-}
-
-.pi-fallback-pre {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: var(--text-code);
-  line-height: var(--leading-code);
-  color: var(--ink-secondary);
-  white-space: pre-wrap;
-  word-break: break-word;
-  max-height: 240px;
-  overflow-y: auto;
-}
-
-.pi-fallback-pre-out {
-  color: var(--ink-primary);
-}
-
-.pi-fallback-bash-card {
-  border-radius: var(--radius-md);
-  background-color: var(--surface-0);
-  border: 1px solid var(--signal-live-border);
-  overflow: hidden;
-}
-
-.pi-fallback-bash-card[data-status="error"] {
-  border-color: var(--signal-del-border);
-}
-
-.pi-fallback-bash-head {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-3);
-  border-bottom: 1px solid var(--border-hairline);
-  font-size: var(--text-xs);
-  color: var(--ink-secondary);
-}
-
-.pi-fallback-bash-badge {
-  padding: 1px var(--space-1_5);
-  border-radius: var(--radius-xs);
-  background-color: var(--signal-live-tint);
-  color: var(--signal-live-ink);
-  font-size: var(--text-2xs);
-  font-weight: var(--weight-semibold);
-}
-
-.pi-fallback-bash-cmd {
-  flex: 1;
-  color: var(--ink-primary);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.pi-fallback-bash-card .pi-fallback-pre {
-  padding: var(--space-2_5) var(--space-3);
-}
-
-.pi-fallback-divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  padding: var(--space-2) 0;
-  font-size: var(--text-2xs);
-  color: var(--ink-tertiary);
-  border-top: 1px dashed var(--border-hairline);
-  border-bottom: 1px dashed var(--border-hairline);
-}
-
-.pi-fallback-error-note {
-  padding: var(--space-2_5) var(--space-3);
-  border-radius: var(--radius-md);
-  background-color: var(--signal-del-tint);
-  border: 1px solid var(--signal-del-border);
-  font-size: var(--text-xs);
-  color: var(--signal-del-ink);
-}
-
-/* Pending Extension UI Dialog Banner */
-.pi-fallback-dialog {
-  padding: var(--space-3_5) var(--space-4);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--signal-queue-border);
-  border-top: 2px solid var(--signal-queue);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2_5);
-}
-
-.pi-fallback-dialog-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.pi-fallback-dialog-title {
-  font-size: var(--text-md);
-  font-weight: var(--weight-semibold);
-  color: var(--ink-primary);
-}
-
-.pi-fallback-dialog-msg {
-  margin: 0;
-  font-size: var(--text-sm);
-  color: var(--ink-secondary);
-  white-space: pre-wrap;
-}
-
-.pi-fallback-dialog-actions {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.pi-fallback-dialog-options {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-}
-
-.pi-fallback-select-opt {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-2_5);
-  border-radius: var(--radius-sm);
-  background-color: var(--surface-1);
-  border: 1px solid var(--border-subtle);
-  font-size: var(--text-sm);
-  color: var(--ink-primary);
-  text-align: left;
-}
-
-.pi-fallback-select-opt:hover {
-  background-color: var(--surface-3);
-  border-color: var(--signal-accent-border);
-}
-
-.pi-fallback-dialog-form {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2_5);
-}
-
-.pi-fallback-dialog-input {
-  width: 100%;
-  padding: var(--space-2) var(--space-2_5);
-  border-radius: var(--radius-sm);
-  background-color: var(--surface-1);
-  border: 1px solid var(--border-subtle);
-  color: var(--ink-primary);
-  font-size: var(--text-sm);
-}
-
-.pi-fallback-dialog-input:focus {
-  outline: none;
-  border-color: var(--border-focus);
-}
-
-/* Fallback Notification Toasts */
-.pi-fallback-toasts {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1_5);
-}
-
-.pi-fallback-toast {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-sm);
-  border-left: 3px solid var(--signal-accent);
-  font-size: var(--text-xs);
-  color: var(--ink-primary);
-}
-
-.pi-fallback-toast[data-type="warning"] {
-  border-left-color: var(--signal-queue);
-}
-
-.pi-fallback-toast[data-type="error"] {
-  border-left-color: var(--signal-del);
-}
-
-.pi-stage-bottom-spacer {
-  height: var(--space-4);
-}
-
-/* Fallback Command Palette Modal */
-.pi-cmdk-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-modal);
-  background-color: var(--scrim-backdrop);
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding-top: 14vh;
-}
-
-.pi-cmdk-dialog {
-  width: 100%;
-  max-width: 520px;
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
-  overflow: hidden;
-}
-
-.pi-cmdk-search-row {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2_5) var(--space-3);
-  border-bottom: 1px solid var(--border-hairline);
-}
-
-.pi-cmdk-search-row .pi-folio-search-icon {
-  position: static;
-}
-
-.pi-cmdk-input {
-  flex: 1;
-  border: none;
-  background: transparent;
-  color: var(--ink-primary);
-  font-size: var(--text-base);
-}
-
-.pi-cmdk-input:focus {
-  outline: none;
-  box-shadow: none;
-}
-
-.pi-cmdk-list {
-  max-height: 320px;
-  overflow-y: auto;
-  padding: var(--space-1_5);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.pi-cmdk-item {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-2_5);
-  border-radius: var(--radius-sm);
-  font-size: var(--text-sm);
-  color: var(--ink-primary);
-  text-align: left;
-}
-
-.pi-cmdk-item:hover {
-  background-color: var(--surface-2);
-}
-
-/* --------------------------------------------------------------------------
-   8. Responsive Narrow-Viewport Rail Adaptation
+   7. Responsive Narrow-Viewport Rail Adaptation
    -------------------------------------------------------------------------- */
 @media (max-width: 960px) {
   .pi-folio-rail[data-open="true"] {

@@ -12,7 +12,9 @@
   "scripts": {
     "build": "npm run build -w @pi-desktop/shared && npm run build -w @pi-desktop/daemon && npm run build -w @pi-desktop/desktop",
     "typecheck": "npm run build -w @pi-desktop/shared && npm run typecheck -w @pi-desktop/shared && npm run typecheck -w @pi-desktop/daemon && npm run typecheck -w @pi-desktop/desktop",
-    "test": "npm run build -w @pi-desktop/shared && npm run test -w @pi-desktop/shared && npm run test -w @pi-desktop/daemon",
+    "test": "npm run build -w @pi-desktop/shared && npm run test -w @pi-desktop/shared && npm run test -w @pi-desktop/daemon && npm run test -w @pi-desktop/desktop",
+    "start": "npm run build && npm run start -w @pi-desktop/desktop",
+    "desktop": "npm run start -w @pi-desktop/desktop",
     "dev:daemon": "npm run build -w @pi-desktop/shared && npm run dev -w @pi-desktop/daemon",
     "dev:desktop": "npm run build -w @pi-desktop/shared && npm run dev -w @pi-desktop/desktop"
   },

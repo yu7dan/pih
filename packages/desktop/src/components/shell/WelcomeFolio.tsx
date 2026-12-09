@@ -130,7 +130,9 @@ export function WelcomeFolio() {
                   </div>
                   <div className="pi-welcome-project-path pi-mono">{project.cwd}</div>
                   <div className="pi-welcome-project-foot pi-mono pi-tabular">
-                    <span>{project.sessionCount} sessions</span>
+                    <span>
+                      {project.sessionCount} {project.sessionCount === 1 ? "session" : "sessions"}
+                    </span>
                     <span>·</span>
                     <span>{formatRelativeTime(project.lastActivityAt)}</span>
                   </div>

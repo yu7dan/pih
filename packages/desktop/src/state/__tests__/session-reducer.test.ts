@@ -665,4 +665,49 @@ describe("Pi 1.7.0 sessionReducer", () => {
     const secondAssistant = state.items[2] as AssistantTurnItem;
     expect(secondAssistant.text).toBe("The package is pi-desktop.");
   });
+
+  it("correlates bash_execution_update streaming deltas onto the active BASH_STARTED item even when daemon RPC id differs", () => {
+    let state = createInitialSessionViewState("sess-7", "/repo", null, 7000);
+    state = sessionReducer(state, {
+      type: "BASH_STARTED",
+      id: "bash-1",
+      command: 'echo "hello pi desktop"',
+      excludeFromContext: true,
+      now: 7010,
+    });
+
+    // Daemon assigns its own RPC id ("rpc-42") when emitting bash_execution_update
+    state = sessionReducer(state, {
+      type: "PI_EVENT",
+      event: {
+        type: "bash_execution_update",
+        id: "rpc-42",
+        delta: "hello pi desktop\n",
+      },
+      now: 7020,
+    });
+
+    expect(state.items).toHaveLength(1);
+    expect(state.items[0]?.kind).toBe("bash");
+    if (state.items[0]?.kind !== "bash") throw new Error("Expected bash item");
+    expect(state.items[0].bash.command).toBe('echo "hello pi desktop"');
+    expect(state.items[0].bash.output).toBe("hello pi desktop\n");
+    expect(state.items[0].bash.status).toBe("running");
+
+    state = sessionReducer(state, {
+      type: "BASH_FINISHED",
+      id: "bash-1",
+      command: 'echo "hello pi desktop"',
+      output: "hello pi desktop\n",
+      exitCode: 0,
+      cancelled: false,
+      truncated: false,
+      now: 7030,
+    });
+
+    expect(state.items).toHaveLength(1);
+    if (state.items[0]?.kind !== "bash") throw new Error("Expected bash item");
+    expect(state.items[0].bash.status).toBe("done");
+    expect(state.items[0].bash.exitCode).toBe(0);
+  });
 });

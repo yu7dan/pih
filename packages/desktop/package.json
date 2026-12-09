@@ -9,8 +9,10 @@
     "build:renderer": "vite build",
     "build:electron": "tsc -p tsconfig.electron.json && tsc -p tsconfig.preload.json && node -e \"require('node:fs').writeFileSync('dist-electron/preload/package.json', JSON.stringify({ type: 'commonjs' }) + '\\n')\"",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.electron.json --noEmit && tsc -p tsconfig.preload.json --noEmit",
+    "test": "vitest run",
     "dev": "vite",
-    "start:electron": "npm run build:electron && electron ."
+    "start": "electron .",
+    "start:electron": "npm run build && electron ."
   },
   "dependencies": {
     "@pi-desktop/shared": "0.1.0",
