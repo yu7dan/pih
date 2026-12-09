@@ -1,0 +1,920 @@
+/* ==========================================================================
+   Pi Desktop — Orca Monochrome Settings Center Stylesheet
+   Consumes canonical Orca neutral & semantic tokens from tokens.css and
+   calibrated motion curves from motion.css exclusively.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Settings Modal Shell & Backdrop
+   -------------------------------------------------------------------------- */
+.pi-settings-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  background-color: color-mix(in srgb, var(--foreground) 24%, transparent);
+  backdrop-filter: blur(10px) saturate(1.08);
+  -webkit-backdrop-filter: blur(10px) saturate(1.08);
+}
+
+[data-theme="dark"] .pi-settings-backdrop,
+.dark .pi-settings-backdrop {
+  background-color: color-mix(in srgb, var(--background) 64%, transparent);
+}
+
+.pi-settings-dialog {
+  width: min(980px, calc(100vw - var(--space-12)));
+  height: min(680px, calc(100vh - var(--space-12)));
+  min-height: 460px;
+  border-radius: var(--radius-xl);
+  background-color: var(--background);
+  border: 1px solid var(--floating-border);
+  box-shadow: var(--shadow-floating);
+  overflow: hidden;
+  display: flex;
+}
+
+/* --------------------------------------------------------------------------
+   2. Two-Column Orca Settings Layout (216px Left Rail + 720px Content Column)
+   -------------------------------------------------------------------------- */
+.pi-settings-view {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+.pi-settings-rail {
+  width: 216px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--sidebar);
+  border-right: 1px solid var(--sidebar-border);
+  padding: var(--space-4) var(--space-2_5) var(--space-4);
+  user-select: none;
+}
+
+.pi-settings-rail__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-1) var(--space-2) var(--space-3_5);
+}
+
+.pi-settings-rail__title {
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-snug);
+  color: var(--sidebar-foreground);
+}
+
+.pi-settings-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0_5);
+}
+
+.pi-settings-nav__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 32px;
+  padding: 0 var(--space-2_5);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--muted-foreground);
+  text-align: left;
+  transition: color var(--dur-micro) var(--ease-out-quart);
+}
+
+.pi-settings-nav__item:hover {
+  color: var(--sidebar-accent-foreground);
+}
+
+.pi-settings-nav__item[data-active="true"] {
+  color: var(--sidebar-accent-foreground);
+}
+
+.pi-settings-nav__pill {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background-color: var(--sidebar-accent);
+  box-shadow: inset 0 0 0 1px var(--menu-border);
+}
+
+.pi-settings-nav__content {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.pi-settings-nav__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.pi-settings-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--background);
+}
+
+.pi-settings-content__topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-7) var(--space-4);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.pi-settings-content__headings {
+  min-width: 0;
+}
+
+.pi-settings-content__title {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+  color: var(--foreground);
+}
+
+.pi-settings-content__subtitle {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+  color: var(--muted-foreground);
+}
+
+.pi-settings-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  color: var(--muted-foreground);
+  flex-shrink: 0;
+  transition:
+    background-color var(--dur-micro) var(--ease-out-quart),
+    color var(--dur-micro) var(--ease-out-quart);
+}
+
+.pi-settings-close-btn:hover {
+  background-color: var(--accent);
+  color: var(--foreground);
+}
+
+.pi-settings-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-6) var(--space-7) var(--space-8);
+}
+
+.pi-settings-column {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.pi-settings-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* --------------------------------------------------------------------------
+   3. Orca SettingsGroup & Hairline Row Cards
+   -------------------------------------------------------------------------- */
+.pi-settings-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.pi-settings-group__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0 var(--space-0_5);
+}
+
+.pi-settings-group__titles {
+  min-width: 0;
+}
+
+.pi-settings-group__title {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-snug);
+  color: var(--foreground);
+}
+
+.pi-settings-group__description {
+  margin: var(--space-0_5) 0 0;
+  font-size: var(--text-xs);
+  color: var(--muted-foreground);
+  line-height: var(--leading-snug);
+}
+
+.pi-settings-group__action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1_5);
+  flex-shrink: 0;
+}
+
+.pi-settings-card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+}
+
+.pi-settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3_5) var(--space-4);
+}
+
+.pi-settings-card > .pi-settings-row + .pi-settings-row,
+.pi-settings-card > .pi-settings-row + .pi-settings-preview-wrap,
+.pi-settings-card > .pi-settings-row + .pi-settings-telemetry-grid {
+  border-top: 1px solid var(--border);
+}
+
+.pi-settings-row--top {
+  align-items: flex-start;
+}
+
+.pi-settings-row--stacked {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2_5);
+}
+
+.pi-settings-row__meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0_5);
+}
+
+.pi-settings-row__label {
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
+  color: var(--card-foreground);
+}
+
+.pi-settings-row__help {
+  font-size: var(--text-code);
+  line-height: var(--leading-snug);
+  color: var(--muted-foreground);
+}
+
+.pi-settings-row__control {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.pi-settings-row--stacked .pi-settings-row__control {
+  width: 100%;
+  justify-content: flex-start;
+}
+
+.pi-settings-inline-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1_5);
+  flex-wrap: wrap;
+}
+
+.pi-settings-path {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted-foreground);
+  font-size: var(--text-xs);
+}
+
+/* --------------------------------------------------------------------------
+   4. Spring Toggle Switch
+   -------------------------------------------------------------------------- */
+.pi-settings-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 38px;
+  height: 22px;
+  padding: 2px;
+  border-radius: var(--radius-full);
+  background-color: var(--muted);
+  border: 1px solid var(--border-strong);
+  transition:
+    background-color var(--dur-micro) var(--ease-out-quart),
+    border-color var(--dur-micro) var(--ease-out-quart);
+}
+
+.pi-settings-toggle[data-checked="true"] {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.pi-settings-toggle:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pi-settings-toggle__thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-full);
+  background-color: var(--card);
+  box-shadow: var(--shadow-pill);
+}
+
+.pi-settings-toggle[data-checked="true"] .pi-settings-toggle__thumb {
+  background-color: var(--primary-foreground);
+}
+
+/* --------------------------------------------------------------------------
+   5. Appearance Steppers, Sliders & Live Monochrome Mini-Preview
+   -------------------------------------------------------------------------- */
+.pi-settings-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.pi-settings-step-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  background-color: var(--secondary);
+  border: 1px solid var(--border);
+  color: var(--secondary-foreground);
+  transition:
+    background-color var(--dur-micro) var(--ease-out-quart),
+    border-color var(--dur-micro) var(--ease-out-quart);
+}
+
+.pi-settings-step-btn:hover:not(:disabled) {
+  background-color: var(--accent);
+  border-color: var(--border-strong);
+}
+
+.pi-settings-step-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pi-settings-range {
+  width: 112px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.pi-settings-size-readout {
+  min-width: 44px;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--foreground);
+}
+
+.pi-settings-preview-wrap {
+  padding: var(--space-4);
+  background-color: var(--sidebar-elevated);
+}
+
+.pi-settings-preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2_5);
+  padding: var(--space-3_5);
+  border-radius: var(--radius-md);
+  background-color: var(--background);
+  border: 1px solid var(--border);
+}
+
+.pi-settings-preview[data-density="compact"] {
+  gap: var(--space-1_5);
+  padding: var(--space-2_5) var(--space-3);
+}
+
+.pi-settings-preview__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.pi-settings-preview__meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--muted-foreground);
+}
+
+.pi-settings-preview__user {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background-color: var(--chat-user-surface);
+  border: 1px solid var(--chat-user-border);
+  color: var(--chat-foreground-strong);
+  line-height: var(--leading-snug);
+}
+
+.pi-settings-preview__assistant {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  color: var(--chat-foreground);
+  line-height: var(--leading-prose);
+}
+
+.pi-settings-preview__prose {
+  margin: 0;
+}
+
+.pi-settings-preview__inline-code {
+  font-family: var(--font-mono);
+  padding: 1px var(--space-1);
+  border-radius: var(--radius-xs);
+  background-color: var(--chat-inline-code-surface);
+  border: 1px solid var(--chat-code-border);
+  color: var(--chat-foreground-strong);
+}
+
+.pi-settings-preview__code {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background-color: var(--chat-code-surface);
+  border: 1px solid var(--chat-code-border);
+  font-family: var(--font-mono);
+  line-height: var(--leading-code);
+  color: var(--chat-foreground-strong);
+  overflow-x: auto;
+}
+
+/* --------------------------------------------------------------------------
+   6. Search Inputs, Model Selector, Pills & Badges
+   -------------------------------------------------------------------------- */
+.pi-settings-search-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.pi-settings-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  border-radius: var(--radius-md);
+  background-color: var(--background);
+  border: 1px solid var(--input);
+  transition: border-color var(--dur-micro) var(--ease-out-quart);
+}
+
+.pi-settings-search:focus-within {
+  border-color: var(--ring);
+}
+
+.pi-settings-search__icon {
+  position: absolute;
+  left: var(--space-2_5);
+  color: var(--muted-foreground);
+  pointer-events: none;
+}
+
+.pi-settings-search__input {
+  width: 100%;
+  height: 100%;
+  padding: 0 var(--space-7) 0 var(--space-7);
+  border: none;
+  background: transparent;
+  font-size: var(--text-sm);
+  color: var(--foreground);
+  outline: none;
+}
+
+.pi-settings-search__input::placeholder {
+  color: var(--muted-foreground);
+}
+
+.pi-settings-search__input:focus-visible {
+  box-shadow: none;
+}
+
+.pi-settings-search__clear {
+  position: absolute;
+  right: var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-xs);
+  color: var(--muted-foreground);
+}
+
+.pi-settings-search__clear:hover {
+  background-color: var(--accent);
+  color: var(--foreground);
+}
+
+.pi-settings-model-picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2_5);
+  width: 100%;
+}
+
+.pi-settings-model-list {
+  max-height: 224px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--background);
+  padding: var(--space-1);
+}
+
+.pi-settings-model-group + .pi-settings-model-group {
+  margin-top: var(--space-1_5);
+  padding-top: var(--space-1_5);
+  border-top: 1px solid var(--border);
+}
+
+.pi-settings-model-group__title {
+  padding: var(--space-1) var(--space-2);
+}
+
+.pi-settings-model-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-1_5) var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  color: var(--foreground);
+  text-align: left;
+  transition: background-color var(--dur-instant) var(--ease-out-quart);
+}
+
+.pi-settings-model-item:hover {
+  background-color: var(--accent);
+}
+
+.pi-settings-model-item[data-selected="true"] {
+  background-color: var(--palette-selection-surface);
+  box-shadow: inset 0 0 0 1px var(--palette-selection-ring);
+}
+
+.pi-settings-model-item__name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pi-settings-model-item__id {
+  font-size: var(--text-2xs);
+  color: var(--muted-foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pi-settings-model-item__badges {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1_5);
+  flex-shrink: 0;
+}
+
+.pi-settings-check {
+  color: var(--foreground);
+}
+
+.pi-settings-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: 22px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-full);
+  background-color: var(--secondary);
+  border: 1px solid var(--border);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-medium);
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
+
+.pi-settings-scope-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 var(--space-1_5);
+  border-radius: var(--radius-xs);
+  background-color: var(--secondary);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--muted-foreground);
+}
+
+.pi-settings-scope-badge[data-scope="project"] {
+  background-color: var(--accent);
+  border-color: var(--border-strong);
+  color: var(--foreground);
+}
+
+/* --------------------------------------------------------------------------
+   7. Providers, Ecosystem, Shortcuts & Daemon Telemetry / Logs
+   -------------------------------------------------------------------------- */
+.pi-settings-provider-main {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2_5);
+  min-width: 0;
+  flex: 1;
+}
+
+.pi-settings-provider-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1_5);
+  flex-shrink: 0;
+}
+
+.pi-settings-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+  background-color: var(--muted-foreground);
+}
+
+.pi-settings-status-dot[data-tone="success"] {
+  background-color: var(--status-success);
+}
+
+.pi-settings-status-dot[data-tone="warning"] {
+  background-color: var(--status-warning);
+}
+
+.pi-settings-status-dot[data-tone="error"] {
+  background-color: var(--destructive);
+}
+
+.pi-settings-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1_5);
+  height: 24px;
+  padding: 0 var(--space-2_5);
+  border-radius: var(--radius-full);
+  background-color: var(--secondary);
+  border: 1px solid var(--border);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  text-transform: capitalize;
+  color: var(--foreground);
+}
+
+.pi-settings-status-pill[data-tone="success"] {
+  background-color: var(--status-success-bg);
+  border-color: var(--status-success-border);
+  color: var(--status-success);
+}
+
+.pi-settings-status-pill[data-tone="warning"] {
+  background-color: var(--status-warning-bg);
+  color: var(--status-warning-text);
+}
+
+.pi-settings-status-pill[data-tone="error"] {
+  background-color: var(--destructive-surface);
+  border-color: var(--destructive-border);
+  color: var(--destructive);
+}
+
+.pi-settings-ecosystem-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.pi-settings-resource-row {
+  align-items: flex-start;
+}
+
+.pi-settings-resource-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.pi-settings-resource-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  opacity: 0.72;
+  transition: opacity var(--dur-micro) var(--ease-out-quart);
+}
+
+.pi-settings-resource-row:hover .pi-settings-resource-actions,
+.pi-settings-resource-row:focus-within .pi-settings-resource-actions {
+  opacity: 1;
+}
+
+.pi-settings-icon-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  color: var(--muted-foreground);
+  transition:
+    background-color var(--dur-micro) var(--ease-out-quart),
+    color var(--dur-micro) var(--ease-out-quart);
+}
+
+.pi-settings-icon-action:hover {
+  background-color: var(--accent);
+  color: var(--foreground);
+}
+
+.pi-settings-kbd-group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.pi-settings-kbd {
+  min-width: 24px;
+  height: 22px;
+  padding: 0 var(--space-1_5);
+  font-size: var(--text-xs);
+  color: var(--foreground);
+}
+
+.pi-settings-telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background-color: var(--border);
+  gap: 1px;
+}
+
+.pi-settings-metric {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--card);
+}
+
+.pi-settings-metric__label {
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.pi-settings-metric__value {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pi-settings-log-viewer {
+  max-height: 260px;
+  overflow-y: auto;
+  background-color: var(--editor-surface);
+  padding: var(--space-2) 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.pi-settings-log-line {
+  display: grid;
+  grid-template-columns: 64px 48px 88px minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3_5);
+  line-height: var(--leading-code);
+}
+
+.pi-settings-log-line:hover {
+  background-color: var(--accent);
+}
+
+.pi-settings-log-line__time {
+  color: var(--muted-foreground);
+  font-size: var(--text-2xs);
+}
+
+.pi-settings-log-line__level {
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.pi-settings-log-line__level[data-level="warn"] {
+  color: var(--status-warning-text);
+}
+
+.pi-settings-log-line__level[data-level="error"] {
+  color: var(--destructive);
+}
+
+.pi-settings-log-line__source {
+  color: var(--muted-foreground);
+  font-size: var(--text-2xs);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pi-settings-log-line__msg {
+  color: var(--foreground);
+  word-break: break-word;
+}
+
+.pi-settings-loading-row,
+.pi-settings-empty-card,
+.pi-settings-empty-inline,
+.pi-settings-error-row {
+  padding: var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--muted-foreground);
+  line-height: var(--leading-snug);
+}
+
+.pi-settings-loading-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2_5);
+}
+
+.pi-settings-empty-inline {
+  padding: var(--space-3);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
+  font-size: var(--text-xs);
+}
+
+.pi-settings-error-row {
+  color: var(--destructive);
+  background-color: var(--destructive-surface);
+}
