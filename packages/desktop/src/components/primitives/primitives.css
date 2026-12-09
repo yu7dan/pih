@@ -1,0 +1,562 @@
+/* ==========================================================================
+   Pi Desktop — Yanis Lebzar Tactile Motion Primitives Stylesheet
+   Pure Orca (MIT) monochrome tokens only. Zero hardcoded colors.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. SegmentedControl
+   -------------------------------------------------------------------------- */
+.pi-segmented {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--radius-md);
+  background-color: var(--muted);
+  border: 1px solid var(--border);
+  user-select: none;
+}
+
+.pi-segmented--full {
+  display: flex;
+  width: 100%;
+}
+
+.pi-segmented--sm {
+  height: 28px;
+  border-radius: var(--radius-sm);
+}
+
+.pi-segmented--md {
+  height: 34px;
+  border-radius: var(--radius-md);
+}
+
+.pi-segmented__option {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 100%;
+  padding: 0 10px;
+  border-radius: calc(var(--radius-md) - 2px);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--muted-foreground);
+  white-space: nowrap;
+  transition: color var(--dur-micro) var(--ease-out-quart);
+}
+
+.pi-segmented--sm .pi-segmented__option {
+  padding: 0 8px;
+  border-radius: calc(var(--radius-sm) - 2px);
+  font-size: var(--text-xs);
+}
+
+.pi-segmented--md .pi-segmented__option {
+  padding: 0 12px;
+  font-size: var(--text-sm);
+}
+
+.pi-segmented--full .pi-segmented__option {
+  flex: 1 1 0%;
+}
+
+.pi-segmented__option:hover:not(:disabled) {
+  color: var(--foreground);
+}
+
+.pi-segmented__option[data-active="true"] {
+  color: var(--foreground);
+}
+
+.pi-segmented__option:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pi-segmented__thumb {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-color: var(--card);
+  box-shadow: var(--shadow-pill);
+}
+
+.pi-segmented__content {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pi-segmented__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: var(--radius-full);
+  background-color: var(--secondary);
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.pi-segmented__option[data-active="true"] .pi-segmented__badge {
+  background-color: var(--accent);
+  color: var(--foreground);
+}
+
+/* --------------------------------------------------------------------------
+   2. OdometerNumber
+   -------------------------------------------------------------------------- */
+.pi-odometer {
+  display: inline-flex;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.pi-odometer__affix {
+  display: inline-block;
+}
+
+.pi-odometer__digits {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.pi-odometer__slot {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  overflow: hidden;
+  height: 1.15em;
+  line-height: 1.15;
+  vertical-align: bottom;
+}
+
+.pi-odometer__char {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}
+
+.pi-odometer__static {
+  display: inline-block;
+  line-height: 1.15;
+}
+
+.pi-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. MorphButton
+   -------------------------------------------------------------------------- */
+.pi-morph-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: var(--radius-md);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  overflow: hidden;
+  user-select: none;
+  border: 1px solid transparent;
+  transition:
+    background-color var(--dur-micro) var(--ease-out-quart),
+    border-color var(--dur-micro) var(--ease-out-quart),
+    color var(--dur-micro) var(--ease-out-quart),
+    opacity var(--dur-micro) var(--ease-out-quart);
+}
+
+.pi-morph-btn--sm {
+  height: 28px;
+  padding: 0 10px;
+  font-size: var(--text-xs);
+  border-radius: var(--radius-sm);
+}
+
+.pi-morph-btn--md {
+  height: 34px;
+  padding: 0 13px;
+  font-size: var(--text-sm);
+  border-radius: var(--radius-md);
+}
+
+/* Variants */
+.pi-morph-btn--primary {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: var(--shadow-xs);
+}
+
+.pi-morph-btn--primary:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.pi-morph-btn--secondary {
+  background-color: var(--secondary);
+  color: var(--secondary-foreground);
+  border-color: var(--border);
+}
+
+.pi-morph-btn--secondary:hover:not(:disabled) {
+  background-color: var(--accent);
+  border-color: var(--border-strong);
+}
+
+.pi-morph-btn--ghost {
+  background-color: transparent;
+  color: var(--muted-foreground);
+}
+
+.pi-morph-btn--ghost:hover:not(:disabled) {
+  background-color: var(--accent);
+  color: var(--foreground);
+}
+
+.pi-morph-btn--destructive {
+  background-color: var(--destructive-surface);
+  color: var(--destructive);
+  border-color: var(--destructive-border);
+}
+
+.pi-morph-btn--destructive:hover:not(:disabled) {
+  background-color: var(--destructive);
+  color: var(--destructive-foreground);
+  border-color: var(--destructive);
+}
+
+/* State overrides */
+.pi-morph-btn[data-state="confirm"] {
+  background-color: var(--destructive);
+  color: var(--destructive-foreground);
+  border-color: var(--destructive);
+  box-shadow: var(--shadow-xs);
+}
+
+.pi-morph-btn[data-state="success"] {
+  background-color: var(--status-success-bg);
+  color: var(--status-success);
+  border-color: var(--status-success-border);
+}
+
+.pi-morph-btn[data-state="error"] {
+  background-color: var(--destructive-surface);
+  color: var(--destructive);
+  border-color: var(--destructive-border);
+}
+
+.pi-morph-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pi-morph-btn__inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.pi-morph-btn__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   4. ProgressRing
+   -------------------------------------------------------------------------- */
+.pi-progress-ring {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--foreground);
+}
+
+.pi-progress-ring--neutral {
+  color: var(--foreground);
+}
+
+.pi-progress-ring--success {
+  color: var(--status-success);
+}
+
+.pi-progress-ring--warning {
+  color: var(--status-warning);
+}
+
+.pi-progress-ring__svg {
+  display: block;
+  overflow: visible;
+}
+
+.pi-progress-ring__svg--spin {
+  animation: pi-spin 900ms linear infinite;
+}
+
+.pi-progress-ring__track {
+  stroke: var(--border-strong);
+  opacity: 0.65;
+}
+
+.pi-progress-ring__indicator {
+  stroke: currentColor;
+}
+
+/* --------------------------------------------------------------------------
+   5. SpringCollapse
+   -------------------------------------------------------------------------- */
+.pi-spring-collapse {
+  will-change: height, opacity;
+}
+
+.pi-spring-collapse__content {
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   6. TactileCheckbox
+   -------------------------------------------------------------------------- */
+.pi-checkbox-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.pi-checkbox-wrap--disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pi-checkbox {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  border-radius: 4.5px;
+  border: 1.25px solid var(--border-strong);
+  background-color: var(--card);
+  color: var(--primary-foreground);
+  transition:
+    background-color var(--dur-micro) var(--ease-out-quart),
+    border-color var(--dur-micro) var(--ease-out-quart);
+}
+
+.pi-checkbox:hover:not(:disabled) {
+  border-color: var(--foreground);
+}
+
+.pi-checkbox[data-checked="true"] {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.pi-checkbox:disabled {
+  cursor: not-allowed;
+}
+
+.pi-checkbox__label {
+  font-size: var(--text-sm);
+  color: var(--foreground);
+  line-height: 1.35;
+}
+
+/* --------------------------------------------------------------------------
+   7. ShimmerText
+   -------------------------------------------------------------------------- */
+.pi-shimmer-settled {
+  color: var(--foreground);
+  transition: color var(--dur-micro) var(--ease-out-quart);
+}
+
+/* --------------------------------------------------------------------------
+   8. FloatingPopover & ContextMenu
+   -------------------------------------------------------------------------- */
+.pi-popover-anchor {
+  position: relative;
+  display: inline-flex;
+}
+
+.pi-popover {
+  position: absolute;
+  z-index: var(--z-popover);
+  min-width: 180px;
+  padding: 6px;
+  border-radius: var(--radius-lg);
+  background-color: var(--floating-surface);
+  border: 1px solid var(--floating-border);
+  box-shadow: var(--shadow-floating);
+  backdrop-filter: blur(16px) saturate(1.1);
+  -webkit-backdrop-filter: blur(16px) saturate(1.1);
+  color: var(--popover-foreground);
+}
+
+.pi-popover--bottom {
+  top: 100%;
+}
+
+.pi-popover--top {
+  bottom: 100%;
+}
+
+.pi-popover--align-start {
+  left: 0;
+}
+
+.pi-popover--align-center {
+  left: 50%;
+}
+
+.pi-popover--align-end {
+  right: 0;
+}
+
+.pi-context-menu {
+  min-width: 196px;
+  padding: 4px;
+  border-radius: var(--radius-lg);
+  background-color: var(--floating-surface);
+  border: 1px solid var(--menu-border);
+  box-shadow: var(--shadow-floating);
+  backdrop-filter: blur(16px) saturate(1.1);
+  -webkit-backdrop-filter: blur(16px) saturate(1.1);
+  color: var(--popover-foreground);
+  outline: none;
+  user-select: none;
+}
+
+.pi-context-menu--floating {
+  position: fixed;
+  z-index: var(--z-popover);
+}
+
+.pi-context-menu--anchored {
+  position: absolute;
+  z-index: var(--z-popover);
+}
+
+.pi-context-menu__label {
+  padding: 5px 8px 3px;
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.pi-context-menu__separator {
+  height: 1px;
+  margin: 4px 4px;
+  background-color: var(--menu-separator);
+}
+
+.pi-context-menu__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-regular);
+  color: var(--popover-foreground);
+  text-align: left;
+  transition: color var(--dur-instant) var(--ease-out-quart);
+}
+
+.pi-context-menu__item:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pi-context-menu__item--destructive {
+  color: var(--destructive);
+}
+
+.pi-context-menu__highlight {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background-color: var(--palette-selection-surface);
+  box-shadow: inset 0 0 0 1px var(--palette-selection-ring);
+}
+
+.pi-context-menu__item--destructive .pi-context-menu__highlight {
+  background-color: var(--destructive-surface);
+  box-shadow: inset 0 0 0 1px var(--destructive-border);
+}
+
+.pi-context-menu__item-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.pi-context-menu__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--muted-foreground);
+}
+
+.pi-context-menu__item--destructive .pi-context-menu__icon {
+  color: var(--destructive);
+}
+
+.pi-context-menu__text {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pi-context-menu__shortcut {
+  margin-left: auto;
+  padding-left: 12px;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--muted-foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pi-progress-ring__svg--spin {
+    animation: none;
+  }
+}
