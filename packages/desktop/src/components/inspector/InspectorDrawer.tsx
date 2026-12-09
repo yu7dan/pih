@@ -19,7 +19,6 @@ import { ChangesPanel } from "./ChangesPanel.js";
 import { FilesPanel } from "./FilesPanel.js";
 import { TerminalPanel } from "./TerminalPanel.js";
 import { TreePanel } from "./TreePanel.js";
-import "../../styles/inspector.css";
 
 export interface InspectorDrawerProps {
   /** Called when the user clicks "Insert @path" in Files or Changes to drop a file ref into Composer. */
@@ -124,7 +123,11 @@ export function InspectorDrawer({
                   className="pi-inspector-panel-slot"
                   initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 4 }}
                   animate={reducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-                  exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -3 }}
+                  exit={
+                    reducedMotion
+                      ? { opacity: 0, transition: { duration: 0.05 } }
+                      : { opacity: 0, y: -2, transition: { duration: 0.075 } }
+                  }
                   transition={springSnappy}
                 >
                   {inspectorTab === "changes" ? (

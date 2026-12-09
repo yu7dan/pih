@@ -3,7 +3,6 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useWorkbenchLayout } from "../../state/index.js";
 import { resolveSpring, SPRING_GENTLE } from "../primitives/index.js";
 import { SettingsView } from "./SettingsView.js";
-import "../../styles/settings.css";
 
 export interface SettingsModalProps {
   /** Optional controlled open override; defaults to `useWorkbenchLayout().settingsOpen`. */

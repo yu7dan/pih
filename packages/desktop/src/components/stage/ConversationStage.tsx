@@ -1,4 +1,3 @@
-import "../../styles/stage.css";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowDown, Sparkles, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";

@@ -1,4 +1,3 @@
-import "../../styles/overlays.css";
 import { memo, useEffect, useRef, useState } from "react";
 import { AlertCircle, AlertTriangle, Info, RotateCcw, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";

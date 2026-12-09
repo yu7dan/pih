@@ -342,33 +342,35 @@ describe("Orca MIT monochrome CSS token audit (zero warm cast / zero AI slop)", 
     expect(primitivesCss).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
   });
 
-  it("preserves backwards-compatible Phase 1 token aliases for zero-breakage transition", () => {
-    const requiredLegacyTokens = [
+  it("contains zero legacy Phase 1 compatibility aliases and preserves canonical motion tokens", () => {
+    const legacyTokens = [
       "--surface-0",
       "--surface-1",
       "--surface-2",
-      "--surface-3",
-      "--surface-4",
       "--ink-primary",
       "--ink-secondary",
-      "--ink-tertiary",
-      "--ink-muted",
       "--signal-accent",
       "--signal-thinking",
       "--signal-live",
       "--signal-steer",
-      "--signal-queue",
-      "--signal-add",
-      "--signal-del",
+      "--canvas-measure",
+      "--composer-max-width",
+    ];
+    const combined = `${tokensCss}\n${motionCss}`;
+    for (const token of legacyTokens) {
+      expect(combined, `Legacy alias ${token} should be removed`).not.toContain(`${token}:`);
+    }
+
+    const requiredMotionTokens = [
       "--dur-instant",
       "--dur-micro",
       "--dur-standard",
+      "--dur-spatial",
       "--ease-out-expo",
+      "--ease-out-quart",
     ];
-
-    const combined = `${tokensCss}\n${motionCss}`;
-    for (const token of requiredLegacyTokens) {
-      expect(combined, `Missing legacy alias ${token}`).toContain(`${token}:`);
+    for (const token of requiredMotionTokens) {
+      expect(motionCss, `Missing motion token ${token}`).toContain(`${token}:`);
     }
   });
 });

@@ -20,7 +20,6 @@ import { ModelsSection } from "./ModelsSection.js";
 import { ProvidersSection } from "./ProvidersSection.js";
 import { ShortcutsSection } from "./ShortcutsSection.js";
 import { SETTINGS_NAV_ITEMS } from "./settings-helpers.js";
-import "../../styles/settings.css";
 
 export interface SettingsViewProps {
   /** Optional controlled active section; defaults to `useWorkbenchLayout().settingsSection`. */
@@ -140,9 +139,13 @@ export function SettingsView({
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={activeSection}
-                initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 6 }}
+                initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 5 }}
                 animate={reducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-                exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+                exit={
+                  reducedMotion
+                    ? { opacity: 0, transition: { duration: 0.05 } }
+                    : { opacity: 0, y: -3, transition: { duration: 0.075 } }
+                }
                 transition={springSnappy}
               >
                 {renderSectionBody(activeSection)}

@@ -4,6 +4,7 @@ export * from "./daemon-client-context.js";
 export * from "./DaemonProvider.js";
 export * from "./usePiDesktop.js";
 export * from "./stage-adapter.js";
+export * from "./palette-items.js";
 export * from "./toast-store.js";
 export * from "./settings-store.js";
 export * from "./SettingsProvider.js";

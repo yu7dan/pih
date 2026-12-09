@@ -266,7 +266,11 @@ export function SessionRow({
                 className="pi-session-row__checkbox-slot"
                 initial={reducedMotion ? { opacity: 0 } : { opacity: 0, x: -6, scale: 0.9 }}
                 animate={reducedMotion ? { opacity: 1 } : { opacity: 1, x: 0, scale: 1 }}
-                exit={reducedMotion ? { opacity: 0 } : { opacity: 0, x: -6, scale: 0.9 }}
+                exit={
+                  reducedMotion
+                    ? { opacity: 0, transition: { duration: 0.04 } }
+                    : { opacity: 0, x: -6, scale: 0.9, transition: { duration: 0.06 } }
+                }
                 transition={snappyTransition}
                 onClick={(event) => event.stopPropagation()}
               >
@@ -282,7 +286,11 @@ export function SessionRow({
                 className="pi-session-row__status-slot"
                 initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.85 }}
                 animate={reducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
-                exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.85 }}
+                exit={
+                  reducedMotion
+                    ? { opacity: 0, transition: { duration: 0.04 } }
+                    : { opacity: 0, scale: 0.85, transition: { duration: 0.06 } }
+                }
                 transition={snappyTransition}
               >
                 {isStreaming ? (

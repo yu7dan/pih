@@ -82,6 +82,10 @@
   color: var(--muted-foreground);
 }
 
+.pi-stage-empty-sub .pi-md-inline-code {
+  white-space: nowrap;
+}
+
 .pi-stage-starters {
   width: 100%;
   display: flex;

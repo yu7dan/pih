@@ -90,13 +90,28 @@ export function ChangesPanel({
       setTimeline(nextTimeline);
       setGitStatus(nextStatus);
       setDiffCache({});
-      onFileCountChange?.(nextTimeline.cumulativeFiles.length);
+      const workingCount = nextStatus.isGitRepo
+        ? nextStatus.stagedCount + nextStatus.unstagedCount + nextStatus.untrackedCount
+        : 0;
+      const badgeCount =
+        nextTimeline.cumulativeFiles.length > 0
+          ? nextTimeline.cumulativeFiles.length
+          : workingCount;
+      onFileCountChange?.(badgeCount);
+      if (
+        inspectTurnNumber === null &&
+        nextTimeline.turns.length === 0 &&
+        nextStatus.isGitRepo &&
+        workingCount > 0
+      ) {
+        setMode("worktree");
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load diff timeline");
     } finally {
       setLoading(false);
     }
-  }, [cwd, getGitStatus, getTurnDiffs, onFileCountChange, sessionId]);
+  }, [cwd, getGitStatus, getTurnDiffs, inspectTurnNumber, onFileCountChange, sessionId]);
 
   useEffect(() => {
     setCheckedPaths(new Set());

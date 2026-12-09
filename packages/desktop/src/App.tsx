@@ -1,25 +1,40 @@
-import { useCallback, useMemo } from "react";
-import { Composer } from "./components/composer/Composer.js";
+import { useCallback, useMemo, useRef } from "react";
+import { Composer, type ComposerHandle } from "./components/composer/Composer.js";
+import { InspectorDrawer } from "./components/inspector/index.js";
 import { CommandPalette, ExtensionUIHost } from "./components/overlays/index.js";
+import { SettingsModal } from "./components/settings/index.js";
 import { FolioRail } from "./components/shell/FolioRail.js";
 import { Titlebar } from "./components/shell/Titlebar.js";
 import { WelcomeFolio } from "./components/shell/WelcomeFolio.js";
 import { ConversationStage } from "./components/stage/index.js";
 import {
   DesktopProviders,
-  buildCommandPaletteItems,
+  buildDesktopPaletteItems,
   getStageWorkspaceMeta,
   mapNotificationsToToasts,
   mapSessionToLiveStatus,
   mapSessionToStageMessages,
+  useDesktopSettings,
   useDesktopToasts,
   usePiDesktop,
   useWorkbenchLayout,
   useWorkspaceOps,
 } from "./state/index.js";
 
+function toWorkspaceRelativePath(filePath: string, cwd?: string): string {
+  if (!cwd) return filePath;
+  const normalizedCwd = cwd.endsWith("/") ? cwd : `${cwd}/`;
+  return filePath.startsWith(normalizedCwd) ? filePath.slice(normalizedCwd.length) : filePath;
+}
+
 function DesktopShell() {
   const ctx = usePiDesktop();
+  const layout = useWorkbenchLayout();
+  const settings = useDesktopSettings();
+  const workspaceOps = useWorkspaceOps();
+  const { toasts: desktopToasts, pushToast, dismissToast } = useDesktopToasts();
+  const composerRef = useRef<ComposerHandle | null>(null);
+
   const {
     activeSession,
     projects,
@@ -32,9 +47,6 @@ function DesktopShell() {
     respondExtensionUI,
     dismissNotification,
   } = ctx;
-  const { toasts: desktopToasts, dismissToast } = useDesktopToasts();
-  const { openTurnDiff, openFilePreview } = useWorkbenchLayout();
-  const workspaceOps = useWorkspaceOps();
 
   const stageMessages = useMemo(
     () => (activeSession ? mapSessionToStageMessages(activeSession) : []),
@@ -51,10 +63,24 @@ function DesktopShell() {
     [activeSession, projects],
   );
 
-  const toasts = useMemo(() => {
-    const sessionNotifications = activeSession?.notifications ?? [];
-    return mapNotificationsToToasts([...desktopToasts, ...sessionNotifications]);
-  }, [activeSession?.notifications, desktopToasts]);
+  const toasts = useMemo(
+    () => mapNotificationsToToasts([...desktopToasts, ...(activeSession?.notifications ?? [])]),
+    [activeSession?.notifications, desktopToasts],
+  );
+
+  const paletteItems = useMemo(
+    () => buildDesktopPaletteItems({ ctx, layout, settings, workspaceOps, pushToast }),
+    [ctx, layout, pushToast, settings, workspaceOps],
+  );
+
+  const paletteContextLabel = useMemo(() => {
+    if (!activeSession || !workspaceMeta) {
+      return `${projects.length} indexed project${projects.length === 1 ? "" : "s"}`;
+    }
+    return [workspaceMeta.workspaceName, workspaceMeta.gitBranch, workspaceMeta.activeModelName]
+      .filter(Boolean)
+      .join(" · ");
+  }, [activeSession, projects.length, workspaceMeta]);
 
   const handleDismissToast = useCallback(
     (id: string) => {
@@ -64,18 +90,6 @@ function DesktopShell() {
     [dismissNotification, dismissToast],
   );
 
-  const paletteItems = useMemo(() => buildCommandPaletteItems(ctx), [ctx]);
-
-  const paletteContextLabel = useMemo(() => {
-    if (!activeSession || !workspaceMeta) {
-      return `${projects.length} indexed project${projects.length === 1 ? "" : "s"}`;
-    }
-    const parts = [workspaceMeta.workspaceName];
-    if (workspaceMeta.gitBranch) parts.push(workspaceMeta.gitBranch);
-    if (workspaceMeta.activeModelName) parts.push(workspaceMeta.activeModelName);
-    return parts.join(" · ");
-  }, [activeSession, projects.length, workspaceMeta]);
-
   const handleOpenExternal = useCallback((url: string) => {
     if (window.piDesktop?.openExternal) {
       void window.piDesktop.openExternal(url);
@@ -84,11 +98,34 @@ function DesktopShell() {
     }
   }, []);
 
-  const handleSelectStarterPrompt = useCallback(
-    (prompt: string) => {
-      void sendPrompt(prompt);
+  const handleOpenFile = useCallback(
+    (filePath: string) => {
+      layout.openFilePreview(toWorkspaceRelativePath(filePath, activeSession?.cwd));
     },
-    [sendPrompt],
+    [activeSession?.cwd, layout],
+  );
+
+  const handleInsertFilePath = useCallback((relativePath: string) => {
+    composerRef.current?.insertFilePath(relativePath);
+  }, []);
+
+  const handleForkFromEntry = useCallback(
+    (entryId: string) => {
+      void workspaceOps
+        .forkFromEntry(entryId)
+        .then((res) => {
+          if (!res.cancelled) {
+            pushToast({ message: "Forked conversation from selected turn", notifyType: "info" });
+          }
+        })
+        .catch((err) => {
+          pushToast({
+            message: err instanceof Error ? err.message : "Failed to fork conversation",
+            notifyType: "error",
+          });
+        });
+    },
+    [pushToast, workspaceOps],
   );
 
   const handleSteerDiffLine = useCallback(
@@ -106,28 +143,6 @@ function DesktopShell() {
     [activeSession?.isAgentRunning, sendPrompt, sendSteer],
   );
 
-  const handleForkFromEntry = useCallback(
-    (entryId: string) => {
-      void workspaceOps.forkFromEntry(entryId);
-    },
-    [workspaceOps],
-  );
-
-  const handleOpenFile = useCallback(
-    (filePath: string) => {
-      openFilePreview(filePath);
-    },
-    [openFilePreview],
-  );
-
-  const handleClearQueue = useCallback(() => {
-    void clearQueue();
-  }, [clearQueue]);
-
-  const handleAbort = useCallback(() => {
-    void abortRun();
-  }, [abortRun]);
-
   const activeDialog = activeSession?.pendingDialogs[0]?.request ?? null;
 
   return (
@@ -135,32 +150,37 @@ function DesktopShell() {
       <Titlebar />
       <div className="pi-workspace">
         <FolioRail />
-        <main className="pi-workspace-main">
-          {activeSession && liveStatus && workspaceMeta ? (
-            <>
-              <ConversationStage
-                messages={stageMessages}
-                liveStatus={liveStatus}
-                workspaceName={workspaceMeta.workspaceName}
-                gitBranch={workspaceMeta.gitBranch}
-                activeModelName={workspaceMeta.activeModelName}
-                bottomInsetPx={32}
-                onOpenExternal={handleOpenExternal}
-                onOpenFile={handleOpenFile}
-                onSteerDiffLine={handleSteerDiffLine}
-                onForkFromEntry={handleForkFromEntry}
-                onInspectTurnDiff={openTurnDiff}
-                onClearQueue={handleClearQueue}
-                onAbort={handleAbort}
-                onSelectStarterPrompt={handleSelectStarterPrompt}
-              />
-              <Composer hideStageTelemetry />
-            </>
-          ) : (
-            <WelcomeFolio />
-          )}
-        </main>
+        <div className="pi-workspace-frame">
+          <main className="pi-workspace-main">
+            {activeSession && liveStatus && workspaceMeta ? (
+              <>
+                <ConversationStage
+                  messages={stageMessages}
+                  liveStatus={liveStatus}
+                  workspaceName={workspaceMeta.workspaceName}
+                  gitBranch={workspaceMeta.gitBranch}
+                  activeModelName={workspaceMeta.activeModelName}
+                  bottomInsetPx={32}
+                  onOpenExternal={handleOpenExternal}
+                  onOpenFile={handleOpenFile}
+                  onSteerDiffLine={handleSteerDiffLine}
+                  onForkFromEntry={handleForkFromEntry}
+                  onInspectTurnDiff={layout.openTurnDiff}
+                  onClearQueue={() => void clearQueue()}
+                  onAbort={() => void abortRun()}
+                  onSelectStarterPrompt={(prompt) => void sendPrompt(prompt)}
+                />
+                <Composer hideStageTelemetry composerRef={composerRef} />
+              </>
+            ) : (
+              <WelcomeFolio />
+            )}
+          </main>
+          <InspectorDrawer onInsertFilePath={handleInsertFilePath} />
+        </div>
       </div>
+
+      <SettingsModal />
 
       <ExtensionUIHost
         activeRequest={activeDialog}

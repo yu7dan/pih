@@ -74,7 +74,7 @@ const VALID_EDITORS: ReadonlySet<DesktopEditor> = new Set([
   "terminal",
 ]);
 
-const SURFACE_0_DARK = "#0a0a0a";
+const SURFACE_0_DARK = "#0f0f0f";
 const SURFACE_0_LIGHT = "#f5f5f5";
 
 let currentTheme: DesktopTheme = nativeTheme.shouldUseDarkColors ? "dark" : "light";

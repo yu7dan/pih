@@ -780,9 +780,9 @@ export function buildCommandPaletteItems(
   items.push({
     id: "action-toggle-theme",
     group: "actions",
-    title: theme === "dark" ? "Switch to Atelier Paper (Light)" : "Switch to Obsidian Studio (Dark)",
-    subtitle: `Current theme: ${theme === "dark" ? "Obsidian Studio Dark" : "Atelier Paper Light"}`,
-    keywords: ["theme", "dark", "light", "appearance", "obsidian", "atelier"],
+    title: theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode",
+    subtitle: `Current appearance: ${theme === "dark" ? "Dark" : "Light"}`,
+    keywords: ["theme", "dark", "light", "appearance", "toggle"],
     shortcut: ["⌘", "⇧", "L"],
     icon: "theme",
     onSelect: toggleTheme,
@@ -791,7 +791,7 @@ export function buildCommandPaletteItems(
   items.push({
     id: "action-toggle-sidebar",
     group: "actions",
-    title: sidebarOpen ? "Hide Folio Navigation Rail" : "Show Folio Navigation Rail",
+    title: sidebarOpen ? "Hide Sidebar" : "Show Sidebar",
     subtitle: "Toggle left workspace & session sidebar",
     keywords: ["sidebar", "rail", "folio", "toggle", "panel"],
     shortcut: ["⌘", "B"],

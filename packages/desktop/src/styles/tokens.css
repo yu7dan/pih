@@ -14,7 +14,6 @@
   /* Typography Families */
   --font-sans: 'Geist Variable', 'Geist', -apple-system, BlinkMacSystemFont,
     'SF Pro Text', sans-serif;
-  --font-display: var(--font-sans);
   --font-mono: 'SF Mono', SFMono-Regular, ui-monospace, 'JetBrains Mono', Menlo,
     Consolas, monospace;
 
@@ -82,14 +81,7 @@
   --sidebar-width: 264px;
   --inspector-width: 340px;
   --chat-content-max-width: 46rem; /* 736px */
-
-  /* Legacy Spatial Dimension Aliases (Wave 1 -> Wave 2 compatibility) */
-  --titlebar-height: var(--app-header-height);
-  --rail-tree-width: var(--sidebar-width);
-  --rail-diff-width: var(--inspector-width);
-  --canvas-measure: var(--chat-content-max-width);
   --prose-measure: 68ch;
-  --composer-max-width: var(--chat-content-max-width);
 
   /* Z-Index Strata */
   --z-base: 0;
@@ -188,9 +180,10 @@
   --shadow-floating: 0 12px 32px -6px rgb(0 0 0 / 0.14), 0 2px 6px rgb(0 0 0 / 0.06);
   --shadow-pill: 0 1px 2px rgb(0 0 0 / 0.06), 0 0 0 0.5px rgb(0 0 0 / 0.05);
 
-  /* Selection & Scrollbar */
+  /* Selection, Focus & Scrollbar */
   --selection-bg: color-mix(in srgb, var(--status-info) 16%, transparent);
   --selection-ink: var(--foreground);
+  --ring-focus: 0 0 0 2px var(--background), 0 0 0 3.5px var(--ring);
   --scrollbar-thumb: rgb(0 0 0 / 0.14);
   --scrollbar-thumb-hover: rgb(0 0 0 / 0.28);
 
@@ -202,81 +195,6 @@
   --syntax-type: #007acc;
   --syntax-comment: #737373;
   --syntax-operator: #525252;
-
-  /* ------------------------------------------------------------------------
-     Legacy Phase 1 Token Aliases (Mapped Cleanly to Orca Monochrome)
-     ------------------------------------------------------------------------ */
-  --surface-0: var(--shell-frame);
-  --surface-1: var(--background);
-  --surface-2: var(--card);
-  --surface-3: var(--secondary);
-  --surface-4: var(--accent);
-  --surface-glass: var(--floating-surface);
-  --surface-glass-strong: var(--dialog-surface);
-  --surface-canvas-fade: linear-gradient(
-    to bottom,
-    rgb(255 255 255 / 0) 0%,
-    rgb(255 255 255 / 0.9) 44%,
-    #ffffff 100%
-  );
-  --scrim-backdrop: rgb(0 0 0 / 0.28);
-
-  --ink-primary: var(--foreground);
-  --ink-secondary: color-mix(in srgb, var(--foreground) 72%, var(--background));
-  --ink-tertiary: var(--muted-foreground);
-  --ink-muted: color-mix(in srgb, var(--muted-foreground) 70%, var(--background));
-  --ink-inverse: var(--primary-foreground);
-
-  --border-hairline: var(--menu-separator);
-  --border-subtle: var(--border);
-  --border-highlight: rgb(255 255 255 / 0.85);
-  --border-focus: var(--ring);
-  --ring-focus: 0 0 0 2px var(--background), 0 0 0 3.5px var(--ring);
-
-  --signal-accent: var(--primary);
-  --signal-accent-ink: var(--foreground);
-  --signal-accent-tint: color-mix(in srgb, var(--foreground) 6%, transparent);
-  --signal-accent-border: color-mix(in srgb, var(--foreground) 16%, transparent);
-
-  --signal-thinking: var(--muted-foreground);
-  --signal-thinking-ink: var(--foreground);
-  --signal-thinking-tint: color-mix(in srgb, var(--foreground) 4.5%, transparent);
-  --signal-thinking-border: color-mix(in srgb, var(--foreground) 14%, transparent);
-
-  --signal-live: var(--status-info);
-  --signal-live-ink: var(--status-info);
-  --signal-live-tint: var(--status-info-bg);
-  --signal-live-border: color-mix(in srgb, var(--status-info) 26%, transparent);
-
-  --signal-steer: var(--destructive);
-  --signal-steer-ink: var(--destructive);
-  --signal-steer-tint: var(--destructive-surface);
-  --signal-steer-border: var(--destructive-border);
-
-  --signal-queue: var(--status-warning);
-  --signal-queue-ink: var(--status-warning-text);
-  --signal-queue-tint: var(--status-warning-bg);
-  --signal-queue-border: color-mix(in srgb, var(--status-warning) 28%, transparent);
-
-  --signal-add: var(--status-success);
-  --signal-add-ink: var(--status-success);
-  --signal-add-tint: var(--diff-added-bg);
-  --signal-add-gutter: color-mix(in srgb, var(--git-added) 18%, transparent);
-  --signal-add-border: var(--status-success-border);
-
-  --signal-del: var(--destructive);
-  --signal-del-ink: var(--destructive);
-  --signal-del-tint: var(--diff-removed-bg);
-  --signal-del-gutter: color-mix(in srgb, var(--git-deleted) 18%, transparent);
-  --signal-del-border: var(--destructive-border);
-
-  --signal-hunk-bg: color-mix(in srgb, var(--foreground) 4%, transparent);
-  --signal-hunk-ink: var(--muted-foreground);
-
-  --shadow-sm: var(--shadow-card);
-  --shadow-md: var(--shadow-floating);
-  --shadow-lg: var(--shadow-floating);
-  --shadow-composer: var(--shadow-card);
 }
 
 /* --------------------------------------------------------------------------
@@ -363,9 +281,10 @@
   --shadow-floating: 0 16px 40px -8px rgb(0 0 0 / 0.6), 0 3px 8px rgb(0 0 0 / 0.35);
   --shadow-pill: 0 1px 2px rgb(0 0 0 / 0.35), 0 0 0 0.5px rgb(255 255 255 / 0.08);
 
-  /* Selection & Scrollbar */
+  /* Selection, Focus & Scrollbar */
   --selection-bg: color-mix(in srgb, var(--status-info) 26%, transparent);
   --selection-ink: #ffffff;
+  --ring-focus: 0 0 0 2px var(--background), 0 0 0 3.5px var(--ring);
   --scrollbar-thumb: rgb(255 255 255 / 0.14);
   --scrollbar-thumb-hover: rgb(255 255 255 / 0.28);
 
@@ -377,81 +296,6 @@
   --syntax-type: #7dd3fc;
   --syntax-comment: #737373;
   --syntax-operator: #a3a3a3;
-
-  /* ------------------------------------------------------------------------
-     Legacy Phase 1 Token Aliases (Mapped Cleanly to Orca Dark Monochrome)
-     ------------------------------------------------------------------------ */
-  --surface-0: var(--shell-frame);
-  --surface-1: var(--background);
-  --surface-2: var(--card);
-  --surface-3: var(--secondary);
-  --surface-4: var(--accent);
-  --surface-glass: var(--floating-surface);
-  --surface-glass-strong: var(--dialog-surface);
-  --surface-canvas-fade: linear-gradient(
-    to bottom,
-    rgb(10 10 10 / 0) 0%,
-    rgb(10 10 10 / 0.9) 44%,
-    #0a0a0a 100%
-  );
-  --scrim-backdrop: rgb(0 0 0 / 0.62);
-
-  --ink-primary: var(--foreground);
-  --ink-secondary: color-mix(in srgb, var(--foreground) 76%, var(--background));
-  --ink-tertiary: var(--muted-foreground);
-  --ink-muted: color-mix(in srgb, var(--muted-foreground) 68%, var(--background));
-  --ink-inverse: var(--primary-foreground);
-
-  --border-hairline: var(--menu-separator);
-  --border-subtle: var(--border);
-  --border-highlight: rgb(255 255 255 / 0.05);
-  --border-focus: var(--ring);
-  --ring-focus: 0 0 0 2px var(--background), 0 0 0 3.5px var(--ring);
-
-  --signal-accent: var(--primary);
-  --signal-accent-ink: var(--foreground);
-  --signal-accent-tint: color-mix(in srgb, var(--foreground) 8%, transparent);
-  --signal-accent-border: color-mix(in srgb, var(--foreground) 18%, transparent);
-
-  --signal-thinking: var(--muted-foreground);
-  --signal-thinking-ink: var(--foreground);
-  --signal-thinking-tint: color-mix(in srgb, var(--foreground) 6%, transparent);
-  --signal-thinking-border: color-mix(in srgb, var(--foreground) 14%, transparent);
-
-  --signal-live: var(--status-info);
-  --signal-live-ink: var(--status-info);
-  --signal-live-tint: var(--status-info-bg);
-  --signal-live-border: color-mix(in srgb, var(--status-info) 28%, transparent);
-
-  --signal-steer: var(--destructive);
-  --signal-steer-ink: var(--destructive);
-  --signal-steer-tint: var(--destructive-surface);
-  --signal-steer-border: var(--destructive-border);
-
-  --signal-queue: var(--status-warning);
-  --signal-queue-ink: var(--status-warning-text);
-  --signal-queue-tint: var(--status-warning-bg);
-  --signal-queue-border: color-mix(in srgb, var(--status-warning) 30%, transparent);
-
-  --signal-add: var(--status-success);
-  --signal-add-ink: var(--status-success);
-  --signal-add-tint: var(--diff-added-bg);
-  --signal-add-gutter: color-mix(in srgb, var(--git-added) 20%, transparent);
-  --signal-add-border: var(--status-success-border);
-
-  --signal-del: var(--destructive);
-  --signal-del-ink: var(--destructive);
-  --signal-del-tint: var(--diff-removed-bg);
-  --signal-del-gutter: color-mix(in srgb, var(--git-deleted) 22%, transparent);
-  --signal-del-border: var(--destructive-border);
-
-  --signal-hunk-bg: color-mix(in srgb, var(--foreground) 5%, transparent);
-  --signal-hunk-ink: var(--muted-foreground);
-
-  --shadow-sm: var(--shadow-card);
-  --shadow-md: var(--shadow-floating);
-  --shadow-lg: var(--shadow-floating);
-  --shadow-composer: var(--shadow-card);
 }
 
 /* --------------------------------------------------------------------------

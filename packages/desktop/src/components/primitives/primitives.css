@@ -126,6 +126,7 @@
 
 .pi-odometer__affix {
   display: inline-block;
+  white-space: pre;
 }
 
 .pi-odometer__digits {

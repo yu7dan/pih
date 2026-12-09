@@ -222,8 +222,8 @@ export function ContextUsagePopover({
         >
           <ProgressRing
             progress={fraction}
-            size={18}
-            strokeWidth={2}
+            size={15}
+            strokeWidth={1.75}
             indeterminate={isCompacting}
             tone={ringTone}
             ariaLabel="Context usage"
