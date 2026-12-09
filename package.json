@@ -1,0 +1,26 @@
+{
+  "name": "pi-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Native-feeling desktop client built natively around Pi (@earendil-works/pi-coding-agent)",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @pi-desktop/shared && npm run build -w @pi-desktop/daemon && npm run build -w @pi-desktop/desktop",
+    "typecheck": "npm run build -w @pi-desktop/shared && npm run typecheck -w @pi-desktop/shared && npm run typecheck -w @pi-desktop/daemon && npm run typecheck -w @pi-desktop/desktop",
+    "test": "npm run build -w @pi-desktop/shared && npm run test -w @pi-desktop/shared && npm run test -w @pi-desktop/daemon",
+    "dev:daemon": "npm run build -w @pi-desktop/shared && npm run dev -w @pi-desktop/daemon",
+    "dev:desktop": "npm run build -w @pi-desktop/shared && npm run dev -w @pi-desktop/desktop"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vite": "^6.3.1",
+    "vitest": "^3.1.1"
+  }
+}
