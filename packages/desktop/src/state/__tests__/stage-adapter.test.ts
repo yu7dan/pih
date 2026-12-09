@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createInitialSessionViewState } from "../session-reducer.js";
+import { createInitialSessionViewState, sessionReducer } from "../session-reducer.js";
 import {
   buildCommandPaletteItems,
   getStageWorkspaceMeta,
@@ -368,5 +368,98 @@ describe("stage-adapter", () => {
     expect(items.some((i) => i.id === "action-toggle-theme")).toBe(true);
     expect(items.some((i) => i.id === "action-toggle-sidebar")).toBe(true);
     expect(items.some((i) => i.id === "slash-skill-review")).toBe(true);
+  });
+
+  it("propagates entryId from entry_appended and HYDRATE_ENTRIES onto StageMessageItem and preserves toast actions", () => {
+    let session = makePopulatedSession();
+
+    // Hydrate entries matching the user and assistant items
+    session = sessionReducer(session, {
+      type: "HYDRATE_ENTRIES",
+      entries: [
+        {
+          type: "message",
+          id: "entry-u1",
+          parentId: null,
+          timestamp: "2026-12-09T00:00:01Z",
+          message: { role: "user", content: "Check the workspace", timestamp: 1_700_000_001_000 },
+        },
+        {
+          type: "message",
+          id: "entry-a1",
+          parentId: "entry-u1",
+          timestamp: "2026-12-09T00:00:02Z",
+          message: {
+            role: "assistant",
+            content: [{ type: "text", text: "Inspecting files now." }],
+            api: "anthropic-messages",
+            provider: "anthropic",
+            model: "claude-sonnet-4-5",
+            usage: {
+              input: 10,
+              output: 5,
+              cacheRead: 0,
+              cacheWrite: 0,
+              totalTokens: 15,
+              cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, total: 0 },
+            },
+            stopReason: "stop",
+            timestamp: 1_700_000_001_500,
+          },
+        },
+      ],
+    });
+
+    const mapped = mapSessionToStageMessages(session);
+    expect(mapped[0]?.kind === "user" && mapped[0].entryId).toBe("entry-u1");
+    expect(mapped[1]?.kind === "assistant" && mapped[1].entryId).toBe("entry-a1");
+
+    // Also verify live `entry_appended` attaches entryId to a newly arrived user item
+    const fresh = createInitialSessionViewState("sess-2", "/repo");
+    const withMsg = sessionReducer(fresh, {
+      type: "PI_EVENT",
+      event: {
+        type: "message_start",
+        message: { role: "user", content: "Live turn", timestamp: 1_700_000_010_000 },
+      },
+    });
+    const withEntry = sessionReducer(withMsg, {
+      type: "PI_EVENT",
+      event: {
+        type: "entry_appended",
+        entry: {
+          type: "message",
+          id: "entry-live-1",
+          parentId: null,
+          timestamp: "2026-12-09T00:00:10Z",
+          message: { role: "user", content: "Live turn", timestamp: 1_700_000_010_000 },
+        },
+      },
+    });
+    const liveMapped = mapSessionToStageMessages(withEntry);
+    expect(liveMapped[0]?.kind === "user" && liveMapped[0].entryId).toBe("entry-live-1");
+
+    // Verify Undo action & durationMs survive mapNotificationsToToasts
+    const onUndo = vi.fn();
+    const toasts = mapNotificationsToToasts([
+      {
+        id: "t-undo",
+        message: "Session moved to trash",
+        notifyType: "info",
+        timestamp: 1_700_000_020_000,
+        durationMs: 7000,
+        action: { label: "Undo", onClick: onUndo },
+      },
+    ]);
+    expect(toasts).toEqual([
+      {
+        id: "t-undo",
+        message: "Session moved to trash",
+        notifyType: "info",
+        createdAt: 1_700_000_020_000,
+        durationMs: 7000,
+        action: { label: "Undo", onClick: onUndo },
+      },
+    ]);
   });
 });

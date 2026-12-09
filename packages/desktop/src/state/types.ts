@@ -18,6 +18,7 @@ import type {
   RpcExtensionUIResponse,
   RpcSessionState,
   RpcSlashCommand,
+  SessionEntry,
   SessionStats,
   SessionSummary,
   StopReason,
@@ -94,6 +95,7 @@ export interface BashExecutionItem {
 export interface UserTurnItem {
   kind: "user";
   id: string;
+  entryId?: string;
   text: string;
   images: ImageContent[];
   timestamp: number;
@@ -103,6 +105,7 @@ export interface UserTurnItem {
 export interface AssistantTurnItem {
   kind: "assistant";
   id: string;
+  entryId?: string;
   /** Ordered content blocks preserving exact Pi `contentIndex` interleaving. */
   blocks: AssistantContentSegment[];
   thinkingSegments: ThinkingSegment[];
@@ -124,12 +127,14 @@ export interface AssistantTurnItem {
 export interface BashTurnItem {
   kind: "bash";
   id: string;
+  entryId?: string;
   bash: BashExecutionItem;
 }
 
 export interface CompactionTurnItem {
   kind: "compaction";
   id: string;
+  entryId?: string;
   summary: string;
   tokensBefore: number;
   timestamp: number;
@@ -138,6 +143,7 @@ export interface CompactionTurnItem {
 export interface BranchSummaryTurnItem {
   kind: "branch_summary";
   id: string;
+  entryId?: string;
   summary: string;
   fromId: string | null;
   timestamp: number;
@@ -146,6 +152,7 @@ export interface BranchSummaryTurnItem {
 export interface CustomTurnItem {
   kind: "custom";
   id: string;
+  entryId?: string;
   customType: string;
   content: string;
   display: boolean;
@@ -181,12 +188,21 @@ export interface ExtensionDialogItem {
   expiresAt?: number;
 }
 
-export interface NotificationToast {
+export interface DesktopToastAction {
+  label: string;
+  onClick: () => void | Promise<void>;
+}
+
+export interface DesktopToast {
   id: string;
   message: string;
   notifyType: "info" | "warning" | "error";
   timestamp: number;
+  durationMs?: number;
+  action?: DesktopToastAction;
 }
+
+export type NotificationToast = DesktopToast;
 
 export interface StatusPill {
   key: string;
@@ -292,6 +308,7 @@ export type SessionReducerAction =
   | { type: "UPDATE_DESCRIPTOR"; descriptor: LiveSessionDescriptor; now?: number }
   | { type: "HYDRATE_STATE"; state: RpcSessionState; now?: number }
   | { type: "HYDRATE_MESSAGES"; messages: AgentMessage[]; now?: number }
+  | { type: "HYDRATE_ENTRIES"; entries: SessionEntry[]; now?: number }
   | { type: "HYDRATE_MODELS"; models: PiModel[]; now?: number }
   | { type: "HYDRATE_THINKING_LEVELS"; levels: ThinkingLevel[]; now?: number }
   | { type: "HYDRATE_COMMANDS"; commands: RpcSlashCommand[]; now?: number }

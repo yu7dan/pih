@@ -21,7 +21,7 @@ import type {
 import { formatRelativeTime, getPathBasename } from "../lib/format.js";
 import type {
   ActiveSessionViewState,
-  NotificationToast,
+  DesktopToast,
   PiDesktopContextValue,
   SessionRuntimePhase,
   ToolCallItem,
@@ -204,6 +204,7 @@ export function mapSessionToStageMessages(
               : undefined,
           deliveryMode: item.source,
           turnNumber,
+          ...(item.entryId ? { entryId: item.entryId } : {}),
         });
         break;
       }
@@ -278,6 +279,7 @@ export function mapSessionToStageMessages(
           errorMessage: item.errorMessage,
           usage: item.usage,
           turnNumber: turnNumber > 0 ? turnNumber : undefined,
+          ...(item.entryId ? { entryId: item.entryId } : {}),
         });
         break;
       }
@@ -299,6 +301,7 @@ export function mapSessionToStageMessages(
           fullOutputPath: b.fullOutputPath,
           excludeFromContext: b.excludeFromContext,
           turnNumber,
+          ...(item.entryId ? { entryId: item.entryId } : {}),
         });
         break;
       }
@@ -310,6 +313,7 @@ export function mapSessionToStageMessages(
           timestamp: item.timestamp,
           summary: item.summary,
           tokensBefore: item.tokensBefore,
+          ...(item.entryId ? { entryId: item.entryId } : {}),
         });
         break;
       }
@@ -321,6 +325,7 @@ export function mapSessionToStageMessages(
           timestamp: item.timestamp,
           summary: item.summary,
           fromId: item.fromId,
+          ...(item.entryId ? { entryId: item.entryId } : {}),
         });
         break;
       }
@@ -333,6 +338,7 @@ export function mapSessionToStageMessages(
           customType: item.customType,
           text: item.content,
           display: item.display,
+          ...(item.entryId ? { entryId: item.entryId } : {}),
         });
         break;
       }
@@ -484,16 +490,18 @@ export function mapSessionToLiveStatus(
 }
 
 /**
- * Maps active session non-blocking notifications to `ExtensionToastItem[]`.
+ * Maps active session / global desktop toasts to `ExtensionToastItem[]`.
  */
 export function mapNotificationsToToasts(
-  notifications: readonly NotificationToast[],
+  notifications: readonly DesktopToast[],
 ): ExtensionToastItem[] {
   return notifications.map((n) => ({
     id: n.id,
     message: n.message,
     notifyType: n.notifyType,
     createdAt: n.timestamp,
+    ...(n.durationMs !== undefined ? { durationMs: n.durationMs } : {}),
+    ...(n.action ? { action: n.action } : {}),
   }));
 }
 

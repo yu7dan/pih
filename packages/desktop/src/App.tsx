@@ -5,15 +5,18 @@ import { FolioRail } from "./components/shell/FolioRail.js";
 import { Titlebar } from "./components/shell/Titlebar.js";
 import { WelcomeFolio } from "./components/shell/WelcomeFolio.js";
 import { ConversationStage } from "./components/stage/index.js";
-import { DaemonProvider } from "./state/DaemonProvider.js";
 import {
+  DesktopProviders,
   buildCommandPaletteItems,
   getStageWorkspaceMeta,
   mapNotificationsToToasts,
   mapSessionToLiveStatus,
   mapSessionToStageMessages,
-} from "./state/stage-adapter.js";
-import { usePiDesktop } from "./state/usePiDesktop.js";
+  useDesktopToasts,
+  usePiDesktop,
+  useWorkbenchLayout,
+  useWorkspaceOps,
+} from "./state/index.js";
 
 function DesktopShell() {
   const ctx = usePiDesktop();
@@ -29,6 +32,9 @@ function DesktopShell() {
     respondExtensionUI,
     dismissNotification,
   } = ctx;
+  const { toasts: desktopToasts, dismissToast } = useDesktopToasts();
+  const { openTurnDiff, openFilePreview } = useWorkbenchLayout();
+  const workspaceOps = useWorkspaceOps();
 
   const stageMessages = useMemo(
     () => (activeSession ? mapSessionToStageMessages(activeSession) : []),
@@ -45,9 +51,17 @@ function DesktopShell() {
     [activeSession, projects],
   );
 
-  const toasts = useMemo(
-    () => (activeSession ? mapNotificationsToToasts(activeSession.notifications) : []),
-    [activeSession],
+  const toasts = useMemo(() => {
+    const sessionNotifications = activeSession?.notifications ?? [];
+    return mapNotificationsToToasts([...desktopToasts, ...sessionNotifications]);
+  }, [activeSession?.notifications, desktopToasts]);
+
+  const handleDismissToast = useCallback(
+    (id: string) => {
+      dismissToast(id);
+      dismissNotification(id);
+    },
+    [dismissNotification, dismissToast],
   );
 
   const paletteItems = useMemo(() => buildCommandPaletteItems(ctx), [ctx]);
@@ -92,6 +106,20 @@ function DesktopShell() {
     [activeSession?.isAgentRunning, sendPrompt, sendSteer],
   );
 
+  const handleForkFromEntry = useCallback(
+    (entryId: string) => {
+      void workspaceOps.forkFromEntry(entryId);
+    },
+    [workspaceOps],
+  );
+
+  const handleOpenFile = useCallback(
+    (filePath: string) => {
+      openFilePreview(filePath);
+    },
+    [openFilePreview],
+  );
+
   const handleClearQueue = useCallback(() => {
     void clearQueue();
   }, [clearQueue]);
@@ -118,7 +146,10 @@ function DesktopShell() {
                 activeModelName={workspaceMeta.activeModelName}
                 bottomInsetPx={32}
                 onOpenExternal={handleOpenExternal}
+                onOpenFile={handleOpenFile}
                 onSteerDiffLine={handleSteerDiffLine}
+                onForkFromEntry={handleForkFromEntry}
+                onInspectTurnDiff={openTurnDiff}
                 onClearQueue={handleClearQueue}
                 onAbort={handleAbort}
                 onSelectStarterPrompt={handleSelectStarterPrompt}
@@ -136,7 +167,7 @@ function DesktopShell() {
         pendingCount={activeSession?.pendingDialogs.length ?? 0}
         onRespond={(response) => void respondExtensionUI(response)}
         toasts={toasts}
-        onDismissToast={dismissNotification}
+        onDismissToast={handleDismissToast}
       />
 
       <CommandPalette
@@ -151,8 +182,8 @@ function DesktopShell() {
 
 export function App() {
   return (
-    <DaemonProvider>
+    <DesktopProviders>
       <DesktopShell />
-    </DaemonProvider>
+    </DesktopProviders>
   );
 }

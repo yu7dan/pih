@@ -184,6 +184,18 @@ const ToastItemView = memo(function ToastItemView({ toast, onDismiss }: ToastIte
         {toast.notifyType === "info" ? <InfoIcon size={14} /> : <AlertIcon size={14} />}
       </span>
       <span className="pi-toast-message">{toast.message}</span>
+      {toast.action ? (
+        <button
+          type="button"
+          className="pi-overlay-btn pi-interactive"
+          onClick={() => {
+            void toast.action?.onClick();
+            onDismiss(toast.id);
+          }}
+        >
+          {toast.action.label}
+        </button>
+      ) : null}
       <button
         type="button"
         className="pi-toast-close pi-interactive"

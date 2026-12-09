@@ -9,6 +9,7 @@ import {
   type JsonObject,
   type LiveSessionDescriptor,
   type PiRpcEvent,
+  type SessionEntry,
   type TextContent,
   type ThinkingContent,
   type ToolCall,
@@ -1371,9 +1372,115 @@ function reducePiEvent(
         ],
       };
 
-    case "entry_appended":
-      return state;
+    case "entry_appended": {
+      const targetKind = resolveStreamKindForEntry(event.entry);
+      if (!targetKind) return state;
+      const nextItems = attachSingleEntryId(state.items, targetKind, event.entry.id);
+      if (nextItems === state.items) return state;
+      return { ...state, items: nextItems };
+    }
   }
+}
+
+function resolveStreamKindForEntry(
+  entry: SessionEntry,
+): Exclude<StreamTurnItem["kind"], "system_notice"> | null {
+  switch (entry.type) {
+    case "message":
+      switch (entry.message.role) {
+        case "user":
+          return "user";
+        case "assistant":
+          return "assistant";
+        case "bashExecution":
+          return "bash";
+        case "compactionSummary":
+          return "compaction";
+        case "branchSummary":
+          return "branch_summary";
+        case "custom":
+          return entry.message.display === false ? null : "custom";
+        default:
+          return null;
+      }
+    case "compaction":
+      return "compaction";
+    case "branch_summary":
+      return "branch_summary";
+    case "custom_message":
+      return entry.display ? "custom" : null;
+    default:
+      return null;
+  }
+}
+
+function attachSingleEntryId(
+  items: StreamTurnItem[],
+  kind: Exclude<StreamTurnItem["kind"], "system_notice">,
+  entryId: string,
+): StreamTurnItem[] {
+  for (let i = items.length - 1; i >= 0; i -= 1) {
+    const item = items[i];
+    if (!item || item.kind !== kind) continue;
+    if (item.entryId) {
+      // Most recent matching item already carries an entryId; avoid overwriting earlier items
+      return items;
+    }
+    const next = [...items];
+    next[i] = { ...item, entryId };
+    return next;
+  }
+  return items;
+}
+
+function attachHydratedEntryIds(
+  items: StreamTurnItem[],
+  entries: readonly SessionEntry[],
+): StreamTurnItem[] {
+  if (items.length === 0 || entries.length === 0) return items;
+
+  const queues: Record<Exclude<StreamTurnItem["kind"], "system_notice">, string[]> = {
+    user: [],
+    assistant: [],
+    bash: [],
+    compaction: [],
+    branch_summary: [],
+    custom: [],
+  };
+
+  for (const entry of entries) {
+    const kind = resolveStreamKindForEntry(entry);
+    if (kind) {
+      queues[kind].push(entry.id);
+    }
+  }
+
+  let changed = false;
+  const cursors: Record<Exclude<StreamTurnItem["kind"], "system_notice">, number> = {
+    user: 0,
+    assistant: 0,
+    bash: 0,
+    compaction: 0,
+    branch_summary: 0,
+    custom: 0,
+  };
+
+  const next = items.map((item) => {
+    if (item.kind === "system_notice") return item;
+    const queue = queues[item.kind];
+    const idx = cursors[item.kind];
+    if (idx < queue.length) {
+      cursors[item.kind] = idx + 1;
+      const entryId = queue[idx]!;
+      if (item.entryId !== entryId) {
+        changed = true;
+        return { ...item, entryId };
+      }
+    }
+    return item;
+  });
+
+  return changed ? next : items;
 }
 
 export function sessionReducer(
@@ -1437,6 +1544,18 @@ export function sessionReducer(
           items: hydratedItems,
           hydrated: true,
           hydrating: false,
+        },
+        now,
+      );
+    }
+
+    case "HYDRATE_ENTRIES": {
+      const enrichedItems = attachHydratedEntryIds(state.items, action.entries);
+      if (enrichedItems === state.items) return state;
+      return finalizeState(
+        {
+          ...state,
+          items: enrichedItems,
         },
         now,
       );

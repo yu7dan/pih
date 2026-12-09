@@ -1,11 +1,13 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import { App } from "./App.js";
+import "@fontsource-variable/geist";
 import "./styles/tokens.css";
 import "./styles/motion.css";
 import "./styles/app.css";
 import "./styles/stage.css";
 import "./styles/overlays.css";
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { MotionConfig } from "motion/react";
+import { App } from "./App.js";
 
 const container = document.getElementById("root");
 if (!container) {
@@ -14,6 +16,8 @@ if (!container) {
 
 createRoot(container).render(
   <StrictMode>
-    <App />
+    <MotionConfig reducedMotion="user">
+      <App />
+    </MotionConfig>
   </StrictMode>,
 );

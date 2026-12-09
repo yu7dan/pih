@@ -5,6 +5,11 @@ import type {
 
 export type ExtensionToastTone = "info" | "warning" | "error";
 
+export interface ExtensionToastAction {
+  label: string;
+  onClick: () => void | Promise<void>;
+}
+
 export interface ExtensionToastItem {
   id: string;
   message: string;
@@ -13,6 +18,8 @@ export interface ExtensionToastItem {
   createdAt: number;
   /** Optional auto-dismiss duration in ms (defaults to 4200ms info, 6000ms warning/error). */
   durationMs?: number;
+  /** Optional tactile action button (e.g. Undo on session trash). */
+  action?: ExtensionToastAction;
 }
 
 export interface ToastStackProps {

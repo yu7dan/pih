@@ -130,6 +130,7 @@ export interface StageBashMessage {
   fullOutputPath?: string;
   excludeFromContext?: boolean;
   turnNumber?: number;
+  entryId?: string;
 }
 
 export interface StageCompactionMessage {
@@ -142,6 +143,7 @@ export interface StageCompactionMessage {
   estimatedTokensAfter?: number;
   readFiles?: string[];
   modifiedFiles?: string[];
+  entryId?: string;
 }
 
 export interface StageBranchSummaryMessage {
@@ -151,6 +153,7 @@ export interface StageBranchSummaryMessage {
   timestamp: number;
   summary: string;
   fromId: string | null;
+  entryId?: string;
 }
 
 export interface StageCustomMessage {
@@ -163,6 +166,7 @@ export interface StageCustomMessage {
   images?: StageImageAttachment[];
   display?: boolean;
   details?: unknown;
+  entryId?: string;
 }
 
 export type StageMessageItem =

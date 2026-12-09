@@ -38,6 +38,7 @@ import type {
   RestoredQueueText,
   SessionReducerAction,
 } from "./types.js";
+import { DaemonClientContext, type DaemonClientBridge } from "./daemon-client-context.js";
 import { PiDesktopContext } from "./usePiDesktop.js";
 
 const THEME_STORAGE_KEY = "pi-desktop:theme";
@@ -85,10 +86,17 @@ function applyThemeToDom(theme: DesktopTheme, animate: boolean): void {
 
 export interface DaemonProviderProps {
   children: ReactNode;
+  /**
+   * When true (default when composed via `<DesktopProviders>`), theme DOM sync and
+   * global shortcut bindings are delegated to `<SettingsProvider>` and
+   * `<WorkbenchLayoutProvider>` so there are zero duplicate listeners or DOM writes.
+   */
+  managedByShell?: boolean;
 }
 
-export function DaemonProvider({ children }: DaemonProviderProps) {
+export function DaemonProvider({ children, managedByShell = false }: DaemonProviderProps) {
   const clientRef = useRef<DaemonClient | null>(null);
+  const [daemonClient, setDaemonClient] = useState<DaemonClient | null>(null);
   const activeSessionIdRef = useRef<string | null>(null);
   const draftSeqRef = useRef(0);
   const bashSeqRef = useRef(0);
@@ -137,20 +145,26 @@ export function DaemonProvider({ children }: DaemonProviderProps) {
     [],
   );
 
-  // Sync theme on mount & change
+  // Sync theme on mount & change (skipped when SettingsProvider owns DOM sync)
   useEffect(() => {
+    if (managedByShell) return;
     applyThemeToDom(theme, false);
-  }, []);
+  }, [managedByShell]);
 
-  const setTheme = useCallback((next: DesktopTheme) => {
-    setThemeState(next);
-    try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, next);
-    } catch {
-      // Ignore
-    }
-    applyThemeToDom(next, true);
-  }, []);
+  const setTheme = useCallback(
+    (next: DesktopTheme) => {
+      setThemeState(next);
+      try {
+        window.localStorage.setItem(THEME_STORAGE_KEY, next);
+      } catch {
+        // Ignore
+      }
+      if (!managedByShell) {
+        applyThemeToDom(next, true);
+      }
+    },
+    [managedByShell],
+  );
 
   const toggleTheme = useCallback(() => {
     setThemeState((prev) => {
@@ -160,10 +174,12 @@ export function DaemonProvider({ children }: DaemonProviderProps) {
       } catch {
         // Ignore
       }
-      applyThemeToDom(next, true);
+      if (!managedByShell) {
+        applyThemeToDom(next, true);
+      }
       return next;
     });
-  }, []);
+  }, [managedByShell]);
 
   const setSidebarOpen = useCallback((open: boolean) => {
     setSidebarOpenState(open);
@@ -258,10 +274,11 @@ export function DaemonProvider({ children }: DaemonProviderProps) {
     async (sessionId: string, cwd: string, descriptor: LiveSessionDescriptor | null = null) => {
       dispatchSession(sessionId, { type: "SET_HYDRATING", hydrating: true }, cwd, descriptor);
 
-      const [stateRes, messagesRes, modelsRes, thinkingRes, commandsRes, statsRes] =
+      const [stateRes, messagesRes, entriesRes, modelsRes, thinkingRes, commandsRes, statsRes] =
         await Promise.allSettled([
           sendPiCommand(sessionId, { type: "get_state" }),
           sendPiCommand(sessionId, { type: "get_messages" }),
+          sendPiCommand(sessionId, { type: "get_entries" }),
           sendPiCommand(sessionId, { type: "get_available_models" }),
           sendPiCommand(sessionId, { type: "get_available_thinking_levels" }),
           sendPiCommand(sessionId, { type: "get_commands" }),
@@ -289,6 +306,19 @@ export function DaemonProvider({ children }: DaemonProviderProps) {
         dispatchSession(
           sessionId,
           { type: "HYDRATE_MESSAGES", messages: messagesRes.value.data.messages },
+          cwd,
+          descriptor,
+        );
+      }
+
+      if (
+        entriesRes.status === "fulfilled" &&
+        entriesRes.value.success &&
+        entriesRes.value.command === "get_entries"
+      ) {
+        dispatchSession(
+          sessionId,
+          { type: "HYDRATE_ENTRIES", entries: entriesRes.value.data.entries },
           cwd,
           descriptor,
         );
@@ -383,6 +413,7 @@ export function DaemonProvider({ children }: DaemonProviderProps) {
         maxReconnectDelayMs: 8000,
       });
       clientRef.current = client;
+      setDaemonClient(client);
 
       client.onStatusChange((next) => {
         if (!active) return;
@@ -478,6 +509,7 @@ export function DaemonProvider({ children }: DaemonProviderProps) {
       }
       client?.disconnect();
       clientRef.current = null;
+      setDaemonClient(null);
     };
   }, [dispatchSession, hydrateSession, refreshSessionStats, refreshWorkspace, scheduleWorkspaceRefresh]);
 
@@ -1025,6 +1057,7 @@ export function DaemonProvider({ children }: DaemonProviderProps) {
   );
 
   useEffect(() => {
+    if (managedByShell) return;
     const unsubElectron = window.piDesktop?.onShortcut(handleShortcutAction);
 
     const onKeyDown = (event: KeyboardEvent) => {
@@ -1055,7 +1088,7 @@ export function DaemonProvider({ children }: DaemonProviderProps) {
       unsubElectron?.();
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [handleShortcutAction]);
+  }, [handleShortcutAction, managedByShell]);
 
   const activeSession = activeSessionId ? (sessionsById[activeSessionId] ?? null) : null;
 
@@ -1164,5 +1197,26 @@ export function DaemonProvider({ children }: DaemonProviderProps) {
     ],
   );
 
-  return <PiDesktopContext.Provider value={value}>{children}</PiDesktopContext.Provider>;
+  const rehydrateSession = useCallback(
+    async (sessionId: string) => {
+      const existing = sessionsById[sessionId];
+      await hydrateSession(sessionId, existing?.cwd ?? "", existing?.descriptor ?? null);
+    },
+    [hydrateSession, sessionsById],
+  );
+
+  const clientBridge = useMemo<DaemonClientBridge>(
+    () => ({
+      client: daemonClient,
+      connectionStatus,
+      rehydrateSession,
+    }),
+    [connectionStatus, daemonClient, rehydrateSession],
+  );
+
+  return (
+    <DaemonClientContext.Provider value={clientBridge}>
+      <PiDesktopContext.Provider value={value}>{children}</PiDesktopContext.Provider>
+    </DaemonClientContext.Provider>
+  );
 }
