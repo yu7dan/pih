@@ -1,32 +1,12 @@
-/* Base bootstrap styles for Phase 0 shell.
- * Design system tokens (`tokens.css`) and motion primitives (`motion.css`)
- * are authored in parallel and will be imported once merged.
- */
+/* Base bootstrap styles for Phase 0 shell, consuming merged tokens.css & motion.css. */
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html,
-body,
 #root {
   margin: 0;
   padding: 0;
   width: 100%;
   height: 100%;
-  font-family: var(
-    --font-sans,
-    -apple-system,
-    BlinkMacSystemFont,
-    "SF Pro Text",
-    "Segoe UI",
-    sans-serif
-  );
-  background: var(--bg-canvas, #101114);
-  color: var(--text-primary, #eceef2);
-  -webkit-font-smoothing: antialiased;
+  background: var(--surface-1);
+  color: var(--ink-primary);
 }
 
 .pi-shell {
@@ -37,52 +17,53 @@ body,
 }
 
 .pi-titlebar {
-  height: 44px;
-  padding: 0 16px 0 84px;
+  height: var(--titlebar-height);
+  padding: 0 var(--space-4) 0 calc(var(--traffic-light-clearance) + var(--space-2));
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
+  background: var(--surface-0);
+  border-bottom: 1px solid var(--border-subtle);
   -webkit-app-region: drag;
   user-select: none;
 }
 
 .pi-titlebar-title {
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  color: var(--text-secondary, #a8b0bd);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-snug);
+  color: var(--ink-secondary);
 }
 
 .pi-status-pill {
   -webkit-app-region: no-drag;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
-  background: var(--bg-surface, rgba(255, 255, 255, 0.04));
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  padding: var(--space-1) var(--space-2_5);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-2);
 }
 
 .pi-status-dot {
   width: 7px;
   height: 7px;
-  border-radius: 50%;
-  background: var(--text-muted, #6f7785);
+  border-radius: var(--radius-full);
+  background: var(--ink-muted);
 }
 
 .pi-status-dot[data-status="connected"] {
-  background: var(--accent-success, #34d399);
+  background: var(--signal-add);
 }
 
 .pi-status-dot[data-status="connecting"] {
-  background: var(--accent-warning, #fbbf24);
+  background: var(--signal-queue);
 }
 
 .pi-status-dot[data-status="error"] {
-  background: var(--accent-danger, #f87171);
+  background: var(--signal-del);
 }
 
 .pi-bootstrap-main {
@@ -90,40 +71,41 @@ body,
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 32px;
+  padding: var(--space-8);
 }
 
 .pi-bootstrap-card {
   width: 100%;
   max-width: 520px;
-  padding: 24px;
-  border-radius: 12px;
-  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
-  background: var(--bg-surface, rgba(255, 255, 255, 0.03));
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-2);
+  box-shadow: var(--shadow-sm);
 }
 
 .pi-bootstrap-card h1 {
-  margin: 0 0 8px;
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
 }
 
 .pi-bootstrap-card p {
-  margin: 0 0 16px;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--text-secondary, #a8b0bd);
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--ink-secondary);
 }
 
 .pi-meta-grid {
   display: grid;
   grid-template-columns: 140px 1fr;
-  gap: 8px 12px;
-  font-size: 12px;
-  font-family: var(--font-mono, ui-monospace, "SF Mono", Menlo, monospace);
+  gap: var(--space-2) var(--space-3);
+  font-size: var(--text-code);
+  font-family: var(--font-mono);
 }
 
 .pi-meta-label {
-  color: var(--text-muted, #7f8794);
+  color: var(--ink-tertiary);
 }
