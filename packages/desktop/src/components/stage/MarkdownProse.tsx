@@ -1,5 +1,8 @@
-import { Fragment, memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { CheckIcon, CopyIcon, ExternalLinkIcon } from "./icons.js";
+import { Fragment, memo, useCallback, useEffect, useMemo, useState } from "react";
+import { Check, ExternalLink, Hash } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import { resolveSpring, SPRING_SMOOTH } from "../primitives/index.js";
+import { CopyMorphButton } from "./CopyMorphButton.js";
 import {
   parseMarkdown,
   type MarkdownBlock,
@@ -51,12 +54,12 @@ export function renderHighlightedTokens(tokens: SyntaxToken[]) {
 }
 
 interface CodeBlockViewProps {
-  language: string;
-  meta?: string;
-  code: string;
-  unclosed: boolean;
-  isStreaming?: boolean;
-  showLineNumbers?: boolean;
+  readonly language: string;
+  readonly meta?: string;
+  readonly code: string;
+  readonly unclosed: boolean;
+  readonly isStreaming?: boolean;
+  readonly showLineNumbers?: boolean;
 }
 
 const CodeBlockView = memo(function CodeBlockView({
@@ -67,37 +70,13 @@ const CodeBlockView = memo(function CodeBlockView({
   isStreaming,
   showLineNumbers = false,
 }: CodeBlockViewProps) {
-  const [copied, setCopied] = useState(false);
   const [lineNumbersOn, setLineNumbersOn] = useState(showLineNumbers);
-  const copyTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     setLineNumbersOn(showLineNumbers);
   }, [showLineNumbers]);
 
-  useEffect(() => {
-    return () => {
-      if (copyTimerRef.current !== null) {
-        window.clearTimeout(copyTimerRef.current);
-      }
-    };
-  }, []);
-
-  const handleCopy = useCallback(() => {
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      void navigator.clipboard.writeText(code).catch(() => {
-        // Ignore clipboard denial in restricted environments
-      });
-    }
-    setCopied(true);
-    if (copyTimerRef.current !== null) {
-      window.clearTimeout(copyTimerRef.current);
-    }
-    copyTimerRef.current = window.setTimeout(() => {
-      setCopied(false);
-      copyTimerRef.current = null;
-    }, 1800);
-  }, [code]);
+  const getCodeText = useCallback(() => code, [code]);
 
   const tokenLines = useMemo(() => {
     const tokens = tokenizeCode(code, language);
@@ -111,14 +90,8 @@ const CodeBlockView = memo(function CodeBlockView({
     <div className="pi-md-codeblock" data-streaming-fence={showCaretInCode ? "true" : "false"}>
       <div className="pi-md-codeblock-header">
         <div className="pi-md-codeblock-meta">
-          <span className="pi-md-lang-pill">{langLabel}</span>
+          <span className="pi-md-lang-label">{langLabel}</span>
           {meta ? <span className="pi-md-code-filename">{meta}</span> : null}
-          {showCaretInCode ? (
-            <span className="pi-md-fence-live">
-              <span className="pi-beacon" data-pulse="true" />
-              streaming
-            </span>
-          ) : null}
         </div>
         <div className="pi-md-codeblock-actions">
           {tokenLines.length > 1 ? (
@@ -128,24 +101,24 @@ const CodeBlockView = memo(function CodeBlockView({
               onClick={() => setLineNumbersOn((prev) => !prev)}
               aria-pressed={lineNumbersOn}
               title={lineNumbersOn ? "Hide line numbers" : "Show line numbers"}
+              aria-label={lineNumbersOn ? "Hide line numbers" : "Show line numbers"}
             >
-              <span className="pi-tabular">#</span>
+              <Hash size={11} strokeWidth={1.7} />
             </button>
           ) : null}
-          <button
-            type="button"
-            className="pi-md-code-btn pi-interactive"
-            onClick={handleCopy}
-            data-copied={copied ? "true" : "false"}
-            aria-label={copied ? "Copied code" : "Copy code"}
-          >
-            {copied ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
-            <span>{copied ? "Copied" : "Copy"}</span>
-          </button>
+          <CopyMorphButton
+            getText={getCodeText}
+            idleLabel="Copy"
+            copiedLabel="Copied"
+            ariaLabel="Copy code block"
+          />
         </div>
       </div>
 
-      <pre className="pi-md-code-pre" data-line-numbers={lineNumbersOn ? "true" : "false"}>
+      <pre
+        className="pi-md-code-pre scrollbar-sleek"
+        data-line-numbers={lineNumbersOn ? "true" : "false"}
+      >
         <code className="pi-md-code-inner">
           {tokenLines.map((lineTokens, lineIdx) => {
             const isLastLine = lineIdx === tokenLines.length - 1;
@@ -226,7 +199,9 @@ function renderInlineNodes(
             }}
           >
             {renderInlineNodes(node.children, onOpenExternal)}
-            {isExternal ? <ExternalLinkIcon size={11} className="pi-md-link-icon" /> : null}
+            {isExternal ? (
+              <ExternalLink size={11} strokeWidth={1.6} className="pi-md-link-icon" />
+            ) : null}
           </a>
         );
       }
@@ -252,7 +227,7 @@ function renderListItem(
           role="img"
           aria-label={item.checked ? "Completed task" : "Incomplete task"}
         >
-          {item.checked ? <CheckIcon size={10} /> : null}
+          {item.checked ? <Check size={10} strokeWidth={2.2} /> : null}
         </span>
       ) : null}
       <div className="pi-md-list-item-body">
@@ -351,7 +326,7 @@ function renderBlocks(
 
       case "table":
         return (
-          <div key={idx} className="pi-md-table-wrap">
+          <div key={idx} className="pi-md-table-wrap scrollbar-sleek">
             <table className="pi-md-table">
               <thead>
                 <tr>
@@ -404,6 +379,8 @@ export const MarkdownProse = memo(function MarkdownProse({
   onOpenExternal,
   className,
 }: MarkdownProseProps) {
+  const reducedMotion = useReducedMotion();
+  const revealTransition = resolveSpring(SPRING_SMOOTH, reducedMotion);
   const blocks = useMemo(() => parseMarkdown(content), [content]);
 
   if (blocks.length === 0) {
@@ -423,13 +400,32 @@ export const MarkdownProse = memo(function MarkdownProse({
 
   return (
     <div className={`pi-prose pi-md-prose${className ? ` ${className}` : ""}`}>
-      {renderBlocks(
-        blocks,
-        isStreaming && !trailingOutsideCaret,
-        isStreaming,
-        showCodeLineNumbers,
-        onOpenExternal,
-      )}
+      {blocks.map((block, idx) => {
+        const isLast = idx === blocks.length - 1;
+        const rendered = renderBlocks(
+          [block],
+          isStreaming && !trailingOutsideCaret && isLast,
+          isStreaming && isLast,
+          showCodeLineNumbers,
+          onOpenExternal,
+        );
+
+        if (!isStreaming) {
+          return <Fragment key={idx}>{rendered}</Fragment>;
+        }
+
+        return (
+          <motion.div
+            key={idx}
+            className="pi-md-stream-block"
+            initial={reducedMotion ? false : { opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={revealTransition}
+          >
+            {rendered}
+          </motion.div>
+        );
+      })}
       {trailingOutsideCaret ? (
         <span className="pi-stream-caret" aria-hidden="true" />
       ) : null}

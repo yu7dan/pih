@@ -3,7 +3,22 @@ export { MarkdownProse, renderHighlightedTokens } from "./MarkdownProse.js";
 export { ThinkingBlock } from "./ThinkingBlock.js";
 export { ToolCallCard } from "./ToolCallCard.js";
 export { BashCard, renderAnsiSpans } from "./BashCard.js";
-export { TurnStatusBar } from "./TurnStatusBar.js";
+export { TurnStatusBar, shouldRenderTurnStatusBar } from "./TurnStatusBar.js";
+export { ActivityTraceGroup } from "./ActivityTraceGroup.js";
+export type { ActivityTraceGroupProps } from "./ActivityTraceGroup.js";
+export { CopyMorphButton } from "./CopyMorphButton.js";
+export type { CopyMorphButtonProps } from "./CopyMorphButton.js";
+
+export {
+  groupAssistantBlocks,
+  shouldCollapseAsActivityGroup,
+  summarizeToolActivity,
+  didTurnTouchFiles,
+} from "./activity-trace.js";
+export type {
+  GroupedAssistantSegment,
+  ActivityTraceSummary,
+} from "./activity-trace.js";
 
 export { parseMarkdown, parseInline, sanitizeUrl } from "./markdown-parser.js";
 export type {

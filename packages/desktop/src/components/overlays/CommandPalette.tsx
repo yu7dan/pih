@@ -8,20 +8,22 @@ import {
   useState,
 } from "react";
 import {
-  CheckIcon,
-  CloseIcon,
-  CommandIcon,
-  FolderIcon,
-  GitBranchIcon,
-  PlusIcon,
-  SearchIcon,
-  SidebarIcon,
-  SlidersIcon,
-  SparkIcon,
-  StopIcon,
-  SunIcon,
-  TerminalIcon,
-} from "../stage/icons.js";
+  Check,
+  Command,
+  Folder,
+  GitBranch,
+  PanelLeft,
+  Plus,
+  Search,
+  SlidersHorizontal,
+  Sparkles,
+  Square,
+  Sun,
+  Terminal,
+  X,
+} from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { OdometerNumber, resolveSpring, SPRING_SNAPPY } from "../primitives/index.js";
 import { filterAndRankItems, type RankedFuzzyItem } from "./fuzzy.js";
 import type {
   CommandPaletteGroupId,
@@ -51,7 +53,7 @@ function renderHighlighted(text: string, indices: number[]) {
   const set = new Set(indices);
   const runs: Array<{ text: string; hit: boolean }> = [];
 
-  for (let i = 0; i < text.length; i++) {
+  for (let i = 0; i < text.length; i += 1) {
     const hit = set.has(i);
     const prev = runs[runs.length - 1];
     if (prev && prev.hit === hit) {
@@ -72,29 +74,29 @@ function renderHighlighted(text: string, indices: number[]) {
   );
 }
 
-function PaletteIcon({ name }: { name?: CommandPaletteIconName }) {
+function PaletteIcon({ name }: { readonly name?: CommandPaletteIconName }) {
   switch (name) {
     case "session":
-      return <GitBranchIcon size={13} />;
+      return <GitBranch size={14} strokeWidth={1.6} />;
     case "model":
-      return <SparkIcon size={13} />;
+      return <Sparkles size={14} strokeWidth={1.6} />;
     case "thinking":
-      return <SlidersIcon size={13} />;
+      return <SlidersHorizontal size={14} strokeWidth={1.6} />;
     case "command":
-      return <TerminalIcon size={13} />;
+      return <Terminal size={14} strokeWidth={1.6} />;
     case "theme":
-      return <SunIcon size={13} />;
+      return <Sun size={14} strokeWidth={1.6} />;
     case "folder":
-      return <FolderIcon size={13} />;
+      return <Folder size={14} strokeWidth={1.6} />;
     case "sidebar":
-      return <SidebarIcon size={13} />;
+      return <PanelLeft size={14} strokeWidth={1.6} />;
     case "stop":
-      return <StopIcon size={12} />;
+      return <Square size={11} strokeWidth={1.7} fill="currentColor" />;
     case "plus":
-      return <PlusIcon size={13} />;
+      return <Plus size={14} strokeWidth={1.6} />;
     case "action":
     default:
-      return <CommandIcon size={13} />;
+      return <Command size={14} strokeWidth={1.6} />;
   }
 }
 
@@ -112,6 +114,9 @@ export function CommandPalette({
   emptyMessage = "No matching commands.",
   contextLabel,
 }: CommandPaletteProps) {
+  const reducedMotion = useReducedMotion();
+  const snappySpring = resolveSpring(SPRING_SNAPPY, reducedMotion);
+
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
 
@@ -119,10 +124,10 @@ export function CommandPalette({
   const inputRef = useRef<HTMLInputElement | null>(null);
   const listRef = useRef<HTMLDivElement | null>(null);
 
-  // Reset search & capture focus whenever opened
   useEffect(() => {
     if (!isOpen) return;
-    const prevFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const prevFocused =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setQuery("");
     setSelectedIndex(0);
     const frame = window.requestAnimationFrame(() => {
@@ -148,8 +153,6 @@ export function CommandPalette({
     [items, query],
   );
 
-  // When query is empty, group cleanly by canonical group order; when searching,
-  // group preserving the highest-ranked section first so top matches surface immediately.
   const { sections, flatEntries } = useMemo(() => {
     const byGroup = new Map<CommandPaletteGroupId, RankedFuzzyItem<CommandPaletteItem>[]>();
     const groupOrder: CommandPaletteGroupId[] = [];
@@ -189,14 +192,12 @@ export function CommandPalette({
     return { sections: builtSections, flatEntries: builtFlat };
   }, [query, ranked]);
 
-  // Keep selectedIndex within bounds
   useEffect(() => {
     if (selectedIndex >= flatEntries.length) {
       setSelectedIndex(Math.max(0, flatEntries.length - 1));
     }
   }, [flatEntries.length, selectedIndex]);
 
-  // Keep highlighted row smoothly visible during keyboard navigation
   useEffect(() => {
     if (!isOpen) return;
     const activeEl = listRef.current?.querySelector<HTMLElement>('[data-selected="true"]');
@@ -248,17 +249,14 @@ export function CommandPalette({
     if (event.key === "Enter") {
       event.preventDefault();
       const target = flatEntries[selectedIndex];
-      if (target) {
-        invokeItem(target.item);
-      }
+      if (target) invokeItem(target.item);
       return;
     }
 
-    // Focus trap within the command palette
     if (event.key === "Tab" && dialogRef.current) {
       const focusables = Array.from(
         dialogRef.current.querySelectorAll<HTMLElement>(
-          'input:not([disabled]), button:not([disabled])',
+          "input:not([disabled]), button:not([disabled])",
         ),
       );
       if (focusables.length > 0) {
@@ -275,161 +273,197 @@ export function CommandPalette({
     }
   };
 
-  if (!isOpen) return null;
-
   return (
-    <div
-      className="pi-overlay-backdrop pi-palette-backdrop"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Command palette"
-      onMouseDown={(event) => {
-        if (event.target === event.currentTarget) {
-          onClose();
-        }
-      }}
-    >
-      <div
-        ref={dialogRef}
-        className="pi-palette pi-anim-popover"
-        onKeyDown={handleKeyDown}
-      >
-        {/* Instant Search Input */}
-        <div className="pi-palette-search">
-          <SearchIcon size={15} className="pi-palette-search-icon" />
-          <input
-            ref={inputRef}
-            type="text"
-            className="pi-palette-input"
-            value={query}
-            onChange={(e) => {
-              setQuery(e.target.value);
-              setSelectedIndex(0);
-            }}
-            placeholder={placeholder}
-            aria-label="Search commands"
-            aria-autocomplete="list"
-            aria-controls="pi-command-palette-list"
-          />
-          {query ? (
-            <button
-              type="button"
-              className="pi-ext-clear-btn pi-interactive"
-              onClick={() => {
-                setQuery("");
-                setSelectedIndex(0);
-                inputRef.current?.focus();
-              }}
-              aria-label="Clear search"
-            >
-              <CloseIcon size={12} />
-            </button>
-          ) : (
-            <kbd className="pi-kbd">⎋</kbd>
-          )}
-        </div>
-
-        {/* Grouped Results */}
-        <div
-          ref={listRef}
-          id="pi-command-palette-list"
-          className="pi-palette-list"
-          role="listbox"
-          aria-label="Command results"
+    <AnimatePresence>
+      {isOpen ? (
+        <motion.div
+          key="command-palette-backdrop"
+          className="pi-overlay-backdrop pi-palette-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Command palette"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={snappySpring}
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) {
+              onClose();
+            }
+          }}
         >
-          {sections.length === 0 ? (
-            <div className="pi-palette-empty">{emptyMessage}</div>
-          ) : (
-            sections.map((section) => (
-              <div key={section.group} className="pi-palette-group" role="group" aria-label={section.label}>
-                <div className="pi-palette-group-header">
-                  <span className="pi-label-caps">{section.label}</span>
-                  <span className="pi-palette-group-count pi-tabular">
-                    {section.entries.length}
-                  </span>
-                </div>
+          <motion.div
+            ref={dialogRef}
+            className="pi-palette"
+            initial={reducedMotion ? false : { opacity: 0, scale: 0.97, y: -8 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={reducedMotion ? undefined : { opacity: 0, scale: 0.97, y: -6 }}
+            transition={snappySpring}
+            onKeyDown={handleKeyDown}
+          >
+            {/* Search Input */}
+            <div className="pi-palette-search">
+              <Search size={15} strokeWidth={1.6} className="pi-palette-search-icon" />
+              <input
+                ref={inputRef}
+                type="text"
+                className="pi-palette-input"
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setSelectedIndex(0);
+                }}
+                placeholder={placeholder}
+                aria-label="Search commands"
+                aria-autocomplete="list"
+                aria-controls="pi-command-palette-list"
+              />
+              {query ? (
+                <button
+                  type="button"
+                  className="pi-ext-clear-btn pi-interactive"
+                  onClick={() => {
+                    setQuery("");
+                    setSelectedIndex(0);
+                    inputRef.current?.focus();
+                  }}
+                  aria-label="Clear search"
+                >
+                  <X size={12} strokeWidth={1.6} />
+                </button>
+              ) : (
+                <kbd className="pi-kbd">⎋</kbd>
+              )}
+            </div>
 
-                {section.entries.map((entry) => {
-                  const { item, flatIndex, titleIndices, subtitleIndices } = entry;
-                  const isSelected = flatIndex === selectedIndex;
-
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      role="option"
-                      disabled={item.disabled}
-                      aria-selected={isSelected}
-                      data-selected={isSelected ? "true" : "false"}
-                      data-active={item.active ? "true" : "false"}
-                      className="pi-palette-item pi-interactive"
-                      onMouseEnter={() => setSelectedIndex(flatIndex)}
-                      onClick={() => invokeItem(item)}
-                    >
-                      <span className="pi-palette-item-icon" aria-hidden="true">
-                        <PaletteIcon name={item.icon} />
+            {/* Grouped Results */}
+            <div
+              ref={listRef}
+              id="pi-command-palette-list"
+              className="pi-palette-list scrollbar-sleek"
+              role="listbox"
+              aria-label="Command results"
+            >
+              {sections.length === 0 ? (
+                <div className="pi-palette-empty">{emptyMessage}</div>
+              ) : (
+                sections.map((section) => (
+                  <div
+                    key={section.group}
+                    className="pi-palette-group"
+                    role="group"
+                    aria-label={section.label}
+                  >
+                    <div className="pi-palette-group-header">
+                      <span className="pi-palette-group-title">{section.label}</span>
+                      <span className="pi-palette-group-count pi-tabular">
+                        {section.entries.length}
                       </span>
+                    </div>
 
-                      <span className="pi-palette-item-main">
-                        <span className="pi-palette-item-title">
-                          {renderHighlighted(item.title, titleIndices)}
-                        </span>
-                        {item.subtitle ? (
-                          <span className="pi-palette-item-sub">
-                            {renderHighlighted(item.subtitle, subtitleIndices)}
-                          </span>
-                        ) : null}
-                      </span>
+                    {section.entries.map((entry) => {
+                      const { item, flatIndex, titleIndices, subtitleIndices } = entry;
+                      const isSelected = flatIndex === selectedIndex;
 
-                      <span className="pi-palette-item-right">
-                        {item.badge ? (
-                          <span
-                            className="pi-micro-badge"
-                            data-tone={item.badgeTone ?? "neutral"}
-                          >
-                            {item.badge}
-                          </span>
-                        ) : null}
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          role="option"
+                          disabled={item.disabled}
+                          aria-selected={isSelected}
+                          data-selected={isSelected ? "true" : "false"}
+                          data-active={item.active ? "true" : "false"}
+                          className="pi-palette-item"
+                          onMouseEnter={() => setSelectedIndex(flatIndex)}
+                          onClick={() => invokeItem(item)}
+                        >
+                          {isSelected ? (
+                            <motion.span
+                              layoutId="palette-active-row"
+                              className="pi-palette-active-bg"
+                              transition={snappySpring}
+                              aria-hidden="true"
+                            />
+                          ) : null}
 
-                        {item.active ? (
-                          <span className="pi-palette-active-check" aria-label="Active">
-                            <CheckIcon size={12} />
-                          </span>
-                        ) : null}
+                          <span className="pi-palette-item-inner">
+                            <span className="pi-palette-item-icon" aria-hidden="true">
+                              <PaletteIcon name={item.icon} />
+                            </span>
 
-                        {item.shortcut && item.shortcut.length > 0 ? (
-                          <span className="pi-palette-shortcut">
-                            {item.shortcut.map((key, kIdx) => (
-                              <kbd key={kIdx} className="pi-kbd">
-                                {key}
-                              </kbd>
-                            ))}
+                            <span className="pi-palette-item-main">
+                              <span className="pi-palette-item-title">
+                                {renderHighlighted(item.title, titleIndices)}
+                              </span>
+                              {item.subtitle ? (
+                                <span className="pi-palette-item-sub">
+                                  {renderHighlighted(item.subtitle, subtitleIndices)}
+                                </span>
+                              ) : null}
+                            </span>
+
+                            <span className="pi-palette-item-right">
+                              {item.badge ? (
+                                <span
+                                  className="pi-palette-badge"
+                                  data-tone={item.badgeTone ?? "neutral"}
+                                >
+                                  {item.badge}
+                                </span>
+                              ) : null}
+
+                              {item.active ? (
+                                <span className="pi-palette-active-check" aria-label="Active">
+                                  <Check size={13} strokeWidth={1.8} />
+                                </span>
+                              ) : null}
+
+                              {item.shortcut && item.shortcut.length > 0 ? (
+                                <span className="pi-palette-shortcut">
+                                  {item.shortcut.map((key, kIdx) => (
+                                    <kbd key={kIdx} className="pi-kbd">
+                                      {key}
+                                    </kbd>
+                                  ))}
+                                </span>
+                              ) : null}
+                            </span>
                           </span>
-                        ) : null}
-                      </span>
-                    </button>
-                  );
-                })}
+                        </button>
+                      );
+                    })}
+                  </div>
+                ))
+              )}
+            </div>
+
+            {/* Footer */}
+            <div className="pi-palette-footer">
+              <div className="pi-ext-hints">
+                <span>
+                  <kbd className="pi-kbd">↑↓</kbd> Navigate
+                </span>
+                <span>
+                  <kbd className="pi-kbd">⏎</kbd> Execute
+                </span>
+                <span>
+                  <kbd className="pi-kbd">⎋</kbd> Close
+                </span>
               </div>
-            ))
-          )}
-        </div>
-
-        {/* Footer Telemetry & Keyboard Legend */}
-        <div className="pi-palette-footer">
-          <div className="pi-ext-hints">
-            <span><kbd className="pi-kbd">↑↓</kbd> Navigate</span>
-            <span><kbd className="pi-kbd">⏎</kbd> Execute</span>
-            <span><kbd className="pi-kbd">⎋</kbd> Close</span>
-          </div>
-          <div className="pi-palette-footer-meta pi-tabular">
-            {contextLabel ? <span className="pi-palette-context">{contextLabel}</span> : null}
-            <span>
-              {flatEntries.length} {flatEntries.length === 1 ? "item" : "items"}
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
+              <div className="pi-palette-footer-meta pi-tabular">
+                {contextLabel ? (
+                  <span className="pi-palette-context">{contextLabel}</span>
+                ) : null}
+                <OdometerNumber
+                  value={flatEntries.length}
+                  suffix={flatEntries.length === 1 ? " item" : " items"}
+                />
+              </div>
+            </div>
+          </motion.div>
+        </motion.div>
+      ) : null}
+    </AnimatePresence>
   );
 }

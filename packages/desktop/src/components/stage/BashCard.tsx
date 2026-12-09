@@ -1,7 +1,17 @@
 import { Fragment, memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { AlertCircle, ChevronRight, Terminal } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import {
+  OdometerNumber,
+  ProgressRing,
+  resolveSpring,
+  ShimmerText,
+  SPRING_SNAPPY,
+  SpringCollapse,
+} from "../primitives/index.js";
 import { parseAnsiLines, stripAnsi, type AnsiSpan } from "./ansi.js";
+import { CopyMorphButton } from "./CopyMorphButton.js";
 import { formatDurationMs } from "./format.js";
-import { CheckIcon, ChevronRightIcon, CopyIcon, TerminalIcon } from "./icons.js";
 import type { BashCardProps } from "./types.js";
 
 const COLLAPSE_LINE_THRESHOLD = 24;
@@ -51,15 +61,17 @@ export const BashCard = memo(function BashCard({
   embedded = false,
   defaultOpen,
 }: BashCardProps) {
+  const reducedMotion = useReducedMotion();
+  const chevronTransition = resolveSpring(SPRING_SNAPPY, reducedMotion);
+
+  const isFailed = !isRunning && ((exitCode !== undefined && exitCode !== 0) || cancelled);
+  const isOk = !isRunning && !cancelled && exitCode === 0;
+
   const [isOpen, setIsOpen] = useState<boolean>(
-    () => defaultOpen ?? (isRunning || exitCode !== 0 || !embedded),
+    () => defaultOpen ?? (isRunning || isFailed || !embedded),
   );
   const [showAllLines, setShowAllLines] = useState(false);
-  const [copiedCmd, setCopiedCmd] = useState(false);
-  const [copiedOut, setCopiedOut] = useState(false);
 
-  const cmdTimerRef = useRef<number | null>(null);
-  const outTimerRef = useRef<number | null>(null);
   const [liveNow, setLiveNow] = useState<number>(() => Date.now());
   const startFallbackRef = useRef<number>(startedAt ?? Date.now());
 
@@ -70,16 +82,9 @@ export const BashCard = memo(function BashCard({
   useEffect(() => {
     if (!isRunning) return;
     setLiveNow(Date.now());
-    const id = window.setInterval(() => setLiveNow(Date.now()), 100);
+    const id = window.setInterval(() => setLiveNow(Date.now()), 120);
     return () => window.clearInterval(id);
   }, [isRunning]);
-
-  useEffect(() => {
-    return () => {
-      if (cmdTimerRef.current !== null) window.clearTimeout(cmdTimerRef.current);
-      if (outTimerRef.current !== null) window.clearTimeout(outTimerRef.current);
-    };
-  }, []);
 
   const effectiveDuration = useMemo(() => {
     if (isRunning) {
@@ -97,16 +102,12 @@ export const BashCard = memo(function BashCard({
     [output],
   );
   const parsedLines = useMemo(() => parseAnsiLines(normalizedOutput), [normalizedOutput]);
-  const totalLines = parsedLines.length;
+  const totalLines = normalizedOutput.length === 0 ? 0 : parsedLines.length;
   const shouldFoldLongOutput = !isRunning && !showAllLines && totalLines > COLLAPSE_LINE_THRESHOLD;
 
   const visibleSegments = useMemo(() => {
     if (!shouldFoldLongOutput) {
-      return {
-        head: parsedLines,
-        omittedCount: 0,
-        tail: [] as AnsiSpan[][],
-      };
+      return { head: parsedLines, omittedCount: 0, tail: [] as AnsiSpan[][] };
     }
     const head = parsedLines.slice(0, PREVIEW_HEAD_LINES);
     const tail = parsedLines.slice(totalLines - PREVIEW_TAIL_LINES);
@@ -117,40 +118,8 @@ export const BashCard = memo(function BashCard({
     };
   }, [parsedLines, shouldFoldLongOutput, totalLines]);
 
-  const copyCommand = useCallback(
-    (event: React.MouseEvent) => {
-      event.stopPropagation();
-      if (typeof navigator !== "undefined" && navigator.clipboard) {
-        void navigator.clipboard.writeText(command).catch(() => {});
-      }
-      setCopiedCmd(true);
-      if (cmdTimerRef.current !== null) window.clearTimeout(cmdTimerRef.current);
-      cmdTimerRef.current = window.setTimeout(() => {
-        setCopiedCmd(false);
-        cmdTimerRef.current = null;
-      }, 1600);
-    },
-    [command],
-  );
-
-  const copyOutput = useCallback(
-    (event: React.MouseEvent) => {
-      event.stopPropagation();
-      if (typeof navigator !== "undefined" && navigator.clipboard) {
-        void navigator.clipboard.writeText(stripAnsi(output)).catch(() => {});
-      }
-      setCopiedOut(true);
-      if (outTimerRef.current !== null) window.clearTimeout(outTimerRef.current);
-      outTimerRef.current = window.setTimeout(() => {
-        setCopiedOut(false);
-        outTimerRef.current = null;
-      }, 1600);
-    },
-    [output],
-  );
-
-  const isFailed = !isRunning && ((exitCode !== undefined && exitCode !== 0) || cancelled);
-  const isOk = !isRunning && !cancelled && exitCode === 0;
+  const getCommandText = useCallback(() => command, [command]);
+  const getOutputText = useCallback(() => stripAnsi(output), [output]);
 
   return (
     <div
@@ -162,145 +131,142 @@ export const BashCard = memo(function BashCard({
       <div className="pi-bash-header">
         <button
           type="button"
-          className="pi-bash-header-main pi-interactive"
+          className="pi-bash-header-main"
           onClick={() => setIsOpen((prev) => !prev)}
           aria-expanded={isOpen}
         >
           <span className="pi-bash-status-slot" aria-hidden="true">
             {isRunning ? (
-              <span className="pi-beacon pi-bash-beacon" data-pulse="true" />
+              <ProgressRing progress={0} indeterminate size={13} strokeWidth={1.75} />
             ) : isFailed ? (
-              <span className="pi-status-glyph" data-tone="del">✕</span>
-            ) : isOk ? (
-              <span className="pi-status-glyph" data-tone="add">✓</span>
+              <AlertCircle size={13} strokeWidth={1.75} className="pi-tool-icon-error" />
             ) : (
-              <TerminalIcon size={12} />
+              <Terminal size={13} strokeWidth={1.6} />
             )}
           </span>
 
-          <span className="pi-micro-badge" data-tone="live">
-            {embedded ? "BASH" : "SHELL"}
+          <span className="pi-bash-prompt-glyph" aria-hidden="true">
+            $
           </span>
-
-          <span className="pi-bash-prompt-glyph" aria-hidden="true">❯</span>
-          <span className="pi-bash-command" title={command}>
-            {command || "(empty command)"}
-          </span>
+          <ShimmerText active={isRunning} className="pi-bash-command">
+            <span title={command}>{command || "(empty command)"}</span>
+          </ShimmerText>
 
           <span className="pi-bash-right pi-tabular">
             {excludeFromContext ? (
-              <span className="pi-bash-flag" title="Excluded from model context">
+              <span className="pi-bash-meta" title="Excluded from model context">
                 local
               </span>
             ) : null}
+
             {cancelled ? (
-              <span className="pi-bash-exit" data-tone="queue">
+              <span className="pi-bash-exit" data-error="true">
                 cancelled
               </span>
-            ) : isRunning ? (
-              <span className="pi-bash-exit" data-tone="live">
-                running
-              </span>
-            ) : exitCode !== undefined ? (
-              <span className="pi-bash-exit" data-tone={exitCode === 0 ? "add" : "del"}>
+            ) : !isRunning && exitCode !== undefined ? (
+              <span className="pi-bash-exit" data-error={exitCode !== 0 ? "true" : "false"}>
                 exit {exitCode}
               </span>
             ) : null}
 
             {effectiveDuration !== undefined ? (
-              <span className="pi-bash-duration">{formatDurationMs(effectiveDuration)}</span>
+              <OdometerNumber
+                value={formatDurationMs(effectiveDuration)}
+                className="pi-bash-duration"
+              />
             ) : null}
 
-            <ChevronRightIcon size={12} className="pi-chevron" />
+            <motion.span
+              className="pi-tool-chevron"
+              animate={{ rotate: isOpen ? 90 : 0 }}
+              transition={chevronTransition}
+              aria-hidden="true"
+            >
+              <ChevronRight size={13} strokeWidth={1.6} />
+            </motion.span>
           </span>
         </button>
 
         <div className="pi-bash-header-actions">
-          <button
-            type="button"
-            className="pi-bash-icon-btn pi-interactive"
-            onClick={copyCommand}
-            title={copiedCmd ? "Copied command" : "Copy command"}
-            aria-label={copiedCmd ? "Copied command" : "Copy command"}
-          >
-            {copiedCmd ? <CheckIcon size={12} /> : <CopyIcon size={12} />}
-          </button>
+          <CopyMorphButton
+            getText={getCommandText}
+            iconOnly
+            title="Copy command"
+            ariaLabel="Copy command"
+          />
         </div>
       </div>
 
-      {isRunning ? <div className="pi-tool-track" aria-hidden="true" /> : null}
-
-      <div className="pi-collapsible" data-open={isOpen ? "true" : "false"}>
-        <div className="pi-collapsible-inner">
-          <div className="pi-bash-body">
-            {totalLines === 0 ? (
-              <div className="pi-bash-empty">
-                {isRunning ? "Waiting for stdout / stderr…" : "No output."}
-              </div>
-            ) : (
-              <>
-                <div className="pi-bash-output-toolbar">
-                  <span className="pi-bash-line-count pi-tabular">
-                    {totalLines} {totalLines === 1 ? "line" : "lines"}
-                    {truncated ? " · truncated" : ""}
-                  </span>
-                  <div className="pi-bash-output-actions">
-                    {totalLines > COLLAPSE_LINE_THRESHOLD && !isRunning ? (
-                      <button
-                        type="button"
-                        className="pi-bash-text-btn pi-interactive"
-                        onClick={() => setShowAllLines((prev) => !prev)}
-                      >
-                        {showAllLines ? "Collapse output" : `Show all ${totalLines} lines`}
-                      </button>
-                    ) : null}
+      <SpringCollapse open={isOpen}>
+        <div className="pi-bash-body">
+          {totalLines === 0 ? (
+            <div className="pi-bash-empty">
+              {isRunning ? "Waiting for output…" : "No output."}
+            </div>
+          ) : (
+            <>
+              <div className="pi-bash-output-toolbar">
+                <span className="pi-bash-line-count pi-tabular">
+                  <OdometerNumber
+                    value={totalLines}
+                    suffix={totalLines === 1 ? " line" : " lines"}
+                  />
+                  {truncated ? " · truncated" : ""}
+                </span>
+                <div className="pi-bash-output-actions">
+                  {totalLines > COLLAPSE_LINE_THRESHOLD && !isRunning ? (
                     <button
                       type="button"
                       className="pi-bash-text-btn pi-interactive"
-                      onClick={copyOutput}
+                      onClick={() => setShowAllLines((prev) => !prev)}
                     >
-                      {copiedOut ? <CheckIcon size={11} /> : <CopyIcon size={11} />}
-                      <span>{copiedOut ? "Copied" : "Copy output"}</span>
+                      {showAllLines ? "Collapse" : `Show all ${totalLines}`}
                     </button>
-                  </div>
+                  ) : null}
+                  <CopyMorphButton
+                    getText={getOutputText}
+                    idleLabel="Copy"
+                    copiedLabel="Copied"
+                    ariaLabel="Copy command output"
+                  />
                 </div>
-
-                <pre className="pi-bash-well">
-                  <code>
-                    {visibleSegments.head.map((lineSpans, idx) => (
-                      <span key={`h-${idx}`} className="pi-bash-line">
-                        {renderAnsiSpans(lineSpans)}
-                      </span>
-                    ))}
-
-                    {visibleSegments.omittedCount > 0 ? (
-                      <button
-                        type="button"
-                        className="pi-bash-omitted-btn pi-interactive pi-tabular"
-                        onClick={() => setShowAllLines(true)}
-                      >
-                        ··· {visibleSegments.omittedCount} hidden lines — click to expand all {totalLines} lines ···
-                      </button>
-                    ) : null}
-
-                    {visibleSegments.tail.map((lineSpans, idx) => (
-                      <span key={`t-${idx}`} className="pi-bash-line">
-                        {renderAnsiSpans(lineSpans)}
-                      </span>
-                    ))}
-                  </code>
-                </pre>
-              </>
-            )}
-
-            {truncated && fullOutputPath ? (
-              <div className="pi-bash-truncated-note">
-                Output truncated — full log saved at <code className="pi-mono">{fullOutputPath}</code>
               </div>
-            ) : null}
-          </div>
+
+              <pre className="pi-bash-well scrollbar-sleek">
+                <code>
+                  {visibleSegments.head.map((lineSpans, idx) => (
+                    <span key={`h-${idx}`} className="pi-bash-line">
+                      {renderAnsiSpans(lineSpans)}
+                    </span>
+                  ))}
+
+                  {visibleSegments.omittedCount > 0 ? (
+                    <button
+                      type="button"
+                      className="pi-bash-omitted-btn pi-interactive pi-tabular"
+                      onClick={() => setShowAllLines(true)}
+                    >
+                      ··· {visibleSegments.omittedCount} hidden lines — expand all {totalLines} ···
+                    </button>
+                  ) : null}
+
+                  {visibleSegments.tail.map((lineSpans, idx) => (
+                    <span key={`t-${idx}`} className="pi-bash-line">
+                      {renderAnsiSpans(lineSpans)}
+                    </span>
+                  ))}
+                </code>
+              </pre>
+            </>
+          )}
+
+          {truncated && fullOutputPath ? (
+            <div className="pi-bash-truncated-note">
+              Output truncated — full log saved at <code className="pi-mono">{fullOutputPath}</code>
+            </div>
+          ) : null}
         </div>
-      </div>
+      </SpringCollapse>
     </div>
   );
 });
