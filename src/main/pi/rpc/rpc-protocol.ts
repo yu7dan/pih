@@ -43,6 +43,18 @@ export const piRpcStateSchema = lazyZodSchema(() =>
 )
 export type PiRpcState = z.infer<typeof piRpcStateSchema>
 
+export const piRpcBashResultSchema = lazyZodSchema(() =>
+  z.object({
+    output: z.string(),
+    exitCode: z.number().int().nullable(),
+    cancelled: z.boolean(),
+    truncated: z.boolean(),
+    fullOutputPath: z.string().optional(),
+    fullOutputError: z.string().optional()
+  })
+)
+export type PiRpcBashResult = z.infer<typeof piRpcBashResultSchema>
+
 export function piRpcIdle(state: PiRpcState): boolean {
   return !state.isStreaming && !state.isCompacting && (state.pendingMessageCount ?? 0) === 0
 }

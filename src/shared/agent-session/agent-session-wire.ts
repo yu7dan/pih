@@ -395,6 +395,8 @@ export type AgentSessionCancelResult = {
   /** The turn the client named, echoed so a late reply can be matched; absent when it named none. */
   turnId?: string
   cancelled: boolean
+  /** Queue texts a Pi Stop cleared before aborting, for composer restore. */
+  clearedQueue?: { steering: string[]; followUp: string[] }
 }
 
 export type AgentSessionPromptResult = {

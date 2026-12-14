@@ -14,10 +14,12 @@ import { piStartExitError } from './rpc-exit-classification'
 import { compactPiRpcSession } from './rpc-compaction'
 import { PiRpcSession, type PiRpcConnection } from './rpc-session'
 import { dispatchPiRpcMessage } from './rpc-message-dispatch'
+import { abortPiRpcShell, runPiRpcShell } from './shell/pi-rpc-shell-adapter'
+import { cancelPiRpcTurn } from './shell/pi-rpc-cancel-adapter'
 import { piAcquireFailure } from './rpc-startup-outcome'
 import * as piStart from './rpc-startup-open'
 import { AgentSessionStartEndings } from '../../native-chat/agent-session-wire/startup/structured-agent-session-start-failure'
-import { applyPiRpcSessionOption } from './options/rpc-options'
+import { applyPiRpcAdapterOption } from './options/rpc-session-adapter-option'
 import { supportsSupervisedProviderChildLocation } from '../../provider-process/supervised-provider-child-location'
 import * as piHistory from './history/rpc-history-capture'
 import * as piRelay from './relay/pi-relay-launch'
@@ -157,21 +159,14 @@ export class PiRpcSessionAdapter implements StructuredAgentSessionAdapter {
 
   compact: NonNullable<StructuredAgentSessionAdapter['compact']> = async (input) =>
     compactPiRpcSession(this.session(input.sessionId, input.fence), input.command)
-
-  cancelTurn: StructuredAgentSessionAdapter['cancelTurn'] = async (input) => {
-    const session = this.session(input.sessionId, input.fence)
-    const turnId = await (input.resolveLiveTurnId?.() ?? session.lane.openTurnId)
-    if (input.turnId !== undefined && input.turnId !== turnId) {
-      return { cancelled: false }
-    }
-    if (!turnId && !session.turns.holdsDispatch) {
-      return { cancelled: false }
-    }
-    session.turns.stop()
-    session.dialogs.cancelAll()
-    await session.connection.request('abort', {}, { timeoutMs: 2_000 })
-    return { cancelled: true, ...(turnId ? { turnId } : {}) }
-  }
+  runShell: NonNullable<StructuredAgentSessionAdapter['runShell']> = (input) =>
+    runPiRpcShell(this.session(input.sessionId, input.fence), input)
+  abortShell: NonNullable<StructuredAgentSessionAdapter['abortShell']> = (input) =>
+    abortPiRpcShell(this.session(input.sessionId, input.fence))
+  shellStatus: NonNullable<StructuredAgentSessionAdapter['shellStatus']> = (input) =>
+    this.session(input.sessionId, input.fence).turns.bashStatus()
+  cancelTurn: StructuredAgentSessionAdapter['cancelTurn'] = (input) =>
+    cancelPiRpcTurn(this.session(input.sessionId, input.fence), input)
   awaitStoppedRequestEnd: NonNullable<StructuredAgentSessionAdapter['awaitStoppedRequestEnd']> = (
     id,
     at
@@ -190,17 +185,11 @@ export class PiRpcSessionAdapter implements StructuredAgentSessionAdapter {
       input.response,
       input.commit
     )
-  setOption: StructuredAgentSessionAdapter['setOption'] = (input) => {
-    const session = this.session(input.sessionId, input.fence)
-    return applyPiRpcSessionOption(
-      session.connection,
-      session.selected,
-      input.key,
-      input.value,
-      { signal: input.signal },
-      session.optionProof
-    )
-  }
+  setOption: NonNullable<StructuredAgentSessionAdapter['setOption']> = (input) =>
+    applyPiRpcAdapterOption(this.session(input.sessionId, input.fence), input)
+  canSetOptionWhileIdle: NonNullable<StructuredAgentSessionAdapter['canSetOptionWhileIdle']> = (
+    input
+  ) => input.key === 'autoCompaction'
   readOptions: NonNullable<StructuredAgentSessionAdapter['readOptions']> = async (input) =>
     this.session(input.sessionId, input.fence).readOptions()
   readCommands = (id: string) => this.sessions.get(id)?.startup.commands

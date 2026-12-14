@@ -112,7 +112,12 @@ async function submitPiRpcPrompt(
       await input.beforeDispatch?.()
       input.onExecutionSnapshot?.()
       ranOptions = Object.fromEntries(session.optionProof.current)
-    }
+    },
+    input.deliveryIntent === 'follow-up'
+      ? 'followUp'
+      : input.deliveryIntent === 'steer'
+        ? 'steer'
+        : undefined
   )
   return outcome.state === 'accepted' || outcome.state === 'admitted'
     ? { ...outcome, ranOptions }

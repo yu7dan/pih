@@ -9,7 +9,11 @@ import type {
 } from '../../../../shared/rpc-contract/structured-agent-session/structured-agent-session-tree-params'
 import { writePiSessionNameAtRest } from './pi-session-rename'
 import { createPiRpcSessionTreeApi, type PiRpcSessionTreeApi } from './rpc-session-tree-api'
-import type { PiRpcTreeNode, PiRpcTreeEntry } from './rpc-session-tree'
+import {
+  negotiatePiRpcTreeCapabilities,
+  type PiRpcTreeNode,
+  type PiRpcTreeEntry
+} from './rpc-session-tree'
 
 const versionsBySession = new WeakMap<object, string | null>()
 
@@ -82,6 +86,7 @@ export async function runPiSessionTree(
   session: Pick<PiRpcSession, 'connection' | 'openedLink'> | undefined,
   input: StructuredAgentSessionTreeParams
 ): Promise<StructuredAgentSessionTreeResult> {
+  const capabilities = negotiatePiRpcTreeCapabilities(versionsBySession.get(session ?? {}))
   const api = piSessionTreeApiFor(session)
   if (!api) {
     return { ok: false, reason: 'not-live' }
@@ -100,7 +105,22 @@ export async function runPiSessionTree(
           tree: toWireNodes(tree),
           leafId,
           activeBranch: summary.activeBranch.map(toWireEntry),
-          stats: summary.stats
+          stats: summary.stats,
+          capabilities: {
+            version: capabilities.version,
+            tree: capabilities.tree,
+            fork: capabilities.fork,
+            selectLeaf: capabilities.selectLeaf,
+            setLeaf: capabilities.setLeaf,
+            setLabel: capabilities.setLabel,
+            rewind: capabilities.rewind
+          },
+          actions: {
+            selectLeaf: capabilities.selectLeaf,
+            fork: capabilities.fork,
+            rewind: capabilities.rewind,
+            setLabel: capabilities.setLabel
+          }
         }
       }
     }
@@ -125,6 +145,17 @@ export async function runPiSessionTree(
     case 'fork': {
       const result = await api.fork(input.entryId)
       return result.ok ? { ok: true, action: 'fork', value: result.value } : failed(result)
+    }
+    case 'selectLeaf': {
+      const result = await api.selectLeaf(input.entryId)
+      return result.ok ? { ok: true, action: 'selectLeaf', value: result.value } : failed(result)
+    }
+    case 'setLabel': {
+      const result = await api.setLabel(input.entryId, input.label)
+      return result.ok ? { ok: true, action: 'setLabel', value: result.value } : failed(result)
+    }
+    case 'rewind': {
+      return { ok: false, reason: 'unsupported', message: 'Rewind is handled by the host.' }
     }
     case 'clone': {
       const result = await api.clone()

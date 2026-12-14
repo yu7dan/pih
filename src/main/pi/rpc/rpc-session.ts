@@ -125,7 +125,8 @@ export class PiRpcSession {
       (frame) => this.connection.send(frame),
       (error) => this.fail(error),
       this.probeDirectory,
-      (evidence) => deps.onChildWorkEvidence?.(input.identity.sessionId, evidence, input.events)
+      (evidence) => deps.onChildWorkEvidence?.(input.identity.sessionId, evidence, input.events),
+      (event) => input.events?.publishExtensionUi?.(event)
     )
     this.connection = (
       deps.openConnection ??
@@ -203,10 +204,9 @@ export class PiRpcSession {
     return result
   }
 
-  /** A read projects this child's held observations and successful controls. */
-  async readOptions() {
-    return this.optionObservations.read()
-  }
+  readOptions = async () => this.optionObservations.read()
+  noteAutoCompaction = (enabled: boolean): void =>
+    this.optionObservations.noteAutoCompaction(enabled)
 
   async close(requested = true): ReturnType<PiRpcConnection['close']> {
     this.historyCatchUp?.abort()

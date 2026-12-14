@@ -160,3 +160,26 @@ export function setPiRpcSessionName(
 ): Promise<PiRpcTreeResult<{ name: string }>> {
   return requestTreeCommand(connection, 'set_session_name', { name }, () => ({ name }), options)
 }
+
+export function selectPiRpcLeaf(
+  connection: PiRpcTreeConnection,
+  entryId: string,
+  options: PiRpcRequestOptions = {}
+): Promise<PiRpcTreeResult<PiRpcCancelledAnswer>> {
+  return requestTreeCommand(connection, 'set_leaf', { entryId }, parsePiRpcCancelledAnswer, options)
+}
+
+export function setPiRpcEntryLabel(
+  connection: PiRpcTreeConnection,
+  entryId: string,
+  label: string | null,
+  options: PiRpcRequestOptions = {}
+): Promise<PiRpcTreeResult<{ entryId: string; label: string | null }>> {
+  return requestTreeCommand(
+    connection,
+    'set_label',
+    { entryId, label },
+    () => ({ entryId, label }),
+    options
+  )
+}

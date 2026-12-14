@@ -33,6 +33,8 @@ export type AgentSessionStopOutcome = {
 /** Distinguish refused interrupts, absent turns with possible pending openers, and the journal turn actually stopped. */
 export type AgentSessionCancelOutcome = {
   cancelled: boolean
+  /** Pi queue texts cleared before abort, for the composer to restore. */
+  clearedQueue?: { steering: readonly string[]; followUp: readonly string[] }
   stop?: AgentSessionStopOutcome
   refusal?: { detail?: ProviderDiagnostic; turnNotRunning?: true; turnMayOpen?: true }
   turnId?: string

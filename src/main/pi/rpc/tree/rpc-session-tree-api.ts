@@ -4,6 +4,8 @@ import {
   exportPiRpcHtml,
   forkPiRpcSession,
   newPiRpcSession,
+  selectPiRpcLeaf,
+  setPiRpcEntryLabel,
   readPiRpcEntries,
   readPiRpcForkMessages,
   readPiRpcTree,
@@ -28,6 +30,11 @@ export type PiRpcSessionTreeApi = {
   readEntries(since?: string | null): Promise<PiRpcTreeResult<PiRpcEntriesAnswer>>
   readForkMessages(): Promise<PiRpcTreeResult<PiRpcForkMessage[]>>
   fork(entryId: string): Promise<PiRpcTreeResult<PiRpcForkAnswer>>
+  selectLeaf(entryId: string): Promise<PiRpcTreeResult<PiRpcCancelledAnswer>>
+  setLabel(
+    entryId: string,
+    label: string | null
+  ): Promise<PiRpcTreeResult<{ entryId: string; label: string | null }>>
   clone(): Promise<PiRpcTreeResult<PiRpcCancelledAnswer>>
   switchSession(sessionPath: string): Promise<PiRpcTreeResult<PiRpcCancelledAnswer>>
   newSession(parentSession?: string): Promise<PiRpcTreeResult<PiRpcCancelledAnswer>>
@@ -55,6 +62,8 @@ export function createPiRpcSessionTreeApi(
     readEntries: (since = null) => readPiRpcEntries(connection, since, requestOptions()),
     readForkMessages: () => readPiRpcForkMessages(connection, requestOptions()),
     fork: (entryId) => forkPiRpcSession(connection, entryId, requestOptions()),
+    selectLeaf: (entryId) => selectPiRpcLeaf(connection, entryId, requestOptions()),
+    setLabel: (entryId, label) => setPiRpcEntryLabel(connection, entryId, label, requestOptions()),
     clone: () => clonePiRpcSession(connection, requestOptions()),
     switchSession: (sessionPath) => switchPiRpcSession(connection, sessionPath, requestOptions()),
     newSession: (parentSession) => newPiRpcSession(connection, parentSession, requestOptions()),

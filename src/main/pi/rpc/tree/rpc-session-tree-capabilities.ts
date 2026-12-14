@@ -15,7 +15,9 @@ const PI_RPC_TREE_COMMAND_RELEASE_VERSIONS = {
   switch_session: '0.68.0',
   new_session: '0.68.0',
   export_html: '0.68.0',
-  set_session_name: '0.68.0'
+  set_session_name: '0.68.0',
+  set_leaf: '1.7.0',
+  set_label: '1.7.0'
 } as const satisfies Record<PiRpcTreeCommand, string>
 
 export const PI_RPC_TREE_COMMANDS = [
@@ -27,7 +29,9 @@ export const PI_RPC_TREE_COMMANDS = [
   'switch_session',
   'new_session',
   'export_html',
-  'set_session_name'
+  'set_session_name',
+  'set_leaf',
+  'set_label'
 ] as const
 export type PiRpcTreeCommand = (typeof PI_RPC_TREE_COMMANDS)[number]
 
@@ -40,7 +44,9 @@ export const PI_RPC_TREE_COMMAND_MINIMUM_VERSIONS: Readonly<Record<PiRpcTreeComm
   switch_session: effectiveMinimum('switch_session'),
   new_session: effectiveMinimum('new_session'),
   export_html: effectiveMinimum('export_html'),
-  set_session_name: effectiveMinimum('set_session_name')
+  set_session_name: effectiveMinimum('set_session_name'),
+  set_leaf: effectiveMinimum('set_leaf'),
+  set_label: effectiveMinimum('set_label')
 }
 
 function effectiveMinimum(command: PiRpcTreeCommand): string {
@@ -61,6 +67,10 @@ export type PiRpcTreeCapabilities = {
   newSession: boolean
   exportHtml: boolean
   setSessionName: boolean
+  setLeaf: boolean
+  selectLeaf: boolean
+  setLabel: boolean
+  rewind: boolean
 }
 
 /** Unknown versions fall back to the negotiated RPC minimum, never unlocking ahead of it. */
@@ -84,7 +94,11 @@ export function negotiatePiRpcTreeCapabilities(version?: string | null): PiRpcTr
     switchSession: commands.switch_session,
     newSession: commands.new_session,
     exportHtml: commands.export_html,
-    setSessionName: commands.set_session_name
+    setSessionName: commands.set_session_name,
+    setLeaf: commands.set_leaf,
+    selectLeaf: commands.set_leaf,
+    setLabel: commands.set_label,
+    rewind: true
   }
 }
 

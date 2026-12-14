@@ -50,6 +50,9 @@ export async function readPiRpcSessionOptions(
   })
   return {
     models: listed,
+    ...(state.autoCompactionEnabled !== undefined
+      ? { autoCompactionEnabled: state.autoCompactionEnabled }
+      : {}),
     current: piRpcStateOptions(state)
   }
 }
@@ -78,6 +81,12 @@ export async function applyPiRpcSessionOption(
     }
     command = 'set_thinking_level'
     params = { level: value }
+  } else if (key === 'autoCompaction') {
+    if (value !== 'true' && value !== 'false') {
+      throw new Error(`Unsupported Pi auto-compaction value: ${value}`)
+    }
+    command = 'set_auto_compaction'
+    params = { enabled: value === 'true' }
   } else {
     throw new Error(`Unsupported Pi option: ${key}`)
   }
@@ -125,6 +134,7 @@ export async function readPiRpcCommands(rpc: PiRpcRequester): Promise<AgentSessi
 export function piRpcStateOptions(state: {
   model?: { provider: string; id: string } | null
   thinkingLevel?: string
+  autoCompactionEnabled?: boolean
 }): AgentSessionOptionsResult['current'] {
   const model = state.model ? piModelOptionId(state.model.provider, state.model.id) : undefined
   const effort =
@@ -147,7 +157,14 @@ export class PiRpcOptionObservations {
   ) {}
 
   seed(state: Parameters<typeof piRpcStateOptions>[0]): void {
-    this.observed = { models: [], modelsKnown: false, current: piRpcStateOptions(state) }
+    this.observed = {
+      models: [],
+      modelsKnown: false,
+      ...(state.autoCompactionEnabled !== undefined
+        ? { autoCompactionEnabled: state.autoCompactionEnabled }
+        : {}),
+      current: piRpcStateOptions(state)
+    }
   }
 
   prepare(): (options: AgentSessionOptionsResult) => boolean {
@@ -182,6 +199,10 @@ export class PiRpcOptionObservations {
         report(current)
       }
     }
+  }
+
+  noteAutoCompaction(enabled: boolean): void {
+    this.observed = { ...this.observed, autoCompactionEnabled: enabled }
   }
 
   read() {

@@ -97,6 +97,14 @@ export const ItemParams = lazyZodSchema(() =>
   OptionsParams.extend({ itemId: z.string().min(1) }).strict()
 )
 
+export const RunShellParams = lazyZodSchema(() =>
+  OptionsParams.extend({ command: z.string().min(1).max(32768) }).strict()
+)
+
+export const AbortShellParams = OptionsParams
+
+export const ShellStatusParams = OptionsParams
+
 /** One listed background command's exact invocation; the host returns its command or null. */
 export const BackgroundCommandParams = lazyZodSchema(() =>
   OptionsParams.extend({

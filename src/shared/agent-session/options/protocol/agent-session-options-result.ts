@@ -46,6 +46,8 @@ export type AgentSessionOptionsResult = {
   acceptsImages?: boolean
   /** Under `queue`, a mid-turn send cancels the running turn first. Absent = unknown (an older host). */
   steering?: AgentSessionCapabilities['steering']
+  /** Pi's provider-side auto-compaction switch from get_state; absent where unsupported. */
+  autoCompactionEnabled?: boolean
   models: AgentSessionModelOption[]
   /** False means inventory is unknown; retain existing rows. Absent keeps older hosts' authoritative-list behavior. */
   modelsKnown?: false

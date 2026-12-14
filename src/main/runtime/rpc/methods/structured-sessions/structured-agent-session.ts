@@ -71,6 +71,7 @@ import '../../../../../shared/rpc-contract/structured-agent-session/structured-a
 import '../../../../../shared/rpc-contract/structured-agent-session/structured-agent-session-rename-params'
 import '../../../../../shared/rpc-contract/structured-agent-session/structured-agent-session-queued-edit-params'
 import { sendStructuredAgentSessionForClient } from './conversation/structured-agent-session-send-compatibility'
+import { STRUCTURED_AGENT_SESSION_SHELL_METHODS } from './catalog/structured-agent-session-shell'
 import { runConversationCommandForClient } from './conversation/structured-agent-session-conversation-command'
 import { getStructuredAgentSessionHost } from '../../../../native-chat/agent-session-wire/host/structured-agent-session-registry'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../../shared/execution-host/execution-host'
@@ -113,6 +114,7 @@ export const STRUCTURED_AGENT_SESSION_METHODS = [
     params: ConversationCommandParams,
     handler: runConversationCommandForClient
   }),
+  ...STRUCTURED_AGENT_SESSION_SHELL_METHODS,
   defineMethod({
     name: 'agentSession.createSupport',
     permission: 'workspace',

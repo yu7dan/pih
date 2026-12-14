@@ -72,7 +72,17 @@ describe('runPiSessionTree', () => {
           rootCount: 1,
           branchCount: 1,
           branchingNodeCount: 0
-        }
+        },
+        capabilities: {
+          version: null,
+          tree: true,
+          fork: true,
+          selectLeaf: false,
+          setLeaf: false,
+          setLabel: false,
+          rewind: true
+        },
+        actions: { selectLeaf: false, fork: true, rewind: true, setLabel: false }
       }
     })
   })

@@ -13,11 +13,13 @@ import { PiRpcIdleCheck } from './rpc-idle-check'
 import { piRpcRetryAborted, piRpcRetryActivity, piRpcRetryFailure } from './rpc-retry-activity'
 import {
   isPiRpcUnknownCommandError,
+  piRpcBashResultSchema,
   piRpcClearQueueResultSchema,
   piRpcQueueCommandReplySchema,
   piRpcQueueModeSchema,
   piRpcQueueUpdateSchema,
   piRpcSkippedEvent,
+  type PiRpcBashResult,
   type PiRpcClearQueueResult,
   type PiRpcDeliveryIntent,
   type PiRpcMessage,
@@ -43,6 +45,8 @@ export class PiRpcTurns {
   readonly controls: PiRpcTurnsControls
   private revision = 0
   private turn = 0
+  private bashRunning = false
+  private bashOutput = ''
   private active?: string
   private settling = false
   private turnSettling = false
@@ -160,12 +164,42 @@ export class PiRpcTurns {
     await this.controls.abortRetry(...args)
   }
 
+  async runBash(command: string, options?: PiRpcRequestOptions): Promise<PiRpcBashResult> {
+    this.bashRunning = true
+    this.bashOutput = ''
+    try {
+      const result = piRpcBashResultSchema.parse(
+        await this.deps.request(
+          'bash',
+          { command, excludeFromContext: true },
+          options ?? { timeoutMs: null }
+        )
+      )
+      return result
+    } finally {
+      this.bashRunning = false
+    }
+  }
+
+  async abortBash(options?: PiRpcRequestOptions): Promise<void> {
+    await this.deps.request('abort_bash', {}, options)
+  }
+
+  bashStatus(): { running: boolean; output: string } {
+    return { running: this.bashRunning, output: this.bashOutput }
+  }
+
   receive(frame: JsonlRpcRecord): void {
     if (this.ended) {
       return
     }
     const at = Date.now()
     switch (frame.type) {
+      case 'bash_execution_update':
+        if (typeof frame.delta === 'string') {
+          this.bashOutput += frame.delta
+        }
+        return
       case 'response':
         if (frame.command !== 'prompt') {
           return

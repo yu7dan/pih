@@ -193,6 +193,7 @@ async function cancelAndNote(
   let taken: boolean | undefined
   let interruptFailed = false
   let refusal: AgentSessionCancelOutcome['refusal']
+  let clearedQueue: AgentSessionCancelOutcome['clearedQueue']
   try {
     const dispatchStatus = await latestJournalDispatchObservation(ctx.journal, ctx.fence)
     const outcome: AgentSessionCancelOutcome = stoppedBefore
@@ -213,6 +214,7 @@ async function cancelAndNote(
     cancelled = outcome.cancelled
     refusal = outcome.refusal
     stoppedTurn = outcome.turnId
+    clearedQueue = outcome.clearedQueue
     interruptFailed = refusal !== undefined && refusal.turnNotRunning !== true
     // Check work first: a live turn must never wait on queued-message withdrawal.
     if (!cancelled && !(await isMainAgentWorking(ctx)) && (await input.withdrewQueued) === true) {
@@ -302,7 +304,18 @@ async function cancelAndNote(
   if (taken === true && stoppedTurn !== undefined && !binding.closedByWindDown) {
     await settleTakenStop(ctx, stoppedTurn)
   }
-  const value = { ...(input.turnId !== undefined ? { turnId: input.turnId } : {}), cancelled }
+  const value = {
+    ...(input.turnId !== undefined ? { turnId: input.turnId } : {}),
+    cancelled,
+    ...(clearedQueue
+      ? {
+          clearedQueue: {
+            steering: [...clearedQueue.steering],
+            followUp: [...clearedQueue.followUp]
+          }
+        }
+      : {})
+  }
   if (note === null) {
     return { ok: true, value }
   }

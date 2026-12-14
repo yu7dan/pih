@@ -28,6 +28,11 @@ import { joinClosingStructuredAgentSessionChild } from '../termination/structure
 import type { StructuredAgentSessionAttachContext } from '../acquisition/structured-agent-session-attach-context'
 import type { AgentSessionRewindParams } from '../../../../shared/agent-session/lifecycle/rewind/agent-session-rewind'
 import { rewindStructuredAgentSession } from '../rewind/structured-agent-session-rewind'
+import {
+  abortHostShell,
+  hostShellStatus,
+  runHostShell
+} from './structured-agent-session-shell-host'
 import type { StructuredAgentSessionClientDelivery } from '../publication/subscribers/structured-agent-session-client-delivery'
 
 import type { StructuredAgentSessionConversations } from './structured-agent-session-conversations'
@@ -157,6 +162,18 @@ export function structuredAgentSessionMutationDelegates(
     ) => changeStructuredAgentSessionThreadGoal(context(), caller, params),
     rewind: (caller: StructuredAgentSessionCaller, params: AgentSessionRewindParams) =>
       rewindStructuredAgentSession(context(), attachContext(), caller, params),
+    runShell: (sessionId: string, command: string, signal?: AbortSignal) => {
+      const { sessions, deps } = context()
+      return runHostShell(sessions, deps.adapter, sessionId, command, signal)
+    },
+    abortShell: (sessionId: string) => {
+      const { sessions, deps } = context()
+      return abortHostShell(sessions, deps.adapter, sessionId)
+    },
+    shellStatus: (sessionId: string) => {
+      const { sessions, deps } = context()
+      return hostShellStatus(sessions, deps.adapter, sessionId)
+    },
     rebindKeptAgent: (sessionId: string) =>
       rebindKeptStructuredAgentSessionAgent(context().conversation, attachContext(), sessionId),
     // Only in-process readers omit client identity.
