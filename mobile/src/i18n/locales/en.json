@@ -7893,7 +7893,7 @@
         "originAnonymous": "From a shared link",
         "back": "Back",
         "continue": "Continue",
-        "linkPlaceholder": "https://app.orca.dev/bots/share/…",
+        "linkPlaceholder": "pih://bots/share/…",
         "link": "Link",
         "paste": "Paste",
         "have": "You already have this bot",

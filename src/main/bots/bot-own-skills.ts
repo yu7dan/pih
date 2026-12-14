@@ -11,15 +11,14 @@ import {
 import type { BotOwnSkillsView } from '../../shared/bots/bot-skill-projects'
 import { isDefinitiveAbsence } from '../../shared/errors/definitive-filesystem-absence'
 import { realFolderUnderRoot } from '../filesystem/real-folder-under-root'
-import {
-  normalizeManagedAgentSkills,
-  pruneOrphanedSkillCopies,
-  recoverPendingSkillCopyBackups,
-  syncManagedAgentSkillsFolder
-} from './bot-own-skill-copies'
-import { readManagedSkillCopies, writeManagedSkillCopies } from './bot-skill-copy-manifest'
-import { normalizeSkillEntryKey, sameSkillPath } from './bot-skill-copy-tree'
 import { admittedSkill, type ScannedSkill, scanSkillsFolder } from './bot-skill-projects'
+
+const normalizeSkillEntryKey = (entry: string, platform: NodeJS.Platform): string =>
+  platform === 'win32' ? entry.toLowerCase() : entry
+
+const sameSkillPath = (left: string | null, right: string, platform: NodeJS.Platform): boolean =>
+  left !== null &&
+  (platform === 'win32' ? left.toLowerCase() === right.toLowerCase() : left === right)
 
 export type LinkBotOwnSkillsOptions = {
   agent?: string
@@ -158,22 +157,14 @@ export async function botOwnSkillFolders(home: string): Promise<string[]> {
 export async function readBotOwnSkills(
   home: string,
   signal?: AbortSignal,
-  platform: NodeJS.Platform = process.platform
+  _platform: NodeJS.Platform = process.platform
 ): Promise<BotOwnSkills> {
   const realHome = await realpath(home)
   const skills = await ownSkillEntries(home, realHome)
   const agentFound: BotOwnSkills['agentFound'] = []
   for (const [found, folder] of AGENT_FOLDERS) {
     const scanned = await scanSkillsFolder(join(home, folder), signal)
-    const normalized = await normalizeManagedAgentSkills({
-      home,
-      realHome,
-      ownSkills: skills,
-      scanned,
-      platform,
-      signal
-    })
-    for (const skill of normalized) {
+    for (const skill of scanned) {
       agentFound.push({ ...skill, found })
     }
   }
@@ -232,65 +223,23 @@ export async function linkBotOwnSkills(
   const lockKey = `${platform}:${platform === 'win32' ? realHome.toLowerCase() : realHome}`
   return coalescedLink(lockKey, async () => {
     const skills = await ownSkillEntries(home, realHome)
-    const manifest = await readManagedSkillCopies(home, realHome)
-    const recorded = manifest.status === 'ok' ? manifest.entries : null
     const activeKeys = new Set(skills.map((skill) => normalizeSkillEntryKey(skill.entry, platform)))
     const folder = BOT_AGENT_SKILLS_FOLDERS.agents
     const segments = folder.split('/')
     const targetDir = join(realHome, ...segments)
-    let manifestDirty = false
-    if (recorded && recorded.size > 0) {
-      if (
-        await recoverPendingSkillCopyBackups({
-          home,
-          realHome,
-          agentSkillsDir: targetDir,
-          recorded,
-          platform
-        })
-      ) {
-        manifestDirty = true
-      }
-      if (
-        await pruneOrphanedSkillCopies({
-          home,
-          realHome,
-          agentSkillsDir: targetDir,
-          recorded,
-          activeKeys,
-          platform
-        })
-      ) {
-        manifestDirty = true
-      }
-    }
     const state = await realFolderUnderRoot(home, realHome, segments)
     if (state === 'real') {
       await pruneDanglingSkillLinks(realHome, targetDir, folder, activeKeys, platform)
     }
     if (skills.length === 0 || state === 'other') {
-      if (manifestDirty && recorded) {
-        await writeManagedSkillCopies(home, realHome, recorded).catch((error: unknown) => {
-          console.warn('[bots] skill copy manifest could not be updated after prune', error)
-        })
-      }
       return
     }
     if (state === 'missing') {
       await mkdir(targetDir, { recursive: true })
     }
-    await syncManagedAgentSkillsFolder({
-      home,
-      realHome,
-      folder,
-      targetDir,
-      skills,
-      recorded,
-      manifestDirty,
-      copyAgentsFolder: false,
-      platform,
-      createLink: (source, target, entry) =>
-        createSkillLink(source, target, folder, entry, platform)
-    })
+    for (const skill of skills) {
+      const source = join(realHome, BOT_OWN_SKILLS_FOLDER, skill.entry)
+      await createSkillLink(source, join(targetDir, skill.entry), folder, skill.entry, platform)
+    }
   })
 }

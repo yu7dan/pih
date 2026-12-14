@@ -30145,7 +30145,7 @@
         "failed": "{{agent}} couldn't make an image. Try again.",
         "face": "Generate a picture",
         "agent": "Generate with {{agent}}",
-        "needsAgent": "Needs Codex or Grok signed in."
+        "needsAgent": "Needs Pi signed in."
       }
     },
     "linear": {
@@ -31884,7 +31884,7 @@
         "origin": "From {{who}}'s link",
         "originAnonymous": "From a shared link",
         "back": "Back",
-        "linkPlaceholder": "https://app.orca.dev/bots/share/…"
+        "linkPlaceholder": "pih://bots/share/…"
       },
       "review": {
         "reviewAgain": "Review again",
@@ -32208,7 +32208,7 @@
       "wontStart": "Won’t start",
       "finishInBrowser": "Finish in browser",
       "cantReach": "Can’t reach",
-      "signInOrca": "Works with Claude and Codex",
+      "signInOrca": "Works with Pi",
       "finishing": "Finishing sign-in…",
       "updateHost": "Update Orca on {{host}} to sign in to apps",
       "updateServer": "Update Orca on the server to sign in to apps",

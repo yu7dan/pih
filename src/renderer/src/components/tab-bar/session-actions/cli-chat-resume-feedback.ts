@@ -86,7 +86,6 @@ export async function recoverMissingConversation(
     return true
   }
   return (
-    source.agent !== 'antigravity' &&
     !!chatSessionId &&
     retryStructuredAgentSessionLaunch(source.workspaceId, chatSessionId, { fresh: true })
   )

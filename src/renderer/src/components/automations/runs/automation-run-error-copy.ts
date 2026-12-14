@@ -146,7 +146,7 @@ const BLOCKED_AGENT_ERROR = /^Automation agent is blocked: ([a-z0-9-]+)\.?$/
 
 // Why: the reason is an internal detector id; people need to know what the agent is waiting for.
 function blockedAgentText(reason: string, agentLabel: string | undefined): string {
-  const kind = reason.replace(/^(agent|codex)-/, '')
+  const kind = reason.replace(/^agent-/, '')
   switch (kind) {
     case 'trust-workspace':
       return agentLabel
@@ -197,7 +197,7 @@ function blockedAgentText(reason: string, agentLabel: string | undefined): strin
 /** Old records and older hosts omit the code; newer hosts may send unknown codes. Both show `error`. */
 export function automationRunErrorText(
   run: Pick<AutomationRun, 'error' | 'errorCode' | 'errorParams'>,
-  /** Names the agent in prompts it is waiting on, e.g. "Claude". */
+  /** Names the agent in prompts it is waiting on, e.g. "Pi". */
   agentLabel?: string
 ): string | null {
   if (run.error === null) {
