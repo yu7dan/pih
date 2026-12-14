@@ -1,6 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest'
-import type { AgentSessionSubscribeEvent } from '../../../../../shared/agent-session/agent-session-wire'
-import type { NativeChatExtensionUiPublication } from '../../../../../shared/native-chat/extension-ui'
+import type { AgentSessionSubscribeEvent } from '../../../../shared/agent-session/agent-session-wire'
+import type { NativeChatExtensionUiPublication } from '../../../../shared/native-chat/extension-ui'
 import {
   createRestTestRig,
   REST_TEST_CALLER,
