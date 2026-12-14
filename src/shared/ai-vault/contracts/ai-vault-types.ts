@@ -1,4 +1,5 @@
 import type { AiVaultScanIssueText } from '../scanning/ai-vault-scan-issue-copy'
+import type { AiVaultPiSessionTreeSummary } from './ai-vault-pi-tree'
 import type { TuiAgent } from '../../agent-launch/catalog/tui-agent'
 import type { AgentSessionAccountHome } from '../../agent-session/lifecycle/accounts/agent-session-account-home'
 import type { ExecutionHostId, ExecutionHostScope } from '../../execution-host/execution-host'
@@ -108,6 +109,8 @@ export type AiVaultSession = {
     sessionId: string
     workspaceId: string
   }
+  /** Pi session tree summary: active-branch metrics plus whole-file totals. */
+  piTree?: AiVaultPiSessionTreeSummary
   /** The client's pairing with the listing server when it listed this row; host mutations are fenced to it. */
   hostPairingRevision?: number
 }

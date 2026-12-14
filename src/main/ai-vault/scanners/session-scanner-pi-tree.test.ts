@@ -1,6 +1,7 @@
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { isolatedScanRoots } from '../scanner-fixtures/session-scanner-test-fixtures'
+import { parseAiVaultListResult } from '../listing/session-list-result-validation'
 import { scanAiVaultSessions } from '../session-scanner'
 import type { PiAiVaultSession } from './session-scanner-graph-parsers'
 
@@ -13,7 +14,8 @@ describe('AI Vault Pi v3 fixture scan', () => {
       piSessionsDir: FIXTURE_DIR,
       limit: 10
     })
-    const session = result.sessions.find(
+    const listed = parseAiVaultListResult(result)
+    const session = listed.sessions.find(
       (row) => row.sessionId === '019f0000-1111-7222-8333-444444444444'
     ) as PiAiVaultSession | undefined
     expect(session).toBeDefined()

@@ -1,9 +1,6 @@
 import { extractString } from '../../../../shared/text/trimmed-string'
-import {
-  PiSessionTreeNormalizer,
-  type PiSessionHeader,
-  type PiSessionVersion
-} from './pi-session-tree-parser'
+import type { AiVaultPiSessionTreeSummary } from '../../../../shared/ai-vault/contracts/ai-vault-pi-tree'
+import { PiSessionTreeNormalizer, type PiSessionHeader } from './pi-session-tree-parser'
 import {
   summarizePiSessionEntry,
   type PiSessionEntrySummary,
@@ -11,35 +8,7 @@ import {
 } from './pi-session-tree-entry-summary'
 import type { TranscriptMessage } from '../../../ai-vault/transcripts/session-transcript-consumers'
 
-export type PiSessionTreeSummary = {
-  version: PiSessionVersion
-  leafId: string | null
-  entryCount: number
-  activeEntryCount: number
-  rootCount: number
-  branchCount: number
-  branchingEntryCount: number
-  orphanedEntryCount: number
-  rawMessageCount: number
-  activeMessageCount: number
-  rawTokens: number
-  activeTokens: number
-  rawCostUsd: number
-  activeCostUsd: number
-  model: string | null
-  thinkingLevel: string | null
-  sessionName: string | null
-  compactionCount: number
-  branchSummaryCount: number
-  contextEditCount: number
-  customEntryCount: number
-  customMessageCount: number
-  usageEntryCount: number
-  systemMessageCount: number
-  activeCompactionCount: number
-  activeBranchSummaryCount: number
-  activeCompactionBoundaryId: string | null
-}
+export type PiSessionTreeSummary = AiVaultPiSessionTreeSummary
 
 export type PiSessionTreeIndexResult = {
   summary: PiSessionTreeSummary
