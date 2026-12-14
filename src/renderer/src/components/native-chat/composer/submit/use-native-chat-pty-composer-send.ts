@@ -97,6 +97,15 @@ export function useNativeChatPtyComposerSend(args: {
         return false
       }
       const classification = retry ? 'chat' : args.classifySend(text)
+      if (classification === 'shell' && imagePaths.length > 0) {
+        args.setNotice(
+          translate(
+            'components.native-chat.composer.shellAttachmentsUnsupported',
+            'Remove attachments before running a shell command.'
+          )
+        )
+        return false
+      }
       if (classification === 'command' && answerNativeChatCommandInComposer(args)) {
         return false
       }

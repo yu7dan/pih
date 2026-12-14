@@ -2,6 +2,7 @@
 
 import type { AgentSessionSlashCommand } from '../../../agent-session/agent-session-wire'
 import type { AgentType } from '../../../agent-status/contracts/agent-status-types'
+import { isShellCommandDraft } from './native-chat-shell-command'
 
 /** Terminal replies: composer answers locally without sending; transcript surfaces an agent-written row; absent means terminal/effect-only feedback. */
 export type NativeChatCommandReply = 'composer' | 'transcript'
@@ -163,7 +164,7 @@ export function slashCommandDispatchText(command: SlashCommandSuggestion): strin
   return `/${command.name}`
 }
 
-export type NativeChatSendClassification = 'chat' | 'command' | 'unknown-token'
+export type NativeChatSendClassification = 'chat' | 'command' | 'shell' | 'unknown-token'
 
 export function classifyNativeChatSend(
   draft: string,
@@ -171,6 +172,9 @@ export function classifyNativeChatSend(
   pickerSkillOriginToken: string | null,
   skillPrefix: '/' | '$' | null
 ): NativeChatSendClassification {
+  if (isShellCommandDraft(draft)) {
+    return 'shell'
+  }
   // TUIs dispatch only line-leading tokens; trimming whitespace would claim commands the agent received as prose.
   const firstToken = draft.split(/\s/, 1)[0] ?? ''
   if (pickerSkillOriginToken && firstToken === pickerSkillOriginToken) {

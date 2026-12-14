@@ -7,6 +7,7 @@ import { NativeChatActionButton } from './NativeChatActionButton'
 import { NativeChatSignInRow } from '../../host-access/NativeChatSignInRow'
 import { NativeChatDetailsDisclosure } from '../../messages/diagnostics/NativeChatProviderDetails'
 import type { NativeChatComposerNotice } from './native-chat-composer-notice'
+import { NativeChatShellResult } from './NativeChatShellSurfaces'
 
 /** Keep the live region mounted so screen readers announce the first notice; show errors first. */
 export function NativeChatComposerNotices({
@@ -17,24 +18,32 @@ export function NativeChatComposerNotices({
   className?: string
 }): React.JSX.Element {
   if (notices.length === 0) {
-    return <ul aria-live="polite" />
+    return (
+      <>
+        <NativeChatShellResult />
+        <ul aria-live="polite" />
+      </>
+    )
   }
   const ordered = [...notices].sort(
     (a, b) => Number(b.kind === 'error') - Number(a.kind === 'error')
   )
   return (
-    <ul
-      aria-live="polite"
-      className={cn(
-        'divide-y divide-border overflow-hidden rounded-md border border-border bg-card text-xs text-card-foreground',
-        ordered[0]?.kind === 'error' && !ordered[0].signIn && 'border-destructive/30',
-        className
-      )}
-    >
-      {ordered.map((notice) => (
-        <NoticeRow key={notice.key} notice={notice} />
-      ))}
-    </ul>
+    <>
+      <NativeChatShellResult />
+      <ul
+        aria-live="polite"
+        className={cn(
+          'divide-y divide-border overflow-hidden rounded-md border border-border bg-card text-xs text-card-foreground',
+          ordered[0]?.kind === 'error' && !ordered[0].signIn && 'border-destructive/30',
+          className
+        )}
+      >
+        {ordered.map((notice) => (
+          <NoticeRow key={notice.key} notice={notice} />
+        ))}
+      </ul>
+    </>
   )
 }
 

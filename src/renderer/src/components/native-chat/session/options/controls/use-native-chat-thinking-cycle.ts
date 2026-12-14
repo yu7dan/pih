@@ -33,3 +33,11 @@ export function useNativeChatThinkingCycle(
   }, [snapshot, surface])
   return surface ? cycle : undefined
 }
+
+/** Alt+Shift+T outside an open picker cycles thinking. */
+export function isNativeChatThinkingCycleShortcut(
+  event: Pick<KeyboardEvent, 'altKey' | 'shiftKey' | 'key'>,
+  pickerOpen: boolean
+): boolean {
+  return !pickerOpen && event.altKey && event.shiftKey && event.key.toLowerCase() === 't'
+}

@@ -7,6 +7,7 @@ import { cn } from '@/lib/class-names'
 import { NativeChatComposerMenus } from '../pickers/NativeChatComposerMenus'
 import { NativeChatComposerActions } from '../controls/NativeChatComposerActions'
 import { NativeChatComposerNotices } from '../controls/NativeChatComposerNotices'
+import { NativeChatShellPillForDraft } from '../controls/NativeChatShellSurfaces'
 import { NativeChatReplyStrip } from '../reply/NativeChatReplyStrip'
 import { NativeChatImageAttachmentPreview } from '../../attachments/chips/NativeChatImageAttachmentPreview'
 
@@ -23,7 +24,10 @@ import {
 } from './native-chat-prompt-suggestion-accept'
 import { NativeChatPromptSuggestionBadge } from './NativeChatPromptSuggestionBadge'
 import { useNativeChatDockJoinedCard } from '../../pane/dock/native-chat-dock-joined-card'
-import { useNativeChatThinkingCycle } from '../../session/options/controls/use-native-chat-thinking-cycle'
+import {
+  isNativeChatThinkingCycleShortcut,
+  useNativeChatThinkingCycle as useThinkingCycle
+} from '../../session/options/controls/use-native-chat-thinking-cycle'
 
 function noop(): void {}
 
@@ -146,15 +150,9 @@ export function NativeChatComposerField({
     !goalMode?.active &&
     placeholderHint == null &&
     suggestion == null
-  const cycleThinking = useNativeChatThinkingCycle(sessionOptionsSurface, sessionOptionsSnapshot)
+  const cycleThinking = useThinkingCycle(sessionOptionsSurface, sessionOptionsSnapshot)
   const editorKeyDownCapture = useLatestHandler((event: React.KeyboardEvent<HTMLDivElement>) => {
-    if (
-      cycleThinking &&
-      event.altKey &&
-      event.shiftKey &&
-      event.key.toLowerCase() === 't' &&
-      autocomplete.mode === 'none'
-    ) {
+    if (cycleThinking && isNativeChatThinkingCycleShortcut(event, autocomplete.mode !== 'none')) {
       event.preventDefault()
       cycleThinking()
       return
@@ -297,6 +295,7 @@ export function NativeChatComposerField({
             )}
           >
             <NativeChatReplyStrip scopeKey={draftScopeKey} agent={agent} onDone={focusComposer} />
+            <NativeChatShellPillForDraft draft={draft} />
             {imageAttachments.length > 0 ? (
               <div className="mb-2 flex flex-wrap gap-2 px-1 pt-1.5">
                 {imageAttachments.map((attachment, index) => (
