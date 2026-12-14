@@ -19,7 +19,7 @@ function authTypeLabel(entry: PiProviderAuthStatus, t: Translate): string {
       return t('settings.piEcosystem.authType.command', 'Key command')
     case 'environment':
       return t('settings.piEcosystem.authType.environment', 'Environment variable')
-    default:
+    case 'unknown':
       return t('settings.piEcosystem.authType.unknown', 'Not configured')
   }
 }

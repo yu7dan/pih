@@ -10,6 +10,7 @@ import {
   parseMarkdownFrontmatter,
   readTextCapped
 } from './pi-ecosystem-resource-io'
+import { isRecord, safeString } from './pi-ecosystem-json'
 
 export async function scanExtensions(
   directory: string,
@@ -69,19 +70,15 @@ export async function scanExtensions(
     let packageDescription: string | undefined
     let manifestExtensions = false
     try {
-      const pkg = JSON.parse(await readTextCapped(join(entryPath, 'package.json'))) as {
-        name?: unknown
-        description?: unknown
-        pi?: { extensions?: unknown }
+      const parsed: unknown = JSON.parse(await readTextCapped(join(entryPath, 'package.json')))
+      if (isRecord(parsed)) {
+        packageName = safeString(parsed.name)
+        packageDescription = safeString(parsed.description)
+        const manifest = parsed.pi
+        manifestExtensions =
+          isRecord(manifest) &&
+          (Array.isArray(manifest.extensions) || typeof manifest.extensions === 'string')
       }
-      if (typeof pkg.name === 'string' && pkg.name.trim()) {
-        packageName = pkg.name.trim()
-      }
-      if (typeof pkg.description === 'string' && pkg.description.trim()) {
-        packageDescription = pkg.description.trim()
-      }
-      manifestExtensions =
-        Array.isArray(pkg.pi?.extensions) || typeof pkg.pi?.extensions === 'string'
     } catch {
       // no package manifest
     }
@@ -168,15 +165,10 @@ export async function scanThemes(
     let description: string | undefined
     const warnings: string[] = []
     try {
-      const parsed = JSON.parse(await readTextCapped(entryPath)) as {
-        name?: unknown
-        description?: unknown
-      }
-      if (typeof parsed?.name === 'string' && parsed.name.trim()) {
-        name = parsed.name.trim()
-      }
-      if (typeof parsed?.description === 'string' && parsed.description.trim()) {
-        description = parsed.description.trim()
+      const parsed: unknown = JSON.parse(await readTextCapped(entryPath))
+      if (isRecord(parsed)) {
+        name = safeString(parsed.name) ?? name
+        description = safeString(parsed.description)
       }
     } catch {
       warnings.push('Invalid theme JSON')

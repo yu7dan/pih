@@ -2,7 +2,7 @@ import type React from 'react'
 import { AlertTriangle, CheckCircle2, FolderOpen, Loader2, RefreshCw } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
-import { useTranslate } from '@/i18n/use-translate'
+import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import type {
   PiEcosystemCatalog,
   PiEcosystemResourceGroup,
@@ -33,6 +33,7 @@ function catalogGroups(
 
 export function PiEcosystemPane(): React.JSX.Element {
   const t = useTranslate()
+  const locale = useIntlLocale()
   const { catalog, loading, error, reload, openFolder } = usePiEcosystemCatalog()
 
   const handleValidate = async (): Promise<void> => {
@@ -205,7 +206,9 @@ export function PiEcosystemPane(): React.JSX.Element {
             <span aria-hidden>·</span>
             <span>
               {t('settings.piEcosystem.overview.collected', 'Read at {{time}}', {
-                time: new Date(catalog.collectedAt).toLocaleTimeString()
+                time: new Intl.DateTimeFormat(locale, { timeStyle: 'medium' }).format(
+                  new Date(catalog.collectedAt)
+                )
               })}
             </span>
           </div>

@@ -19,7 +19,7 @@ export async function readJsonFile(path: string): Promise<JsonReadResult> {
     const text = (await readFile(path, 'utf8')).replace(/^\uFEFF/, '')
     return { exists: true, valid: true, value: JSON.parse(text) }
   } catch (error) {
-    if ((error as NodeJS.ErrnoException)?.code === 'ENOENT') {
+    if (typeof error === 'object' && error !== null && 'code' in error && error.code === 'ENOENT') {
       return { exists: false }
     }
     return {
