@@ -113,11 +113,14 @@ function applyPublication(
   return true
 }
 
-function clearEntry(entry: SessionEntry): void {
+function clearEntry(sessionId: string, entry: SessionEntry): void {
   entry.seenNotificationIds.clear()
   entry.appliedPrefillRevision = 0
   entry.state = EMPTY_NATIVE_CHAT_EXTENSION_UI_CLIENT_STATE
   notify(entry)
+  if (entry.refs <= 0 && entry.listeners.size === 0) {
+    sessions.delete(sessionId)
+  }
 }
 
 export function getNativeChatExtensionUiClientState(
@@ -167,7 +170,7 @@ export function applyNativeChatExtensionUiTransportEvent(
   if ('type' in frame && frame.type === 'end') {
     const entry = sessions.get(sessionId)
     if (entry) {
-      clearEntry(entry)
+      clearEntry(sessionId, entry)
     }
     return true
   }
@@ -181,7 +184,7 @@ export function applyNativeChatExtensionUiTransportEvent(
     }
     const entry = sessions.get(sessionId)
     if (entry) {
-      clearEntry(entry)
+      clearEntry(sessionId, entry)
     }
     return true
   }
@@ -215,6 +218,6 @@ export function consumeNativeChatExtensionUiPrefill(sessionId: string, revision:
 export function clearNativeChatExtensionUiSession(sessionId: string): void {
   const entry = sessions.get(sessionId)
   if (entry) {
-    clearEntry(entry)
+    clearEntry(sessionId, entry)
   }
 }
