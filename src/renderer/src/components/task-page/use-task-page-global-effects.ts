@@ -1,4 +1,4 @@
-import type { TaskPageJiraSummaryGenerationModel } from './jira/creation/use-task-page-jira-summary-generation'
+import type { TaskPageLinearIssueCreationModel } from './linear/creation/use-task-page-linear-issue-creation'
 import { useEffect } from 'react'
 import { addAppKeyListener, removeAppKeyListener } from '@/lib/keyboard/app-keyboard-router'
 import { hasVisibleOverlay } from '@/lib/overlay-interaction/visible-overlay'
@@ -22,7 +22,7 @@ function isTaskPageEscapeTarget(target: HTMLElement): boolean {
   )
 }
 
-export function useTaskPageGlobalEffects(model: TaskPageJiraSummaryGenerationModel) {
+export function useTaskPageGlobalEffects(model: TaskPageLinearIssueCreationModel) {
   const {
     closeTaskPage,
     closeTaskDetailPage,
@@ -33,20 +33,15 @@ export function useTaskPageGlobalEffects(model: TaskPageJiraSummaryGenerationMod
     refreshPreflightStatus,
     preflightStatusLoading,
     expectedPreflightContextKey,
-    jiraStatusContextKey,
-    checkJiraConnection,
     providerRuntimeContextKey,
     linearStatusReady,
-    jiraStatusReady,
     githubListPending,
     tasksRefreshing,
     tasksFiltering,
     dialogWorkItem,
     newIssueOpen,
     selectedLinearIssue,
-    selectedJiraIssue,
-    newLinearIssueOpen,
-    newJiraIssueOpen
+    newLinearIssueOpen
   } = model
   const githubTasksBusy = githubListPending || tasksRefreshing || tasksFiltering
   // GitHub and Linear details replace the list in-page; the Jira detail is a Sheet that owns Esc.
@@ -55,13 +50,7 @@ export function useTaskPageGlobalEffects(model: TaskPageJiraSummaryGenerationMod
     (taskSource === 'linear' && Boolean(selectedLinearIssue))
   useEffect(() => {
     // Why: when a modal is open, let it own Esc dismissal.
-    if (
-      selectedJiraIssue ||
-      newIssueOpen ||
-      newLinearIssueOpen ||
-      newJiraIssueOpen ||
-      activeModal !== 'none'
-    ) {
+    if (newIssueOpen || newLinearIssueOpen || activeModal !== 'none') {
       return
     }
     const onKeyDown = (event: KeyboardEvent): void => {
@@ -106,9 +95,7 @@ export function useTaskPageGlobalEffects(model: TaskPageJiraSummaryGenerationMod
     closeTaskPage,
     detailPageOpen,
     newIssueOpen,
-    newLinearIssueOpen,
-    newJiraIssueOpen,
-    selectedJiraIssue
+    newLinearIssueOpen
   ])
   useEffect(() => {
     // The host owns freshness. Reopening Tasks can pick up an external install or sign-in.
@@ -125,18 +112,7 @@ export function useTaskPageGlobalEffects(model: TaskPageJiraSummaryGenerationMod
     if (!linearStatusReady) {
       void checkLinearConnection()
     }
-    if (!jiraStatusReady) {
-      void checkJiraConnection()
-    }
-  }, [
-    checkJiraConnection,
-    checkLinearConnection,
-    jiraStatusContextKey,
-    jiraStatusReady,
-    linearStatusContextKey,
-    linearStatusReady,
-    providerRuntimeContextKey
-  ])
+  }, [checkLinearConnection, linearStatusContextKey, linearStatusReady, providerRuntimeContextKey])
 
   const nextModel = model as typeof model & {
     githubTasksBusy: typeof githubTasksBusy

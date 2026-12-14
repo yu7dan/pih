@@ -24,7 +24,6 @@ const reads = new PrioritySemaphore(3)
 type ReferenceCache =
   | 'hostedReviewCache'
   | 'linearIssueCache'
-  | 'jiraIssueSummaryCache'
   | 'issueCache'
 
 // Keep long-lived readers out of the read closures' store-snapshot scope.
@@ -113,37 +112,6 @@ export function getWorkspaceReferenceLookup(request: WorkspaceReferenceRequest, 
               url: issue.url,
               stateName: issue.state.name,
               stateType: issue.state.type
-            }
-          : null
-    )
-  }
-  if (item.provider === 'jira' && identifier && sourceContext.provider === 'jira') {
-    const identity = sourceContext.providerIdentity
-    const siteId = identity?.provider === 'jira' ? identity.siteId : null
-    if (!siteId) {
-      return null
-    }
-    const cacheKey = `${scope}::${siteId}::${identifier.toUpperCase()}`
-    return lookup(
-      state,
-      cacheEntryReader('jiraIssueSummaryCache', cacheKey),
-      () => state.lookupJiraIssueSummary(sourceContext, identifier, siteId),
-      (issue) =>
-        issue.key.toLowerCase() === identifier.toLowerCase() &&
-        issue.siteId === siteId &&
-        matchesWorkspaceReferenceUrl(item, issue.url)
-          ? {
-              title: issue.title,
-              url: issue.url,
-              stateName: issue.status.name,
-              stateType:
-                issue.status.categoryKey === 'done'
-                  ? 'completed'
-                  : issue.status.categoryKey === 'indeterminate'
-                    ? 'started'
-                    : issue.status.categoryKey === 'new'
-                      ? 'unstarted'
-                      : undefined
             }
           : null
     )

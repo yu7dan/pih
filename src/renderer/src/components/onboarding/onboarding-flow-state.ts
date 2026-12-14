@@ -5,17 +5,20 @@ import {
   ONBOARDING_FINAL_STEP,
   ONBOARDING_FLOW_VERSION
 } from '../../../../shared/onboarding/onboarding-defaults'
-import type { EventProps } from '../../../../shared/telemetry/telemetry-event-classification'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 import type { OnboardingState } from '../../../../shared/onboarding/onboarding-state-types'
 import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
 import { STEPS, type AgentSurface } from './use-onboarding-flow-types'
 import type { ThemeLookSettings } from './onboarding-theme-look-settings'
 
-type TaskSourcesSnapshotProps = EventProps<'onboarding_task_sources_snapshot'>
-type TaskSourcesGithubStatus = TaskSourcesSnapshotProps['github_status']
-type TaskSourcesLinearStatus = TaskSourcesSnapshotProps['linear_status']
-export type TaskSourcesExitAction = TaskSourcesSnapshotProps['exit_action']
+type TaskSourcesGithubStatus =
+  | 'connected'
+  | 'not_authenticated'
+  | 'not_installed'
+  | 'checking'
+  | 'unknown'
+type TaskSourcesLinearStatus = 'connected' | 'not_connected' | 'checking' | 'unknown'
+export type TaskSourcesExitAction = 'continue' | 'skip_to_project_setup'
 
 export function shouldSkipIntegrationsStep(status: AppState['preflightStatus']): boolean {
   return status?.gh.installed === true

@@ -4,15 +4,13 @@ import type {
   FreshWorkspaceAgentLaunch
 } from '@/lib/workspace/creation/worktree-startup-payload'
 import { toast } from 'sonner'
-import { track } from '@/diagnostics/telemetry/telemetry'
-import { tuiAgentToAgentKind } from '../../../../../../shared/agent-status/identity/agent-kind'
 import {
   buildAgentDraftLaunchPlan,
   buildAgentStartupPlan,
   type AgentStartupPlan
 } from '../../../../../../shared/agent-launch/startup/tui-agent-startup'
 import type { SleepingAgentLaunchConfig } from '../../../../../../shared/agent-session/lifecycle/agent-session-resume'
-import type { LaunchSource } from '../../../../../../shared/telemetry/schemas/telemetry-property-schemas'
+import type { LaunchSource } from '../../../../../../shared/agent-status/identity/agent-launch-source-types'
 import type { StartupCommandDelivery } from '../../../../../../shared/agent-launch/startup/codex-startup-delivery'
 import type { TuiAgent } from '../../../../../../shared/agent-launch/catalog/tui-agent'
 import type { AgentStartupShell } from '../../../../../../shared/agent-launch/startup/tui-agent-startup-shell'
@@ -104,7 +102,7 @@ export function buildDirectWorkItemAgentStartupPlan(args: {
 export function buildDirectWorkItemStartupOpts(
   agent: TuiAgent | null,
   plan: AgentStartupPlan | null,
-  launchSource: LaunchSource,
+  _launchSource: LaunchSource,
   freshAgentLaunch?: FreshWorkspaceAgentLaunch
 ): {
   startup?: {
@@ -123,10 +121,6 @@ export function buildDirectWorkItemStartupOpts(
   if (!plan) {
     return {}
   }
-  const telemetry: AgentStartedTelemetry | null =
-    agent === null
-      ? null
-      : { agent_kind: tuiAgentToAgentKind(agent), launch_source: launchSource, request_kind: 'new' }
   return {
     startup: {
       command: plan.launchCommand,
@@ -141,13 +135,12 @@ export function buildDirectWorkItemStartupOpts(
       ...(plan.startupCommandDelivery
         ? { startupCommandDelivery: plan.startupCommandDelivery }
         : {}),
-      ...(telemetry ? { telemetry } : {})
     }
   }
 }
 
 /** Timeout notice for the post-launch paste; the workspace itself is ready. */
-export function notifyDirectWorkItemAgentStartTimeout(agent: TuiAgent, submit: boolean): void {
+export function notifyDirectWorkItemAgentStartTimeout(_agent: TuiAgent, submit: boolean): void {
   toast.message(
     translate(
       'auto.lib.launch.work.item.direct.agent.ceeeb509b5',
@@ -155,6 +148,4 @@ export function notifyDirectWorkItemAgentStartTimeout(agent: TuiAgent, submit: b
       { value0: submit ? 'prompt' : 'work item context' }
     )
   )
-  // Process-startup timeout has no v1 telemetry slot; unknown counts signal when to add one.
-  track('agent_error', { error_class: 'unknown', agent_kind: tuiAgentToAgentKind(agent) })
 }

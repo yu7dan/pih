@@ -4,7 +4,7 @@ import type { GitHubRepositoryIdentity } from '../../../../../../shared/github/r
 
 export type CheckRunDetailsTabPatch = Pick<
   OpenCheckRunDetailsState,
-  'requestId' | 'details' | 'loading' | 'error' | 'githubRepository' | 'gitlabProjectRef'
+  'requestId' | 'details' | 'loading' | 'error' | 'githubRepository'
 >
 
 let nextCheckRunDetailsRequestId = 0
@@ -27,10 +27,6 @@ export function getCheckRunTabIdentity(check: PRCheckDetail): string {
   }
   if (check.workflowRunId) {
     return `workflow-run:${check.workflowRunId}`
-  }
-  // GitLab names repeat across runs and URLs may be absent; job IDs preserve per-job tab identity.
-  if (check.gitlabJobId) {
-    return `gitlab-job:${check.gitlabJobId}`
   }
   if (check.url) {
     return `url:${check.url}`

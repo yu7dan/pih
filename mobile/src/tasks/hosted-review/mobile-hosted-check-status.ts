@@ -9,10 +9,6 @@ import {
   type GitHubPRMergeChipKind,
   type HostedReviewMergeTone
 } from '../../../../src/shared/github/pull-requests/merge/pull-request-merge-state'
-import {
-  resolveGitLabMRMergeState,
-  type GitLabMRMergeStateKind
-} from '../../../../src/shared/gitlab/gitlab-mr-merge-state'
 import type { GitHubWorkItem, GitLabWorkItem } from '../mobile-tasks-provider-detail-types'
 import {
   getProviderChecksLabel,
@@ -96,95 +92,8 @@ export function getGitHubMergeChip(t: Translate, item: GitHubWorkItem): HostedMe
   return label === null ? null : { label, tone: chip.tone }
 }
 
-function gitlabMergeChip(t: Translate, kind: GitLabMRMergeStateKind): HostedMergeChip | null {
-  switch (kind) {
-    case 'merged':
-      return {
-        label: t('auto.components.right.sidebar.gitlab.mr.merge.state.fae95ae20d', 'Merged'),
-        tone: 'neutral'
-      }
-    case 'closed':
-      return {
-        label: t('auto.components.right.sidebar.gitlab.mr.merge.state.88d044c42f', 'Closed'),
-        tone: 'danger'
-      }
-    case 'conflicts':
-      return {
-        label: t('auto.components.right.sidebar.gitlab.mr.merge.state.96b05e374c', 'Conflicts'),
-        tone: 'danger'
-      }
-    case 'approval_required':
-      return {
-        label: t(
-          'auto.components.right.sidebar.gitlab.mr.merge.state.5105b0e584',
-          'Approval required'
-        ),
-        tone: 'warning'
-      }
-    case 'changes_requested':
-      return {
-        label: t(
-          'auto.components.right.sidebar.gitlab.mr.merge.state.893a999c8c',
-          'Changes requested'
-        ),
-        tone: 'danger'
-      }
-    case 'unresolved_threads':
-      return {
-        label: t(
-          'auto.components.right.sidebar.gitlab.mr.merge.state.01ab632a21',
-          'Unresolved threads'
-        ),
-        tone: 'warning'
-      }
-    case 'checks_must_pass':
-      return {
-        label: t(
-          'auto.components.right.sidebar.gitlab.mr.merge.state.bf628700f6',
-          'Checks must pass'
-        ),
-        tone: 'warning'
-      }
-    case 'checks_running':
-    case 'mergeable_checks_pending':
-      return {
-        label: t(
-          'auto.components.right.sidebar.gitlab.mr.merge.state.65c847ad1e',
-          'Checks pending'
-        ),
-        tone: 'warning'
-      }
-    case 'behind':
-      return {
-        label: t('auto.components.right.sidebar.gitlab.mr.merge.state.382c70faeb', 'Behind'),
-        tone: 'warning'
-      }
-    case 'checking':
-      return {
-        label: t('auto.components.right.sidebar.gitlab.mr.merge.state.195917574e', 'Checking'),
-        tone: 'neutral'
-      }
-    case 'blocked':
-      return {
-        label: t('auto.components.right.sidebar.gitlab.mr.merge.state.4ecc0d90ee', 'Blocked'),
-        tone: 'danger'
-      }
-    case 'mergeable_checks_failed':
-      return {
-        label: t('auto.components.right.sidebar.gitlab.mr.merge.state.49ac4fec10', 'Checks failed'),
-        tone: 'danger'
-      }
-    case 'mergeable':
-      return {
-        label: t('auto.components.right.sidebar.gitlab.mr.merge.state.04a3015a12', 'Able to merge'),
-        tone: 'success'
-      }
-    // List reads carry no detailed merge status, so GitLab never reported why the MR can't merge yet.
-    case 'unreported':
-    case 'unreported_checks_failed':
-    case 'draft':
-      return null
-  }
+function gitlabMergeChip(_t: Translate, _kind: string): HostedMergeChip | null {
+  return null
 }
 
 export function getGitLabMergeChip(t: Translate, item: GitLabWorkItem): HostedMergeChip | null {

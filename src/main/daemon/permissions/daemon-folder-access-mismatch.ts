@@ -5,9 +5,7 @@ import { homedir } from 'node:os'
 import {
   classifyDaemonPtyCwd,
   type DaemonPtyCwdClass
-} from '../../../shared/telemetry/daemon-adoption-telemetry'
-import type { EventProps } from '../../../shared/telemetry/telemetry-event-classification'
-import { track } from '../../telemetry/client'
+} from '../../../shared/diagnostics/daemon-mac-identity'
 import {
   probeFolderAccessForFreshDaemon,
   type FreshDaemonFolderAccess
@@ -38,16 +36,7 @@ type StoredMismatch = DaemonFolderAccessMismatchNotice & {
 let stored: StoredMismatch | null = null
 let probeInFlight: Promise<void> | null = null
 
-function emit(
-  action: EventProps<'daemon_folder_access_notice'>['action'],
-  cwdClass: DaemonPtyCwdClass
-): void {
-  try {
-    track('daemon_folder_access_notice', { action, cwd_class: cwdClass })
-  } catch {
-    // Telemetry failure must not suppress the notice.
-  }
-}
+function emit(_action: string, _cwdClass: DaemonPtyCwdClass): void {}
 
 function daemonKeyOf(identity: DaemonEndpointIdentity): string {
   return `${identity.pid}:${identity.startedAtMs}:${identity.launchNonce}`

@@ -1,5 +1,7 @@
-import type { AgentHookInstallStatus } from '../../../shared/agent-hook-listener/configuration/agent-hook-types'
-import type { HookInstallAgent } from '../../../shared/telemetry/schemas/telemetry-daemon-event-schemas'
+import type {
+  AgentHookInstallStatus,
+  AgentHookTarget
+} from '../../../shared/agent-hook-listener/configuration/agent-hook-types'
 import type { AgentLaunchProfileSettings } from '../../../shared/agent-launch/choices/tui-agent-launch-defaults'
 
 export type ManagedAgentHookInstallOptions = {
@@ -11,24 +13,24 @@ export type ManagedAgentHookInstallOptions = {
   launchSettings?: AgentLaunchProfileSettings
 }
 export type ManagedAgentHookInstaller = readonly [
-  HookInstallAgent,
+  AgentHookTarget,
   (
     options?: ManagedAgentHookInstallOptions
   ) => AgentHookInstallStatus | Promise<AgentHookInstallStatus>
 ]
-export type ManagedAgentHookScriptRefresher = readonly [HookInstallAgent, () => Promise<void>]
+export type ManagedAgentHookScriptRefresher = readonly [AgentHookTarget, () => Promise<void>]
 export type ManagedAgentHookRemover = readonly [
-  HookInstallAgent,
+  AgentHookTarget,
   (
     options?: Pick<ManagedAgentHookInstallOptions, 'launchSettings'>
   ) => AgentHookInstallStatus | Promise<AgentHookInstallStatus>
 ]
 export type ManagedAgentHookAsyncRemover = readonly [
-  HookInstallAgent,
+  AgentHookTarget,
   () => Promise<AgentHookInstallStatus>
 ]
 export type ManagedAgentHookStatusReader = readonly [
-  HookInstallAgent,
+  AgentHookTarget,
   () => AgentHookInstallStatus | Promise<AgentHookInstallStatus>
 ]
 

@@ -12,7 +12,6 @@ import type { Duplex } from 'node:stream'
 import { TLSSocket } from 'node:tls'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { WebSocketServer, type WebSocket } from 'ws'
-import { createConnectorWakeSocket } from '../../../main/connector-cloud/connector-wake-socket'
 import { createRelayControlSocket } from '../../../main/runtime/mobile-cloud-relay/control-channel/relay-control-socket-factory'
 import { CloudRelayTransport } from '../../../main/runtime/rpc/transports/relay-transport'
 import type { PairedRuntimeConnection } from '../../remote-runtime/pairing/paired-runtime-connection'
@@ -440,7 +439,7 @@ describe('env-proxy-websocket-agent', () => {
     expect((await waitForError(spoofedWs)).message).toMatch(/IP:|altnames|cert/i)
   })
 
-  it('routes Relay control, Relay data, and Connector wake sockets through HTTP_PROXY while bypassing loopback', async () => {
+  it('routes Relay control and Relay data sockets through HTTP_PROXY while bypassing loopback', async () => {
     const wsServer = await startWsEchoServer()
     cleanups.push(wsServer.close)
     const proxy = await startConnectProxy({ forwardPort: wsServer.port })
@@ -467,19 +466,9 @@ describe('env-proxy-websocket-agent', () => {
       attachDeadlineMs: 5_000
     })
 
-    const wakeWs = createConnectorWakeSocket('ws://connector.test:8080/wake', {
-      authorization: 'Bearer wake-tok'
-    })
-    cleanups.push(async () => wakeWs.terminate())
-    await new Promise<void>((resolve, reject) => {
-      wakeWs.on('open', () => resolve())
-      wakeWs.on('error', reject)
-    })
-
     expect(proxy.connects.map((entry) => entry.url)).toEqual([
       'relay.test:8080',
-      'relay.test:8080',
-      'connector.test:8080'
+      'relay.test:8080'
     ])
 
     const loopbackWs = createRelayControlSocket(
@@ -488,7 +477,7 @@ describe('env-proxy-websocket-agent', () => {
     )
     cleanups.push(async () => loopbackWs.terminate())
     expect(await waitForOpenAndEcho(loopbackWs, 'direct-ping')).toBe('direct-ping')
-    expect(proxy.connects).toHaveLength(3)
+    expect(proxy.connects).toHaveLength(2)
   })
 
   it('fails fast on 407 proxy rejection without leaking credentials and closes the proxy socket', async () => {

@@ -39,8 +39,6 @@ import { PluginStatusBarState } from '../../plugins/status-bar/plugin-status-bar
 import { createDesktopPluginAppearance } from '../../plugins/appearance/desktop-plugin-appearance'
 import { bindPluginEditorTypography } from '../../plugins/appearance/plugin-editor-typography'
 import { bindDesktopPluginNotices } from './desktop-plugin-notices'
-import { getActiveTeamCapabilities } from '../../orca-profiles/cloud-auth/active-team-capabilities'
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../shared/orca-profiles/orca-cloud-team-policy'
 import { watchTeamPluginPolicy } from './team-plugin-policy-reconciliation'
 import {
   findTeamPluginBlock,
@@ -120,13 +118,10 @@ export async function initializeMainProcessPlugins(core: DesktopCore, store: Sto
     hostVersion: pluginHostVersion(app.getVersion()),
     // Feature flag: with the setting off, discovery returns nothing and no
     // plugin code path runs at all.
-    isPluginSystemEnabled: () =>
-      store.getSettings().pluginSystemEnabled === true &&
-      getActiveTeamCapabilities()?.flags[ORCA_CLOUD_TEAM_POLICY_FLAGS.plugins] !== false,
+    isPluginSystemEnabled: () => store.getSettings().pluginSystemEnabled === true,
     getDisabledPlugins: () => normalizePluginIdList(store.getSettings().disabledPlugins),
     getRequiredPlugins: getRequiredTeamPlugins,
-    getCatalogManagingTeams: (source) =>
-      getCatalogManagingTeams(source, getActiveTeamCapabilities()),
+    getCatalogManagingTeams: (source) => getCatalogManagingTeams(source, undefined),
     getPluginConsents: () => normalizePluginConsents(store.getSettings().pluginConsents),
     getDevPluginPaths: () => normalizePluginIdList(store.getSettings().devPluginPaths),
     getKeybindings: () => core.keybindings?.getOverrides() ?? {},

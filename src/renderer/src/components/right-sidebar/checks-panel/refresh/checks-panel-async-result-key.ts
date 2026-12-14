@@ -1,6 +1,7 @@
 import type { GitHubRepositoryIdentity as GitHubOwnerRepo } from '../../../../../../shared/github/repositories/repository-identity'
 import { githubRepoIdentityKey } from '../../../../../../shared/github/repositories/repository-identity-key'
-import type { GitLabProjectRef } from '../../../../../../shared/gitlab/gitlab-types'
+
+export type HostedReviewProjectRef = { host: string; path: string }
 
 function normalizedPRRepoIdentity(prRepo?: GitHubOwnerRepo | null): string {
   return prRepo ? githubRepoIdentityKey(prRepo) : 'none'
@@ -23,7 +24,7 @@ export function checksPanelHostedReviewAsyncResultKey(
   branch: string,
   provider: string,
   reviewNumber: number | null,
-  project?: GitLabProjectRef | null,
+  project?: HostedReviewProjectRef | null,
   headSha?: string | null
 ): string {
   const projectKey = project ? `${project.host}/${project.path}` : 'none'

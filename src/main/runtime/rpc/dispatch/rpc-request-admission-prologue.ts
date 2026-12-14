@@ -6,7 +6,6 @@ import type {
   RpcResponse,
   RpcStreamingMethod
 } from '../core'
-import { reportAgentShareFailure } from '../../../telemetry/agent-share-failure'
 import { errorResponse } from '../responses/rpc-response'
 import type { OrcaRuntimeService } from '../../orca-runtime'
 import { orchestrationMigrationFence } from '../orchestration/compatibility/orchestration-contract-fence'
@@ -69,9 +68,6 @@ export function admitRpcRequest<M extends RpcMethod | RpcStreamingMethod>(
     method?.share
   )
   if (denial) {
-    if (callerScope.kind === 'bot-share') {
-      reportAgentShareFailure({ stage: 'admission_refused', reason: 'method_not_found' })
-    }
     return reject(errorResponse(rawRequest.id, meta, 'forbidden', denial))
   }
   if (!method) {
@@ -139,7 +135,6 @@ export function admitRpcRequest<M extends RpcMethod | RpcStreamingMethod>(
           inOwnList
         })
       ) {
-        reportAgentShareFailure({ stage: 'admission_refused', reason: 'host_window' })
         return reject(errorResponse(request.id, meta, 'forbidden', HOST_WINDOW_REFUSAL))
       }
       const context = rpcCallContext(
@@ -165,7 +160,6 @@ export function admitRpcRequest<M extends RpcMethod | RpcStreamingMethod>(
               ? { ...answer, method: withOwnTabList(answer.method, runtime, ownList ?? null) }
               : answer
           }
-          reportAgentShareFailure({ stage: 'admission_refused', reason: answer.refusal })
           return reject(errorResponse(request.id, meta, 'not_found', answer.refusal))
         },
         (error) => reject(mapDispatcherError(request, meta, error))
@@ -182,7 +176,6 @@ export function admitRpcRequest<M extends RpcMethod | RpcStreamingMethod>(
         : admitTeammate(undefined, false)
     }
     if (bucket === 'refused') {
-      reportAgentShareFailure({ stage: 'admission_refused', reason: 'host_window' })
       return reject(errorResponse(request.id, meta, 'forbidden', HOST_WINDOW_REFUSAL))
     }
     const target = browserTarget(admitted.params)

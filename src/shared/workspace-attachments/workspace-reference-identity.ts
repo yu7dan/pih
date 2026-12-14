@@ -1,4 +1,3 @@
-import { parseJiraIssueUrl, JIRA_ISSUE_KEY_PATTERN } from '../jira/jira-issue-url'
 import { parseLinearIssueInput, parseLinearIssueUrlIntent } from '../linear/links'
 import { getTaskSourceCacheScope } from '../work-items/task-source-context'
 import type { WorkspaceAttachment } from '../worktree/types'
@@ -75,7 +74,7 @@ export function parseWorkspaceReferenceUrl(
 ): WorkspaceAttachment {
   const url = referenceUrl(input)
   const knownProvider = referenceHostProvider(url.hostname)
-  const item = parseReferenceRoute(url, knownProvider ?? providerHint, input)
+  const item = parseReferenceRoute(url, knownProvider ?? providerHint)
   if (
     (knownProvider && item.provider !== knownProvider) ||
     (providerHint && item.provider !== providerHint)
@@ -87,8 +86,7 @@ export function parseWorkspaceReferenceUrl(
 
 function parseReferenceRoute(
   url: URL,
-  providerHint: WorkspaceAttachment['provider'] | undefined,
-  input: string
+  providerHint: WorkspaceAttachment['provider'] | undefined
 ): WorkspaceAttachment {
   const linear = parseLinearIssueUrlIntent(url.href)
   if (linear) {
@@ -100,22 +98,6 @@ function parseReferenceRoute(
       identifier: linear.identifier,
       linearIdentifier: linear.identifier,
       linearOrganizationUrlKey: linear.organizationUrlKey.toLowerCase(),
-      url: url.href
-    }
-  }
-  // Git hosts (and Bitbucket Server /repos/ file views) also serve /browse/KEY-1 paths.
-  const jira =
-    (!providerHint || providerHint === 'jira') && !url.pathname.includes('/repos/')
-      ? parseJiraIssueUrl(input)
-      : null
-  if (jira) {
-    url.pathname = `${jira.sitePath}/browse/${jira.issueKey}`
-    return {
-      provider: 'jira',
-      type: 'issue',
-      number: 0,
-      identifier: jira.issueKey,
-      jiraIdentifier: jira.issueKey,
       url: url.href
     }
   }
@@ -261,7 +243,7 @@ export function getWorkspaceReferenceIdentity(item: WorkspaceAttachment): string
 export function parseWorkspaceReferenceQuery(input: string): WorkspaceReferenceQuery {
   const value = input.trim()
   const linear = parseLinearIssueInput(value)
-  if (JIRA_ISSUE_KEY_PATTERN.test(value) || (linear && !value.includes('://'))) {
+  if (linear && !value.includes('://')) {
     return { kind: 'issue-key', identifier: value.toUpperCase() }
   }
   try {

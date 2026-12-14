@@ -3,7 +3,7 @@
 import type { runProcess } from '@orca/process-host'
 import { z } from 'zod'
 import { lazyZodSchema } from '../../../shared/schema/lazy-zod-schema'
-import type { MacTccFolderClass } from '../../../shared/telemetry/daemon-adoption-telemetry'
+import type { MacTccFolderClass } from '../../../shared/diagnostics/daemon-mac-identity'
 import type {
   TccAsked,
   TccAuthReason,

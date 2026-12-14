@@ -4,8 +4,7 @@ import { ipcMain } from 'electron'
 import type { IpcHandleRegistrar } from './lazy-ipc-handle-group'
 import { z } from 'zod'
 import { lazyZodSchema } from '../../shared/schema/lazy-zod-schema'
-import type { ConnectorCloud } from '../connector-cloud/connector-cloud'
-import { withBotsCloudClient } from '../connector-cloud/bots-cloud-client'
+import { withBotsCloudClient, type ConnectorCloud } from '../bots/connector-local-types'
 import type {
   BotSlackResult,
   ConnectorBotSlackAppResponse

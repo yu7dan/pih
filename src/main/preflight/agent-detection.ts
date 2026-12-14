@@ -7,10 +7,6 @@ import {
   hydrateShellPath,
   mergePathSegments
 } from '../startup/shell-environment/hydrate-shell-path'
-import { getAzureDevOpsAuthStatus } from '../azure-devops/client'
-import { getBitbucketAuthStatus } from '../bitbucket/client'
-import { getGiteaAuthStatus } from '../gitea/client'
-import { _resetKnownHostsCache } from '../gitlab/projects/gitlab-known-host-probe'
 import { mergePersistedWindowsPathAsync } from '../pty/environment/windows-environment-path'
 import type { WslPreflightTarget } from '../ipc/preflight/preflight-wsl-agent-detection'
 import {
@@ -308,40 +304,23 @@ async function executePreflightCheck(
     await hydrateShellPathForAgentDetection(context, force || (retryUnavailableCli && 'if-idle'))
   }
 
-  if (force) {
-    // Refresh GitLab host discovery too, or self-hosted login stays invisible until relaunch.
-    _resetKnownHostsCache()
-  }
-
   const previousGhAuthenticated = wslTarget
     ? cachedByWslDistro.get(preflightCacheKey(wslTarget))?.result.gh.authenticated
     : cachedLocal?.result.gh.authenticated
 
-  // Preserve unrelated integration results on an automatic retry.
-  const [git, gh, glab, bitbucket, azureDevOps, gitea] = await Promise.all([
+  const [git, gh] = await Promise.all([
     previousLocalStatus?.git ?? detectCommandRuntime('git', context),
     readProviderCliStatus(
       'gh',
       (probe) => isGhAuthenticated(probe, previousGhAuthenticated),
       context,
       previousLocalStatus?.gh
-    ),
-    readProviderCliStatus('glab', isGlabAuthenticated, context, previousLocalStatus?.glab),
-    previousLocalStatus ? previousLocalStatus.bitbucket : getBitbucketAuthStatus(),
-    previousLocalStatus ? previousLocalStatus.azureDevOps : getAzureDevOpsAuthStatus(),
-    previousLocalStatus ? previousLocalStatus.gitea : getGiteaAuthStatus()
+    )
   ])
 
   const status = {
     git: { installed: git.installed },
-    gh: gh.status,
-    glab: glab.status,
-    bitbucket,
-    azureDevOps,
-    gitea
-  }
-  if (glab.absent) {
-    nativeGlabAbsent.add(status)
+    gh: gh.status
   }
   return status
 }

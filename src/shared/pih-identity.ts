@@ -6,9 +6,6 @@
  * sockets, named pipes, launchd labels, Keychain service names, protocol scheme,
  * CLI names, and environment variables).
  */
-import { homedir } from 'node:os'
-import { join } from 'node:path'
-
 export const PIH_PACKAGE_NAME = 'pih'
 export const PIH_APP_NAME = 'Pih'
 export const PIH_DEV_APP_NAME = 'Pih Dev'
@@ -100,13 +97,14 @@ export const INHERITED_ORCA_HOST_ENV_KEYS = [
 /** Resolve Pih's home directory (`PIH_HOME` if set, otherwise `~/.pih`). Ignores `ORCA_HOME`. */
 export function resolvePihHomeDir(
   env: NodeJS.ProcessEnv = process.env,
-  homeDir: string = homedir()
+  homeDir: string = env.HOME ?? env.USERPROFILE ?? ''
 ): string {
   const explicit = env[PIH_ENV.HOME]?.trim()
   if (explicit) {
     return explicit
   }
-  return join(homeDir, PIH_HOME_DIR_NAME)
+  const trimmedHome = homeDir.replace(/[\\/]+$/, '')
+  return trimmedHome ? `${trimmedHome}/${PIH_HOME_DIR_NAME}` : PIH_HOME_DIR_NAME
 }
 
 /** Strip inherited host `ORCA_*` environment variables so Pih never talks back to a host Orca process. */

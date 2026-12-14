@@ -8,14 +8,12 @@ import {
   type SyntheticEvent
 } from 'react'
 import { useSonner } from 'sonner'
-import { track } from '@/diagnostics/telemetry/telemetry'
 
 // Mirrored by installBodyOverlayAttributes; only Dialog/Sheet overlays set it, not menus.
 const MODAL_OPEN_ATTRIBUTE = 'data-modal-overlay-open'
 const MODAL_OVERLAY_SELECTOR = "[data-slot='dialog-overlay'], [data-slot='sheet-overlay']"
 // Raised toasts sit at this tier (main.css); overlays at or above it would still cover them.
 const RAISED_TOASTER_Z_INDEX = 60
-const STATIC_TOAST_ID = /^[a-z][a-z-]{0,63}$/
 
 type RaisedBy = 'click' | 'new_toast'
 
@@ -109,30 +107,7 @@ export function useToasterModalLayer(wrapperRef: RefObject<HTMLDivElement | null
     return () => window.removeEventListener('pointerdown', onPointerDown, { capture: true })
   }, [modalOpen, raisedBy, wrapperRef])
 
-  const trackActionOverModal = (event: SyntheticEvent): void => {
-    const target = event.target
-    const wrapper = wrapperRef.current
-    if (!(target instanceof Element) || !wrapper || raisedBy === null) {
-      return
-    }
-    const toastElement = target.closest('[data-sonner-toast]')
-    const control = target.closest('button, a[href], [role="button"]')
-    if (!toastElement || !control || control.matches('[data-close-button]')) {
-      return
-    }
-    // DOM and useSonner both list live toasts newest first.
-    const liveToasts = Array.from(
-      wrapper.querySelectorAll('[data-sonner-toast]:not([data-removed="true"])')
-    )
-    const id = toasts[liveToasts.indexOf(toastElement)]?.id
-    track('toast_action_over_modal', {
-      toast_id: typeof id === 'string' && STATIC_TOAST_ID.test(id) ? id : 'unnamed',
-      modal_kind: document.body.querySelector(":scope > [data-slot='sheet-overlay']")
-        ? 'sheet'
-        : 'dialog',
-      raised_by: raisedBy
-    })
-  }
+  const trackActionOverModal = (_event: SyntheticEvent): void => {}
 
   return { raised: modalOpen && raisedBy !== null, trackActionOverModal }
 }

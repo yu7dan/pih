@@ -4,10 +4,9 @@
 import { createHash } from 'node:crypto'
 import { CONNECTOR_CLOUD_MENTIONED_FEATURE } from '../../shared/connector-cloud-features'
 import { cloudConversation } from '../../shared/connectors/connector-cloud-contract'
-import type { ConnectorReplyBody } from '../connector-cloud/connector-replies'
+import { threadMuteSaving, type ConnectorReplyBody } from '../bots/connector-local-types'
 import type { ExternalConversationLink } from '../../shared/connectors/external-conversation-link'
 import { readThreadMute, writeLinkFact } from './external-conversation-link-writes'
-import { threadMuteSaving } from '../connector-cloud/connector-thread-mute-saves'
 import {
   allLinks,
   findLink,

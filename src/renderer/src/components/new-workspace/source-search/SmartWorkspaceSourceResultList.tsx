@@ -1,6 +1,5 @@
 import React from 'react'
 import { isIntegrationCredentialDecryptionError } from '../../../../../shared/secure-storage/integration-credential-errors'
-import { Button } from '@/components/ui/button'
 import { CommandGroup, CommandItem, CommandList } from '@/components/ui/command'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -21,18 +20,12 @@ export function SmartWorkspaceSourceResultList({
   model: Pick<
     WorkItemSourceSearch,
     | 'mode'
-    | 'mrStateFilters'
-    | 'mrStateFilter'
-    | 'setMrStateFilter'
     | 'typedTextActionRow'
-    | 'jiraSource'
     | 'loading'
     | 'searchResultRows'
     | 'linearStatusChecked'
     | 'linearStatus'
     | 'linearReadError'
-    | 'showJiraSiteContext'
-    | 'jiraConnectionStatus'
     | 'reserveLinearLoadingResults'
     | 'showLinearUrlLoadingFeedback'
   >
@@ -46,17 +39,11 @@ export function SmartWorkspaceSourceResultList({
   const t = useTranslate()
   const {
     mode,
-    mrStateFilters,
-    mrStateFilter,
-    setMrStateFilter,
     typedTextActionRow,
-    jiraSource,
     loading,
     searchResultRows,
     linearStatusChecked,
     linearStatus,
-    showJiraSiteContext,
-    jiraConnectionStatus,
     reserveLinearLoadingResults,
     showLinearUrlLoadingFeedback,
     linearReadError
@@ -67,24 +54,6 @@ export function SmartWorkspaceSourceResultList({
     visibleLinearReadError && isIntegrationCredentialDecryptionError(visibleLinearReadError)
   return (
     <>
-      {mode === 'gitlab' ? (
-        <div
-          className="flex shrink-0 items-center gap-1 border-b border-border/40 px-2 py-1.5"
-          onMouseDown={(e) => e.preventDefault()}
-        >
-          {mrStateFilters.map(({ id, label }) => (
-            <Button
-              key={id}
-              type="button"
-              variant={mrStateFilter === id ? 'secondary' : 'ghost'}
-              size="xs"
-              onClick={() => setMrStateFilter(id)}
-            >
-              {label}
-            </Button>
-          ))}
-        </div>
-      ) : null}
       <CommandList className="!max-h-none min-h-0 flex-1" data-focus-behavior={focusBehavior}>
         {beforeResults}
         {typedTextActionRow ? (
@@ -110,7 +79,7 @@ export function SmartWorkspaceSourceResultList({
             </CommandItem>
           </div>
         ) : null}
-        {visibleLinearReadError && !jiraSource.intent && !loading ? (
+        {visibleLinearReadError && !loading ? (
           <div role="status" aria-live="polite" className="px-3 py-6 text-center text-xs">
             {credentialError ? (
               <>
@@ -132,7 +101,7 @@ export function SmartWorkspaceSourceResultList({
             )}
           </div>
         ) : null}
-        {jiraSource.errorKind ? null : reserveLinearLoadingResults ? (
+        {reserveLinearLoadingResults ? (
           <div
             aria-hidden="true"
             className={cn('space-y-1 p-1', !showLinearUrlLoadingFeedback && 'invisible')}
@@ -155,14 +124,12 @@ export function SmartWorkspaceSourceResultList({
           </div>
         ) : searchResultRows.length === 0 && !typedTextActionRow && !visibleLinearReadError ? (
           <div className="px-3 py-6 text-center text-xs text-muted-foreground">
-            {jiraSource.intent
-              ? null
-              : mode === 'linear' && linearStatusChecked && !linearStatus.connected
-                ? t(
-                    'auto.components.new.workspace.SmartWorkspaceNameField.3e8bb1176a',
-                    'Connect Linear in Settings to search issues.'
-                  )
-                : (emptyHint ?? translateSmartWorkspaceEmptyHint(mode))}
+            {mode === 'linear' && linearStatusChecked && !linearStatus.connected
+              ? t(
+                  'auto.components.new.workspace.SmartWorkspaceNameField.3e8bb1176a',
+                  'Connect Linear in Settings to search issues.'
+                )
+              : (emptyHint ?? translateSmartWorkspaceEmptyHint(mode))}
           </div>
         ) : searchResultRows.length > 0 ? (
           <CommandGroup>
@@ -176,17 +143,7 @@ export function SmartWorkspaceSourceResultList({
                 density="workspace"
               >
                 <RowIcon row={row} />
-                <RowLabel
-                  row={row}
-                  jiraSite={
-                    showJiraSiteContext && row.kind === 'jira'
-                      ? (jiraConnectionStatus?.sites?.find(
-                          (site) => site.id === row.issue.siteId
-                        ) ?? null)
-                      : null
-                  }
-                  showJiraSiteContext={showJiraSiteContext}
-                />
+                <RowLabel row={row} />
                 {isLinked?.(row) ? (
                   <span className="ml-auto shrink-0 text-xs text-muted-foreground">
                     {t('workspace.links.linkedResult', 'Linked')}

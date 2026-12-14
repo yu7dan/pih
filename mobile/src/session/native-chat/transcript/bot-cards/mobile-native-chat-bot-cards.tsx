@@ -20,8 +20,6 @@ import { MobileBotMemoryUpdatedRow } from './MobileBotMemoryUpdatedRow'
 import { MobileBotRequestCard, MobileSentSessionRequest } from './MobileBotRequestCard'
 import { MobileBotToolAddedCard } from './MobileBotToolAddedCard'
 import { MobileBotWebhookCard } from './MobileBotWebhookCard'
-import { MobileComposioSetupCard } from './MobileComposioSetupCard'
-import { MobileGoogleSetupCard } from './MobileGoogleSetupCard'
 
 export type MobileBotCardContext = {
   /** The transcript row carrying the card: its fold and its offer answer key. */
@@ -61,12 +59,6 @@ const MOBILE_BOT_CARDS: NativeChatPhoneBotCardRenderers<
   ),
   sentSessionRequest: (card, { timestamp, fontScale }) => (
     <MobileSentSessionRequest card={card} timestamp={timestamp} fontScale={fontScale} />
-  ),
-  googleSetup: (card, { fallback, fontScale }) => (
-    <MobileGoogleSetupCard card={card} fallback={fallback} fontScale={fontScale} />
-  ),
-  composioSetup: (card, { fallback, fontScale }) => (
-    <MobileComposioSetupCard card={card} fallback={fallback} fontScale={fontScale} />
   ),
   createOffer: (offer, { cardId, fallback, fontScale }) => (
     <MobileBotCreateOfferCard

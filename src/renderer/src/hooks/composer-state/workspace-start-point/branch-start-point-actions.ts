@@ -35,7 +35,7 @@ import type { SparsePreset } from '../../../../../shared/worktree/create-types'
 import type { GitHubWorkItem } from '../../../../../shared/github/work-items/work-item-types'
 import type { GitPushTarget } from '../../../../../shared/worktree/types'
 import { resolveGitHubWorkItemIdentity } from '../../../../../shared/new-workspace/github-work-item-identity'
-import type { GitLabWorkItem } from '../../../../../shared/gitlab/gitlab-types'
+import type { GitLabWorkItem } from '../linked-work-items/composer-legacy-source-types'
 
 export function useBranchStartPointActions(input: BranchStartPointActionsInput) {
   const {

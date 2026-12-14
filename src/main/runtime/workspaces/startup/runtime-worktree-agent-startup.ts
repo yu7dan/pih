@@ -1,7 +1,6 @@
 import { prepareWorktreeModelStartupInputs } from './runtime-worktree-model-startup'
 import { isWslShellName } from '../../../../shared/shell/launch/local-windows-terminal-runtime'
 import type { SessionOptionValue } from '../../../../shared/native-chat/input/native-chat-session-options'
-import { agentStartedTelemetry } from '../../../agent-launch/agent-started-telemetry'
 import type { AgentLaunchPreferences } from '../../../../shared/agent-session/lifecycle/operations/agent-session-host-authority'
 import type { Repo } from '../../../../shared/repository/repo-types'
 import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
@@ -33,10 +32,7 @@ import type { RuntimeManagedWorktreeCreateArgs } from '../creation/runtime-manag
 export type WorktreeStartupDraftPaste = { agent: TuiAgent; content: string }
 export type WorktreeStartupFollowup = { agent: TuiAgent; prompt: string }
 
-/** Require agent_started attribution on every host-built fresh launch. */
-type AttributedWorktreeStartupLaunch = WorktreeStartupLaunch & {
-  telemetry: NonNullable<WorktreeStartupLaunch['telemetry']>
-}
+type AttributedWorktreeStartupLaunch = WorktreeStartupLaunch
 
 type StartupEnvironment = {
   repo: Pick<Repo, 'path' | 'connectionId' | 'executionHostId'>
@@ -128,7 +124,6 @@ export async function buildWorktreeStartupForDraft(
     isWsl: !(launchRuntime instanceof Error) && isWslShellName(launchRuntime.pty.shellOverride)
   })
   const launchArgs = prepared.inputs
-  const telemetry = agentStartedTelemetry(agent, environment.launchSource)
   const draftPlan = prepared.launchConfig
     ? null
     : buildAgentDraftLaunchPlan({ ...launchArgs, draft: content })
@@ -141,8 +136,7 @@ export async function buildWorktreeStartupForDraft(
         ...(draftPlan.startupCommandDelivery
           ? { startupCommandDelivery: draftPlan.startupCommandDelivery }
           : {}),
-        ...(draftPlan.env ? { env: draftPlan.env } : {}),
-        telemetry
+        ...(draftPlan.env ? { env: draftPlan.env } : {})
       },
       launchRuntime
     }
@@ -163,8 +157,7 @@ export async function buildWorktreeStartupForDraft(
       ...(startupPlan.startupCommandDelivery
         ? { startupCommandDelivery: startupPlan.startupCommandDelivery }
         : {}),
-      ...(startupPlan.env ? { env: startupPlan.env } : {}),
-      telemetry
+      ...(startupPlan.env ? { env: startupPlan.env } : {})
     },
     draftPaste: { agent, content },
     launchRuntime
@@ -249,8 +242,7 @@ export async function buildWorktreeStartupForAgent(
       ...(startupPlan.startupCommandDelivery
         ? { startupCommandDelivery: startupPlan.startupCommandDelivery }
         : {}),
-      ...(startupPlan.env ? { env: startupPlan.env } : {}),
-      telemetry: agentStartedTelemetry(agent, environment.launchSource)
+      ...(startupPlan.env ? { env: startupPlan.env } : {})
     },
     launchRuntime,
     // A carry-reporting caller delivers the uncarried prompt itself and observes the result.

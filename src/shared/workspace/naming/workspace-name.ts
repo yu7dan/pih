@@ -5,7 +5,6 @@ import {
 import { foldLatinAccents } from '../../text/latin-accent-folding'
 import { escapeRegex } from '../../text/regex-escaping'
 import type { JiraIssueKeyCasing } from '../../ui-chrome/ui-chrome-types'
-import { JIRA_ISSUE_KEY_PATTERN } from '../../jira/jira-issue-url'
 
 function normalizeApostrophes(input: string): string {
   return input.replace(/[\u2018\u2019]/g, "'")
@@ -62,21 +61,12 @@ export type WorkspaceSeedNameOptions = {
   jiraIssueKeyCasing?: JiraIssueKeyCasing
 }
 
-// Restore casing only for the leading Jira key in generated seeds.
 export function applyJiraIssueKeyCasing(
   seedName: string,
-  jiraIdentifier: string | undefined,
-  casing: JiraIssueKeyCasing | undefined
+  _jiraIdentifier: string | undefined,
+  _casing: JiraIssueKeyCasing | undefined
 ): string {
-  const key = jiraIdentifier?.trim().toUpperCase()
-  if (casing !== 'preserve' || !key || !JIRA_ISSUE_KEY_PATTERN.test(key)) {
-    return seedName
-  }
-  // Slugification preserves key characters, so restoring leading-key casing is lossless.
-  const lowerKey = key.toLowerCase()
-  return seedName === lowerKey || seedName.startsWith(`${lowerKey}-`)
-    ? `${key}${seedName.slice(key.length)}`
-    : seedName
+  return seedName
 }
 
 const WORK_ITEM_REFERENCE_KEYWORDS = '(?:issue|pr|pull request|mr|merge request)'

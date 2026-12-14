@@ -11,6 +11,7 @@ import {
 } from 'node:fs'
 import { removeTreeSync } from '../../shared/file-write/windows-transient-lock-removal'
 import { join } from 'node:path'
+import { PIH_DATA_FILENAME, PIH_PROFILE_INDEX_FILENAME } from '../../shared/pih-identity'
 import { tmpdir } from 'node:os'
 import { openProfileStateDatabase } from '../persistence/profile-state/database/profile-state-database'
 import {
@@ -52,7 +53,7 @@ describe('profile index store', () => {
     mkdirSync(profileDirectory, { recursive: true })
     writeFileSync(join(profileDirectory, 'orca-data.json'), JSON.stringify(profileData), 'utf-8')
     writeFileSync(
-      join(testState.dir, 'orca-data.json'),
+      join(testState.dir, PIH_DATA_FILENAME),
       JSON.stringify({ schemaVersion: 1, repos: [{ id: 'legacy-repo' }] }),
       'utf-8'
     )
@@ -71,7 +72,7 @@ describe('profile index store', () => {
         }
       ]
     }
-    writeFileSync(join(testState.dir, 'orca-profile-index.json'), JSON.stringify(index), 'utf-8')
+    writeFileSync(join(testState.dir, PIH_PROFILE_INDEX_FILENAME), JSON.stringify(index), 'utf-8')
 
     const { ensureActiveOrcaProfile } = await loadProfileIndexStore()
     const activeProfile = ensureActiveOrcaProfile()
@@ -84,7 +85,7 @@ describe('profile index store', () => {
 
   it('does not copy legacy JSON into a database-only default profile', async () => {
     writeFileSync(
-      join(testState.dir, 'orca-data.json'),
+      join(testState.dir, PIH_DATA_FILENAME),
       JSON.stringify({ settings: { theme: 'legacy' } }),
       'utf-8'
     )
@@ -101,7 +102,7 @@ describe('profile index store', () => {
 
     expect(activeProfile.stateDatabaseFile).toBe(join(profileDirectory, 'profile-state.db'))
     expect(existsSync(activeProfile.dataFile)).toBe(false)
-    expect(readFileSync(join(testState.dir, 'orca-data.json'), 'utf-8')).toContain('legacy')
+    expect(readFileSync(join(testState.dir, PIH_DATA_FILENAME), 'utf-8')).toContain('legacy')
   })
 
   it.each([
@@ -113,7 +114,7 @@ describe('profile index store', () => {
     'profile-state.db.authority'
   ])('does not seed a stale mirror when %s exists without the database', async (artifact) => {
     writeFileSync(
-      join(testState.dir, 'orca-data.json'),
+      join(testState.dir, PIH_DATA_FILENAME),
       JSON.stringify({ settings: { theme: 'legacy' } }),
       'utf-8'
     )
@@ -129,18 +130,7 @@ describe('profile index store', () => {
     const activeProfile = ensureActiveOrcaProfile()
 
     expect(existsSync(activeProfile.dataFile)).toBe(false)
-    expect(readFileSync(join(testState.dir, 'orca-data.json'), 'utf-8')).toContain('legacy')
-  })
-
-  it('supersedes a sign-in still in flight before the switch is published', async () => {
-    const { createLocalOrcaProfile, setActiveOrcaProfile } = await loadProfileIndexStore()
-    const attempts = await import('./cloud-auth/profile-cloud-connect-attempts')
-    const created = createLocalOrcaProfile({ name: 'Work' })
-    const attempt = attempts.beginCloudConnectAttempt()
-
-    setActiveOrcaProfile(created.profile.id)
-
-    expect(attempts.isCloudConnectAttemptSuperseded(attempt)).toBe(true)
+    expect(readFileSync(join(testState.dir, PIH_DATA_FILENAME), 'utf-8')).toContain('legacy')
   })
 
   const posixIt = process.platform === 'win32' ? it.skip : it

@@ -15,7 +15,7 @@ import {
   type WebhookFilters
 } from '../../shared/connector-webhook-contract'
 import type { WebhookView } from '../../shared/connector-webhook-routes'
-import type { ConnectorFailure } from '../connector-cloud/connector-cloud-request'
+import type { ConnectorFailure } from '../bots/connector-local-types'
 import { webhookRetryDelayMs } from './webhook-call-outcomes'
 import type { WebhookCloudCalls } from './webhook-cloud-routes'
 import type { LedgerHook, WebhookHostLedger } from './webhook-host-ledger'

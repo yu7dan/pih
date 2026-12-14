@@ -2,7 +2,7 @@ import React, { Suspense } from 'react'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import { useAppStore } from '@/store/index'
 import type { FeatureWallSetupStepId } from '../../../../shared/feature-education/explore/feature-wall-setup-steps'
-import type { FeatureWallSetupProgress } from '../feature-wall/setup/feature-wall-setup-progress'
+import type { SetupGuideProgress as FeatureWallSetupProgress } from './setup-guide-progress-types'
 import { useSetupGuideProgress } from '../setup-guide/use-setup-guide-progress'
 
 const LazySetupGuideSidebarEntryBody = lazyWithRetry(

@@ -424,7 +424,6 @@ module.exports = {
     'out/main/agent-hooks/**',
     // The CLI loads the socket-dir check; tsc-emitted output also needs its mode constants beside it.
     'out/main/daemon/endpoint/publication/daemon-{socket-endpoint-path,private-file-modes}.js',
-    'out/main/gitlab/projects/project-ref-parser.js',
     'out/main/filesystem/asar-transparent-fs.js',
     'out/main/filesystem/macos-tree-clone.js',
     'out/main/orca-profiles/profile-index-store.js',

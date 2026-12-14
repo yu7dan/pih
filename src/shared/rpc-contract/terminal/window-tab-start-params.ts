@@ -4,7 +4,7 @@ import {
   agentKindSchema,
   launchSourceSchema,
   requestKindSchema
-} from '../../telemetry/schemas/telemetry-property-schemas'
+} from '../../agent-status/identity/agent-launch-source-types'
 import { AgentArgs, LaunchPreferences, PromptDelivery } from './agent-session-params'
 import { CreateTerminalTabCommand } from '../workspace-layout/workspace-layout-terminal-tab-params'
 import type { LayoutApplyReply } from '../../workspace-layout/workspace-layout-command-types'

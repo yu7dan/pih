@@ -1,4 +1,4 @@
-import type { EventProps } from '../../shared/telemetry/telemetry-event-classification'
+import type { NativeHangArtifact } from './native-hang-report'
 import type { HangDetectionMarker } from './hang-detection-marker'
 import {
   listNativeHangCaptures,
@@ -7,10 +7,12 @@ import {
 } from './native-hang-capture-store'
 import { reduceNativeHangSample } from './native-hang-capture'
 
-export type NativeHangTelemetry = Pick<
-  EventProps<'main_thread_hang_detected'>,
-  'native_top_frames' | 'macos_build' | 'menu_bar_icon' | 'menu_bar_host'
->
+export type NativeHangTelemetry = {
+  native_top_frames?: string[]
+  macos_build?: string
+  menu_bar_icon?: boolean | null
+  menu_bar_host?: NativeHangArtifact['menuBarHost']
+}
 
 export async function readPreviousNativeHangTelemetry(
   userDataPath: string,

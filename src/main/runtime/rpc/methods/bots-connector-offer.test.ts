@@ -37,10 +37,6 @@ const BOT = {
 vi.mock('../../../bots/bot-session-tabs', () => ({ botOfSession: () => BOT }))
 vi.mock('../../../bots/bot-group-session-access', () => ({ refuseBotGroupRoomCard: () => {} }))
 vi.mock('../../../bots/orca-sign-in-server', () => ({ orcaSignInServer: () => undefined }))
-vi.mock('../../../bots/bot-google-access', () => ({
-  hostGoogleBotState: async () => ({ allowed: true, host: 'connected' })
-}))
-vi.mock('../../../google/google-card-reach', () => ({ noWindowAnswersGoogleCards: () => false }))
 vi.mock('../../../native-chat/agent-session-wire/host/structured-agent-session-registry', () => ({
   getStructuredAgentSessionHost: () => ({
     captureAgentStartDestination: async (sessionId: string) => ({ sessionId }),
@@ -89,7 +85,7 @@ const SLACK_LINK = {
 }
 
 async function offer(
-  source: 'github' | 'google' | 'webhook' = 'github'
+  source: 'github' | 'webhook' = 'github'
 ): Promise<{ offered: boolean; message: string }> {
   return BOT_CONNECTOR_OFFER_METHOD.handler({ callerSessionId: 'chat-1', source }, context)
 }
@@ -128,12 +124,6 @@ describe('bots.connector.offer', () => {
     expect(result.offered).toBe(true)
     expect(result.message).toContain('"Open Orca to sign in to Orca Cloud."')
     expect(result.message).not.toContain("Don't tell them where to click")
-  })
-
-  it('asks for another Google account when Google is already on', async () => {
-    const result = await offer('google')
-    expect(result.offered).toBe(true)
-    expect(result.message).toContain('"Open Orca to add another Google account."')
   })
 
   it('keeps the answer for Orca when the turn does not answer its thread', async () => {

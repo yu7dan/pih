@@ -1,5 +1,7 @@
-import type { FreshWorkspaceAgentLaunch } from '@/lib/workspace/creation/worktree-startup-payload'
-import type { EventProps } from '../../../../../../shared/telemetry/telemetry-event-classification'
+import type {
+  AgentStartedTelemetry,
+  FreshWorkspaceAgentLaunch
+} from '@/lib/workspace/creation/worktree-startup-payload'
 import type { StartupCommandDelivery } from '../../../../../../shared/agent-launch/startup/codex-startup-delivery'
 import type { TuiAgent } from '../../../../../../shared/agent-launch/catalog/tui-agent'
 import type {
@@ -34,7 +36,7 @@ export type PtyPaneStartup = {
   draftPrompt?: string
   sessionOptions?: Record<string, SessionOptionValue>
   /** Main emits agent_started only after successful spawn. */
-  telemetry?: EventProps<'agent_started'>
+  telemetry?: AgentStartedTelemetry
   /** Initial prompt-start status for agents that lack native prompt hooks. */
   initialAgentStatus?: { agent: TuiAgent; prompt: string }
   /** Show the restored-session banner when this startup command mounts. */

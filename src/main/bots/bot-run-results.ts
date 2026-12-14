@@ -16,9 +16,11 @@ import {
   formatOrcaSessionAddress,
   isOrcaSessionId
 } from '../../shared/agent-session/identity/orca-session-address'
-import { capAnswer } from '../connector-cloud/connector-snapshot'
-import type { ConnectorResult } from '../connector-cloud/connector-cloud-request'
-import type { ConnectorBotPostBody } from '../connector-cloud/connector-replies'
+import {
+  capAnswer,
+  type ConnectorBotPostBody,
+  type ConnectorResult
+} from './connector-local-types'
 import type { ConversationKey } from '../external-conversations/external-conversation-types'
 import { missedItsThread, type AutomationLaunch } from '../automations/launch/automation-launch'
 import type { BotRunResults } from '../automations/bot-automation-launch'

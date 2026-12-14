@@ -10,13 +10,13 @@ import { sessionCallerOf } from '../../orchestration/addressing/orchestration-ca
 import { requireStructuredHost } from '../../../bots/bot-chat-session'
 import { leaveThreadRefusal } from '../../../bots/bot-leave-thread-authority'
 import { REPLY_ONLY_REFUSAL, LOOK_AROUND_REFUSAL } from '../../../bots/bot-look-around-policy'
-import { slackThreadBotUser } from '../../../connector-cloud/connector-thread-mute'
 import {
   reserveThreadMuteSave,
+  slackThreadBotUser,
   ThreadMuteUnconfirmedError,
-  threadMuteSaving,
-  threadMuteSaves
-} from '../../../connector-cloud/connector-thread-mute-saves'
+  threadMuteSaves,
+  threadMuteSaving
+} from '../../../bots/connector-local-types'
 import { chatPaneKey } from '../../../external-conversations/external-conversation-chat'
 import { readThreadMute } from '../../../external-conversations/external-conversation-link-writes'
 import { defineMethod } from '../core'

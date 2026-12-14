@@ -37,7 +37,7 @@ import type {
   AgentKind,
   LaunchSource,
   RequestKind
-} from '../../../shared/telemetry/schemas/telemetry-property-schemas'
+} from '../../../shared/agent-status/identity/agent-launch-source-types'
 import type { PreloadApi } from '../../api-types'
 import type { PtyApi } from './pty-api'
 import type {

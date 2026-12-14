@@ -13,24 +13,17 @@ import { recordWakeSignal } from '../power/wake-signal-clock'
 import { installBackgroundRunAwakeHold } from '../power/background-run-awake-hold'
 import { holdPowerSaveBlocker } from '../power/power-save-blocker-hold'
 import { isKeepAwakeBlockedByTeam } from '../power/keep-awake-team-policy'
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../shared/orca-profiles/orca-cloud-team-policy'
-import { onTeamFeatureBlockChanged } from '../orca-profiles/cloud-auth/active-team-capabilities'
 import { readDesktopAwayState } from '../notifications/desktop-away-state'
 import {
   listCapableSharedControlSockets,
   startDesktopPresenceReporter
 } from '../notifications/desktop-presence-reporter'
 import { agentHookServer } from '../agent-hooks/server/agent-hook-server'
-import { initTelemetry, track } from '../telemetry/client'
 import { initObservability } from '../observability/index'
 import { recordDurableCrashBreadcrumb } from '../crash-reporting/breadcrumbs/durable-crash-breadcrumb'
 import { reportPreviousHangDetection } from '../hang-watchdog/previous-hang-detection'
-import type { NativeHangTelemetry } from '../hang-watchdog/previous-native-hang-telemetry'
 import { getCanonicalUserDataPath } from '../persistence/loading-store/user-data-path'
 import { mainProcessState as state } from './main-process-state'
-import { runAfterFirstWindowShown } from './main-window/first-window-deferral'
-
-const TELEMETRY_CLIENT_START_FALLBACK_MS = 15_000
 
 function feedWakeSignalClock(): () => void {
   const onResume = (): void => recordWakeSignal('resume')
@@ -92,10 +85,6 @@ export function initializeMainProcessObservers(store: Store): void {
   // Hydrated rows preserve UI only; only this runtime's live hook events may keep the machine awake.
   state.agentAwakeService.setStatuses([])
   const unsubscribeHookStatus = bindAgentAwakeToHookStatus(agentHookServer, state.agentAwakeService)
-  const unsubscribeKeepAwakePolicy = onTeamFeatureBlockChanged(
-    ORCA_CLOUD_TEAM_POLICY_FLAGS.keepAwake,
-    (blocked) => state.agentAwakeService?.setBlockedByTeam(blocked)
-  )
   // WSL-host agents never reach the hook server; their host's own stream reports them on Windows.
   let stopWslHostAgentAwake: (() => void) | null = null
   let wslAwakeDisposed = false
@@ -115,24 +104,8 @@ export function initializeMainProcessObservers(store: Store): void {
   state.unsubscribeAgentAwakeStatusChanges = () => {
     wslAwakeDisposed = true
     unsubscribeHookStatus()
-    unsubscribeKeepAwakePolicy()
     stopWslHostAgentAwake?.()
     stopWslHostAgentAwake = null
-  }
-  // Initialize before IPC/renderers can track; the telemetry client gates dev/disabled cases itself.
-  // Load the SDK after first paint (#35752); headless serve and GPU failures never show a window.
-  initTelemetry(store, (start) =>
-    runAfterFirstWindowShown(start, TELEMETRY_CLIENT_START_FALLBACK_MS)
-  )
-  const profileStateStartup = state.profileStateStartup
-  if (profileStateStartup) {
-    track('profile_state_authority_selected', {
-      backend: profileStateStartup.backend,
-      classification: profileStateStartup.classification,
-      authority_mode: 'sqlite-established',
-      runtime: profileStateStartup.runtime,
-      migrated: profileStateStartup.migrated
-    })
   }
   // Initialize the independent error-tracking sink before any IPC/runtime span; it enforces diagnostics/privacy gates internally.
   initObservability()
@@ -163,26 +136,6 @@ export function initializeMainProcessObservers(store: Store): void {
       .catch((error) => {
         console.warn('[hang-watchdog] Failed to load unrecovered stall tracker:', error)
       })
-  }
-  if (state.hangDetection) {
-    const marker = state.hangDetection
-    const report = (details: NativeHangTelemetry): void => {
-      track('main_thread_hang_detected', {
-        unresponsive_ms: Math.round(marker.unresponsiveMs),
-        self_recovered: marker.selfRecovered,
-        ...(marker.appVersion ? { detected_app_version: marker.appVersion } : {}),
-        ...details
-      })
-    }
-    if (process.platform === 'darwin') {
-      void import('../hang-watchdog/previous-native-hang-telemetry')
-        .then(({ readPreviousNativeHangTelemetry }) =>
-          readPreviousNativeHangTelemetry(getCanonicalUserDataPath(), marker)
-        )
-        .then(report, () => report({}))
-    } else {
-      report({})
-    }
   }
 }
 

@@ -74,7 +74,6 @@ export default React.memo(function AddRepoDialog({ hosted }: AddRepoDialogProps)
     handleImportNestedRepos,
     handleOpenNestedRootFolder,
     resetNestedImportFlow,
-    trackNestedBackAction
   } = useAddRepoNestedReviewController({
     reviewRuntimeEnvironmentId: selectedRuntimeEnvironmentId,
     cancelNestedRepoScan,
@@ -249,17 +248,11 @@ export default React.memo(function AddRepoDialog({ hosted }: AddRepoDialogProps)
   })
 
   const handleBack = (): void => {
-    if (step === 'nested') {
-      trackNestedBackAction()
-    }
     resetState()
   }
 
   const handleOpenChange = (open: boolean): void => {
     if (!open) {
-      if (step === 'nested' && !isAdding) {
-        trackNestedBackAction()
-      }
       closeModal()
       resetState()
     }

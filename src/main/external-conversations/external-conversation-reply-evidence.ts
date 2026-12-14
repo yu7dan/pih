@@ -7,7 +7,7 @@ import type {
   AgentJournalConnectorClaim,
   AgentJournalConnectorDelivery
 } from '../../shared/agent-session/journal/agent-journal-bot-message-fields'
-import type { ConnectorReplyCutJournal } from '../connector-cloud/connector-reply-outbox'
+import { capAnswer, type ConnectorReplyCutJournal } from '../bots/connector-local-types'
 import type {
   JournalConnectorReplyCut,
   JournalConnectorReplyExpect,
@@ -24,7 +24,6 @@ import type { ReplyRecoveryChat } from './external-conversation-reply-recovery'
 import { connectorReplyTurnOutcome } from '../../shared/agent-session/journal/journal-connector-reply-turn'
 import { structuredAgentSessionTurnReply } from '../../shared/agent-session/requests/structured-agent-session-turn-reply'
 import { JOURNAL_CONNECTOR_REPLY_PROSE_BYTES } from '../../shared/agent-session/journal/journal-connector-reply'
-import { capAnswer } from '../connector-cloud/connector-snapshot'
 import { DISPATCH_DOUBT_PROVIDER_EXITED } from '../native-chat/agent-session-journal/projection/journal-dispatch-doubt-reasons'
 import { rejectedSendVerdict } from './external-conversation-failure'
 import { claimReportCut } from './external-conversation-report-claim'

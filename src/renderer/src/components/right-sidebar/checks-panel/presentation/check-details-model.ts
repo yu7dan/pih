@@ -21,10 +21,6 @@ function getCheckIdentityKey(check: PRCheckDetail, index: number): string {
   if (check.workflowRunId) {
     return `workflow-run:${check.workflowRunId}`
   }
-  // Use job IDs for URL-less GitLab jobs so pipeline reordering preserves cached logs.
-  if (check.gitlabJobId) {
-    return `gitlab-job:${check.gitlabJobId}`
-  }
   if (check.url) {
     return `url:${check.url}`
   }

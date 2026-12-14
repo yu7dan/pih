@@ -1,10 +1,10 @@
 // What a call came to, in the words of its automation's run history; kept on this host alone.
 import type { AutomationRun } from '../../shared/automations/history/automation-run'
 import {
+  connectorRetryDelayMs,
   UNREADABLE_ANSWER,
   type ConnectorFailure
-} from '../connector-cloud/connector-cloud-request'
-import { connectorRetryDelayMs } from '../connector-cloud/connector-outbox'
+} from '../bots/connector-local-types'
 import type { LedgerCall } from './webhook-host-ledger'
 
 // Every host retries every pending call, so a cloud incident must thin out to this.

@@ -11,8 +11,6 @@ import {
   type BotLinear
 } from '../bot-types'
 import type { BotOwnTool, BotToolProblem } from '../bot-tools'
-import { COMPOSIO_SESSION_MCP_URL, type ComposioConnection } from '../composio/composio-apps'
-import { composioAppName } from '../composio/composio-curated-apps'
 import type { ConnectorGitHubInstallation } from '../connector-bot-github-contract'
 import { BOT_MCP_APPS, type BotMcpApp } from './bot-mcp-apps'
 import { botToolSubtitle, botToolTitle, isBotUrlTool } from './bot-tool-labels'
@@ -22,8 +20,9 @@ import {
   type BotConnectorTitleParts
 } from './bot-connector-titles'
 
-/** One Composio sign-in as each side reads it; an older host's has no id. */
-type ComposioSignIn = Pick<ComposioConnection, 'app' | 'label'> & {
+type ComposioSignIn = {
+  app: string
+  label?: string
   id?: string
   name?: string
   status: string
@@ -68,7 +67,7 @@ type UntitledEntry<Connection, Tool extends AppTool> = { key: string; needsOwner
 
 /** One row; its title tells it from the bot's other rows of the same service. */
 export type BotConnectorEntry<
-  Connection extends ComposioSignIn = ComposioConnection,
+  Connection extends ComposioSignIn = ComposioSignIn,
   Tool extends AppTool = BotOwnTool
 > = UntitledEntry<Connection, Tool> & { title: BotConnectorTitle }
 
@@ -115,9 +114,8 @@ type ConnectorBot = Pick<
   | 'google'
 >
 
-/** URL servers other than Composio's own, which is drawn as its apps. */
 export function isBotAppTool(tool: AppTool): boolean {
-  return isBotUrlTool(tool) && !COMPOSIO_SESSION_MCP_URL.test(tool.detail)
+  return isBotUrlTool(tool)
 }
 
 /** Saved values go through Orca's relay, so neither Orca nor its agent's CLI signs in. */
@@ -239,40 +237,6 @@ export function botConnectorEntries<Connection extends ComposioSignIn, Tool exte
   }
   // Shown once the bot has a hook; its row hides itself until then.
   add({ kind: 'webhooks', key: 'webhooks', needsOwner: false }, { service: words.webhooks })
-  const { composio } = facts
-  const problem: ComposioProblem =
-    composio.key === 'rejected' || composio.key === 'unreadable'
-      ? 'key'
-      : composio.unread
-        ? 'unread'
-        : null
-  // Last known when the key or a read fails, so the apps stay listed with what to fix.
-  const signIns = composio.connections.filter(
-    // A sign-in still under way finishes in the browser; Add a connector shows it waiting.
-    (connection) => connection.status !== 'pending'
-  )
-  for (const connection of signIns) {
-    add(
-      {
-        kind: 'composio',
-        key: `composio:${connection.id ?? `${connection.app}:${connection.label ?? ''}`}`,
-        connection,
-        problem,
-        needsOwner: problem !== null || connection.status !== 'active'
-      },
-      {
-        service: composioAppName(connection.app, connection.name),
-        hints: [words.viaComposio, connection.label]
-      }
-    )
-  }
-  // Nothing known to list, but the bot uses Composio: one row says what's wrong.
-  if (signIns.length === 0 && problem && composio.added) {
-    add(
-      { kind: 'composio-problem', key: 'composio', problem, needsOwner: true },
-      { service: words.composioApps }
-    )
-  }
   for (const app of facts.tools ? botToolAppsOf(facts.tools.own, facts.tools.problems) : []) {
     add(
       { kind: 'app', key: `app:${app.tool.name}`, ...app, needsOwner: botToolAppNeedsOwner(app) },

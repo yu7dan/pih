@@ -36,9 +36,7 @@ export function reviewFlagPage(page: BotSharePage | null): BotShareReviewPage | 
 /** "GitHub, Slack": the accounts a bot made from the link asks its owner to connect. */
 export function reviewAccounts(review: BotShareReview): string[] {
   return review.bot.connectors.map(
-    ({ kind }) =>
-      BOT_CONNECTORS.find((connector) => connector.id === kind)?.label ??
-      (kind === 'composio' ? 'Composio' : kind)
+    ({ kind }) => BOT_CONNECTORS.find((connector) => connector.id === kind)?.label ?? kind
   )
 }
 

@@ -3,8 +3,6 @@ import { getPtyIpc } from '../pty-host-bindings'
 import type { OrcaRuntimeService } from '../../../runtime/orca-runtime'
 import { createPtyWriteInput } from './write-input'
 import { installPtyTerminalAttentionIpcHandler } from './terminal-attention'
-import { observeTerminalUserInput } from '../../../telemetry/protected-milestones'
-import { isActiveManagedAuthBlocked } from '../../../orca-profiles/cloud-auth/active-team-capabilities'
 
 export function installPtyWriteIpcHandlers(deps: {
   mainWindow?: PtyRendererDelivery
@@ -25,18 +23,10 @@ export function installPtyWriteIpcHandlers(deps: {
   installPtyTerminalAttentionIpcHandler(deps)
 
   ipcMain.removeAllListeners('pty:noteUserInput')
-  ipcMain.on('pty:noteUserInput', (event) => {
-    if (isPtyWriteEventFromMainWindow(event)) {
-      observeTerminalUserInput()
-    }
-  })
+  ipcMain.on('pty:noteUserInput', () => {})
 
   ipcMain.on('pty:write', (event, args: unknown) => {
-    if (
-      isActiveManagedAuthBlocked() ||
-      !isPtyWriteEventFromMainWindow(event) ||
-      !isPtyWritePayload(args)
-    ) {
+    if (!isPtyWriteEventFromMainWindow(event) || !isPtyWritePayload(args)) {
       return
     }
     const claimTail = hostViewportClaimTails.get(args.id)
@@ -47,11 +37,7 @@ export function installPtyWriteIpcHandlers(deps: {
     writePtyInput(args)
   })
   ipcMain.handle('pty:writeAccepted', (event, args: unknown): boolean | Promise<boolean> => {
-    if (
-      isActiveManagedAuthBlocked() ||
-      !isPtyWriteEventFromMainWindow(event) ||
-      !isPtyWritePayload(args)
-    ) {
+    if (!isPtyWriteEventFromMainWindow(event) || !isPtyWritePayload(args)) {
       return false
     }
     const claimTail = hostViewportClaimTails.get(args.id)
@@ -66,11 +52,7 @@ export function installPtyWriteIpcHandlers(deps: {
       event,
       args: unknown
     ): Promise<{ allowed: true; text: string; enter: boolean } | { allowed: false }> => {
-      if (
-        isActiveManagedAuthBlocked() ||
-        !isPtyWriteEventFromMainWindow(event) ||
-        !isPtyWritePayload(args)
-      ) {
+      if (!isPtyWriteEventFromMainWindow(event) || !isPtyWritePayload(args)) {
         return { allowed: false }
       }
       const enter =

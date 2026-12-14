@@ -1,8 +1,13 @@
 // @protected-copy: this copy fills the native "Orca CLI unavailable" message box.
-import type { RuntimeRpcStartErrorClass } from '../../../../shared/telemetry/schemas/telemetry-daemon-event-schemas'
 import { translateMain } from '../../../i18n/main-i18n'
-import { track } from '../../../telemetry/client'
 import { sliceAtCodeUnitLimit } from '../../../../shared/text/surrogate-safe-text-slice'
+
+export type RuntimeRpcStartErrorClass =
+  | 'permission_denied'
+  | 'address_in_use'
+  | 'storage_unavailable'
+  | 'invalid_path'
+  | 'unknown'
 
 const MAX_VISIBLE_CAUSE_LENGTH = 500
 
@@ -127,11 +132,4 @@ export function createRuntimeRpcStartupFailureDialogOptions(
 
 export function recordRuntimeRpcStartFailure(error: unknown): void {
   console.error('[runtime] Failed to start local RPC transport:', error)
-  try {
-    track('runtime_rpc_start_failed', {
-      error_class: classifyRuntimeRpcStartFailure(error)
-    })
-  } catch (telemetryError) {
-    console.error('[runtime] Failed to record RPC startup failure telemetry:', telemetryError)
-  }
 }

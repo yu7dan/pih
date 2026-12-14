@@ -1,13 +1,4 @@
-import {
-  AzureDevOpsIntegrationCard,
-  GiteaIntegrationCard
-} from '../../integrations/source-control/token-source-control-integration-cards'
-import { BitbucketIntegrationCard } from '../../integrations/source-control/bitbucket-integration-card'
-import {
-  GitHubIntegrationCard,
-  GitLabIntegrationCard
-} from '../../integrations/source-control/cli-source-control-integration-cards'
-import { JiraIntegrationCard } from '../../integrations/task-trackers/jira-integration-card'
+import { GitHubIntegrationCard } from '../../integrations/source-control/cli-source-control-integration-cards'
 import { LinearIntegrationCard } from '../../integrations/task-trackers/linear-integration-card'
 import { IntegrationCardPresentationProvider } from '../../integrations/presentation/integration-card-presentation'
 import { useIntegrationProviderStatusRefresh } from '../../../runtime/hosts/observations/use-integration-provider-status-refresh'
@@ -54,18 +45,6 @@ export function IntegrationsPane({
           <ProviderRow id={INTEGRATION_SETTING_TARGET_IDS.github}>
             <GitHubIntegrationCard />
           </ProviderRow>
-          <ProviderRow id={INTEGRATION_SETTING_TARGET_IDS.gitlab}>
-            <GitLabIntegrationCard />
-          </ProviderRow>
-          <ProviderRow id={INTEGRATION_SETTING_TARGET_IDS.bitbucket}>
-            <BitbucketIntegrationCard />
-          </ProviderRow>
-          <ProviderRow id={INTEGRATION_SETTING_TARGET_IDS.azuredevops}>
-            <AzureDevOpsIntegrationCard />
-          </ProviderRow>
-          <ProviderRow id={INTEGRATION_SETTING_TARGET_IDS.gitea}>
-            <GiteaIntegrationCard />
-          </ProviderRow>
         </SettingsGroup>
 
         <SettingsGroup
@@ -77,9 +56,6 @@ export function IntegrationsPane({
         >
           <ProviderRow>
             <LinearIntegrationCard hostScope={hostScope} />
-          </ProviderRow>
-          <ProviderRow>
-            <JiraIntegrationCard hostScope={hostScope} />
           </ProviderRow>
         </SettingsGroup>
       </div>

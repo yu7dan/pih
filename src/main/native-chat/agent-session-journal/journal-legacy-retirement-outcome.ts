@@ -1,13 +1,129 @@
-import type { z } from 'zod'
-import {
-  LEGACY_JOURNAL_RETIREMENT_COUNT_BUCKETS,
-  type LEGACY_JOURNAL_RETIREMENT_BYTES_BUCKETS,
-  type LEGACY_JOURNAL_RETIREMENT_DURATION_BUCKETS,
-  type legacyJournalRetirementSchema
-} from '../../../shared/telemetry/schemas/telemetry-legacy-journal-retirement-schema'
+import { z } from 'zod'
 import { LEGACY_SOURCE_INVENTORY, type LegacyProofCounts } from './journal-legacy-retirement-state'
 
-export type LegacyJournalRetirementEvent = z.infer<typeof legacyJournalRetirementSchema>
+export const LEGACY_JOURNAL_RETIREMENT_REASONS = [
+  'source-inventory',
+  'source-recovery',
+  'source-orphan',
+  'source-queue',
+  'source-queued-only-v1',
+  'source-corrupt',
+  'source-newer',
+  'source-history',
+  'source-failed',
+  'source-oversize'
+] as const
+
+export const LEGACY_JOURNAL_RETIREMENT_OUTCOMES = [
+  'absent',
+  'deferred',
+  'refused',
+  'proof_complete',
+  'delete_failed',
+  'deleted',
+  'deleted_before',
+  'proving'
+] as const
+
+export const LEGACY_JOURNAL_RETIREMENT_ERRORS = [
+  'none',
+  'interrupted',
+  'conversion',
+  'storage',
+  'pending',
+  'other'
+] as const
+
+export const LEGACY_JOURNAL_RETIREMENT_DEFERS = [
+  'none',
+  'not_owner',
+  'no_version',
+  'same_version',
+  'not_reconciled',
+  'unsupported_storage',
+  'leftover_files'
+] as const
+
+export const LEGACY_JOURNAL_RETIREMENT_COUNT_BUCKETS = [
+  'unknown',
+  '0',
+  '1_10',
+  '11_100',
+  '101_1000',
+  '1001_10000',
+  'gt_10000'
+] as const
+
+export const LEGACY_JOURNAL_RETIREMENT_BYTES_BUCKETS = [
+  'unknown',
+  'lt_100mb',
+  '100mb_1gb',
+  '1gb_10gb',
+  '10gb_50gb',
+  'gte_50gb'
+] as const
+
+export const LEGACY_JOURNAL_RETIREMENT_DURATION_BUCKETS = [
+  'unknown',
+  'lt_1s',
+  '1s_10s',
+  '10s_1m',
+  '1m_10m',
+  '10m_1h',
+  'gte_1h'
+] as const
+
+export const legacyJournalDeleteFailureSchema = z.strictObject({
+  delete_step: z.enum([
+    'revalidate',
+    'readers',
+    'commit',
+    'open',
+    'stat',
+    'lock',
+    'unlink',
+    'sync',
+    'close',
+    'helper'
+  ]),
+  delete_errno: z.enum([
+    'EBUSY',
+    'EPERM',
+    'EACCES',
+    'ENOENT',
+    'EROFS',
+    'EIO',
+    'ENOSPC',
+    'EINVAL',
+    'other'
+  ])
+})
+
+export type LegacyJournalDeleteFailure = z.infer<typeof legacyJournalDeleteFailureSchema>
+
+export type LegacyJournalRetirementEvent = {
+  outcome: (typeof LEGACY_JOURNAL_RETIREMENT_OUTCOMES)[number]
+  reason: (typeof LEGACY_JOURNAL_RETIREMENT_REASONS)[number] | 'none'
+  defer: (typeof LEGACY_JOURNAL_RETIREMENT_DEFERS)[number]
+  artifact: 'unknown' | 'none' | 'source_json' | 'pause_table' | 'both'
+  error: (typeof LEGACY_JOURNAL_RETIREMENT_ERRORS)[number]
+  delete_step?: LegacyJournalDeleteFailure['delete_step']
+  delete_errno?: LegacyJournalDeleteFailure['delete_errno']
+  deletes: boolean
+  completeness: 'unknown' | 'partial' | 'complete'
+  resumed: boolean
+  inventory_revision: number
+  chats_bucket: (typeof LEGACY_JOURNAL_RETIREMENT_COUNT_BUCKETS)[number]
+  already_converted_bucket: (typeof LEGACY_JOURNAL_RETIREMENT_COUNT_BUCKETS)[number]
+  newly_converted_bucket: (typeof LEGACY_JOURNAL_RETIREMENT_COUNT_BUCKETS)[number]
+  deleted_here_bucket: (typeof LEGACY_JOURNAL_RETIREMENT_COUNT_BUCKETS)[number]
+  drafts_bucket: (typeof LEGACY_JOURNAL_RETIREMENT_COUNT_BUCKETS)[number]
+  originals_bucket: (typeof LEGACY_JOURNAL_RETIREMENT_COUNT_BUCKETS)[number]
+  copies_bucket: (typeof LEGACY_JOURNAL_RETIREMENT_COUNT_BUCKETS)[number]
+  source_bytes_bucket: (typeof LEGACY_JOURNAL_RETIREMENT_BYTES_BUCKETS)[number]
+  active_ms_bucket: (typeof LEGACY_JOURNAL_RETIREMENT_DURATION_BUCKETS)[number]
+  elapsed_ms_bucket: (typeof LEGACY_JOURNAL_RETIREMENT_DURATION_BUCKETS)[number]
+}
 
 export type LegacyJournalRetirementOffer = {
   signature: string

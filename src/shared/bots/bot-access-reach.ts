@@ -9,8 +9,6 @@ import {
 import { chatAsksNoApprovals } from '../agent-launch/permissions/agent-chat-permission-support'
 import type { Bot } from '../bot-types'
 import { botAccessCopy, type BotAccessCopyId } from './bot-access-copy'
-import type { GoogleAccountView } from '../google/google-connect-types'
-import type { GoogleService } from '../google/google-scopes'
 import { finalSentenceStop, joinSentences } from '../text/sentence-joining'
 
 /** The permission new bot conversations start in; null when this side can't know it (the agent's own
@@ -76,34 +74,7 @@ export type BotReachLine =
 
 export type GoogleReachArea = 'email' | 'calendar' | 'drive' | 'docs' | 'sheets'
 
-const GOOGLE_AREAS: Partial<Record<GoogleService, GoogleReachArea>> = {
-  gmail: 'email',
-  calendar: 'calendar',
-  drive: 'drive',
-  docs: 'docs',
-  sheets: 'sheets'
-}
-
-/** What a bot with Google on reaches: only services ready on a connected account, each on its own,
- *  since a sign-in picks them and each API reports its own readiness. */
-export function googleReachAreas(
-  accounts: readonly Pick<GoogleAccountView, 'status' | 'services'>[]
-): GoogleReachArea[] {
-  const ready = new Set(
-    accounts
-      .filter((account) => account.status === 'connected')
-      .flatMap((account) =>
-        account.services.filter((entry) => entry.state === 'ready').map((entry) => entry.service)
-      )
-      .map((service) => GOOGLE_AREAS[service])
-  )
-  return (['email', 'calendar', 'drive', 'docs', 'sheets'] as const).filter((area) =>
-    ready.has(area)
-  )
-}
-
-/** What anyone who can ask the bot reaches through it. `google`: the areas it reaches; [] for none;
- *  null when Google is on but this side can't tell which (the phone). */
+/** What anyone who can ask the bot reaches through it. */
 export function botAccessReach(input: {
   agent: string
   permission: BotStartingPermission

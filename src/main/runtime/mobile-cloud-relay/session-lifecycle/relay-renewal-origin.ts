@@ -1,21 +1,22 @@
-import type { OrcaCloudAuthConfig } from '../../../orca-profiles/cloud-auth/profile-cloud-auth-config'
-import { OrcaCloudRequestError } from '../../../orca-profiles/cloud-auth/profile-cloud-client'
 import {
   exchangeRelayAuthorization,
   RelayHttpError,
   type RelayAuthorization
 } from '../director/relay-http-client'
 import type { RelayHostCloseReason } from '../../../../shared/remote-runtime/relay/relay-host-close-reason'
-import { StaleRelayBrokerError } from './relay-session-broker-contract'
-import type { RelaySessionBrokerOptions } from './relay-session-broker-contract'
+import {
+  StaleRelayBrokerError,
+  type RelayCloudAuthConfig,
+  type RelaySessionBrokerOptions
+} from './relay-session-broker-contract'
 
 // The auth config with the two endpoints relay token renewal uses moved to a director-provided
 // authOrigin (AssignmentResponse.authOrigin, the front door the assignment routes through). Every
 // other endpoint stays on the configured auth base.
 export function relayAuthConfigAt(
-  config: OrcaCloudAuthConfig,
+  config: RelayCloudAuthConfig,
   authOrigin: string
-): OrcaCloudAuthConfig {
+): RelayCloudAuthConfig {
   return {
     ...config,
     refreshEndpoint: new URL('/v1/desktop/auth/refresh', `${authOrigin}/`).toString(),
@@ -26,10 +27,7 @@ export function relayAuthConfigAt(
 // A 4xx is the auth server's answer about the credential, which another origin would repeat; only
 // unanswered attempts (network error, timeout) and 5xx are worth another origin.
 function isAuthAnswer(error: unknown): boolean {
-  const statusCode =
-    error instanceof OrcaCloudRequestError || error instanceof RelayHttpError
-      ? error.statusCode
-      : null
+  const statusCode = error instanceof RelayHttpError ? error.statusCode : null
   return statusCode !== null && statusCode >= 400 && statusCode < 500
 }
 

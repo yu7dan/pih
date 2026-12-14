@@ -12,7 +12,7 @@ import {
   getFirstIncompleteFeatureWallSetupStepId,
   type FeatureWallSetupStepId
 } from '../../../../shared/feature-education/explore/feature-wall-setup-steps'
-import type { FeatureWallSetupProgress } from '../feature-wall/setup/feature-wall-setup-progress'
+import type { SetupGuideProgress as FeatureWallSetupProgress } from './setup-guide-progress-types'
 import { SetupGuideProgressRing } from './SetupGuideProgressRing'
 import { useTranslate } from '@/i18n/use-translate'
 

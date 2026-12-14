@@ -5,7 +5,7 @@ import {
   agentSuppressesOscColorQueryReplies,
   isTuiAgent
 } from '../../../../shared/agent-launch/catalog/tui-agent-config'
-import { agentKindSchema } from '../../../../shared/telemetry/schemas/telemetry-property-schemas'
+import { agentKindSchema } from '../../../../shared/agent-status/identity/agent-launch-source-types'
 import type { SleepingAgentLaunchConfig } from '../../../../shared/agent-session/lifecycle/agent-session-resume'
 
 function isAgentLaunch(args: {

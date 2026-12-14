@@ -1,12 +1,8 @@
 import { useCallback, useRef } from 'react'
 import { toast } from 'sonner'
-import { track } from '@/diagnostics/telemetry/telemetry'
 import { isGitRepoKind } from '../../../../../../shared/repository/repo-kind'
-import {
-  buildNestedRepoScanTelemetry,
-  createNestedRepoTelemetryAttemptId
-} from '../../../../../../shared/telemetry/nested-repo-telemetry'
-import type { AddRepoExistingWorkspaceSource } from '../../../../../../shared/telemetry/schemas/telemetry-property-schemas'
+import { createNestedRepoScanAttemptId } from '../../../../../../shared/project/groups/nested-repo-runtime-kind'
+import type { AddRepoExistingWorkspaceSource } from '../../../../../../shared/agent-status/identity/agent-launch-source-types'
 import type { WorktreeFetchOptions } from '@/store/slices/worktrees/listing/worktree-fetch-options'
 import type { RepoSlice } from '@/store/repos/repo-state'
 import type { AppState } from '@/store/types'
@@ -122,7 +118,7 @@ export function useAddRepoLocalFolderFlow({
       setAddProjectBusyLabel(addRepoBusyLabels.scanningRepositories())
       return runWithFinally(
         async () => {
-          const attemptId = createNestedRepoTelemetryAttemptId()
+          const attemptId = createNestedRepoScanAttemptId()
           const scanId = createNestedRepoScanId()
           const showReview = (
             extra: Pick<ShowNestedRepoReviewArgs, 'scan' | 'inProgress' | 'reportProject'>
@@ -157,15 +153,6 @@ export function useAddRepoLocalFolderFlow({
             return { status: 'cancelled' }
           }
           clearNestedScanState()
-          track(
-            'add_repo_nested_scan_result',
-            buildNestedRepoScanTelemetry({
-              attemptId,
-              surface: 'sidebar',
-              runtimeKind: 'local',
-              scan
-            })
-          )
           if (scan?.selectedPathKind === 'non_git_folder' && mode === 'batch') {
             return { status: 'skipped' }
           }

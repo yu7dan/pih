@@ -1,7 +1,6 @@
 import { useCallback, useRef, type Dispatch, type SetStateAction } from 'react'
 import { toast } from 'sonner'
 import { applyDocumentTheme } from '@/app-shell/appearance/document-theme'
-import { track } from '@/diagnostics/telemetry/telemetry'
 import { translate } from '@/i18n/i18n'
 import { useAppStore } from '@/store/index'
 import { getExecutionHostIdForWorktree } from '@/lib/workspace/ownership/worktree-runtime-owner'
@@ -10,7 +9,6 @@ import { ONBOARDING_FINAL_STEP } from '../../../../shared/onboarding/onboarding-
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 import type { OnboardingState } from '../../../../shared/onboarding/onboarding-state-types'
 import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
-import { buildWindowsTerminalSnapshotPayload } from './windows-terminal-onboarding-telemetry'
 import { persistStep, type PersistCurrentStepResult } from './use-onboarding-flow-persistence'
 import { STEPS, type AgentSurface, type StepNumber } from './use-onboarding-flow-types'
 import { captureThemeLookSettings } from './onboarding-theme-look-settings'
@@ -193,8 +191,6 @@ export function useOnboardingFlowActions({
     const agent = currentStep.id === 'agent' ? selectedAgent : undefined
     const durationMs = consumeStepDurationMs()
     const stepId = currentStep.id
-    const stepNumber = currentStep.stepNumber
-    const valueKind = currentStep.valueKind
     setError(null)
     setBusyLabel(translate('components.onboarding.flow.actions.continue', 'Continue'))
     try {
@@ -217,25 +213,8 @@ export function useOnboardingFlowActions({
       ) {
         return
       }
-      track('onboarding_step_skipped', {
-        step: stepNumber,
-        value_kind: valueKind,
-        duration_ms: durationMs,
-        advanced_via: 'button'
-      })
       if (stepId === 'integrations') {
         trackTaskSourcesSnapshot('skip_to_project_setup', durationMs, 'button')
-      }
-      if (stepId === 'windows_terminal') {
-        track(
-          'onboarding_windows_terminal_snapshot',
-          buildWindowsTerminalSnapshotPayload({
-            settings,
-            exitAction: 'skip_to_project_setup',
-            durationMs,
-            advancedVia: 'button'
-          })
-        )
       }
     } finally {
       setBusyLabel(null)
@@ -247,8 +226,6 @@ export function useOnboardingFlowActions({
     complete,
     consumeStepDurationMs,
     currentStep.id,
-    currentStep.stepNumber,
-    currentStep.valueKind,
     agentSurface,
     selectedAgent,
     settings,

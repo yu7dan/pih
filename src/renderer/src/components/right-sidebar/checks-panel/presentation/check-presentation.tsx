@@ -15,9 +15,7 @@ import type { PRCheckDetail } from '../../../../../../shared/github/checks/check
 export const PullRequestIcon = GitPullRequest
 
 export function checkPresentationKey(check: PRCheckDetail): string {
-  return check.gitlabAllowedFailure === true && check.conclusion === 'neutral'
-    ? 'gitlabAllowedFailure'
-    : getCheckConclusion(check)
+  return getCheckConclusion(check)
 }
 
 export const CHECK_ICON: Record<string, React.ComponentType<{ className?: string }>> = {

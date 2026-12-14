@@ -8,7 +8,7 @@ import { setConnectorClaimSource } from '../native-chat/agent-session-wire/recov
 import type { AgentTransitionDetector } from '../agent-hooks/observations/agent-transition-detector'
 import type { RuntimeWorktreeLifecycleEvent } from '../runtime/workspaces/lifecycle/worktree-lifecycle-event'
 import { isRefOf } from '../../shared/connector-place-names'
-import type { ConnectorRefResolver } from '../connector-cloud/connector-ref-resolution'
+import { postConnectorAction, type ConnectorRefResolver } from '../bots/connector-local-types'
 import type { Bot } from '../../shared/bot-types'
 import {
   getStructuredAgentSessionHost,
@@ -16,7 +16,6 @@ import {
 } from '../native-chat/agent-session-wire/host/structured-agent-session-registry'
 import { SlackMirror } from './slack-mirror'
 import { connectorAskerImages } from './connector-asker-images'
-import { postConnectorAction } from '../connector-cloud/connector-actions'
 import { cloudConversation } from '../../shared/connectors/connector-cloud-contract'
 import { getAgentSessionAttachmentStore } from '../native-chat/agent-session-attachments/agent-session-attachment-store-registry'
 import type { SlackMirrorCloud } from './slack-mirror-cloud'

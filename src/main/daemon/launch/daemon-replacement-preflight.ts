@@ -1,5 +1,5 @@
 import { getAppEnvironment } from '../../../shared/app-lifecycle/app-environment'
-import type { DaemonReplaceReason } from '../../../shared/telemetry/daemon-lifecycle-telemetry'
+import type { DaemonReplaceReason } from '../observability/daemon-lifecycle-event'
 import { migrateLegacyDaemonScope } from '../process-scopes/daemon-cgroup-scope'
 import {
   recheckHealthAfterTasksMaxRelax,

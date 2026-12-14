@@ -2,7 +2,6 @@
 // label-over-value row for a command, its arguments and its secrets.
 import { Image, Text, View } from 'react-native'
 import { Globe, Lock, SquareTerminal } from 'lucide-react-native'
-import { composioLogoUrl } from '../../../src/shared/composio/composio-apps'
 import { MobileConnectorLogo } from '../bots/MobileConnectorSourceIcon'
 import { LIST_ROW_PADDING } from '../components/list/ListGroup'
 import { radii, spacing, typography } from '../theme/mobile-theme'
@@ -29,12 +28,11 @@ export function McpServerMark({
 }
 
 export function McpAppLogo({ slug }: { slug: string }) {
-  const styles = useThemedStyles(stylesSheet)
-  // Orca's own marks follow the theme; Composio's GitHub logo is black on the dark page.
   if (slug === 'github' || slug === 'linear') {
     return <MobileConnectorLogo source={slug} size={LOGO} />
   }
-  return <Image source={{ uri: composioLogoUrl(slug) }} style={styles.logo} />
+  void slug
+  return <Globe size={LOGO} color={colors.textSecondary} />
 }
 
 /** The tray's 7 pt status dot before a line: amber needs the user, red is a failure. */

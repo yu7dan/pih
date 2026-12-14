@@ -1,8 +1,6 @@
 import { publishedLegacyChatPermissionMode } from '../../../../shared/agent-launch/permissions/agent-chat-permission-mode'
 import { getAppEnvironment } from '../../../../shared/app-lifecycle/app-environment'
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../shared/orca-profiles/orca-cloud-team-policy'
 import { SharingUnavailableOnHostError } from '../../../../shared/remote-runtime/host-status/sharing-unavailable-on-host'
-import { isTeamFeatureBlocked } from '../../../orca-profiles/cloud-auth/active-team-capabilities'
 import { applyPRBotAuthorOverride } from '../../../../shared/source-control/review-comments/pr-bot-author-overrides'
 import { TASK_PROVIDERS } from '../../../../shared/work-items/task-providers'
 import {
@@ -21,7 +19,6 @@ import { nativeChatShowsCiResultLines } from '../../../../shared/native-chat/set
 import { normalizeDesktopTerminalScrollbackRows } from '../../../../shared/terminal/replay/terminal-scrollback-policy'
 import { TERMINAL_DEFAULT_WORD_SEPARATOR } from '../../../../shared/terminal/input/terminal-word-separator'
 import type { TerminalQuickCommand } from '../../../../shared/terminal/quick-commands/terminal-quick-command-types'
-import { recordManagedHookInstallFailure } from '../../../agent-hooks/installation/install-telemetry'
 import { isWslHostOrcadProcess } from '../../../wsl/filesystem/wsl-guest-windows-drive-path'
 import { isAgentStatusHooksEnabledForAgent } from '../../../../shared/agent-hook-listener/configuration/agent-status-hooks-setting'
 import type { RuntimeStore } from '../../construction/runtime-store-contract'
@@ -130,9 +127,7 @@ export class RuntimeClientSettingsController {
       ...(this.sharingServices?.artifacts() === false
         ? {}
         : {
-            artifactSharingBlockedByTeam: isTeamFeatureBlocked(
-              ORCA_CLOUD_TEAM_POLICY_FLAGS.artifactSharing
-            )
+            artifactSharingBlockedByTeam: false
           }),
       worktreeVisibilityDefaults: settings.worktreeVisibilityDefaults ?? { external: 'hide' },
       workspaceCleanupPolicy: settings.workspaceCleanupPolicy ?? getDefaultWorkspaceCleanupRules(),
@@ -174,9 +169,6 @@ export class RuntimeClientSettingsController {
     if (updates.artifactSharingEnabled !== undefined) {
       if (this.sharingServices?.artifacts() === false) {
         throw new SharingUnavailableOnHostError()
-      }
-      if (isTeamFeatureBlocked(ORCA_CLOUD_TEAM_POLICY_FLAGS.artifactSharing)) {
-        throw new Error('Artifact sharing is turned off by your team.')
       }
     }
     const beforeSettings = this.store.getSettings()
@@ -303,7 +295,6 @@ export class RuntimeClientSettingsController {
         // R42, COMPAT(wsl-bridge): the bridge's panes in this distro share these entries; drop at D4.
         keepSharedEntries: isWslHostOrcadProcess(),
         shouldHydrateShellPath: getAppEnvironment().isPackaged(),
-        onInstallError: recordManagedHookInstallFailure,
         shouldContinue: (agent) => {
           const current = this.store?.getSettings()
           return current !== undefined && isAgentStatusHooksEnabledForAgent(current, agent)

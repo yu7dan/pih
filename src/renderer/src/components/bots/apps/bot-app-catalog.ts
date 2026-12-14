@@ -9,10 +9,6 @@ import {
   type BotAppCategory,
   type BotMcpApp
 } from '../../../../../shared/bots/bot-mcp-apps'
-import {
-  COMPOSIO_CURATED_APPS,
-  type ComposioCuratedApp
-} from '../../../../../shared/composio/composio-curated-apps'
 import { botMcpAppLine } from '../../../../../shared/bots/bot-app-lines'
 
 export type { BotAppCategory }
@@ -61,9 +57,8 @@ export const DIRECT_APPS: readonly BotDirectApp[] = [
   { route: 'connector', connector: 'slack', category: 'chat', composio: ['slack'] },
   { route: 'connector', connector: 'discord', category: 'chat', composio: ['discord'] },
   { route: 'connector', connector: 'linear', category: 'docs', composio: ['linear'] },
-  { route: 'connector', connector: 'google', category: 'mail', composio: ['gmail'] },
   ...BOT_MCP_APPS.map(
-    ({ id, name, line, url, variable, signIn, category, composio }): BotDirectApp => ({
+    ({ id, name, line, url, variable, signIn, category }): BotDirectApp => ({
       route: 'mcp',
       id,
       name,
@@ -71,8 +66,7 @@ export const DIRECT_APPS: readonly BotDirectApp[] = [
       url,
       variable,
       signIn,
-      category,
-      composio
+      category
     })
   )
 ]
@@ -94,23 +88,6 @@ export function directAppLine(app: BotDirectApp): string {
     case 'google':
       return translate('bots.apps.line.google', 'Gmail, Calendar and Drive, as you')
   }
-}
-
-const DIRECT_COMPOSIO = new Set(DIRECT_APPS.flatMap((app) => app.composio ?? []))
-
-/** Whether a Composio app also has a direct route, so it is listed under Composio only in its full catalog. */
-export function hasDirectRoute(slug: string): boolean {
-  return DIRECT_COMPOSIO.has(slug)
-}
-
-/** How many curated Composio apps the All apps list shows before "Browse all Composio apps". */
-export const COMPOSIO_FIRST_LOOK = 6
-
-/** The curated Composio apps the section offers: none with a direct route, none the bot already has. */
-export function curatedComposioApps(connected: ReadonlySet<string>): ComposioCuratedApp[] {
-  return COMPOSIO_CURATED_APPS.filter(
-    (app) => !hasDirectRoute(app.slug) && !connected.has(app.slug)
-  )
 }
 
 export function matchesAppQuery(query: string, ...texts: string[]): boolean {

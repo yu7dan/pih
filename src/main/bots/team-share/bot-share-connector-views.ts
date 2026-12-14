@@ -2,10 +2,8 @@
 // work. Each view is built field by field from an allowlist, never by trimming the owner's answer, so a
 // field the cloud or host adds later never reaches a teammate unread. No secret, app id, install or
 // sign-in link, or other agent's id is on any list.
-import type { Bot } from '../../../shared/bot-types'
 import type { BotOwnTool, BotToolProblem, BotTools } from '../../../shared/bot-tools'
 import type { BotToolSignInStatus } from '../../../shared/bot-tool-sign-in'
-import type { ComposioConnections, ComposioStatus } from '../../../shared/composio/composio-apps'
 import type {
   ConnectorBotSlackState,
   ConnectorBotSlackStateResponse
@@ -13,10 +11,6 @@ import type {
 import type { ConnectorLinearState } from '../../../shared/connector-bot-linear-contract'
 import type { ConnectorGitHubState } from '../../../shared/connector-bot-github-contract'
 import type { ConnectorDiscordState } from '../../../shared/connector-bot-discord-contract'
-import type {
-  GoogleAccountView,
-  GoogleStatusView
-} from '../../../shared/google/google-connect-types'
 
 /** Another agent's id reads as none, so a teammate never learns of the owner's other agents. */
 const onlyShared = (botId: string | null, sharedBotId: string): string | null =>
@@ -145,41 +139,6 @@ export function botShareDiscordState(
   }
 }
 
-/** An account by its label and which services work: not the app it signed in through, Google's own
- *  words, or a link to turn an API on (both name the owner's Cloud project). */
-function googleAccount(account: GoogleAccountView): GoogleAccountView {
-  return {
-    email: account.email,
-    status: account.status,
-    services: account.services.map((service) => ({
-      service: service.service,
-      state: service.state
-    })),
-    checkedAt: account.checkedAt,
-    connectedAt: account.connectedAt
-  }
-}
-
-/** Read as the shared agent itself reads it (only its accounts), without the app's identity or key. */
-export function botShareGoogleStatus(view: GoogleStatusView, sharedBot: Bot): GoogleStatusView {
-  return {
-    client: view.client ? { clientId: '', source: view.client.source, savedAt: 0 } : null,
-    accounts: view.accounts.map(googleAccount),
-    defaultAccount: view.defaultAccount,
-    bots: view.bots
-      .filter((bot) => bot.id === sharedBot.id)
-      .map((bot) => ({ id: bot.id, name: bot.name, accounts: bot.accounts?.slice() }))
-  }
-}
-
-export function botShareComposioStatus(status: ComposioStatus): ComposioStatus {
-  return {
-    key: status.key,
-    limit: status.limit ? { retryAt: status.limit.retryAt } : null,
-    added: status.added
-  }
-}
-
 function toolSignIn(signIn: BotToolSignInStatus): BotToolSignInStatus {
   return signIn.state === 'signed-in'
     ? { state: 'signed-in', limited: signIn.limited }
@@ -212,20 +171,6 @@ export function botShareToolProblems(
   return Object.fromEntries(
     Object.entries(problems).map(([name, problem]) => [name, { kind: problem.kind }])
   )
-}
-
-/** The apps it signed in to and as whom, without any sign-in still under way (its link). */
-export function botShareComposioConnections(answer: ComposioConnections): ComposioConnections {
-  return {
-    connections: answer.connections.map((connection) => ({
-      id: connection.id,
-      app: connection.app,
-      name: connection.name,
-      status: connection.status,
-      label: connection.label
-    })),
-    pending: []
-  }
 }
 
 /** A cloud answer with its value seen through `view`; a refusal passes as it came. */

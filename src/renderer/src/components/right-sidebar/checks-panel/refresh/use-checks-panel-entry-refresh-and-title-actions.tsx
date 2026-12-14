@@ -1,6 +1,4 @@
 import { getRepoExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
-import { forgeOwnerHostIdForWorkspace } from '@/runtime/source-control/forge/forge-credential-target'
-import { gitLabApiFor } from '@/runtime/repository-gitlab/gitlab-owner-api'
 import React, { useCallback, useEffect, useRef } from 'react'
 import { ENTRY_REFRESH_GRACE_MS, shouldEntryRefresh } from './checks-entry-refresh'
 import { refreshHostedReviewCard } from '@/store/slices/hosted-review/hosted-review-card-refresh'
@@ -12,7 +10,6 @@ import type { ChecksPanelReviewState } from '../review-state/use-checks-panel-re
 import type { ChecksPanelPollingState } from './use-checks-panel-polling'
 import type { ChecksPanelReviewDataState } from '../review-data/use-checks-panel-review-data'
 import { translate } from '@/i18n/i18n'
-import { codeHostErrorText } from '@/lib/source-control/remote/code-host-error-copy'
 
 type ChecksPanelEntryRefreshAndTitleActionsInput = Pick<
   ChecksPanelContextState,
@@ -236,7 +233,6 @@ export function useChecksPanelEntryRefreshAndTitleActions(
         await fetchGitLabDetails({
           mrNumberOverride: refreshedGitLabReview.number,
           headShaOverride: refreshedGitLabReview.headSha,
-          projectRefOverride: refreshedGitLabReview.gitlabProject,
           // Why: not commitAsCurrent — an old or fallback MR must not claim the review the panel now shows; the
           // result-key check lets details land only on the selected review, and a new selection loads its own.
           isRequestCurrent
@@ -328,35 +324,17 @@ export function useChecksPanelEntryRefreshAndTitleActions(
     let saved = false
     setTitleSaving(true)
     try {
-      if (activeReview.provider === 'gitlab') {
-        const selector = {
+      saved =
+        pr !== null &&
+        (await window.api.gh.updatePRTitle({
           repoPath: repo.path,
           repoId: repo.id,
-          repoOwnerExecutionHostId: forgeOwnerHostIdForWorkspace(repo, activeWorktree)
-        }
-        const result = await gitLabApiFor(selector).updateMR({
-          ...selector,
-          iid: activeReview.number,
-          projectRef: activeReview.gitlabProject,
-          updates: { title: nextTitle }
-        })
-        saved = result.ok
-        if (!result.ok) {
-          toast.error(codeHostErrorText(result))
-        }
-      } else {
-        saved =
-          pr !== null &&
-          (await window.api.gh.updatePRTitle({
-            repoPath: repo.path,
-            repoId: repo.id,
-            prNumber: pr.number,
-            title: nextTitle,
-            prRepo: pr.prRepo ?? null
-          }))
-        if (!saved) {
-          toast.error(failedMessage)
-        }
+          prNumber: pr.number,
+          title: nextTitle,
+          prRepo: pr.prRepo ?? null
+        }))
+      if (!saved) {
+        toast.error(failedMessage)
       }
     } catch {
       toast.error(failedMessage)

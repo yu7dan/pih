@@ -19,7 +19,7 @@ export function createUiFeatureActions(set: UISliceSet, get: UISliceGet): Partia
         const current = new Set(s.featureTipsSeenIds)
         let changed = false
         for (const id of ids) {
-          for (const seenId of [id, getFeatureTipSeenId(id, s.settings?.telemetry)]) {
+          for (const seenId of [id, getFeatureTipSeenId(id, undefined)]) {
             if (!current.has(seenId)) {
               current.add(seenId)
               changed = true

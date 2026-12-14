@@ -8,7 +8,6 @@ import {
   botToolTitle
 } from '../../../../src/shared/bots/bot-tool-labels'
 import { botToolSignInFace } from '../../../../src/shared/bots/bot-tool-sign-in-face'
-import { COMPOSIO_SESSION_MCP_URL } from '../../../../src/shared/composio/composio-apps'
 import { MCP_SERVERS_RUNTIME_CAPABILITY } from '../../../../src/shared/mcp-servers/mcp-servers'
 import {
   botToolProblemOwnWords,
@@ -128,8 +127,7 @@ export function MobileBotToolsPage(props: {
   })
   const agent = botAgentLabel(props.bot.agent)
   const own = (page.tools?.own ?? []).filter(
-    // Composio's own server is drawn as its apps, under Connectors.
-    (tool) => !COMPOSIO_SESSION_MCP_URL.test(tool.detail)
+
   )
   const tool = opened ? own.find((entry) => entry.name === opened.name) : undefined
   // The host refuses an owner's own server's name too; a plugin's doesn't clash.

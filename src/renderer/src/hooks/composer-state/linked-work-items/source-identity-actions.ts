@@ -34,7 +34,7 @@ type SourceIdentityActionsInput = Pick<
 >
 
 import { useCallback } from 'react'
-import type { GitLabWorkItem } from '../../../../../shared/gitlab/gitlab-types'
+import type { GitLabWorkItem } from './composer-legacy-source-types'
 import {
   getLinkedWorkItemSuggestedName,
   getLinkedWorkItemWorkspaceName

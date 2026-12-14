@@ -99,7 +99,6 @@ export function useChecksPanelCreatedReview(model: ChecksPanelCreatedReviewInput
           await fetchGitLabDetails({
             mrNumberOverride: result.number,
             headShaOverride: refreshedGitLabReview?.headSha,
-            projectRefOverride: refreshedGitLabReview?.gitlabProject,
             commitAsCurrent: true
           })
           return

@@ -1,18 +1,11 @@
 import { app } from 'electron'
 import type { BrowserWindow } from 'electron'
-import { join } from 'node:path'
 import { getTrustedUIRendererWindow } from '../../ipc/ui'
 import type { NativeSettingsProjection } from '../../core-desktop/native-settings-projection'
 import { logStartupMilestone } from '../../startup/diagnostics/startup-diagnostics'
 import { normalizeUpdateDelayDays } from '../../../shared/updater/update-delay'
 import { resolveAutomaticUpdateMode } from '../../../shared/updater/automatic-update-mode'
 import { isReleaseChannel } from '../../../shared/updater/release-channel'
-import {
-  getActiveTeamCapabilities,
-  getActiveTeamProfileScope,
-  onTeamCapabilitiesInvalidated
-} from '../../orca-profiles/cloud-auth/active-team-capabilities'
-import { getOrcaProfileDirectory } from '../../orca-profiles/profile-storage-paths'
 import { loadUpdaterService } from '../updater-service-slot'
 import type { PreQuitCleanupFailureMode, UpdateInstallMode } from './updater-state'
 import type { UpdaterSetupOptions } from './updater-setup'
@@ -95,36 +88,19 @@ function buildUpdaterSetupOptions(
     },
     getTeamUpdatePolicy: () =>
       policy.applyEmergencyUpdateFloor(
-        getActiveTeamCapabilities()?.teamPolicy,
+        undefined,
         policy.getEmergencyUpdateFloor(),
         app.getVersion()
       ),
     onTeamUpdatePolicyChanged: (listener) => {
       const syncEmergencyFloor = policy.watchEmergencyUpdateFloor(listener)
-      const syncPolicies = (): void => {
-        syncEmergencyFloor(getActiveTeamCapabilities() !== undefined)
-        listener()
-      }
-      const unsubscribe = onTeamCapabilitiesInvalidated(syncPolicies)
-      syncPolicies()
+      syncEmergencyFloor(false)
       app.once('will-quit', () => {
-        unsubscribe()
         syncEmergencyFloor(false)
       })
     },
     teamRestart: {
-      scope: () => {
-        const scope = getActiveTeamProfileScope()
-        return (
-          scope && {
-            file: join(
-              getOrcaProfileDirectory(scope.profileId, scope.root),
-              'required-orca-update.json'
-            ),
-            accountId: scope.userId
-          }
-        )
-      },
+      scope: () => undefined,
       hasWorkingAgents: options?.hasWorkingAgents ?? (() => false)
     },
     getUpdateDelayDays: () =>

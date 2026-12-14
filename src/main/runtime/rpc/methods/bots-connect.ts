@@ -7,20 +7,11 @@ import {
   ConnectorConnectStart,
   ConnectorConnectWait
 } from '../../../../shared/rpc-contract/bots-connector-setup-params'
-import {
-  cancelConnectorConnect,
-  redeemConnectorFallback
-} from '../../../connector-cloud/connector-connect'
-import {
-  startConnectorTrip,
-  waitConnectorTrip
-} from '../../../connector-cloud/connector-connect-trips'
-import { keepConnectedLinearLogin } from '../../../linear/accounts/linear-login-store'
-import { CONNECTOR_CONNECT_CODE_PATTERN } from '../../../../../cloud/packages/connector-contract/src/connect-messages'
+import { CONNECTOR_CONNECT_CODE_PATTERN } from '../../../../shared/connectors/contracts/connect-messages'
 import type { ConnectorConnectSource } from '../../../../shared/connectors/connector-cloud-contract'
+import { BOT_SLACK_DESKTOP_ERRORS } from '../../../../shared/connector-bot-slack-contract'
 import { defineMethod, InvalidArgumentError } from '../core'
 import { requireTeamSharing } from './bots-caller-gates'
-import { withHostCloudClient } from './bots-slack'
 
 function assertConnectSourceAllowed(source: ConnectorConnectSource): void {
   if (source === 'slack') {
@@ -28,26 +19,16 @@ function assertConnectSourceAllowed(source: ConnectorConnectSource): void {
   }
 }
 
-// Linear's link hands the linked user's own sign-in to this host, which keeps it.
-const keepLogin = (source: ConnectorConnectSource) =>
-  source === 'linear' ? keepConnectedLinearLogin : undefined
-
 export const BOT_CONNECT_METHODS = [
   defineMethod({
     name: 'bots.connect.start',
     permission: 'accounts-admin',
     share: 'not-shared',
     params: ConnectorConnectStart,
-    handler: async ({ source, switchAccount, addAccess, returnTo }, context) => {
+    handler: async ({ source }, context) => {
       assertConnectSourceAllowed(source)
-      return withHostCloudClient(context, (client) =>
-        startConnectorTrip(source, client, {
-          switchAccount,
-          keepLogin: keepLogin(source),
-          ...(source === 'github' && addAccess ? { addAccess } : {}),
-          ...(returnTo ? { returnTo } : {})
-        })
-      )
+      context.runtime.bots.assertEnabled()
+      return { ok: false as const, error: BOT_SLACK_DESKTOP_ERRORS.signedOut }
     }
   }),
   defineMethod({
@@ -55,7 +36,7 @@ export const BOT_CONNECT_METHODS = [
     permission: 'accounts-admin',
     share: 'not-shared',
     params: ConnectorConnectWait,
-    handler: async ({ tripId }, context) => waitConnectorTrip(tripId, context.signal)
+    handler: async () => ({ ok: false as const, error: BOT_SLACK_DESKTOP_ERRORS.signedOut })
   }),
   defineMethod({
     name: 'bots.connect.cancel',
@@ -64,7 +45,6 @@ export const BOT_CONNECT_METHODS = [
     params: ConnectorConnectCancel,
     handler: async ({ source }) => {
       assertConnectSourceAllowed(source)
-      cancelConnectorConnect(source)
       return { cancelled: true }
     }
   }),
@@ -78,9 +58,8 @@ export const BOT_CONNECT_METHODS = [
       if (!CONNECTOR_CONNECT_CODE_PATTERN.test(result)) {
         throw new InvalidArgumentError('That is not an Orca connect link.')
       }
-      return withHostCloudClient(context, (client) =>
-        redeemConnectorFallback(source, client, result, keepLogin(source))
-      )
+      context.runtime.bots.assertEnabled()
+      return { ok: false as const, error: BOT_SLACK_DESKTOP_ERRORS.signedOut }
     }
   })
 ]

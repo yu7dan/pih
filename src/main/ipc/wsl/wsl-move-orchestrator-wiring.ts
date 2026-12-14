@@ -35,12 +35,6 @@ import { readConfirmedRunningWslDistros } from '../../wsl/discovery/wsl-backgrou
 import { defaultWslOrcadEnvironmentId } from '../../wsl/orcad/wsl-orcad-deploy'
 import { createWslMoveOrchestratorStore } from '../../persistence/moving-wsl-projects/orchestration/wsl-move-orchestrator-store'
 import type { WslMoveDriverDeps } from '../../persistence/moving-wsl-projects/execution/wsl-move-driver-ports'
-import {
-  trackWslMoveOrchestrator,
-  wslMoveOrchestratorEventProps
-} from '../../telemetry/wsl-move-orchestrator-telemetry'
-import { runTrackedWslMove } from '../../telemetry/wsl-move-telemetry'
-import { followWslMovedHostHealth } from '../../telemetry/wsl-move-host-health-telemetry'
 import { readWslDistroRegistrations } from '../../wsl/discovery/wsl-distro-registry-id'
 import {
   wslHostsAcceptNewWork,
@@ -172,16 +166,14 @@ function createOrchestrator(
         { distro, sleptPanes: await requestSleptPanes() },
         { settleInterrupted: userAsked ? 'finish-now' : 'finish-at-restart' }
       ),
-    start: async (distro, stillWanted, fromPreview, initiator, prepare) => {
+    start: async (distro, stillWanted, fromPreview, _initiator, prepare) => {
       const sleptPanes = await requestSleptPanes()
       // The user may have released or snoozed the distro while the window answered.
       if (!stillWanted()) {
         return { outcome: 'refused', code: 'wsl_move_cancelled' }
       }
       await prepare?.()
-      return runTrackedWslMove(driverDeps(), initiator, (deps) =>
-        moveProjectsToWslHost(deps, { distro, sleptPanes, ...fromPreview })
-      )
+      return moveProjectsToWslHost(driverDeps(), { distro, sleptPanes, ...fromPreview })
     },
     finishedMove: (distro) => finishedWslMove(userDataPath, distro),
     movedDistros: () => movedWslDistros(userDataPath),
@@ -199,8 +191,7 @@ function createOrchestrator(
       timer.unref?.()
       return () => clearTimeout(timer)
     },
-    track: (trigger, record, cause) =>
-      trackWslMoveOrchestrator(wslMoveOrchestratorEventProps(trigger, record, cause)),
+    track: () => {},
     publish,
     runAsUserAct: runAsWslUserAct
   })
@@ -298,7 +289,6 @@ export function registerWslMoveOrchestrator(
       void created
         .recheckMovedDistros()
         .catch((error: unknown) => console.warn('[wsl-move] Could not check moved distros', error))
-      followWslMovedHostHealth(app.getPath('userData'))
       // A Remove is the user declining the host; only their own Add (or Retry) takes it back.
       onWslHostUserAction(async ({ kind, distro }) =>
         kind === 'removed'

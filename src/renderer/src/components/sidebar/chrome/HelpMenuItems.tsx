@@ -5,7 +5,6 @@ import {
   Github,
   Keyboard,
   Loader2,
-  MessageSquareText,
   RefreshCw,
   RotateCw,
   School,
@@ -106,14 +105,12 @@ export function HelpMenuItems({
   dividers,
   isRestartingOrca,
   onRestartOrca,
-  onOpenFeedback,
   lastShowOnboardingAtRef
 }: {
   milestones: SetupMilestones | null
   dividers: HelpMenuDividers
   isRestartingOrca: boolean
   onRestartOrca: () => void
-  onOpenFeedback: () => void
   lastShowOnboardingAtRef: React.RefObject<number>
 }): React.JSX.Element {
   const t = useTranslate()
@@ -162,10 +159,6 @@ export function HelpMenuItems({
         {t('auto.components.sidebar.SidebarSettingsHelpMenu.e565171a7c', 'Keyboard Shortcuts')}
       </DropdownMenuItem>
       {innerSeparator}
-      <DropdownMenuItem onSelect={onOpenFeedback}>
-        <MessageSquareText className="size-3.5" />
-        {t('auto.components.sidebar.SidebarSettingsHelpMenu.4cf5b868d7', 'Send Feedback')}
-      </DropdownMenuItem>
       {milestones ? <MilestonesMenuItemContent milestones={milestones} /> : null}
       <DropdownMenuItem
         className="whitespace-nowrap"

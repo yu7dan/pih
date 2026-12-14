@@ -49,11 +49,7 @@ function useWorktreeCardsIntroNotice(): IntroNoticeState | null {
     s.settings ? isWorktreeCardStyleInSettings(s.settings) : null
   )
   const hasProjects = useAppStore((s) => s.repos.length > 0 || selectFolderWorkspaces(s).length > 0)
-  const hasRanAgent = useAppStore(
-    (s) =>
-      s.agentStatusByPaneKey.size > 0 ||
-      s.settings?.telemetry?.protectedMilestones?.firstAgentInteractionDay !== undefined
-  )
+  const hasRanAgent = useAppStore((s) => s.agentStatusByPaneKey.size > 0)
   const choice = useAppStore((s) => s.worktreeCardsIntroChoice)
   const minimalDisplayOpen = useAppStore((s) => s.worktreeCardsMinimalDisplayIntroOpen)
 

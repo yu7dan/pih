@@ -1,6 +1,6 @@
 // When the share list is read next: the timed read (none while the invite wake is up and nothing is
 // pairing or held), and the reads a wake asks for, spread so many desktops never read at once.
-import type { InviteWake, InviteWakeEvent } from '../../connector-cloud/connector-invite-wake'
+import type { InviteWake, InviteWakeEvent } from '../connector-local-types'
 
 // A share-change wake reads within this, spread so one change to many accounts isn't one burst.
 const SHARES_CHANGED_SPREAD_MS = 2_000

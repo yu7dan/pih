@@ -7,7 +7,7 @@ import {
   mayHoldItemLinks,
   rewriteItemLinks,
   type ItemLinkTreeNode
-} from '../../../cloud/packages/connector-contract/src/item-links'
+} from '../connectors/contracts/item-links'
 import { botItemReference } from './bot-item-references'
 
 // The machine's parser (remark-parse) over the shared walker; the connector runs the same corpus.
@@ -21,7 +21,7 @@ const corpus = z
     JSON.parse(
       readFileSync(
         new URL(
-          '../../../cloud/packages/connector-contract/src/test-fixtures/item-links.json',
+          '../connectors/contracts/item-links.json',
           import.meta.url
         ),
         'utf8'

@@ -4,7 +4,6 @@ import type { GitLabWorkItem } from '../../../../src/shared/gitlab/gitlab-types'
 import {
   buildSmartWorkspaceSourceRows,
   getSmartWorkspaceEmptyHint,
-  isBlockingJiraUrlIntent,
   type SmartNameMode,
   type SmartWorkspaceSourceRow
 } from '../../../../src/shared/new-workspace/smart-workspace-source-results'
@@ -176,7 +175,7 @@ export function useSmartWorkspaceSource(args: UseSmartWorkspaceSourceArgs) {
         githubItems: paste.github ? [paste.github] : fan.githubItems,
         gitlabAvailable,
         gitlabItems: paste.gitlab ? [paste.gitlab] : fan.gitlabItems,
-        jiraIntent: isBlockingJiraUrlIntent(mode, query),
+        jiraIntent: false,
         jiraIssue: paste.jira,
         jiraIssues: fan.jiraIssues,
         linearAvailable,
@@ -286,7 +285,7 @@ async function runSmartSearch(args: {
   const paste: PasteResolved = { ...EMPTY_PASTE }
 
   // Exact Jira URL lookup needs no fan-out; other provider results would be discarded.
-  if (args.jiraAvailable && isBlockingJiraUrlIntent(mode, query)) {
+  if (false && args.jiraAvailable) {
     try {
       paste.jira = await lookupJiraIssueByUrl(client, query, args.jiraSites)
     } catch {

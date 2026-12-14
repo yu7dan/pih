@@ -1,7 +1,6 @@
 // The RPCs the chat's bot cards call, all on the phone's bot allowlist.
 import * as z from 'zod'
 import { WEBHOOK_ADAPTERS } from '../../../../../../src/shared/connector-webhook-contract'
-import { GoogleSetupRunSchema } from '../../../../../../src/shared/google/google-setup-run'
 import {
   bindDeferredRpcOperation,
   defineRpcOperation
@@ -64,7 +63,7 @@ export const webhookKeyReveal = bindDeferredRpcOperation(
 )
 
 const GoogleSetupReadingSchema = z.looseObject({
-  run: GoogleSetupRunSchema.nullable(),
+  run: z.unknown().nullable(),
   // Kept as sent; the card reads only the kinds and buttons it knows (mobile-google-setup-store).
   blocker: z.unknown()
 })

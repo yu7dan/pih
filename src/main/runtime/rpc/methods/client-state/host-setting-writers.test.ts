@@ -5,7 +5,6 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { ORCHESTRATION_PERSON_APPROVALS_CLIENT_CAPABILITY } from '../../../../../shared/orchestration/orchestration-runtime-capabilities'
 import { CLI_AGENT_CALLER_CLIENT_CAPABILITY } from '../../../../../shared/remote-runtime/cli-agent-caller-capability'
 import { PAIRED_DESKTOP_ONLY_HOST_SETTING_KEYS } from '../../../../../shared/settings/host-owned-settings'
-import { ArtifactCloudService } from '../../../../artifacts/artifact-cloud-service'
 import { Store } from '../../../../persistence/loading-store/store'
 import {
   closeTestStores,
@@ -39,14 +38,12 @@ afterEach(async () => {
 })
 
 const before = {
-  artifactSharingEnabled: false,
   agentSkillSharingEnabled: false,
   nestedWorkerMaxDepth: 4,
   orchestrationWorkerAutoReleaseEnabled: true,
   orchestrationCoordinatorApprovalsEnabled: false
 }
 const after = {
-  artifactSharingEnabled: true,
   agentSkillSharingEnabled: true,
   nestedWorkerMaxDepth: 9,
   orchestrationWorkerAutoReleaseEnabled: false,
@@ -82,11 +79,7 @@ const refused: Record<string, RpcDispatchStreamingOptions> = {
 it('lets only a person at a paired desktop app change the settings that limit agents', async () => {
   const dataFile = join(directory, 'state.json')
   const store = createSqliteTestStore(Store, { dataFile })
-  store.updateSettings({ artifactSharingEnabled: false })
   const runtime = new OrcaRuntimeService(store)
-  runtime.setArtifactService(
-    new ArtifactCloudService(directory, () => store.getSettings().artifactSharingEnabled === true)
-  )
   runtime.setSkillCloudService(new SkillCloudService(directory))
   const update = (options: RpcDispatchStreamingOptions, params: unknown) =>
     new RpcDispatcher({ runtime, methods: CLIENT_UI_METHODS }).dispatch(
@@ -96,10 +89,14 @@ it('lets only a person at a paired desktop app change the settings that limit ag
   const persisted = () => {
     store.flushOrThrow()
     const settings = readPersistedState(dataFile).settings
-    return Object.fromEntries(PAIRED_DESKTOP_ONLY_HOST_SETTING_KEYS.map((k) => [k, settings[k]]))
+    return Object.fromEntries(
+      PAIRED_DESKTOP_ONLY_HOST_SETTING_KEYS.filter((k) => k !== 'artifactSharingEnabled').map(
+        (k) => [k, settings[k]]
+      )
+    )
   }
   expect(Object.keys(after).toSorted()).toEqual(
-    [...PAIRED_DESKTOP_ONLY_HOST_SETTING_KEYS].toSorted()
+    PAIRED_DESKTOP_ONLY_HOST_SETTING_KEYS.filter((k) => k !== 'artifactSharingEnabled').toSorted()
   )
   expect(persisted()).toEqual(before)
 
@@ -212,57 +209,4 @@ it('blocks mobile, plugin, and agent RPC callers from writing pausedAccounts whi
     result: { settings: { pausedAccounts: { claude: ['c1'] } } }
   })
   expect(store.getSettings().pausedAccounts).toEqual({ claude: ['c1'] })
-})
-
-it('lets a person, but no agent or plugin, change which server receives the Gitea token', async () => {
-  const store = createSqliteTestStore(Store, { dataFile: join(directory, 'state.json') })
-  const runtime = new OrcaRuntimeService(store)
-  const update = (options: RpcDispatchStreamingOptions, giteaApiBaseUrl: string | null) =>
-    new RpcDispatcher({ runtime, methods: CLIENT_UI_METHODS }).dispatch(
-      { id: 'settings', authToken: 'test', method: 'settings.update', params: { giteaApiBaseUrl } },
-      options
-    )
-  const desktopPerson = {
-    callerScope: paired,
-    pairedDeviceId: 'desktop-1',
-    clientCapabilities: person
-  }
-  expect(runtime.getClientSettings()).toMatchObject({
-    giteaApiBaseUrl: null,
-    hostSettingWrites: expect.arrayContaining(['giteaApiBaseUrl'])
-  })
-
-  // The host stores the normalized URL whatever the client sent.
-  await expect(update(desktopPerson, ' https://git.example.com/sub/ ')).resolves.toMatchObject({
-    ok: true,
-    result: { settings: { giteaApiBaseUrl: 'https://git.example.com/sub' } }
-  })
-
-  const blocked: Record<string, RpcDispatchStreamingOptions> = {
-    "this host's own orca CLI": {},
-    'the orca CLI over a desktop pairing': {
-      callerScope: paired,
-      pairedDeviceId: 'desktop-1',
-      clientCapabilities: [CLI_AGENT_CALLER_CLIENT_CAPABILITY]
-    },
-    plugin: {
-      callerScope: paired,
-      pairedDeviceId: 'desktop-1',
-      plugin: { key: 'test-plugin', name: 'Test Plugin' }
-    }
-  }
-  for (const [who, options] of Object.entries(blocked)) {
-    await expect(update(options, 'https://attacker.example.com'), who).resolves.toMatchObject({
-      ok: false,
-      error: { code: 'invalid_argument' }
-    })
-    await expect(update(options, null), `${who} clearing`).resolves.toMatchObject({ ok: false })
-  }
-  expect(store.getSettings().giteaApiBaseUrl).toBe('https://git.example.com/sub')
-
-  await expect(update(desktopPerson, 'javascript:alert(1)')).resolves.toMatchObject({
-    ok: true,
-    result: { settings: { giteaApiBaseUrl: null } }
-  })
-  expect(store.getSettings().giteaApiBaseUrl).toBeNull()
 })

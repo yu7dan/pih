@@ -11,8 +11,7 @@ import {
   type BotSlackResult
 } from '../../shared/connector-bot-slack-contract'
 import type { BotUpdateParams } from '../../shared/rpc-contract/bots-params'
-import { withBotsCloudClient } from '../connector-cloud/bots-cloud-client'
-import type { ConnectorCloud } from '../connector-cloud/connector-cloud'
+import { withBotsCloudClient, type ConnectorCloud } from './connector-local-types'
 
 export type BotAccessHostDeps = {
   bots: () => readonly Bot[]

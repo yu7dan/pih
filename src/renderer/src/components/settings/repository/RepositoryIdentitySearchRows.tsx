@@ -11,7 +11,6 @@ import type { RepositoryPaneRepoUpdate } from './repository-pane-repo-update'
 import { getRepositoryIconSectionId } from './repository-settings-targets'
 import { RepositoryIconPicker } from './identity/RepositoryIconPicker'
 import { RepoSettingsDraftInput } from './RepositorySettingsDraftInput'
-import { RepositoryJiraProjectSection } from './RepositoryJiraProjectSection'
 import { RepositoryAgentTrustSection } from './RepositoryAgentTrustSection'
 import { RepositoryBrowserProfileSection } from './RepositoryBrowserProfileSection'
 import { RepositoryWindowsRuntimeSection } from './runtime/RepositoryWindowsRuntimeSection'
@@ -45,7 +44,7 @@ type RepositoryIdentitySearchRowsProps = {
 export function RepositoryIdentitySearchRows(
   props: RepositoryIdentitySearchRowsProps
 ): React.JSX.Element {
-  const { repo, selectedHostId, forceVisible, updateSelectedRepo } = props
+  const { repo, forceVisible, updateSelectedRepo } = props
   const t = useTranslate()
   const isFolder = isFolderRepo(repo)
   return (
@@ -94,13 +93,6 @@ export function RepositoryIdentitySearchRows(
       >
         <RepositoryIconPicker repo={repo} updateRepo={updateSelectedRepo} />
       </SearchableSetting>
-
-      <RepositoryJiraProjectSection
-        key={`${selectedHostId}:${repo.id}`}
-        repo={repo}
-        updateRepo={updateSelectedRepo}
-        forceVisible={forceVisible}
-      />
       <RepositoryAgentTrustSection
         repo={repo}
         updateRepo={updateSelectedRepo}

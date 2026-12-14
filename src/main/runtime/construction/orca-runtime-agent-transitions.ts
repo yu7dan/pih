@@ -11,8 +11,7 @@ import {
   followAgentPhasesForBots,
   followWorktreeLifecycleForBots
 } from '../../bots/bot-change-notices'
-import type { ConnectorCloud } from '../../connector-cloud/connector-cloud'
-import { botsCloudClient } from '../../connector-cloud/bots-cloud-client'
+import { botsCloudClient, type ConnectorCloud } from '../../bots/connector-local-types'
 import type { ConnectorCloudFeature } from '../../../shared/connectors/connector-cloud-contract'
 import { cloudTriggerPeopleSearch } from '../../automations/bot-trigger-people'
 import type { ExternalConversationSeam } from '../../external-conversations/external-conversation-seam'

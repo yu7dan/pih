@@ -1,4 +1,6 @@
-import type { AgentKind } from '../../telemetry/schemas/telemetry-property-schemas'
+// Share exhaustive launch-to-telemetry mapping between renderer and main so new agents retain distinct attribution.
+
+import type { AgentKind } from './agent-launch-source-types'
 import type { TuiAgent } from '../../agent-launch/catalog/tui-agent'
 
 type ConcreteAgentKind = Exclude<AgentKind, 'other'>

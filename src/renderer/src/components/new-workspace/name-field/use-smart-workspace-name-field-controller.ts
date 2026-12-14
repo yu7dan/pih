@@ -18,8 +18,7 @@ export function useSmartWorkspaceNameFieldController(props: SmartWorkspaceNameFi
     ...props,
     defaultLinearWorkspaceId: 'all',
     typedTextEnabled: true,
-    sourceSelected: props.selectedSource !== null,
-    gitlabEnabled: Boolean(props.onGitLabItemSelect)
+    sourceSelected: props.selectedSource !== null
   })
   const focus = useSmartWorkspaceFieldFocusControls({
     props: {

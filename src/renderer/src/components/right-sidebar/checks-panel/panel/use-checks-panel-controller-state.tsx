@@ -24,7 +24,7 @@ import type {
 import type { PRCheckDetail } from '../../../../../../shared/github/checks/check-types'
 import type { PRComment } from '../../../../../../shared/github/comments/comment-types'
 import type { PRRefreshErrorType } from '../../../../../../shared/github/pull-requests/refresh/pull-request-refresh-types'
-import type { GitLabProjectRef } from '../../../../../../shared/gitlab/gitlab-types'
+import type { HostedReviewProjectRef } from '../refresh/checks-panel-async-result-key'
 import type { PRCommentsListSelectionClearRequest } from '../comments/pr-comments-list-selection'
 import {
   buildChecksPanelGitStatusContextKey,
@@ -190,7 +190,7 @@ export function useChecksPanelControllerState() {
   const confirm = useConfirmationDialog()
   const prevChecksRef = useRef<string>('')
   // Fork MR pipelines live in the source project; fetch job traces from the MR project rather than the repo remote.
-  const gitLabProjectRefRef = useRef<GitLabProjectRef | null>(null)
+  const gitLabProjectRefRef = useRef<HostedReviewProjectRef | null>(null)
   const conflictSummaryRefreshKeyRef = useRef<string | null>(null)
   commentsRef.current = comments
   const prGenerationRecords = useAppStore((s) => s.pullRequestGenerationRecords)

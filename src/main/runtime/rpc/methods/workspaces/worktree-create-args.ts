@@ -1,6 +1,5 @@
 import { pickApprovedSetupHashes } from '../../../../../shared/worktree/creation/approved-setup-hashes'
 import { terminalImageViewerSupported } from '../../../terminal/launch/terminal-image-viewer-env'
-import { callerLaunchSource } from '../../../../agent-launch/agent-started-telemetry'
 import type { z } from 'zod'
 import { resolveRuntimeNavigationTarget } from '../../../../../shared/remote-runtime/session-graph/runtime-navigation'
 import type { OrcaRuntimeService } from '../../../orca-runtime'
@@ -32,7 +31,7 @@ export function buildManagedWorktreeCreateArgs(
   }
 ): ManagedWorktreeCreateArgs {
   const viewerSupported = origin && terminalImageViewerSupported(origin)
-  const launchSource = callerLaunchSource(origin ?? {}, params.launchSource)
+  const launchSource = params.launchSource
   // Why: another owner's provenance is a label only; this host's create policy stays as before.
   const hostAutomationCreate =
     provenance.automationProvenance !== undefined &&

@@ -15,10 +15,6 @@ import {
   orcaAccountRuntimeCapabilities
 } from '../../orca-profiles/orca-server-sign-in-slot'
 import {
-  googleRuntimeCapabilities,
-  hasGoogleConnectInstalled
-} from '../../google/google-connect-slot'
-import {
   runtimeBrowserCommandsFactoryIsHeadless,
   runtimeBrowserCommandsFactorySupportsEngineCapability,
   runtimeBrowserEngineIdentity,
@@ -134,7 +130,6 @@ export abstract class OrcaRuntimeWithGetStatus extends RuntimeWorkspaceChangeEve
     const wslMovedPaneHistory =
       localWslSource || process.env[ORCA_E2E_WSL_MOVE_DESTINATION_ENV] === '1'
     const hasOrcaAccount = hasOrcaServerSignInInstalled()
-    const hasGoogleConnect = hasGoogleConnectInstalled()
     const hasManagedServer = Boolean(getManagedServerActions())
     const hasRecipeVmWaker = Boolean(getRecipeVmWaker())
     const desktopBrowserBridge = isDesktopBrowserBridgeHostEnabled()
@@ -165,7 +160,6 @@ export abstract class OrcaRuntimeWithGetStatus extends RuntimeWorkspaceChangeEve
       (localWslSource ? 1 << 14 : 0) |
       (wslMovedPaneHistory ? 1 << 15 : 0) |
       (hasOrcaAccount ? 1 << 16 : 0) |
-      (hasGoogleConnect ? 1 << 17 : 0) |
       (hasManagedServer ? 1 << 18 : 0) |
       (hasRecipeVmWaker ? 1 << 19 : 0) |
       (desktopBrowserBridge ? 1 << 20 : 0) |
@@ -227,7 +221,6 @@ export abstract class OrcaRuntimeWithGetStatus extends RuntimeWorkspaceChangeEve
       }
       capabilities.push(
         ...(hasOrcaAccount ? orcaAccountRuntimeCapabilities() : []),
-        ...(hasGoogleConnect ? googleRuntimeCapabilities() : []),
         ...(hasManagedServer
           ? [MANAGED_SERVER_RUNTIME_CAPABILITY, MANAGED_SERVER_MOBILE_RUNTIME_CAPABILITY]
           : []),

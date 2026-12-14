@@ -17,7 +17,6 @@ export const WORKER_THREAD_ENTRY_NAMES = [
     (n) => `${n}-worker-entry` as const
   ),
   'github-cache-writer-worker-entry',
-  'google-pdf-text-worker-entry',
   ...(['backup', 'writer'] as const).map((kind) => `profile-state-${kind}-worker-entry` as const),
   'plugin-source-transpile-worker-entry',
   'worktree-catalog-worker-entry'

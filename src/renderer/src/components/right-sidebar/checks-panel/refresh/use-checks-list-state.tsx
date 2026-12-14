@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { useAppStore } from '@/store/index'
 import { useActiveWorktree } from '@/store/workspaces/selection/use-selected-worktree'
-import type { GitLabProjectRef } from '../../../../../../shared/gitlab/gitlab-types'
+import type { HostedReviewProjectRef } from './checks-panel-async-result-key'
 import type {
   PRCheckDetail,
   PRCheckRunDetails
@@ -30,7 +30,7 @@ export type ChecksListProps = {
   onLoadCheckDetails?: (check: PRCheckDetail) => Promise<PRCheckRunDetails | null>
   worktreeId?: string
   detailsStickySurface?: CheckDetailsStickySurface
-  getGitLabProjectRef?: () => GitLabProjectRef | null
+  getGitLabProjectRef?: () => HostedReviewProjectRef | null
   githubRepository?: GitHubRepositoryIdentity | null
 }
 
@@ -105,8 +105,7 @@ export function useChecksListState({
       if (
         !row.check.checkRunId &&
         !row.check.workflowRunId &&
-        !row.check.url &&
-        !row.check.gitlabJobId
+        !row.check.url
       ) {
         setDetailsByCheckKey((current) => ({
           ...current,
@@ -149,7 +148,6 @@ export function useChecksListState({
           loading: true,
           error: retryError,
           githubRepository: githubRepository ?? null,
-          gitlabProjectRef: getGitLabProjectRef?.() ?? null
         })
       }
       const request = Promise.resolve().then(() => onLoadCheckDetails(row.check))
@@ -167,7 +165,6 @@ export function useChecksListState({
                     'No inline details are available for this check.'
                   ),
               githubRepository: githubRepository ?? null,
-              gitlabProjectRef: getGitLabProjectRef?.() ?? null
             })
           }
           if (detailsContextRef.current !== requestContextKey) {
@@ -212,8 +209,7 @@ export function useChecksListState({
               loading: false,
               error,
               githubRepository: githubRepository ?? null,
-              gitlabProjectRef: getGitLabProjectRef?.() ?? null
-            })
+                  })
           }
           if (detailsContextRef.current !== requestContextKey) {
             return
@@ -272,7 +268,6 @@ export function useChecksListState({
         loading: detailsState.loading ?? false,
         error: detailsState.error ?? null,
         githubRepository: githubRepository ?? null,
-        gitlabProjectRef: getGitLabProjectRef?.() ?? null
       })
     }
   }, [

@@ -1,5 +1,5 @@
 import type { JournalConnectorReplyCut } from '../../shared/agent-session/journal/journal-connector-reply'
-import type { ConnectorReplyCutJournal } from '../connector-cloud/connector-reply-outbox'
+import type { ConnectorReplyCutJournal } from '../bots/connector-local-types'
 import type { UsageLimitPause } from './external-conversation-reply-fill'
 
 /** A usage-limit end whose automatic continue is pending (Phase 1 §1.5): its open rows become the

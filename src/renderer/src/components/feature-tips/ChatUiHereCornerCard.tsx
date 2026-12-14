@@ -4,7 +4,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { NoticeCloseButton } from '@/components/ui/notice-close-button'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { useTranslate } from '@/i18n/use-translate'
-import { useAppStore } from '@/store'
 import { ChatSurfacePreview } from '../agent/launch-settings/AgentDefaultSurfacePreviews'
 import { getChatUiHereVariantCopy } from './chat-ui-here-copy'
 import { FeatureTipActions } from './FeatureTipActions'
@@ -24,7 +23,6 @@ type CornerCardState =
 export function ChatUiHereCornerCard({ onClose }: { onClose: () => void }): JSX.Element | null {
   const t = useTranslate()
   const mountedRef = useMountedRef()
-  const settings = useAppStore((s) => s.settings)
   const [state, setState] = useState<CornerCardState>({ stage: 'prompt' })
   const focusSwitchedNote = useRef(false)
 
@@ -130,10 +128,7 @@ export function ChatUiHereCornerCard({ onClose }: { onClose: () => void }): JSX.
             <FeatureTipActions
               currentTip={tip}
               primaryBusy={state.stage === 'saving'}
-              swapButtons={
-                settings?.telemetry?.chatUiLaunchTipButtonEmphasis === 'swapped' ||
-                settings?.telemetry?.chatUiLaunchTipCohort === 'treatment-swapped-buttons'
-              }
+              swapButtons={false}
               onPrimaryAction={(event) => void handleUseChatUi(event)}
               onSkip={handleStayInTerminal}
               showSkip={secondaryLabel !== null}

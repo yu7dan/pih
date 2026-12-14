@@ -1,4 +1,4 @@
-import type { AgentKind } from '../../../shared/telemetry/schemas/telemetry-property-schemas'
+import type { AgentKind } from '../../../shared/agent-status/identity/agent-launch-source-types'
 import { publishedOrcaSessionId } from '../identity/pane-agent-identities'
 import { getAgentResumeArgv } from '../../../shared/agent-launch/startup/agent-resume-argv'
 import type { AgentProviderSessionMetadata } from '../../../shared/agent-session/lifecycle/agent-session-resume'

@@ -16,8 +16,6 @@ export function shouldShowComposerBaseRefPicker(args: {
   }
   // PR/MR heads and branch picks define the checkout; overriding would silently create a different branch.
   return (
-    args.smartNameSelectionKind !== 'github-pr' &&
-    args.smartNameSelectionKind !== 'gitlab-mr' &&
-    args.smartNameSelectionKind !== 'branch'
+    args.smartNameSelectionKind !== 'github-pr' && args.smartNameSelectionKind !== 'branch'
   )
 }

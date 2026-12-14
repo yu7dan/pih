@@ -6,13 +6,10 @@ import {
   classifyDaemonAppVersionMatch,
   classifyDaemonPtyCwd,
   classifyDaemonSpawnerPath,
-  isMacTccFolderClass,
+  type DaemonAdoptedAppVersionMatch,
+  type DaemonCodeIdentity,
   type DaemonSpawnerPathClass
-} from '../../../shared/telemetry/daemon-adoption-telemetry'
-import { bucketDaemonLiveSessionCount } from '../../../shared/telemetry/daemon-lifecycle-telemetry'
-import type { EventProps } from '../../../shared/telemetry/telemetry-event-classification'
-import { track } from '../../telemetry/client'
-import { readDaemonPidRecordAsync } from '../endpoint/identity/daemon-endpoint-incarnation'
+} from '../../../shared/diagnostics/daemon-mac-identity'
 import { getDaemonMacCodeIdentity } from '../executable-host/macos/daemon-mac-code-identity'
 import {
   getMacDaemonBundleRoot,
@@ -26,17 +23,12 @@ import {
   clearDaemonFolderAccessMismatch,
   recordDaemonFolderAccessMismatch
 } from '../permissions/daemon-folder-access-mismatch'
-import {
-  noteHelperFolderReadable,
-  prepareTccDenialCapture,
-  releaseTccDenialCapture,
-  runTccDenialCapture
-} from '../permissions/tcc-denial-capture'
 
-export type DaemonAdoptionOrigin = Pick<
-  EventProps<'daemon_pty_cwd_denied'>,
-  'app_version_match' | 'code_identity' | 'spawner_path_class'
->
+export type DaemonAdoptionOrigin = {
+  app_version_match: DaemonAdoptedAppVersionMatch
+  code_identity: DaemonCodeIdentity
+  spawner_path_class: DaemonSpawnerPathClass
+}
 
 function stableCopyPrefix(): string | null {
   try {
@@ -76,22 +68,12 @@ export async function classifyDaemonAdoptionOrigin(
 }
 
 export async function trackDaemonAdopted(
-  pidRecord: ParsedDaemonPid | null,
-  tccAttribution: MacDaemonTccAttributionHealth,
-  liveSessionCount: number | null
-): Promise<void> {
-  try {
-    track('daemon_adopted', {
-      ...(await classifyDaemonAdoptionOrigin(pidRecord)),
-      tcc_attribution: tccAttribution,
-      live_session_count_bucket: bucketDaemonLiveSessionCount(liveSessionCount)
-    })
-  } catch {
-    // Telemetry is best-effort; a dropped event must not fail daemon adoption.
-  }
-}
+  _pidRecord: ParsedDaemonPid | null,
+  _tccAttribution: MacDaemonTccAttributionHealth,
+  _liveSessionCount: number | null
+): Promise<void> {}
 
-/** Confirm daemon denial with one app-side directory read shared by telemetry and the notice. */
+/** Confirm daemon denial with one app-side directory read for the local folder-access notice. */
 export async function hasDaemonPtyCwdDenialDiverged(
   cwd: string | undefined,
   cwdReadableByDaemon: boolean | undefined
@@ -106,27 +88,13 @@ export async function hasDaemonPtyCwdDenialDiverged(
   }
 }
 
-/** Readable spawns provide the control group for cwd-denial telemetry. */
 export async function trackDaemonPtyCwdVerdict(
-  event: 'daemon_pty_cwd_denied' | 'daemon_pty_cwd_readable',
-  cwd: string,
-  pidPath: string | null
-): Promise<void> {
-  try {
-    // Re-read identity because a long-lived adapter may now use a respawned daemon.
-    track(event, {
-      cwd_class: classifyDaemonPtyCwd(cwd, homedir()),
-      ...(await classifyDaemonAdoptionOrigin(await readDaemonPidRecordAsync(pidPath)))
-    })
-  } catch {
-    // Telemetry is best-effort; a dropped event must not reach the caller.
-  }
-}
+  _event: 'daemon_pty_cwd_denied' | 'daemon_pty_cwd_readable',
+  _cwd: string,
+  _pidPath: string | null
+): Promise<void> {}
 
 type PendingDenial = { reallowed: boolean }
-
-// A denial's app-side read can finish after the same helper read that folder class again; only
-// denials still being read are kept, so this stays bounded.
 const pendingDenials = new Map<string, Set<PendingDenial>>()
 
 function trackPendingDenial(key: string): { denial: PendingDenial; settle: () => void } {
@@ -156,48 +124,26 @@ export async function reportDaemonPtyCwdVerdict(args: {
     if (!cwd) {
       return
     }
-    const deniedAtMs = Date.now()
     const cwdClass = classifyDaemonPtyCwd(cwd, homedir())
-    const tccFolderClass =
-      process.platform === 'darwin' && isMacTccFolderClass(cwdClass) ? cwdClass : null
     const helperClass = `${args.daemonIdentity?.pid}:${args.daemonIdentity?.launchNonce}:${cwdClass}`
     if (args.cwdReadableByDaemon === true) {
       for (const denial of pendingDenials.get(helperClass) ?? []) {
         denial.reallowed = true
       }
       clearDaemonFolderAccessMismatch(args.daemonIdentity, cwd)
-      // TCC-gated folders only: elsewhere a readable cwd says nothing about the theory.
-      if (tccFolderClass) {
-        noteHelperFolderReadable(args.daemonIdentity, tccFolderClass)
-        await trackDaemonPtyCwdVerdict('daemon_pty_cwd_readable', cwd, args.pidPath)
-      }
       return
     }
     const { denial, settle } = trackPendingDenial(helperClass)
-    let capture: Awaited<ReturnType<typeof prepareTccDenialCapture>> | null = null
     let diverged = false
     try {
-      // The app-side opendir below can materialize a cloud folder, so read its state first.
-      capture =
-        tccFolderClass && args.cwdReadableByDaemon === false
-          ? await prepareTccDenialCapture(args.daemonIdentity, tccFolderClass, deniedAtMs)
-          : null
       diverged = await hasDaemonPtyCwdDenialDiverged(cwd, args.cwdReadableByDaemon)
     } finally {
       settle()
     }
     if (!diverged || denial.reallowed) {
-      if (capture) {
-        releaseTccDenialCapture(capture)
-      }
       return
     }
-    // Show the notice before waiting for the codesign probe.
     recordDaemonFolderAccessMismatch(args.daemonIdentity, cwd)
-    if (capture) {
-      void runTccDenialCapture(capture)
-    }
-    await trackDaemonPtyCwdVerdict('daemon_pty_cwd_denied', cwd, args.pidPath)
   } catch {
     // Best-effort evidence; a spawn must not fail because the notice could not be recorded.
   }

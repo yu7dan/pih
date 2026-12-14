@@ -1,4 +1,3 @@
-import type { GitLabProjectRef } from '../../gitlab/gitlab-types'
 import type { StackedReviewFailureReason } from './stacked-hosted-review-failure-copy'
 import type {
   CheckStatus,
@@ -47,8 +46,6 @@ export type HostedReviewInfo = {
   headSha?: string
   /** GitHub repository that owns the PR; absent on older runtimes and other providers. */
   githubRepository?: GitHubRepositoryIdentity
-  /** GitLab project the merge request was read from; absent on older runtimes and other providers. */
-  gitlabProject?: GitLabProjectRef
   // Mirror PRInfo containment proof so merged-review cache checks retain confirmed worktree heads.
   confirmedContainedHeadOid?: string
   /** Target branch name for review-created worktree compare-base repair. */

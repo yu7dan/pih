@@ -4,15 +4,11 @@ import type {
 } from '../../shared/orca-account-server-sign-in'
 import type { OrcaProfileAuthStatus } from '../../shared/orca-profiles/orca-profiles'
 import { getSecretStore } from '../../shared/secure-storage/secret-store'
-import { sealedStorageRefusal } from './cloud-session/profile-cloud-session-sealing'
 
-/** Plain text, unavailable, withheld and memory-only storage are refused; the host-key seal is
- * allowed with its warning shown. */
 export function readOrcaAccountStorage(): OrcaAccountStorage {
-  const refusal = sealedStorageRefusal()
-  const sealing = refusal === null ? getSecretStore().describeSealing?.() : undefined
-  if (refusal !== null || !sealing || sealing.kind === 'none') {
-    return { kind: 'refused', reason: refusal ?? 'this host cannot seal credentials.' }
+  const sealing = getSecretStore().describeSealing?.()
+  if (!sealing || sealing.kind === 'none') {
+    return { kind: 'refused', reason: 'this host cannot seal credentials.' }
   }
   return sealing.kind === 'host-key'
     ? { kind: 'host-key', warning: sealing.warning }

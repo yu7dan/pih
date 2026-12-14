@@ -1,5 +1,4 @@
-import type { AgentTokenDay } from '../reporting/token-usage/agent-token-usage'
-import type { AgentTokenProvider } from '../../../shared/telemetry/schemas/telemetry-agent-token-usage-schema'
+import type { AgentTokenDay, AgentTokenProvider } from '../reporting/token-usage/agent-token-usage'
 import type { UsageScanWorktreeRef } from './usage-provider-contract'
 import type {
   UsageCacheSplitRequest,

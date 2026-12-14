@@ -6,10 +6,7 @@ import {
   type WebFrameMain
 } from 'electron'
 import { pathToFileURL } from 'node:url'
-import { agentTokenUsageDailySchema } from '../../shared/telemetry/schemas/telemetry-agent-token-usage-schema'
 import { readUsageWorktreeCatalog } from '../usage/worktree-attribution/usage-worktree-metadata'
-import { isTelemetryEnabled } from '../telemetry/client'
-import { captureAgentTokenUsageDaily } from '../telemetry/agent-token-usage-capture'
 import type { UsageWorktreeSource } from '../usage/worktree-attribution/usage-worktree-metadata'
 import { desktopRendererHtmlPath } from '../window/desktop-bundle-paths'
 import { isRendererDocumentNavigation } from '../window/security/renderer-document-navigation'
@@ -89,10 +86,10 @@ export function createBackendDesktopCapabilities(
       return []
     }
     if (method === 'usage.telemetry.enabled') {
-      return isTelemetryEnabled()
+      return false
     }
     if (method === 'usage.telemetry.captureDaily') {
-      return captureAgentTokenUsageDaily(agentTokenUsageDailySchema.parse(params))
+      return false
     }
     if (method === DESKTOP_SECRETS_STATUS_METHOD) {
       return secretsHost.status()

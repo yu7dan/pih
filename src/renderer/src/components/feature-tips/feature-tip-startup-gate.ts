@@ -29,7 +29,6 @@ export type FeatureTipSettings = {
   voice?: GlobalSettings['voice']
   aiVaultSearch?: GlobalSettings['aiVaultSearch']
   botsEnabled?: GlobalSettings['botsEnabled']
-  telemetry?: GlobalSettings['telemetry']
 }
 
 export function isSessionSearchFeatureTipCompleted(
@@ -63,7 +62,7 @@ export function getPendingFeatureTips(args: {
 }): FeatureTip[] {
   return getOrderedUnseenFeatureTips({
     seenTipIds: new Set(args.seenTipIds),
-    telemetry: args.settings?.telemetry,
+    telemetry: undefined,
     completedTipIds: getCompletedFeatureTipIds({
       cliInstalled: args.cliInstalled,
       voiceDictationEnabled: args.settings?.voice?.enabled === true,

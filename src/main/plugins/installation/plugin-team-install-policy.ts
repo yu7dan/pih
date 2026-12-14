@@ -1,5 +1,3 @@
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS as flags } from '../../../shared/orca-profiles/orca-cloud-team-policy'
-import { allowsTeamCatalogSource } from '../catalog/plugin-marketplace-team-policy'
 import type {
   PluginBlockNotice,
   PluginKillListEntry
@@ -8,77 +6,42 @@ import type {
   PluginInstallSource,
   PluginLockEntry
 } from '../../../shared/plugins/installation/plugin-install-lockfile'
-import { getActiveTeamCapabilities } from '../../orca-profiles/cloud-auth/active-team-capabilities'
 import { requiredPluginInstallError } from './required-plugin-release-policy'
 
 export function teamAllowsMemberPluginSource(): boolean {
-  const capabilities = getActiveTeamCapabilities()
-  return (
-    capabilities?.flags[flags.plugins] !== false &&
-    capabilities?.flags[flags.allowMemberSources] !== false
-  )
+  return true
 }
 
-export function assertTeamAllowsUncatalogedPlugin(): void {
-  if (!teamAllowsMemberPluginSource()) {
-    throw new Error('Your team manages which plugin catalogs you can install from.')
-  }
-}
+export function assertTeamAllowsUncatalogedPlugin(): void {}
 
-export function teamAllowsPluginInstallSource(source: PluginInstallSource): boolean {
-  switch (source.kind) {
-    case 'bundled':
-      return true
-    case 'marketplace':
-      return allowsTeamCatalogSource(source.marketplace, getActiveTeamCapabilities())
-    case 'git':
-    case 'local-path':
-      return teamAllowsMemberPluginSource()
-  }
+export function teamAllowsPluginInstallSource(_source: PluginInstallSource): boolean {
+  return true
 }
 
 export function findTeamPluginBlock(
-  pluginKey: string
+  _pluginKey: string
 ): (PluginKillListEntry & PluginBlockNotice) | null {
-  return getActiveTeamCapabilities()?.teamPolicy?.blockedPlugins?.includes(pluginKey)
-    ? { pluginKey, team: true, reason: 'Blocked by your team.' }
-    : null
+  return null
 }
 
 export function getRequiredTeamPlugins(): readonly string[] | undefined {
-  const capabilities = getActiveTeamCapabilities()
-  return capabilities?.flags[flags.plugins] !== false
-    ? capabilities?.teamPolicy?.requiredPlugins
-    : undefined
+  return undefined
 }
 
-export function teamDevelopmentPluginError(pluginKey: string): string | null {
-  if (!teamAllowsMemberPluginSource()) {
-    return 'Development folders are turned off by your team.'
-  }
-  return getRequiredTeamPlugins()?.includes(pluginKey)
-    ? 'This development folder uses a plugin ID required by your team.'
-    : null
+export function teamDevelopmentPluginError(_pluginKey: string): string | null {
+  return null
 }
 
 export function isCompliantTeamPluginInstall(
   entry: Pick<PluginLockEntry, 'pluginKey' | 'version' | 'source'>
 ): boolean {
-  return teamAllowsPluginInstallSource(entry.source) && requiredPluginInstallError(entry) === null
+  return requiredPluginInstallError(entry) === null
 }
 
 export function isRequiredTeamPluginInstall(
-  entry: Pick<PluginLockEntry, 'pluginKey' | 'version' | 'source'> | undefined
+  _entry: Pick<PluginLockEntry, 'pluginKey' | 'version' | 'source'> | undefined
 ): boolean {
-  return Boolean(
-    entry &&
-    getRequiredTeamPlugins()?.includes(entry.pluginKey) &&
-    isCompliantTeamPluginInstall(entry)
-  )
+  return false
 }
 
-export function assertPluginIsNotRequired(entry: PluginLockEntry | undefined): void {
-  if (isRequiredTeamPluginInstall(entry)) {
-    throw new Error('This plugin is required by your team.')
-  }
-}
+export function assertPluginIsNotRequired(_entry: PluginLockEntry | undefined): void {}

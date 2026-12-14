@@ -8,16 +8,6 @@ import type {
 import { getOrcaProfileListState } from '../../orca-profiles/profile-index-store'
 import { isMultiProfileUiEnabled } from '../../orca-profiles/profile-ui-scope'
 import type { OrcaAccountService } from '../../orca-profiles/orca-account-service'
-import { onOrcaCloudSessionInvalidated } from '../../orca-profiles/cloud-session/profile-cloud-session-invalidation'
-import {
-  broadcastOrcaProfileAuthStatusChanged,
-  broadcastOrcaProfileSignInProgressChanged,
-  broadcastTeamPolicyChanges
-} from './orca-profile-auth-status-broadcast'
-import {
-  getOrcaCloudSignInProgress,
-  onOrcaCloudSignInProgressChanged
-} from '../../orca-profiles/cloud-auth/profile-cloud-sign-in-progress'
 import { registerLazyIpcHandleGroup } from '../lazy-ipc-handle-group'
 import type { RegisterOrcaProfileHandlersOptions } from './orca-profile-action-handlers'
 
@@ -62,14 +52,7 @@ export function registerOrcaProfileHandlers(
     orcaAccount.getAuthStatus()
   )
 
-  ipcMain.handle('orcaProfiles:signInProgress', (): OrcaCloudSignInProgress | null =>
-    getOrcaCloudSignInProgress()
-  )
-
-  // Push background invalidation; re-entering onAuthMutation would loop into the relay coordinator that just failed.
-  onOrcaCloudSessionInvalidated(broadcastOrcaProfileAuthStatusChanged)
-  broadcastTeamPolicyChanges()
-  onOrcaCloudSignInProgressChanged(broadcastOrcaProfileSignInProgressChanged)
+  ipcMain.handle('orcaProfiles:signInProgress', (): OrcaCloudSignInProgress | null => null)
 
   registerLazyIpcHandleGroup(ORCA_PROFILE_ACTION_IPC_CHANNELS, async (ipc) => {
     const { registerOrcaProfileActionHandlers } = await import('./orca-profile-action-handlers')

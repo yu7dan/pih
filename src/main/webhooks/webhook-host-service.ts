@@ -1,6 +1,6 @@
 // This host's webhooks: its hooks' lifecycle, its calls' runs, and the reads the card, row and
 // `orca webhooks` make. Everything runs here, on the bot's execution host, never on a viewer.
-import type { WebhookFilters } from '../../../cloud/packages/connector-contract/src/webhook-matcher'
+import type { WebhookFilters } from '../../shared/connectors/contracts/webhook-matcher'
 import {
   automationWebhookTrigger,
   type AutomationEventTrigger,
@@ -20,7 +20,7 @@ import type {
   WebhookSummary
 } from '../../shared/rpc-contract/webhooks-params'
 import type { EventStartGate } from '../automations/automation-trigger-runs'
-import type { ConnectorCloud } from '../connector-cloud/connector-cloud'
+import type { ConnectorCloud } from '../bots/connector-local-types'
 import { checkWebhookCalls, webhookCallText } from './webhook-call-inspection'
 import { WebhookRecoverySweep } from './webhook-recovery-sweep'
 import { WebhookCallRuns, type WebhookCallRunsDeps } from './webhook-call-runs'
