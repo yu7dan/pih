@@ -549,13 +549,13 @@ describe('worker release once the exact process is proven exited', () => {
       serveLocalDaemon(twoGenerationDaemon(otherGeneration, otherGeneration, false))
       let transcriptPath = ''
       const dispatchId = await stoppedWorkerFromBeforeTheSweep((resourceId) => {
-        transcriptPath = saveSession(resourceId, `claude-swept-${resourceId}`)
+        transcriptPath = saveSession(resourceId, `pi-swept-${resourceId}`)
       })
       writeFileSync(
         transcriptPath,
         `${JSON.stringify({
-          type: 'assistant',
-          uuid: 'swept-1',
+          type: 'message',
+          id: 'swept-1',
           timestamp: '2026-11-24T00:00:00.000Z',
           message: { role: 'assistant', content: [{ type: 'text', text: 'swept worker output' }] }
         })}\n`
