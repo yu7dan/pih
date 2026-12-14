@@ -1,7 +1,7 @@
 // One English table for local session-option refusals; the renderer translates by code.
 export const SESSION_OPTION_APPLY_FAILURE_COPY = {
   startOnly: 'This option can only be set when the session starts.',
-  modelRejected: 'Claude kept the current model.',
+  modelRejected: 'The agent kept the current model.',
   modelUnverified: 'Could not verify the model change; open the terminal to check.',
   unknownOption: 'Unknown session option: {{id}}',
   agentPickerOnly: 'This option must be changed in the agent picker.',

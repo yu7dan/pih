@@ -1,4 +1,3 @@
-import { createClaudeCatalogOptions } from '../../../agent-session/options/catalog-providers/agent-session-option-catalog-claude-codex'
 import {
   getAgentSessionOptionCatalog,
   mergeCatalogModels,
@@ -29,8 +28,7 @@ export function catalogModelsFromModelDiscovery(
     !result.success ||
     result.models.length === 0 ||
     // Static fallback lists cannot stand in for the host's authoritative inventory.
-    ((agent === 'claude' ||
-      getAgentSessionOptionCatalog(agent)?.discoveredModelsAreAuthoritative) &&
+    (getAgentSessionOptionCatalog(agent)?.discoveredModelsAreAuthoritative &&
       result.catalogOrigin !== 'probe')
   ) {
     return null
@@ -43,24 +41,30 @@ export function catalogModelsFromModelDiscovery(
     ...(model.contextWindowTokens ? { contextWindowTokens: model.contextWindowTokens } : {}),
     ...(model.resolvedModel ? { resolvedModel: model.resolvedModel } : {}),
     options:
-      agent === 'claude'
-        ? createClaudeCatalogOptions({
-            effortLevelIds: model.thinkingLevels?.map(({ id }) => id) ?? [],
-            supportsFastMode: model.supportsFastMode
-          })
+      agent === 'pi' && model.thinkingLevels?.length
+        ? [
+            {
+              id: 'effort',
+              label: 'Thinking',
+              category: 'thought_level',
+              kind: {
+                type: 'select',
+                defaultValue: '',
+                choices: model.thinkingLevels.map(({ id }) => ({ value: id, label: id }))
+              },
+              apply: { composedIntoModel: true }
+            }
+          ]
         : []
   }))
 }
 
-/** Discovered models as the picker lists them: Claude's own, or merged with the seed so its option menus stay. */
+/** Discovered models as the picker lists them, merged with the seed so its option menus stay. */
 export function mergeDiscoveredCatalogModels(
   agent: AgentType,
   catalog: AgentSessionOptionCatalog,
   discovered: readonly CatalogModel[]
 ): CatalogModel[] {
-  if (agent === 'claude') {
-    return [...discovered]
-  }
   return catalog.discoveredModelsAreAuthoritative
     ? mergeDiscoveredAuthoritativeModels(catalog.models, discovered)
     : mergeCatalogModels(catalog.models, discovered)

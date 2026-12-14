@@ -40,31 +40,19 @@ export function nativeChatPermissionModeLabel(
   }
 }
 
-/** `agent` absent describes the mode for every agent, as the new-chat setting does. */
+/** Pi's permission modes share one orca-neutral description. */
 export function nativeChatPermissionModeDescription(
   mode: AgentChatPermissionMode,
-  agent?: string | null,
+  _agent?: string | null,
   t: Translate = translate
 ): string {
   switch (mode) {
     case 'ask':
-      if (agent !== 'claude') {
-        return t(
-          'components.native-chat.composer.permissionAskSharedDescription',
-          "Asks before edits or commands it isn't already allowed to make"
-        )
-      }
       return t(
-        'components.native-chat.composer.permissionAskDescription',
-        "Asks before edits and commands your settings don't allow"
+        'components.native-chat.composer.permissionAskSharedDescription',
+        "Asks before edits or commands it isn't already allowed to make"
       )
     case 'accept-edits':
-      if (agent === 'antigravity') {
-        return t(
-          'components.native-chat.composer.permissionAcceptEditsAntigravityDescription',
-          'Approves file edits; asks for the rest'
-        )
-      }
       return t(
         'components.native-chat.composer.permissionAcceptEditsDescription',
         'Approves file edits and file commands; asks for the rest'
@@ -75,20 +63,8 @@ export function nativeChatPermissionModeDescription(
         'Reviews approval requests for you'
       )
     case 'full-access':
-      if (agent === 'codex') {
-        return t(
-          'components.native-chat.composer.permissionFullAccessCodexDescription',
-          'Never asks; can edit any file and use the network'
-        )
-      }
-      if (agent !== 'claude') {
-        return t(
-          'components.native-chat.composer.permissionFullAccessSharedDescription',
-          'Never asks before edits or commands'
-        )
-      }
       return t(
-        'components.native-chat.composer.permissionFullAccessDescription',
+        'components.native-chat.composer.permissionFullAccessSharedDescription',
         'Never asks before edits or commands'
       )
   }
