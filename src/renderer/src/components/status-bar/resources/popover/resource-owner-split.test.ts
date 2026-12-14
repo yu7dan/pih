@@ -41,7 +41,7 @@ const mate: TeammateMemory = {
   memory: 700 * MB,
   history: [],
   sessions: [{ sessionId: 'teammate-terminal:1', paneKey: null, pid: 9, cpu: 5, memory: 300 * MB }],
-  chats: [{ agentSessionId: 'c', agent: 'claude', name: null, cpu: 7, memory: 400 * MB }]
+  chats: [{ agentSessionId: 'c', agent: 'pi', name: null, cpu: 7, memory: 400 * MB }]
 }
 const withTeammate: MemorySnapshot = { ...ownerOnly, teammates: [mate] }
 

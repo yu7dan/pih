@@ -43,7 +43,7 @@ vi.mock('../../../../agent/use-agent-launch-picker-inventory', () => ({
     inventoryAgentsSeen.agents = rows.map((row) => row.agent)
     return rows.map((row) => ({
       agent: row.agent,
-      label: row.agent === 'claude' ? 'Claude' : 'Codex',
+      label: row.agent === 'pi' ? 'Claude' : 'Codex',
       rows: [row],
       surfaces: ['chat' as const],
       defaultSurface: 'chat' as const,
@@ -52,7 +52,7 @@ vi.mock('../../../../agent/use-agent-launch-picker-inventory', () => ({
       catalog: {
         origin: 'probe' as const,
         fetchedAt: 1,
-        models: (row.agent === 'claude' ? ['Opus 5.5', 'Sonnet 5.5'] : ['GPT-6.2-Sol']).map(
+        models: (row.agent === 'pi' ? ['Opus 5.5', 'Sonnet 5.5'] : ['GPT-6.2-Sol']).map(
           (id) => ({ id, label: id, isDefault: false, efforts: [] })
         )
       },
@@ -87,7 +87,7 @@ const opt = (
   kind
 })
 const entry = (
-  agent: 'claude' | 'codex',
+  agent: 'pi' | 'pi',
   label: string,
   extra?: Partial<AgentPickerEntry>
 ): AgentPickerEntry => ({
@@ -107,7 +107,7 @@ const entry = (
   ...extra
 })
 
-const ENTRIES = [entry('claude', 'Claude'), entry('codex', 'Codex')]
+const ENTRIES = [entry('pi', 'Claude'), entry('pi', 'Codex')]
 const LIVE: SessionOptionDescriptor[] = [
   opt(
     'model',
@@ -166,8 +166,8 @@ function Harness({
       ? { ...(pick.model && { model: pick.model }), ...(pick.effort && { effort: pick.effort }) }
       : undefined
   const harnessSwitch: NativeChatHarnessSwitchControl = {
-    activeAgent: 'claude',
-    selectedAgent: pick?.agent ?? 'claude',
+    activeAgent: 'pi',
+    selectedAgent: pick?.agent ?? 'pi',
     pendingSwitch: pick,
     pickedTargetSelection: pick
       ? { agent: pick.agent, ...(pickedOptions && { options: pickedOptions }) }
@@ -177,7 +177,7 @@ function Harness({
     ...(unavailable ? { unavailable } : {}),
     switchTo: async (agent, options) => {
       onSwitch(agent, options)
-      setPick(agent === 'claude' ? null : { agent })
+      setPick(agent === 'pi' ? null : { agent })
       return true
     }
   }
@@ -219,7 +219,7 @@ it('keeps the 216px whole-row list intact with a catalog warning across search a
     const px = Number(/^(\d+)px$/.exec(row?.style.height ?? '')?.[1])
     return px === 216 && px % 36 === 0 ? 'whole-216' : `cut ${row?.style.height}`
   }
-  const warned = entry('claude', 'Claude', {
+  const warned = entry('pi', 'Claude', {
     catalog: {
       origin: 'probe',
       fetchedAt: 1,
@@ -227,7 +227,7 @@ it('keeps the 216px whole-row list intact with a catalog warning across search a
       models: MODELS.claude.map((id) => ({ id, label: id, isDefault: false, efforts: [] }))
     }
   })
-  render(<Harness entries={[warned, entry('codex', 'Codex')]} />)
+  render(<Harness entries={[warned, entry('pi', 'Codex')]} />)
   expect(document.querySelector('[data-slot="command-list"] [role="status"]')).toBeNull()
   const states = [listPx()]
   await act(async () => fireEvent.change(search(), { target: { value: 'GPT' } }))
@@ -244,14 +244,14 @@ it('labels the switching trigger with 12px icon, WCAG accessible name, and aria-
   render(<Harness snapshot={[...LIVE, ...EFFORT_FAST]} />)
   const trigger = screen.getByRole('button', { name: 'Sonnet 5.5 Med Fast, Claude' })
   const label = trigger.querySelector('[data-composer-label]')!
-  const icon = label.querySelector('[data-agent-icon="claude"]')
+  const icon = label.querySelector('[data-agent-icon="pi"]')
   expect(icon?.getAttribute('aria-hidden')).toBe('true')
   expect(icon?.querySelector('svg')?.getAttribute('width')).toBe('12')
   expect(label.textContent).toBe('Sonnet 5.5Med Fast')
   expect(trigger.getAttribute('aria-description')).toBe('Medium')
 
   cleanup()
-  render(<Harness initialPick={{ agent: 'codex', model: 'GPT-6.2-Sol', effort: 'xhigh' }} />)
+  render(<Harness initialPick={{ agent: 'pi', model: 'GPT-6.2-Sol', effort: 'xhigh' }} />)
   expect(
     screen
       .getByRole('button', { name: 'GPT-6.2-Sol XHigh, Codex' })
@@ -259,7 +259,7 @@ it('labels the switching trigger with 12px icon, WCAG accessible name, and aria-
   ).toBe('Extra high. Switches to Codex for your next message')
 
   cleanup()
-  render(<Harness initialPick={{ agent: 'codex', model: 'GPT-6.2-Sol', effort: 'default' }} />)
+  render(<Harness initialPick={{ agent: 'pi', model: 'GPT-6.2-Sol', effort: 'default' }} />)
   expect(screen.getByRole('button', { name: 'GPT-6.2-Sol, Codex' })).toBeTruthy()
 })
 
@@ -268,10 +268,10 @@ it('switches on the next message for a rail pick or searched model pick without 
   const onSet = vi.fn()
   render(<Harness onSwitch={onSwitch} onSet={onSet} />)
   await act(async () => fireEvent.click(screen.getByRole('tab', { name: 'Codex' })))
-  expect(onSwitch).toHaveBeenLastCalledWith('codex', undefined)
+  expect(onSwitch).toHaveBeenLastCalledWith('pi', undefined)
   await act(async () => fireEvent.change(search(), { target: { value: 'GPT-6.1 Terra' } }))
   await act(async () => fireEvent.keyDown(search(), { key: 'Enter' }))
-  expect(onSwitch).toHaveBeenLastCalledWith('codex', { model: 'GPT-6.1 Terra' })
+  expect(onSwitch).toHaveBeenLastCalledWith('pi', { model: 'GPT-6.1 Terra' })
   expect(onSet).not.toHaveBeenCalled()
   expect(document.querySelector('[data-agent-launch-picker]')).toBeNull()
 })
@@ -282,7 +282,7 @@ it('shows the pending switch footer and clears it on Cancel', async () => {
   await act(async () => fireEvent.click(screen.getByRole('tab', { name: 'Codex' })))
   expect(screen.getByRole('status').textContent).toContain('Codex')
   await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Cancel' })))
-  expect(onSwitch).toHaveBeenLastCalledWith('claude', undefined)
+  expect(onSwitch).toHaveBeenLastCalledWith('pi', undefined)
   expect(screen.queryByRole('status')).toBeNull()
 })
 
@@ -410,9 +410,9 @@ it('keeps ready disabled stubs in the rail on an older remote host without surfa
     runtimeStatusByEnvironmentId: new Map([['env-old', hostStatus]])
   })
   observedRows.rows = [
-    { kind: 'chat', agent: 'claude' },
-    { kind: 'chat', agent: 'codex' },
-    { kind: 'chat', agent: 'grok', setup: true }
+    { kind: 'chat', agent: 'pi' },
+    { kind: 'chat', agent: 'pi' },
+    { kind: 'chat', agent: 'pi', setup: true }
   ]
 
   render(
@@ -422,7 +422,7 @@ it('keeps ready disabled stubs in the rail on an older remote host without surfa
     />
   )
 
-  expect(inventoryAgentsSeen.agents).toEqual(['claude'])
+  expect(inventoryAgentsSeen.agents).toEqual(['pi'])
   const claudeTab = screen.getByRole('tab', { name: 'Claude' })
   expect(claudeTab.getAttribute('aria-selected')).toBe('true')
   expect(claudeTab.getAttribute('aria-disabled')).toBeNull()
@@ -433,7 +433,7 @@ it('keeps ready disabled stubs in the rail on an older remote host without surfa
   expect(codexTab.getAttribute('aria-disabled')).toBe('true')
   expect(screen.queryByRole('tab', { name: /Grok/ })).toBeNull()
 
-  await act(async () => fireEvent.change(search(), { target: { value: 'codex' } }))
+  await act(async () => fireEvent.change(search(), { target: { value: 'pi' } }))
   expect(screen.getByText('No models match your search.')).toBeTruthy()
   await act(async () => fireEvent.change(search(), { target: { value: 'gpt' } }))
   expect(screen.getByText('No models match your search.')).toBeTruthy()

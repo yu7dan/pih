@@ -2,7 +2,7 @@ import {
   pathEnvRelativeTo,
   withCliRuntimeOnPath
 } from '../../../shared/shell/command-resolution/node-cli-command-resolution'
-import { resolveGuestNativeAgentCommand } from '../../codex-cli/command'
+import { resolveGuestNativeAgentCommand } from '../../wsl/filesystem/guest-native-agent-command'
 import { createProviderSpawnSpec } from '../../provider-process/provider-process-supervisor'
 import { spawnProviderProcess } from '../../provider-process/provider-process-spawn'
 import { guestNativeSpawnEnv } from '../../wsl/filesystem/wsl-guest-windows-drive-path'

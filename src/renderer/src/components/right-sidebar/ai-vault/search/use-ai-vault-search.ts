@@ -244,7 +244,7 @@ export function useAiVaultPanelSearch(
         : null,
     [searching, scope, agents, trimmed, within, sort]
   )
-  const search = useAiVaultSearch(request, scope, policyKey, undebouncedFor ? 0 : undefined)
+  const search = useAiVaultSearch(request as never, scope, policyKey, undebouncedFor ? 0 : undefined)
   const hostSearchOff =
     search.response?.kind === 'unavailable' &&
     TITLE_ONLY_UNAVAILABLE_REASONS.has(search.response.reason)

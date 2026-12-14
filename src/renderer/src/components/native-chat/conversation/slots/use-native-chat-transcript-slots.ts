@@ -22,8 +22,6 @@ import {
   NativeChatBotAnswerContext,
   useNativeChatInBotChat
 } from '../../messages/rows/native-chat-bot-answer-context'
-import { useNativeChatAntigravityAuth } from '../../antigravity-auth/native-chat-antigravity-auth'
-import { antigravityNoticeOffersAuthRecovery } from '../../antigravity-auth/NativeChatAntigravityAuthRecovery'
 import { NativeChatInSubagentSheet } from '../../subagents/native-chat-subagent-sheet-context'
 import { nativeChatUsageLimitNoticeDraws } from './native-chat-usage-limit-notice-row'
 import { useNativeChatOrcaStopView } from '../../messages/notices/native-chat-orca-stop-context'
@@ -67,9 +65,6 @@ export function useNativeChatTranscriptSlots({
 } {
   const visualOwner = useContext(NativeChatVisualOwnerContext)
   const inSubagentSheet = useContext(NativeChatInSubagentSheet)
-  const antigravityAuth = useNativeChatAntigravityAuth()
-  const authDetection = antigravityAuth?.detection ?? null
-  const authKeyAndAdc = antigravityAuth?.keyAndAdc ?? false
   const orcaStopView = useNativeChatOrcaStopView()
   const transcriptUsageLimitTurn = nativeChatTranscriptUsageLimitTurnItemId(orcaStopView)
   const hasStopView =
@@ -93,37 +88,10 @@ export function useNativeChatTranscriptSlots({
     () =>
       inSubagentSheet
         ? ALWAYS_DRAW_USAGE_LIMIT
-        : nativeChatUsageLimitNoticeDraws(
-            transcriptUsageLimitTurn,
-            authDetection
-              ? (block) =>
-                  antigravityNoticeOffersAuthRecovery(
-                    { detection: authDetection, keyAndAdc: authKeyAndAdc },
-                    agentName,
-                    block,
-                    hasStopView
-                      ? {
-                          usageLimitCut:
-                            usageLimitCutTurnId !== undefined
-                              ? { turnItemId: usageLimitCutTurnId }
-                              : null,
-                          usageLimitTurnItemId,
-                          currentTurnItemId,
-                          usageLimitContinueAt,
-                          usageLimitLimitedAccount
-                        }
-                      : undefined,
-                    usageLimitContinueReady && usageLimitContinueClockAt !== undefined
-                      ? usageLimitContinueClockAt
-                      : undefined
-                  )
-              : undefined
-          ),
+        : nativeChatUsageLimitNoticeDraws(transcriptUsageLimitTurn),
     [
       inSubagentSheet,
       transcriptUsageLimitTurn,
-      authDetection,
-      authKeyAndAdc,
       agentName,
       hasStopView,
       usageLimitCutTurnId,

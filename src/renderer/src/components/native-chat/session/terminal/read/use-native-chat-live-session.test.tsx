@@ -38,7 +38,7 @@ it('rewrites an updated row in place until a replacement starts a new transcript
     }
   })
   const { result } = renderHook(() =>
-    useNativeChatLiveSession({ paneKey: 'tab:leaf', agent: 'opencode', sessionId: 'session' })
+    useNativeChatLiveSession({ paneKey: 'tab:leaf', agent: 'pi', sessionId: 'session' })
   )
   const shown = (): string[] =>
     result.current.messages.map((message) =>

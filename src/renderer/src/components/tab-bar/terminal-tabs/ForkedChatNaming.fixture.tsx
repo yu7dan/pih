@@ -87,7 +87,7 @@ function chatTab(chat: Chat): Tab & { contentType: 'agent-session' } {
     color: null,
     sortOrder: 0,
     createdAt: 0,
-    agentSessionAgent: 'claude'
+    agentSessionAgent: 'pi'
   }
 }
 
@@ -188,7 +188,7 @@ function vaultSession(chat: Chat, index: number): AiVaultSession {
   return {
     id: `local:claude:${chat.id}`,
     executionHostId: 'local',
-    agent: 'claude',
+    agent: 'pi',
     sessionId: chat.id,
     title: chat.name ?? 'Claude Chat',
     cwd: '/repos/orca',
@@ -259,10 +259,10 @@ function agentRow(chat: Chat, index: number): DashboardAgentRow {
       stateStartedAt: Date.UTC(2026, 10, 14, 9, index),
       lastAssistantMessage: 'Grouped the table by owner.',
       stateHistory: [],
-      agentType: 'claude'
+      agentType: 'pi'
     },
     tab: { id: tab.id, worktreeId: WORKTREE, title: 'Claude Chat', customTitle: null },
-    agentType: 'claude',
+    agentType: 'pi',
     rowSource: 'live',
     state: 'done',
     startedAt: 0

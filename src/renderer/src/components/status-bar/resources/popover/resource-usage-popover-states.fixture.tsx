@@ -47,7 +47,7 @@ function chat(
   name: string | null,
   cpu: number,
   mb: number,
-  agent = 'claude'
+  agent = 'pi'
 ): ChatAgentMemory {
   return { agentSessionId: id, agent, name, cpu, memory: Math.round(mb * MiB) }
 }
@@ -93,7 +93,7 @@ function scenarioWorktrees(kind: ScenarioKind): WorktreeMemory[] {
       'main',
       [
         chat('c1', 'Tidy up the settings page spacing', 34.2, 412),
-        chat('c2', 'Add retry to webhook sender', 0.3, 188, 'codex')
+        chat('c2', 'Add retry to webhook sender', 0.3, 188, 'pi')
       ],
       [{ id: 'term-atlas-1', cpu: 0, mb: 42 }]
     ),

@@ -25,13 +25,13 @@ const FLAT: WorkspaceSeed[] = [
     name: 'unify-setup-agent-host-review-and-reviewer-retention',
     agents: [
       {
-        agentType: 'codex',
+        agentType: 'pi',
         state: 'blocked',
         minutesAgo: 2,
         prompt: 'Run the web typecheck and fix what breaks'
       },
       {
-        agentType: 'claude',
+        agentType: 'pi',
         state: 'working',
         minutesAgo: 1,
         toolName: 'Read',
@@ -50,7 +50,7 @@ const FLAT: WorkspaceSeed[] = [
     name: 'fix-remote-session-disappears-when-window-unfocused',
     agents: [
       {
-        agentType: 'codex',
+        agentType: 'pi',
         state: 'done',
         minutesAgo: 12,
         failed: true,
@@ -58,7 +58,7 @@ const FLAT: WorkspaceSeed[] = [
         message: 'Usage limit reached'
       },
       {
-        agentType: 'claude',
+        agentType: 'pi',
         state: 'done',
         minutesAgo: 40,
         message: 'Reproduced on SSH host'
@@ -70,7 +70,7 @@ const FLAT: WorkspaceSeed[] = [
     name: 'docs-typo-sweep',
     agents: [
       {
-        agentType: 'claude',
+        agentType: 'pi',
         state: 'done',
         minutesAgo: 6,
         unread: true,
@@ -83,7 +83,7 @@ const FLAT: WorkspaceSeed[] = [
     name: 'sidebar-card-v2',
     agents: [
       {
-        agentType: 'claude',
+        agentType: 'pi',
         state: 'working',
         minutesAgo: 4,
         toolName: 'Edit',
@@ -96,7 +96,7 @@ const FLAT: WorkspaceSeed[] = [
     name: 'bump-electron-38',
     agents: [
       {
-        agentType: 'codex',
+        agentType: 'pi',
         state: 'done',
         minutesAgo: 95,
         message: 'Bumped Electron to 38.2 and updated the lockfile'
@@ -119,7 +119,7 @@ const NESTED: WorkspaceSeed[] = [
     name: 'onboard-with-chat-ui',
     agents: [
       {
-        agentType: 'claude',
+        agentType: 'pi',
         state: 'done',
         minutesAgo: 38,
         message: 'Wired chat onboarding into first run'
@@ -131,7 +131,7 @@ const NESTED: WorkspaceSeed[] = [
     name: 'fix-startup-skill-discovery',
     agents: [
       {
-        agentType: 'codex',
+        agentType: 'pi',
         state: 'done',
         minutesAgo: 14,
         unread: true,
@@ -144,7 +144,7 @@ const NESTED: WorkspaceSeed[] = [
     name: 'align-tour-skill-host',
     agents: [
       {
-        agentType: 'claude',
+        agentType: 'pi',
         state: 'working',
         minutesAgo: 3,
         toolName: 'Edit',
@@ -157,7 +157,7 @@ const NESTED: WorkspaceSeed[] = [
     name: 'release-train',
     agents: [
       {
-        agentType: 'claude',
+        agentType: 'pi',
         state: 'done',
         minutesAgo: 70,
         message: 'Cut the release branch'
@@ -169,7 +169,7 @@ const NESTED: WorkspaceSeed[] = [
     name: 'release-hotfix',
     agents: [
       {
-        agentType: 'codex',
+        agentType: 'pi',
         state: 'waiting',
         minutesAgo: 5,
         toolName: 'Edit',
@@ -185,13 +185,13 @@ const UNREAD_DOTS: WorkspaceSeed[] = [
     name: 'experimental-v2-sidebar',
     agents: [
       {
-        agentType: 'claude',
+        agentType: 'pi',
         state: 'done',
         minutesAgo: 1,
         unread: true,
         message: 'Finished the card spacing pass'
       },
-      { agentType: 'codex', state: 'done', minutesAgo: 9, message: 'Ran the fixture suite' }
+      { agentType: 'pi', state: 'done', minutesAgo: 9, message: 'Ran the fixture suite' }
     ]
   },
   {
@@ -199,7 +199,7 @@ const UNREAD_DOTS: WorkspaceSeed[] = [
     name: 'docs-typo-sweep',
     agents: [
       {
-        agentType: 'claude',
+        agentType: 'pi',
         state: 'done',
         minutesAgo: 6,
         unread: true,
@@ -212,9 +212,9 @@ const UNREAD_DOTS: WorkspaceSeed[] = [
     id: 'wt-dots-mixed',
     name: 'terminal-resize-fix',
     agents: [
-      { agentType: 'codex', state: 'working', minutesAgo: 0, message: 'Running the resize suite' },
+      { agentType: 'pi', state: 'working', minutesAgo: 0, message: 'Running the resize suite' },
       {
-        agentType: 'claude',
+        agentType: 'pi',
         state: 'done',
         minutesAgo: 4,
         unread: true,
@@ -225,7 +225,7 @@ const UNREAD_DOTS: WorkspaceSeed[] = [
   {
     id: 'wt-dots-manual',
     name: 'release-1.4-notes',
-    agents: [{ agentType: 'codex', state: 'done', minutesAgo: 30, message: 'Drafted the notes' }],
+    agents: [{ agentType: 'pi', state: 'done', minutesAgo: 30, message: 'Drafted the notes' }],
     manualUnread: true,
     lastActivityMinutesAgo: 27
   }

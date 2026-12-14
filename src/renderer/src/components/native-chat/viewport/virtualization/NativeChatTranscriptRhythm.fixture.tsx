@@ -250,7 +250,7 @@ function RealList({
   height?: number
 }) {
   const session: NativeChatLiveSession = {
-    agent: 'claude',
+    agent: 'pi',
     sessionId: 'rhythm-list',
     status: 'ready',
     readPhase: 'ready',

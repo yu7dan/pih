@@ -22,12 +22,6 @@ import {
 } from '../notifications/desktop-presence-reporter'
 import { agentHookServer } from '../agent-hooks/server/agent-hook-server'
 import { initTelemetry, track } from '../telemetry/client'
-import { setCodexTrustGrantTelemetry } from '../codex/trust/grants/codex-trust-grant-telemetry'
-import {
-  setCodexServerLaunchTelemetry,
-  setCodexSharedServerProblemTelemetry,
-  type CodexSharedServerProblemReason
-} from '../codex/app-server/codex-server-launch-telemetry'
 import { initObservability } from '../observability/index'
 import { recordDurableCrashBreadcrumb } from '../crash-reporting/breadcrumbs/durable-crash-breadcrumb'
 import { reportPreviousHangDetection } from '../hang-watchdog/previous-hang-detection'
@@ -130,22 +124,6 @@ export function initializeMainProcessObservers(store: Store): void {
   initTelemetry(store, (start) =>
     runAfterFirstWindowShown(start, TELEMETRY_CLIENT_START_FALLBACK_MS)
   )
-  const codexModesTracked = new Set<string>()
-  setCodexServerLaunchTelemetry((mode, reason) => {
-    const key = reason ? `${mode}:${reason}` : mode
-    if (
-      !codexModesTracked.has(key) &&
-      track('codex_server_launched', reason ? { mode, reason } : { mode })
-    ) {
-      codexModesTracked.add(key)
-    }
-  })
-  const codexProblemsTracked = new Set<CodexSharedServerProblemReason>()
-  setCodexSharedServerProblemTelemetry((reason) => {
-    if (!codexProblemsTracked.has(reason) && track('codex_shared_server_problem', { reason })) {
-      codexProblemsTracked.add(reason)
-    }
-  })
   const profileStateStartup = state.profileStateStartup
   if (profileStateStartup) {
     track('profile_state_authority_selected', {
@@ -156,17 +134,6 @@ export function initializeMainProcessObservers(store: Store): void {
       migrated: profileStateStartup.migrated
     })
   }
-  // Inject tracking because plain-Node CLI imports cannot load the telemetry client.
-  setCodexTrustGrantTelemetry(({ outcome, hostKind, lane, reason, errorClass, verifyClass }) => {
-    track('codex_trust_grant', {
-      outcome,
-      host_kind: hostKind,
-      lane,
-      ...(reason !== undefined ? { fallback_reason: reason } : {}),
-      ...(errorClass !== undefined ? { error_class: errorClass } : {}),
-      ...(verifyClass !== undefined ? { verify_class: verifyClass } : {})
-    })
-  })
   // Initialize the independent error-tracking sink before any IPC/runtime span; it enforces diagnostics/privacy gates internally.
   initObservability()
   recordDurableCrashBreadcrumb('main_process_lifecycle_started', {

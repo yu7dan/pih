@@ -48,7 +48,7 @@ const UNINSTALL_PREVIEW_MODEL: OrcaUninstallModel = {
     installKind: 'mac-app',
     agents: [
       {
-        agent: 'claude',
+        agent: 'pi',
         paths: [{ path: '~/.claude/settings.json', orcaData: null }],
         state: 'present',
         detail: null

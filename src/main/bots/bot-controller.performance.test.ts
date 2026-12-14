@@ -14,7 +14,7 @@ describe('unchanged bot edits', () => {
         hostId: 'local',
         folder: `bot-${index}`,
         folderWorkspaceId: `fw-${index}`,
-        agent: 'codex',
+        agent: 'pi',
         avatar: null,
         paused: false,
         notifications: { needsPermission: true, taskComplete: true, couldNotFinish: true },

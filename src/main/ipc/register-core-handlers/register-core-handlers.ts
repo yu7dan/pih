@@ -43,17 +43,13 @@ import { registerUIHandlers, setTrustedUIRendererWebContentsId } from '../ui'
 import { registerLazyEmulatorHandlers } from '../emulator/lazy-emulator-handlers'
 import { registerLazySpeechHandlers } from '../lazy-speech-handlers'
 import { registerOrcaProfileHandlers } from '../profiles/orca-profiles'
-import { registerLazyCodexAccountHandlers } from '../accounts/lazy-codex-accounts-handlers'
 import { registerAgentHookHandlers } from '../agent-hooks/agent-hooks'
 import { getPtyIdForPaneKey } from '../pty/pane/key-state'
-import { registerLazyClaudeAccountHandlers } from '../accounts/lazy-claude-accounts-handlers'
 import { registerUpdaterHandlers } from '../../updater/lifecycle/updater-ipc-handlers'
 import { registerLazyClipboardHandlers } from '../../window/clipboard/lazy-clipboard-ipc-handlers'
 import { setTrustedClipboardRendererWebContentsId } from '../../window/clipboard/clipboard-ipc-sender-trust'
 import { isDashboardPopoutRenderer } from '../../window/dashboard-popout-window'
 import type { RateLimitService } from '../../rate-limits/service/rate-limit-service'
-import type { CodexAccountService } from '../../codex-accounts/service'
-import type { ClaudeAccountService } from '../../claude-accounts/service'
 import type { AutomationService } from '../../automations/automation-service'
 import type { AgentAwakeService } from '../../power/agent-awake-service'
 import type { CrashReportStore } from '../../crash-reporting/reports/crash-report-store'
@@ -75,8 +71,6 @@ export async function registerCoreHandlers(
   store: Store,
   runtime: OrcaRuntimeService,
   stats: StatsCollector,
-  codexAccounts: CodexAccountService,
-  claudeAccounts: ClaudeAccountService,
   rateLimits: RateLimitService,
   mainWindowWebContentsId: number | null = null,
   automations?: AutomationService,
@@ -108,14 +102,10 @@ export async function registerCoreHandlers(
     })
     registerWslDistroUnregisteredHandler()
     registerLazyRareIpcHandlers(store)
-    registerLazySetupIpcHandlers(store, codexAccounts, keybindings)
-    registerLazyCodexAccountHandlers(codexAccounts, () => store.getSettings())
+    registerLazySetupIpcHandlers(store, keybindings)
     registerAgentHookHandlers(runtime, { getPtyIdForPaneKey })
-    registerLazyClaudeAccountHandlers(claudeAccounts, (change, held) =>
-      runtime.moveRunningClaudePanes(change, held)
-    )
-    registerLazyAccountAndDiagnosticIpcHandlers(rateLimits)
-    registerLazyRateLimitHandlers(rateLimits, codexAccounts, () => store.getSettings())
+    registerLazyAccountAndDiagnosticIpcHandlers()
+    registerLazyRateLimitHandlers(rateLimits)
     registerGitHubHandlers(store, stats, runtime)
     registerLazyGitLabHandlers(store)
     registerLazySecondaryIpcHandlers(store, stats, runtime, keybindings)

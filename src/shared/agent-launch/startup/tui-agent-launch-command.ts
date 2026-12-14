@@ -26,42 +26,13 @@ import {
   STARTUP_UPDATE_PROMPT_SUPPRESSION_ENV
 } from './agent-startup-update-prompt'
 
-// Why not win32: Codex there reads console input records and needs its burst for pastes (windowsInputRecordPasteNewline).
-// Elsewhere Orca's terminals bracket every paste, so the burst can only misread relayed typing (#34496).
-function agentTerminalInputArgs(
-  agent: TuiAgent,
-  platform: NodeJS.Platform | null
-): readonly string[] {
-  return agent === 'codex' && platform !== null && platform !== 'win32'
-    ? ['-c', 'disable_paste_burst=true']
-    : []
-}
-
-function isCodexExecutable(token: string | undefined): boolean {
-  const basename = token?.split(/[\\/]/).pop()?.toLowerCase()
-  return basename !== undefined && /^codex(?:\.(?:exe|cmd|bat|ps1))?$/.test(basename)
-}
-
-/** Appends the per-launch terminal input flags to a recorded agent command. */
 export function withAgentTerminalInputArgs(
   command: string,
-  agent: TuiAgent,
-  /** OS that runs the agent; null when the host has not reported it. */
-  platform: NodeJS.Platform | null,
-  shell: AgentStartupShell
+  _agent: TuiAgent,
+  _platform: NodeJS.Platform | null,
+  _shell: AgentStartupShell
 ): string {
-  const inputArgs = agentTerminalInputArgs(agent, platform)
-  const tokens = tokenizeStartupCommand(command, shell)
-  // Why: only a lone Codex invocation is safe; a wrapper may not forward -c, a compound line would
-  // hand it to another command, and the command may already set it or end its options with `--`.
-  return inputArgs.length &&
-    !/[;&|<>`$()\n]/.test(command) &&
-    tokens.ok &&
-    isCodexExecutable(tokens.tokens[0]) &&
-    !command.includes('disable_paste_burst') &&
-    !tokens.tokens.includes('--')
-    ? `${command} ${inputArgs.map((arg) => quoteStartupArg(arg, shell)).join(' ')}`
-    : command
+  return command
 }
 
 export type ResolvedAgentLaunchCommand =
@@ -97,10 +68,9 @@ export function resolveAgentLaunchCommand(args: {
   const suppressionArgs = args.suppressStartupUpdatePrompt
     ? (STARTUP_UPDATE_PROMPT_SUPPRESSION_ARGS[args.agent] ?? [])
     : []
-  const prefixSuppressionArgs = args.agent === 'aider' ? [] : suppressionArgs
   const launchHead = withAgentTerminalInputArgs(
-    prefixSuppressionArgs.length
-      ? `${command} ${prefixSuppressionArgs.map((arg) => quoteStartupArg(arg, args.shell)).join(' ')}`
+    suppressionArgs.length
+      ? `${command} ${suppressionArgs.map((arg) => quoteStartupArg(arg, args.shell)).join(' ')}`
       : command,
     args.agent,
     args.agentHostPlatform === undefined ? args.platform : args.agentHostPlatform,
@@ -159,21 +129,10 @@ export function resolveAgentLaunchCommand(args: {
   const render = (tokens: readonly string[]): string =>
     tokens.map((token) => quoteStartupArg(token, args.shell)).join(' ')
   const withArgs = (suffix: string, head = command): string => (suffix ? `${head} ${suffix}` : head)
-  const initialTokens = args.sessionOptionsOverrideAgentArgs
+  const launchTokens = args.sessionOptionsOverrideAgentArgs
     ? insertBeforeTerminator(args.agent, keptTokens, resolvedOptions.args)
     : [...resolvedOptions.args, ...keptTokens]
-  // Aider's last boolean flag wins, even over configured --check-update.
-  const launchTokens =
-    args.agent === 'aider'
-      ? insertBeforeTerminator(args.agent, initialTokens, suppressionArgs)
-      : initialTokens
-  // Restart retains explicit policy and surviving raw pins. agy --conversation also needs the
-  // launch's --model or custom models fail with "model is empty" (#43154); --effort stays out
-  // because combining it with --model makes agy run a different model (#39556).
-  const resumeOptionArgs =
-    args.agent === 'antigravity'
-      ? [...antigravityModelArgs(resolvedOptions.args), ...(resolvedOptions.permissionArgs ?? [])]
-      : (resolvedOptions.permissionArgs ?? [])
+  const resumeOptionArgs = resolvedOptions.permissionArgs ?? []
   const resumeArgs = render(insertBeforeTerminator(args.agent, keptTokens, resumeOptionArgs))
   return {
     ok: true,
@@ -192,20 +151,6 @@ export function resolveAgentLaunchCommand(args: {
       ? { startupEnv: STARTUP_UPDATE_PROMPT_SUPPRESSION_ENV[args.agent] }
       : {})
   }
-}
-
-/** The resolved `--model <id>` (or `--model=<id>`) tokens, without any other launch option. */
-function antigravityModelArgs(tokens: readonly string[]): string[] {
-  for (let index = 0; index < tokens.length; index += 1) {
-    const token = tokens[index]
-    if (token.startsWith('--model=')) {
-      return [token]
-    }
-    if (token === '--model' && index + 1 < tokens.length) {
-      return [token, tokens[index + 1]]
-    }
-  }
-  return []
 }
 
 function insertBeforeTerminator(

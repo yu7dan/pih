@@ -33,7 +33,7 @@ afterEach(async () => {
 
 async function createRig() {
   rig = await createQueuedMessageTestRig({
-    agent: 'claude',
+    agent: 'pi',
     restartable: true,
     hostDeps: {
       isProviderSwitchReleased: () => gate.released,
@@ -56,7 +56,7 @@ describe('optionsAgent on queued cards replaces providerSwitchedAt', () => {
 
     // Queue a Codex pick and a plain Claude follow-up while Claude is running.
     const pick = await current.send('Switch to Codex', 'queue-if-active', {
-      targetSelection: { agent: 'codex', options: { model: 'gpt-6.2-sol' } }
+      targetSelection: { agent: 'pi', options: { model: 'gpt-6.2-sol' } }
     }).result
     const followUp = await current.send('Plain follow-up', 'queue-if-active', {
       carried: { model: 'claude-opus-4-8' },
@@ -109,7 +109,7 @@ describe('optionsAgent on queued cards replaces providerSwitchedAt', () => {
       id: string,
       options?: { model: string },
       optionsAgent?: string,
-      targetSelection?: { agent: 'claude' | 'codex'; options?: { model: string } }
+      targetSelection?: { agent: 'pi' | 'codex'; options?: { model: string } }
     ) => ({
       messageId: id,
       body: {
@@ -139,7 +139,7 @@ describe('optionsAgent on queued cards replaces providerSwitchedAt', () => {
     // Gate-off parity: targetSelection is ignored and same-agent cards batch identically to main.
     const gateOff = queueBatchCompatibility(
       [
-        card('c1', { model: 'claude-opus-4-8' }, 'claude', { agent: 'codex' }),
+        card('c1', { model: 'claude-opus-4-8' }, 'claude', { agent: 'pi' }),
         card('c2', { model: 'claude-opus-4-8' }, 'claude')
       ],
       'claude',
@@ -165,7 +165,7 @@ describe('optionsAgent on queued cards replaces providerSwitchedAt', () => {
     const queued = await current.send('Stay on Claude', 'queue-if-active', {
       carried: { model: 'claude-opus-4-8' },
       optionsAgent: 'claude',
-      targetSelection: { agent: 'codex', options: { model: 'gpt-6.2-sol' } }
+      targetSelection: { agent: 'pi', options: { model: 'gpt-6.2-sol' } }
     }).result
     expect(queued).toMatchObject({ ok: true, value: { queued: {} } })
     const before = current.dispatch.mock.calls.length
@@ -192,7 +192,7 @@ describe('optionsAgent on queued cards replaces providerSwitchedAt', () => {
 
     const before = current.dispatch.mock.calls.length
     expect(
-      await current.send('First Codex turn', undefined, { targetSelection: { agent: 'codex' } })
+      await current.send('First Codex turn', undefined, { targetSelection: { agent: 'pi' } })
         .result
     ).toMatchObject({ ok: true })
     await eventually(() => expect(current.dispatch.mock.calls).toHaveLength(before + 1))
@@ -240,7 +240,7 @@ describe('optionsAgent on queued cards replaces providerSwitchedAt', () => {
     // Hold the Codex child open so we can deliver the late pre-switch receipt after the switch commits, before Codex dispatches.
     const releaseCodexStart = current.holdNextStart()
     const toCodex = await current.send('First Codex after unknown', undefined, {
-      targetSelection: { agent: 'codex' }
+      targetSelection: { agent: 'pi' }
     }).result
     expect(toCodex).toMatchObject({ ok: true })
     await eventually(() => expect(current.store.getRecord(SESSION)?.provider).toBe('codex'))

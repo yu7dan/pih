@@ -67,7 +67,7 @@ describe('bots.tools.setHostMcpServers', () => {
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: botToolsHome reads only id, agent, folder and hostMcpServers.
     let liveBot = {
       id: 'scout',
-      agent: 'grok',
+      agent: 'pi',
       folder: botFolder,
       hostMcpServers: true
     } as unknown as Bot
@@ -100,7 +100,7 @@ describe('bots.tools.setHostMcpServers', () => {
 
     const asCodexCli = (home: typeof preDisableHome): BotToolsCli => ({
       ...home,
-      agent: 'codex',
+      agent: 'pi',
       command: 'codex',
       prefixArgs: [],
       env: {},

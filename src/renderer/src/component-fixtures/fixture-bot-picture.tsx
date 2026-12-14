@@ -20,7 +20,7 @@ export const perf: Bot = {
   hostId: 'local',
   folder: 'perf',
   folderWorkspaceId: 'fw-perf',
-  agent: 'claude',
+  agent: 'pi',
   avatar: 'mascot:D1',
   paused: false,
   notifications: { needsPermission: true, taskComplete: true, couldNotFinish: true },
@@ -267,8 +267,8 @@ export async function openGenerate(
 
 export const READY: AvatarGenerationCapability = {
   agents: [
-    { agent: 'codex', status: 'ready' },
-    { agent: 'grok', status: 'ready' },
-    { agent: 'antigravity', status: 'ready' }
+    { agent: 'pi', status: 'ready' },
+    { agent: 'pi', status: 'ready' },
+    { agent: 'pi', status: 'ready' }
   ]
 }

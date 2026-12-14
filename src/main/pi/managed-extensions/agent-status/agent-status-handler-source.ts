@@ -1,10 +1,7 @@
-import { getOmpModelCommandSourceLines } from './omp-model-command-source'
-import { getPiPrefillHandlerSourceLines } from '../prefill-extension-source'
 import { getAgentStatusInputRedactionSourceLines } from './agent-status-input-redaction-source'
 import { getPiAgentStatusToolHandlersSourceLines } from './agent-status-tool-handlers-source'
 import type { PiAgentKind } from '../../../../shared/agent-launch/catalog/pi-agent-kind'
-import { getOmpSessionOwnerHandlerSourceLines } from './omp-session-status-owner-source'
-import { getOmpPlanReviewHandlerSourceLines } from './omp-plan-review-source'
+import { getPiSessionOwnerHandlerSourceLines } from './pi-session-status-owner-source'
 import { getPiAgentStatusUiPromptHandlerSourceLines } from './agent-status-ui-prompt-source'
 import { getPiAgentStatusCompactionHandlerSourceLines } from './agent-status-compaction-source'
 import {
@@ -17,86 +14,27 @@ import {
 } from './agent-status-session-boundary-source'
 
 export function getPiAgentStatusHandlerSourceLines(kind: PiAgentKind): string[] {
-  const sessionStartHandler =
-    kind !== 'omp'
-      ? [
-          "  onStatus('session_start', (event, ctx) => {",
-          '    updateSessionMetadata(ctx)',
-          ...(kind === 'pi' ? ['    piUiPromptDepth = 0', '    captureNativeChatUi(ctx)'] : []),
-          '    syncHeldTurnRepostCheck()',
-          '    // Reload replaces registration without ending the turn; preserve status and unread state.',
-          "    if (event.reason === 'reload') return",
-          '    clearToolCallInputState()',
-          "    post('session_start')",
-          ...(kind === 'pi'
-            ? [
-                '    replyFinishedAt = undefined',
-                '    restoreParkedSubagents()',
-                // session_start reports idle; restore busy status while children still own the run.
-                "    if (lifecycleState.waiting) post('agent_start')"
-              ]
-            : []),
-          '  })',
-          ''
-        ]
-      : []
+  const sessionStartHandler = [
+    "  onStatus('session_start', (event, ctx) => {",
+    '    updateSessionMetadata(ctx)',
+    '    piUiPromptDepth = 0',
+    '    captureNativeChatUi(ctx)',
+    '    syncHeldTurnRepostCheck()',
+    "    if (event.reason === 'reload') return",
+    '    clearToolCallInputState()',
+    "    post('session_start')",
+    '    replyFinishedAt = undefined',
+    '    restoreParkedSubagents()',
+    "    if (lifecycleState.waiting) post('agent_start')",
+    '  })',
+    ''
+  ]
 
-  // OMP switches in-process, so every post needs current session identity.
   const ctxParam = ', ctx'
   const bareCtxParams = '_event, ctx'
-  const captureSessionMetadata = ['    updateRuntimeOmpSessionMetadata(ctx)']
-  // OMP auto-learn runs capture tools after agent_end with no agent_start; they must not reopen a done pane.
-  const skipOmpToolOutsideTurn = ['    if (isOmpRuntime() && !isTurnInFlight()) return']
-  const primeDaemonWorkerGuard =
-    kind === 'prime-agent'
-      ? [
-          '  // Prime loads this in frontend and daemon; only the event-emitting daemon reports.',
-          '  if (!process.env.PRIME_AGENT_INTERNAL_DAEMON_WORKER) return'
-        ]
-      : []
-  const ownerEnv = kind === 'prime-agent' ? 'ORCA_PRIME_AGENT_STATUS_OWNED' : 'ORCA_PI_STATUS_OWNED'
-
-  // OMP emits permission-wait lifecycle only with listeners; Prime has no such runtime.
-  const approvalHandlers =
-    kind === 'prime-agent'
-      ? []
-      : [
-          `  onStatus('tool_approval_requested', (event${ctxParam}) => {`,
-          ...captureSessionMetadata,
-          '    if (!isOmpRuntime()) return',
-          "    post('tool_approval_requested', {",
-          '      tool_name: event.toolName,',
-          '      reason: event.reason,',
-          '      approval_mode: event.approvalMode,',
-          '    })',
-          '  })',
-          '',
-          `  onStatus('tool_approval_resolved', (event${ctxParam}) => {`,
-          ...captureSessionMetadata,
-          '    if (!isOmpRuntime()) return',
-          // Auto-learn capture approvals resolve after agent_end, and no later end returns the pane to done.
-          "    post('tool_approval_resolved', {",
-          '      tool_name: event.toolName,',
-          '      approved: event.approved,',
-          '      is_idle: !isTurnInFlight() && !isHeldByChildren(),',
-          '    })',
-          '  })',
-          ''
-        ]
-
-  // OMP wraps Pi, so future Pi model_select events can report between-turn switches.
-  const modelSelectHandler =
-    kind === 'prime-agent'
-      ? []
-      : [
-          `  pi.on('model_select', (event${ctxParam}) => {`,
-          ...captureSessionMetadata,
-          '    if (!isOmpRuntime()) return',
-          '    updateModelMetadata(event)',
-          "    post('model_select')",
-          '  })',
-          ''
-        ]
+  const captureSessionMetadata: string[] = []
+  const skipOmpToolOutsideTurn: string[] = []
+  const ownerEnv = 'ORCA_PI_STATUS_OWNED'
 
   return [
     ...getAgentStatusInputRedactionSourceLines(),
@@ -131,18 +69,15 @@ export function getPiAgentStatusHandlerSourceLines(kind: PiAgentKind): string[] 
     '',
     '// Inherited pane identity permits only the lead process; PID equality retains in-process reloads.',
     'export default function (pi): void {',
-    ...primeDaemonWorkerGuard,
     `  const ownerPid = process.env.${ownerEnv}`,
     '  const selfPid = String(process.pid)',
     '  if (ownerPid && ownerPid !== selfPid && isStatusOwnerAlive(ownerPid)) return',
     `  process.env.${ownerEnv} = selfPid`,
     '  resetPostQueue()',
     ...getPiSubagentRosterSetupSourceLines(kind),
-    ...getOmpSessionOwnerHandlerSourceLines(kind),
+    ...getPiSessionOwnerHandlerSourceLines(),
     ...getAgentStatusSessionBoundaryHandlerSourceLines(kind),
-    ...getOmpModelCommandSourceLines(),
     ...sessionStartHandler,
-    ...(kind === 'omp' ? getPiPrefillHandlerSourceLines('omp', true) : []),
     `  onStatus('before_agent_start', (event${ctxParam}) => {`,
     ...captureSessionMetadata,
     "    post('before_agent_start', { prompt: event.prompt ?? '' })",
@@ -165,11 +100,8 @@ export function getPiAgentStatusHandlerSourceLines(kind: PiAgentKind): string[] 
       captureSessionMetadata,
       skipOmpToolOutsideTurn
     ),
-    ...approvalHandlers,
-    ...(kind === 'prime-agent' ? [] : getOmpPlanReviewHandlerSourceLines()),
     ...getPiAgentStatusUiPromptHandlerSourceLines(kind),
     ...getPiAgentStatusCompactionHandlerSourceLines(kind),
-    ...modelSelectHandler,
     '  // message_end finalizes preview text before agent_end, so dashboards see the latest reply sooner.',
     `  onStatus('message_end', (event${ctxParam}) => {`,
     ...captureSessionMetadata,

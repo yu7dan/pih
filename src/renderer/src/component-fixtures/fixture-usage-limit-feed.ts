@@ -22,7 +22,7 @@ export function stubUsageLimitFeed(stops: readonly FixtureUsageLimitStop[]): voi
       {
         sessionId: stop.sessionId,
         workspaceId: stop.workspaceId,
-        agent: 'claude',
+        agent: 'pi',
         status: null,
         latestPrompt: '',
         updatedAt: 0,

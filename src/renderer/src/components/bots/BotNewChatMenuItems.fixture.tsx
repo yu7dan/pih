@@ -20,7 +20,7 @@ const bot: Bot = {
   hostId: 'local',
   folder: 'release-helper',
   folderWorkspaceId: 'fw-release-helper',
-  agent: 'claude',
+  agent: 'pi',
   avatar: null,
   paused: false,
   notifications: { needsPermission: true, taskComplete: true, couldNotFinish: true },
@@ -56,17 +56,17 @@ const SETUP_ONLY: TuiAgent[] = [
   'codebuddy'
 ]
 const rows: NewTabAgentMenuRow[] = [
-  { kind: 'chat', agent: 'claude' },
-  { kind: 'chat', agent: 'codex' },
+  { kind: 'chat', agent: 'pi' },
+  { kind: 'chat', agent: 'pi' },
   ...SETUP_ONLY.map((agent) => ({ kind: 'chat' as const, agent, setup: true as const })),
-  { kind: 'chat-unavailable', agent: 'cursor', reason: 'not-on-host' },
-  { kind: 'cli', agent: 'opencode', chat: true }
+  { kind: 'chat-unavailable', agent: 'pi', reason: 'not-on-host' },
+  { kind: 'cli', agent: 'pi', chat: true }
 ]
 const model: NewTabAgentMenuModel = {
   state: 'settled',
   rows,
   detection: {
-    detectedIds: ['claude', 'codex', 'cursor', 'opencode', 'gemini'],
+    detectedIds: ['pi', 'pi', 'cursor', 'opencode', 'gemini'],
     isLoading: false,
     detectionFailed: false,
     isRefreshing: false,

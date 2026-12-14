@@ -25,7 +25,7 @@ let dispatcher: RpcDispatcher
 beforeEach(() => {
   const runtime = new OrcaRuntimeService()
   vi.spyOn(runtime.bots, 'list').mockReturnValue([
-    makeTestBot({ id: 'bot-shared', agent: 'claude' })
+    makeTestBot({ id: 'bot-shared', agent: 'pi' })
   ])
   vi.spyOn(runtime.bots, 'assertEnabled').mockImplementation(() => {})
   vi.spyOn(runtime, 'requireStore').mockReturnValue(
@@ -61,18 +61,18 @@ it('answers a teammate only the agents the owner’s + menu offers for a new cha
   const response = await asTeammate('bots.agentChoices', undefined)
   expect(response).toMatchObject({ ok: true })
   expect(response.ok && response.result).toEqual({
-    newChatAgents: [{ agent: 'claude' }, { agent: 'codex' }]
+    newChatAgents: [{ agent: 'pi' }, { agent: 'pi' }]
   })
 })
 
 it('refuses a teammate’s new chat on an agent the owner’s + menu doesn’t offer', async () => {
-  const refused = await asTeammate('bots.session.start', { botId: 'bot-shared', agent: 'grok' })
+  const refused = await asTeammate('bots.session.start', { botId: 'bot-shared', agent: 'pi' })
   expect(refused.ok).toBe(false)
   expect(JSON.stringify(refused)).toContain('agent_not_offered')
 })
 
 it('lets a teammate’s new chat through on an agent the owner’s + menu offers', async () => {
   // Past the gate the chat host isn't installed here, so the start fails later, for that reason alone.
-  const started = await asTeammate('bots.session.start', { botId: 'bot-shared', agent: 'codex' })
+  const started = await asTeammate('bots.session.start', { botId: 'bot-shared', agent: 'pi' })
   expect(JSON.stringify(started)).not.toContain('agent_not_offered')
 })

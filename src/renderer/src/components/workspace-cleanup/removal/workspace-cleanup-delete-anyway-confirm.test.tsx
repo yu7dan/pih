@@ -252,7 +252,7 @@ describe('Back from confirmation', () => {
         .getState()
         .setAgentStatus(
           makePaneKey(tab.id, '11111111-1111-4111-8111-111111111111'),
-          { state: 'working', agentType: 'codex', prompt: 'Organize sample files' },
+          { state: 'working', agentType: 'pi', prompt: 'Organize sample files' },
           'Fixture task',
           undefined,
           { worktreeId: row.worktreeId, connectionId: null }

@@ -14,7 +14,7 @@ const BOT: Bot = {
   hostId: 'local',
   folder: 'reviewer',
   folderWorkspaceId: 'w1',
-  agent: 'codex',
+  agent: 'pi',
   avatar: null,
   paused: false,
   permissionMode: 'ask',

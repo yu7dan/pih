@@ -210,7 +210,7 @@ export const couldNotStartAgentTooOld = defineFixture({
         details: {
           reason: 'hostUnsupported',
           agentInstallation: {
-            agent: 'hermes',
+            agent: 'pi',
             installedVersion: '0.20.5',
             minimumVersion: '0.23.0'
           }
@@ -234,7 +234,7 @@ const OWNER_AGENT: Bot = {
   hostId: 'local',
   folder: 'bot',
   folderWorkspaceId: 'bot',
-  agent: 'claude',
+  agent: 'pi',
   avatar: null,
   paused: false,
   notifications: { needsPermission: true, taskComplete: true, couldNotFinish: true },

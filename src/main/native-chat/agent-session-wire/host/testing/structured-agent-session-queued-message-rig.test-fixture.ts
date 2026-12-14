@@ -96,17 +96,9 @@ export async function createQueuedMessageTestRig(
       expectedRuntimeFence: null,
       payloadFingerprint: ''
     },
-    ...(options.agent === 'claude'
-      ? ({
-          provider: 'claude',
-          agent: 'claude',
-          providerHandle: { kind: 'claude', sessionId: THREAD, leafUuid: null },
-          accountHome: { variable: 'CLAUDE_CONFIG_DIR', path: '/private-fixture/claude' }
-        } as const)
-      : {}),
     ...options.attach
   })
-  const pinLegacy = options.legacyInputs && seedQueuedRigLegacyJournal(root, SESSION, options.agent)
+  const pinLegacy = options.legacyInputs && seedQueuedRigLegacyJournal(root, SESSION)
   expect(await host.attach(QUEUED_RIG_CALLER, firstAttach)).toMatchObject({ ok: true })
   pinLegacy?.(host)
 

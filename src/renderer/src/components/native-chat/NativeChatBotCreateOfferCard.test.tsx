@@ -53,12 +53,12 @@ const catalog = vi.hoisted(() => {
     setSource: (next: CatalogBot) => void
     notify: () => void
   } = {
-    source: { hostId: 'local', id: 'source', name: 'Atlas', agent: 'claude' },
+    source: { hostId: 'local', id: 'source', name: 'Atlas', agent: 'pi' },
     localCollision: {
       hostId: 'local',
       id: 'created',
       name: 'Ledger',
-      agent: 'claude'
+      agent: 'pi'
     },
     open: vi.fn(async (_ref: unknown, _options?: unknown) => true),
     refresh: vi.fn(async () => undefined),
@@ -113,7 +113,7 @@ const offer: BotCreateOfferRecord = {
   proposal: {
     name: 'Ledger',
     purpose: 'Reconcile the fixtures.',
-    agent: 'claude',
+    agent: 'pi',
     destination: { version: 1, installationId, label: 'Studio server' }
   }
 }
@@ -187,7 +187,7 @@ beforeEach(() => {
         break
       case 'studio:bots.agentChoices':
         result = {
-          agents: ['claude'],
+          agents: ['pi'],
           offer: { botsEnabled: true, accountReady: true, nameTaken: false }
         }
         break
@@ -233,7 +233,7 @@ afterEach(() => {
   clearRuntimeCompatibilityCache()
   catalog.open.mockClear()
   catalog.updates.length = 0
-  catalog.setSource({ hostId: 'local', id: 'source', name: 'Atlas', agent: 'claude' })
+  catalog.setSource({ hostId: 'local', id: 'source', name: 'Atlas', agent: 'pi' })
 })
 
 function kickoffContext(sessionId: string): NativeChatBotKickoffView {
@@ -426,7 +426,7 @@ it('shows a teammate only Not now, hides create actions, and records their decli
     hostId: 'local',
     id: 'source',
     name: 'Atlas',
-    agent: 'claude',
+    agent: 'pi',
     shareViewer: { accountId: 'acct-mate', ownerName: 'Sam', teammates: [] }
   })
   card('mate-home')

@@ -26,7 +26,7 @@ describe('structured-agent-session selection controller cleanup perf contract', 
         createdSessions.push(sessionId)
         return {
           sessionId,
-          controller: structuredSessionSelectionController(target, sessionId, 'codex')
+          controller: structuredSessionSelectionController(target, sessionId, 'pi')
         }
       })
 

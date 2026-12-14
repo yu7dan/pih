@@ -21,8 +21,8 @@ export const inYourAgents = defineFixture({
           key: 'github',
           name: 'github',
           detail: 'https://api.githubcopilot.com/mcp/',
-          agents: ['claude', 'codex', 'gemini'],
-          removesFrom: ['claude', 'codex']
+          agents: ['pi', 'pi', 'gemini'],
+          removesFrom: ['pi', 'pi']
         }}
         busy={false}
         onMove={() => {}}

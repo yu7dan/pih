@@ -22,10 +22,6 @@ import type { MultiplexerTransport } from '../../ssh/protocol/ssh-multiplexer-tr
 import { AGENT_HOOK_REQUEST_REPLAY_METHOD } from '../../../shared/agent-hook-listener/transport/agent-hook-relay'
 import { sanitizeWslHookInstanceKey } from '../../../shared/agent-hook-listener/transport/wsl-hook-relay-contract'
 import {
-  recordManagedWslCodexHome,
-  wslRuntimeHomePathsEqual
-} from '../../codex/configuration/homes/managed-wsl-codex-home-registry'
-import {
   createWslRelayRecoveryForManager,
   markWslRelayFailed,
   resolveWslDefaultDistro,
@@ -131,18 +127,12 @@ export class WslHookRelayManager {
     const key = wslHookRelayStateKey(distro)
     this.idle.restoreParked(distro)
     const existing = this.states.get(key)
-    if (requestedCodexHomePath) {
-      recordManagedWslCodexHome(distro, requestedCodexHomePath)
-    }
     if (existing) {
       if (launchKind && !existing.launchKinds.has(launchKind)) {
         existing.launchKinds.add(launchKind)
         existing.lastInstallAt = 0
       }
-      if (
-        requestedCodexHomePath &&
-        !wslRuntimeHomePathsEqual(existing.codexHomePath, requestedCodexHomePath)
-      ) {
+      if (requestedCodexHomePath && existing.codexHomePath !== requestedCodexHomePath) {
         existing.codexHomePath = requestedCodexHomePath
         existing.lastInstallAt = 0
       }

@@ -27,7 +27,7 @@ describe('resolveExecutionHostAgentStartupShell with missing Git Bash', () => {
     expect(localShell).toBe('powershell')
 
     const plan = buildAgentStartupPlan({
-      agent: 'claude',
+      agent: 'pi',
       prompt: "fix C:\\repo\\app's bug",
       cmdOverrides: {},
       platform: 'win32',

@@ -1,5 +1,5 @@
 import { agentSessionPinnedLaunchDirectory } from '../../../runtime/agent-session/records/agent-session-record-launch-directory'
-import { acpAgentName } from '../../../acp/session/acp-structured-agent-definitions'
+import { defaultAgentChatLabel } from '../../../../shared/agent-session/conversation-naming/agent-session-chat-label'
 import type { AgentSessionExecutionLocation } from '../../../../shared/agent-session/lifecycle/agent-session-record'
 import type { StructuredAgentId } from '../../../../shared/agent-session/lifecycle/provider-handles/agent-session-provider-handle'
 import type { StructuredAgentSessionHost } from '../host/structured-agent-session-host'
@@ -20,7 +20,7 @@ export async function resolveStructuredAgentSessionForkIntent(input: {
     throw agentConversationCopyRefusal(
       'structured_agent_session_unsupported',
       { reason: 'hostUnsupported' },
-      `${acpAgentName(input.agent)} could not reach the execution host. Reconnect to the host, then try again.`
+      `${defaultAgentChatLabel(input.agent)} could not reach the execution host. Reconnect to the host, then try again.`
     )
   }
   const { resolveCommittedStructuredAgentSessionAdoptionIntent } =

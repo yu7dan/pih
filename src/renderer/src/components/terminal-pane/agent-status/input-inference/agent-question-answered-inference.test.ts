@@ -8,7 +8,7 @@ function permissionWait(overrides: Partial<AgentStatusEntry> = {}): AgentStatusE
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the inference reads only these fields.
   return {
     state: 'waiting',
-    agentType: 'claude',
+    agentType: 'pi',
     toolName: 'Bash',
     prompt: 'clean up',
     updatedAt: NOW,

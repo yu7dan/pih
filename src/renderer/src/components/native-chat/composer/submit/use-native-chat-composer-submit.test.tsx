@@ -30,7 +30,7 @@ it('leaves goal mode with the draft kept when goals are off, so the next send is
     (props: { draft: string }) =>
       useNativeChatComposerSubmit({
         structuredTransport,
-        agent: 'codex',
+        agent: 'pi',
         draftScopeKey,
         draft: props.draft,
         caret: props.draft.length,
@@ -83,7 +83,7 @@ it('reports the mention hold reason on Enter, clears it when the hold ends, and 
       } as unknown as NativeChatStructuredComposerTransport
       const submit = useNativeChatComposerSubmit({
         structuredTransport,
-        agent: 'codex',
+        agent: 'pi',
         draftScopeKey,
         draft,
         caret: draft.length,

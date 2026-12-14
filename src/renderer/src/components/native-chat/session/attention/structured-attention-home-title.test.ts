@@ -63,7 +63,7 @@ function homeTab(sessionId: string): StructuredTab {
     worktreeId: WORKSPACE,
     executionHostId: 'local',
     contentType: 'agent-session',
-    agentSessionAgent: 'codex',
+    agentSessionAgent: 'pi',
     label: 'Codex'
   } as StructuredTab
 }

@@ -9,7 +9,6 @@ import {
   isPathInsideOrEqual,
   normalizeRuntimePathForComparison
 } from '../../../shared/file-access/cross-platform-path'
-import { isAntigravityChunkFileName } from '../scanners/antigravity/session-scanner-antigravity-paths'
 import {
   validateAiVaultSessionDeleteTarget,
   type ValidateAiVaultSessionDeleteTargetArgs
@@ -121,7 +120,7 @@ async function inspectLocalWitnesses(
       }
       throw error
     }
-    for (const name of names.filter(isAntigravityChunkFileName)) {
+    for (const name of names) {
       const chunkInspection = await inspectLocalRemoval(
         { path: join(path, name), kind: 'file', roots },
         realRootsCache

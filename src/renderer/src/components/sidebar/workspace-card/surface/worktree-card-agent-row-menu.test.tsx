@@ -35,7 +35,7 @@ function renderAgentCard(mode: 'compact' | 'full') {
     id: 'agent-tab',
     entityId: '11111111-1111-4111-8111-111111111111',
     contentType: 'agent-session',
-    agentSessionAgent: 'codex',
+    agentSessionAgent: 'pi',
     worktreeId: worktree.id,
     groupId: 'group',
     executionHostId: 'local',
@@ -62,7 +62,7 @@ function renderAgentCard(mode: 'compact' | 'full') {
         {
           paneKey,
           worktreeId: worktree.id,
-          agentType: 'codex',
+          agentType: 'pi',
           state: 'working',
           prompt: 'Draft a checklist',
           updatedAt: 1,

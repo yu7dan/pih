@@ -36,35 +36,8 @@ function getPiSessionShutdownHandlerSourceLines(): string[] {
   ]
 }
 
-export function getAgentStatusSessionBoundaryHandlerSourceLines(kind: PiAgentKind): string[] {
-  return [
-    ...(kind !== 'pi'
-      ? [
-          "  pi.on('session_shutdown', () => { resetSubagentRoster(); resetPostQueue(); clearPendingAgentEndCheck() })"
-        ]
-      : []),
-    ...(kind !== 'prime-agent'
-      ? [
-          // OMP preserves registration/bus: new/branch cancel jobs, fork/resume retain their reports.
-          '  const onOmpSessionChange = (event, ctx) => {',
-          '    if (!isOmpRuntime()) return',
-          "    if (event?.reason === 'fork' || event?.reason === 'resume') {",
-          // Resume can interrupt a turn without agent_end.
-          '      if (isTurnInFlight()) {',
-          '        lifecycleState.endedRunGeneration = lifecycleState.runGeneration',
-          '        postAgentEndOnce()',
-          '      }',
-          '    } else {',
-          '      closeOutRun()',
-          '    }',
-          '    updateRuntimeOmpSessionMetadata(ctx)',
-          '  }',
-          "  pi.on('session_switch', onOmpSessionChange)",
-          "  pi.on('session_branch', onOmpSessionChange)"
-        ]
-      : []),
-    ...(kind === 'pi' ? getPiSessionShutdownHandlerSourceLines() : [])
-  ]
+export function getAgentStatusSessionBoundaryHandlerSourceLines(_kind: PiAgentKind): string[] {
+  return getPiSessionShutdownHandlerSourceLines()
 }
 
 export function getAgentStatusRunCloseOutSourceLines(): string[] {

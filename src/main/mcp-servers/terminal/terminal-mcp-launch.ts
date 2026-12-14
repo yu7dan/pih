@@ -4,14 +4,7 @@ import { createHash } from 'node:crypto'
 import type { BotToolServer } from '../../../shared/bot-tools'
 import type { TuiAgent } from '../../../shared/agent-launch/catalog/tui-agent'
 import { unwrapAgentCommandSlice } from '../../../shared/agent-launch/startup/agent-executable-args'
-import {
-  tokenizeStartupCommand,
-  type AgentStartupShell
-} from '../../../shared/agent-launch/startup/tui-agent-startup-shell'
-import {
-  CLAUDE_INJECTED_CONFIG_DIR_ENV,
-  CLAUDE_USER_CONFIG_DIR_ENV
-} from '../../../shared/agent-accounts/claude/claude-profile-routing'
+import type { AgentStartupShell } from '../../../shared/agent-launch/startup/tui-agent-startup-shell'
 import { MCP_TOKEN_ENV } from '../../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
 import { mcpServerWorkspaceKeyOf } from '../../../shared/mcp-servers/mcp-servers'
 import { addWslEnvKeys } from '../../../shared/shell/wsl/wsl-env'
@@ -21,7 +14,6 @@ import { readBotToolsSnapshot } from '../../bots/bot-tools-file'
 import type { McpHostListRead } from '../mcp-host-list-launch'
 import { mcpHostListFolder } from '../mcp-host-list-folder'
 import { agentOwnMcpConfig } from '../agent-own-mcp-server-names'
-import { codexArgsMcpServerNames } from '../../codex/structured/launch/codex-structured-launch-args'
 import { SessionMcpTools, withSessionMcpToolsEnv } from '../session-mcp-tools'
 import { noteTerminalMcpDelivery } from '../mcp-agent-problems'
 import {
@@ -201,14 +193,10 @@ export async function withTerminalMcpServers(
   if (offered.tools.servers.length === 0) {
     return { command: input.command, pane: pane(fingerprintOf(offered)) }
   }
-  // Clear Orca's managed-home markers so codexSourceHome() and readUserClaudeConfigDir() read
-  // the actual home/config dir this terminal launches with rather than falling back to defaults.
   const ownEnv: NodeJS.ProcessEnv = {
     ...effectiveLaunchEnv({ env: input.env, envToDelete: input.envToDelete }),
     ...(input.codexHome ? { CODEX_HOME: input.codexHome } : {}),
-    ORCA_CODEX_HOME: undefined,
-    [CLAUDE_INJECTED_CONFIG_DIR_ENV]: undefined,
-    [CLAUDE_USER_CONFIG_DIR_ENV]: undefined
+    ORCA_CODEX_HOME: undefined
   }
   const commandSlice = unwrapAgentCommandSlice(input.command!, input.shell)
   const resolvedCwd = resolveAgentCommandCwd(commandSlice, input.cwd)
@@ -218,18 +206,9 @@ export async function withTerminalMcpServers(
   const ownConfig = !wsl
     ? await agentOwnMcpConfig(adapter.agent, ownEnv, resolvedCwd.cwd ?? null)
     : null
-  // Codex also takes servers from `-c mcp_servers.*` on the user's own command line.
-  const parsed =
-    adapter.agent === 'codex'
-      ? tokenizeStartupCommand(
-          input.command!.slice(commandSlice.start, commandSlice.end),
-          input.shell
-        )
-      : null
-  const { tools, skipped } = offered.tools.beside([
-    ...(ownConfig ? [...ownConfig.names, ...ownConfig.bridged] : []),
-    ...(parsed?.ok ? codexArgsMcpServerNames(parsed.tokens) : [])
-  ])
+  const { tools, skipped } = offered.tools.beside(
+    ownConfig ? [...ownConfig.names, ...ownConfig.bridged] : []
+  )
   if (skipped.length > 0) {
     console.warn(
       `[mcp-servers] ${adapter.agent}'s own settings already have ${skipped.join(', ')}; this terminal uses those instead of Orca's`

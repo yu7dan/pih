@@ -41,7 +41,7 @@ function completionFixture(isBot: boolean) {
             id: tabId,
             worktreeId: home,
             entityId: sessionId,
-            agentSessionAgent: 'claude'
+            agentSessionAgent: 'pi'
           })
         ]
       }
@@ -180,7 +180,7 @@ function completionFixture(isBot: boolean) {
         <div className="h-[640px]">
           <NativeChatView
             mode="structured"
-            agent="claude"
+            agent="pi"
             tabId={tabId}
             sessionId={sessionId}
             target={local}

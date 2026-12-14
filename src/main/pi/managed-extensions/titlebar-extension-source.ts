@@ -238,7 +238,7 @@ export function getPiTitlebarExtensionSource(kind: PiAgentKind = 'pi'): string {
     '      clearPendingAgentEndCheck()',
     '      return',
     '    }',
-    `    if (${kind === 'omp' ? 'true' : kind === 'pi' ? 'isOmpRuntime()' : 'false'} || !ctx || typeof ctx.isIdle !== 'function') {`,
+    `    if (isOmpRuntime() || !ctx || typeof ctx.isIdle !== 'function') {`,
     '      stopAnimation(ctx)',
     '      return',
     '    }',

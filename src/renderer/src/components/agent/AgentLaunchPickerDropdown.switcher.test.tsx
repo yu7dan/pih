@@ -10,7 +10,7 @@ afterEach(cleanup)
 
 const MODELS = { claude: ['Opus 5.5', 'Sonnet 5.5'], codex: ['GPT-6.2-Sol', 'GPT-6.1 Terra'] }
 const entry = (
-  agent: 'claude' | 'codex' | 'opencode',
+  agent: 'pi' | 'pi' | 'opencode',
   label: string,
   extra?: Partial<AgentPickerEntry>
 ): AgentPickerEntry => ({
@@ -39,7 +39,7 @@ const entry = (
   ...extra
 })
 
-const ENTRIES = [entry('claude', 'Claude'), entry('codex', 'Codex')]
+const ENTRIES = [entry('pi', 'Claude'), entry('pi', 'Codex')]
 const search = () => document.querySelector<HTMLInputElement>('[cmdk-input]')!
 
 function renderDropdown(props: {
@@ -53,7 +53,7 @@ function renderDropdown(props: {
     <TooltipProvider>
       <AgentLaunchPickerDropdown
         entries={props.entries ?? ENTRIES}
-        agent="claude"
+        agent="pi"
         draftScope={{}}
         variant={props.variant}
         selectAgentOnTab={props.variant === 'switcher'}
@@ -163,8 +163,8 @@ it('renders the 38px full-width search bar, clear button, and Legacy badge in sw
 })
 
 it('shows agent icon and model label on search rows without repeating the agent name', async () => {
-  const antigravity = entry('claude', 'Antigravity', {
-    agent: 'antigravity',
+  const antigravity = entry('pi', 'Antigravity', {
+    agent: 'pi',
     catalog: {
       origin: 'probe',
       fetchedAt: 1,
@@ -179,7 +179,7 @@ it('shows agent icon and model label on search rows without repeating the agent 
   expect(neonRow.querySelector('svg, img')).not.toBeNull()
   expect(neonRow.textContent).toBe('Gemini 4 Neon')
 
-  await act(async () => fireEvent.change(input, { target: { value: 'codex' } }))
+  await act(async () => fireEvent.change(input, { target: { value: 'pi' } }))
   const codexModelRow = screen.getByRole('option', { name: /GPT-6\.2-Sol/ })
   expect(codexModelRow.querySelector('svg, img')).not.toBeNull()
   expect(codexModelRow.textContent).toBe('GPT-6.2-Sol')
@@ -189,7 +189,7 @@ it('disables locked rail agents with aria-disabled, blocks switching, and scopes
   const onPaneChange = vi.fn()
   const onPick = vi.fn()
   const reason = (item: AgentPickerEntry) =>
-    item.agent === 'claude' ? null : `Update Orca on Prod Box to switch to ${item.label}`
+    item.agent === 'pi' ? null : `Update Orca on Prod Box to switch to ${item.label}`
   renderDropdown({
     variant: 'switcher',
     agentDisabledReason: reason,

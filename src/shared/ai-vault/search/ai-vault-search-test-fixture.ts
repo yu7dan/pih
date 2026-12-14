@@ -8,7 +8,7 @@ import { unavailableSessionSearchStatus } from './ai-vault-search-client'
 
 export function searchHit(): AiVaultSearchHit {
   return {
-    agent: 'codex',
+    agent: 'pi',
     sessionId: 'host-session',
     title: 'Indexed conversation',
     cwd: '/host/folder',

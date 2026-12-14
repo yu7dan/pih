@@ -13,7 +13,7 @@ import { EVAL_SCENARIOS } from './bot-automation-eval-scenarios'
 import { runBotThread } from '../bot-orchestration-eval/bot-orchestration-eval-conversation'
 import { agentVersion } from '../bot-orchestration-eval/bot-orchestration-eval-report'
 
-const agent: EvalAgent = process.env.ORCA_BOT_EVAL_AGENT === 'codex' ? 'codex' : 'claude'
+const agent: EvalAgent = 'pi'
 const runs = Number(process.env.ORCA_BOT_EVAL_RUNS ?? 3)
 const concurrency = Number(process.env.ORCA_BOT_EVAL_CONCURRENCY ?? 6)
 const only = process.env.ORCA_BOT_EVAL_ONLY?.split(',').filter(Boolean)

@@ -48,15 +48,15 @@ function makeSettledModel(hostId: ExecutionHostId = LOCAL_EXECUTION_HOST_ID): Ne
     rows: [
       {
         kind: 'chat',
-        agent: 'claude',
-        provider: 'claude',
+        agent: 'pi',
+        provider: 'pi',
         ready: true,
         executionHostId: hostId
       },
       {
         kind: 'chat',
-        agent: 'codex',
-        provider: 'codex',
+        agent: 'pi',
+        provider: 'pi',
         ready: true,
         executionHostId: hostId
       },
@@ -69,10 +69,10 @@ function makeSettledModel(hostId: ExecutionHostId = LOCAL_EXECUTION_HOST_ID): Ne
       }
     ],
     detection: {
-      detectedIds: ['claude', 'codex', 'pi'],
-      installedIds: ['claude', 'codex', 'pi']
+      detectedIds: ['pi', 'pi', 'pi'],
+      installedIds: ['pi', 'pi', 'pi']
     },
-    defaultTuiAgent: 'claude',
+    defaultTuiAgent: 'pi',
     pickerContext: {
       key: `bot:${hostId}`,
       executionHostId: hostId,
@@ -126,13 +126,13 @@ afterEach(() => {
 
 describe('BotAgentLaunchPicker default permission wording', () => {
   it('shows resolved mode with Default badge and tooltip instead of Same as chats', async () => {
-    const setup: BotAgentSetup = { agent: 'claude' }
+    const setup: BotAgentSetup = { agent: 'pi' }
     render(
       <TooltipProvider delayDuration={0}>
         <BotAgentLaunchPicker
           hostId={LOCAL_EXECUTION_HOST_ID}
           model={makeSettledModel(LOCAL_EXECUTION_HOST_ID)}
-          choices={['claude', 'codex']}
+          choices={['pi', 'pi']}
           value={setup}
           onChange={() => {}}
         />
@@ -167,8 +167,8 @@ describe('BotAgentLaunchPicker default permission wording', () => {
         <BotAgentLaunchPicker
           hostId={PAIRED_HOST_ID}
           model={makeSettledModel(PAIRED_HOST_ID)}
-          choices={['claude', 'codex']}
-          value={{ agent: 'codex' }}
+          choices={['pi', 'pi']}
+          value={{ agent: 'pi' }}
           onChange={() => {}}
         />
       </TooltipProvider>
@@ -192,8 +192,8 @@ describe('BotAgentLaunchPicker default permission wording', () => {
         <BotAgentLaunchPicker
           hostId={LOCAL_EXECUTION_HOST_ID}
           model={makeSettledModel(LOCAL_EXECUTION_HOST_ID)}
-          choices={['claude', 'codex']}
-          value={{ agent: 'claude' }}
+          choices={['pi', 'pi']}
+          value={{ agent: 'pi' }}
           onChange={() => {}}
         />
       </TooltipProvider>
@@ -217,8 +217,8 @@ describe('BotAgentLaunchPicker default permission wording', () => {
         <BotAgentLaunchPicker
           hostId={PAIRED_HOST_ID}
           model={makeSettledModel(PAIRED_HOST_ID)}
-          choices={['claude', 'codex']}
-          value={{ agent: 'claude' }}
+          choices={['pi', 'pi']}
+          value={{ agent: 'pi' }}
           onChange={() => {}}
         />
       </TooltipProvider>
@@ -245,8 +245,8 @@ describe('BotAgentLaunchPicker default permission wording', () => {
         <BotAgentLaunchPicker
           hostId={LOCAL_EXECUTION_HOST_ID}
           model={makeSettledModel(LOCAL_EXECUTION_HOST_ID)}
-          choices={['claude', 'codex']}
-          value={{ agent: 'claude', permissionMode: 'full-access' }}
+          choices={['pi', 'pi']}
+          value={{ agent: 'pi', permissionMode: 'full-access' }}
           onChange={onChange}
         />
       </TooltipProvider>
@@ -264,7 +264,7 @@ describe('BotAgentLaunchPicker default permission wording', () => {
     expect(defaultRadio.getAttribute('aria-checked')).toBe('false')
     expect(defaultRadio.getAttribute('aria-description')).toBe('From Settings → Agents')
     fireEvent.click(defaultRadio)
-    expect(onChange).toHaveBeenCalledWith({ agent: 'claude' }, true)
+    expect(onChange).toHaveBeenCalledWith({ agent: 'pi' }, true)
   })
 
   it('shows disabled Full access for no-approval agents like Pi instead of Same as all agents', async () => {
@@ -273,7 +273,7 @@ describe('BotAgentLaunchPicker default permission wording', () => {
         <BotAgentLaunchPicker
           hostId={LOCAL_EXECUTION_HOST_ID}
           model={makeSettledModel(LOCAL_EXECUTION_HOST_ID)}
-          choices={['claude', 'codex', 'pi']}
+          choices={['pi', 'pi', 'pi']}
           value={{ agent: 'pi' }}
           onChange={() => {}}
         />
@@ -316,8 +316,8 @@ describe('BotAgentLaunchPicker default permission wording', () => {
         <BotAgentLaunchPicker
           hostId={PAIRED_HOST_ID}
           model={makeSettledModel(PAIRED_HOST_ID)}
-          choices={['claude']}
-          value={{ agent: 'claude' }}
+          choices={['pi']}
+          value={{ agent: 'pi' }}
           onChange={() => {}}
         />
       </TooltipProvider>

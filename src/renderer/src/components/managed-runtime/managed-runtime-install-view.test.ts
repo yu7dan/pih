@@ -10,7 +10,7 @@ const t = (_key: string, fallback: string, values?: Record<string, unknown>) =>
 
 function managedView(state: Partial<ManagedRuntimeInstallState>) {
   const full: ManagedRuntimeInstallState = {
-    agent: 'opencode',
+    agent: 'pi',
     program: 'server',
     revision: 1,
     available: true,
@@ -26,7 +26,7 @@ function managedView(state: Partial<ManagedRuntimeInstallState>) {
 
 function external(installedVersion: string | null): ManagedRuntimeInstallState {
   return {
-    agent: 'opencode',
+    agent: 'pi',
     revision: 1,
     available: true,
     version: '1.5.0',

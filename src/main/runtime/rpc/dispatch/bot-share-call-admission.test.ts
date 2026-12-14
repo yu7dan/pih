@@ -169,7 +169,7 @@ beforeEach(() => {
     [SHARED, OTHER].map((bot) => ({
       id: bot.id,
       name: bot.id,
-      agent: 'claude',
+      agent: 'pi',
       paused: false,
       specialty: 'SECRET specialty',
       linked: ['Slack workspace T-SECRET']
@@ -194,7 +194,7 @@ beforeEach(() => {
       },
       // Every chat on the host, as the owner's own stream carries them.
       subscribeStatus: ({ emit }: { emit: (event: unknown) => void }) => {
-        const summary = (sessionId: string) => ({ sessionId, agent: 'claude' })
+        const summary = (sessionId: string) => ({ sessionId, agent: 'pi' })
         emit({
           type: 'snapshot',
           sessions: SESSIONS.map(({ id }) => summary(id)),
@@ -539,12 +539,12 @@ describe('the share guard', () => {
   })
 
   it('reads and sets the model only on a chat of the shared agent, never the host’s catalog without one', async () => {
-    expect(errorCode(await call('agentSession.modelCatalog', { agent: 'claude' }))).toBe(
+    expect(errorCode(await call('agentSession.modelCatalog', { agent: 'pi' }))).toBe(
       'not_found'
     )
     for (const refused of [ids.alicesOtherBotChat]) {
       expect(
-        errorCode(await call('agentSession.modelCatalog', { agent: 'claude', sessionId: refused }))
+        errorCode(await call('agentSession.modelCatalog', { agent: 'pi', sessionId: refused }))
       ).toBe('not_found')
       expect(errorCode(await call('agentSession.options', { sessionId: refused }))).toBe(
         'not_found'
@@ -733,7 +733,7 @@ describe('the share guard', () => {
         {
           id: SHARED.id,
           name: 'Reviewer',
-          agent: 'codex',
+          agent: 'pi',
           paused: false,
           specialty: null,
           linked: ['Slack workspace T-SECRET']

@@ -1,9 +1,9 @@
 import { isWslHostOrcadProcess } from '../../../wsl/filesystem/wsl-guest-windows-drive-path'
-import { resolveGuestNativeAgentCommand } from '../../../codex-cli/command'
 import {
   isWindowsOnlyAgentCommand,
+  resolveGuestNativeAgentCommand,
   windowsOnlyCliMessage
-} from '../../../codex-cli/windows-only-agent-cli'
+} from '../../../wsl/filesystem/guest-native-agent-command'
 import type { AgentStartupPlanInputs } from '../../../../shared/agent-launch/startup/agent-startup-plan-inputs'
 import {
   getTuiAgentDetectCommands,

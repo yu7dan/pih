@@ -43,38 +43,21 @@ export function sessionSearchEnumeratedContainers(
 ): Map<string, Set<string>> {
   const containers = new Map<string, Set<string>>()
   // A partial or skipped Devin/Orca-journal listing cannot prove deletion, even when it returned some rows.
-  for (const { agent, orcaJournal, sqliteContainer, files } of discoveries) {
-    if (!sqliteContainer?.fullyEnumerated) {
+  for (const { orcaJournal, sqliteContainer, files } of discoveries) {
+    if (!sqliteContainer?.fullyEnumerated || !orcaJournal) {
       continue
     }
-    if (orcaJournal) {
-      const ids = containers.get(sqliteContainer.path) ?? new Set<string>()
-      for (const file of files) {
-        const journal = splitOrcaJournalSessionPath(file.path)
-        if (journal?.dbPath === sqliteContainer.path) {
-          ids.add(journal.orcaSessionId)
-        }
-      }
-      containers.set(sqliteContainer.path, ids)
-      continue
-    }
-    if (agent !== 'devin') {
-      continue
-    }
-    const ids = new Set<string>()
+    const ids = containers.get(sqliteContainer.path) ?? new Set<string>()
     for (const file of files) {
-      const sqlite = splitOpenCodeSqliteCandidate(file.path, 'devin')
-      if (sqlite?.dbPath === sqliteContainer.path) {
-        ids.add(sqlite.sessionId)
+      const journal = splitOrcaJournalSessionPath(file.path)
+      if (journal?.dbPath === sqliteContainer.path) {
+        ids.add(journal.orcaSessionId)
       }
     }
     containers.set(sqliteContainer.path, ids)
   }
   for (const candidate of candidates) {
-    if (
-      (candidate.agent === 'devin' && splitOpenCodeSqliteCandidate(candidate.file.path, 'devin')) ||
-      splitOrcaJournalSessionPath(candidate.file.path)
-    ) {
+    if (splitOrcaJournalSessionPath(candidate.file.path)) {
       continue
     }
     const synthetic = splitSyntheticSessionSource(candidate.file.path)

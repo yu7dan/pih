@@ -114,7 +114,7 @@ export async function scanRuntimeAiVaultSessions(
           ...result.issues,
           {
             executionHostId,
-            agent: 'codex',
+            agent: 'pi',
             kind: 'scope',
             path: environmentId,
             ...aiVaultScanIssueText('scopePathsTruncated', {
@@ -261,7 +261,7 @@ function runtimeScanIssueResult(args: {
     issues: [
       {
         executionHostId: args.executionHostId,
-        agent: 'codex',
+        agent: 'pi',
         kind: 'host',
         path: args.environmentId,
         message: args.message

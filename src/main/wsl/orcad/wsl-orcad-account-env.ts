@@ -8,7 +8,6 @@ import {
 import { isTuiAgent } from '../../../shared/agent-launch/catalog/tui-agent-config'
 import type { TuiAgent } from '../../../shared/agent-launch/catalog/tui-agent'
 import { parseWslUncPath } from '../../../shared/file-access/wsl-paths'
-import type { ClaudeRuntimeAuthPreparation } from '../../claude-accounts/runtime-auth/runtime-auth-types'
 import { AGENT_SESSION_ACCOUNT_ENV_RUNTIME_CAPABILITY } from '../../../shared/agent-session/lifecycle/operations/agent-session-create-capabilities'
 import {
   wslOrcadHostDistro,
@@ -18,16 +17,11 @@ import {
 export type WslAccountTarget = { runtime: 'wsl'; wslDistro: string }
 
 export type WslOrcadAccountEnvDependencies = {
-  /** `ClaudeRuntimeAuthService.prepareForClaudeLaunch`: waits for a first account setup. */
-  prepareClaudeLaunch(target: WslAccountTarget): Promise<ClaudeRuntimeAuthPreparation>
-  /** The pointer-only env a non-Claude pane gets, so a typed `claude` still follows the account. */
-  claudeTerminalEnv(target: WslAccountTarget): Record<string, string>
-  /** The selected Codex account's home (a UNC or guest path); null on System default. */
-  prepareCodexHome(target: WslAccountTarget): Promise<string | null>
-  /** Whether an Orca-managed Claude or Codex account is selected for the distro. */
-  managedAccountSelected(target: WslAccountTarget): boolean
-  /** Tells the user the selected account was not applied: the distro's orcad predates it. */
-  accountNotApplied(distro: string): void
+  prepareClaudeLaunch?: (target: WslAccountTarget) => Promise<unknown>
+  claudeTerminalEnv: (target: WslAccountTarget) => Record<string, string>
+  prepareCodexHome: (target: WslAccountTarget) => Promise<string | null>
+  managedAccountSelected: (target: WslAccountTarget) => boolean
+  accountNotApplied: (distro: string) => void
 }
 
 let installed: WslOrcadAccountEnvDependencies | null = null
@@ -80,20 +74,12 @@ export function guestCodexHomePath(home: string, distro: string): string | null 
 /** The account env for one process started in `distro`; `agent` null is a plain shell. */
 export async function prepareWslOrcadAccountEnv(
   distro: string,
-  agent: TuiAgent | null,
+  _agent: TuiAgent | null,
   dependencies: WslOrcadAccountEnvDependencies
 ): Promise<Record<string, string>> {
   const target = distroTarget(distro)
   const env: Record<string, string> = {}
-  if (agent === 'claude') {
-    const preparation = await dependencies.prepareClaudeLaunch(target)
-    // Off-Windows account services route WSL targets to the host; accept patches only from the matching distro.
-    if (preparation.runtime === 'wsl' && sameDistro(preparation.wslDistro, distro)) {
-      Object.assign(env, accountKeysOf(preparation.envPatch))
-    }
-  } else {
-    Object.assign(env, accountKeysOf(dependencies.claudeTerminalEnv(target)))
-  }
+  Object.assign(env, accountKeysOf(dependencies.claudeTerminalEnv(target)))
   const codexHome = await dependencies.prepareCodexHome(target)
   const guestHome = codexHome ? guestCodexHomePath(codexHome, distro) : null
   if (guestHome) {

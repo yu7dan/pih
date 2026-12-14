@@ -112,7 +112,7 @@ function makeAgentStatus(paneKey: string, state: AgentStatusEntry['state']): Age
     prompt: '',
     updatedAt: NOW,
     stateStartedAt: NOW,
-    agentType: 'claude',
+    agentType: 'pi',
     paneKey,
     stateHistory: [{ state, prompt: '', startedAt: NOW }]
   }

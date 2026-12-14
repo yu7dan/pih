@@ -141,8 +141,7 @@ export function resetSessionParseCacheForTests(): void {
   coldTier = null
 }
 
-// Pi and OMP can share roots; retain separate parser-specific rows for the same transcript.
-const SHARED_TRANSCRIPT_AGENTS: ReadonlySet<string> = new Set<AiVaultAgent>(['pi', 'omp'])
+const SHARED_TRANSCRIPT_AGENTS: ReadonlySet<string> = new Set<AiVaultAgent>(['pi'])
 
 export function sessionParseCacheKey(agent: AiVaultAgent, path: string): string {
   if (!SHARED_TRANSCRIPT_AGENTS.has(agent)) {

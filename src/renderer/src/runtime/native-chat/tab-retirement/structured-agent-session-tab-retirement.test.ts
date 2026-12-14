@@ -35,7 +35,7 @@ function reopenedChatSnapshot(snapshotVersion: number): RuntimeMobileSessionTabs
         type: 'agent-session',
         id: REOPENED_TAB_ID,
         sessionId: 'S',
-        agent: 'claude',
+        agent: 'pi',
         title: 'Automation run',
         isActive: false
       }

@@ -1,4 +1,3 @@
-import { join, resolve } from 'node:path'
 import { z } from 'zod'
 import { lazyZodSchema } from '../../../../shared/schema/lazy-zod-schema'
 import {
@@ -14,7 +13,6 @@ import {
 } from '../../../../shared/ai-vault/resume/ai-vault-resume-preparation'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../shared/execution-host/execution-host'
 import { ProviderSession } from '../../../../shared/rpc-contract/terminal/agent-session-params'
-import { codexDatedRolloutRelativePath } from '../../../codex/history/resume/codex-session-resume-home'
 import type { PluginHostMethodContext } from './plugin-host-method-bind'
 import { PluginHostCallError } from './plugin-host-call-scope'
 import { pluginHostEffect as effect } from './plugin-host-runtime-call'
@@ -46,15 +44,8 @@ export function preparedResumeTranscript(
   session: Pick<PluginHistorySession, 'filePath' | 'codexHome'>,
   result: AiVaultPrepareSessionResumeResult
 ): string {
-  const prepared = aiVaultSessionAfterResumePreparation(session, result)
-  if (!session.codexHome || !prepared.codexHome || prepared.codexHome === session.codexHome) {
-    return session.filePath
-  }
-  const rollout = codexDatedRolloutRelativePath(
-    join(session.codexHome, 'sessions'),
-    resolve(session.filePath)
-  )
-  return rollout ? join(prepared.codexHome, 'sessions', rollout) : session.filePath
+  aiVaultSessionAfterResumePreparation(session, result)
+  return session.filePath
 }
 
 async function findPastSession(

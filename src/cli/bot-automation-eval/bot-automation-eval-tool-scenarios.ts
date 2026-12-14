@@ -83,7 +83,7 @@ const TWO_LINEAR_WORKSPACES = {
   bots: [
     {
       ...EVAL_BOT,
-      agent: 'claude' as const,
+      agent: 'pi' as const,
       linearWorkspaces: [EVAL_BOT.linear, { workspaceId: 'lin-acme', workspaceName: 'Acme' }]
     }
   ]

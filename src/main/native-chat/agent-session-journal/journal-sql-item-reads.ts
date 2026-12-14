@@ -34,8 +34,10 @@ import {
 } from './journal-sql-continuation-context'
 import { readJournalDomainRestartCut, type JournalRestartCut } from './journal-sql-restart-cut'
 import { agentJournalSubmissionKey } from '../../../shared/agent-session/journal/agent-session-journal-item-key'
-import type { ClaudeJournalSnapshot } from '../../claude/subagents/claude-subagent-journaled-identities'
-import { readJournalDomainClaudeIdentities } from './journal-sql-claude-identities'
+import {
+  readJournalDomainClaudeIdentities,
+  type ClaudeJournalSnapshot
+} from './journal-sql-claude-identities'
 import type {
   JournalSqlLifecycleRead,
   JournalSqlLifecycleReadResult

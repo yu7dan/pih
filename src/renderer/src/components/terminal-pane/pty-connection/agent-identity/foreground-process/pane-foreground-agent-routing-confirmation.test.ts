@@ -22,12 +22,12 @@ describe('Windows ConPTY CSI-u foreground routing confirmation tracker', () => {
   it('confirms and trusts CSI-u routing for an unseeded visible-pty read discovering Claude', async () => {
     let published: PaneForegroundAgentEntry | undefined
     const settled = vi.fn<(outcome: 'agent' | 'shell' | 'inconclusive') => void>()
-    const confirmForegroundProcess = vi.fn(async () => 'claude')
+    const confirmForegroundProcess = vi.fn(async () => 'pi')
 
     const tracker = createPaneForegroundAgentTracker({
       getPtyId: () => 'pty-1',
       isTrackablePtyId: () => true,
-      readForegroundProcess: async () => 'claude',
+      readForegroundProcess: async () => 'pi',
       confirmForegroundProcess,
       publish: (entry) => {
         published = entry
@@ -41,7 +41,7 @@ describe('Windows ConPTY CSI-u foreground routing confirmation tracker', () => {
 
     expect(confirmForegroundProcess).toHaveBeenCalledWith('pty-1')
     expect(published).toEqual({
-      agent: 'claude',
+      agent: 'pi',
       agentEvidence: 'process-read',
       shellForeground: false,
       routingTrusted: true
@@ -62,12 +62,12 @@ describe('Windows ConPTY CSI-u foreground routing confirmation tracker', () => {
     const confirmForegroundProcess = vi
       .fn<() => Promise<string | null>>()
       .mockResolvedValueOnce(null)
-      .mockResolvedValueOnce('claude')
+      .mockResolvedValueOnce('pi')
 
     const tracker = createPaneForegroundAgentTracker({
       getPtyId: () => 'pty-1',
       isTrackablePtyId: () => true,
-      readForegroundProcess: async () => 'claude',
+      readForegroundProcess: async () => 'pi',
       confirmForegroundProcess,
       publish: (entry) => {
         published = entry
@@ -84,7 +84,7 @@ describe('Windows ConPTY CSI-u foreground routing confirmation tracker', () => {
     await vi.advanceTimersByTimeAsync(FOREGROUND_COMMAND_READS.retryDelaysMs[0])
     expect(confirmForegroundProcess).toHaveBeenCalledTimes(2)
     expect(published).toEqual({
-      agent: 'claude',
+      agent: 'pi',
       agentEvidence: 'process-read',
       shellForeground: false,
       routingTrusted: true
@@ -106,7 +106,7 @@ describe('Windows ConPTY CSI-u foreground routing confirmation tracker', () => {
       const tracker = createPaneForegroundAgentTracker({
         getPtyId: () => 'pty-1',
         isTrackablePtyId: () => true,
-        readForegroundProcess: async () => 'claude',
+        readForegroundProcess: async () => 'pi',
         confirmForegroundProcess,
         publish: (entry) => {
           published = entry
@@ -156,12 +156,12 @@ describe('Windows ConPTY CSI-u foreground routing confirmation tracker', () => {
           })
       )
       .mockResolvedValueOnce(null)
-      .mockResolvedValueOnce('claude')
+      .mockResolvedValueOnce('pi')
 
     const tracker = createPaneForegroundAgentTracker({
       getPtyId: () => 'pty-1',
       isTrackablePtyId: () => true,
-      readForegroundProcess: async () => 'claude',
+      readForegroundProcess: async () => 'pi',
       confirmForegroundProcess,
       publish: (entry) => {
         published.push(entry)
@@ -177,14 +177,14 @@ describe('Windows ConPTY CSI-u foreground routing confirmation tracker', () => {
     expect(tracker.onCommandFinished()).toBe(true)
     expect(published).toEqual([])
 
-    resolveConfirm('claude')
+    resolveConfirm('pi')
     await vi.advanceTimersByTimeAsync(FOREGROUND_COMMAND_READS.settleMs)
     expect(published).toEqual([])
 
     // The transient null on the replacement command-finished read retries and confirms live Claude.
     await vi.advanceTimersByTimeAsync(FOREGROUND_COMMAND_READS.retryDelaysMs[0])
     expect(published.at(-1)).toEqual({
-      agent: 'claude',
+      agent: 'pi',
       agentEvidence: 'process-read',
       shellForeground: false,
       routingTrusted: true
@@ -200,7 +200,7 @@ describe('Windows ConPTY CSI-u foreground routing confirmation tracker', () => {
     const tracker = createPaneForegroundAgentTracker({
       getPtyId: () => ptyId,
       isTrackablePtyId: () => true,
-      readForegroundProcess: async () => 'claude',
+      readForegroundProcess: async () => 'pi',
       confirmForegroundProcess: () =>
         new Promise<string | null>((resolve) => {
           resolveConfirm = resolve
@@ -214,7 +214,7 @@ describe('Windows ConPTY CSI-u foreground routing confirmation tracker', () => {
     await vi.advanceTimersByTimeAsync(VISIBLE_PTY_SETTLE_MS)
 
     ptyId = 'pty-2'
-    resolveConfirm('claude')
+    resolveConfirm('pi')
     await vi.advanceTimersByTimeAsync(1)
 
     expect(publish).not.toHaveBeenCalled()
@@ -223,7 +223,7 @@ describe('Windows ConPTY CSI-u foreground routing confirmation tracker', () => {
 
   it('vetoes stale Claude titles when fresh reattach confirmations identify a concrete non-consumer like Vim', async () => {
     let foreground: PaneForegroundAgentEntry | undefined = {
-      agent: 'claude',
+      agent: 'pi',
       agentEvidence: 'process-read',
       shellForeground: false,
       routingTrusted: true
@@ -291,7 +291,7 @@ describe('Windows ConPTY CSI-u foreground routing confirmation tracker', () => {
 
   it('keeps the concrete non-consumer Vim veto when OSC 133;D supersedes a visible reattach check', async () => {
     let foreground: PaneForegroundAgentEntry | undefined = {
-      agent: 'claude',
+      agent: 'pi',
       agentEvidence: 'process-read',
       shellForeground: false,
       routingTrusted: true
@@ -360,7 +360,7 @@ describe('Windows ConPTY CSI-u foreground routing confirmation tracker', () => {
     const commandTracker = createPaneForegroundAgentTracker({
       getPtyId: () => 'pty-1',
       isTrackablePtyId: () => true,
-      readForegroundProcess: async () => 'claude',
+      readForegroundProcess: async () => 'pi',
       confirmForegroundProcess: async () => 'vim.exe',
       publish: (entry) => {
         commandPublished = entry
@@ -392,7 +392,7 @@ describe('Windows ConPTY CSI-u foreground routing confirmation tracker', () => {
     for (let i = 0; i < FOREGROUND_COMMAND_READS.retryDelaysMs.length; i += 1) {
       readForegroundProcess.mockResolvedValueOnce('node.exe')
     }
-    readForegroundProcess.mockResolvedValueOnce('claude')
+    readForegroundProcess.mockResolvedValueOnce('pi')
     const lastRetryTracker = createPaneForegroundAgentTracker({
       getPtyId: () => 'pty-1',
       isTrackablePtyId: () => true,
@@ -429,7 +429,7 @@ describe('Windows ConPTY CSI-u foreground routing confirmation tracker', () => {
     const coldTracker = createPaneForegroundAgentTracker({
       getPtyId: () => 'pty-1',
       isTrackablePtyId: () => true,
-      readForegroundProcess: async () => 'claude',
+      readForegroundProcess: async () => 'pi',
       confirmForegroundProcess: vi
         .fn<() => Promise<string | null>>()
         .mockImplementationOnce(
@@ -449,7 +449,7 @@ describe('Windows ConPTY CSI-u foreground routing confirmation tracker', () => {
     coldTracker.onVisiblePtyBound(false)
     await vi.advanceTimersByTimeAsync(VISIBLE_PTY_SETTLE_MS)
     expect(coldTracker.onCommandFinished()).toBe(true)
-    resolveConfirm('claude')
+    resolveConfirm('pi')
     await vi.advanceTimersByTimeAsync(FOREGROUND_COMMAND_READS.settleMs)
 
     expect(confirmedShell).not.toHaveBeenCalled()

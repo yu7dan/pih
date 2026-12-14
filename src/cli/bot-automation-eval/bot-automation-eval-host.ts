@@ -18,7 +18,7 @@ import type { StandInWorker } from '../bot-orchestration-eval/bot-orchestration-
 import type { EvalGithub } from './bot-automation-eval-gh'
 import type { BotLookState } from '../../main/bots/bot-look-around-state'
 
-export type EvalAgent = 'claude' | 'codex'
+export type EvalAgent = 'pi'
 
 export type EvalHostState = {
   bots: (Pick<
@@ -243,55 +243,18 @@ export function childEnv(standIn: string, home: string): Record<string, string> 
 // Pinned for a comparable run; absent, the agent CLI's own default (which the report names).
 const MODEL = process.env.ORCA_BOT_EVAL_MODEL
 
-export function agentArgs(agent: EvalAgent, preamble: string, message: string, home: string) {
-  return agent === 'claude'
-    ? [
-        ...(MODEL ? ['--model', MODEL] : []),
-        '-p',
-        message,
-        '--append-system-prompt',
-        preamble,
-        '--output-format',
-        'json',
-        '--permission-mode',
-        'bypassPermissions',
-        // Same reason as the tool shims: the owner's skills and servers reach real services.
-        '--disallowedTools',
-        'Skill',
-        '--strict-mcp-config'
-      ]
-    : [
-        'exec',
-        ...(MODEL ? ['-m', MODEL] : []),
-        '--skip-git-repo-check',
-        '--dangerously-bypass-approvals-and-sandbox',
-        '-C',
-        home,
-        '-c',
-        `developer_instructions=${JSON.stringify(preamble)}`,
-        // Same reason as the tool shims; plugins include ones that drive the screen.
-        '-c',
-        'mcp_servers={}',
-        '-c',
-        'features.plugins=false',
-        '--output-last-message',
-        join(evalFolder(home), 'reply.txt'),
-        message
-      ]
+export function agentArgs(_agent: EvalAgent, preamble: string, message: string, _home: string) {
+  return [
+    ...(MODEL ? ['--model', MODEL] : []),
+    '-p',
+    message,
+    '--append-system-prompt',
+    preamble
+  ]
 }
 
-async function readReply(agent: EvalAgent, home: string, stdout: string): Promise<string> {
-  if (agent === 'codex') {
-    return readFile(join(evalFolder(home), 'reply.txt'), 'utf8').catch(() => '')
-  }
-  try {
-    const parsed: unknown = JSON.parse(stdout)
-    return parsed && typeof parsed === 'object' && 'result' in parsed
-      ? String(parsed.result)
-      : stdout
-  } catch {
-    return stdout
-  }
+async function readReply(_agent: EvalAgent, _home: string, stdout: string): Promise<string> {
+  return stdout
 }
 
 export async function runBotTurn(input: {

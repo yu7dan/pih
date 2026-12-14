@@ -51,7 +51,7 @@ function pendingChat(repoId: string, hostId?: ExecutionHostId): PendingWorktreeC
     loaderVisible: true,
     request: {
       agentLaunchRoute: 'structured-native-chat',
-      agent: 'codex',
+      agent: 'pi',
       repoId,
       name: 'Chat',
       setupDecision: 'skip',

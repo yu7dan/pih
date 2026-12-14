@@ -27,7 +27,7 @@ export const marketing: Bot = {
   hostId: 'local',
   folder: 'marketing',
   folderWorkspaceId: 'fw-marketing',
-  agent: 'claude',
+  agent: 'pi',
   avatar: null,
   paused: false,
   notifications: { needsPermission: true, taskComplete: true, couldNotFinish: true },

@@ -19,7 +19,7 @@ const SESSION = 'session-1'
 function handOff(source: Partial<AgentSessionContinuationSource>, withNextMessage = false): string {
   return buildAgentSessionContinuationPrompt(
     {
-      sourceAgent: 'claude',
+      sourceAgent: 'pi',
       sourceKind: 'chat',
       capturedText: 'user: fix the login redirect\nassistant: patched auth.ts',
       sourceWorkingDirectory: '/repo',
@@ -99,10 +99,10 @@ function historyHandOff(title: string): string {
   return buildAgentSessionContinuationPrompt(
     prepareAiVaultSessionContinuation({
       session: {
-        agent: 'claude',
+        agent: 'pi',
         title,
         cwd: '/repo',
-        filePath: '/home/u/.claude/projects/repo/s.jsonl',
+        filePath: '/home/u/.pi/agent/sessions/repo/s.jsonl',
         lastUserPrompt: 'fix the login redirect',
         previewMessages: [{ role: 'user', text: 'fix the login redirect' }]
       },
@@ -237,7 +237,7 @@ describe('automatic naming of a hand-off chat', () => {
         sourceControlAi: {
           enabled: true,
           actions: { conversationName: { commandInputTemplate: 'Name: {firstPrompt}' } },
-          agentId: 'claude',
+          agentId: 'pi',
           selectedModelByAgent: {},
           selectedThinkingByModel: {},
           customAgentCommand: '',
@@ -274,7 +274,7 @@ describe('automatic naming of a hand-off chat', () => {
           selectedModelByAgent: {},
           selectedThinkingByModel: {},
           modelOverridesByOperation: {
-            conversationName: { selectedModelByAgent: { claude: 'haiku' } }
+            conversationName: { selectedModelByAgent: { pi: 'haiku' } }
           },
           customAgentCommand: '',
           instructionsByOperation: {}

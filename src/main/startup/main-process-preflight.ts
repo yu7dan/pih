@@ -204,16 +204,6 @@ function initializeMainProcessPreflight(options: MainProcessPreflightOptions): b
   initDataPath()
   void warnIfLayoutOwnerFlagMoved(getCanonicalUserDataPath())
   startEventLoopDelayProbe('main', getCanonicalUserDataPath(), process.env, readMainPowerContext)
-  if (process.platform === 'win32') {
-    void Promise.all([
-      import('../antigravity/hook-service'),
-      import('../daemon/executable-host/windows/daemon-host-relocation')
-    ]).then(([{ antigravityHookService }, { getRelocatedDaemonHost }]) => {
-      antigravityHookService.setWindowsRuntimePathProvider(
-        async () => (await getRelocatedDaemonHost())?.execPath ?? process.execPath
-      )
-    })
-  }
 
   // Electron fixes the Keychain service name before ready; dev userData is already pinned so renaming cannot shift it.
   if (state.devInstanceIdentity && shouldApplyPreReadyAppName(state.devInstanceIdentity)) {

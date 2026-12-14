@@ -64,7 +64,7 @@ export function NewBotFixtureStage({
 export const LONG_FIXTURE_COMPUTER = 'build-runner-02.example.test'
 
 export const seedNewBotFixture =
-  (computer?: string, agents: TuiAgent[] = ['claude', 'codex']) =>
+  (computer?: string, agents: TuiAgent[] = ['pi', 'pi']) =>
   (): void => {
     stubBots([])
     setLocalRuntimeCapabilitiesForTests(

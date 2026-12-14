@@ -32,7 +32,7 @@ const transport: NativeChatStructuredComposerTransport = {
   send: vi.fn(() => true),
   dispatchCommand: (text) =>
     dispatchStructuredAgentSessionComposerCommand(text, {
-      agent: 'claude',
+      agent: 'pi',
       snapshot: [],
       invokeAction: async () => true,
       setOption: async () => true
@@ -69,7 +69,7 @@ function EditedCard({ edit, save }: { edit: NativeChatQueuedEditSession; save: (
         <li>
           <NativeChatQueuedMessageComposer
             editor={editor}
-            attachTo={{ terminalTabId: 'tab-1', agent: 'claude', transport }}
+            attachTo={{ terminalTabId: 'tab-1', agent: 'pi', transport }}
           />
         </li>
       </ul>

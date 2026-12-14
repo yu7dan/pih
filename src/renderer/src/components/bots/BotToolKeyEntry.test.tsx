@@ -28,7 +28,7 @@ vi.mock('@/lib/bot-hosts', () => ({
     if (method === 'bots.tools.problems') {
       return await new Promise(() => {})
     }
-    return { agent: 'claude', own: listedToolsByBot[bot.id] ?? [], inherited: [] }
+    return { agent: 'pi', own: listedToolsByBot[bot.id] ?? [], inherited: [] }
   }
 }))
 vi.mock('@/lib/bot-catalog', () => ({ useBots: () => [], readHostBots: () => [] }))

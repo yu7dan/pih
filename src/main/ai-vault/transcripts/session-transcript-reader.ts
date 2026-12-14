@@ -13,8 +13,6 @@ import {
   noteTranscriptSourceFailure
 } from '../parsing/session-scanner-jsonl-reader'
 import { isZstdTranscriptPath } from '../../native-chat/transcript-streaming/transcript-zstd-decompression'
-import { isAntigravityChunkTranscriptPath } from '../scanners/antigravity/session-scanner-antigravity-paths'
-import { readResumableAntigravityChunkTranscript } from '../scanners/antigravity/antigravity-chunk-resumable-reader'
 import {
   fileVersionStamp,
   type ResumableSessionParseState,
@@ -69,13 +67,9 @@ export async function readResumableTranscript(
   }
 ): Promise<ResumableTranscriptRead> {
   const { file } = args.candidate
-  if (args.candidate.agent === 'antigravity' && isAntigravityChunkTranscriptPath(file.path)) {
-    return readResumableAntigravityChunkTranscript(args)
-  }
   const resume = args.resume
-  // Codex .jsonl.zst archives never grow; DSH v4 .jsonl.zstd appends standalone Zstandard frames at byte boundaries.
   const archived = isZstdTranscriptPath(file.path)
-  const compressedFrameResume = archived && args.candidate.agent === 'dsh'
+  const compressedFrameResume = false
   const canResume =
     resume !== null &&
     typeof file.sizeBytes === 'number' &&

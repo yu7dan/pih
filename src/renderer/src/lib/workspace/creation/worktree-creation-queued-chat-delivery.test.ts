@@ -92,15 +92,15 @@ describe('messages queued while a worktree is created', () => {
   })
 
   it('join the turn only for agents that take mid-turn input on every session', () => {
-    expect(agentJoinsTurn('claude')).toBe(true)
-    expect(agentJoinsTurn('codex')).toBe(true)
+    expect(agentJoinsTurn('pi')).toBe(true)
+    expect(agentJoinsTurn('pi')).toBe(true)
     // These settle steering per session; without it a mid-turn send cancels the opening prompt.
     expect(agentJoinsTurn('gemini')).toBe(false)
     expect(agentJoinsTurn('omp')).toBe(false)
     expect(agentJoinsTurn(null)).toBe(false)
     // A host that lists them without injection is believed.
-    expect(agentJoinsTurn('claude', { capabilities: { steering: 'queue' } })).toBe(false)
-    expect(agentJoinsTurn('codex', { capabilities: { steering: 'inject' } })).toBe(true)
+    expect(agentJoinsTurn('pi', { capabilities: { steering: 'queue' } })).toBe(false)
+    expect(agentJoinsTurn('pi', { capabilities: { steering: 'inject' } })).toBe(true)
     expect(agentJoinsTurn('gemini', { capabilities: { steering: 'inject' } })).toBe(false)
   })
 

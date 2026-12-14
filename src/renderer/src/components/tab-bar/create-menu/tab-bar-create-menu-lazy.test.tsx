@@ -69,9 +69,9 @@ function seedWorkspace(initialTitle = 'Initial terminal') {
     groupsByWorktree: { [worktree.id]: [group] },
     tabsByWorktree: { [worktree.id]: [terminalTab] },
     unifiedTabsByWorktree: { [worktree.id]: [unifiedTab] },
-    detectedAgentIds: ['claude', 'codex'],
+    detectedAgentIds: ['pi', 'pi'],
     isDetectingAgents: false,
-    ensureDetectedAgents: async () => ['claude', 'codex']
+    ensureDetectedAgents: async () => ['pi', 'pi']
   })
   return { worktree, groupId, terminalId, tabId, terminalTab }
 }
@@ -363,7 +363,7 @@ describe('TabBar lazy create-menu and hidden tab-bar isolation', () => {
       id: chatTabId,
       entityId: 'session-1',
       contentType: 'agent-session',
-      agentSessionAgent: 'claude',
+      agentSessionAgent: 'pi',
       worktreeId: worktree.id,
       groupId,
       label: 'Claude',

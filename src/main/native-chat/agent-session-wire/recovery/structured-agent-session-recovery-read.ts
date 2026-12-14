@@ -2,7 +2,6 @@ import {
   structuredSessionRecoveryOptions,
   type RecoveryContextCache
 } from '../../../runtime/agent-session/lifecycle/structured-session-recovery-options'
-import { withoutInheritedClaudeConfigDir } from '../../../claude/structured/launch/claude-config-dir-pin'
 import type { StructuredAgentSessionHostDeps } from '../host/structured-agent-session-host-types'
 import type { AgentSessionJournalReads } from '../../agent-session-journal/journal-reads'
 
@@ -61,9 +60,7 @@ export async function readStructuredSessionRecovery(
     const { record, key } = identity
     const overlay = await deps.resolveLaunchEnv?.(record.provider)
     const launchEnv = {
-      ...(record.provider === 'claude'
-        ? withoutInheritedClaudeConfigDir(process.env)
-        : process.env),
+      ...process.env,
       ...overlay
     }
     const [options, canSwitchAntigravityAccount] = await Promise.all([

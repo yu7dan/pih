@@ -215,7 +215,7 @@ function railSetup({ body, activity }: { body: 'workspaces' | 'agents'; activity
                   updatedAt: now,
                   stateStartedAt: now,
                   stateHistory: [],
-                  agentType: 'claude'
+                  agentType: 'pi'
                 }
               ]
             ]

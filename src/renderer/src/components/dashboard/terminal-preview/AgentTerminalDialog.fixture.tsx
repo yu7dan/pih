@@ -5,7 +5,7 @@ import { AgentTerminalDialog } from './AgentTerminalDialog'
 const textOnlyCard: DashboardCard = {
   paneKey: 'pane-1',
   ptyId: null,
-  agentType: 'codex',
+  agentType: 'pi',
   bucket: 'working',
   dotState: 'working',
   task: 'Review the dialog width',

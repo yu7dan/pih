@@ -15,7 +15,7 @@ function makeDispatchPrompt(taskId: string, body: string): string {
 describe('resolvePaneHeaderTitle', () => {
   it('never lets a sibling pane inherit the focused pane or tab session title', () => {
     const focusedSessionTitle: AiVaultSessionTitle = {
-      agent: 'claude',
+      agent: 'pi',
       sessionId: 'sess-focused',
       title: 'Fix git fetch maintenance lock',
       kind: 'named'
@@ -25,14 +25,14 @@ describe('resolvePaneHeaderTitle', () => {
       oscTitle: '\u280b Fix git fetch maintenance lock',
       sessionTitle: focusedSessionTitle,
       agentStatus: {
-        agentType: 'claude',
+        agentType: 'pi',
         prompt: 'fix the fetch maintenance lock strand',
         providerSession: { id: 'sess-focused' }
       }
     })
     expect(focusedPane).toEqual({
       title: 'Fix git fetch maintenance lock',
-      subLabel: 'Claude',
+      subLabel: 'Pi',
       source: 'conversation'
     })
 
@@ -234,7 +234,7 @@ describe('resolvePaneHeaderTitle', () => {
 
   it('follows the 8-tier priority order, rejects bare shell titles, and avoids repeating subLabel', () => {
     const dispatchStatus = {
-      agentType: 'claude' as const,
+      agentType: 'pi' as const,
       prompt: makeDispatchPrompt('task_1', 'Build resolver'),
       orchestration: {
         taskId: 'task_1',
@@ -244,7 +244,7 @@ describe('resolvePaneHeaderTitle', () => {
       providerSession: { id: 'sess-1' }
     }
     const matchingSession: AiVaultSessionTitle = {
-      agent: 'claude',
+      agent: 'pi',
       sessionId: 'sess-1',
       title: 'Saved session name',
       kind: 'named'
@@ -261,7 +261,7 @@ describe('resolvePaneHeaderTitle', () => {
       })
     ).toEqual({
       title: 'My custom pane',
-      subLabel: 'Claude',
+      subLabel: 'Pi',
       source: 'rename'
     })
 
@@ -275,7 +275,7 @@ describe('resolvePaneHeaderTitle', () => {
       })
     ).toEqual({
       title: 'P1 title resolver',
-      subLabel: 'Claude',
+      subLabel: 'Pi',
       source: 'orchestration'
     })
 
@@ -283,15 +283,15 @@ describe('resolvePaneHeaderTitle', () => {
     expect(
       resolvePaneHeaderTitle({
         structuredChatName: 'Refactor layout owner',
-        agentType: 'claude',
+        agentType: 'pi',
         agentStatus: {
-          agentType: 'claude',
+          agentType: 'pi',
           prompt: 'please refactor layout owner'
         }
       })
     ).toEqual({
       title: 'Refactor layout owner',
-      subLabel: 'Claude',
+      subLabel: 'Pi',
       source: 'conversation'
     })
 
@@ -300,23 +300,23 @@ describe('resolvePaneHeaderTitle', () => {
       resolvePaneHeaderTitle({
         autoGenerateTitle: true,
         agentStatus: {
-          agentType: 'codex',
+          agentType: 'pi',
           prompt: 'please fix the fetch lock bug. also add tests'
         }
       })
     ).toEqual({
       title: 'Fix the fetch lock bug',
-      subLabel: 'Codex',
+      subLabel: 'Pi',
       source: 'prompt'
     })
 
     // 5. Agent name when no prompt or conversation exists; subLabel omitted to avoid repeat.
     expect(
       resolvePaneHeaderTitle({
-        agentType: 'codex'
+        agentType: 'pi'
       })
     ).toEqual({
-      title: 'Codex',
+      title: 'Pi',
       subLabel: '',
       source: 'agent'
     })

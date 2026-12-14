@@ -132,8 +132,8 @@ function cards() {
 }
 let agentStatusByPaneKey: AcceptedAgentStatuses = acceptedAgentStatuses(Object.entries({}))
 for (const [id, agentType, state] of [
-  ['sender', 'codex', 'done'],
-  ['progress', 'claude', 'working']
+  ['sender', 'pi', 'done'],
+  ['progress', 'pi', 'working']
 ] as const) {
   const paneKey = `${id}:11111111-1111-4111-8111-111111111111`
   agentStatusByPaneKey = agentStatusByPaneKey.replace([
@@ -205,8 +205,8 @@ export const fromAnotherComputer = defineFixture({
   render: () => (
     <div className="space-y-4 bg-chat-pane p-4">
       {[
-        { name: 'Release helper', bot: true as const, botAvatar: 'mascot:A1', agent: 'claude' },
-        { name: 'Release check', agent: 'codex' }
+        { name: 'Release helper', bot: true as const, botAvatar: 'mascot:A1', agent: 'pi' },
+        { name: 'Release check', agent: 'pi' }
       ].map((sender) => {
         const from: AgentMessageSource = {
           kind: 'agent',
@@ -258,7 +258,7 @@ function sessionWorker(
     taskId: 't',
     runId: 'r',
     title: 'Parser worker',
-    agent: 'claude',
+    agent: 'pi',
     state,
     liveness: state === 'working' ? 'live' : 'exited',
     host: 'local',
@@ -320,7 +320,7 @@ const reviewStarted = projectStructuredAgentStartItem({
     worker: {
       party: { address: 'term_worker', terminalHandle: 'term_worker', orcaSessionId: null },
       name: 'Review worker',
-      agent: 'codex'
+      agent: 'pi'
     }
   }
 })!
@@ -331,7 +331,7 @@ const reviewFailed = {
   timestamp: 1_800_000_060_000
 }
 const reviewWorkers = [
-  { ...sessionWorker('review-dispatch', 'failed', 'term_worker'), agent: 'codex' }
+  { ...sessionWorker('review-dispatch', 'failed', 'term_worker'), agent: 'pi' }
 ]
 
 function reviewRows(merge: boolean) {

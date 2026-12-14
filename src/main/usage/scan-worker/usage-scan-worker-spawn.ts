@@ -5,25 +5,11 @@ import {
   currentWorkerEntryLayout,
   resolveWorkerThreadEntryPath
 } from '../../worker-threads/worker-thread-entry-path'
-import type { ClaudeUsageDailyAggregate, ClaudeUsageSession } from '../../claude-usage/types'
-import type { CodexUsageDailyAggregate, CodexUsageSession } from '../../codex-usage/types'
-import type { OpenCodeUsageDailyAggregate, OpenCodeUsageSession } from '../../opencode-usage/types'
-import type { MuseUsageDailyAggregate, MuseUsageSession } from '../../muse-usage/types'
-import type { UsageScanWorktreeRef } from '../provider-lifecycle/usage-provider-contract'
 import type {
   UsageCacheSplitRequest,
-  UsageCacheSplitResult,
-  UsageSourceCacheRef
+  UsageCacheSplitResult
 } from '../cache/usage-source-cache-file'
-import {
-  scanClaudeUsageOnWorker,
-  scanCodexUsageOnWorker,
-  scanMuseUsageOnWorker,
-  scanOpenCodeUsageOnWorker,
-  UsageScanWorkerClient
-} from './usage-scan-worker-client'
-
-// Keep built-entry layout and the shared singleton outside provider stores and the transport client.
+import { UsageScanWorkerClient } from './usage-scan-worker-client'
 
 export const USAGE_SCAN_WORKER_ENTRY_FILENAME = 'usage-scan-worker-entry.js'
 
@@ -32,7 +18,6 @@ function defaultWorkerFactory(): Worker {
     currentWorkerEntryLayout(__dirname),
     USAGE_SCAN_WORKER_ENTRY_FILENAME
   )
-  // Reject missing entries synchronously; never await a worker that cannot become ready.
   if (!existsSync(workerPath)) {
     throw new Error(`Usage scan worker entry not found: ${workerPath}`)
   }
@@ -46,59 +31,6 @@ function getSharedClient(): UsageScanWorkerClient {
   return sharedClient
 }
 
-export function scanClaudeUsageFilesViaWorker(
-  worktrees: UsageScanWorktreeRef[],
-  sourceCache: UsageSourceCacheRef,
-  profileDirs: string[]
-): Promise<{
-  sessions: ClaudeUsageSession[]
-  dailyAggregates: ClaudeUsageDailyAggregate[]
-}> {
-  return scanClaudeUsageOnWorker(
-    (body) =>
-      getSharedClient().scan(body.providerId === 'claude' ? { ...body, profileDirs } : body),
-    worktrees,
-    sourceCache
-  )
-}
-
-export function scanCodexUsageFilesViaWorker(
-  worktrees: UsageScanWorktreeRef[],
-  sourceCache: UsageSourceCacheRef
-): Promise<{
-  sessions: CodexUsageSession[]
-  dailyAggregates: CodexUsageDailyAggregate[]
-}> {
-  return scanCodexUsageOnWorker((body) => getSharedClient().scan(body), worktrees, sourceCache)
-}
-
-export function scanOpenCodeUsageDatabasesViaWorker(
-  worktrees: UsageScanWorktreeRef[],
-  sourceCache: UsageSourceCacheRef,
-  accountDataDirs: string[]
-): Promise<{
-  sessions: OpenCodeUsageSession[]
-  dailyAggregates: OpenCodeUsageDailyAggregate[]
-}> {
-  return scanOpenCodeUsageOnWorker(
-    (body) =>
-      getSharedClient().scan(body.providerId === 'opencode' ? { ...body, accountDataDirs } : body),
-    worktrees,
-    sourceCache
-  )
-}
-
-export function scanMuseUsageFilesViaWorker(
-  worktrees: UsageScanWorktreeRef[],
-  sourceCache: UsageSourceCacheRef
-): Promise<{
-  sessions: MuseUsageSession[]
-  dailyAggregates: MuseUsageDailyAggregate[]
-}> {
-  return scanMuseUsageOnWorker((body) => getSharedClient().scan(body), worktrees, sourceCache)
-}
-
-/** Split source records on the worker; return only report JSON and whether migration occurred. */
 export function splitUsageCacheFileViaWorker(
   request: UsageCacheSplitRequest
 ): Promise<UsageCacheSplitResult> {

@@ -120,7 +120,7 @@ export const BOT_REMOTE_OFFER_METHODS = [
             },
             { ...params, fromTemplate }
           )
-          return { create: template.params, origin: template.origin, install: template.finish }
+          return { create: template.params, origin: template.origin, install: template.finish } as never
         },
         sendKickoff(context)
       )

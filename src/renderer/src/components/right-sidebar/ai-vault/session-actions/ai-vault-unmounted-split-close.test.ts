@@ -69,7 +69,7 @@ function makeSession(overrides: Partial<AiVaultSession> = {}): AiVaultSession {
   return {
     id: 'row-1',
     executionHostId: LOCAL_EXECUTION_HOST_ID,
-    agent: 'codex',
+    agent: 'pi',
     sessionId: '0199a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a51',
     title: 'Test session',
     cwd: '/repo',
@@ -177,7 +177,7 @@ type HarnessState = {
   pendingReconnectPtyIdByTabId: Record<string, string>
   pendingPtyShutdownIds: Record<string, boolean>
   suppressedPtyExitIds: Record<string, boolean>
-  pendingPaneAccountRestarts: Record<string, 'codex' | 'claude'>
+  pendingPaneAccountRestarts: Record<string, 'pi' | 'pi'>
   codexRestartNoticeByPtyId: Record<
     string,
     { previousAccountLabel: string; nextAccountLabel: string; dismissed: boolean }
@@ -269,7 +269,7 @@ function makeMatchedStatus(worktreeId: string, tabId: string, leafId: string, se
       paneKey,
       worktreeId,
       tabId,
-      agentType: 'codex',
+      agentType: 'pi',
       providerSession: { key: 'session_id', id: sessionId }
     }
   ] as const
@@ -386,7 +386,7 @@ describe('closeUnmountedTerminalSplitPane invariants', () => {
           ptyIdsByLeafId: { [LEAF_C]: sharedPtyId }
         }
       },
-      pendingPaneAccountRestarts: { [sharedPtyId]: 'codex' },
+      pendingPaneAccountRestarts: { [sharedPtyId]: 'pi' },
       codexRestartNoticeByPtyId: {
         [sharedPtyId]: {
           previousAccountLabel: 'a@example.com',
@@ -413,7 +413,7 @@ describe('closeUnmountedTerminalSplitPane invariants', () => {
       expect(closingWatchers.get(sharedPtyId)).toHaveBeenCalledTimes(1)
       expect(survivingWatchers.get(sharedPtyId)).not.toHaveBeenCalled()
       expect(after.ptyIdsByTabId['tab-split']).toEqual(['pty-keep'])
-      expect(after.pendingPaneAccountRestarts[sharedPtyId]).toBe('codex')
+      expect(after.pendingPaneAccountRestarts[sharedPtyId]).toBe('pi')
       expect(after.codexRestartNoticeByPtyId[sharedPtyId]).toBeDefined()
     } finally {
       retireTerminalNoticeLifetime(lifetime)
@@ -442,7 +442,7 @@ describe('closeUnmountedTerminalSplitPane invariants', () => {
       terminalLayoutsByTabId: {
         'tab-remote-split': makeSplitLayout(LEAF_A, scopedPtyId, LEAF_B, legacyAliasPtyId)
       },
-      pendingPaneAccountRestarts: { [scopedPtyId]: 'codex', [legacyAliasPtyId]: 'codex' },
+      pendingPaneAccountRestarts: { [scopedPtyId]: 'pi', [legacyAliasPtyId]: 'pi' },
       codexRestartNoticeByPtyId: {
         [scopedPtyId]: SAMPLE_RESTART_NOTICE,
         [legacyAliasPtyId]: SAMPLE_RESTART_NOTICE
@@ -465,7 +465,7 @@ describe('closeUnmountedTerminalSplitPane invariants', () => {
       expect(after.codexRestartNoticeByPtyId[legacyAliasPtyId]).toBeUndefined()
       expect(scopedLifetime.retired).toBe(false)
       expect(getTerminalNoticeLifetime(scopedPtyId)).toBe(scopedLifetime)
-      expect(after.pendingPaneAccountRestarts[scopedPtyId]).toBe('codex')
+      expect(after.pendingPaneAccountRestarts[scopedPtyId]).toBe('pi')
       expect(after.codexRestartNoticeByPtyId[scopedPtyId]).toBeDefined()
       expect(after.ptyIdsByTabId['tab-remote-split']).toEqual([scopedPtyId])
       expect(after.terminalLayoutsByTabId['tab-remote-split']).toMatchObject({
@@ -520,7 +520,7 @@ describe('closeUnmountedTerminalSplitPane invariants', () => {
         'tab-split': makeSplitLayout(LEAF_A, ptyKeep, LEAF_B, rawAliasPtyId),
         'tab-other': makeLeafLayout(LEAF_C, scopedPtyId)
       },
-      pendingPaneAccountRestarts: { [rawAliasPtyId]: 'codex', [scopedPtyId]: 'codex' },
+      pendingPaneAccountRestarts: { [rawAliasPtyId]: 'pi', [scopedPtyId]: 'pi' },
       codexRestartNoticeByPtyId: {
         [rawAliasPtyId]: SAMPLE_RESTART_NOTICE,
         [scopedPtyId]: SAMPLE_RESTART_NOTICE
@@ -543,7 +543,7 @@ describe('closeUnmountedTerminalSplitPane invariants', () => {
       expect(after.codexRestartNoticeByPtyId[rawAliasPtyId]).toBeUndefined()
       expect(scopedLifetime.retired).toBe(false)
       expect(getTerminalNoticeLifetime(scopedPtyId)).toBe(scopedLifetime)
-      expect(after.pendingPaneAccountRestarts[scopedPtyId]).toBe('codex')
+      expect(after.pendingPaneAccountRestarts[scopedPtyId]).toBe('pi')
       expect(after.codexRestartNoticeByPtyId[scopedPtyId]).toBeDefined()
       expect(after.ptyIdsByTabId['tab-split']).toEqual([ptyKeep])
       expect(after.ptyIdsByTabId['tab-other']).toEqual([scopedPtyId])
@@ -725,7 +725,7 @@ describe('closeUnmountedTerminalSplitPane invariants', () => {
         'tab-1': makeSplitLayout(LEAF_A, 'pty-keep-1', LEAF_B, sharedPtyId),
         'tab-2': makeSplitLayout(LEAF_C, 'pty-keep-2', LEAF_D, sharedPtyId)
       },
-      pendingPaneAccountRestarts: { [sharedPtyId]: 'codex' }
+      pendingPaneAccountRestarts: { [sharedPtyId]: 'pi' }
     })
 
     try {

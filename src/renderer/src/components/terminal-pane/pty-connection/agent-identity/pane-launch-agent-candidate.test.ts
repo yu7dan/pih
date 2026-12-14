@@ -7,13 +7,13 @@ import {
 it('prefers the pane own agent over the tab agent when deciding OSC color replies', () => {
   const cases: [string, PaneLaunchAgentPaneSlice['startup'], string | undefined, boolean][] = [
     ['antigravity', undefined, undefined, false],
-    ['codex', undefined, undefined, true],
-    ['codex', { launchAgent: 'antigravity' }, undefined, false],
-    ['antigravity', { launchAgent: 'codex' }, undefined, true],
-    ['codex', undefined, 'antigravity', false],
-    ['antigravity', undefined, 'codex', true],
-    ['codex', { launchAgent: 'other', command: 'C:\\Tools\\agy.exe' }, undefined, false],
-    ['antigravity', { initialAgentStatus: { agent: 'codex' } }, undefined, true]
+    ['pi', undefined, undefined, true],
+    ['pi', { launchAgent: 'antigravity' }, undefined, false],
+    ['antigravity', { launchAgent: 'pi' }, undefined, true],
+    ['pi', undefined, 'antigravity', false],
+    ['antigravity', undefined, 'pi', true],
+    ['pi', { launchAgent: 'other', command: 'C:\\Tools\\agy.exe' }, undefined, false],
+    ['antigravity', { initialAgentStatus: { agent: 'pi' } }, undefined, true]
   ]
   for (const [tabAgent, startup, registered, expected] of cases) {
     expect(

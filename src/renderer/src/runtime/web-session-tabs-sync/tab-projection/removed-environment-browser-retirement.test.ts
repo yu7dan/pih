@@ -223,7 +223,7 @@ describe('removed-environment browser retirement', () => {
               type: 'agent-session',
               id: 'agent-session:home-1',
               sessionId: 'home-1',
-              agent: 'claude',
+              agent: 'pi',
               title: 'Home',
               isActive: true
             }

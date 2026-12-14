@@ -1,12 +1,21 @@
-import { CLAUDE_STRUCTURED_AGENT } from '../../../../claude/structured/claude-structured-agent-definition'
-import { CODEX_STRUCTURED_AGENT } from '../../../../codex/structured/launch/codex-structured-agent-definition'
+import { PI_RPC_AGENT } from '../../../../pi/rpc-agent-definition'
 import type { StructuredAgentSessionAdapter } from '../structured-agent-session-adapter'
 import { StructuredAgentSessionAdapterRouter } from '../structured-agent-session-adapter-router'
 import type { StructuredAgentDefinition } from '../structured-agent-definition'
 import { StructuredAgentRegistry } from '../structured-agent-registry'
 
-// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the registry reads only the optional methods a declaration needs; this double has none, so its agents declare none.
+// oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: test double has no methods; registry only reads optional methods.
 const NO_METHODS = {} as StructuredAgentSessionAdapter
+
+const TEST_CLAUDE_AGENT: StructuredAgentDefinition = {
+  ...PI_RPC_AGENT,
+  agent: 'claude'
+}
+
+const TEST_CODEX_AGENT: StructuredAgentDefinition = {
+  ...PI_RPC_AGENT,
+  agent: 'codex'
+}
 
 function declaringNothing(definition: StructuredAgentDefinition): StructuredAgentDefinition {
   return {
@@ -40,11 +49,11 @@ export function structuredAgentsDeclaringNothing(
 }
 
 export const NO_STRUCTURED_AGENTS = structuredAgentsDeclaringNothing([
-  CLAUDE_STRUCTURED_AGENT,
-  CODEX_STRUCTURED_AGENT
+  PI_RPC_AGENT,
+  TEST_CLAUDE_AGENT,
+  TEST_CODEX_AGENT
 ])
 
-/** Declare only each double’s implemented capabilities. */
 export function claudeAndCodexAgents(
   adapters:
     | { claude: StructuredAgentSessionAdapter; codex: StructuredAgentSessionAdapter }
@@ -52,12 +61,12 @@ export function claudeAndCodexAgents(
 ): StructuredAgentRegistry {
   const { claude, codex } = 'claude' in adapters ? adapters : { claude: adapters, codex: adapters }
   return new StructuredAgentRegistry([
-    { definition: implementedBy(CLAUDE_STRUCTURED_AGENT, claude), adapter: claude },
-    { definition: implementedBy(CODEX_STRUCTURED_AGENT, codex), adapter: codex }
+    { definition: implementedBy(PI_RPC_AGENT, claude), adapter: claude },
+    { definition: implementedBy(TEST_CLAUDE_AGENT, claude), adapter: claude },
+    { definition: implementedBy(TEST_CODEX_AGENT, codex), adapter: codex }
   ])
 }
 
-/** Keep real declarations for tests that add adapter methods per case. */
 export function claudeAndCodexDeclared(): StructuredAgentRegistry {
   const unused = (): never => {
     throw new Error('a registry never calls its adapters')

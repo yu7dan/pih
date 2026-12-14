@@ -38,7 +38,7 @@ const paneKey = 'tab-1:11111111-1111-4111-8111-111111111111'
 const approvalTitle = 'Claude Code - action required'
 const doneSnapshot = (): AgentCompletionStatusSnapshot => ({
   state: 'done',
-  agentType: 'claude',
+  agentType: 'pi',
   prompt: 'fix the parser',
   interrupted: true,
   stateStartedAt: NOW - 1_000
@@ -64,7 +64,7 @@ it('sends an approval title without a hook row as the title agent needing input'
   })
 
   expect(delivered).toHaveLength(1)
-  expect(delivered[0]).toMatchObject({ agentState: 'blocked', agentType: 'claude' })
+  expect(delivered[0]).toMatchObject({ agentState: 'blocked', agentType: 'pi' })
 })
 
 it('keeps a plain title over a done hook row as done', () => {

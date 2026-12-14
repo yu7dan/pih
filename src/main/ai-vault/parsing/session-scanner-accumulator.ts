@@ -138,7 +138,7 @@ export function finalizeSession(
     branch: accumulator.branch,
     model: accumulator.model,
     filePath: accumulator.filePath,
-    codexHome: accumulator.agent === 'codex' ? (options.codexHome ?? null) : null,
+    codexHome: null,
     createdAt: accumulator.createdAt,
     updatedAt: accumulator.updatedAt,
     modifiedAt: accumulator.modifiedAt,

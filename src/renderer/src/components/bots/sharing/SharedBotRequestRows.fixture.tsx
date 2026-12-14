@@ -73,7 +73,7 @@ const AGENT: Bot = {
   hostId: 'local',
   folder: 'windows',
   folderWorkspaceId: 'fw-windows',
-  agent: 'claude',
+  agent: 'pi',
   avatar: null,
   paused: false,
   notifications: { needsPermission: true, taskComplete: true, couldNotFinish: true },

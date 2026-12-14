@@ -32,7 +32,7 @@ it.each([
 it('lists a Cursor ACP session only as its owning chat, previewed from the last turn', () => {
   const owned = '6f1c2a54-0d4e-4c55-9a7e-2b8f0c1d3e4a'
   installOwnership({
-    handle: { transport: 'acp', agent: 'cursor', nativeId: owned },
+    handle: { transport: 'acp', agent: 'pi', nativeId: owned },
     providerSessionId: owned,
     lastTurn: {
       state: 'settled',
@@ -44,7 +44,7 @@ it('lists a Cursor ACP session only as its owning chat, previewed from the last 
   const acpRow = (sessionId: string) =>
     historySession({
       id: `local:cursor:${sessionId}`,
-      agent: 'cursor',
+      agent: 'pi',
       sessionId,
       filePath: `/home/ada/.cursor/acp-sessions/${sessionId}/store.db`,
       messageCount: 0,

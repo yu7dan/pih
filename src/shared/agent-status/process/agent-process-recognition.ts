@@ -17,8 +17,6 @@ import {
   type InterpreterEntrypoint,
   tokenizeCommandLine
 } from './agent-command-line-entrypoint'
-import { isFreshOmpLaunchCommand } from '../../agent-launch/startup/omp-fresh-launch'
-import { unwrapCodexStartupImageCommand } from '../../agent-launch/startup/codex-startup-image-command'
 
 export type RecognizedAgentProcess = { agent: TerminalAgent; processName: string }
 
@@ -45,12 +43,8 @@ function normalizeProcessName(
 const FOREGROUND_AGENT_WRAPPER_PROCESS_NAMES = new Set(['node', 'python', 'python3'])
 const PYTHON_SCRIPT_ENTRYPOINT_DIRECTORIES = ['/bin/', '/scripts/', '/site-packages/']
 
-const PROCESS_TO_AGENT = new Map<string, TerminalAgent>([
-  ['dsb', 'dsb'],
-  ['deepseek-build', 'dsb'],
-  ['deepseek-build-agent', 'dsb']
-])
-const AGENT_TYPE_IDS = new Set<string>(['dsb'])
+const PROCESS_TO_AGENT = new Map<string, TerminalAgent>()
+const AGENT_TYPE_IDS = new Set<string>()
 
 for (const [agent, config] of Object.entries(TUI_AGENT_CONFIG)) {
   if (!isTuiAgent(agent)) {
@@ -63,43 +57,14 @@ for (const [agent, config] of Object.entries(TUI_AGENT_CONFIG)) {
     getFirstCommandToken(config.launchCmd)
   ]) {
     const normalized = normalizeProcessName(candidate)
-    if (normalized) {
-      // claude-agent-teams wraps real claude; wrapper config must not overwrite its canonical foreground ownership.
-      if (!PROCESS_TO_AGENT.has(normalized)) {
-        PROCESS_TO_AGENT.set(normalized, agent)
-      }
+    if (normalized && !PROCESS_TO_AGENT.has(normalized)) {
+      PROCESS_TO_AGENT.set(normalized, agent)
     }
   }
 }
 
 function agentForNormalizedProcess(normalized: string): TerminalAgent | undefined {
-  const exact = PROCESS_TO_AGENT.get(normalized)
-  if (exact) {
-    return exact
-  }
-  // node-pty may report Codex's packaged platform binary rather than its launch command.
-  if (normalized.startsWith('codex-')) {
-    return PROCESS_TO_AGENT.get('codex')
-  }
-  // Qoder's launcher resolves to a versioned native binary.
-  if (/^(?:qoderclicn|qodercn)-\d/.test(normalized)) {
-    return PROCESS_TO_AGENT.get('qoderclicn')
-  }
-  if (/^qodercli-\d/.test(normalized)) {
-    return PROCESS_TO_AGENT.get('qodercli')
-  }
-  if (normalized.startsWith('grok-')) {
-    return PROCESS_TO_AGENT.get('grok')
-  }
-  // Jcode's Linux release wraps `jcode` around jcode-linux-<arch>.bin; raw release binaries keep the platform name.
-  if (/^jcode-(?:linux|macos|freebsd|windows)-(?:x86_64|aarch64)(?:\.bin)?$/.test(normalized)) {
-    return PROCESS_TO_AGENT.get('jcode')
-  }
-  // Muse execs a versioned muse-bin binary; this prefix also covers truncated comm without matching unrelated muse-* tools.
-  if (normalized.startsWith('muse-bin-')) {
-    return PROCESS_TO_AGENT.get('muse')
-  }
-  return undefined
+  return PROCESS_TO_AGENT.get(normalized)
 }
 
 function recognizedAgentForProcess(normalized: string): RecognizedAgentProcess | null {
@@ -158,19 +123,6 @@ function recognizePythonEntrypoint({
   return recognizeAgentProcess(token) ?? recognizePythonScriptEntrypoint(token)
 }
 
-// Hermes' installed launcher execs `python -I -c '<bootstrap>'` (hermes_cli/_launchers.py), so argv names no hermes entrypoint.
-function isHermesInlineBootstrap(
-  tokens: readonly string[],
-  firstNormalized: string,
-  sourceIndex: number
-): boolean {
-  return (
-    PYTHON_PROCESS_RE.test(firstNormalized) &&
-    /\bimport hermes_bootstrap\b/.test(tokens.slice(sourceIndex).join(' '))
-  )
-}
-
-// Muse's versioned binary needs a scoped prefix match; generic suffix matching would misclassify names such as ante-obsidian.
 export function isExpectedAgentProcess(
   processName: string | null | undefined,
   expectedProcess: string
@@ -182,25 +134,12 @@ export function isExpectedAgentProcess(
   }
   return (
     normalizedProcess === normalizedExpected ||
-    normalizedProcess.startsWith(`${normalizedExpected}.`) ||
-    (['qoderclicn', 'qodercn'].includes(normalizedExpected) &&
-      /^(?:qoderclicn|qodercn)(?:-\d.*)?$/.test(normalizedProcess)) ||
-    (['qoder', 'qodercli'].includes(normalizedExpected) &&
-      /^(?:qoder|qodercli(?:-\d.*)?)$/.test(normalizedProcess)) ||
-    (normalizedExpected === 'muse' && normalizedProcess.startsWith('muse-bin-')) ||
-    (normalizedExpected === 'jcode' && agentForNormalizedProcess(normalizedProcess) === 'jcode')
+    normalizedProcess.startsWith(`${normalizedExpected}.`)
   )
 }
 
-/** Agents whose process names (orca, acli, cn, vibe) also belong to ordinary tools. */
-export const GENERIC_PROCESS_NAME_AGENTS: ReadonlySet<TerminalAgent> = new Set([
-  'claude-agent-teams',
-  'rovo',
-  'continue',
-  'mistral-vibe'
-])
+export const GENERIC_PROCESS_NAME_AGENTS: ReadonlySet<TerminalAgent> = new Set()
 
-/** Before writing to `agent`: its expectedProcess, or a name it is recognized by (dsh-TUI 0.19 runs as `dsh-tui`, not `dsh`); generic names such as Agent Teams' `orca` launcher prove nothing. */
 export function isAgentForegroundProcess(
   processName: string | null | undefined,
   agent: TuiAgent
@@ -220,58 +159,31 @@ export function recognizeAgentProcess(
 
 export function recognizeAgentProcessFromCommandLine(
   commandLine: string | null | undefined,
-  // TUI status/shadows exclude headless one-shots; non-interactivity guards include them because they cannot answer prompts.
   options?: { includeHeadlessOneShot?: boolean }
 ): RecognizedAgentProcess | null {
   if (!commandLine) {
     return null
   }
-  if (isFreshOmpLaunchCommand(commandLine)) {
-    return recognizedAgentForProcess('omp')
-  }
   const keep = options?.includeHeadlessOneShot === true
-  const tokens = tokenizeCommandLine(unwrapCodexStartupImageCommand(commandLine))
+  const tokens = tokenizeCommandLine(commandLine)
   const firstNormalized = normalizeProcessName(tokens[0])
-  let direct = recognizedAgentForProcess(firstNormalized)
-  // Qoder's public dispatcher routes these commands to the IDE rather than the agent CLI.
-  if (firstNormalized === 'qoder' && tokens[1] && !tokens[1].startsWith('-')) {
-    return null
-  }
-  // Why: the generic Orca CLI is not an agent; only this subcommand launches its TUI mode.
-  if (direct?.agent === 'claude-agent-teams' && tokens[1]?.toLowerCase() !== 'claude-teams') {
-    direct = null
-  }
+  const direct = recognizedAgentForProcess(firstNormalized)
   const directRecognition = keep ? direct : filterHeadlessOneShotAgentCommand(direct, tokens)
   if (directRecognition) {
     return directRecognition
   }
   const entrypoint = scanInterpreterArgv(tokens, firstNormalized)
-  if (!entrypoint) {
+  if (!entrypoint || 'inlineSourceIndex' in entrypoint) {
     return null
-  }
-  if ('inlineSourceIndex' in entrypoint) {
-    return isHermesInlineBootstrap(tokens, firstNormalized, entrypoint.inlineSourceIndex)
-      ? recognizedAgentForProcess('hermes')
-      : null
   }
   const viaEntrypoint = PYTHON_PROCESS_RE.test(firstNormalized)
     ? recognizePythonEntrypoint(entrypoint)
     : (recognizeAgentProcess(entrypoint.token) ?? recognizeNodeScriptEntrypoint(entrypoint.token))
-  const entrypointArg = tokens[entrypoint.index + 1]
-  // Node ZCode re-runs its entrypoint as `__zcode-plugin-host <server.js>` to serve plugin MCP; those children are not the TUI.
-  if (viaEntrypoint?.agent === 'zcode' && entrypointArg === '__zcode-plugin-host') {
-    return null
-  }
-  if (
-    viaEntrypoint?.agent === 'claude-agent-teams' &&
-    entrypointArg?.toLowerCase() !== 'claude-teams'
-  ) {
-    return null
-  }
   return keep
     ? viaEntrypoint
     : filterHeadlessOneShotAgentCommand(viaEntrypoint, tokens.slice(entrypoint.index))
 }
+
 export function isAgentForegroundWrapperProcess(processName: string | null | undefined): boolean {
   const normalized = normalizeProcessName(processName)
   return (
@@ -279,7 +191,6 @@ export function isAgentForegroundWrapperProcess(processName: string | null | und
   )
 }
 
-/** True when `processName` is the Node interpreter of an npm-installed agent (npm Codex's `node codex.js` wrapper). */
 export function isNodeInterpreterOfAgent(
   processName: string | null | undefined,
   agent: TerminalAgent

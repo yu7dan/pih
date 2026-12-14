@@ -169,7 +169,7 @@ export function botRequestMail(input: {
   body: string
 }): StandInMessage {
   const value: BotRequestRecord = {
-    ...record(input.state, { ...EVAL_BOT, agent: 'claude' }, input.purpose),
+    ...record(input.state, { ...EVAL_BOT, agent: 'pi' }, input.purpose),
     fromBotId: input.from.id,
     fromBotName: input.from.name
   }

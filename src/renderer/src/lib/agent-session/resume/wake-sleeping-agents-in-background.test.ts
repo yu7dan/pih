@@ -84,7 +84,7 @@ function hibernatedRecord(
     paneKey,
     tabId,
     worktreeId: WORKTREE,
-    agent: 'claude',
+    agent: 'pi',
     providerSession: { key: 'session_id', id: `session-${index}` },
     prompt: '',
     state: 'done',

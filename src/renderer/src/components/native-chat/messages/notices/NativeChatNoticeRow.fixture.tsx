@@ -53,7 +53,7 @@ export const codexFailures = defineFixture({
               surface: 'row'
             }),
             providerFrame: {
-              provider: 'codex',
+              provider: 'pi',
               kind: 'notification:error',
               payload: {
                 head: '{"message":"Provider diagnostic"}',
@@ -76,7 +76,7 @@ function guardianReview(text: string): NativeChatTextBlock {
     text,
     tone: 'warning',
     providerFrame: {
-      provider: 'codex',
+      provider: 'pi',
       kind: 'notification:guardianWarning',
       payload: { head, byteLength: head.length, digest: 'synthetic', truncated: false }
     }
@@ -214,7 +214,7 @@ export const accountNotMoved = defineFixture({
 export const permissionNextMessage = defineFixture({
   width: 600,
   render: () => {
-    const notice = { mode: 'full-access' as const, agent: 'claude' }
+    const notice = { mode: 'full-access' as const, agent: 'pi' }
     const head = JSON.stringify(notice)
     const block: NativeChatTextBlock = {
       type: 'text',
@@ -313,7 +313,7 @@ export const codexModelRerouted = defineFixture({
       tone: 'notice',
       presentation: AGENT_SESSION_TURN_NOTICE_PRESENTATION,
       providerFrame: {
-        provider: 'codex',
+        provider: 'pi',
         kind: CODEX_MODEL_REROUTE_FRAME_KIND,
         payload: { head, byteLength: head.length, digest: 'synthetic', truncated: false }
       }

@@ -8,7 +8,7 @@ const triage: Bot = {
   hostId: 'local',
   folder: 'triage',
   folderWorkspaceId: 'fw-triage',
-  agent: 'claude',
+  agent: 'pi',
   avatar: null,
   paused: false,
   notifications: { needsPermission: true, taskComplete: true, couldNotFinish: true },

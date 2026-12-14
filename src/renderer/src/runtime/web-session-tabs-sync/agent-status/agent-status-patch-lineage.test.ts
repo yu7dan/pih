@@ -23,7 +23,7 @@ function hostWorkerRow(overrides: Partial<AgentStatusEntry> = {}): AgentStatusEn
   return {
     state: 'working',
     prompt: 'host prompt',
-    agentType: 'claude',
+    agentType: 'pi',
     paneKey: `${HOST_TAB_ID}:${LEAF_ID}`,
     worktreeId: WT,
     terminalHandle: 'term_worker',
@@ -68,7 +68,7 @@ describe('buildMirroredAgentStatusPatch worker lineage', () => {
     const clientRow: AgentStatusEntry = {
       state: 'working',
       prompt: 'client prompt',
-      agentType: 'claude',
+      agentType: 'pi',
       paneKey: PANE_KEY,
       worktreeId: WT,
       connectionId: ENV,

@@ -10,11 +10,9 @@ import { startupCwdFallbackOutcome } from '../host-env/spawn-startup-target'
 import { commitPtySpawn } from '../spawn/spawn-commit-assembly'
 import type { PtySpawnPaneBinding } from '../spawn/spawn-commit-binding'
 import { spawnCommitBindingOrigin } from '../../../persistence/loading-store/terminal-bindings/pty-binding-span'
-import { commitPtyWithOpenCodePromptIntent } from '../../../opencode/startup-prompts/opencode-startup-prompt-owner'
 
 export async function commitRuntimePtySpawn(ctx: RuntimePtySpawnState) {
-  return commitPtyWithOpenCodePromptIntent(ctx, () => {
-    const args = ctx.args
+  const args = ctx.args
     const startupCwdFallback = startupCwdFallbackOutcome(ctx.startupCwdFallback, ctx.result)
     // Fallback may follow an access error; only proven absence authorizes changing the saved folder.
     const correctStartupCwd = startupCwdFallback ? ctx.correctStartupCwd : undefined
@@ -53,12 +51,11 @@ export async function commitRuntimePtySpawn(ctx: RuntimePtySpawnState) {
       codexLaunchEnv: ctx.env,
       initiallyHidden: args.initiallyHidden === true,
       hiddenDelivery: 'runtime-owned',
-      response: {
-        ...provenSpawnResponse(ctx.result, ctx.provedSnapshotSeq),
-        savedStartupCwd: correctStartupCwd ?? ctx.requestedCwd,
-        ...(startupCwdFallback ? { startupCwdFallback } : {})
-      }
-    })
+    response: {
+      ...provenSpawnResponse(ctx.result, ctx.provedSnapshotSeq),
+      savedStartupCwd: correctStartupCwd ?? ctx.requestedCwd,
+      ...(startupCwdFallback ? { startupCwdFallback } : {})
+    }
   })
 }
 

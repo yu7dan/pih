@@ -330,7 +330,7 @@ it("launches a teammate's terminal agents in the Home in their own workspace, ne
     for (const method of ['agent.launch', 'agent.launchReplay']) {
       expect(
         await r.send('mate-desk', method, {
-          agent: 'codex',
+          agent: 'pi',
           target: { kind: 'existing', worktree: `id:${r.home}` },
           surface: 'terminal',
           operationId: `${Date.now()}-${randomUUID().replaceAll('-', '')}`
@@ -340,7 +340,7 @@ it("launches a teammate's terminal agents in the Home in their own workspace, ne
     }
     expect(
       await r.send('mate-desk', 'terminal.createAgentSession', {
-        agent: 'codex',
+        agent: 'pi',
         worktree: `id:${r.home}`,
         clientOperationId: `${Date.now()}-${randomUUID().replaceAll('-', '')}`
       })
@@ -476,7 +476,7 @@ it("starts a worker from a teammate's terminal in the Home in their own workspac
         from: asker.terminal,
         spec: 'Check the build',
         worktree: 'current',
-        agent: 'codex'
+        agent: 'pi'
       },
       undefined,
       ORCHESTRATION_CONTRACT_VERSION
@@ -505,7 +505,7 @@ it("keeps a teammate's chat worker in the Home, resting in their own workspace, 
     void r.send(
       'owner-desk',
       'orchestration.workerStart',
-      { from: asker.terminal, spec: 'Check the build', worktree: 'current', agent: 'codex' },
+      { from: asker.terminal, spec: 'Check the build', worktree: 'current', agent: 'pi' },
       undefined,
       ORCHESTRATION_CONTRACT_VERSION
     )
@@ -609,7 +609,7 @@ it("launches a teammate's chat agent in the Home in their own workspace, never t
     const before = await probe.ownerState()
     const hostChats = await r.hostChats()
     const launched = await r.send('mate-desk', 'agent.launch', {
-      agent: 'codex',
+      agent: 'pi',
       target: { kind: 'existing', worktree: `id:${r.home}` },
       surface: 'chat',
       operationId: `${Date.now()}-${randomUUID().replaceAll('-', '')}`
@@ -641,7 +641,7 @@ it("starts a terminal worker from a teammate's chat in the Home in their own wor
     await createExistingWorktreeWorkerTerminal({
       runtime: r.runtime,
       worktreeId: r.home,
-      agent: 'codex',
+      agent: 'pi',
       taskId: 'task-1',
       effects: [],
       person: r.runtime.chatTabPersonOf(C)

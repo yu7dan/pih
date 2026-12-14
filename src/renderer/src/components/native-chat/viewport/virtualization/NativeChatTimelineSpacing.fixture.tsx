@@ -30,7 +30,7 @@ const workerUpdate = (id: string, name: string): NativeChatMessage =>
         {
           party: { address: `term_${id}`, terminalHandle: `term_${id}`, orcaSessionId: null },
           name,
-          agent: 'claude',
+          agent: 'pi',
           relation: 'worker'
         }
       ],

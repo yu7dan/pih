@@ -123,7 +123,7 @@ function readFilters(
     ...(since ? { since } : {}),
     ...(sort ? { sort } : {})
   }
-  return Object.keys(filters).length > 0 ? filters : undefined
+  return Object.keys(filters).length > 0 ? (filters as never) : undefined
 }
 
 export function parseSearchCommand(flags: Map<string, string | boolean>): SearchCommand {

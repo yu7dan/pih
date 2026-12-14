@@ -18,7 +18,7 @@ import {
 } from './bot-orchestration-eval-scenarios'
 import { agentVersion, wilson } from './bot-orchestration-eval-report'
 
-const agent: EvalAgent = process.env.ORCA_BOT_EVAL_AGENT === 'codex' ? 'codex' : 'claude'
+const agent: EvalAgent = process.env.ORCA_BOT_EVAL_AGENT === 'pi' ? 'pi' : 'pi'
 const runs = Number(process.env.ORCA_BOT_EVAL_RUNS ?? 2)
 const concurrency = Number(process.env.ORCA_BOT_EVAL_CONCURRENCY ?? 6)
 const only = process.env.ORCA_BOT_EVAL_ONLY?.split(',').filter(Boolean)

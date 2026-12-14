@@ -59,7 +59,7 @@ const MARKETING_CHATS: BotChatTreeChat[] = [
     lastActiveAt: now - 3 * hour,
     preview: 'You’re right, I linked a related cleanup request in…'
   }),
-  fixtureChat('claude', 'Claude Chat', { lastActiveAt: now - 3 * hour }),
+  fixtureChat('pi', 'Claude Chat', { lastActiveAt: now - 3 * hour }),
   ...Array.from({ length: 20 }, (_, n) =>
     fixtureChat(`old-${n}`, `Older chat ${n + 1}`, { lastActiveAt: now - (n + 1) * 24 * hour })
   )

@@ -15,7 +15,7 @@ const link = (fields: Partial<ExternalConversationLink>): ExternalConversationLi
   source: 'slack',
   externalId: 'T1:C9:1792.9:U5',
   sessionId: 's',
-  agent: 'claude',
+  agent: 'pi',
   paneKey: 'chat:s',
   bot: { kind: 'bot', botId: 'atlas' },
   place: '#eng',

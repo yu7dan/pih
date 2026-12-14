@@ -10,12 +10,7 @@ import type {
   AiVaultPrepareSessionResumeResult
 } from '../../../shared/ai-vault/resume/ai-vault-resume-preparation'
 import type { ClaudeStatusLineRateLimits } from '../../../shared/agent-usage/rate-limits/claude-statusline-rate-limits'
-import { resolveTuiAgentLaunchEnv } from '../../../shared/agent-launch/choices/tui-agent-launch-defaults'
-import { createProviderAccountServices } from '../../providers/accounts/provider-account-services'
-import { createCodexRuntimeHomeLaunchPreparation } from '../../codex/configuration/homes/codex-runtime-home-launch-preparation'
-import { createCodexSessionResumeLaunchPreparation } from '../../codex/history/resume/codex-session-resume-launch-preparation'
-import { prepareCodexAiVaultSessionResume } from '../../codex/history/resume/codex-ai-vault-session-resume'
-import { resolveHostCodexSessionSourceHome } from '../../codex/history/rollouts/codex-session-source-home'
+import { RateLimitService } from '../../rate-limits/service/rate-limit-service'
 import { resolveHostAgentBaseEnvironment } from '../../runtime/agent-session/environment/structured-agent-shell-environment'
 import { isWslHostOrcadProcess } from '../../wsl/filesystem/wsl-guest-windows-drive-path'
 import type { BackendServiceCleanup } from '../../backend/service-composition'
@@ -23,9 +18,8 @@ import type { BackendServiceCleanup } from '../../backend/service-composition'
 type StructuredLaunchInput = { launchEnv: NodeJS.ProcessEnv }
 
 type OrcadAccountServices = {
-  prepareCodexHome: ReturnType<typeof createCodexRuntimeHomeLaunchPreparation>
+  prepareCodexHome: GetSelectedCodexHomePath
   prepareClaudeAuth: PrepareClaudeAuth
-  /** Pin auto-resume to the account home that recorded the session. */
   prepareCodexSessionResume: PrepareCodexSessionResume
   runtimeDeps: {
     prepareCodexStructuredLaunch: (input: StructuredLaunchInput) => Promise<string | null>
@@ -44,14 +38,12 @@ type OrcadAccountServices = {
   ) => void
 }
 
-/** WSL accounts remain desktop-owned, including pushed CODEX_HOME and structured launch selection. */
 export function createOrcadAccountServices(args: {
   store: Store
   setClaudeStatusLineListener: (
     listener: ((event: ClaudeStatusLineRateLimits) => void) | null
   ) => void
   registerCleanup: (cleanup: BackendServiceCleanup) => void
-  /** Client-provided account homes override host selection, as for PTYs. */
   clientCodexHomes: {
     selectLaunchHome: GetSelectedCodexHomePath
     readLaunchHome: (launchEnv?: NodeJS.ProcessEnv) => string | null
@@ -61,62 +53,32 @@ export function createOrcadAccountServices(args: {
   if ((args.isWslHost ?? isWslHostOrcadProcess)()) {
     return null
   }
-  const { store, clientCodexHomes } = args
-  const services = createProviderAccountServices(store, {
-    setClaudeStatusLineListener: args.setClaudeStatusLineListener
-  })
+  const { store } = args
+  const rateLimits = new RateLimitService()
   args.registerCleanup(() => {
-    services.rateLimits.stop()
+    rateLimits.stop()
     args.setClaudeStatusLineListener(null)
   })
-  const { codexRuntimeHome } = services
-  const prepareCodexHome = createCodexRuntimeHomeLaunchPreparation({
-    getRuntimeHome: () => codexRuntimeHome,
-    getSettings: () => store.getSettings()
-  })
-  const prepareClaudeAuth: PrepareClaudeAuth = (target) =>
-    services.claudeRuntimeAuth.prepareForClaudeLaunch(target)
-  const resumeLaunch = createCodexSessionResumeLaunchPreparation({
-    getRuntimeHome: () => codexRuntimeHome,
-    getSettings: () => store.getSettings()
-  })
+  const prepareCodexHome: GetSelectedCodexHomePath = async () => null
+  const prepareClaudeAuth: PrepareClaudeAuth = async () => null
   return {
     prepareCodexHome,
     prepareClaudeAuth,
-    // Client-owned sessions live outside the host’s trusted home list.
-    prepareCodexSessionResume: async (resumeArgs) =>
-      clientCodexHomes.readLaunchHome(resumeArgs.launchEnv)
-        ? null
-        : resumeLaunch.prepareCodexSessionResumeForLaunch(resumeArgs),
+    prepareCodexSessionResume: async () => null,
     runtimeDeps: {
-      prepareCodexStructuredLaunch: async ({ launchEnv }) =>
-        (await clientCodexHomes.selectLaunchHome(undefined, launchEnv)) ??
-        prepareCodexHome(undefined, launchEnv),
-      resolveCodexStructuredLaunchHome: ({ launchEnv }) =>
-        clientCodexHomes.readLaunchHome(launchEnv) ??
-        codexRuntimeHome.resolveHostCodexHomePathForLaunchReadOnly(launchEnv),
-      prepareCodexCatalogProbeHome: (homePath) =>
-        codexRuntimeHome.prepareHostCodexHomeForReadOnlyAppServer(
-          homePath,
-          resolveTuiAgentLaunchEnv('codex', store.getSettings())
-        ),
-      prepareAiVaultSessionResume: (resumeArgs) =>
-        prepareCodexAiVaultSessionResume(resumeArgs, {
-          runtimeHome: codexRuntimeHome,
-          systemCodexHomePath: resolveHostCodexSessionSourceHome(store.getSettings()),
-          preparePinnedLaunchHome: (home) => resumeLaunch.prepareCodexPinnedLaunchHome(home)
-        })
+      prepareCodexStructuredLaunch: async () => null,
+      resolveCodexStructuredLaunchHome: () => null,
+      prepareCodexCatalogProbeHome: () => {},
+      prepareAiVaultSessionResume: async () => ({
+        useRealCodexHome: false
+      })
     },
-    listCodexSessionHomes: () => codexRuntimeHome.getHostCodexHomePathsForSessionDiscovery(),
+    listCodexSessionHomes: () => [],
     attachToRuntime: (runtime) => {
       runtime.setAccountServices({
-        claudeAccounts: services.claudeAccounts,
-        codexAccounts: services.codexAccounts,
-        rateLimits: services.rateLimits
+        rateLimits
       })
       runtime.setCommitMessageAgentEnvironmentResolvers({
-        prepareForCodexLaunch: prepareCodexHome,
-        prepareForClaudeLaunch: prepareClaudeAuth,
         resolveBaseEnvironment: () => resolveHostAgentBaseEnvironment(store.getSettings())
       })
     }

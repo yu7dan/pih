@@ -29,7 +29,7 @@ const bot: Bot = {
   hostId: 'local',
   folder: 'pip',
   folderWorkspaceId: 'fw-pip',
-  agent: 'claude',
+  agent: 'pi',
   avatar: null,
   paused: false,
   notifications: { needsPermission: true, taskComplete: true, couldNotFinish: true },
@@ -63,7 +63,7 @@ function update(id: string, sender: string, text: string): NativeChatMessage {
           party: { address: `term_${sender}`, terminalHandle: null, orcaSessionId: null },
           name: sender,
           relation: 'none',
-          agent: 'claude'
+          agent: 'pi'
         }
       ],
       orchestration: null
@@ -199,7 +199,7 @@ function BotHomeQuiet({ height }: { height: number }): React.JSX.Element {
   }
   useEffect(() => stopBurst, [])
   const session: NativeChatLiveSession = {
-    agent: 'claude',
+    agent: 'pi',
     sessionId: SESSION,
     status: 'ready',
     readPhase: 'ready',
@@ -232,7 +232,7 @@ function BotHomeQuiet({ height }: { height: number }): React.JSX.Element {
               paneKey={SESSION}
               draftScopeKey={structuredAgentSessionDraftScopeKey(SESSION)}
               targetPtyId={null}
-              agent="claude"
+              agent="pi"
               structuredTransport={transport}
             />
           </div>

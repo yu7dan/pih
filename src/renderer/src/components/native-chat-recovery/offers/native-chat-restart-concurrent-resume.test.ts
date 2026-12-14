@@ -25,7 +25,7 @@ function cut(sessionId: string): ResumeCandidate {
   return {
     sessionId,
     workspaceId: 'example-workspace',
-    agent: 'claude',
+    agent: 'pi',
     trigger: 'update',
     latestPrompt: 'Resume this work',
     recordedAt: 1

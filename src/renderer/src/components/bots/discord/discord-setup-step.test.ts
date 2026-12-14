@@ -23,7 +23,7 @@ function sampleEntry(overrides: Partial<Bot> = {}): Bot {
       hostId: 'local',
       folder: 'scout',
       folderWorkspaceId: 'ws-1',
-      agent: 'claude',
+      agent: 'pi',
       avatar: null,
       paused: false,
       notifications: { needsPermission: true, taskComplete: false, couldNotFinish: true },

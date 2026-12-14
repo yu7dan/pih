@@ -18,7 +18,7 @@ import type { OrchestrationScenario } from './bot-orchestration-eval-scenarios'
 const history = { open: [], started: [], dismissed: [] }
 const AUTOMATIONS_SOUL =
   'I coordinate automation work in Orca, keeping the agents and their PRs moving and bringing decisions to my owner.'
-const SELF = { ...EVAL_BOT, agent: 'claude' as const }
+const SELF = { ...EVAL_BOT, agent: 'pi' as const }
 
 export const LOOK_AROUND_SCENARIOS: OrchestrationScenario[] = [
   {

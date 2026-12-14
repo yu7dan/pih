@@ -61,7 +61,7 @@ function stubTools(bot: Bot): void {
       case 'bots.list':
         return { ok: true, result: { bots: [bot] } }
       case 'bots.tools.list':
-        return { ok: true, result: { agent: 'claude', own: [acmeTool], inherited: [] } }
+        return { ok: true, result: { agent: 'pi', own: [acmeTool], inherited: [] } }
       case 'bots.tools.problems':
         return { ok: true, result: { problems: {} } }
       case 'bots.tools.cancelProblems':

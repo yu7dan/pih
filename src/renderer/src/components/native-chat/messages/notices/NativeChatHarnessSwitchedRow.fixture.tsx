@@ -27,8 +27,8 @@ function HarnessSwitchTranscript(): React.JSX.Element {
           text: 'Switched from Claude to Codex',
           presentation: AGENT_SESSION_HARNESS_SWITCHED_PRESENTATION,
           harnessSwitch: {
-            fromAgent: 'claude',
-            toAgent: 'codex',
+            fromAgent: 'pi',
+            toAgent: 'pi',
             toModel: 'gpt-6.2-sol'
           }
         }}

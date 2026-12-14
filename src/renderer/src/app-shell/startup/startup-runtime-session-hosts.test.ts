@@ -88,7 +88,7 @@ function makeSplitPartition(args: {
           worktreeId: workspaceKey,
           executionHostId: hostId,
           contentType: 'agent-session',
-          agentSessionAgent: 'claude',
+          agentSessionAgent: 'pi',
           label: 'Home',
           customLabel: null,
           color: null,

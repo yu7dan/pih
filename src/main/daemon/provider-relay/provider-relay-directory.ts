@@ -2,14 +2,14 @@ import { lstat, mkdir, readdir, unlink } from 'node:fs/promises'
 import { join } from 'node:path'
 import { supportsPosixFileModes } from '../endpoint/publication/daemon-private-file-modes'
 import type { spawnManagedProviderProcess } from '../../provider-process/managed-provider-process'
-import type { createClaudeChildTreeReaper } from '../../claude/child-process/claude-agent-sdk-exit-proof'
+import type { createProviderChildTreeReaper } from '../../provider-process/provider-child-tree-reaper'
 
 const RELAY_SPOOL_NAME = /^r-(\d+)-[0-9a-f-]{36}\.ndjson(?:\.line|\.compact)?$/
 
 export type ProviderRelayDirectory = {
   directory: string
   spawn: typeof spawnManagedProviderProcess
-  reaper: typeof createClaudeChildTreeReaper
+  reaper: typeof createProviderChildTreeReaper
 }
 
 /** Spawn code loads on the first chat only, so a daemon that never relays starts as fast as before. */
@@ -34,15 +34,15 @@ export async function prepareProviderRelayDirectory(
   const [
     { spawnManagedProviderProcess },
     { installProviderOwnershipDirectory },
-    { createClaudeChildTreeReaper }
+    { createProviderChildTreeReaper }
   ] = await Promise.all([
     import('../../provider-process/managed-provider-process'),
     import('../../provider-process/provider-ownership-journal'),
-    import('../../claude/child-process/claude-agent-sdk-exit-proof')
+    import('../../provider-process/provider-child-tree-reaper')
   ])
   installProviderOwnershipDirectory(journal)
   await removeDeadOwnersSpools(directory)
-  return { directory, spawn: spawnManagedProviderProcess, reaper: createClaudeChildTreeReaper }
+  return { directory, spawn: spawnManagedProviderProcess, reaper: createProviderChildTreeReaper }
 }
 
 /** A spool only its creating daemon can read; once that daemon is proven gone, nobody can. */

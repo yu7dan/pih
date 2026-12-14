@@ -49,7 +49,7 @@ const TURN = {
   botId: 'bot-0',
   botName: 'Scout',
   avatar: null,
-  agent: 'claude',
+  agent: 'pi',
   sessionId: SESSION
 } as const
 
@@ -62,8 +62,8 @@ function open() {
   const bots = {
     assertEnabled: () => {},
     list: () => [
-      { id: 'bot-0', name: 'Scout', avatar: null, agent: 'claude' },
-      { id: 'bot-1', name: 'Writer', avatar: null, agent: 'claude' }
+      { id: 'bot-0', name: 'Scout', avatar: null, agent: 'pi' },
+      { id: 'bot-1', name: 'Writer', avatar: null, agent: 'pi' }
     ]
   }
   const runtime = { getOrchestrationDb: () => db, bots, notifyBotGroupsChanged: () => {} }

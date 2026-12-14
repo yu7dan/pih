@@ -28,7 +28,7 @@ const SHARED: SharedBotHostView = {
 }
 const SHARED_HOST = toRuntimeExecutionHostId(SHARED.environmentId)
 const GROUP_ID = 'bot-home-group'
-const AGENTS = ['claude', 'codex'] as const
+const AGENTS = ['pi', 'pi'] as const
 const noop = (): void => {}
 
 function makeBot(hostId: ExecutionHostId): Bot {
@@ -38,7 +38,7 @@ function makeBot(hostId: ExecutionHostId): Bot {
     hostId: LOCAL_EXECUTION_HOST_ID,
     folder: 'ivy',
     folderWorkspaceId: 'fw-ivy',
-    agent: 'claude',
+    agent: 'pi',
     avatar: null,
     paused: false,
     notifications: { needsPermission: true, taskComplete: true, couldNotFinish: true },

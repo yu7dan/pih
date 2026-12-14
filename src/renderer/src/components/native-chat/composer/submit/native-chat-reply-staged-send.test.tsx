@@ -116,7 +116,7 @@ function fixture() {
     },
     dispatchCommand: (text) =>
       dispatchStructuredAgentSessionComposerCommand(text, {
-        agent: 'codex',
+        agent: 'pi',
         snapshot: [],
         invokeAction: async () => true,
         setOption: async () => true
@@ -136,7 +136,7 @@ function fixture() {
   const hook = renderHook(() => {
     const draft = useNativeChatDraft(scope, () => false)
     return useNativeChatStructuredComposerSend({
-      agent: 'codex',
+      agent: 'pi',
       draftScopeKey: scope,
       imageAttachments: [],
       structuredTransport: transport,

@@ -33,7 +33,7 @@ const record: SleepingAgentSessionRecord = {
   paneKey,
   tabId: 'tab',
   worktreeId: 'folder:workspace',
-  agent: 'codex',
+  agent: 'pi',
   providerSession: { key: 'session_id', id: 'conversation' },
   prompt: 'coordinate',
   state: 'done',

@@ -58,7 +58,7 @@ function setProcessReadAgent(tabIndex: number): void {
   foreground = {
     ...foreground,
     [`tab-${tabIndex}:${leafIdFor(tabIndex)}`]: {
-      agent: 'claude',
+      agent: 'pi',
       agentEvidence: 'process-read',
       shellForeground: false
     }

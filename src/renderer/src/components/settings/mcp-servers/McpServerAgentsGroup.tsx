@@ -26,10 +26,7 @@ import { showMcpServerChangeToast } from './mcp-server-change-toast'
 
 // Each agent's own MCP file, as the consent names it.
 const AGENT_FILES: Record<McpFileAgent, string> = {
-  grok: '~/.grok/config.toml',
-  cursor: '~/.cursor/mcp.json',
-  droid: '~/.factory/mcp.json',
-  antigravity: '~/.gemini/config/mcp_config.json'
+  pi: '~/.pi/agent/mcp.json'
 }
 
 /** The consent's answer; `settle` runs however it ends, so the waiting switch lets go. */

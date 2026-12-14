@@ -160,7 +160,7 @@ describe('bot deletion & group cleanup invariants', () => {
       id: 'bot-1',
       hostId: 'local',
       folderWorkspaceId: 'fw-nova',
-      agent: 'codex'
+      agent: 'pi'
     })
     const groupStore = new BotGroupStore(openDb().db)
     const deletedWs: string[] = []
@@ -189,7 +189,7 @@ describe('bot deletion & group cleanup invariants', () => {
         deleteFolderWorkspace
       })
     )
-    const home = await controller.createGroupHome('Ops Crew', 'codex')
+    const home = await controller.createGroupHome('Ops Crew', 'pi')
     const groupDir = join(botsRoot, home.folder)
     expect(existsSync(groupDir)).toBe(true)
     const replyMode = { kind: 'mentions' as const }

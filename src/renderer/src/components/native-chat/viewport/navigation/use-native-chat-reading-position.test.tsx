@@ -86,7 +86,7 @@ function surfaceEntry(chat: Chat, visible: boolean): ShownNativeChatSurfaceEntry
       entityId: conversation,
       groupId: 'fixture-group',
       contentType: 'agent-session',
-      agentSessionAgent: 'claude',
+      agentSessionAgent: 'pi',
       label: conversation,
       customLabel: null,
       color: null,

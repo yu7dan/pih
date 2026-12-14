@@ -9,7 +9,7 @@ import { RESUMED_TOAST_MS, useResumeToastAutoDismiss } from './use-resume-toast-
 const chats: ResumeCandidate[] = Array.from({ length: 20 }, (_, index) => ({
   sessionId: `chat-${index}`,
   workspaceId: 'demo',
-  agent: 'claude',
+  agent: 'pi',
   trigger: 'quit',
   latestPrompt: `Demo task ${index}`,
   recordedAt: 1

@@ -45,7 +45,7 @@ function link(
     source: 'slack',
     externalId,
     sessionId: 's1',
-    agent: 'claude',
+    agent: 'pi',
     paneKey: 'native-chat:s1',
     bot: { kind: 'bot', botId: 'b1' },
     createdAt: 1,

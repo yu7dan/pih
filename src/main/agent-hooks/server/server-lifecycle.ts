@@ -4,7 +4,6 @@ import {
 } from '../../../shared/agent-hook-listener/transport/agent-hook-startup'
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
 import { randomUUID } from 'node:crypto'
-import { join } from 'node:path'
 
 import {
   CLAUDE_STATUSLINE_PATHNAME,
@@ -23,7 +22,6 @@ import { clearAllListenerCaches } from '../../../shared/agent-hook-listener/list
 import { trackEmptyPaneKeyHook } from './server-transport-rules'
 import { AgentHookServerClaudeStatusLineModel } from './server-claude-statusline-model'
 import { OPENCODE_STARTUP_PROMPT_CLAIM_PATH } from '../../../shared/agent-launch/startup/opencode-startup-prompt'
-import { CLAUDE_AGENT_VIEW_PATH } from '../../../shared/agent-hook-listener/providers/claude/view/claude-agent-view'
 
 import type { HookServerStartOptions, NormalizedLocalHook } from './server-types'
 
@@ -62,9 +60,6 @@ export abstract class AgentHookServerLifecycle extends AgentHookServerClaudeStat
     }
     if (!isCurrent()) {
       return
-    }
-    if (this.endpointDir) {
-      void this.restoreClaudeAgentViews(join(this.endpointDir, 'claude-agent-views.json'))
     }
     const handleRequest = async (req: IncomingMessage, res: ServerResponse): Promise<void> => {
       if (req.method !== 'POST') {
@@ -108,17 +103,6 @@ export abstract class AgentHookServerLifecycle extends AgentHookServerClaudeStat
         if (!isStatusCurrent()) {
           res.writeHead(404)
           res.end()
-          return
-        }
-        if (pathname === CLAUDE_AGENT_VIEW_PATH) {
-          const { durable, observed, ...reply } = this.claudeAgentViews.receive(body, {
-            sameMachine: this.claudeViewMayGoQuiet(body)
-          })
-          // Acknowledged only once saved, so a quit before the save cannot strand an idle Claude;
-          // without the flag the mod registers again and keeps checking in.
-          const saved = (durable || observed) && (await this.claudeAgentViews.saved())
-          res.writeHead(200, { 'content-type': 'application/json' })
-          res.end(JSON.stringify(saved ? { ...reply, durable, observed } : reply))
           return
         }
         await this.initializeStatusHookOwner()
@@ -228,9 +212,6 @@ export abstract class AgentHookServerLifecycle extends AgentHookServerClaudeStat
         this.rollbackTransportStart()
         throw error
       }
-      if (isCurrent() && this.statusHooksEnabled) {
-        this.startOpenCodeBinderLoop()
-      }
     }
     await (this.heldIngress ? undefined : openIngress())
   }
@@ -260,7 +241,6 @@ export abstract class AgentHookServerLifecycle extends AgentHookServerClaudeStat
     if (this.statusHooksEnabled || this.statusPersistTimer) {
       this.flushStatusPersistSync()
     }
-    this.stopOpenCodeBinderLoop()
     this.stopTmuxStatus()
     this.rollbackTransportStart()
     this.env = 'production'

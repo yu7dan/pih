@@ -33,11 +33,11 @@ export const RANGER_SOUL =
   'I triage bugs: I reproduce what people report in our code and get it fixed.'
 const DOCS_SOUL = 'I keep the docs site current: install guides, reference pages and release notes.'
 
-export const RANGER: StandInBot = { ...EVAL_BOT, agent: 'claude' }
+export const RANGER: StandInBot = { ...EVAL_BOT, agent: 'pi' }
 export const DOCS: StandInBot = {
   id: 'bot-docs',
   name: 'Docs',
-  agent: 'claude',
+  agent: 'pi',
   slack: { appId: 'A0DOCS', teamId: EVAL_BOT.slack.teamId },
   github: {},
   linear: EVAL_BOT.linear,

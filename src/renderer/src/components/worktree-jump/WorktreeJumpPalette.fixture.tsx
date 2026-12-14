@@ -68,7 +68,7 @@ function chatTab(id: string, worktreeId: string, label: string): Tab {
   return {
     ...makeUnifiedTab(id, worktreeId, `chat-${id}`, label),
     contentType: 'agent-session',
-    agentSessionAgent: 'claude'
+    agentSessionAgent: 'pi'
   }
 }
 

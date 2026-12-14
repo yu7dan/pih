@@ -1,12 +1,30 @@
 import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
 import type { AgentProviderSessionMetadata } from '../../../../shared/agent-session/lifecycle/agent-session-resume'
 import type { NetworkProxySettings } from '../../../../shared/network/network-proxy'
-import type { ClaudeRuntimeAuthPreparation } from '../../../claude-accounts/runtime-auth/runtime-auth-types'
-import type { ClaudeAccountSelectionTarget } from '../../../claude-accounts/selection/runtime-selection'
-import type { CodexAccountSelectionTarget } from '../../../../shared/agent-accounts/codex/codex-selection-lane'
-import type { CodexPaneHomeRoute } from '../../../codex/configuration/homes/codex-pane-account-registry-types'
-import type { CodexSessionResumePreparation } from '../../../codex/history/resume/codex-session-resume-home'
 import type { WslHookRelayManager } from '../../../agent-hooks/wsl-relay/wsl-hook-relay-manager'
+
+export type CodexAccountSelectionTarget = {
+  runtime: 'host' | 'wsl'
+  wslDistro?: string | null
+}
+
+export type CodexPaneHomeRoute = unknown
+
+export type CodexSessionResumePreparation =
+  | {
+      outcome: 'resume'
+      codexHomePath: string
+      reconcileSharedRuntimeAuth?: boolean
+      windowsRestartKeptOldAccount?: boolean
+    }
+  | {
+      outcome: 'fresh'
+      claimedCodexProvenance?: boolean
+    }
+
+export type ClaudeRuntimeAuthPreparation = {
+  envPatch?: Record<string, string>
+} | null
 
 export type BuildPtyHostEnvOptions = {
   isPackaged: boolean
@@ -14,29 +32,19 @@ export type BuildPtyHostEnvOptions = {
   userDataPath: string
   selectedCodexHomePath: string | null
   skipCodexHomeEnv?: boolean
-  /** Real-home routing strips only inherited Orca-owned Codex overrides, preserving user CODEX_HOME. */
   stripInheritedOrcaCodexHome?: boolean
-  /** Explicit launch command selects Pi/OMP extension targets; never infer agent identity from directories on disk. */
   launchCommand?: string
-  /** Trusted agent identity for wrapped commands that cannot be recognized from text. */
   launchAgent?: TuiAgent
-  /** Selected execution shell, which may differ from inherited SHELL. */
   shellPath?: string
   isWsl?: boolean
-  /** WSL relay target; null selects the default distro. Read only for WSL spawns. */
   wslDistro?: string | null
-  /** Loaded WSL hook relay manager when assembling a WSL PTY environment. */
   wslHookRelay?: WslHookRelayManager | null
   agentStatusHooksEnabled: boolean
-  /** CLIs found on this host's PATH; a plain shell installs only these agents' plugins. */
   agentsOnPath?: ReadonlySet<TuiAgent>
   claudeSubagentNavigationEnabled?: boolean
-  /** Per-agent opt-out; disabled agents must not receive managed extensions. */
   disabledTuiAgents?: Iterable<unknown> | null
   networkProxySettings?: NetworkProxySettings
-  /** Headless paired runtimes hand browser launches to the client-hosted Orca browser. */
   routeBrowserOpensToClient?: boolean
-  /** The daemon reapplies the Git credential guard after merging its inherited env, so askpass reflects the final pane env. */
   deferGitConfigGuardToDaemon?: boolean
 }
 
@@ -45,7 +53,6 @@ export type CodexHomeLaunchContext = {
   launchesCodex?: boolean
 }
 
-// Codex hook-trust preparation may await app-server I/O without blocking main (#16441).
 export type GetSelectedCodexHomePath = (
   target?: CodexAccountSelectionTarget,
   launchEnv?: NodeJS.ProcessEnv,
@@ -82,5 +89,5 @@ export function allocatePtyLifecycleSequence(): number {
 }
 
 export type PrepareClaudeAuth = (
-  target?: ClaudeAccountSelectionTarget
+  target?: CodexAccountSelectionTarget
 ) => Promise<ClaudeRuntimeAuthPreparation>

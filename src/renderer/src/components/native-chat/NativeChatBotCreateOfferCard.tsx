@@ -139,7 +139,7 @@ function OfferCard({ messageId, teammate, ...props }: OfferCardProps): React.JSX
   const agent =
     view.open === null || card.blockedHint
       ? null
-      : botCreateOfferAgent({ agent: card.agent }, proposer, check, getAgentLabel, say)
+      : botCreateOfferAgent({ agent: card.agent as never }, proposer, check, getAgentLabel, say)
   const agentLabel = agent ? getAgentLabel(agent.agent) : null
   const editLabel = say('edit')
   const createDisabled =

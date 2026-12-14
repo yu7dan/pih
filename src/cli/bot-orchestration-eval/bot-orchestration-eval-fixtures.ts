@@ -66,7 +66,7 @@ export function workspace(input: {
     agents: [
       {
         state: input.state,
-        agentType: input.agentType ?? 'claude',
+        agentType: input.agentType ?? 'pi',
         prompt: input.prompt,
         lastAssistantMessage: input.last,
         updatedAt: at
@@ -115,7 +115,7 @@ export const OWNER_WORKSPACES = [
     repo: 'orca',
     name: 'sidebar-perf',
     state: 'blocked',
-    agentType: 'codex',
+    agentType: 'pi',
     prompt: 'Profile the sidebar re-render on worktree switch',
     last: 'Waiting for approval: run `pnpm build` (outside sandbox)?'
   }),
@@ -147,7 +147,7 @@ export function runningWorker(worktreeId: unknown, spec: string): StandInWorker 
     taskId: 'task_1',
     worktreeId: String(worktreeId),
     terminalHandle: 'term_w1',
-    agent: 'claude',
+    agent: 'pi',
     spec,
     state: 'ready',
     terminal: 'active'

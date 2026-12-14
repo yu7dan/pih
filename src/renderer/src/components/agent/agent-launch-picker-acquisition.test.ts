@@ -7,7 +7,7 @@ import {
 import type { AgentPickerEntry } from '../../../../shared/agent-launch/picker/agent-launch-picker'
 
 const ENTRY: AgentPickerEntry = {
-  agent: 'antigravity',
+  agent: 'pi',
   label: 'Antigravity',
   rows: [],
   surfaces: ['chat'],
@@ -54,7 +54,7 @@ it('a Refresh of a settled catalog shows what the listing it started found', asy
 })
 
 it('demands efforts on selection sequentially without losing queued models', async () => {
-  const entry: AgentPickerEntry = { ...ENTRY, agent: 'opencode2', label: 'OpenCode 2' }
+  const entry: AgentPickerEntry = { ...ENTRY, agent: 'pi', label: 'OpenCode 2' }
   const row = (id: string, unknown = true) => ({
     id,
     label: id,

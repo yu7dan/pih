@@ -55,7 +55,7 @@ it.each([
       {
         ...thread,
         sessionId: 'bot-chat',
-        agent: 'claude',
+        agent: 'pi',
         paneKey: 'bot-pane',
         bot: { kind: 'bot', botId: 'bot1' },
         muted: true,
@@ -147,7 +147,7 @@ it.each([
           kind: 'start',
           deliveryId: 'mention-1',
           expiresAt: Date.now() + 30_000,
-          agent: 'claude',
+          agent: 'pi',
           placeId: 'bot-home',
           prompt: 'come back',
           mentioned: true

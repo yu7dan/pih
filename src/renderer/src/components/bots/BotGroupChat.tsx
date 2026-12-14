@@ -125,7 +125,7 @@ export function BotGroupChat({
       if (bot) {
         bySession.set(member.sessionId, {
           sessionId: member.sessionId,
-          agent: bot.agent,
+          agent: bot.agent as never,
           operationIds: []
         })
       }

@@ -33,17 +33,17 @@ function startClient(children: FakeChild[]): AiVaultScannerServiceClient {
 const TITLES: AiVaultServiceRequestBody = {
   type: 'request',
   operation: 'titles',
-  requests: [{ agent: 'claude', sessionId: 'session', transcriptPath: '/sessions/session.jsonl' }]
+  requests: [{ agent: 'pi', sessionId: 'session', transcriptPath: '/sessions/session.jsonl' }]
 }
 const SUBAGENTS: AiVaultServiceRequestBody = {
   type: 'request',
   operation: 'subagents',
-  request: { agent: 'claude', parentFilePath: '/sessions/parent.jsonl' }
+  request: { agent: 'pi', parentFilePath: '/sessions/parent.jsonl' }
 }
 const FIRST_PROMPT: AiVaultServiceRequestBody = {
   type: 'request',
   operation: 'firstPrompt',
-  request: { agent: 'claude', filePath: '/sessions/session.jsonl' }
+  request: { agent: 'pi', filePath: '/sessions/session.jsonl' }
 }
 
 /** Sends a request through the newest child and returns its id plus how the call ended. */

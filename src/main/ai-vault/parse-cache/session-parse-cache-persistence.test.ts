@@ -50,7 +50,7 @@ async function claudeCandidate(path: string): Promise<SessionFileCandidate> {
     modifiedAt: fileStat.mtime.toISOString(),
     sizeBytes: fileStat.size
   }
-  return { agent: 'claude', file, codexHome: null }
+  return { agent: 'pi', file, codexHome: null }
 }
 
 function userRecord(index: number, text: string): string {
@@ -248,7 +248,7 @@ describe('session parse cache persistence', () => {
     const buildDroidCandidate = async (): Promise<SessionFileCandidate> => {
       const [fileStat, sidecarStat] = await Promise.all([stat(transcript), stat(settings)])
       return {
-        agent: 'droid',
+        agent: 'pi',
         codexHome: null,
         file: {
           path: transcript,

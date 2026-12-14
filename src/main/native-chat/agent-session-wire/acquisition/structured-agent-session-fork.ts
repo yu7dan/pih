@@ -8,7 +8,6 @@ import { normalizeAgentSessionConversationName } from '../../../../shared/agent-
 import { agentSessionRecordShownName } from '../../../runtime/agent-session/records/agent-session-record-shown-name'
 import { AgentConversationCopyError } from '../../conversation-adoption/agent-conversation-copy-error'
 import { AgentCliInstallationError } from '../../agent-launch/agent-cli-installation-error'
-import { acpAgentName } from '../../../acp/session/acp-structured-agent-definitions'
 import { AGENT_CHAT_PERMISSION_MODE_OPTION_ID } from '../../../../shared/agent-launch/permissions/agent-chat-permission-mode'
 import { isAgentSessionRefusalError } from '../../../../shared/agent-session/failures/agent-session-wire-refusals'
 import { requireUnownedStructuredAgentSessionAdoption } from '../../../runtime/agent-session/ownership/structured-agent-session-create-adoption'
@@ -19,7 +18,7 @@ export async function prepareStructuredAgentSessionFork(
   input: StructuredAgentSessionForkInput
 ): Promise<AgentSessionAttachParams> {
   const { host } = input
-  const name = acpAgentName(input.agent)
+  const name = defaultAgentChatLabel(input.agent)
   const {
     record,
     proof,

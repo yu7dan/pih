@@ -16,7 +16,7 @@ export function seededByNextLaunch(
         mutation as Parameters<typeof applyNativeChatSessionOptionSettingsMutation>[1]
       ) ?? persisted
   }
-  return resolveStructuredLaunchSeedOptions(persisted, 'codex')
+  return resolveStructuredLaunchSeedOptions(persisted, 'pi')
 }
 
 export const OPTIONS = {

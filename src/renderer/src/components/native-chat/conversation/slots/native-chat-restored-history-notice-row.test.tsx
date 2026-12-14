@@ -77,7 +77,7 @@ function shownRow(text: string): string {
   )
   const { result: context } = renderHook(() =>
     useNativeChatTranscriptRowContext({
-      session: { agent: 'antigravity', sessionId: 'session-1' },
+      session: { agent: 'pi', sessionId: 'session-1' },
       turnBot: null,
       hostWork: undefined,
       expandSignal: false,

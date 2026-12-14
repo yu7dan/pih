@@ -22,7 +22,7 @@ const codexHome = { variable: 'CODEX_HOME', path: '/private-fixture/codex' } as 
 it('leaves a pick unclaimed while its chat owes work, then switches once the work is done', async () => {
   let dispatchOpen = true
   rig = await createQueuedMessageTestRig({
-    agent: 'claude',
+    agent: 'pi',
     restartable: true,
     hostDeps: {
       isProviderSwitchReleased: () => true,
@@ -35,7 +35,7 @@ it('leaves a pick unclaimed while its chat owes work, then switches once the wor
   await current.settleAccepted(first, 'first')
   const before = current.dispatch.mock.calls.length
 
-  const picked = await current.send('On Codex', undefined, { targetSelection: { agent: 'codex' } })
+  const picked = await current.send('On Codex', undefined, { targetSelection: { agent: 'pi' } })
     .result
   expect(picked).toMatchObject({ ok: true, value: { queued: {} } })
   // ast-grep-ignore: test-no-real-time-wait -- proving no claim happens needs a window for one to.
@@ -53,7 +53,7 @@ it('leaves a pick unclaimed while its chat owes work, then switches once the wor
 it('keeps a claimed pick on the card a restart returns its send to', async () => {
   const resolveSwitchAccountHome = vi.fn(() => new Promise<typeof codexHome>(() => {}))
   rig = await createQueuedMessageTestRig({
-    agent: 'claude',
+    agent: 'pi',
     restartable: true,
     probeOwner: async () => ({ outcome: 'pid-absent' }),
     hostDeps: { isProviderSwitchReleased: () => true, resolveSwitchAccountHome }
@@ -61,7 +61,7 @@ it('keeps a claimed pick on the card a restart returns its send to', async () =>
   const current = rig
   const running = await current.workingSend()
   const picked = current.send('On Codex', 'queue-if-active', {
-    targetSelection: { agent: 'codex', options: { model: 'gpt-6.2-sol' } }
+    targetSelection: { agent: 'pi', options: { model: 'gpt-6.2-sol' } }
   })
   expect(await picked.result).toMatchObject({ ok: true })
   await current.settleAccepted(running, 'running')
@@ -76,7 +76,7 @@ it('keeps a claimed pick on the card a restart returns its send to', async () =>
     const journal = current.host.collaboratorsForTests().sessions.get(SESSION)?.journal
     expect(id && (await journal?.queuedMessages.get(id))).toMatchObject({
       state: 'waiting',
-      targetSelection: { agent: 'codex', options: { model: 'gpt-6.2-sol' } }
+      targetSelection: { agent: 'pi', options: { model: 'gpt-6.2-sol' } }
     })
   })
 })
@@ -84,7 +84,7 @@ it('keeps a claimed pick on the card a restart returns its send to', async () =>
 it("lets another agent's message past a waiting pick and a person's later card", async () => {
   let dispatchOpen = true
   rig = await createQueuedMessageTestRig({
-    agent: 'claude',
+    agent: 'pi',
     restartable: true,
     hostDeps: {
       isProviderSwitchReleased: () => true,
@@ -98,7 +98,7 @@ it("lets another agent's message past a waiting pick and a person's later card",
   const before = current.dispatch.mock.calls.length
 
   for (const [text, options] of [
-    ['On Codex', { targetSelection: { agent: 'codex' } }],
+    ['On Codex', { targetSelection: { agent: 'pi' } }],
     ['A person, later', {}],
     [
       'Result from a worker',

@@ -138,7 +138,7 @@ export function heavyWslMoverProfile(paths: WslMoverPaths): WslMoveProjectionInp
         paneKey: 'tab-1:leaf-2',
         tabId: 'tab-1',
         worktreeId: wtA,
-        agent: 'claude',
+        agent: 'pi',
         providerSession: { key: 'session_id', id: 'claude-session-1' },
         prompt: 'fix the build',
         state: 'done',

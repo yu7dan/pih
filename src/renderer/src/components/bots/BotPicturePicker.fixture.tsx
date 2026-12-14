@@ -172,7 +172,7 @@ export const generateNoImage = defineFixture({
 
 export const generateSignedOut = defineFixture({
   width: 420,
-  setup: stubGeneration({ agents: [{ agent: 'codex', status: 'signed-out' }] }, 'image'),
+  setup: stubGeneration({ agents: [{ agent: 'pi', status: 'signed-out' }] }, 'image'),
   render: () => <Settings />,
   interact: (frame) => openGenerate(frame)
 })
@@ -209,7 +209,7 @@ export const newGenerateNoAgent = defineFixture({
 
 export const generateOneAgent = defineFixture({
   width: 420,
-  setup: stubGeneration({ agents: [{ agent: 'codex', status: 'ready' }] }, 'image'),
+  setup: stubGeneration({ agents: [{ agent: 'pi', status: 'ready' }] }, 'image'),
   render: () => <Settings />,
   interact: (frame) => openGenerate(frame, 'a friendly orange fox astronaut')
 })
@@ -230,9 +230,9 @@ export const generateAgentPickerSignedOut = defineFixture({
   setup: stubGeneration(
     {
       agents: [
-        { agent: 'codex', status: 'ready' },
-        { agent: 'grok', status: 'ready' },
-        { agent: 'antigravity', status: 'signed-out' }
+        { agent: 'pi', status: 'ready' },
+        { agent: 'pi', status: 'ready' },
+        { agent: 'pi', status: 'signed-out' }
       ]
     },
     'image'
@@ -251,9 +251,9 @@ export const generateSignedOutSwitched = defineFixture({
   setup: stubGeneration(
     {
       agents: [
-        { agent: 'codex', status: 'ready' },
-        { agent: 'grok', status: 'ready' },
-        { agent: 'antigravity', status: 'signed-out' }
+        { agent: 'pi', status: 'ready' },
+        { agent: 'pi', status: 'ready' },
+        { agent: 'pi', status: 'signed-out' }
       ]
     },
     'image',
@@ -268,8 +268,8 @@ export const generateAllSignedOut = defineFixture({
   setup: stubGeneration(
     {
       agents: [
-        { agent: 'codex', status: 'signed-out' },
-        { agent: 'antigravity', status: 'signed-out' }
+        { agent: 'pi', status: 'signed-out' },
+        { agent: 'pi', status: 'signed-out' }
       ]
     },
     'image'
@@ -283,8 +283,8 @@ export const generateAllSignedOutPicker = defineFixture({
   setup: stubGeneration(
     {
       agents: [
-        { agent: 'codex', status: 'signed-out' },
-        { agent: 'antigravity', status: 'signed-out' }
+        { agent: 'pi', status: 'signed-out' },
+        { agent: 'pi', status: 'signed-out' }
       ]
     },
     'image'

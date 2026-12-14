@@ -16,7 +16,7 @@ const TOO_OLD_REPLY: RuntimeRpcFailure = {
         details: {
           reason: 'hostUnsupported',
           agentInstallation: {
-            agent: 'hermes',
+            agent: 'pi',
             installedVersion: '0.20.5',
             minimumVersion: '0.23.0'
           }

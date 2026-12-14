@@ -13,7 +13,7 @@ const scout: Bot = {
   hostId: 'local',
   folder: 'scout',
   folderWorkspaceId: 'fw-scout',
-  agent: 'claude',
+  agent: 'pi',
   avatar: null,
   paused: false,
   notifications: { needsPermission: true, taskComplete: true, couldNotFinish: true },

@@ -5,23 +5,13 @@ import {
   ManagedRuntimeAgentParams,
   ManagedRuntimeCancelParams
 } from '../../../../../shared/rpc-contract/host-management/managed-runtime-install-params'
-import { ACP_LAUNCH_SPECS, acpLaunchSpecFor } from '../../../../acp/launch/acp-launch-registry'
-import type { ManagedCopySettings } from '../../../../acp/launch/acp-launch-contract'
-import { findHostProgram, resolveAcpLaunchCommand } from '../../../../acp/launch/acp-launch-command'
 import type { ManagedRuntimeProgram } from '../../../../../shared/agent-launch/installation/managed-runtime-install'
 import { ManagedRuntimeInstallation } from '../../../../node-runtime/managed-runtime-installation'
 import { onManagedServerUse } from '../../../../node-runtime/managed-runtime-release'
 import '../../../../native-chat/agent-session-wire/providers/structured-agent-session-adapter'
-import { isAgentSessionPreSpawnError } from '../../../../native-chat/agent-session-wire/providers/structured-agent-session-adapter-errors'
 import { getProfileUserDataPath } from '../../../../orca-profiles/profile-storage-paths'
 import { stopStructuredAgentChats } from '../../../agent-session/lifecycle/structured-agent-chat-stop'
-import {
-  resolveHostStructuredAgentLaunchEnvironment,
-  structuredAgentHostAlternativeReady
-} from '../../../agent-session/launch/structured-agent-launch-support'
-import { isPathInsideOrEqual } from '../../../../../shared/file-access/cross-platform-path'
 import { defineMethod, defineStreamingMethod } from '../../core'
-import { homedir } from 'node:os'
 import { join } from 'node:path'
 import {
   isManagedAgentCli,
@@ -34,8 +24,6 @@ import {
 import { createRevisionClock, type RevisionClock } from '../../../events/revisioned-state'
 import { streamManagedRuntimeInstall } from './managed-runtime-install-stream'
 import { noteManagedReleasesRead, provideManagedAgentDetection } from './managed-copy-detection'
-import { hasExplicitTuiLaunchCommand } from '../../../../../shared/agent-launch/startup/tui-agent-launch-command-override'
-import { agentSessionInstallCommand } from '../../../../../shared/agent-session/lifecycle/launch/agent-session-setup-commands'
 import { removeTree } from '../../../../../shared/file-write/windows-transient-lock-removal'
 
 const installations = new Map<string, ManagedRuntimeInstallation>()
@@ -44,9 +32,6 @@ const revisionClocks = new Map<string, RevisionClock>()
 /** What Orca keeps for `agent`: its ACP launch's own server, its copy of the CLI, or both. */
 function installationPrograms(agent: string): ManagedRuntimeProgram[] {
   const kinds: ManagedRuntimeProgram[] = []
-  if (acpLaunchSpecFor(agent)?.managedRuntime || !isManagedAgentCli(agent)) {
-    kinds.push('server')
-  }
   if (isManagedAgentCli(agent)) {
     kinds.push('cli')
   }
@@ -64,10 +49,10 @@ function installationOf(
     return existing
   }
   const revisions = revisionClockFor(agent)
-  const installation =
-    program === 'cli' && isManagedAgentCli(agent)
-      ? agentCliInstallation(agent, runtime, revisions)
-      : acpInstallation(agent, runtime, revisions)
+  if (program !== 'cli' || !isManagedAgentCli(agent)) {
+    throw noRuntimeError(agent)
+  }
+  const installation = agentCliInstallation(agent, runtime, revisions)
   installations.set(key, installation)
   return installation
 }
@@ -93,98 +78,18 @@ function selectedInstallation(
 
 // An older client may still offer Install for agy, which Orca no longer downloads.
 function noRuntimeError(agent: string): Error {
-  const command = agent === 'antigravity' && agentSessionInstallCommand(agent, process.platform)
-  return new Error(
-    command
-      ? `Orca no longer installs agy. Install it with: ${command}`
-      : `Orca installs no runtime for ${agent}.`
-  )
-}
-
-function acpInstallation(
-  agent: string,
-  runtime: OrcaRuntimeService,
-  revisions: RevisionClock
-): ManagedRuntimeInstallation {
-  const spec = acpLaunchSpecFor(agent)
-  if (!spec?.managedRuntime) {
-    throw noRuntimeError(agent)
-  }
-  const dataDirectory = getProfileUserDataPath()
-  const releases = spec.managedRuntime.root(dataDirectory)
-  // Use the launch's own lookup to find external runtimes.
-  const findExternalCommand = async (): Promise<boolean> => {
-    const settings = runtime.requireStore().getSettings()
-    const env = {
-      ...(await resolveHostStructuredAgentLaunchEnvironment(agent, settings)),
-      ...spec.env
-    }
-    try {
-      const { command } = resolveAcpLaunchCommand(spec, env, {
-        commandSettings: settings,
-        dataDirectory
-      })
-      return command !== spec.command && !isPathInsideOrEqual(releases, command)
-    } catch (error) {
-      // An unrunnable Command setting refuses start; it is not an external runtime copy.
-      if (isAgentSessionPreSpawnError(error)) {
-        return false
-      }
-      throw error
-    }
-  }
-  // New chats start on a ready host program instead, so it needs no install.
-  const findExternal = async (): Promise<boolean> =>
-    (await findExternalCommand()) || (await structuredAgentHostAlternativeReady(agent, runtime))
-  const { launchGate } = spec
-  const managedRuntime = spec.managedRuntime
-  // Chats, starts, copies, sign-ins and children not proven gone all hold the gate's fence.
-  const fence = (work: () => Promise<void>): Promise<void> =>
-    launchGate
-      ? launchGate.run(() => stopStructuredAgentChats(agent, managedRuntime.label), work)
-      : Promise.reject(new Error(`${managedRuntime.label} cannot be removed on this host.`))
-  // The chat host's own state root, where its launches look. Its kill switch is this host's own
-  // setting, read when used: the store may not exist yet when this installation is created.
-  const updatesAllowed = (settings: ManagedCopySettings) =>
-    spec.managedRuntimeUpdatesAllowed?.(settings) !== false
-  return new ManagedRuntimeInstallation(agent, managedRuntime, {
-    dataDirectory,
-    program: 'server',
-    findExternal,
-    updatesEnabled: () => updatesAllowed(runtime.requireStore().getSettings()),
-    // Turned off while an automatic update downloads, it stops instead of finishing. Only changes the
-    // store publishes reach this; a hand edit of the settings file applies at the next check.
-    watchUpdatesEnabled: (onDisabled) =>
-      runtime.requireStore().onSettingsChanged?.((_updates, settings) => {
-        if (!updatesAllowed(settings)) {
-          onDisabled()
-        }
-      }) ?? (() => undefined),
-    fence,
-    revisions
-  })
+  return new Error(`Orca installs no runtime for ${agent}.`)
 }
 
 /** These chats run the user's own install when the host has one, so Orca's copy is the fallback. */
 function agentCliInstallation(
   agent: ManagedAgentCliId,
-  runtime: OrcaRuntimeService,
+  _runtime: OrcaRuntimeService,
   revisions: RevisionClock
 ): ManagedRuntimeInstallation {
   const managedRuntime = managedAgentCli(agent).runtime
   const dataDirectory = getProfileUserDataPath()
-  const spec = acpLaunchSpecFor(agent)
-  const findExternal = async (): Promise<boolean> => {
-    const settings = runtime.requireStore().getSettings()
-    if (!spec?.ignoreAgentCommandSetting && hasExplicitTuiLaunchCommand(settings, agent)) {
-      return true
-    }
-    const env = await resolveHostStructuredAgentLaunchEnvironment(agent, settings)
-    const homePath = env.HOME ?? env.USERPROFILE ?? homedir()
-    const dirs = spec?.installDirectories({ env, homePath }) ?? []
-    const found = await findHostProgram(spec?.command ?? agent, env, dirs)
-    return found !== null && !isPathInsideOrEqual(managedRuntime.root(dataDirectory), found)
-  }
+  const findExternal = async (): Promise<boolean> => false
   return new ManagedRuntimeInstallation(agent, managedRuntime, {
     dataDirectory,
     program: 'cli',
@@ -201,10 +106,7 @@ function agentCliInstallation(
 export function reclaimManagedRuntimeReleasesAtLaunch(runtime: OrcaRuntimeService): void {
   provideManagedAgentDetection()
   void removeRetiredAgyCopies(getProfileUserDataPath())
-  const agents = new Set([
-    ...ACP_LAUNCH_SPECS.filter((spec) => spec.managedRuntime).map((spec) => spec.agent),
-    ...MANAGED_AGENT_CLI_IDS
-  ])
+  const agents = new Set([...MANAGED_AGENT_CLI_IDS])
   for (const agent of agents) {
     for (const program of installationPrograms(agent)) {
       try {

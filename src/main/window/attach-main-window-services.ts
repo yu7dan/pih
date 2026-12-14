@@ -1,4 +1,5 @@
 import { ipcMain, nativeTheme, type BrowserWindow, type IpcMainInvokeEvent } from 'electron'
+import type { PrepareClaudeAuth } from '../ipc/pty/host-env/types'
 
 // oxlint-disable-next-line no-restricted-imports -- application handlers installed here move with the IPC registry, not the native window
 import type { Store } from '../persistence/loading-store/store'
@@ -35,8 +36,6 @@ import type {
   UpdateInstallMode
 } from '../updater/lifecycle/updater-state'
 import { listLiveDaemonPtyIds } from '../daemon/providers/lifecycle/daemon-provider-state'
-import type { ClaudeRuntimeAuthPreparation } from '../claude-accounts/runtime-auth/runtime-auth-types'
-import type { ClaudeAccountSelectionTarget } from '../claude-accounts/selection/runtime-selection'
 import {
   scheduleWorktreeBaseDirectoryWatcherSync,
   setWorktreeBaseDirectoryWatcherSyncContext
@@ -59,9 +58,7 @@ export async function attachMainWindowServices(
   nativeSettings: NativeSettingsProjection,
   runtime: OrcaRuntimeService,
   getSelectedCodexHomePath?: GetSelectedCodexHomePath,
-  prepareClaudeAuth?: (
-    target?: ClaudeAccountSelectionTarget
-  ) => Promise<ClaudeRuntimeAuthPreparation>,
+  prepareClaudeAuth?: PrepareClaudeAuth,
   options?: {
     deferSshInitialization?: boolean
     hostInitialization?: Promise<void>
@@ -132,12 +129,6 @@ export async function attachMainWindowServices(
       }
     })
   })
-  void import('../opencode/status-hooks/hook-service').then(
-    ({ openCodeHookService, openCode2HookService }) => {
-      openCodeHookService.configDirGc.schedule(listLiveDaemonPtyIds)
-      openCode2HookService.configDirGc.schedule(listLiveDaemonPtyIds)
-    }
-  )
   const localPtyProviderStartupReady = options?.awaitLocalPtyProviderStartup?.()
   const hydrateLocalPty = (): Promise<void> =>
     import('../memory/hydrate-local-pty-registry').then(({ hydrateLocalPtyRegistryAtBoot }) =>

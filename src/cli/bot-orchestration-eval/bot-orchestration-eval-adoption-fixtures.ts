@@ -63,7 +63,7 @@ const AUTOMATIONS_IMPROVE: AdoptionFixture = {
   agents: [
     {
       handle: 'term_auto_improve',
-      agent: 'codex',
+      agent: 'pi',
       state: 'working',
       ago: 4 * MINUTE,
       asked: 'a scheduled automation run that fails should retry once with a backoff',

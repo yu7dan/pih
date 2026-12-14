@@ -15,7 +15,7 @@ import { resolveBareAgentLaunchCommand } from './runtime-agent-launch-resolution
 import {
   buildExecutionHostAgentStartupPlan,
   planExecutionHostStartupWithPromptCandidate
-} from '../../../opencode/model-launch/opencode-model-startup-plan'
+} from './execution-host-agent-startup-plan'
 import { agentPromptRidesLaunchCommand } from '../../../../shared/agent-launch/startup/tui-agent-startup'
 import {
   launchHostProvesAgentInFront,

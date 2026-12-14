@@ -19,7 +19,7 @@ function makeBot(id: string, name: string, createdAt: number, avatar: string | n
     hostId: 'local',
     folder: id,
     folderWorkspaceId: `fw-${id}`,
-    agent: 'claude',
+    agent: 'pi',
     avatar,
     paused: false,
     notifications: { needsPermission: true, taskComplete: true, couldNotFinish: true },
@@ -96,7 +96,7 @@ const remoteOffer: BotCreateOfferRecord = {
   proposal: {
     ...ledger.proposal,
     destination: { version: 1, label: 'Studio server', installationId },
-    agent: 'claude'
+    agent: 'pi'
   }
 }
 const detailedRemoteOffer: BotCreateOfferRecord = {
@@ -198,7 +198,7 @@ function remoteFixture(
           return {
             id: 'agents',
             ok: true,
-            result: { agents: ['claude'], unavailable: {} },
+            result: { agents: ['pi'], unavailable: {} },
             _meta: { runtimeId: serverId }
           }
         }

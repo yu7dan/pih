@@ -187,7 +187,7 @@ const pictureReview = (width: 340 | 480) => ({
     seedNewBotFixture('Demo computer')()
     const avatarGeneration: typeof window.api.avatarGeneration = {
       ...window.api.avatarGeneration,
-      capability: async () => ({ agents: [{ agent: 'codex', status: 'ready' }] })
+      capability: async () => ({ agents: [{ agent: 'pi', status: 'ready' }] })
     }
     Reflect.set(window.api, 'avatarGeneration', avatarGeneration)
     refreshAvatarCapability()
@@ -292,7 +292,7 @@ const LONGEST_LINK: BotShareReview = {
     name: 'Customer Escalations Concierge for the Platform Team',
     avatar: { mascot: 'B1' },
     purpose: 'Owns customer escalations.',
-    agentHint: 'claude',
+    agentHint: 'pi',
     skills: [],
     tools: [],
     connectors: [],

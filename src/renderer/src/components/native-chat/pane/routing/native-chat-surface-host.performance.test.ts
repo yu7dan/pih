@@ -29,7 +29,7 @@ function makeChatTab(
     color: null,
     sortOrder: 0,
     contentType: 'agent-session',
-    agentSessionAgent: 'codex',
+    agentSessionAgent: 'pi',
     ...(executionHostId ? { executionHostId } : {}),
     createdAt: 1
   }

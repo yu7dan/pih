@@ -1,25 +1,7 @@
-import type {
-  AntigravityAccountsApi,
-  ClaudeAccountsApi,
-  CodexAccountsApi,
-  CodexConfigSyncApi,
-  CopilotAccountsApi,
-  CursorAccountsApi,
-  DeepSeekCredentialsApi,
-  GrokAccountsApi,
-  MinimaxCredentialsApi,
-  ZcodePlanCredentialsApi
-} from './api/agent-accounts/agent-account-api'
 import type { HooksApi } from './api/agent-hooks/agent-hook-api'
 import type { SkillsApi } from './api/skills/agent-skill-api'
 import type { AgentAwakeApi, AgentStatusApi } from './api/agent-status/agent-status-api'
-import type {
-  ClaudeUsageApi,
-  CodexUsageApi,
-  MuseUsageApi,
-  OpenCodeUsageApi,
-  RateLimitsApi
-} from './api/agent-usage/agent-usage-api'
+import type { RateLimitsApi } from './api/agent-usage/agent-usage-api'
 import type { AiVaultApi } from './api/ai-vault/ai-vault-api'
 import type { AppApi, E2EApi, PlatformApi } from './api/app-api'
 import type { AutomationsApi } from './api/automations/automation-api'
@@ -136,16 +118,29 @@ export type PreloadApi = {
   telemetryAssignBrowserExtensionsBanner: TelemetryApi['telemetryAssignBrowserExtensionsBanner']
   telemetryAcknowledgeBanner: TelemetryApi['telemetryAcknowledgeBanner']
   settings: SettingsApi
+  // Neutralized provider-account APIs kept as loose stubs for stripped non-Pi agents.
+  /* eslint-disable @typescript-eslint/no-explicit-any */
+  codexAccounts: any
+  claudeAccounts: any
+  antigravityAccounts?: any
+  codexConfigSync: any
+  claudeUsage: any
+  codexUsage: any
+  openCodeUsage: any
+  museUsage: any
+  opencodeGoCredentials: any
+  minimaxCredentials: any
+  zcodePlanCredentials: any
+  deepseekCredentials: any
+  grokAccounts: any
+  cursorAccounts: any
+  copilotAccounts: any
+  /* eslint-enable @typescript-eslint/no-explicit-any */
   agentAwake: AgentAwakeApi
   localhostWorktreeLabels: LocalhostWorktreeLabelsApi
   keybindings: KeybindingsApi
-  codexAccounts: CodexAccountsApi
-  claudeAccounts: ClaudeAccountsApi
-  /** Absent from the web client, whose host's own window moves the host's terminals. */
-  antigravityAccounts?: AntigravityAccountsApi
   cli: CliApi
   orcaUninstall: OrcaUninstallApi
-  codexConfigSync: CodexConfigSyncApi
   preflight: PreflightApi
   notifications: NotificationsApi
   onboarding: OnboardingApi
@@ -177,10 +172,6 @@ export type PreloadApi = {
   docPreview: DocPreviewApi['docPreview']
   stats: StatsApi
   memory: MemoryApi
-  claudeUsage: ClaudeUsageApi
-  codexUsage: CodexUsageApi
-  openCodeUsage: OpenCodeUsageApi
-  museUsage: MuseUsageApi
   aiVault: AiVaultApi
   nativeChat: NativeChatApi
   fs: FilesystemApi['fs']
@@ -191,17 +182,6 @@ export type PreloadApi = {
   runtime: RuntimeApi['runtime']
   runtimeEnvironments: RuntimeApi['runtimeEnvironments']
   rateLimits: RateLimitsApi
-  opencodeGoCredentials: {
-    getStatus: () => Promise<{ apiKeyConfigured: boolean }>
-    saveApiKey: (key: string) => Promise<{ apiKeyConfigured: boolean }>
-    clearApiKey: () => Promise<{ apiKeyConfigured: boolean }>
-  }
-  minimaxCredentials: MinimaxCredentialsApi
-  zcodePlanCredentials: ZcodePlanCredentialsApi
-  deepseekCredentials: DeepSeekCredentialsApi
-  grokAccounts: GrokAccountsApi
-  cursorAccounts: CursorAccountsApi
-  copilotAccounts: CopilotAccountsApi
   ssh: SshApi
   /** Desktop only: an unmanaged ssh login to a host whose move is blocked. */
   plainSsh?: PlainSshTerminalApi

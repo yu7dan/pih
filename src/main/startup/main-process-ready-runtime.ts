@@ -2,7 +2,6 @@ import { readBrowserTabLiveRowFields } from '../browser/guest-lifecycle/manager/
 import { ORCA_LAYOUT_OWNER_IS_MAIN } from '../../shared/workspace-layout/layout-owner-switch'
 import { app, nativeTheme, shell, webContents } from 'electron'
 import { performance } from 'node:perf_hooks'
-import { initializeSharedCodexServerRollout } from '../codex/app-server/shared-servers/codex-shared-server-rollout'
 import type { AgentBrowserBridge } from '../browser/agent-browser/agent-browser-bridge'
 import { setAgentBrowserBridgeRef } from '../ipc/browser/browser'
 import { browserManager } from '../browser/guest-lifecycle/manager/browser-manager'
@@ -118,22 +117,6 @@ function startThemeAndSpeech(store: Store, fallbackMs: number): void {
     })
     startWarmupOnce()
   }, fallbackMs)
-  runAfterFirstWindowShown(() => {
-    void import('../claude/theme-sync/claude-code-theme-sync-schedule')
-      .then(({ startClaudeCodeThemeSync }) => {
-        startClaudeCodeThemeSync({
-          getSettings: () => store.getSettings(),
-          onSettingsChanged: (listener) => store.onSettingsChanged(listener),
-          systemPrefersDark: () => nativeTheme.shouldUseDarkColors,
-          onSystemThemeChanged: (listener) => nativeTheme.on('updated', listener),
-          onAppFocused: (listener) => app.on('browser-window-focus', listener),
-          userDataPath: app.getPath('userData')
-        })
-      })
-      .catch((error: unknown) =>
-        console.warn('[claude] Could not load Claude Code theme sync:', error)
-      )
-  }, fallbackMs)
   nativeTheme.themeSource = store.getSettings().theme ?? 'system'
 }
 
@@ -208,17 +191,12 @@ export async function initializeReadyRuntimeServices(): Promise<void> {
   if (!store) {
     throw new Error('Store must be initialized before ready services')
   }
-  const codexRolloutReady = initializeSharedCodexServerRollout(
-    app.getVersion(),
-    store.getSettings().telemetry?.installId ?? null
-  )
   // Renderers fork from zygotes that exist already, so this must land before the first window.
   if (process.platform === 'linux') {
     const { refuseRealtimeSchedulingUnderZeroRtTime } =
       await import('./linux-runtime/linux-realtime-scheduling-guard')
     await refuseRealtimeSchedulingUnderZeroRtTime()
   }
-  await codexRolloutReady
   await composeDesktopCore(state.core, {
     store,
     paths: {

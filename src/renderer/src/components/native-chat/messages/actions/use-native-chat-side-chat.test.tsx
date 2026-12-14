@@ -104,7 +104,7 @@ function useOpeningChat(settled: Promise<NativeChatForkOutcome>) {
 
 function sendButtonFor(draft: string, sideChatOpening: boolean, sideChatSent = sideChatOpening) {
   return nativeChatComposerSendState({
-    agent: 'claude',
+    agent: 'pi',
     draft,
     messageDelivery: true,
     imageAttachments: [],

@@ -67,7 +67,7 @@ export async function sessionCandidate(
 
 export async function parseTranscript(
   path: string,
-  agent: SessionFileCandidate['agent'] = 'claude',
+  agent: SessionFileCandidate['agent'] = 'pi',
   codexHome: string | null = null
 ): Promise<{ stats: SessionParseStats }> {
   const stats = createSessionParseStats()

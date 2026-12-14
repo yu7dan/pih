@@ -23,8 +23,6 @@ import { getCanonicalUserDataPath } from '../persistence/loading-store/user-data
 import { getWorkspaceCleanupRunner } from '../workspaces/cleanup/workspace-cleanup-runner-registry'
 import { shutdownWatchersOnce } from '../startup/quit/filesystem-watcher-quit-shutdown'
 
-// Config deletion is best effort, not durable state.
-const GROK_HOOK_CLEANUP_DEADLINE_MS = 2_000
 // Allow pack-refs time to terminate and unlink its lock.
 const REF_MAINTENANCE_QUIT_DEADLINE_MS = 2_000
 
@@ -69,14 +67,7 @@ function stopPluginsAndSessions(
   core.pluginAutoUpdater = null
   core.pluginUpdateReviewNotices = null
   const pluginHostShutdown = core.pluginService?.dispose() ?? Promise.resolve()
-  const codexBackfillRecoveryShutdown = Promise.all([
-    import('../codex/history/index/codex-state-db-backfill-recovery').then(
-      ({ stopCodexStateDbBackfillRecoveries }) => stopCodexStateDbBackfillRecoveries()
-    ),
-    import('../codex/history/shared-store/codex-account-history-index').then(
-      ({ stopCodexAccountHistoryWork }) => stopCodexAccountHistoryWork()
-    )
-  ]).then(() => {})
+  const codexBackfillRecoveryShutdown = Promise.resolve()
   // Stamp resume reasons before stopping sessions; an update restart was not a user quit.
   setStructuredAgentSessionTeardownTrigger(trigger)
   beginProviderRelayQuit()
@@ -86,29 +77,7 @@ function stopPluginsAndSessions(
 }
 
 function cleanUpGrokHooksOnWindows(): Promise<void> {
-  // Windows bare hook paths lack POSIX ORCA_PANE_KEY guards, so remove Grok hooks on quit; bound cleanup because GROK_HOME can be a stalled network mount.
-  if (process.platform !== 'win32') {
-    return Promise.resolve()
-  }
-  return settleWithinMs(
-    import('../agent-hooks/installation/managed-agent-hook-controls').then(
-      ({ removeManagedAgentHooksAsync }) => removeManagedAgentHooksAsync({ agents: ['grok'] })
-    ),
-    GROK_HOOK_CLEANUP_DEADLINE_MS
-  ).then((settled) => {
-    if (settled.outcome === 'timed-out') {
-      console.warn('[agent-hooks] Grok hook cleanup on quit timed out')
-      return
-    }
-    if (settled.outcome === 'failed') {
-      console.warn('[agent-hooks] Grok hook cleanup on quit failed:', settled.error)
-      return
-    }
-    // Removal failures can be fulfilled status results; inspect their detail too.
-    for (const status of settled.value.filter((entry) => entry.detail)) {
-      console.warn(`[agent-hooks] ${status.agent} hook cleanup on quit: ${status.detail}`)
-    }
-  })
+  return Promise.resolve()
 }
 
 /**

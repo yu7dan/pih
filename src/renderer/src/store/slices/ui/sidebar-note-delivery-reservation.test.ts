@@ -11,7 +11,7 @@ vi.mock('@/lib/agent-session/messaging/running-agent-targets', async (importOrig
     kind: 'structured-session',
     paneKey: 'sample-pane',
     sessionId: 'sample-session',
-    agentType: 'codex',
+    agentType: 'pi',
     status: 'eligible'
   })
 }))

@@ -3,7 +3,7 @@ import { BotToolEditor } from './BotToolEditor'
 import type { BotToolDetails } from '../../../../shared/bot-tools'
 
 const context = {
-  agent: 'codex' as const,
+  agent: 'pi' as const,
   platform: 'darwin' as const,
   folder: '/preview/.orca/bots/atlas'
 }

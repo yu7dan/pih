@@ -21,7 +21,7 @@ const claudeUpdate = (
   phase: SessionOptionsCliUpdate['phase'],
   runnable = true
 ): SessionOptionsCliUpdate => ({
-  agent: 'claude',
+  agent: 'pi',
   models: [{ id: 'claude-opus-5-5', name: 'Opus 5.5', minVersion: '2.1.280' }],
   runnable,
   phase,
@@ -32,7 +32,7 @@ const codexUpdate = (
   phase: SessionOptionsCliUpdate['phase'],
   runnable = true
 ): SessionOptionsCliUpdate => ({
-  agent: 'codex',
+  agent: 'pi',
   models: [
     { id: 'gpt-6.2-sol', name: 'GPT-6.2-Sol', minVersion: '0.169.1' },
     { id: 'gpt-6.2-astra', name: 'GPT-6.2-Astra', minVersion: '0.169.1' }

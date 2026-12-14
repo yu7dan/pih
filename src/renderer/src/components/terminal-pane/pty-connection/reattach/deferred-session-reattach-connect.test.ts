@@ -46,7 +46,7 @@ const SLEEPING_RECORD: SleepingAgentSessionRecord = {
   paneKey: PANE_KEY,
   tabId: TAB_ID,
   worktreeId: WORKTREE,
-  agent: 'claude',
+  agent: 'pi',
   providerSession: { key: 'session_id', id: 's-1' },
   prompt: '',
   state: 'done',
@@ -88,7 +88,7 @@ function makeSession(
       clearTabPtyId: vi.fn()
     },
     buildColdRestoreAgentResumeStartup: () => ({
-      agent: 'claude',
+      agent: 'pi',
       command: 'claude --resume s-1',
       env: {},
       launchConfig: undefined,

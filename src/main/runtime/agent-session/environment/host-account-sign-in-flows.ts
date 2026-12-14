@@ -1,5 +1,5 @@
 import { stripAnsiEscapeSequences } from '../../../../shared/terminal/protocol/escape/ansi-escape-sequences'
-import { CODEX_LOGIN_CANCELLED_MESSAGE } from '../../../../shared/agent-accounts/codex/codex-auth-errors'
+const CODEX_LOGIN_CANCELLED_MESSAGE = 'Codex sign-in was cancelled.'
 import {
   HOST_ACCOUNT_SIGN_IN_FAILURE_COPY,
   HOST_ACCOUNT_SIGN_IN_OWNER_SILENCE_MS,

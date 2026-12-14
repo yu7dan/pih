@@ -93,7 +93,7 @@ function makeAgent(overrides: Partial<Bot> = {}): Bot {
     hostId: LOCAL_EXECUTION_HOST_ID,
     folder: 'atlas',
     folderWorkspaceId: FOLDER_ID,
-    agent: 'claude',
+    agent: 'pi',
     avatar: null,
     paused: false,
     notifications: { needsPermission: true, taskComplete: true, couldNotFinish: true },
@@ -138,7 +138,7 @@ function makeChatTab(
     sortOrder: 0,
     createdAt: 1,
     executionHostId: LOCAL_EXECUTION_HOST_ID,
-    agentSessionAgent: 'claude',
+    agentSessionAgent: 'pi',
     ...overrides
   }
 }
@@ -278,7 +278,7 @@ async function enterTeammateViewWithChats(
     id: `agent-session:${sessionId}`,
     sessionId,
     title,
-    agent: 'claude',
+    agent: 'pi',
     isActive,
     ...(isPinned ? { isPinned: true } : {})
   })
@@ -529,7 +529,7 @@ describe('workspace-scoped agent resolution', () => {
               : ''
           return {
             ok: true,
-            result: { ok: true, sessionId, workspaceId: VIEW, agent: 'claude', readable: true }
+            result: { ok: true, sessionId, workspaceId: VIEW, agent: 'pi', readable: true }
           }
         }
         return { ok: true, result: {} }
@@ -606,7 +606,7 @@ describe('workspace-scoped agent resolution', () => {
               excludedTabId={null}
               menuOpen
               menuOptions={[]}
-              botHome={{ bot: agentInView, agents: [{ agent: 'claude' }, { agent: 'codex' }] }}
+              botHome={{ bot: agentInView, agents: [{ agent: 'pi' }, { agent: 'pi' }] }}
               onOpenDefaultTerminal={() => {}}
               onOpenEntry={async () => {}}
               onSelectMenuOption={() => {}}
@@ -630,7 +630,7 @@ describe('workspace-scoped agent resolution', () => {
         expect(envCalls.slice(envCountBeforeSidePicker)).toContainEqual({
           selector: VIEW_ENV_ID,
           method: 'bots.session.start',
-          params: { agent: 'codex', botId: AGENT_ID }
+          params: { agent: 'pi', botId: AGENT_ID }
         })
       )
       picker.unmount()
@@ -825,12 +825,12 @@ describe('workspace-scoped agent resolution', () => {
 
     const beforeSideIndex = calls.length
     act(() => {
-      result.current.startSideChat('codex')
+      result.current.startSideChat('pi')
     })
     await vi.waitFor(() =>
       expect(calls.slice(beforeSideIndex)).toContainEqual({
         method: 'bots.session.start',
-        params: { agent: 'codex', botId: AGENT_ID }
+        params: { agent: 'pi', botId: AGENT_ID }
       })
     )
 

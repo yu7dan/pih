@@ -71,7 +71,7 @@ it('a terminal reply shown as not sent comes back for Edit as its words with a q
   const { result } = renderHook(() =>
     useNativeChatPendingDelivery({
       paneKey: 'pane:terminal',
-      agent: 'codex',
+      agent: 'pi',
       session: { messages: [] }
     })
   )

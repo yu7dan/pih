@@ -1,6 +1,3 @@
-import type { CodexAccountSelectionTarget } from './codex/codex-selection-lane'
-import type { ClaudeAccountSwitchRunningSessions } from './claude/claude-account-switch-settings'
-
 export type ManagedDataAccountProvider = 'opencode' | 'devin'
 
 export type ManagedDataAccountSummary = {
@@ -139,14 +136,11 @@ export type ClaudeRateLimitAccountsState = {
 
 /** A Claude switch made over runtime RPC, e.g. from the phone. */
 export type ClaudeAccountSelectionChange = {
-  target: CodexAccountSelectionTarget
+  target: { runtime: 'host' } | { runtime: 'wsl'; wslDistro: string }
   before: { state: ClaudeRateLimitAccountsState; accountId: string | null }
   after: { state: ClaudeRateLimitAccountsState; accountId: string | null }
-  /** The switching client's own choice for running sessions; absent, the host's setting decides. */
-  runningSessions?: ClaudeAccountSwitchRunningSessions
-  /** Nothing was selected: this answers the Ask a switch to this account left open. */
+  runningSessions?: 'ask' | 'restart' | 'keep'
   answersAskFor?: string | null
-  /** Opaque token from the Ask summary being answered so an older toast cannot answer a later switch. */
   answersAskId?: string
 }
 

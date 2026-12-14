@@ -37,7 +37,6 @@ import { NativeChatSurface, NativeChatSurfaceFindBar } from './NativeChatSurface
 import type { NativeChatStructuredViewProps } from './native-chat-view-types'
 import { useNativeChatInterruptedContinuation } from './usage/NativeChatInterruptedContinue'
 import { NativeChatPromptSlotNotices } from './composer/controls/NativeChatComposerNotices'
-import { NativeChatAntigravityAuthProvider } from './antigravity-auth/native-chat-antigravity-auth'
 import { useNativeChatInstallSlot } from './host-access/NativeChatInstallSlot'
 import { useNativeChatComposerError } from './composer/controls/use-native-chat-composer-notice'
 import { useNativeChatProvisionalLaunch } from './host-access/use-native-chat-provisional-launch'
@@ -248,7 +247,6 @@ export function NativeChatStructuredSession(props: Omit<NativeChatStructuredView
     dock: usageDock
   }
   return (
-    <NativeChatAntigravityAuthProvider target={install.antigravityAuth}>
       <NativeChatSlackMirrorContext.Provider value={slackMirror}>
         <NativeChatSurface
           surface={surface}
@@ -403,6 +401,5 @@ export function NativeChatStructuredSession(props: Omit<NativeChatStructuredView
           <NativeChatRewindDialogHost controller={controller.rewind.dialogController} />
         </NativeChatSurface>
       </NativeChatSlackMirrorContext.Provider>
-    </NativeChatAntigravityAuthProvider>
   )
 }

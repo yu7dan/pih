@@ -1,9 +1,27 @@
 import type { WorkspaceCleanupCodexReconciliationSummary } from '../../../../shared/workspace-cleanup/workspace-cleanup-run'
-import type { CodexRolloutDeleteKeptCounts } from '../../../codex/history/cleanup/codex-rollout-workspace-references'
 import type {
   ChatHistorySweepResult,
   GoneFolderGroupKeptCounts
 } from './gone-workspace-folder-groups'
+
+export type CodexRolloutDeleteKeptCounts = Partial<
+  Record<
+    | 'stillAllowedFalse'
+    | 'openInCodex'
+    | 'forkReferenced'
+    | 'attachedChild'
+    | 'spawnedChild'
+    | 'forkIndexIncomplete'
+    | 'emptyPlainWithCompressedSibling'
+    | 'archiveRestoredDuringScan'
+    | 'protectedRoot'
+    | 'changedMidCheck'
+    | 'unreadable'
+    | 'invalidStem'
+    | 'codexReconciliationSkipped',
+    number
+  >
+>
 
 export type ChatHistorySweepKeptCounts = GoneFolderGroupKeptCounts & {
   idleGrace: number

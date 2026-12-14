@@ -13,10 +13,6 @@ import {
   PROVIDER_FRAME_PAYLOAD_LIMITS,
   type JournalPayloadLimits
 } from '../../agent-session-journal/item-lifecycle/journal-payload-bounds'
-import {
-  codexGoalRowText,
-  codexThreadGoalState
-} from '../../../codex/structured/journal/codex-goal-journal-rows'
 import { readCodexAutoReviewDenial } from '../../../../shared/agent-session/requests/approvals/codex-auto-review-denial'
 import { isProviderRecord } from '../../../provider-process/provider-json-record'
 import { classifyProviderFrame } from './provider-frame-disposition'
@@ -234,21 +230,17 @@ export function unhandledProviderFrameJournalItem(
   if (denial) {
     message = `Codex's automatic review denied: ${denial.summary}${denial.rationale ? `\n\n${denial.rationale}` : ''}`
   }
-  const goalText = provider === 'codex' ? codexGoalRowText(method, payload) : null
-  const threadGoal = provider === 'codex' ? codexThreadGoalState(method, payload) : null
   return {
     body: {
       kind: 'status',
       text: compaction
         ? 'Context compacted'
-        : goalText ||
-          (modelReroute ? codexModelRerouteText(modelReroute) : null) ||
+        : (modelReroute ? codexModelRerouteText(modelReroute) : null) ||
           message ||
           `${provider} · ${kind}`,
       ...(presentation ? { presentation } : {}),
       ...(tone ? { tone } : {}),
-      providerFrame: { provider, kind, payload: bounded },
-      ...(threadGoal ? { threadGoal } : {})
+      providerFrame: { provider, kind, payload: bounded }
     },
     classification: classification === 'error-surface' ? 'error-surface' : 'timeline-substantive'
   }

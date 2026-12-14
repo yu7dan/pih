@@ -13,7 +13,7 @@ const tabs: Tab[] = [
   id: index === 0 ? 'reserved-chat-tab' : 'worker-chat-tab:history-1',
   entityId,
   contentType: 'agent-session',
-  agentSessionAgent: 'codex',
+  agentSessionAgent: 'pi',
   worktreeId: 'fixture-workspace',
   groupId: 'fixture-group',
   executionHostId: 'local',
@@ -27,7 +27,7 @@ const [parent, child] = tabs.map((tab) => chatPaneKey(tab.entityId))
 const entries: AgentStatusEntry[] = [parent, child].map((paneKey, index) => ({
   paneKey,
   worktreeId: 'fixture-workspace',
-  agentType: 'codex',
+  agentType: 'pi',
   state: 'working',
   prompt: index === 0 ? 'Coordinate the release checks' : 'Verify the worker result',
   updatedAt: now,

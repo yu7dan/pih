@@ -13,9 +13,9 @@ afterEach(cleanup)
 
 const model = (id: string) => ({ id, label: id, isDefault: false, efforts: [] })
 const ENTRY: AgentPickerEntry = {
-  agent: 'antigravity',
+  agent: 'pi',
   label: 'Antigravity',
-  rows: [{ kind: 'cli', agent: 'antigravity', chat: true }],
+  rows: [{ kind: 'cli', agent: 'pi', chat: true }],
   surfaces: ['chat', 'terminal'],
   defaultSurface: 'chat',
   terminal: {},
@@ -25,7 +25,7 @@ const ENTRY: AgentPickerEntry = {
   ownerKey: 'refresh-keys'
 }
 const DRAFT: AgentPickerDraft = {
-  agent: 'antigravity',
+  agent: 'pi',
   surface: 'chat',
   choices: { model: 'gemini-4-neon' }
 }

@@ -45,9 +45,9 @@ export const deepSeekCheckingOut = frame('dsh', {
   checkoutProgress: { percent: 62, completed: 1_240, total: 2_000 }
 })
 
-export const runtimeHostSettingUp = frame('codex', { indeterminate: true })
+export const runtimeHostSettingUp = frame('pi', { indeterminate: true })
 
-export const openingChat = frame('claude', {
+export const openingChat = frame('pi', {
   chatInputHandedOff: true,
   chatHandedOffAt: Date.now() - 1_000
 })

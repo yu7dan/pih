@@ -75,7 +75,7 @@ export function mountSourceDialog(
 ): MountedSourceDialog {
   const settings = {
     ...getDefaultSettings('/tmp/fc1-action'),
-    defaultTuiAgent: 'claude' as const,
+    defaultTuiAgent: 'pi' as const,
     nativeChatProviders: EVERY_AGENT_CHAT,
     agentPermissionDefault: 'own' as const
   }
@@ -84,8 +84,8 @@ export function mountSourceDialog(
   useAppStore.setState({
     settings,
     repos: [repo],
-    detectedAgentIds: ['claude', 'codex'],
-    localDetectedAgentIdsByContext: { host: ['claude', 'codex'] }
+    detectedAgentIds: ['pi', 'pi'],
+    localDetectedAgentIdsByContext: { host: ['pi', 'pi'] }
   })
   setLocalRuntimeCapabilitiesForTests([CHAT, CLIENT, SURFACE])
   const persist = vi.fn<SaveAction>(
@@ -184,11 +184,11 @@ export function mountTextGenerationDialog(customAgentCommand = ''): {
   settings.sourceControlAi = {
     ...settings.sourceControlAi!,
     enabled: true,
-    agentId: 'codex',
+    agentId: 'pi',
     selectedModelByAgent: { codex: 'gpt-5.4-mini' },
     selectedThinkingByModel: { 'gpt-5.4-mini': 'xhigh' },
     customAgentCommand,
-    actions: { commitMessage: { agentId: 'codex', commandInputTemplate: '{basePrompt}' } }
+    actions: { commitMessage: { agentId: 'pi', commandInputTemplate: '{basePrompt}' } }
   }
   const repo = { ...TEST_REPO, sourceControlAi: undefined }
   useAppStore.setState({ settings, repos: [repo] })
@@ -219,16 +219,16 @@ export function renderDialog(
   capable = true,
   initialRecipe?: SourceControlActionRecipe
 ): RenderedSourceDialog {
-  const settings = { ...getDefaultSettings('/tmp/pr-3'), defaultTuiAgent: 'claude' as const }
+  const settings = { ...getDefaultSettings('/tmp/pr-3'), defaultTuiAgent: 'pi' as const }
   const launchPreferences = normalizeSourceControlActionRecipe(
-    { launchPreferences: { agentId: 'codex', model: 'chosen' } },
+    { launchPreferences: { agentId: 'pi', model: 'chosen' } },
     true
   )!.launchPreferences!
   settings.sourceControlAi!.actions = { resolveConflicts: { agentId: null, launchPreferences } }
   useAppStore.setState({
     settings: { ...settings, nativeChatProviders: chat ? EVERY_AGENT_CHAT : {} },
-    detectedAgentIds: ['claude', 'codex'],
-    localDetectedAgentIdsByContext: { host: ['claude', 'codex'] }
+    detectedAgentIds: ['pi', 'pi'],
+    localDetectedAgentIdsByContext: { host: ['pi', 'pi'] }
   })
   setLocalRuntimeCapabilitiesForTests([CHAT, CLIENT, ...(capable ? [SURFACE] : [])])
   const onStart = vi.fn().mockResolvedValue(true)

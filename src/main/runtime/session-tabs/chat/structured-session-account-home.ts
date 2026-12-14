@@ -7,7 +7,6 @@ import { agentWorkspaceTrustDecisionForWorkspace } from '../../../agent-launch/t
 import { OrcaRuntimeWithStructuredSessionCliWriterHost } from './structured-session-cli-writer-host'
 import type { AgentSessionAccountHome } from '../../../../shared/agent-session/lifecycle/accounts/agent-session-account-home'
 import type { AgentSessionRecord } from '../../../../shared/agent-session/lifecycle/agent-session-record'
-import { normalizeCodexRuntimeSelection } from '../../../codex-accounts/account-management/runtime-selection'
 import { agentSessionRefusalError } from '../../../../shared/agent-session/failures/agent-session-wire-refusals'
 
 export abstract class OrcaRuntimeWithStructuredSessionAccountHome extends OrcaRuntimeWithStructuredSessionCliWriterHost {
@@ -37,9 +36,6 @@ export abstract class OrcaRuntimeWithStructuredSessionAccountHome extends OrcaRu
               : null
         },
         {
-          getClaudeConfigDirectory: (target) => this.accounts.getClaudeConfigDirectory(target),
-          prepareCodexLaunchHome: this.prepareCodexStructuredLaunchFn,
-          readCodexLaunchHome: this.resolveCodexStructuredLaunchHomeFn,
           workspaceTrustSettings: () => this.requireStore().getSettings(),
           workspaceTrustRepoDecision: (launchLocation) =>
             launchLocation?.workspaceKind === 'folder'
@@ -83,28 +79,8 @@ export abstract class OrcaRuntimeWithStructuredSessionAccountHome extends OrcaRu
     return (await read?.({ launchEnv, location })) ?? null
   }
 
-  /** This desktop selects the real System Default for Codex now: no managed account, and the
-   *  installed read-only route keeps ~/.codex under the current launch overlay. Only a synchronous
-   *  answer counts; any doubt is false. */
   codexSystemDefaultHomeSelected(): boolean {
-    const read = this.resolveCodexStructuredLaunchHomeFn
-    if (!read || process.versions.electron === undefined) {
-      return false
-    }
-    const settings = this.requireStore().getSettings()
-    if (normalizeCodexRuntimeSelection(settings).host !== null) {
-      return false
-    }
-    try {
-      const home = read({ launchEnv: this.structuredAgentLaunchEnv('codex', settings) })
-      if (home instanceof Promise) {
-        home.catch(() => {})
-        return false
-      }
-      return home === null
-    } catch {
-      return false
-    }
+    return false
   }
 
   /** The same account, prepared for a start in `launchDirectory` as a create prepares it. */

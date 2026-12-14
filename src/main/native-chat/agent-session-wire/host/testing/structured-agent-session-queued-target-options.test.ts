@@ -27,7 +27,7 @@ async function switchingRig(
     codexHome
 ): Promise<QueuedMessageTestRig> {
   rig = await createQueuedMessageTestRig({
-    agent: 'claude',
+    agent: 'pi',
     restartable: true,
     hostDeps: { isProviderSwitchReleased: () => gate.released, resolveSwitchAccountHome }
   })
@@ -51,7 +51,7 @@ it.each(['full-access', 'own'])(
     const current = await rigOn('ask')
     const running = await current.workingSend()
     const sent = current.send('Codex, wider', 'queue-if-active', {
-      targetSelection: { agent: 'codex', permissionMode: picked }
+      targetSelection: { agent: 'pi', permissionMode: picked }
     })
     expect(await sent.result).toMatchObject({ ok: true })
     await current.settleAccepted(running, 'running')
@@ -71,7 +71,7 @@ it("runs each picked card with its own pick's model, never the outgoing agent's"
     // An over-long effort drops only itself, never the valid model beside it.
     const queued = current.send(text, 'queue-if-active', {
       carried: outgoing,
-      targetSelection: { agent: 'codex', options: { model, effort: 'x'.repeat(65) } }
+      targetSelection: { agent: 'pi', options: { model, effort: 'x'.repeat(65) } }
     })
     expect(await queued.result).toMatchObject({ ok: true })
   }
@@ -93,7 +93,7 @@ it('resolves the target account under the permission mode the switch commits', a
   await current.settleAccepted(first, 'first')
 
   const sent = current.send('Ask first on Codex', undefined, {
-    targetSelection: { agent: 'codex', permissionMode: 'ask' }
+    targetSelection: { agent: 'pi', permissionMode: 'ask' }
   })
   expect(await sent.result).toMatchObject({ ok: true })
   await eventually(() => expect(current.store.getRecord(SESSION)?.provider).toBe('codex'))
@@ -114,7 +114,7 @@ async function queueSonnetPick(): Promise<{
   const running = await current.workingSend()
   const queued = await current.send('Picked Sonnet', 'queue-if-active', {
     carried: { model: 'claude-opus-4-8' },
-    targetSelection: { agent: 'claude', options: { model: 'claude-sonnet-5-5' } }
+    targetSelection: { agent: 'pi', options: { model: 'claude-sonnet-5-5' } }
   }).result
   if (!queued.ok || !('queued' in queued.value)) {
     throw new Error('expected the pick to queue')
@@ -151,7 +151,7 @@ it("sends a card picked for another agent now on that agent, with the pick's opt
   const running = await current.workingSend()
   const queued = await current.send('For Codex', 'queue-if-active', {
     carried: { model: 'claude-opus-4-8' },
-    targetSelection: { agent: 'codex', options: { model: 'gpt-6.1-sol' } }
+    targetSelection: { agent: 'pi', options: { model: 'gpt-6.1-sol' } }
   }).result
   if (!queued.ok || !('queued' in queued.value)) {
     throw new Error('expected the pick to queue')

@@ -50,7 +50,7 @@ const messages: NativeChatMessage[] = [
 function sessionOf(rows: NativeChatMessage[]): NativeChatLiveSession {
   return {
     messages: rows,
-    agent: 'claude',
+    agent: 'pi',
     sessionId: 'fixture',
     status: 'ready',
     readPhase: 'ready',

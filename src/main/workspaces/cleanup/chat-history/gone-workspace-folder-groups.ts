@@ -1,6 +1,5 @@
 import type { RuntimeStore } from '../../../runtime/construction/runtime-store-contract'
 import type { WorkspaceCleanupCodexReconciliationSummary } from '../../../../shared/workspace-cleanup/workspace-cleanup-run'
-import { mergeCodexReconciliationSummaries } from '../../../codex/history/cleanup/codex-rollout-state-reconciliation'
 import {
   createFolderSiblingNames,
   goneFolderKey,
@@ -183,12 +182,6 @@ export async function sweepGoneWorkspaceFolderGroups<T>(
     result.deleted += removed.deleted
     result.failed += removed.failed
     result.freedBytes += removed.freedBytes
-    if (removed.codexReconciliation) {
-      result.codexReconciliation = mergeCodexReconciliationSummaries(
-        result.codexReconciliation,
-        removed.codexReconciliation
-      )
-    }
     for (const sessionId of removed.skipped ?? []) {
       ;(result.skipped ??= []).push(sessionId)
     }

@@ -4,31 +4,11 @@ export const AGENT_CLI_UPDATE_RUNTIME_CAPABILITY = 'agent-cli-update.v1' as cons
 export const AGENT_CLI_UPDATE_MOBILE_RUNTIME_CAPABILITY = 'agent-cli-update.mobile.v1' as const
 
 /** Every agent whose own CLI a native chat runs. */
-export const AGENT_CLI_UPDATE_AGENTS = [
-  'claude',
-  'codex',
-  'grok',
-  'opencode',
-  'opencode2',
-  'omp',
-  'copilot',
-  'kimi',
-  'cursor',
-  'hermes',
-  'goose',
-  'aug',
-  'kilo',
-  'mimo-code',
-  'qwen-code',
-  'devin',
-  'codebuddy',
-  'antigravity',
-  'dsh'
-] as const
-export type AgentCliUpdateAgent = (typeof AGENT_CLI_UPDATE_AGENTS)[number]
+export const AGENT_CLI_UPDATE_AGENTS = ['pi'] as const
+export type AgentCliUpdateAgent = (typeof AGENT_CLI_UPDATE_AGENTS)[number] | (string & {})
 
 /** What a check without `agents` answers, so clients that predate the list never see an agent they can't name. */
-export const LEGACY_AGENT_CLI_UPDATE_AGENTS: readonly AgentCliUpdateAgent[] = ['claude', 'codex']
+export const LEGACY_AGENT_CLI_UPDATE_AGENTS: readonly AgentCliUpdateAgent[] = ['pi']
 
 export function isAgentCliUpdateAgent(agent: string): agent is AgentCliUpdateAgent {
   return AGENT_CLI_UPDATE_AGENTS.some((known) => known === agent)

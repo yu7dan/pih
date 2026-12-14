@@ -16,7 +16,7 @@ function seedClaudeTab(sessionId: string): void {
     id: 'tab-1',
     ptyId: null,
     worktreeId: WT,
-    title: 'claude',
+    title: 'pi',
     customTitle: null,
     color: null,
     sortOrder: 0,
@@ -37,7 +37,7 @@ function seedClaudeTab(sessionId: string): void {
           prompt: '',
           updatedAt: 1,
           stateStartedAt: 1,
-          agentType: 'claude',
+          agentType: 'pi',
           paneKey: `tab-1:${LEAF}`,
           tabId: 'tab-1',
           worktreeId: WT,
@@ -64,7 +64,7 @@ describe('a renamed agent tab keeps its name after the user closes it', () => {
     useAppStore.getState().setTabCustomTitle('tab-1', 'My name')
     useAppStore.getState().closeTab('tab-1')
     expect(useAppStore.getState().tabsByWorktree[WT] ?? []).toHaveLength(0)
-    expect(getSavedTerminalSessionName('local', 'claude', 's-1')).toBe('My name')
+    expect(getSavedTerminalSessionName('local', 'pi', 's-1')).toBe('My name')
     expect(useAppStore.getState().recentlyClosedTerminalTabsByWorktree[WT]?.[0]?.customTitle).toBe(
       'My name'
     )
@@ -79,7 +79,7 @@ describe('a renamed agent tab keeps its name after the user closes it', () => {
       ['Renamed']
     )
     const { tabId } = launchAiVaultSessionInNewTab({
-      agent: 'claude',
+      agent: 'pi',
       worktreeId: WT,
       command: 'claude --resume s-2',
       providerSession: { key: 'session_id', id: 's-2' }
@@ -91,12 +91,12 @@ describe('a renamed agent tab keeps its name after the user closes it', () => {
   it('saves no name for an unrenamed tab and forgets a cleared one', () => {
     seedClaudeTab('s-3')
     useAppStore.getState().closeTab('tab-1')
-    expect(getSavedTerminalSessionName('local', 'claude', 's-3')).toBeNull()
+    expect(getSavedTerminalSessionName('local', 'pi', 's-3')).toBeNull()
 
     seedClaudeTab('s-4')
     useAppStore.getState().setTabCustomTitle('tab-1', 'Temp')
     useAppStore.getState().setTabCustomTitle('tab-1', null)
     useAppStore.getState().closeTab('tab-1')
-    expect(getSavedTerminalSessionName('local', 'claude', 's-4')).toBeNull()
+    expect(getSavedTerminalSessionName('local', 'pi', 's-4')).toBeNull()
   })
 })

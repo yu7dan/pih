@@ -79,7 +79,7 @@ it('leaves the owner’s read marks to the owner when a teammate opens and reads
         source: 'slack',
         externalId: 'C1:1',
         sessionId: O,
-        agent: 'codex',
+        agent: 'pi',
         paneKey: O,
         createdAt: 1,
         seenAt: null

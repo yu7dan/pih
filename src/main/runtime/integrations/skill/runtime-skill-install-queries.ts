@@ -128,7 +128,9 @@ export class RuntimeSkillInstallQueries extends RuntimeSkillInstallCommands {
     })
     return target.kind === 'wsl'
       ? Object.fromEntries(
-          Object.entries(roots).map(([provider, root]) => [provider, toLinuxPath(root)])
+          Object.entries(roots).flatMap(([provider, root]) =>
+            typeof root === 'string' ? [[provider, toLinuxPath(root)]] : []
+          )
         )
       : roots
   }

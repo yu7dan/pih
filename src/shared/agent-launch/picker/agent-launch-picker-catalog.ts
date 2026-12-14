@@ -4,7 +4,6 @@ import {
   discoveredModel,
   structuredModelEfforts
 } from '../../agent-session/options/model-catalog/structured-agent-session-discovered-model'
-import { createClaudeCatalogOptions } from '../../agent-session/options/catalog-providers/agent-session-option-catalog-claude-codex'
 import type {
   CatalogModel,
   CatalogOption
@@ -75,22 +74,12 @@ export function agentPickerEntryOptions(
         (model !== undefined || !option.apply.composedIntoModel)
     )
   }
-  if (entry.agent === 'claude') {
-    options = createClaudeCatalogOptions({
-      effortLevelIds: live.efforts.map((choice) => choice.value),
-      supportsFastMode:
-        live.supportsFastMode === true && entry.catalog.fastModeSupport?.supported !== false
-    })
-  }
-  if (surface === 'chat' || entry.agent === 'codex') {
+  if (surface === 'chat') {
     const dynamic = discoveredModel(
       live,
       entry.catalog.fastModeSupport?.supported !== false,
       entry.agent
     ).options
-    if (entry.agent === 'codex') {
-      options = options.filter((option) => option.id !== 'serviceTier' && option.id !== 'fastMode')
-    }
     for (const option of dynamic) {
       if (!options.some((existing) => existing.id === option.id)) {
         const mapping = getAgentSessionOptionLaunchCatalog(entry.agent)?.unknownModelOptions?.find(
@@ -178,9 +167,9 @@ export function agentPickerModels(
 /** Terminal discovery is a separate change; these menus keep their existing catalog policy. */
 export function agentPickerUsesComposerModelMenu(
   entry: ModelMenuEntry,
-  surface: AgentPickerSurface
+  _surface: AgentPickerSurface
 ) {
-  return !entry.textGeneration && !(entry.agent === 'antigravity' && surface === 'terminal')
+  return !entry.textGeneration
 }
 
 export function agentPickerModelFromCatalogModel(model: CatalogModel): AgentPickerModel {

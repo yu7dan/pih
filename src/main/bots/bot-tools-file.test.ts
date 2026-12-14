@@ -159,7 +159,7 @@ const signedInNotion = async () => {
     folder,
     signInFolder: folder,
     otherBotFolders: [],
-    agent: 'gemini'
+    agent: 'pi'
   }
   const id = newBotToolCredentialId()
   await addBotTool(
@@ -234,7 +234,7 @@ describe('an edited tool', () => {
       folder,
       signInFolder: folder,
       otherBotFolders: [],
-      agent: 'gemini'
+      agent: 'pi'
     }
     await writeBotToolServers(folder, [{ ...notion, headers: { authorization: SECRET } }])
     const [before] = await readBotToolServers(folder)

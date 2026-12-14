@@ -109,13 +109,13 @@ function editing(index: number, width: number) {
           <NativeChatQueuedMessageList
             controller={controller(edited)}
             chatWorktreeId={null}
-            editAttachTo={{ terminalTabId: 'queued-edit-fixture-tab', agent: 'claude', transport }}
+            editAttachTo={{ terminalTabId: 'queued-edit-fixture-tab', agent: 'pi', transport }}
           />
           <NativeChatComposer
             terminalTabId="queued-edit-fixture-tab"
             paneKey="queued-edit-fixture-pane"
             targetPtyId={null}
-            agent="claude"
+            agent="pi"
           />
         </NativeChatDock>
       </div>

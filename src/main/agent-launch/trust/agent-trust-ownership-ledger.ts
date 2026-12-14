@@ -1,6 +1,5 @@
-import { mkdirSync } from 'node:fs'
+import { mkdirSync, readFileSync } from 'node:fs'
 import { dirname } from 'node:path'
-import { readAgentStateJsonFileSync } from '../../codex/configuration/agent-state-file-reader'
 import { writeFileAtomically } from '../../filesystem/atomic-file-publication'
 
 /**
@@ -68,7 +67,7 @@ export function createAgentTrustOwnershipLedger(
   // state degrades to "nothing recorded", never to deleting an unrecorded entry.
   const read = (): CreatedTrustLedger => {
     try {
-      const parsed: unknown = readAgentStateJsonFileSync(ledgerPath())
+      const parsed: unknown = JSON.parse(readFileSync(ledgerPath(), 'utf8'))
       return typeof parsed === 'object' &&
         parsed !== null &&
         'created' in parsed &&

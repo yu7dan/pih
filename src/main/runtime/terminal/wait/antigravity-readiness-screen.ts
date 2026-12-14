@@ -176,7 +176,7 @@ export function detectAntigravityAnnouncementBlockedReason(
 /** tui-idle announcement block for a pane that is agy's or unidentified. Why lazy: an unidentified
  *  pane pays the screen read only once its title or tail points at agy, never per streamed chunk. */
 export function detectPaneAntigravityAnnouncement(
-  agent: 'antigravity' | null,
+  agent: string | null,
   title: string | null | undefined,
   readScreen: () => readonly string[] | null,
   tail: string

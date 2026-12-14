@@ -20,7 +20,7 @@ function makeBot(overrides: Partial<Bot> = {}): Bot {
     hostId: 'local',
     folder: 'reviewer',
     folderWorkspaceId: 'fw-1',
-    agent: 'claude',
+    agent: 'pi',
     avatar: null,
     paused: false,
     permissionMode: 'ask',
@@ -64,7 +64,7 @@ describe('bot home', () => {
     expect(JSON.parse(await readFile(join(folder, 'bot.json'), 'utf8'))).toEqual({
       id: 'bot-1',
       name: 'Reviewer',
-      agent: 'claude',
+      agent: 'pi',
       avatar: null,
       members: []
     })
@@ -78,7 +78,7 @@ describe('bot home', () => {
     await writeFile(join(folder, 'memory', 'repos.md'), 'notes\n')
     await writeFile(join(folder, 'AGENTS.md'), 'hand edit\n')
 
-    await writeBotHome(fs, folder, makeBot({ name: 'Critic', agent: 'codex' }))
+    await writeBotHome(fs, folder, makeBot({ name: 'Critic', agent: 'pi' }))
 
     expect(await readFile(join(folder, 'SOUL.md'), 'utf8')).toBe('Terse and kind.\n')
     expect(await readFile(join(folder, 'MEMORY.md'), 'utf8')).toBe(

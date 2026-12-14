@@ -67,12 +67,12 @@ const liveServiceTier: SessionOptionDescriptor = {
 
 describe('buildHarnessSwitcherChatEntries', () => {
   it('populates live choices on a stub active entry, scoping efforts and Fast/Speed metadata to the current model', () => {
-    const result = buildHarnessSwitcherChatEntries([], 'claude', 'claude', 'high', liveModel, [
+    const result = buildHarnessSwitcherChatEntries([], 'pi', 'pi', 'high', liveModel, [
       liveEffort,
       liveFastMode,
       liveServiceTier
     ])
-    const active = result.find((entry) => entry.agent === 'claude')
+    const active = result.find((entry) => entry.agent === 'pi')
     expect(active?.catalogRead).toBe('settled')
     expect(active?.catalog.origin).toBe('live-session')
     const models = active ? agentPickerModels(active, 'chat') : []
@@ -91,7 +91,7 @@ describe('buildHarnessSwitcherChatEntries', () => {
 
   it('keeps an existing settled host catalog untouched', () => {
     const launcherEntry: AgentPickerEntry = {
-      agent: 'claude',
+      agent: 'pi',
       label: 'Claude',
       rows: [],
       surfaces: ['chat'],
@@ -122,8 +122,8 @@ describe('buildHarnessSwitcherChatEntries', () => {
 
     const result = buildHarnessSwitcherChatEntries(
       [launcherEntry],
-      'claude',
-      'claude',
+      'pi',
+      'pi',
       'high',
       liveModel,
       [liveEffort, liveFastMode, liveServiceTier]

@@ -1,7 +1,6 @@
 // A subscriber's status stream follows whichever installation Install acts on now.
 
 import type { RpcContext } from '../../core'
-import { ACP_HOST_BACKEND_SETTING_KEYS } from '../../../../acp/launch/acp-launch-contract'
 import type { ManagedRuntimeInstallState } from '../../../../../shared/agent-launch/installation/managed-runtime-install'
 import type { ManagedRuntimeInstallation } from '../../../../node-runtime/managed-runtime-installation'
 import type { RevisionClock } from '../../../events/revisioned-state'
@@ -66,18 +65,8 @@ export async function streamManagedRuntimeInstall(
     }
   }
   const stops = choice.all.map((each) => each.subscribe(() => void follow()))
-  // The choice may follow a setting the host backend weighs, such as a chat's account type.
-  const stopSettings =
-    choice.all.length > 1
-      ? ctx.runtime.requireStore().onSettingsChanged?.((updates) => {
-          if (ACP_HOST_BACKEND_SETTING_KEYS.some((key) => key in updates)) {
-            void follow()
-          }
-        })
-      : undefined
   dispose = () => {
     stops.forEach((stop) => stop())
-    stopSettings?.()
   }
   emit(first)
   // Catches a revision between the first read and the subscribe.

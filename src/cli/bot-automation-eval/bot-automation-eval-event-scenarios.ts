@@ -15,7 +15,7 @@ function botWith(connectors: { slack?: boolean; github?: boolean; linear?: boole
       bots: [
         {
           ...EVAL_BOT,
-          agent: 'claude' as const,
+          agent: 'pi' as const,
           slack: connectors.slack ? EVAL_BOT.slack : null,
           github: connectors.github ? EVAL_BOT.github : null,
           linear: connectors.linear ? EVAL_BOT.linear : null

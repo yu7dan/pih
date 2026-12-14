@@ -48,7 +48,7 @@ function makeLiveEntry(
     prompt: '',
     updatedAt,
     stateStartedAt: 1,
-    agentType: 'claude',
+    agentType: 'pi',
     paneKey: `${tabId}:${leafId}`,
     tabId,
     worktreeId,
@@ -107,7 +107,7 @@ function seedFleet(workspaceCount: number): void {
         paneKey,
         tabId: agentTab,
         worktreeId: wt,
-        agent: 'codex',
+        agent: 'pi',
         providerSession: { key: 'session_id', id: `sleep-s-${i}` },
         prompt: '',
         state: 'done',
@@ -117,7 +117,7 @@ function seedFleet(workspaceCount: number): void {
       }
     } else {
       conversations[paneKey] = {
-        agent: 'claude',
+        agent: 'pi',
         executionHostId: 'local',
         connectionId: null,
         paneKey,
@@ -251,7 +251,7 @@ function measureWideTabAtScale(paneCount: number) {
     const paneKey = `tab-wide:${leaves[i]}`
     liveRows.push([paneKey, makeLiveEntry('wt-wide', 'tab-wide', leaves[i], `wide-s-${i}`)])
     conversations[paneKey] = {
-      agent: 'claude',
+      agent: 'pi',
       executionHostId: 'local',
       connectionId: null,
       paneKey,

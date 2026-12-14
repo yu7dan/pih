@@ -2,27 +2,31 @@ import type {
   BackendConnectionListener,
   BackendConnectionPurpose
 } from '../../shared/backend/backend-service-contract'
-import type { PreloadApi } from '../api-types'
 
-type UsageProviderApiKey = 'claudeUsage' | 'codexUsage' | 'openCodeUsage' | 'museUsage'
-type UsageProviderApi = PreloadApi[UsageProviderApiKey]
-type UsageRangeArgs = { scope: string; range: string }
+export type UsageRangeArgs = { scope: string; range: string }
 
-export function createUsageProviderApi<Key extends UsageProviderApiKey>(
-  ipc: {
-    invoke(channel: string, args?: unknown, purpose?: BackendConnectionPurpose): Promise<unknown>
-    onConnectionChanged?: (listener: BackendConnectionListener) => () => void
-  },
-  prefix: Key
-): PreloadApi[Key]
+export type UsageProviderApi = {
+  onConnectionChanged?: (listener: BackendConnectionListener) => () => void
+  getScanState: (purpose?: BackendConnectionPurpose) => Promise<unknown>
+  setEnabled: (args: { enabled: boolean }) => Promise<unknown>
+  refresh: (args?: { force?: boolean }) => Promise<unknown>
+  getSnapshot: (
+    args: UsageRangeArgs & { limit?: number },
+    purpose?: BackendConnectionPurpose
+  ) => Promise<unknown>
+  getSummary: (args: UsageRangeArgs) => Promise<unknown>
+  getDaily: (args: UsageRangeArgs) => Promise<unknown>
+  getBreakdown: (args: UsageRangeArgs & { kind: string }) => Promise<unknown>
+  getRecentSessions: (args: UsageRangeArgs & { limit?: number }) => Promise<unknown>
+}
+
 export function createUsageProviderApi(
   ipc: {
     invoke(channel: string, args?: unknown, purpose?: BackendConnectionPurpose): Promise<unknown>
     onConnectionChanged?: (listener: BackendConnectionListener) => () => void
   },
-  prefix: UsageProviderApiKey
+  prefix: string
 ): UsageProviderApi {
-  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: The prefix selects its typed service methods; only the transport boundary erases their return types.
   return {
     ...(ipc.onConnectionChanged ? { onConnectionChanged: ipc.onConnectionChanged } : {}),
     getScanState: (purpose?: BackendConnectionPurpose) =>
@@ -41,5 +45,5 @@ export function createUsageProviderApi(
       ipc.invoke(`${prefix}:getBreakdown`, args),
     getRecentSessions: (args: UsageRangeArgs & { limit?: number }) =>
       ipc.invoke(`${prefix}:getRecentSessions`, args)
-  } as UsageProviderApi
+  }
 }

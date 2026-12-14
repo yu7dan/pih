@@ -6,11 +6,11 @@ import {
 } from './dictation-cleanup'
 
 function settingsWith(
-  dictationCleanup: { agentId?: 'claude' | 'custom' | null } | undefined,
+  dictationCleanup: { agentId?: 'pi' | 'custom' | null } | undefined,
   customAgentCommand = 'ollama run llama3.1 {prompt}'
 ) {
   return {
-    defaultTuiAgent: 'claude' as const,
+    defaultTuiAgent: 'pi' as const,
     sourceControlAi: {
       ...normalizeSourceControlAiSettings(undefined),
       agentId: 'custom' as const,
@@ -35,10 +35,10 @@ describe('dictationCleanupUsesCustomCommand', () => {
   it('treats an explicit default agent as not the Custom command, like the resolver', () => {
     const settings = settingsWith({ agentId: null })
     expect(dictationCleanupUsesCustomCommand(settings)).toBe(false)
-    expect(resolveDictationCleanupAgent(settings)).toBe('claude')
+    expect(resolveDictationCleanupAgent(settings)).toBe('pi')
   })
 
   it('is false when cleanup picks a TUI agent', () => {
-    expect(dictationCleanupUsesCustomCommand(settingsWith({ agentId: 'claude' }))).toBe(false)
+    expect(dictationCleanupUsesCustomCommand(settingsWith({ agentId: 'pi' }))).toBe(false)
   })
 })

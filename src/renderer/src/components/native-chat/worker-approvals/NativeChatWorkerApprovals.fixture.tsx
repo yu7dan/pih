@@ -29,7 +29,7 @@ function worker(label: string): OrchestrationCrewRow {
     partyKey: label,
     role: 'worker',
     label,
-    agentKind: 'claude',
+    agentKind: 'pi',
     status: 'blocked',
     openTarget: { kind: 'terminal', handle: `term_${label}` }
   }
@@ -173,7 +173,7 @@ const transcript: NativeChatLiveSession = {
     reply('next', 'user', 7, 'Also check the tree spacing.'),
     reply('ack', 'assistant', 8, 'Added it to the worker task.')
   ],
-  agent: 'claude',
+  agent: 'pi',
   sessionId: 'fixture',
   status: 'ready',
   readPhase: 'ready',

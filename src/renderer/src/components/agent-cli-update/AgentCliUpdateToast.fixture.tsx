@@ -8,7 +8,7 @@ import { AgentCliUpdateToast, type AgentCliUpdateToastView } from './AgentCliUpd
 import type { AgentCliUpdateToastItem } from './AgentCliUpdateToastList'
 
 const AUTO: [AgentCliUpdateAgent, string, string][] = [
-  ['codex', '0.169.1', '0.172.0'],
+  ['pi', '0.169.1', '0.172.0'],
   ['opencode', '2.0.16', '2.4.1'],
   ['opencode2', '2.0.16', '2.4.1'],
   ['omp', '18.12.6', '19.1.1'],

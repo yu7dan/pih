@@ -24,7 +24,7 @@ const seeds: WorkspaceSeed[] = [
   {
     id: 'approval',
     name: 'approve-install',
-    agents: [{ agentType: 'codex', state: 'waiting', minutesAgo: 1 }]
+    agents: [{ agentType: 'pi', state: 'waiting', minutesAgo: 1 }]
   },
   { id: 'checks', name: 'verify-checks', agents: [] },
   { id: 'results', name: 'collect-results', agents: [] },

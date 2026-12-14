@@ -25,14 +25,14 @@ it('preserves first workspace representative for a shared conversation when a la
     id: 'tab-w1',
     entityId: sessionId,
     worktreeId: 'wt-1',
-    agentSessionAgent: 'claude',
+    agentSessionAgent: 'pi',
     label: 'Chat'
   })
   const w2Tab = makeStructuredChatTab({
     id: 'tab-w2',
     entityId: sessionId,
     worktreeId: 'wt-2',
-    agentSessionAgent: 'claude',
+    agentSessionAgent: 'pi',
     label: 'Chat'
   })
   if (!isStructuredTab(w1Tab) || !isStructuredTab(w2Tab)) {
@@ -53,7 +53,7 @@ it('preserves first workspace representative for a shared conversation when a la
       {
         sessionId,
         workspaceId: 'wt-1',
-        agent: 'claude',
+        agent: 'pi',
         status: 'working',
         latestPrompt: 'working',
         updatedAt: FIXED_UPDATED_AT
@@ -76,7 +76,7 @@ it('preserves first workspace representative for a shared conversation when a la
     id: 'tab-w2-other',
     entityId: 'other-session',
     worktreeId: 'wt-2',
-    agentSessionAgent: 'claude',
+    agentSessionAgent: 'pi',
     label: 'Other'
   })
   useAppStore.setState({
@@ -106,21 +106,21 @@ it('selects earlier untouched survivor over later dirty workspace when the repre
     id: 'tab-w1',
     entityId: sessionId,
     worktreeId: 'wt-1',
-    agentSessionAgent: 'claude',
+    agentSessionAgent: 'pi',
     label: 'Chat'
   })
   const w2Tab = makeStructuredChatTab({
     id: 'tab-w2',
     entityId: sessionId,
     worktreeId: 'wt-2',
-    agentSessionAgent: 'claude',
+    agentSessionAgent: 'pi',
     label: 'Chat'
   })
   const w3Tab = makeStructuredChatTab({
     id: 'tab-w3',
     entityId: sessionId,
     worktreeId: 'wt-3',
-    agentSessionAgent: 'claude',
+    agentSessionAgent: 'pi',
     label: 'Chat'
   })
   if (!isStructuredTab(w1Tab) || !isStructuredTab(w2Tab) || !isStructuredTab(w3Tab)) {
@@ -142,7 +142,7 @@ it('selects earlier untouched survivor over later dirty workspace when the repre
       {
         sessionId,
         workspaceId: 'wt-1',
-        agent: 'claude',
+        agent: 'pi',
         status: 'working',
         latestPrompt: 'working',
         updatedAt: FIXED_UPDATED_AT
@@ -156,7 +156,7 @@ it('selects earlier untouched survivor over later dirty workspace when the repre
     id: 'tab-w3-other',
     entityId: 'other-session-3',
     worktreeId: 'wt-3',
-    agentSessionAgent: 'claude',
+    agentSessionAgent: 'pi',
     label: 'Other'
   })
   // Close wt-1's rep tab while wt-2 stays untouched and wt-3 is edited in the same frame.
@@ -182,14 +182,14 @@ it('selects the first listed tab when a workspace prepends a duplicate structure
     id: 'tab-a',
     entityId: sessionId,
     worktreeId: 'wt-1',
-    agentSessionAgent: 'claude',
+    agentSessionAgent: 'pi',
     label: 'Chat A'
   })
   const tabB = makeStructuredChatTab({
     id: 'tab-b',
     entityId: sessionId,
     worktreeId: 'wt-1',
-    agentSessionAgent: 'claude',
+    agentSessionAgent: 'pi',
     label: 'Chat B'
   })
   if (!isStructuredTab(tabA) || !isStructuredTab(tabB)) {
@@ -204,7 +204,7 @@ it('selects the first listed tab when a workspace prepends a duplicate structure
       {
         sessionId,
         workspaceId: 'wt-1',
-        agent: 'claude',
+        agent: 'pi',
         status: 'working',
         latestPrompt: 'working',
         updatedAt: FIXED_UPDATED_AT

@@ -34,7 +34,7 @@ function chat(index: number, trigger: ResumeCandidate['trigger'] = 'update'): Re
   return {
     sessionId: `chat-${index}`,
     workspaceId: 'demo-workspace',
-    agent: index % 2 === 0 ? 'claude' : 'codex',
+    agent: index % 2 === 0 ? 'pi' : 'pi',
     trigger,
     latestPrompt: PROMPTS[index % PROMPTS.length] ?? 'Untitled',
     recordedAt: NOW - (index + 1) * 7 * 60_000

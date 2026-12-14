@@ -4,7 +4,6 @@ import { isTuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent-co
 import type { StructuredAgentSessionRuntimeDeps } from '../installation/structured-agent-session-runtime-contract'
 import type { RuntimeStore } from '../../construction/runtime-store-contract'
 import { nativeChatShowsPromptSuggestions } from '../../../../shared/native-chat/settings/native-chat-appearance-settings'
-import { sharedCodexServersEnabled } from '../../../codex/app-server/shared-servers/codex-shared-server-rollout'
 
 /** Per-agent chat gates read from this host's current settings. */
 export function structuredAgentSettingGates(
@@ -14,15 +13,11 @@ export function structuredAgentSettingGates(
   | 'resolveAgentFullAccess'
   | 'piManagedExtensionsEnabled'
   | 'nativeChatPromptSuggestions'
-  | 'sharedCodexServers'
 > {
   return {
     resolveAgentFullAccess: (agent) =>
       isTuiAgent(agent) && preModeChatGetsFullAccess(agent, getSettings(), process.platform),
     piManagedExtensionsEnabled: () => isAgentStatusHooksEnabledForAgent(getSettings(), 'pi'),
     nativeChatPromptSuggestions: () => nativeChatShowsPromptSuggestions(getSettings()),
-    // Offered for this computer's chats only: a remote or WSL server runs plain Node, not Electron.
-    sharedCodexServers: () =>
-      process.versions.electron !== undefined && sharedCodexServersEnabled(getSettings())
   }
 }

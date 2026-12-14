@@ -81,7 +81,7 @@ export const hideShown = defineFixture({
 
 const session: NativeChatLiveSession = {
   messages,
-  agent: 'claude',
+  agent: 'pi',
   sessionId: 'fixture',
   status: 'ready',
   readPhase: 'ready',

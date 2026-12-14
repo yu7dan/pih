@@ -33,7 +33,7 @@ const now = Date.now()
 const awakeStatuses: AgentStatusEntry[] = awakeOwners.slice(1).map((owner) => ({
   paneKey: chatPaneKey(owner.chatSessionId),
   worktreeId: folderWorkspaceKey(owner.folderWorkspaceId),
-  agentType: 'claude',
+  agentType: 'pi',
   prompt: '',
   state: 'done',
   updatedAt: now - 60_000,
@@ -60,7 +60,7 @@ export const awakeRows = defineFixture({
               worktreeId: workspaceId,
               groupId: `group-${owner.id}`,
               contentType: 'agent-session',
-              agentSessionAgent: 'claude'
+              agentSessionAgent: 'pi'
             })
           ]
         ]

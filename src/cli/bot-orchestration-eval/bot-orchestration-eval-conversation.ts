@@ -82,7 +82,7 @@ function turnArgs(
   home: string,
   sessionId: string | undefined
 ): string[] {
-  if (agent === 'claude') {
+  if (agent === 'pi') {
     const args = agentArgs(agent, preamble, message, home)
     const format = args.indexOf('json')
     args.splice(format, 1, 'stream-json', '--verbose')
@@ -209,7 +209,7 @@ export async function runBotThread(input: {
         timeoutMs: input.timeoutMs
       })
       const parsed =
-        input.agent === 'claude' ? parseClaude(result.stdout) : parseCodex(result.stdout)
+        input.agent === 'pi' ? parseClaude(result.stdout) : parseCodex(result.stdout)
       sessionId = parsed.sessionId ?? sessionId
       const log = (await readFile(join(evalFolder(home), 'log.jsonl'), 'utf8'))
         .split('\n')

@@ -56,7 +56,7 @@ function resumeCommand(terminalWindowsShell: string, filePath: string = UBUNTU_T
     state: stateWithShell(terminalWindowsShell),
     worktreeId: WORKSPACE,
     session: {
-      agent: 'omp',
+      agent: 'pi',
       sessionId: '01a2',
       cwd: '/home/me/repo',
       codexHome: null,

@@ -11,7 +11,6 @@ import {
   ensureClaudeAgentTeamsShimDir,
   resolveClaudeAgentTeamsShimBin
 } from './claude-agent-teams-shim-env'
-import { applyClaudeEnvPatch } from '../../../claude-accounts/runtime-auth/environment'
 import { worktreeIdsEqual } from '../../../../shared/worktree/id'
 import { splitPanePendingError } from './terminal-split-retry'
 import {
@@ -164,8 +163,8 @@ export abstract class OrcaRuntimeWithResolveTerminalSplitSourceAuthority extends
       ...args.baseEnv
     }
     const auth = args.prepareAuth && this.prepareClaudeAuth ? await this.prepareClaudeAuth() : null
-    if (auth) {
-      applyClaudeEnvPatch(baseEnv, auth.envPatch)
+    if (auth?.envPatch) {
+      Object.assign(baseEnv, auth.envPatch)
     }
     const shimDir = await ensureClaudeAgentTeamsShimDir()
     const shimBin = resolveClaudeAgentTeamsShimBin(baseEnv)

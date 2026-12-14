@@ -1,7 +1,7 @@
 // The agent and launch a bot automation's new conversations start on, and how a save compares them.
 import * as z from 'zod'
 import type { AutomationBotTarget } from '../automation-bot-target'
-import { BOT_AGENTS, type Bot } from '../bot-types'
+import { BOT_AGENTS, type Bot, type BotAgent } from '../bot-types'
 import { BotLaunchSchema } from './bot-launch'
 import { lazyZodSchema } from '../schema/lazy-zod-schema'
 
@@ -10,7 +10,10 @@ export const BotAgentSetupSchema = lazyZodSchema(() =>
   z.object({ agent: z.enum(BOT_AGENTS), launch: BotLaunchSchema.optional() }).strict()
 )
 
-export type BotAgentSetup = z.infer<typeof BotAgentSetupSchema>
+export type BotAgentSetup = {
+  agent: BotAgent
+  launch?: z.infer<typeof BotLaunchSchema>
+}
 
 function launchKey(setup: BotAgentSetup | undefined): string {
   const options = Object.entries(setup?.launch?.options ?? {}).sort(([a], [b]) =>

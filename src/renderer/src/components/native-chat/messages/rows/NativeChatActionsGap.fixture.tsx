@@ -29,7 +29,7 @@ function message(id: string, role: NativeChatMessage['role'], text: string): Nat
 
 function ActionsGap({ last }: { last: string }): React.JSX.Element {
   const session: NativeChatLiveSession = {
-    agent: 'claude',
+    agent: 'pi',
     sessionId: 'actions-gap',
     status: 'ready',
     readPhase: 'ready',

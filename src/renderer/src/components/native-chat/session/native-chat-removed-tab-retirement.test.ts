@@ -28,7 +28,7 @@ function chatTab(id: string, sessionId: string): Tab {
     worktreeId: 'wt',
     executionHostId: 'local',
     contentType: 'agent-session',
-    agentSessionAgent: 'claude',
+    agentSessionAgent: 'pi',
     label: 'chat',
     customLabel: null,
     color: null,
@@ -52,7 +52,7 @@ function send(clientMessageId: string, phase: StructuredAgentSessionPendingSend[
 describe('retireRemovedNativeChatTabs', () => {
   it("disposes a removed chat's worker feed, selection controller and recorded sends, keeping them while another tab shows it", () => {
     rereadOrchestrationSessionWorkersOnNewRow(LOCAL, 'session-1')
-    const controller = structuredSessionSelectionController(LOCAL, 'session-1', 'claude')
+    const controller = structuredSessionSelectionController(LOCAL, 'session-1', 'pi')
     const feeds = orchestrationSessionWorkersFeedCountForTests()
     publishStructuredAgentSessionSends('session-1', {
       entries: [send('recorded-1', 'recorded'), send('sending-1', 'sending')]
@@ -62,12 +62,12 @@ describe('retireRemovedNativeChatTabs', () => {
     const second = chatTab('tab-2', 'session-1')
     retireRemovedNativeChatTabs({ wt: [first, second] }, { wt: [second] }, 'wt', {})
     expect(orchestrationSessionWorkersFeedCountForTests()).toBe(feeds)
-    expect(structuredSessionSelectionController(LOCAL, 'session-1', 'claude')).toBe(controller)
+    expect(structuredSessionSelectionController(LOCAL, 'session-1', 'pi')).toBe(controller)
     expect(getStructuredAgentSessionPendingSends('session-1')).toHaveLength(2)
 
     retireRemovedNativeChatTabs({ wt: [second] }, { wt: [] }, 'wt', {})
     expect(orchestrationSessionWorkersFeedCountForTests()).toBe(feeds - 1)
-    expect(structuredSessionSelectionController(LOCAL, 'session-1', 'claude')).not.toBe(controller)
+    expect(structuredSessionSelectionController(LOCAL, 'session-1', 'pi')).not.toBe(controller)
     // A recorded echo is released; a send still in flight keeps its settlement.
     expect(
       getStructuredAgentSessionPendingSends('session-1').map((entry) => entry.clientMessageId)

@@ -35,13 +35,13 @@ function session(id: string, agent: AiVaultAgent, messageCount: number): AiVault
 
 // An older index can report no turns for a conversation whose preview shows one.
 const previewOnly: AiVaultSession = {
-  ...session('preview-only', 'claude', 0),
+  ...session('preview-only', 'pi', 0),
   previewMessages: [{ role: 'user', text: 'hi', timestamp: null }]
 }
 
 // A 'Not saved' row whose queued prompt can still be recovered.
 const recoverable: AiVaultSession = {
-  ...session('recoverable', 'claude', 0),
+  ...session('recoverable', 'pi', 0),
   queuedMessageCount: 1
 }
 
@@ -49,7 +49,7 @@ const recoverable: AiVaultSession = {
 const sessions = [
   session('conversation', 'opencode2', 4),
   session('cleared', 'opencode2', 0),
-  session('claude-empty', 'claude', 0),
+  session('claude-empty', 'pi', 0),
   previewOnly,
   recoverable
 ]
@@ -65,7 +65,7 @@ function listedIds(
   const { result } = renderHook(() =>
     useAiVaultPanelSessions(rows, mode, 'agent', {
       query: '',
-      agents: ['opencode2', 'claude'],
+      agents: ['opencode2', 'pi'],
       scope: 'all',
       sort: 'updated',
       activeWorktreePaths: [],

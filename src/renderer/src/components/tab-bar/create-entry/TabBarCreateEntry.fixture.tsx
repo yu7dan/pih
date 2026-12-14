@@ -20,7 +20,7 @@ const repo: Repo = {
 
 const worktree = makeWorktree({ id: WORKSPACE_ID, repoId: repo.id, path: '/workspace/orca' })
 const tabs = ['Claude recovery', 'Claude follow-up'].map((title, index) =>
-  makeTab({ id: `term-${index}`, worktreeId: WORKSPACE_ID, title, launchAgent: 'claude' })
+  makeTab({ id: `term-${index}`, worktreeId: WORKSPACE_ID, title, launchAgent: 'pi' })
 )
 const activeClaudeTab = tabs[0]!
 
@@ -93,8 +93,8 @@ function searchFixture(count: number) {
       activeGroupIdByWorktree: { [WORKSPACE_ID]: GROUP_ID },
       repos: [repo],
       worktreesByRepo: { [repo.id]: [worktree] },
-      localDetectedAgentIdsByContext: { host: ['claude', 'codex'] },
-      ensureDetectedAgents: async () => ['claude', 'codex'],
+      localDetectedAgentIdsByContext: { host: ['pi', 'pi'] },
+      ensureDetectedAgents: async () => ['pi', 'pi'],
       tabsByWorktree: { [WORKSPACE_ID]: fixtureTabs },
       groupsByWorktree: {
         [WORKSPACE_ID]: [

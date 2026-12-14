@@ -19,7 +19,7 @@ const item = makeTestBotItem(412, {
       latest: null,
       title: 'Trim the release checklist',
       state: 'working',
-      agent: 'claude',
+      agent: 'pi',
       host: null,
       startedAt: workingSince + 60_000,
       settledAt: null,

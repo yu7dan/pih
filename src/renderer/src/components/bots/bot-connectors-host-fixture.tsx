@@ -24,7 +24,7 @@ export const base: Bot = {
   hostId: 'local',
   folder: 'cos',
   folderWorkspaceId: 'fw-cos',
-  agent: 'claude',
+  agent: 'pi',
   avatar: mascotAvatar('K2'),
   paused: false,
   notifications: { needsPermission: true, taskComplete: true, couldNotFinish: true },
@@ -70,7 +70,7 @@ export const twoOfEach: Bot = {
 }
 
 // Signed in to Vercel on Claude Code, then switched to Codex, whose CLI holds no sign-in for it.
-export const switchedToCodex: Bot = { ...base, id: 'bot-codex', agent: 'codex' }
+export const switchedToCodex: Bot = { ...base, id: 'bot-codex', agent: 'pi' }
 
 const notAnswered = async (): Promise<{ ok: false; error: string }> => ({
   ok: false,
@@ -260,7 +260,7 @@ export function stub(options: StubOptions): void {
     'webhooks.list': () => ({ hooks: options.webhooks?.hooks ?? [] }),
     'webhooks.calls': () => ({ calls: options.webhooks?.calls ?? [] }),
     'bots.tools.list': () => ({
-      agent: 'claude',
+      agent: 'pi',
       own: options.owned
         ? options.owned
         : options.tools
@@ -275,7 +275,7 @@ export function stub(options: StubOptions): void {
     'bots.tools.context': () => ({
       folder: '/Users/sam/bots/cos',
       platform: 'darwin',
-      agent: 'claude'
+      agent: 'pi'
     }),
     'bots.tools.add': () => {
       if (options.addRefused) {

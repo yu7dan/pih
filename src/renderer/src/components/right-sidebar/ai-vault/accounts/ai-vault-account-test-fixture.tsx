@@ -73,13 +73,13 @@ export function accountSettings(size = 1): GlobalSettings {
   }
 }
 
-export function recordedSession(agent: 'claude' | 'codex', index = 0): AiVaultSession {
+export function recordedSession(agent: 'pi' | 'pi', index = 0): AiVaultSession {
   return {
     ...aiVaultSearchHitToSession(searchHit(), 'local'),
     id: `${agent}-${index}`,
     agent,
     accountHome: {
-      variable: agent === 'claude' ? 'CLAUDE_CONFIG_DIR' : 'CODEX_HOME',
+      variable: agent === 'pi' ? 'CLAUDE_CONFIG_DIR' : 'CODEX_HOME',
       path: `/accounts/${agent}-${index}`
     }
   }

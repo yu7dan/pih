@@ -59,7 +59,7 @@ const store = {
   pendingAutomationRunNavigation: null,
   runtimeEnvironments: [],
   selectedId: null,
-  defaultAgent: 'claude',
+  defaultAgent: 'pi',
   setSelectedId: () => undefined
 } as unknown as AutomationsPageStoreState
 // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: partial stub of only the fields the page's local state and refresh hook read.

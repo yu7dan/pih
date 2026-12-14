@@ -20,6 +20,10 @@ import type {
 } from '../../../shared/git/status/git-status-types'
 import type { ConflictResolution } from '../../../shared/source-control/listing/source-control-entry-actions'
 import type { GitPushTarget } from '../../../shared/worktree/types'
+import type { HostedReviewProvider } from '../../../shared/source-control/hosted-review/hosted-review-contracts'
+import type { ResolvedSourceControlAiGenerationParams } from '../../../shared/source-control/ai/source-control-ai-operation-resolution'
+import type { SourceControlAiSettings } from '../../../shared/source-control/ai/settings/source-control-ai-settings-types'
+import type { TuiAgent } from '../../../shared/agent-launch/catalog/tui-agent'
 import type { WorktreeAtRiskLocalFiles } from '../../../shared/worktree/removal/at-risk-local-files'
 import type { GitStageWorktreeScope } from '../../../shared/git/paths/git-stage-worktree-scope'
 import type {
@@ -194,9 +198,9 @@ export const gitApi = {
     worktreeId?: string
     repoId?: string
     connectionId?: string
-    sourceControlAiResolvedParams?: unknown
-    sourceControlAi?: unknown
-    agentCmdOverrides?: Record<string, string>
+    sourceControlAiResolvedParams?: ResolvedSourceControlAiGenerationParams
+    sourceControlAi?: SourceControlAiSettings
+    agentCmdOverrides?: Partial<Record<TuiAgent, string>>
   }) => ipcRenderer.invoke('git:generateCommitMessage', args),
   discoverCommitMessageModels: (args: {
     agentId: string
@@ -215,12 +219,12 @@ export const gitApi = {
     title: string
     body: string
     draft: boolean
-    provider?: unknown
+    provider?: HostedReviewProvider
     useTemplate?: boolean
     connectionId?: string
-    sourceControlAiResolvedParams?: unknown
-    sourceControlAi?: unknown
-    agentCmdOverrides?: Record<string, string>
+    sourceControlAiResolvedParams?: ResolvedSourceControlAiGenerationParams
+    sourceControlAi?: SourceControlAiSettings
+    agentCmdOverrides?: Partial<Record<TuiAgent, string>>
   }) => ipcRenderer.invoke('git:generatePullRequestFields', args),
   cancelGeneratePullRequestFields: (args: {
     worktreePath: string

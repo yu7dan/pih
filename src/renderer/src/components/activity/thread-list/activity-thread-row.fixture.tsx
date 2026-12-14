@@ -43,7 +43,7 @@ function thread(minutesAgo: number, unread: boolean): AgentPaneThread {
       sortOrder: 0,
       createdAt: 0
     },
-    agentType: 'codex',
+    agentType: 'pi',
     currentAgentState: 'working',
     currentAgentEntry: null,
     responsePreview: 'Checking the activity card layout in light and dark mode.',

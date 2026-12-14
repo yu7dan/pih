@@ -1,10 +1,7 @@
-import { createCodexSessionResumeLaunchPreparation } from '../../codex/history/resume/codex-session-resume-launch-preparation'
-import { mainProcessState as state } from '../main-process-state'
+export async function prepareCodexSessionResumeForLaunch(): Promise<null> {
+  return null
+}
 
-const desktopResumeLaunch = createCodexSessionResumeLaunchPreparation({
-  getRuntimeHome: () => state.core.codexRuntimeHome,
-  getSettings: () => state.store?.getSettings()
-})
-
-export const { prepareCodexSessionResumeForLaunch, prepareCodexPinnedLaunchHome } =
-  desktopResumeLaunch
+export async function prepareCodexPinnedLaunchHome(): Promise<null> {
+  return null
+}

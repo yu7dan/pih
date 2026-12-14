@@ -38,7 +38,7 @@ function makeSession(): AiVaultSession {
   return {
     id: 'row-1',
     executionHostId: LOCAL_EXECUTION_HOST_ID,
-    agent: 'codex',
+    agent: 'pi',
     sessionId: '0199a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a51',
     title: 'Test session',
     cwd: '/repo',
@@ -96,7 +96,7 @@ describe('closeUnmountedTerminalSplitPane fleet-scale inventory contract', () =>
         paneKey,
         worktreeId: 'wt-local',
         tabId: 'tab-split',
-        agentType: 'codex',
+        agentType: 'pi',
         providerSession: { key: 'session_id', id: session.sessionId }
       })
     }

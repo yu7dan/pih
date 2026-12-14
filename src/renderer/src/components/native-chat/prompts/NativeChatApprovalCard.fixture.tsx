@@ -74,7 +74,7 @@ const transcript: NativeChatLiveSession = {
     reply('ask', 'user', 0, 'Rebuild the dialog titles from the spec file.'),
     reply('answer', 'assistant', 1, 'Reading the spec, then I will run the script.')
   ],
-  agent: 'claude',
+  agent: 'pi',
   sessionId: 'fixture',
   status: 'ready',
   readPhase: 'ready',

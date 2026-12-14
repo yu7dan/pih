@@ -5,8 +5,35 @@
  *  is an error when an allowed command fails. Hook events do not say this: a deny or a No fires no PostToolUse or PostToolUseFailure.
  *  A call a Code Mode script makes (2.1.332) records no hook decision, and its deny message reads
  *  `Permission denied for <tool>: <message>`. */
-import { readClaudeTranscriptTailText } from '../../../../claude/transcripts/claude-transcript-tail-text'
+import { open, stat, type FileHandle } from 'node:fs/promises'
 import type { WorkerApprovalOutcome } from '../../../../../shared/orchestration/approvals/worker-approval-payload'
+
+
+async function readClaudeTranscriptTailText(
+  transcriptPath: string,
+  maxBytes: number
+): Promise<string | null> {
+  let file: FileHandle | null = null
+  try {
+    const stats = await stat(transcriptPath)
+    if (!stats.isFile()) {
+      return null
+    }
+    file = await open(transcriptPath, 'r')
+    const length = Math.min(stats.size, maxBytes)
+    const { buffer, bytesRead } = await file.read(
+      Buffer.alloc(length),
+      0,
+      length,
+      stats.size - length
+    )
+    return buffer.subarray(0, bytesRead).toString('utf8')
+  } catch {
+    return null
+  } finally {
+    await file?.close().catch(() => {})
+  }
+}
 
 export type ClaudeToolResult = { isError: boolean; text: string }
 /** What the transcript holds for one call so far: the hook decision Claude took, then its result. */

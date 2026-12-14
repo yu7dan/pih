@@ -29,13 +29,13 @@ describe('Windows missing Git Bash startup shell fallback', () => {
     expect(shell).toBe('powershell')
 
     const plan = buildAgentStartupPlan({
-      agent: 'claude',
+      agent: 'pi',
       prompt: "fix C:\\repo\\app's bug",
       cmdOverrides: {},
       platform: 'win32',
       shell
     })
-    expect(plan?.launchCommand).toBe("claude '--' 'fix C:\\repo\\app''s bug'")
+    expect(plan?.launchCommand).toBe("pi 'fix C:\\repo\\app''s bug'")
   })
 
   it('keeps POSIX quoting when Git Bash is installed or availability is unreported by an older host', () => {

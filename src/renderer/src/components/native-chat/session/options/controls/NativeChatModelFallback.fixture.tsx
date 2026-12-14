@@ -12,7 +12,7 @@ const head = JSON.stringify({
 const raw = {
   text: 'Claude sent content Orca cannot display yet',
   providerFrame: {
-    provider: 'claude',
+    provider: 'pi',
     kind: 'message:assistant:content:fallback',
     payload: { head, byteLength: head.length, digest: 'fixture', truncated: false }
   }

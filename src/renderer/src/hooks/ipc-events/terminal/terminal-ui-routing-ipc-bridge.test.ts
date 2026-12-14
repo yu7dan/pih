@@ -54,7 +54,7 @@ function hostLists(sessionIds: string[], snapshotVersion: number, active?: strin
         type: 'agent-session' as const,
         id: ids[index]!,
         sessionId,
-        agent: 'claude' as const,
+        agent: 'pi' as const,
         title: sessionId,
         isActive: sessionId === active
       })),

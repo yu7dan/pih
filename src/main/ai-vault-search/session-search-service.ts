@@ -91,7 +91,7 @@ export function createSessionSearchService({
                 }
               }
             : {})
-        }
+        } as never
       } catch (error) {
         if (!(error instanceof SessionSearchCursorError)) {
           throw error

@@ -12,7 +12,7 @@ function source(path: string, owner: SkillDiscoverySource['owner']): SkillDiscov
   return { id: path, label: path, path, sourceKind: 'home', providers: [], owner, exists: true }
 }
 
-const sources = [source(AGENTS_HOME, null), source(CLAUDE_HOME, 'claude')]
+const sources = [source(AGENTS_HOME, null), source(CLAUDE_HOME, 'pi')]
 
 function skill(rootPaths: string[]): DiscoveredSkill {
   return {

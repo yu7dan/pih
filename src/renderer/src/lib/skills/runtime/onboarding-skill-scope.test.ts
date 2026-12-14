@@ -19,12 +19,12 @@ const sources: SkillDiscoverySource[] = [
     exists: true
   },
   {
-    id: 'claude',
-    label: 'claude',
+    id: 'pi',
+    label: 'pi',
     path: '/home/u/.claude/skills',
     sourceKind: 'home',
     providers: [],
-    owner: 'claude',
+    owner: 'pi',
     exists: false
   }
 ]
@@ -60,16 +60,16 @@ function terminalReadiness(selectedAgent: TuiAgent) {
 
 describe('resolveOnboardingSkillScope', () => {
   it('does not count shared-only skills for a default terminal Claude and adds Claude to the install', () => {
-    expect(terminalReadiness('claude')).toEqual({
+    expect(terminalReadiness('pi')).toEqual({
       installed: false,
-      target: { kind: 'local', includeAgent: 'claude' }
+      target: { kind: 'local', includeAgent: 'pi' }
     })
   })
 
   it('keeps shared-only skills Done for a default terminal agent that reads them', () => {
-    expect(terminalReadiness('codex')).toEqual({
+    expect(terminalReadiness('pi')).toEqual({
       installed: true,
-      target: { kind: 'local', includeAgent: 'codex' }
+      target: { kind: 'local', includeAgent: 'pi' }
     })
   })
 

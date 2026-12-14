@@ -43,7 +43,7 @@ export function sleeping(paneKey: string, tabId: string): SleepingAgentSessionRe
     paneKey,
     tabId,
     worktreeId: WT,
-    agent: 'codex',
+    agent: 'pi',
     providerSession: { key: 'session_id', id: 'codex-1' },
     prompt: 'go',
     state: 'working',

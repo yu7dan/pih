@@ -146,7 +146,7 @@ function detailsFixture(width: number, on: boolean, toggle = false) {
             id: TAB,
             entityId: 'composer-details-session',
             contentType: 'agent-session',
-            agentSessionAgent: 'codex',
+            agentSessionAgent: 'pi',
             worktreeId: workspace.id,
             groupId: 'preview',
             executionHostId: 'local',

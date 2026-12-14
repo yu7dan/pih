@@ -1,4 +1,3 @@
-import { splitOpenCodeSqliteCandidate } from '../lifecycle/provider-handles/opencode-sqlite-session-path'
 import { buildBoundedSessionTranscript } from './agent-session-fork-context'
 import { normalizeAgentSessionConversationName } from '../conversation-naming/agent-session-conversation-name'
 import { defaultAgentChatLabel } from '../conversation-naming/agent-session-chat-label'
@@ -55,19 +54,7 @@ export function hasFullAgentSessionContext(source: AgentSessionContinuationSourc
 export function resolveAgentSessionContinuationTranscriptPath(
   source: Pick<AgentSessionContinuationSource, 'sourceAgent' | 'transcriptPath'>
 ): string | null {
-  const path = source.transcriptPath?.trim() || null
-  if (!path) {
-    return null
-  }
-  const agent = source.sourceAgent
-  // A database row reference names a whole store, never one readable transcript.
-  if (
-    (agent === 'opencode' || agent === 'opencode2' || agent === 'hermes' || agent === 'devin') &&
-    splitOpenCodeSqliteCandidate(path, agent)
-  ) {
-    return null
-  }
-  return path
+  return source.transcriptPath?.trim() || null
 }
 
 export function buildAgentSessionContinuationPrompt(

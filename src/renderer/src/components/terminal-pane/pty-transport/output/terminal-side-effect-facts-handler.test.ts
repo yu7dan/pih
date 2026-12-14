@@ -370,7 +370,7 @@ describe('batched side-effect title replay equivalence', () => {
         (event) =>
           event.type === 'agent-startup' &&
           event.ptyId === 'pty-a-split' &&
-          event.agent === 'claude'
+          event.agent === 'pi'
       )
     ).toBe(true)
     expect(batchedStore.getState().runtimePaneTitlesByTabId).toEqual(

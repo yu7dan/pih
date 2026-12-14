@@ -21,11 +21,11 @@ vi.mock(
 const settledMenuModel = {
   state: 'settled' as const,
   rows: [
-    { kind: 'chat' as const, agent: 'codex' as const },
-    { kind: 'chat' as const, agent: 'claude' as const }
+    { kind: 'chat' as const, agent: 'pi' as const },
+    { kind: 'chat' as const, agent: 'pi' as const }
   ],
   detection: {
-    detectedIds: ['codex', 'claude'],
+    detectedIds: ['pi', 'pi'],
     isLoading: false,
     isRefetching: false,
     error: null
@@ -87,8 +87,8 @@ const surface: SessionOptionsSurface = {
 }
 
 const baseHarnessSwitch: NativeChatHarnessSwitchControl = {
-  activeAgent: 'claude',
-  selectedAgent: 'claude',
+  activeAgent: 'pi',
+  selectedAgent: 'pi',
   pendingSwitch: null,
   switching: false,
   switchTo: async () => true
@@ -131,7 +131,7 @@ it('starts zero catalog reads on hover/focus, reads active agent first on open, 
   })
 
   expect(catalogCalls.length).toBeGreaterThan(0)
-  expect(catalogCalls[0]).toBe('claude')
+  expect(catalogCalls[0]).toBe('pi')
   expect(liveObservers()).toBeGreaterThan(0)
 
   await act(async () => {
@@ -156,7 +156,7 @@ it('reads zero catalogs for dimmed stub agents when harness switching is unavail
     fireEvent.keyDown(pill, { key: 'ArrowDown' })
   })
 
-  expect(catalogCalls.filter((agent) => agent !== 'claude')).toEqual([])
+  expect(catalogCalls.filter((agent) => agent !== 'pi')).toEqual([])
 
   await act(async () => {
     fireEvent.keyDown(document.activeElement ?? pill, { key: 'Escape' })

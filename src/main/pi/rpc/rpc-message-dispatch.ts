@@ -4,7 +4,7 @@ import {
   withProviderDiagnostic
 } from '../../../shared/agent-session/failures/agent-session-failure'
 import { agentSessionFailureWords } from '../../../shared/agent-session/failures/agent-session-failure-words'
-import { ClaudeDispatchContentError } from '../../claude/structured/dispatch/claude-structured-dispatch-content'
+import { PiInlineImageError } from './prompts/pi-inline-image'
 import { JsonlRpcResponseError } from '../../jsonl-rpc/peer-reply'
 import type {
   AgentSessionDispatchOutcome,
@@ -45,7 +45,7 @@ export async function dispatchPiRpcMessage(
     return {
       state: 'rejected',
       ...agentSessionFailureWords(
-        error instanceof PiRpcPromptError || error instanceof ClaudeDispatchContentError
+        error instanceof PiRpcPromptError || error instanceof PiInlineImageError
           ? error.failure
           : agentSessionFailureFact('attachmentUnreadable'),
         { agentName: 'Pi', surface: 'rejection' }

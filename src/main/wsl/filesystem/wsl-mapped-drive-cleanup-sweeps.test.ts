@@ -140,7 +140,7 @@ describe('the chat-history sweep, with projects in the drive', () => {
     const { classifySession } =
       await import('../../workspaces/cleanup/chat-history/swept-transcript-eligibility')
     const transcript = (filePath: string) => ({
-      agent: 'claude' as const,
+      agent: 'pi' as const,
       filePath,
       cwd: 'C:\\ws\\tool\\gone',
       modifiedAt: '2000-01-01T00:00:00.000Z',

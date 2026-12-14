@@ -161,7 +161,7 @@ export function historySession(overrides: Partial<AiVaultSession> = {}): AiVault
   return {
     id: `local:codex:${PROVIDER_SESSION}`,
     executionHostId: 'local',
-    agent: 'codex',
+    agent: 'pi',
     sessionId: PROVIDER_SESSION,
     title: 'Owned',
     cwd: '/repo',

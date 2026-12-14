@@ -115,7 +115,7 @@ export class SessionSearchFileRecords {
   updateProvisionalSession(
     rowId: number,
     identity: TranscriptSessionIdentity,
-    candidate: SessionFileCandidate
+    _candidate: SessionFileCandidate
   ): void {
     this.updateProvisionalStmt ??= this.db.prepare(
       `UPDATE sessions SET session_id = ?, title = ?, cwd = ?, cwd_key = ?,
@@ -127,7 +127,7 @@ export class SessionSearchFileRecords {
       identity.cwd,
       cwdKey(identity.cwd),
       identity.createdAt,
-      identity.updatedAt ?? (candidate.agent === 'cursor' ? candidate.file.modifiedAt : null),
+      identity.updatedAt ?? null,
       rowId
     )
   }
@@ -170,7 +170,7 @@ export class SessionSearchFileRecords {
       cwdKey(session.cwd),
       session.branch,
       session.createdAt,
-      session.updatedAt ?? (session.agent === 'cursor' ? session.modifiedAt : null),
+      session.updatedAt ?? null,
       session.messageCount,
       session.resumeCommand,
       contentHash.hash,

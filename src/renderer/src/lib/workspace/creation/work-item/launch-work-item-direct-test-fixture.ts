@@ -215,8 +215,8 @@ beforeEach(() => {
     branchNameOverride: 'feature/fix',
     pushTarget: { remoteName: 'origin', branchName: 'feature/fix' }
   })
-  mocks.ensureDetectedAgents.mockResolvedValue(['codex'])
-  mocks.ensureRemoteDetectedAgents.mockResolvedValue(['codex'])
+  mocks.ensureDetectedAgents.mockResolvedValue(['pi'])
+  mocks.ensureRemoteDetectedAgents.mockResolvedValue(['pi'])
   mocks.getConnectionId.mockReturnValue(null)
   mocks.createWorktree.mockResolvedValue({
     worktree: { id: 'repo-1::/repo/worktree', path: '/repo/worktree' },
@@ -253,7 +253,7 @@ beforeEach(() => {
     ],
     worktreesByRepo: {},
     settings: {
-      defaultTuiAgent: 'codex',
+      defaultTuiAgent: 'pi',
       disabledTuiAgents: [],
       agentCmdOverrides: {}
     },

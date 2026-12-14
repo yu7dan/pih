@@ -88,7 +88,7 @@ const OLD_BOT_FILE = {
   hostId: 'local',
   folder: 'reviewer',
   folderWorkspaceId: 'w1',
-  agent: 'codex',
+  agent: 'pi',
   avatar: null,
   paused: false,
   notifications: { needsPermission: true, taskComplete: true, couldNotFinish: true },

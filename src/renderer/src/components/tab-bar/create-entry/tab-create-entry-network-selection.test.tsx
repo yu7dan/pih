@@ -6,7 +6,7 @@ import { useNetworkSafeTabEntrySelection } from './tab-create-entry-network-sele
 
 const chat = (id: string, label: string): ActiveOption => ({
   kind: 'agent',
-  option: { agent: 'claude', aliases: [], label, id }
+  option: { agent: 'pi', aliases: [], label, id }
 })
 
 const select = (activeOptions: ActiveOption[], pinnedOptionId: string | null) =>

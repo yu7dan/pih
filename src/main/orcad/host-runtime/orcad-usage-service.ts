@@ -4,8 +4,6 @@ import type { AutomationUsageClient } from '../../../shared/backend/backend-serv
 import type { AutomationRunUsage } from '../../../shared/automations/history/automation-run'
 import type { BackendServiceCleanup } from '../../backend/service-composition'
 import type { createUsageService } from '../../backend/usage-service'
-import { claudeProfileTranscriptDirs } from '../../claude-usage/transcript-file-discovery'
-import { managedOpenCodeAccountDataDirs } from '../../opencode/accounts/opencode-managed-account-data-dirs'
 import { provideHostUsageAnalytics } from '../../usage/host-usage-analytics'
 import { UsageWorktreeHistory } from '../../usage/worktree-attribution/usage-worktree-history'
 import { readUsageWorktreeCatalog } from '../../usage/worktree-attribution/usage-worktree-metadata'
@@ -42,8 +40,8 @@ export function installOrcadUsageService(
         signal: abort.signal,
         userDataPath,
         readCatalog: () => readUsageWorktreeCatalog(worktrees),
-        claudeProfileDirs: async () => claudeProfileTranscriptDirs(),
-        openCodeAccountDataDirs: async () => managedOpenCodeAccountDataDirs(),
+        claudeProfileDirs: async () => [],
+        openCodeAccountDataDirs: async () => [],
         // Product telemetry is reported by desktops, not by the hosts they pair with.
         telemetry: { isEnabled: async () => false, capture: async () => false }
       })

@@ -11,7 +11,7 @@ describe('updatedAutomationSchedule', () => {
     name: 'Daily',
     prompt: 'Run.',
     precheck: null,
-    agentId: 'claude',
+    agentId: 'pi',
     projectId: '',
     executionTargetType: 'local',
     executionTargetId: 'local',

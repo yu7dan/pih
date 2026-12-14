@@ -9,7 +9,7 @@ const bot: Bot = {
   hostId: 'local',
   folder: 'release-helper',
   folderWorkspaceId: 'fw-release-helper',
-  agent: 'claude',
+  agent: 'pi',
   avatar: null,
   paused: false,
   notifications: { needsPermission: true, taskComplete: true, couldNotFinish: true },
@@ -23,10 +23,10 @@ const bot: Bot = {
 }
 
 const options = buildBotNewChatSearchOptions(bot, [
-  { agent: 'claude' },
-  { agent: 'codex' },
-  { agent: 'cursor', unavailable: 'not-on-host' },
-  { agent: 'grok' }
+  { agent: 'pi' },
+  { agent: 'pi' },
+  { agent: 'pi', unavailable: 'not-on-host' },
+  { agent: 'pi' }
 ])
 
 const search = (query: string): string[] =>
@@ -34,7 +34,7 @@ const search = (query: string): string[] =>
 
 describe('buildBotNewChatSearchOptions', () => {
   it('finds only the side chat on the agent typed', () => {
-    expect(search('codex')).toEqual(['New Codex Chat'])
+    expect(search('pi')).toEqual(['New Codex Chat'])
     expect(search('Codex')).toEqual(['New Codex Chat'])
     // A shared prefix lists every chat it starts a word of, in the list's order.
     expect(search('cod')).toEqual(['New Claude Code Chat', 'New Codex Chat'])
@@ -42,12 +42,12 @@ describe('buildBotNewChatSearchOptions', () => {
   })
 
   it('finds the side chat by any of the agent’s names', () => {
-    expect(search('claude')).toEqual(['New Claude Code Chat'])
+    expect(search('pi')).toEqual(['New Claude Code Chat'])
     expect(search('claude code')).toEqual(['New Claude Code Chat'])
   })
 
   it('never matches the Home Chat on the bot’s own agent', () => {
-    expect(search('claude')).not.toContain('New Home Chat')
+    expect(search('pi')).not.toContain('New Home Chat')
   })
 
   it('finds the Home Chat by its own name', () => {
@@ -73,9 +73,9 @@ describe('buildBotNewChatSearchOptions', () => {
 
   it('launches through the bot and says why a chat cannot start', () => {
     const [home, claude, , cursor] = options
-    expect(home?.botChat).toEqual({ bot, agent: 'claude', home: true })
-    expect(claude?.botChat).toEqual({ bot, agent: 'claude', home: false })
-    expect(cursor).toMatchObject({ disabled: true, botChat: { agent: 'cursor', home: false } })
+    expect(home?.botChat).toEqual({ bot, agent: 'pi', home: true })
+    expect(claude?.botChat).toEqual({ bot, agent: 'pi', home: false })
+    expect(cursor).toMatchObject({ disabled: true, botChat: { agent: 'pi', home: false } })
     expect(cursor?.reason).toBeTruthy()
   })
 })

@@ -3,7 +3,7 @@ import type { AgentCliUpdateRun } from '@/store/slices/runtime-host-updates/agen
 import { AgentCliUpdateButton } from './AgentCliUpdateButton'
 
 const claude = {
-  agent: 'claude',
+  agent: 'pi',
   installedVersion: '2.1.250',
   latestVersion: '2.1.327',
   command: 'claude update',
@@ -18,7 +18,7 @@ function button(run: AgentCliUpdateRun | null) {
     },
     render: () => (
       <div className="flex justify-end p-3">
-        <AgentCliUpdateButton detectionTarget={{ kind: 'local' }} agent="claude" />
+        <AgentCliUpdateButton detectionTarget={{ kind: 'local' }} agent="pi" />
       </div>
     )
   })

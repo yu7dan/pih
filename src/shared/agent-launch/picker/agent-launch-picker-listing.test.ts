@@ -18,22 +18,16 @@ it('lists only agents the host can launch until a search names another', () => {
     catalog: { origin: 'unknown' }
   })
   const notInstalled = [
-    entry('Cline', { kind: 'chat', agent: 'cline', setup: true }),
-    entry('Grok', { kind: 'chat-unavailable', agent: 'grok', reason: 'not-installed' })
+    entry('Pi Setup', { kind: 'chat', agent: 'pi', setup: true }),
+    entry('Pi Missing', { kind: 'chat-unavailable', agent: 'pi', reason: 'not-installed' })
   ]
-  const entries = [
-    entry('Claude', { kind: 'chat', agent: 'claude' }),
-    entry('Codex', { kind: 'cli', agent: 'codex' }),
-    ...notInstalled
-  ]
+  const entries = [entry('Pi', { kind: 'chat', agent: 'pi' }), ...notInstalled]
   const listed = (...args: Parameters<typeof listAgentPickerEntries>) =>
     listAgentPickerEntries(...args).map((row) => row.label)
-  expect(listed(entries, '')).toEqual(['Claude', 'Codex'])
-  expect(listed(entries, 'cli')).toEqual(['Cline'])
-  // `kept` stays only when it has a launchable surface; an unlaunchable default is dropped.
-  expect(listed(entries, ' ', 'cline')).toEqual(['Claude', 'Codex', 'Cline'])
-  expect(listed(entries, ' ', 'grok')).toEqual(['Claude', 'Codex'])
-  expect(listed(notInstalled, '')).toEqual(['Cline', 'Grok'])
+  expect(listed(entries, '')).toEqual(['Pi'])
+  expect(listed(entries, 'setup')).toEqual(['Pi Setup'])
+  expect(listed(entries, ' ', 'pi')).toEqual(['Pi', 'Pi Setup'])
+  expect(listed(notInstalled, '')).toEqual(['Pi Setup', 'Pi Missing'])
 })
 
 it('detects 0-ready settled menus and filters disabled install offer candidates', () => {
@@ -44,8 +38,8 @@ it('detects 0-ready settled menus and filters disabled install offer candidates'
     isAgentMenuZeroReady({
       state: 'settled',
       rows: [
-        { kind: 'chat', agent: 'claude', setup: true },
-        { kind: 'chat-unavailable', agent: 'codex', reason: 'not-installed' }
+        { kind: 'chat', agent: 'pi', setup: true },
+        { kind: 'chat-unavailable', agent: 'pi', reason: 'not-installed' }
       ]
     })
   ).toBe(true)
@@ -66,10 +60,9 @@ it('detects 0-ready settled menus and filters disabled install offer candidates'
   expect(
     isAgentMenuZeroReady({
       state: 'settled',
-      rows: [{ kind: 'cli', agent: 'codex' }]
+      rows: [{ kind: 'cli', agent: 'pi' }]
     })
   ).toBe(false)
-  expect(agentInstallOfferCandidates(undefined)).toEqual(['claude', 'codex'])
-  expect(agentInstallOfferCandidates(['claude'])).toEqual(['codex'])
-  expect(agentInstallOfferCandidates(['claude', 'codex'])).toEqual([])
+  expect(agentInstallOfferCandidates(undefined)).toEqual(['pi'])
+  expect(agentInstallOfferCandidates(['pi'])).toEqual([])
 })

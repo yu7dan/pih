@@ -298,7 +298,7 @@ const AGENT = {
   hostId: 'local',
   folder: 'ivy',
   folderWorkspaceId: 'f1',
-  agent: 'claude',
+  agent: 'pi',
   paused: false,
   createdAt: 1,
   updatedAt: 1,

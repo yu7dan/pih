@@ -177,7 +177,7 @@ export const MCP_SERVER_METHODS = [
     params: McpServerProblems,
     handler: (params, context) =>
       onHost(context, async () => {
-        const agent = params.agent ?? 'claude'
+        const agent = params.agent ?? 'pi'
         const remote = params.scope === 'remote'
         const folder = mcpHostListFolder()
         // A chat's tray checks only its own servers, so it starts none it doesn't list.

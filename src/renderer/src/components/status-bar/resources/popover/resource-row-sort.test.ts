@@ -42,9 +42,9 @@ function worktree(id: string, memory: number, cpu: number): UnifiedWorktreeRow {
     history: [],
     browsers: [],
     chats: [
-      { agentSessionId: `${id}-a`, agent: 'claude', name: 'beta', cpu: 0, memory: 90 * MB },
-      { agentSessionId: `${id}-b`, agent: 'claude', name: 'alpha', cpu: 40, memory: 386 * MB },
-      { agentSessionId: `${id}-c`, agent: 'codex', name: null, cpu: 3, memory: 164 * MB }
+      { agentSessionId: `${id}-a`, agent: 'pi', name: 'beta', cpu: 0, memory: 90 * MB },
+      { agentSessionId: `${id}-b`, agent: 'pi', name: 'alpha', cpu: 40, memory: 386 * MB },
+      { agentSessionId: `${id}-c`, agent: 'pi', name: null, cpu: 3, memory: 164 * MB }
     ],
     sessions: [
       session(`${id}-s1`, 'zsh', 0, 10 * MB),
@@ -56,15 +56,15 @@ function worktree(id: string, memory: number, cpu: number): UnifiedWorktreeRow {
 
 it('orders chats and terminals inside each workspace by the sorted column', () => {
   const [byMemory] = sortWorktrees([worktree('w', 1, 1)], 'memory')
-  expect(byMemory.chats?.map((c) => c.name ?? c.agent)).toEqual(['alpha', 'codex', 'beta'])
+  expect(byMemory.chats?.map((c) => c.name ?? c.agent)).toEqual(['alpha', 'pi', 'beta'])
   // Unsampled terminals stay last in descending metric sorts.
   expect(byMemory.sessions.map((s) => s.label)).toEqual(['build', 'zsh', 'dev'])
 
   const [byCpu] = sortWorktrees([worktree('w', 1, 1)], 'cpu')
-  expect(byCpu.chats?.map((c) => c.name ?? c.agent)).toEqual(['alpha', 'codex', 'beta'])
+  expect(byCpu.chats?.map((c) => c.name ?? c.agent)).toEqual(['alpha', 'pi', 'beta'])
 
   const [byName] = sortWorktrees([worktree('w', 1, 1)], 'name')
-  expect(byName.chats?.map((c) => c.name ?? c.agent)).toEqual(['alpha', 'beta', 'codex'])
+  expect(byName.chats?.map((c) => c.name ?? c.agent)).toEqual(['alpha', 'beta', 'pi'])
   expect(byName.sessions.map((s) => s.label)).toEqual(['build', 'dev', 'zsh'])
 })
 

@@ -3,23 +3,17 @@ import type { ExecutionHostId } from '../../execution-host/execution-host'
 
 export const AI_VAULT_SESSION_TITLE_REQUEST_MAX_COUNT = 64
 
-export const AI_VAULT_TITLE_AGENTS = [
-  'claude',
-  'codex',
-  'antigravity'
-] as const satisfies readonly AiVaultAgent[]
+export const AI_VAULT_TITLE_AGENTS = ['pi'] as const satisfies readonly AiVaultAgent[]
 
-export type AiVaultTitleAgent = (typeof AI_VAULT_TITLE_AGENTS)[number]
+export type AiVaultTitleAgent = (typeof AI_VAULT_TITLE_AGENTS)[number] | (string & {})
 
 export type AiVaultSessionTitle = {
   agent: AiVaultTitleAgent
   sessionId: string
   title: string
-  /** Absent from older hosts and saved tabs: unclassified, ranked like a fallback. */
   kind?: AiVaultSessionTitleKind
 }
 
-/** A tab's provider title names only the pane running that session, not every pane in the tab. */
 export function aiVaultTitleOfSession(
   title: AiVaultSessionTitle | null | undefined,
   agent: string | null | undefined,
@@ -46,10 +40,9 @@ export type AiVaultSessionTitlesResult = {
 export function isAiVaultTitleAgent(
   agent: string | null | undefined
 ): agent is AiVaultSessionTitle['agent'] {
-  return agent === 'claude' || agent === 'codex' || agent === 'antigravity'
+  return agent === 'pi'
 }
 
-/** Kind is compared too, so a title whose text is unchanged can still become a known name. */
 export function sameAiVaultSessionTitle(
   a: AiVaultSessionTitle | null | undefined,
   b: AiVaultSessionTitle | null | undefined

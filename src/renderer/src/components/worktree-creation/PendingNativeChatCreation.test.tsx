@@ -128,8 +128,8 @@ afterEach(() => {
 const CHAT_AGENTS: readonly TuiAgent[] = [
   'antigravity',
   'dsh',
-  'claude',
-  'codex',
+  'pi',
+  'pi',
   'opencode',
   'copilot',
   'cursor',

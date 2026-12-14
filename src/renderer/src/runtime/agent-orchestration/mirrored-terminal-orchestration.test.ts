@@ -34,7 +34,7 @@ function remoteChat(sessionId: string) {
     id: structuredAgentSessionTabId(sessionId),
     entityId: sessionId,
     worktreeId: 'wt-wsl',
-    agentSessionAgent: 'claude',
+    agentSessionAgent: 'pi',
     executionHostId: HOST
   })
 }

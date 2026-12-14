@@ -19,7 +19,6 @@ import { buildAgentResumeLaunchCommand } from './agent-resume-launch-command'
 import { buildAiVaultResumeShellCommand } from '../../ai-vault/resume/ai-vault-resume-command'
 import { normalizeRuntimePathForComparison } from '../../file-access/cross-platform-path'
 import { parseWslUncPath } from '../../file-access/wsl-paths'
-import { dropRecordedAgentPermissionArgs } from '../permissions/tui-agent-permission-lift'
 
 export function buildAgentResumeStartupPlan(args: {
   agent: ResumableTuiAgent
@@ -34,13 +33,9 @@ export function buildAgentResumeStartupPlan(args: {
   sessionOptions?: Record<string, SessionOptionValue>
   sessionOptionsOverrideAgentArgs?: boolean
   isRemote?: boolean
-  /** The caller chose the terminal folder on purpose, so Codex must not ask for the recorded one. */
   resumeInLaunchCwd?: boolean
-  /** Folder the resume shell starts in; an agent recorded elsewhere is resumed from its own folder (#16960). */
   launchCwd?: string | null
-  /** Open a copy of the conversation instead of re-entering it; null for agents that cannot. */
   fork?: boolean
-  /** OS that runs the agent when `platform` only picks quoting; null when unreported. */
   agentHostPlatform?: NodeJS.Platform | null
 }): AgentStartupPlan | null {
   const resumeArgv = args.fork
@@ -49,19 +44,8 @@ export function buildAgentResumeStartupPlan(args: {
   if (!resumeArgv) {
     return null
   }
-  // Codex otherwise asks for its old folder, even if deleted (#17745). Keep before resume so argv removal preserves the folder choice.
-  const argv =
-    args.agent === 'codex' && args.resumeInLaunchCwd
-      ? [resumeArgv[0], '-c', 'tui.resume_cwd=current', ...resumeArgv.slice(1)]
-      : resumeArgv
   const shell = resolveStartupShell(args.platform, args.shell)
-  // Why: Codex restores a resumed thread's saved permissions unless the launch passes one, so
-  // replaying Orca's launch-time flag would undo a change made inside the session (#10886).
-  const recorded =
-    args.agent === 'codex' && !args.fork
-      ? dropRecordedAgentPermissionArgs(args.agent, args, shell)
-      : args
-  const resolvedAgentCommand = recorded.agentCommand?.trim()
+  const resolvedAgentCommand = args.agentCommand?.trim()
   const baseCommand = resolvedAgentCommand
     ? ({
         ok: true,
@@ -79,7 +63,7 @@ export function buildAgentResumeStartupPlan(args: {
         cmdOverrides: args.cmdOverrides,
         platform: args.platform,
         shell,
-        agentArgs: recorded.agentArgs,
+        agentArgs: args.agentArgs,
         sessionOptions: args.sessionOptions,
         sessionOptionsOverrideAgentArgs: args.sessionOptionsOverrideAgentArgs,
         isRemote: args.isRemote,
@@ -90,15 +74,14 @@ export function buildAgentResumeStartupPlan(args: {
   }
   const launchConfig = buildSleepingAgentLaunchConfig({
     ...args,
-    agentArgs: recorded.agentArgs,
+    agentArgs: args.agentArgs,
     ...baseCommand.resumeLaunch
   })
-  // Orca starts every resume and often types into it, so an update screen must not take that Enter.
   const suppression = startupUpdatePromptSuppression(args.agent)
   const suppressedCommand = suppression.args.length
     ? `${baseCommand.command} ${suppression.args.map((arg) => quoteStartupArg(arg, shell)).join(' ')}`
     : baseCommand.command
-  const resumeCommand = buildAgentResumeLaunchCommand(args.agent, suppressedCommand, argv, shell)
+  const resumeCommand = buildAgentResumeLaunchCommand(args.agent, suppressedCommand, resumeArgv, shell)
   const env = suppression.env ? { ...args.agentEnv, ...suppression.env } : args.agentEnv
   const agentCwd = args.providerSession.cwd
   const launchCommand =
@@ -117,13 +100,11 @@ export function buildAgentResumeStartupPlan(args: {
     expectedProcess: TUI_AGENT_CONFIG[args.agent].expectedProcess,
     followupPrompt: null,
     launchConfig,
-    ...(args.agent === 'codex' ? { startupCommandDelivery: 'shell-ready' as const } : {}),
     ...(Object.keys(applied).length > 0 ? { sessionOptions: { ...applied } } : {}),
     ...(env ? { env: { ...env } } : {})
   }
 }
 
-/** WSL panes start at a UNC path while the agent reports its Linux path. */
 function isSameFolder(agentCwd: string, launchCwd: string): boolean {
   const launchPath = parseWslUncPath(launchCwd)?.linuxPath ?? launchCwd
   return (

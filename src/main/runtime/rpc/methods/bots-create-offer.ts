@@ -256,7 +256,10 @@ export const BOT_CREATE_OFFER_METHOD = defineMethod({
       {
         body: remote
           ? remoteBotOfferBody(
-              { ...offer, proposal: { ...offer.proposal, agent, destination: remote.destination } },
+              {
+                ...offer,
+                proposal: { ...offer.proposal, agent: agent as never, destination: remote.destination }
+              },
               bot.name
             )
           : botCreateOfferBody(offer, bot.name),

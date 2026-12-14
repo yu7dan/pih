@@ -41,7 +41,7 @@ function makeEntry(
     groupId: overrides.groupId ?? `group-${id}`,
     contentType: 'agent-session',
     entityId: overrides.sessionId ?? `session-${id}`,
-    agentSessionAgent: 'claude',
+    agentSessionAgent: 'pi',
     label: `Chat ${id}`,
     customLabel: null,
     color: null,

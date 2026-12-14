@@ -1,7 +1,6 @@
 import type { AgentType } from '../../../../shared/agent-status/contracts/agent-status-types'
 import type * as ids from '../../../../shared/agent-session/journal/agent-session-journal-identity'
 import type { NativeChatMessage } from '../../../../shared/native-chat/native-chat-types'
-import { mayBeClaudeConversationRecord } from '../../transcript-decoding/transcript-line-decoders-claude'
 import type { JournalReplacementItem } from '../context-epochs/journal-epoch-replacement'
 import type { JournalPayloadLimits } from '../item-lifecycle/journal-payload-bounds'
 import {
@@ -9,7 +8,6 @@ import {
   type AdoptedTranscriptSource
 } from './adopted-transcript-source'
 import { createImportedForkTip, observeOmpForkTip } from './imported-fork-tip'
-import { createCodexHistoryCollector } from './journal-codex-history'
 import { createLegacyIdentityTracker } from './journal-legacy-identity'
 import {
   MAX_LEGACY_IMPORT_RECORD_BYTES,
@@ -61,31 +59,22 @@ export async function decodeJsonlReplacementItems(input: {
   })
   const toItem = (message: NativeChatMessage, identity: ids.AgentJournalItemIdentity) =>
     replacementItem(message, identity, input.limits)
-  const retained =
-    input.transcriptAgent === 'codex'
-      ? createCodexHistoryCollector(input.sessionId, input.limits, MAX_LEGACY_IMPORT_RETAINED_BYTES)
-      : createNewestItemWindow(MAX_LEGACY_IMPORT_RETAINED_BYTES)
-  let paginated = false
+  const retained = createNewestItemWindow(MAX_LEGACY_IMPORT_RETAINED_BYTES)
   const collector = input.createCollector?.(toItem, (line, lineIndex) =>
     tracker.identify(line, lineIndex)
   )
   const forkTip = createImportedForkTip()
   let lineIndex = 0
-  // A Claude file of metadata alone is one nothing was sent in; an undecodable turn still counts.
-  let conversation = input.transcriptAgent !== 'claude'
   try {
     const { consumedBytes } = await readLegacyImportTranscript(
       {
         filePath: input.filePath,
-        codex: input.transcriptAgent === 'codex',
-        roots: input.codexSessionsDirs
+        roots: input.codexSessionsDirs,
+        signal: input.signal
       },
       (line, fallbackId, recordId, selected = true) => {
         if (selected) {
           source?.observe(line)
-        }
-        if (paginated) {
-          return null
         }
         const currentLineIndex = lineIndex++
         if (collector) {
@@ -93,7 +82,6 @@ export async function decodeJsonlReplacementItems(input: {
           return null
         }
         const message = TRANSCRIPT_DECODERS[input.transcriptAgent](line, fallbackId)
-        conversation ||= !!message || mayBeClaudeConversationRecord(line)
         if (message) {
           const identity =
             recordId || input.decodedMessageIdentities
@@ -110,22 +98,15 @@ export async function decodeJsonlReplacementItems(input: {
           observeOmpForkTip(forkTip, line, tracker.identify(line, currentLineIndex))
         }
         return null
-      },
-      'record' in retained
-        ? (descriptor) => {
-            paginated = descriptor.paginated
-            retained.record(descriptor)
-          }
-        : undefined
+      }
     )
-    // A file with no conversation adopts nothing, so it has no identity to prove.
-    if (consumedBytes > 0 && conversation) {
+    if (consumedBytes > 0) {
       await source?.validate()
     }
     if (collector) {
       await collector.project(retained.push)
     }
-    const sourceEmpty = consumedBytes === 0 || !conversation
+    const sourceEmpty = consumedBytes === 0
     return { items: retained.items(), sourceEmpty, forkTipItemIds: forkTip.settledItems() }
   } finally {
     collector?.close()

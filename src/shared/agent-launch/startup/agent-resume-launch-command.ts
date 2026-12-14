@@ -28,15 +28,12 @@ export function findClaudeExecutableIndex(
 }
 
 export function buildAgentResumeLaunchCommand(
-  agent: ResumableTuiAgent,
+  _agent: ResumableTuiAgent,
   baseCommand: string,
   resumeArgv: readonly string[],
   shell: AgentStartupShell
 ): string {
   const argv = resumeArgv.slice(1)
-  if (agent === 'claude') {
-    return buildClaudeResumeLaunchCommand(baseCommand, argv, shell)
-  }
   const resumeArgs = argv.map((arg) => quoteStartupArg(arg, shell)).join(' ')
   return resumeArgs ? `${baseCommand} ${resumeArgs}` : baseCommand
 }

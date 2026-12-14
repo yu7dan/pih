@@ -16,7 +16,7 @@ export function planOp(
     kind,
     path,
     role: path.includes('/.agents/') ? 'shared' : 'agent',
-    agents: path.includes('/.claude/') ? ['claude'] : [],
+    agents: path.includes('/.claude/') ? ['pi'] : [],
     observed: { kind: 'absent' },
     cleanup: [],
     ...extra

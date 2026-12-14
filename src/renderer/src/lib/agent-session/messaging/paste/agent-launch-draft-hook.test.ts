@@ -165,7 +165,7 @@ describe('evaluateLaunchDraftBeforePaste hook-added Enter guard', () => {
 
   it('allows hook-added Enter when fresh foreground observation confirms a non-shell process', async () => {
     mocks.inspectRuntimeTerminalProcess.mockResolvedValue(
-      observedForeground('pty-local-1', 'non-shell', 'claude')
+      observedForeground('pty-local-1', 'non-shell', 'pi')
     )
 
     const result = await evaluateLaunchDraftBeforePaste({
@@ -184,13 +184,13 @@ describe('evaluateLaunchDraftBeforePaste hook-added Enter guard', () => {
   it('withholds Enter and reports pasted=true if the agent exits during the post-paste delay', async () => {
     vi.useFakeTimers()
     mocks.inspectRuntimeTerminalProcess
-      .mockResolvedValueOnce(observedForeground('pty-local-1', 'non-shell', 'claude'))
+      .mockResolvedValueOnce(observedForeground('pty-local-1', 'non-shell', 'pi'))
       .mockResolvedValueOnce(observedForeground('pty-local-1', 'shell', 'zsh'))
 
     const pending = pasteDraftToAgentPtyWhenReady({
       ptyId: 'pty-local-1',
       content: 'echo run-me',
-      agent: 'claude',
+      agent: 'pi',
       submit: false,
       forcePaste: true
     })

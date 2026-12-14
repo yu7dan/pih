@@ -59,7 +59,7 @@ describe('agent CLI update card work', () => {
             index === 0
               ? [
                   {
-                    agent: 'claude',
+                    agent: 'pi',
                     installedVersion: '1',
                     latestVersion: '2',
                     command: 'claude update',
@@ -128,7 +128,7 @@ describe('agent CLI update card work', () => {
         {
           updates: [
             {
-              agent: 'claude',
+              agent: 'pi',
               installedVersion: '1',
               latestVersion: '2',
               command: 'claude update',

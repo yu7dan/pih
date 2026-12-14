@@ -241,7 +241,7 @@ function persistSleepRecord(
     paneKey: PANE_KEY,
     tabId: TAB_ID,
     worktreeId: WORKTREE_ID,
-    agent: 'codex',
+    agent: 'pi',
     origin: 'worktree-sleep',
     state: 'done',
     prompt: '',

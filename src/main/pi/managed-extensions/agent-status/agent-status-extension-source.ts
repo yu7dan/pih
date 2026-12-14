@@ -11,71 +11,38 @@ export const ORCA_PI_AGENT_STATUS_EXTENSION_FILE = 'orca-agent-status.ts'
 
 /** Self-contained source runs inside Pi-family agents without Orca module imports. */
 export function getPiAgentStatusExtensionSource(kind: PiAgentKind = 'pi'): string {
-  // OMP resumes by id; its persistent file path lets native chat skip discovery.
-  const sessionMetadataSourceLines =
-    kind !== 'omp'
-      ? [
-          'let sessionMetadata: Record<string, unknown> = {}',
-          'let runtimeOmpSessionMetadata: Record<string, unknown> = {}',
-          '',
-          'function updateSessionMetadata(ctx: unknown): void {',
-          '  const sessionManager = (ctx as { sessionManager?: { getSessionId?: () => unknown; getSessionFile?: () => unknown } } | null)?.sessionManager',
-          '  const sessionId = sessionManager?.getSessionId?.()',
-          '  const sessionFile = sessionManager?.getSessionFile?.()',
-          "  sessionMetadata = typeof sessionId === 'string' && sessionId ? {",
-          '    session_id: sessionId,',
-          "    ...(typeof sessionFile === 'string' && sessionFile ? { session_file: sessionFile } : {}),",
-          '  } : {}',
-          '}',
-          '',
-          'function updateRuntimeOmpSessionMetadata(ctx: unknown): void {',
-          '  if (!isOmpRuntime()) return',
-          '  const sessionManager = (ctx as { sessionManager?: { getSessionId?: () => unknown; getSessionFile?: () => unknown } } | null)?.sessionManager',
-          '  const sessionId = sessionManager?.getSessionId?.()',
-          '  const sessionFile = sessionManager?.getSessionFile?.()',
-          "  runtimeOmpSessionMetadata = typeof sessionId === 'string' && sessionId && typeof sessionFile === 'string' && sessionFile ? { session_id: sessionId, session_file: sessionFile } : {}",
-          '  trackModelSession(runtimeOmpSessionMetadata.session_id)',
-          '  updateModelMetadata(ctx)',
-          '}',
-          '',
-          'function getPostSessionMetadata(ompRuntime: boolean): Record<string, unknown> {',
-          '  return ompRuntime ? { ...runtimeOmpSessionMetadata, ...modelMetadata } : sessionMetadata',
-          '}',
-          '',
-          'function getPersistedSessionMetadata(metadata: Record<string, unknown>): Record<string, unknown> {',
-          '  const sessionFile = metadata.session_file',
-          "  if (typeof sessionFile !== 'string' || !sessionFile) return {}",
-          '  try {',
-          "    const fs = require('fs')",
-          '    // Pi announces paths before creating transcripts; recheck each post so completed turns become resumable.',
-          '    return fs.existsSync(sessionFile) ? metadata : {}',
-          '  } catch {',
-          '    return {}',
-          '  }',
-          '}',
-          ''
-        ]
-      : [
-          'let sessionMetadata: Record<string, unknown> = {}',
-          '',
-          'function updateSessionMetadata(ctx: unknown): void {',
-          '  const sessionManager = (ctx as { sessionManager?: { getSessionId?: () => unknown; getSessionFile?: () => unknown } } | null)?.sessionManager',
-          '  const sessionId = sessionManager?.getSessionId?.()',
-          '  const sessionFile = sessionManager?.getSessionFile?.()',
-          "  sessionMetadata = typeof sessionId === 'string' && sessionId && typeof sessionFile === 'string' && sessionFile ? { session_id: sessionId, session_file: sessionFile } : {}",
-          '  trackModelSession(sessionMetadata.session_id)',
-          '}',
-          '',
-          'function updateRuntimeOmpSessionMetadata(ctx: unknown): void {',
-          '  updateSessionMetadata(ctx)',
-          '  updateModelMetadata(ctx)',
-          '}',
-          '',
-          'function getPostSessionMetadata(_ompRuntime: boolean): Record<string, unknown> {',
-          '  return { ...sessionMetadata, ...modelMetadata }',
-          '}',
-          ''
-        ]
+  const sessionMetadataSourceLines = [
+    'let sessionMetadata: Record<string, unknown> = {}',
+    'let runtimeOmpSessionMetadata: Record<string, unknown> = {}',
+    '',
+    'function updateSessionMetadata(ctx: unknown): void {',
+    '  const sessionManager = (ctx as { sessionManager?: { getSessionId?: () => unknown; getSessionFile?: () => unknown } } | null)?.sessionManager',
+    '  const sessionId = sessionManager?.getSessionId?.()',
+    '  const sessionFile = sessionManager?.getSessionFile?.()',
+    "  sessionMetadata = typeof sessionId === 'string' && sessionId ? {",
+    '    session_id: sessionId,',
+    "    ...(typeof sessionFile === 'string' && sessionFile ? { session_file: sessionFile } : {}),",
+    '  } : {}',
+    '}',
+    '',
+    'function updateRuntimeOmpSessionMetadata(_ctx: unknown): void {}',
+    '',
+    'function getPostSessionMetadata(_ompRuntime: boolean): Record<string, unknown> {',
+    '  return sessionMetadata',
+    '}',
+    '',
+    'function getPersistedSessionMetadata(metadata: Record<string, unknown>): Record<string, unknown> {',
+    '  const sessionFile = metadata.session_file',
+    "  if (typeof sessionFile !== 'string' || !sessionFile) return {}",
+    '  try {',
+    "    const fs = require('fs')",
+    '    return fs.existsSync(sessionFile) ? metadata : {}',
+    '  } catch {',
+    '    return {}',
+    '  }',
+    '}',
+    ''
+  ]
   // OMP lacks model_select today, so reread its active model on every post.
   const modelMetadataSourceLines = [
     'let modelMetadata: Record<string, unknown> = {}',
@@ -104,11 +71,8 @@ export function getPiAgentStatusExtensionSource(kind: PiAgentKind = 'pi'): strin
     '}'
   ]
 
-  // Pi resumes by transcript; OMP resumes by session ID (#8962).
   const payloadLine =
-    kind !== 'omp'
-      ? '    payload: { hook_event_name: hookEventName, ...(ompRuntime ? metadata : getPersistedSessionMetadata(metadata)), ...subagents, ...extra },'
-      : '    payload: { hook_event_name: hookEventName, ...metadata, ...subagents, ...extra },'
+    '    payload: { hook_event_name: hookEventName, ...getPersistedSessionMetadata(metadata), ...subagents, ...extra },'
 
   // Read endpoint files after Orca restarts because PTY-spawn environment stays frozen.
   return [

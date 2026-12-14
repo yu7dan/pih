@@ -61,7 +61,7 @@ export const RESTART_ACTIVITY = { state: 'working' as const, prompts: [], tasks:
 export const LINK: ExternalConversationLink = {
   ...THREAD,
   sessionId: SESSION_ID,
-  agent: 'antigravity',
+  agent: 'pi',
   paneKey: PANE_KEY,
   bot: { kind: 'bot', botId: 'agent-example' },
   place: '#example-channel',

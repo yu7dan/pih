@@ -41,7 +41,7 @@ const SCOPE: AgentSessionExecutionLocation = {
 const BASE_LINK: ExternalConversationLink = {
   ...THREAD,
   sessionId: SESSION_ID,
-  agent: 'claude',
+  agent: 'pi',
   paneKey: PANE_KEY,
   bot: { kind: 'bot', botId: 'bot-1' },
   place: '#orca',
@@ -244,7 +244,7 @@ function createHarness(initialLink: ExternalConversationLink = BASE_LINK): Harne
       open: async () => ({
         worktreeId: WORKTREE_ID,
         sessionId: SESSION_ID,
-        agent: 'claude'
+        agent: 'pi'
       }),
       workLinks: async () => []
     }

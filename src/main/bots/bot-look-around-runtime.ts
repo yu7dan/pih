@@ -63,7 +63,7 @@ export function runtimeLookAroundRunner(runtime: OrcaRuntimeService): BotLookAro
       }
     },
     selectedAccount: (agent) =>
-      selectedSavedAccount(agent, runtime.requireStore().getSettings().antigravityChatAuth),
+      selectedSavedAccount(agent),
     usageLimitContinues: async (sessionId) => {
       const host = await requireStructuredHost(runtime)
       const cut = await (await host.journalReads(sessionId)).usageLimitCut()

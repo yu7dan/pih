@@ -32,7 +32,7 @@ function seedNamedClaudeTabs(count: number): void {
       id: tabId,
       ptyId: null,
       worktreeId: WT,
-      title: 'claude',
+      title: 'pi',
       customTitle: `Name ${index}`,
       color: null,
       sortOrder: index,
@@ -50,7 +50,7 @@ function seedNamedClaudeTabs(count: number): void {
         prompt: '',
         updatedAt: 1,
         stateStartedAt: 1,
-        agentType: 'claude',
+        agentType: 'pi',
         paneKey,
         tabId,
         worktreeId: WT,
@@ -109,8 +109,8 @@ describe('terminal session name writes', () => {
     reconcileTerminalSessionNames(useAppStore.getState())
 
     expect(nameWrites).toBe(1)
-    expect(getSavedTerminalSessionName('local', 'claude', 's-0')).toBe('Name 0')
-    expect(getSavedTerminalSessionName('local', 'claude', 's-39')).toBe('Name 39')
+    expect(getSavedTerminalSessionName('local', 'pi', 's-0')).toBe('Name 0')
+    expect(getSavedTerminalSessionName('local', 'pi', 's-39')).toBe('Name 39')
     const stored = JSON.parse(localStorage.getItem(TERMINAL_SESSION_NAMES_STORAGE_KEY) ?? '{}')
     expect(Object.keys(stored)).toHaveLength(40)
   })
@@ -127,12 +127,12 @@ describe('terminal session name writes', () => {
         saveTerminalSessionName({
           executionHostId: 'local',
           sessionId: id,
-          agent: 'claude',
+          agent: 'pi',
           tabId: `tab-${id}`,
           title: `Name ${id}`
         })
       }
-      expect(getSavedTerminalSessionName('local', 'claude', 'b')).toBe('Name b')
+      expect(getSavedTerminalSessionName('local', 'pi', 'b')).toBe('Name b')
       expect(nameWrites).toBe(0)
     })
 

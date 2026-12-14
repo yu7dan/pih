@@ -399,7 +399,7 @@ function mountReader(sessionId: string, operationIds: readonly string[], visible
   const view = render(
     <BotGroupSessionReader
       target={TARGET}
-      turn={{ sessionId, agent: 'codex', operationIds }}
+      turn={{ sessionId, agent: 'pi', operationIds }}
       visible={visible}
       report={(_id, session) => {
         box.current = session
@@ -431,7 +431,7 @@ describe('BotGroupSessionReader on unified bounded history path', () => {
     render(
       <BotGroupSessionReader
         target={TARGET}
-        turn={{ sessionId, agent: 'codex', operationIds: journal.operationIds }}
+        turn={{ sessionId, agent: 'pi', operationIds: journal.operationIds }}
         visible
         report={(_id, session) => {
           latest = session
@@ -487,7 +487,7 @@ describe('BotGroupSessionReader on unified bounded history path', () => {
         <NormalChatReader sessionId={sessionId} visible />
         <BotGroupSessionReader
           target={TARGET}
-          turn={{ sessionId, agent: 'codex', operationIds: journal.operationIds }}
+          turn={{ sessionId, agent: 'pi', operationIds: journal.operationIds }}
           visible
           report={(_id, session) => {
             latest = session
@@ -506,7 +506,7 @@ describe('BotGroupSessionReader on unified bounded history path', () => {
         <NormalChatReader sessionId={sessionId} visible={false} />
         <BotGroupSessionReader
           target={TARGET}
-          turn={{ sessionId, agent: 'codex', operationIds: journal.operationIds }}
+          turn={{ sessionId, agent: 'pi', operationIds: journal.operationIds }}
           visible={false}
           report={(_id, session) => {
             latest = session
@@ -522,7 +522,7 @@ describe('BotGroupSessionReader on unified bounded history path', () => {
         <NormalChatReader sessionId={sessionId} visible />
         <BotGroupSessionReader
           target={TARGET}
-          turn={{ sessionId, agent: 'codex', operationIds: journal.operationIds }}
+          turn={{ sessionId, agent: 'pi', operationIds: journal.operationIds }}
           visible
           report={(_id, session) => {
             latest = session
@@ -546,7 +546,7 @@ describe('BotGroupSessionReader on unified bounded history path', () => {
     render(
       <BotGroupSessionReader
         target={TARGET}
-        turn={{ sessionId, agent: 'codex', operationIds: journal.operationIds }}
+        turn={{ sessionId, agent: 'pi', operationIds: journal.operationIds }}
         visible
         report={(_id, session) => {
           latest = session
@@ -652,7 +652,7 @@ describe('BotGroupSessionReader on unified bounded history path', () => {
     installSyntheticServer(sessionId, journal)
     const boxA: { current: BotGroupSession | null } = { current: null }
     const boxB: { current: BotGroupSession | null } = { current: null }
-    const turn = { sessionId, agent: 'codex' as const, operationIds: journal.operationIds }
+    const turn = { sessionId, agent: 'pi' as const, operationIds: journal.operationIds }
     const pair = (visA: boolean, visB: boolean) => (
       <>
         <BotGroupSessionReader
@@ -721,7 +721,7 @@ describe('BotGroupSessionReader on unified bounded history path', () => {
     render(
       <BotGroupSessionReader
         target={TARGET}
-        turn={{ sessionId, agent: 'codex', operationIds: ['op-1'] }}
+        turn={{ sessionId, agent: 'pi', operationIds: ['op-1'] }}
         visible
         report={(_id, session) => {
           latest = session
@@ -755,7 +755,7 @@ describe('BotGroupSessionReader on unified bounded history path', () => {
     const view = render(
       <BotGroupSessionReader
         target={TARGET}
-        turn={{ sessionId, agent: 'codex', operationIds: ['op-2', 'op-3', 'op-4', 'brand-new-op'] }}
+        turn={{ sessionId, agent: 'pi', operationIds: ['op-2', 'op-3', 'op-4', 'brand-new-op'] }}
         visible
         report={(_id, session) => {
           latest = session
@@ -773,7 +773,7 @@ describe('BotGroupSessionReader on unified bounded history path', () => {
         target={TARGET}
         turn={{
           sessionId,
-          agent: 'codex',
+          agent: 'pi',
           operationIds: ['op-1', 'op-2', 'op-3', 'op-4', 'brand-new-op']
         }}
         visible

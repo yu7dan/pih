@@ -21,7 +21,7 @@ function createAgent(id: string): Bot {
     hostId: LOCAL_EXECUTION_HOST_ID,
     folder: 'release',
     folderWorkspaceId: 'fw-release',
-    agent: 'claude',
+    agent: 'pi',
     avatar: null,
     paused: false,
     notifications: { needsPermission: true, taskComplete: true, couldNotFinish: true },

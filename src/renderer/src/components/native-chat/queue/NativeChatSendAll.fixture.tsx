@@ -92,7 +92,7 @@ function Queue({
           terminalTabId="send-all-fixture"
           paneKey="send-all-fixture"
           targetPtyId="send-all-fixture"
-          agent="codex"
+          agent="pi"
         />
       </NativeChatDock>
     </div>

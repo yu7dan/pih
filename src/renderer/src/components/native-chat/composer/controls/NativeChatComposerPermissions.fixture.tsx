@@ -73,7 +73,7 @@ function permissionFixture({
         type: 'select',
         currentValue: state.current,
         reportedValue: state.reported,
-        settingsAgent: 'claude',
+        settingsAgent: 'pi',
         choices: [
           { value: 'ask', label: 'Ask for approval' },
           { value: 'accept-edits', label: 'Accept edits' },
@@ -131,7 +131,7 @@ function permissionFixture({
           }}
           sessionOptionsSurface={surface}
           sessionOptionsSnapshot={snapshot}
-          agent="claude"
+          agent="pi"
         />
       </div>
     ),

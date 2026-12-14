@@ -7,13 +7,7 @@ import {
   useWslHostChatOfferSettingUp
 } from '@/lib/agent-session/launch/structured-chat-wsl-host-offer'
 import { useNativeChatHostSetup } from '../../host-access/native-chat-host-setup'
-import {
-  nativeChatAgySignedOutBeforeSend,
-  nativeChatSignInAccount
-} from '../../host-access/native-chat-sign-in-account'
-import { useAntigravityChatAuthDetection } from '@/runtime/provider-accounts/sign-in/antigravity-chat-auth-detection'
-import { useAntigravityChatSignIn } from '@/components/provider-accounts/use-antigravity-chat-sign-in'
-import { isAntigravityGoogleMethod } from '@/components/provider-accounts/antigravity-chat-runtime-sign-in-policy'
+import { nativeChatSignInAccount } from '../../host-access/native-chat-sign-in-account'
 import { useNativeChatAvailabilityNotice } from './use-native-chat-availability-notice'
 import { structuredSessionNotices } from './native-chat-structured-session-notices'
 import { structuredAgentSessionHostPlace } from '../../pane/ownership/use-structured-agent-session-host-label'
@@ -48,7 +42,6 @@ export function useNativeChatStructuredPaneNotices({
   readFailure,
   composerError,
   install,
-  sessionActive = false,
   hostSendGate,
   hostNotice,
   kickoffSignIn
@@ -95,22 +88,7 @@ export function useNativeChatStructuredPaneNotices({
       retryLaunch()
     }
   }, [demandModelCatalog, launchFailed, retryLaunch])
-  // A Google-method Antigravity chat hears agy is signed out before its first send; advisory, as
-  // the host's other verdicts: Send isn't held, since a login agy gets elsewhere isn't seen at once.
-  const antigravityHost = install.antigravityAuth?.host ?? null
-  const detection = useAntigravityChatAuthDetection(antigravityHost)
-  const antigravitySignIn = useAntigravityChatSignIn(antigravityHost)
-  const agySignedOut =
-    !sessionActive &&
-    isAntigravityGoogleMethod(detection?.method) &&
-    detection?.agySignedOut &&
-    antigravitySignIn.auth !== 'signedIn'
-  const rawUnavailable =
-    controller.unavailable ?? nativeChatAgySignedOutBeforeSend(agySignedOut, controller.submissions)
-  const unavailable =
-    props.agent === 'antigravity' && sessionActive && rawUnavailable?.reason === 'notSignedIn'
-      ? null
-      : rawUnavailable
+  const unavailable = controller.unavailable
   // The host names which account is signed out; a managed-account sign-in can't fix the system one.
   // Failures are status and turn rows, so a streamed reply's text revision keeps the last walk.
   const structureRows = rowsBesideStreamedText(controller.journalItems)

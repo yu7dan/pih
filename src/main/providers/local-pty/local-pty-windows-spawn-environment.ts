@@ -1,8 +1,4 @@
 import { win32 as pathWin32 } from 'node:path'
-import {
-  CLAUDE_INJECTED_CONFIG_DIR_ENV,
-  CLAUDE_PROFILE_POINTER_ENV
-} from '../../../shared/agent-accounts/claude/claude-profile-routing'
 import { ORCA_HERMES_STARTUP_QUERY_ENV } from '../../../shared/agent-launch/startup/hermes-startup-query'
 import {
   isHostCodexHomeForWsl,
@@ -58,13 +54,6 @@ export function finalizeWindowsLocalPtySpawnEnvironment(args: {
       delete env.ORCA_CODEX_HOME
     } else if (env.CODEX_HOME) {
       addWslEnvKeys(env, ['CODEX_HOME', 'ORCA_CODEX_HOME'])
-    }
-    if (env.CLAUDE_CONFIG_DIR) {
-      // Managed Claude needs the guest config imported through WSLENV.
-      addWslEnvKeys(env, ['CLAUDE_CONFIG_DIR'])
-    }
-    if (env[CLAUDE_PROFILE_POINTER_ENV]) {
-      addWslEnvKeys(env, [CLAUDE_PROFILE_POINTER_ENV, CLAUDE_INJECTED_CONFIG_DIR_ENV])
     }
     if (env[ORCA_HERMES_STARTUP_QUERY_ENV] !== undefined) {
       // Import the custom query variable so the WSL startup wrapper can consume it.

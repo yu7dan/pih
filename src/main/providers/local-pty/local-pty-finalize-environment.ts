@@ -1,14 +1,10 @@
 import { win32 as pathWin32 } from 'node:path'
-import { shouldUseShellReadyStartupDelivery } from '../../../shared/agent-launch/startup/codex-startup-delivery'
 import { expandWindowsPathEnvironmentVariables } from '../../../shared/shell/launch/windows-environment-expansion'
 import { dropInheritedOrcaFishHistory } from '../../pty/history/fish-history-session'
 import { dropIncoherentCondaActivationEnv } from '../../pty/shell-startup/conda-activation-env'
 import { stripLegacyTerminalShimEnv } from '../../pty/shell-startup/legacy-terminal-shim-dir'
 import { seedStartupPromptSuppressionEnv } from '../../pty/shell-startup/shell-startup-prompt-suppression-env'
-import {
-  POSIX_SHELL_STARTUP_COMMAND_ENV,
-  supportsPosixShellStartupCommand
-} from '../../pty/shell-startup/posix-shell-startup-command'
+import { POSIX_SHELL_STARTUP_COMMAND_ENV } from '../../pty/shell-startup/posix-shell-startup-command'
 import { resolvePathEnvKey } from '../../pty/environment/windows-path-segment-merge'
 import { selectShellStartupFeatures } from '../../pty/shell-startup/shell-startup-features'
 import {
@@ -81,14 +77,6 @@ export function finalizeLocalPtySpawnEnvironment(args: {
 
   if (!plan.wslInfo && process.platform !== 'win32') {
     // Wrap after history injection so zsh can repair HISTFILE clobbered by system zshrc.
-    const isCodexStartupCommand = plan.startupAgentRecognition?.agent === 'codex'
-    const codexStartupCommand = isCodexStartupCommand ? spawn.command : undefined
-    const codexRequiresShellReady =
-      codexStartupCommand !== undefined &&
-      shouldUseShellReadyStartupDelivery({
-        command: codexStartupCommand,
-        startupCommandDelivery: spawn.startupCommandDelivery
-      })
     // Only this shell launch config may choose Orca-owned features.
     delete env.ORCA_SHELL_FEATURES
     delete env[POSIX_SHELL_STARTUP_COMMAND_ENV]
@@ -99,13 +87,8 @@ export function finalizeLocalPtySpawnEnvironment(args: {
       shellArgs: plan.shellArgs
     }
     plan.getFallbackShellReadyConfig = (shell) => {
-      const wrapperStartupCommand =
-        codexStartupCommand !== undefined && supportsPosixShellStartupCommand(shell)
-          ? codexStartupCommand
-          : undefined
-      // Wrapped Codex runs from the prompt hook; no PTY command write needs line-editor double-echo protection.
-      const waitsForShellReady =
-        Boolean(spawn.command) && (!isCodexStartupCommand || codexRequiresShellReady)
+      const wrapperStartupCommand = undefined
+      const waitsForShellReady = Boolean(spawn.command)
       return getShellLaunchConfig(
         shell,
         selectShellStartupFeatures({

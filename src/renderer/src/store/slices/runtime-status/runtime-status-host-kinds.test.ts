@@ -99,7 +99,7 @@ describe.each(HOSTS)('a $kind host', (host) => {
     await expect(
       readStructuredChatHostPermissionVerdict(
         { kind: 'environment', environmentId: host.id },
-        'claude'
+        'pi'
       )
     ).resolves.toEqual({ kind: 'allowed' })
   })

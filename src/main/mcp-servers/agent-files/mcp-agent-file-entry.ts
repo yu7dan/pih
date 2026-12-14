@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto'
 import { basename } from 'node:path'
 import type { McpFileAgent } from '../../../shared/mcp-servers/mcp-servers'
 import type { ManagedTomlMarkers } from '../../agent-hooks/installation/configuration/managed-toml-ownership'
-import { cmdShimArgument } from '../../bots/bot-tools-claude'
+import { cmdShimArgument } from '../windows-cmd-shim'
 
 export type McpAgentFileEntry = { command: string; args: string[]; env: Record<string, string> }
 
