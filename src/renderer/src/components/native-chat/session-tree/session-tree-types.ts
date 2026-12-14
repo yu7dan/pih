@@ -60,6 +60,7 @@ export type PiRpcTreeCapabilities = {
   setSessionName?: boolean
   setLabel?: boolean
   selectLeaf?: boolean
+  setLeaf?: boolean
   rewind?: boolean
 }
 
@@ -86,7 +87,7 @@ export type PiRpcTreeResult<T> =
 export type SessionTreeActionKind = 'selectLeaf' | 'fork' | 'rewind' | 'setLabel'
 
 export type SessionTreeActionOutcome =
-  | { ok: true; message?: string }
+  | { ok: true; message?: string; cancelled?: boolean }
   | { ok: false; reason: 'unsupported' | 'failed'; message: string }
 
 export type SessionTreeEntryKind =
