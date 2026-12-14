@@ -72,7 +72,7 @@ function agentAddon(alive: () => readonly number[]): LibprocAddon {
           flags: 0,
           sessionLeader: false,
           startSec: 0,
-          comm: 'claude'
+          comm: 'pi'
         }))
     }
   }
@@ -101,7 +101,7 @@ function agentPane(index: number): { session: Session; agent: number; rows: Proc
       tpgid: agent,
       stat: 'S',
       tty,
-      command: 'claude',
+      command: 'pi',
       startTime: 'Mon Nov 20 10:01:00 2026'
     }
   ]
@@ -114,7 +114,7 @@ function agentPane(index: number): { session: Session; agent: number; rows: Proc
     shellIsRootChild: false,
     outputChunks: 0,
     readForegroundGroup: () => agent,
-    getForegroundProcess: () => 'claude'
+    getForegroundProcess: () => 'pi'
   } as unknown as Session
   return { session, agent, rows }
 }
@@ -153,7 +153,7 @@ it('keeps a resting agent from per-pid reads alone, and captures once it exits',
 
   for (let epoch = 0; epoch < 10; epoch++) {
     const [result] = await pollRound([session], epoch)
-    expect(result?.foregroundProcess).toBe('claude')
+    expect(result?.foregroundProcess).toBe('pi')
     vi.advanceTimersByTime(15_000)
   }
   // One capture anchors the agent; the next nine polls read only its pid.
@@ -179,7 +179,7 @@ it('confirms N resting agents polled together with one native read', async () =>
     native.reads = []
     tables.strict.mockClear()
     const results = await pollRound(sessions, 1)
-    expect(results.every((result) => result.foregroundProcess === 'claude')).toBe(true)
+    expect(results.every((result) => result.foregroundProcess === 'pi')).toBe(true)
     expect(tables.strict.mock.calls.length + tables.cheap.mock.calls.length).toBe(0)
     return native.reads.map((query) => (query.pids ? `${query.pids.length} pids` : 'whole table'))
   }
