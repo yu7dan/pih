@@ -32,15 +32,15 @@ const STATES = {
   // Own settings before the agent reports a mode.
   fallback: {
     current: 'own',
-    name: 'Claude Code settings',
+    name: 'Pi settings',
     icon: 'settings-2',
-    hint: 'Uses your Claude Code permission settings.'
+    hint: 'Uses your Pi permission settings.'
   },
   // Own settings with a reported mode Orca has no name for.
   unnamed: {
     current: 'own',
     reported: 'read-only',
-    name: 'Claude Code settings',
+    name: 'Pi settings',
     icon: 'settings-2',
     hint: "Orca can't show this mode."
   },
@@ -92,7 +92,7 @@ function permissionFixture({
       kind: {
         type: 'select',
         currentValue: 'opus',
-        choices: [{ value: 'opus', label: 'Opus 5.5' }]
+        choices: [{ value: 'openai/gpt-5.5', label: 'OpenAI · GPT-5.5' }]
       }
     }
   ]
@@ -166,7 +166,7 @@ function permissionFixture({
       }
       // The narrower pill leaves room for the model name even in the narrowest composer.
       const model = host.querySelector<HTMLElement>('[data-composer-control="model"] button')
-      if (!model?.innerText.includes('Opus 5.5')) {
+      if (!model?.innerText.includes('GPT-5.5')) {
         throw new Error('The model name must stay visible beside the permission pill')
       }
       const icon = glyphs[0].getBoundingClientRect()
