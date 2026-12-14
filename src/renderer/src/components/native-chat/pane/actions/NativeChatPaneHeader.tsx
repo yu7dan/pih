@@ -1,5 +1,5 @@
 import { Fragment } from 'react'
-import { MessageSquarePlus, SquareSplitVertical } from 'lucide-react'
+import { ListTree, MessageSquarePlus, SquareSplitVertical } from 'lucide-react'
 import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -28,6 +28,7 @@ const HEADER_STYLE: React.CSSProperties & Record<'--orca-pane-title-bg', string>
 }
 
 export type NativeChatHeaderHandOff = { open: () => void; disabled: boolean }
+export type NativeChatHeaderSessionTree = { opened: boolean; onToggle: () => void }
 
 export function NativeChatPaneHeader({
   tabId,
@@ -36,7 +37,8 @@ export function NativeChatPaneHeader({
   nativeChat,
   focused,
   colorScheme,
-  handOff
+  handOff,
+  sessionTree
 }: {
   tabId: string
   worktreeId: string
@@ -45,6 +47,7 @@ export function NativeChatPaneHeader({
   focused: boolean
   colorScheme: React.CSSProperties['colorScheme']
   handOff?: NativeChatHeaderHandOff
+  sessionTree?: NativeChatHeaderSessionTree
 }): React.JSX.Element {
   const t = useTranslate()
   const actions = useStructuredChatPaneActions(tabId, worktreeId, groupId)
@@ -73,6 +76,7 @@ export function NativeChatPaneHeader({
     'components.agentSessionContinuation.handOffToAnotherAgent',
     'Hand off to agent'
   )
+  const sessionTreeLabel = t('components.native-chat.sessionTree.toggle', 'Session tree')
   // Whose Home this chat is: on a shared agent the Home slot is the viewer's own.
   const homeOf = hostedChat && homeRule && bot ? botHomeOfSession(bot, nativeChat.sessionId) : null
   const sharedHost = useSharedBotHostOf(bot?.hostId ?? LOCAL_EXECUTION_HOST_ID)
@@ -117,6 +121,30 @@ export function NativeChatPaneHeader({
             </TooltipTrigger>
             <TooltipContent side="bottom" sideOffset={4}>
               {handOffLabel}
+            </TooltipContent>
+          </Tooltip>
+        ) : null}
+        {sessionTree && nativeChat.agent === 'pi' ? (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                type="button"
+                variant="pane-title"
+                size="icon-xs"
+                aria-label={sessionTreeLabel}
+                aria-pressed={sessionTree.opened}
+                aria-expanded={sessionTree.opened}
+                data-session-tree-toggle=""
+                onClick={(event) => {
+                  event.stopPropagation()
+                  sessionTree.onToggle()
+                }}
+              >
+                <ListTree className="size-3" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="bottom" sideOffset={4}>
+              {sessionTreeLabel}
             </TooltipContent>
           </Tooltip>
         ) : null}
@@ -183,7 +211,8 @@ export function nativeChatPaneHeader(
   >,
   worktreeId: string | null,
   colorScheme: React.CSSProperties['colorScheme'],
-  handOff?: NativeChatHandOff
+  handOff?: NativeChatHandOff,
+  sessionTree?: NativeChatHeaderSessionTree
 ): React.JSX.Element | null {
   return view.isVisible && worktreeId && view.groupId && !view.contextMenuActions ? (
     <NativeChatPaneHeader
@@ -198,6 +227,7 @@ export function nativeChatPaneHeader(
           ? { open: handOff.open, disabled: handOff.preparing || handOff.dialog !== null }
           : undefined
       }
+      sessionTree={sessionTree}
     />
   ) : null
 }
