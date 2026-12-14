@@ -27,7 +27,6 @@ import { resolveOrchestrationCliExecutable } from './orchestration/recovery/orch
 import { refuseConflictingSessionCallerFlags } from './orchestration/identity/session-caller-flags'
 import {
   adoptSessionToolCaller,
-  isInertAntigravityMcpConnect,
   tradeSessionToolToken
 } from './runtime/session-tool-caller'
 import { ignoresRemoteSelection } from './dispatch/remote-selection-scope'
@@ -61,11 +60,6 @@ export async function runCliMain(
       return
     }
     process.stdout.write(`${version}\n`)
-    return
-  }
-  if (argv[0] === 'agent-teams-tmux') {
-    configureExecutable?.(['agent-teams-tmux'])
-    await runAgentTeamsTmuxShim(argv.slice(1))
     return
   }
   // Why: tools that use orca as BROWSER run it with the URL as the only argument (#21956).
@@ -104,12 +98,6 @@ export async function runCliMain(
   try {
     // Report invalid commands before runtime lookup can mask them with connection errors.
     validateCommandAndFlags(COMMAND_SPECS, parsed)
-    if (isInertAntigravityMcpConnect(parsed.commandPath, parsed.flags, process.env)) {
-      const { serveNoTools } = await import('../main/mcp-servers/agent-files/mcp-connect-bridge.js')
-      await serveNoTools(readOrcaCliVersion() ?? '0.0.0')
-      process.exitCode = 0
-      return
-    }
     configureExecutable?.(parsed.commandPath)
     const commandSpec = findCommandSpec(COMMAND_SPECS, parsed.commandPath)
     // A local client only: the token names a session on this host.
@@ -248,29 +236,4 @@ function runsOnCallersOrca(
     ON_CALLERS_ORCA_COMMANDS.has(commandPath[1] ?? '') &&
     flags.has('on')
   )
-}
-
-async function runAgentTeamsTmuxShim(argv: string[]): Promise<void> {
-  try {
-    const client = new (await loadRuntimeClientClass())(undefined, 10_000)
-    const response = await client.call<{
-      tmux: { stdout: string; stderr: string; exitCode: number }
-    }>(
-      'agentTeams.tmuxCompat',
-      {
-        teamId: process.env.ORCA_AGENT_TEAMS_TEAM_ID,
-        token: process.env.ORCA_AGENT_TEAMS_TOKEN,
-        envPane: process.env.TMUX_PANE,
-        cwd: process.cwd(),
-        argv
-      },
-      { timeoutMs: 10_000 }
-    )
-    process.stdout.write(response.result.tmux.stdout)
-    process.stderr.write(response.result.tmux.stderr)
-    process.exitCode = response.result.tmux.exitCode
-  } catch (error) {
-    reportCliError(error, false, { commandPath: ['agent-teams-tmux'] })
-    process.exitCode = 1
-  }
 }

@@ -11,7 +11,6 @@ import type {
   RuntimeTerminalWait
 } from '../../shared/terminal/runtime/runtime-terminal-contracts'
 import type { CommandHandler } from '../dispatch/dispatch'
-import { shouldUseRendererBackedInteractiveTerminal } from './codex-command-classification'
 import {
   formatTerminalCreate,
   formatTerminalFocus,
@@ -176,8 +175,6 @@ export const TERMINAL_HANDLERS: Record<string, CommandHandler> = {
       )
     }
     const command = getOptionalStringFlag(flags, 'command')
-    const useRendererBackedInteractiveTerminal =
-      !client.isRemote && shouldUseRendererBackedInteractiveTerminal(command)
     const focus = flags.get('focus') === true
     const shell = getOptionalStringFlag(flags, 'shell')
     let preflightRuntimeId: string | null | undefined
@@ -218,9 +215,7 @@ export const TERMINAL_HANDLERS: Record<string, CommandHandler> = {
         title: getOptionalStringFlag(flags, 'title'),
         focus,
         ...(focus ? { presentation: 'focused' } : {}),
-        ...(flags.has('keep-open') ? { keepOpen: true } : {}),
-        // Compat: hosts before v1.4.211 (#22384) need renderer startup replies; remove once unsupported.
-        ...(useRendererBackedInteractiveTerminal ? { rendererBacked: true, activate: focus } : {})
+        ...(flags.has('keep-open') ? { keepOpen: true } : {})
       },
       { preflightRuntimeId }
     )
