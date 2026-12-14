@@ -3,12 +3,12 @@
 
 import { readFile } from 'node:fs/promises'
 import type { AgentSessionProcessIdentity } from '../../../../shared/agent-session/lifecycle/agent-session-record'
-import { ORCA_AGENT_SESSION_SPAWN_TOKEN_ENV } from '../../../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
+import {
+  LEGACY_ORCA_AGENT_SESSION_SPAWN_TOKEN_ENV,
+  ORCA_AGENT_SESSION_SPAWN_TOKEN_ENV
+} from '../../../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
 
-export function spawnTokenFromEnvironBlock(
-  block: string,
-  variable: string = ORCA_AGENT_SESSION_SPAWN_TOKEN_ENV
-): string | null {
+function readEnvironValue(block: string, variable: string): string | null {
   for (const entry of block.split('\0')) {
     if (entry.startsWith(`${variable}=`)) {
       const value = entry.slice(variable.length + 1)
@@ -16,6 +16,17 @@ export function spawnTokenFromEnvironBlock(
     }
   }
   return null
+}
+
+export function spawnTokenFromEnvironBlock(
+  block: string,
+  variable: string = ORCA_AGENT_SESSION_SPAWN_TOKEN_ENV
+): string | null {
+  const token = readEnvironValue(block, variable)
+  if (token !== null || variable !== ORCA_AGENT_SESSION_SPAWN_TOKEN_ENV) {
+    return token
+  }
+  return readEnvironValue(block, LEGACY_ORCA_AGENT_SESSION_SPAWN_TOKEN_ENV)
 }
 
 export async function readEchoedAgentSessionSpawnToken(
