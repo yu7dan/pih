@@ -23,12 +23,9 @@ describe('structured launch seed defaults ignore remembered chat picks', () => {
       nativeChatSessionOptions: rememberedChatPick
     }
 
-    expect(structuredLaunchSeedOptions(settings, 'pi')).toEqual({ permissionMode: 'ask' })
+    expect(structuredLaunchSeedOptions(settings, 'pi')).toBeUndefined()
     expect(explicitStructuredLaunchSeedOptions(settings, 'pi')).toBeUndefined()
-    expect(agentPickerChoiceSeeds('pi', settings).structured).toEqual({
-      options: {},
-      permissionMode: 'ask'
-    })
+    expect(agentPickerChoiceSeeds('pi', settings).structured).toEqual({ options: {} })
   })
 
   it('preserves Settings > Agents model and default effort without leaking remembered options', () => {
@@ -41,16 +38,14 @@ describe('structured launch seed defaults ignore remembered chat picks', () => {
     }
 
     expect(structuredLaunchSeedOptions(settings, 'pi')).toEqual({
-      model: 'claude-sonnet-4-6',
-      permissionMode: 'full-access'
+      model: 'claude-sonnet-4-6'
     })
     expect(explicitStructuredLaunchSeedOptions(settings, 'pi')).toEqual({
       model: 'claude-sonnet-4-6'
     })
     expect(agentPickerChoiceSeeds('pi', settings).structured).toEqual({
       model: 'claude-sonnet-4-6',
-      options: {},
-      permissionMode: 'full-access'
+      options: {}
     })
   })
 
@@ -63,8 +58,7 @@ describe('structured launch seed defaults ignore remembered chat picks', () => {
     }
 
     expect(structuredLaunchSeedOptions(settings, 'pi')).toEqual({
-      effort: 'medium',
-      permissionMode: 'ask'
+      effort: 'medium'
     })
     expect(explicitStructuredLaunchSeedOptions(settings, 'pi')).toEqual({ effort: 'medium' })
     expect(

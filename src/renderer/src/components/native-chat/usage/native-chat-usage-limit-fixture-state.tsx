@@ -18,7 +18,7 @@ const MINUTE = 60_000
 const OFFSET = 30_000
 
 export type UsageLimitFixtureState = {
-  agent: 'Codex' | 'Claude' | 'Antigravity'
+  agent: 'Pi'
   window?: AgentSessionUsageLimitWindow
   /** Minutes until the provider's reset; undefined for an unknown reset. */
   resetIn?: number

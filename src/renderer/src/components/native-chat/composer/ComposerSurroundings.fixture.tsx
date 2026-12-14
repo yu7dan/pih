@@ -37,7 +37,7 @@ type Scene = {
 }
 
 const limitHit: UsageLimitFixtureState = {
-  agent: 'Codex',
+  agent: 'Pi',
   window: 'session',
   resetIn: 134,
   auto: 'off',
@@ -45,17 +45,17 @@ const limitHit: UsageLimitFixtureState = {
   frame: true
 }
 const autoOn: UsageLimitFixtureState = { ...limitHit, auto: 'scheduled' }
-const noReset: UsageLimitFixtureState = { agent: 'Codex', window: 'session', frame: true }
+const noReset: UsageLimitFixtureState = { agent: 'Pi', window: 'session', frame: true }
 const noResetScheduled: UsageLimitFixtureState = {
-  agent: 'Codex',
+  agent: 'Pi',
   window: 'session',
   auto: 'scheduled',
   autoIn: 45,
   frame: true
 }
-const back: UsageLimitFixtureState = { agent: 'Codex', window: 'session', resetIn: -1 }
+const back: UsageLimitFixtureState = { agent: 'Pi', window: 'session', resetIn: -1 }
 const backScheduled: UsageLimitFixtureState = {
-  agent: 'Codex',
+  agent: 'Pi',
   window: 'session',
   resetIn: -1,
   auto: 'scheduled',

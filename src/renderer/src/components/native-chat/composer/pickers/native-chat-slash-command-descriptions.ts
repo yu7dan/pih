@@ -35,34 +35,9 @@ const SHARED_SLASH_COMMAND_DESCRIPTIONS: SlashCommandDescriptionCopy = {
         'Compact conversation context'
       )
   },
-  init: {
-    'Initialize a CLAUDE.md': () =>
-      translate(
-        'components.native-chat.slashCommandDescriptions.initClaude',
-        'Initialize a CLAUDE.md'
-      )
-  },
-  review: {
-    'Review the current changes': () =>
-      translate(
-        'components.native-chat.slashCommandDescriptions.review',
-        'Review the current changes'
-      )
-  },
-  context: {
-    'Show context usage': () =>
-      translate(
-        'components.native-chat.slashCommandDescriptions.contextUsage',
-        'Show context usage'
-      )
-  },
   model: {
     'Choose the model': () =>
       translate('components.native-chat.slashCommandDescriptions.model', 'Choose the model')
-  },
-  effort: {
-    'Choose reasoning effort': () =>
-      translate('components.native-chat.slashCommandDescriptions.effort', 'Choose reasoning effort')
   },
   mcp: {
     'Manage MCP servers': () =>
