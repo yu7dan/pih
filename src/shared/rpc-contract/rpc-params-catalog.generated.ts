@@ -965,6 +965,7 @@ import {
   LiveTextShownParams,
   SubscribeParams
 } from './structured-agent-session/structured-agent-session-subscribe-params'
+import { StructuredAgentSessionTreeParams } from './structured-agent-session/structured-agent-session-tree-params'
 import { CancelUsageLimitContinueParams } from './structured-agent-session/usage-limit-continue-params'
 import { CreateAgentSessionParams, EnsureAgentSessionParams } from './terminal/agent-session-params'
 import { TerminalInferCodexQuestionSkip } from './terminal/terminal-codex-question-params'
@@ -1230,6 +1231,7 @@ export const RPC_PARAMS_BY_METHOD = {
   'agentSession.rewind': RewindParams,
   'agentSession.rewindCheckpoint': RewindCheckpointParams,
   'agentSession.send': SendParams,
+  'agentSession.sessionTree': StructuredAgentSessionTreeParams,
   'agentSession.sendRecorded': SendRecordedParams,
   'agentSession.setOption': SetOptionParams,
   'agentSession.signInEnv': OptionsParams,

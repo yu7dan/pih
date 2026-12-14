@@ -23,9 +23,9 @@ import * as piHistory from './history/rpc-history-capture'
 import * as piRelay from './relay/pi-relay-launch'
 import { piSessionKeptOutgrown, piSessionRelayOpenWork } from './relay/pi-relay-reattach'
 import {
-  piSessionTreeApiFor,
   rememberPiSessionVersion,
-  renamePiProviderSession
+  renamePiProviderSession,
+  runPiSessionTree
 } from './tree/rpc-session-adapter-tree'
 
 export type { PiRpcSessionAdapterDeps } from './launch/pi-rpc-session-adapter-deps'
@@ -204,14 +204,14 @@ export class PiRpcSessionAdapter implements StructuredAgentSessionAdapter {
   readOptions: NonNullable<StructuredAgentSessionAdapter['readOptions']> = async (input) =>
     this.session(input.sessionId, input.fence).readOptions()
   readCommands = (id: string) => this.sessions.get(id)?.startup.commands
-  sessionTree = (sessionId: string) => piSessionTreeApiFor(this.sessions.get(sessionId))
+  sessionTree: NonNullable<StructuredAgentSessionAdapter['sessionTree']> = (input) =>
+    runPiSessionTree(this.sessions.get(input.sessionId), input)
   /** Live Pi owns its rename RPC; an idle chat appends Pi's session_info entry at rest. */
   renameProviderSession: NonNullable<StructuredAgentSessionAdapter['renameProviderSession']> = (
     input
   ) =>
     renamePiProviderSession({
       session: this.sessions.get(input.record.sessionId),
-      api: this.sessionTree(input.record.sessionId),
       sessionId: input.record.sessionId,
       providerSessionId: input.providerSessionId,
       name: input.name,
