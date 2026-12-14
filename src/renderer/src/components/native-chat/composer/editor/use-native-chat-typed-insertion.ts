@@ -17,6 +17,7 @@ export function useNativeChatTypedInsertion(args: {
 }): {
   insertTypedText: (text: string, options?: { dictated?: boolean }) => boolean
   appendText: (text: string) => void
+  replaceText: (text: string) => boolean
   acceptsText: () => boolean
   insertPastedText: (text: string) => boolean
   focus: (options?: { caretAtEnd?: boolean }) => boolean
@@ -79,6 +80,18 @@ export function useNativeChatTypedInsertion(args: {
     [showDraft, usableInput]
   )
 
+  const replaceText = useCallback(
+    (text: string): boolean => {
+      const textarea = usableInput()
+      if (!textarea) {
+        return false
+      }
+      showDraft(textarea, text, text.length)
+      return true
+    },
+    [showDraft, usableInput]
+  )
+
   const insertPastedText = useCallback(
     (text: string): boolean => insertNativeChatPastedText(textareaRef.current, text),
     [textareaRef]
@@ -105,5 +118,13 @@ export function useNativeChatTypedInsertion(args: {
     [textareaRef]
   )
 
-  return { insertTypedText, appendText, acceptsText, insertPastedText, focus, contains }
+  return {
+    insertTypedText,
+    appendText,
+    replaceText,
+    acceptsText,
+    insertPastedText,
+    focus,
+    contains
+  }
 }

@@ -124,6 +124,10 @@ export type NativeChatComposerHandle = {
   acceptsText: () => boolean
   /** Append text after a blank line and place the caret at its end; repeated additions stay separate; `glow` flashes the box once. */
   appendText: (text: string, options?: { glow?: boolean }) => void
+  /** Extension `set_editor_text`: replace the draft, or append after a blank line when `mode` is 'append'. Returns false while the input is disabled/missing. */
+  setDraft?: (text: string, options?: { mode?: 'replace' | 'append'; glow?: boolean }) => boolean
+  /** Alias for extension prefill; `append: true` keeps the user's draft above the prefill. */
+  prefill?: (text: string, options?: { append?: boolean; glow?: boolean }) => boolean
   /** Routes pane-level paste events back to the composer field. */
   handlePasteEvent: (event: {
     clipboardData: DataTransfer | null
