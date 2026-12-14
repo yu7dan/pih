@@ -46,6 +46,7 @@ import { cancelStructuredPrompt } from './session/structured/writes/native-chat-
 import { useNativeChatBotHome } from './NativeChatBotHomeScope'
 import { useNativeChatPaneFork } from '@/components/native-chat/messages/actions/use-native-chat-fork'
 import { NativeChatRewindDialogHost } from '@/components/native-chat/messages/actions/NativeChatRewindDialog'
+import { useNativeChatSessionTree } from '@/components/native-chat/session-tree/use-native-chat-session-tree'
 import { NativeChatDockTranscript } from './pane/dock/NativeChatDock'
 import { structuredAgentLabel } from '@/lib/agent-session/launch/structured-agent-session-launch-label'
 import { useNativeChatStructuredComposerTransport } from '@/components/native-chat/composer/submit/use-native-chat-structured-composer-transport'
@@ -81,6 +82,7 @@ export function NativeChatStructuredSession(props: Omit<NativeChatStructuredView
     useNativeChatStructuredSessionController(props, provisionalLaunch)
   const activeAgent = hostExecution.agent ?? props.agent
   const activeProps = activeAgent === props.agent ? props : { ...props, agent: activeAgent }
+  const sessionTree = useNativeChatSessionTree(activeProps)
   useRecheckNativeChatFileLinksWhenTurnEnds(controller.isWorking)
   const { composerError, reportComposerError } = useNativeChatComposerError(
     controller.commandRefusalCauses,
@@ -258,8 +260,10 @@ export function NativeChatStructuredSession(props: Omit<NativeChatStructuredView
             activeProps,
             ownerWorktreeId,
             surface.appearance.colorScheme,
-            handOff
+            handOff,
+            sessionTree.header
           )}
+          {sessionTree.host}
           <NativeChatWorkerAutoCloseBanner pane={activeProps} />
           <NativeChatDockTranscript>
             <NativeChatWorkerChipHost chip={subagents.chip}>
