@@ -16,6 +16,7 @@ export type SessionAccountUsageRead = {
   rateLimits: ProviderRateLimits
 }
 import type { StructuredAgentSessionDispatchInput } from './structured-agent-session-dispatch-input'
+import type { StructuredAgentSessionTreeMethod } from './structured-agent-session-tree-adapter-controls'
 import type { AiVaultConversationCopy } from '../../../../shared/ai-vault/resume/ai-vault-resume-preparation'
 import type { StructuredAgentSessionAdapterControls as AdapterControls } from './structured-agent-session-adapter-account'
 import type {
@@ -195,7 +196,11 @@ export type StructuredAgentSessionSetOptionInput = {
 }
 
 export type StructuredAgentSessionAdapter = AdapterControls & {
-  readAccountUsage?(record: AgentSessionRecord, signal: AbortSignal): Promise<SessionAccountUsageRead>
+  readAccountUsage?(
+    record: AgentSessionRecord,
+    signal: AbortSignal
+  ): Promise<SessionAccountUsageRead>
+  sessionTree?: StructuredAgentSessionTreeMethod
   /** The `/mcp` panel's read or action on the chat's MCP servers; never enters the mutation queue. */
   manageMcp?(
     record: AgentSessionRecord,

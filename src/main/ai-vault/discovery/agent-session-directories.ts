@@ -2,7 +2,7 @@ import { homedir } from 'node:os'
 import { basename, join } from 'node:path'
 import { resolveAbsoluteDirOverride } from '../../../shared/file-access/absolute-dir-override'
 
-// Accept Pi/OMP home, agent, or sessions paths.
+// Accept Pi/OMP home, agent, or sessions paths; an agent directory always nests sessions.
 export function normalizeAgentSessionsDir(
   rawValue: string,
   agentHomeDirName: '.pi' | '.omp'
@@ -22,7 +22,40 @@ export function normalizeAgentSessionsDir(
   if (leaf === agentHomeDirName) {
     return join(normalized, 'agent', 'sessions')
   }
-  return normalized
+  return join(normalized, 'sessions')
+}
+
+function resolvedAgentDir(rawValue: string | undefined): string | null {
+  const trimmed = rawValue?.trim()
+  if (!trimmed) {
+    return null
+  }
+  const expanded = trimmed === '~' ? homedir() : trimmed.replace(/^~(?=[\\/])/, homedir())
+  const normalized = expanded.replace(/[\\/]+$/, '')
+  return resolveAbsoluteDirOverride(normalized, '') || null
+}
+
+/** Pi's session root: explicit session dir, then account agent dir + sessions, then default home. */
+export function piSessionsDir(
+  input: {
+    env?: Readonly<Record<string, string | undefined>>
+    accountHomePath?: string
+  } = {}
+): string {
+  const env = input.env ?? process.env
+  const explicit = resolvedAgentDir(env.PI_CODING_AGENT_SESSION_DIR)
+  if (explicit) {
+    return explicit
+  }
+  const accountHome = resolvedAgentDir(input.accountHomePath)
+  if (accountHome) {
+    return join(accountHome, 'sessions')
+  }
+  const agentDir = resolvedAgentDir(env.PI_CODING_AGENT_DIR)
+  if (agentDir) {
+    return join(agentDir, 'sessions')
+  }
+  return join(homedir(), '.pi', 'agent', 'sessions')
 }
 
 function defaultPrimeAgentSessionsDir(): string {

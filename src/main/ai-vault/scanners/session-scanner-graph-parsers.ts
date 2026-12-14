@@ -20,12 +20,13 @@ import {
   sessionIdFromFileName,
   updateTimeline
 } from '../parsing/session-scanner-accumulator'
-import { addSessionContent } from '../parsing/session-scanner-messages'
-import { asRecord } from '../parsing/session-record-fields'
+import { addPreviewMessage } from '../parsing/session-scanner-messages'
 import { extractString } from '../../../shared/text/trimmed-string'
 import { parseJsonObject } from '../parsing/session-json-object'
-import { extractMessageText } from '../parsing/session-scanner-text-normalization'
-import { tokenTotal } from '../parsing/session-scanner-token-values'
+import {
+  PiSessionTreeIndexFold,
+  type PiSessionTreeSummary
+} from '../../pi/rpc/tree/pi-session-tree-index'
 
 type ParserSessionOptions = {
   executionHostId?: ExecutionHostId
@@ -34,31 +35,15 @@ type ParserSessionOptions = {
 
 export type MessageGraphAgent = 'pi'
 
-type PiTranscriptTitle = { title: string }
-
-function foldPiTranscriptTitle(
-  current: PiTranscriptTitle | null,
-  record: Record<string, unknown>
-): PiTranscriptTitle | null {
-  if (record.type === 'session_info') {
-    const name = extractString(record.name)
-    return name ? { title: name } : null
-  }
-  if (record.type === 'session') {
-    const title = extractString(record.title)
-    if (title) {
-      return { title }
-    }
-  }
-  return current
-}
+export type PiAiVaultSession = AiVaultSession & { piTree?: PiSessionTreeSummary }
+export type { PiSessionTreeSummary }
 
 export async function parseMessageGraphSessionFile(
   agent: MessageGraphAgent,
   file: FileWithMtime,
   platform: NodeJS.Platform = process.platform,
   messages?: TranscriptMessageSink
-): Promise<AiVaultSession | null> {
+): Promise<PiAiVaultSession | null> {
   const input = openTranscriptReadStream(file.path, { encoding: 'utf-8' }, 'scan')
   const lines = createInterface({ input, crlfDelay: Infinity })
   try {
@@ -76,7 +61,7 @@ export async function parseMessageGraphSessionContent(
   platform: NodeJS.Platform = process.platform,
   options: ParserSessionOptions = {},
   signal?: AbortSignal
-): Promise<AiVaultSession | null> {
+): Promise<PiAiVaultSession | null> {
   return parseMessageGraphSessionLines({
     agent,
     file,
@@ -88,7 +73,7 @@ export async function parseMessageGraphSessionContent(
 
 type MessageGraphParseState = {
   accumulator: SessionAccumulator
-  persistedTitle: PiTranscriptTitle | null
+  tree: PiSessionTreeIndexFold
 }
 
 function consumeMessageGraphRecordLine(state: MessageGraphParseState, line: string): void {
@@ -98,36 +83,20 @@ function consumeMessageGraphRecordLine(state: MessageGraphParseState, line: stri
     return
   }
   updateTimeline(accumulator, extractString(record.timestamp))
-  state.persistedTitle = foldPiTranscriptTitle(state.persistedTitle, record)
-  accumulator.title = state.persistedTitle?.title ?? null
   if (record.type === 'session') {
     const sessionId = extractString(record.id)
     if (sessionId) {
       accumulator.sessionId = sessionId
     }
     accumulator.cwd = extractString(record.cwd) ?? accumulator.cwd
-    return
-  }
-  if (record.type === 'model_change') {
-    accumulator.model =
-      extractString(record.modelId) ?? extractString(record.model) ?? accumulator.model
-    return
-  }
-  if (record.type !== 'message') {
-    return
-  }
-  const message = asRecord(record.message)
-  const role = extractString(message?.role)
-  if (role === 'user' || role === 'assistant') {
-    accumulator.messageCount++
-    if (role === 'user') {
-      accumulator.fallbackTitle ??= extractMessageText(message)
-    } else {
-      accumulator.model = extractString(message?.model) ?? accumulator.model
-      accumulator.totalTokens += tokenTotal(message?.usage)
+    const title = extractString(record.title)
+    if (title) {
+      accumulator.title = title
     }
-    addSessionContent(accumulator, role, message?.content, record.timestamp)
+  } else if (record.type === 'session_info') {
+    accumulator.title = extractString(record.name) ?? null
   }
+  state.tree.consume(record)
 }
 
 export function createMessageGraphSessionResumeState(
@@ -142,7 +111,7 @@ export function createMessageGraphSessionResumeState(
       sessionId: sessionIdFromFileName(file.path),
       messages
     }),
-    persistedTitle: null
+    tree: new PiSessionTreeIndexFold(messages?.active === true)
   })
 }
 
@@ -153,14 +122,49 @@ function createMessageGraphResumeState(state: MessageGraphParseState): Resumable
     clone: () =>
       createMessageGraphResumeState({
         accumulator: cloneSessionAccumulator(state.accumulator),
-        persistedTitle: state.persistedTitle
+        tree: state.tree.clone()
       }),
     touchFile: (file) => {
       state.accumulator.modifiedAt = file.modifiedAt
     },
-    finalize: (platform, options) =>
-      finalizeSession(cloneSessionAccumulator(state.accumulator), platform, options)
+    finalize: (platform, options) => finalizePiSessionTree(state, platform, options)
   }
+}
+
+function finalizePiSessionTree(
+  state: MessageGraphParseState,
+  platform: NodeJS.Platform,
+  options?: { executionHostId?: ExecutionHostId; executionHostPlatform?: NodeJS.Platform | null }
+): PiAiVaultSession | null {
+  const tree = state.tree.finalize()
+  const accumulator = cloneSessionAccumulator(state.accumulator)
+  accumulator.sessionId = tree.sessionId ?? accumulator.sessionId
+  accumulator.cwd = tree.cwd ?? accumulator.cwd
+  accumulator.title = tree.title
+  accumulator.fallbackTitle = tree.fallbackTitle
+  accumulator.model = tree.summary.model
+  accumulator.messageCount = tree.summary.activeMessageCount
+  accumulator.totalTokens = tree.summary.rawTokens
+  if (tree.firstUserPrompt) {
+    accumulator.firstUserPrompt = tree.firstUserPrompt
+  }
+  for (const preview of tree.previews) {
+    addPreviewMessage(accumulator, {
+      role: preview.role,
+      text: preview.text,
+      ...(preview.timestamp === null ? {} : { timestamp: preview.timestamp })
+    })
+  }
+  if (accumulator.messages.active) {
+    for (const message of tree.transcript) {
+      accumulator.messages.push(message)
+    }
+  }
+  const session = finalizeSession(accumulator, platform, {
+    ...options,
+    ...(tree.title ? { titleKind: 'named' as const } : {})
+  })
+  return session ? { ...session, piTree: tree.summary } : null
 }
 
 async function parseMessageGraphSessionLines(args: {
@@ -170,7 +174,7 @@ async function parseMessageGraphSessionLines(args: {
   platform: NodeJS.Platform
   options?: ParserSessionOptions
   messages?: TranscriptMessageSink
-}): Promise<AiVaultSession | null> {
+}): Promise<PiAiVaultSession | null> {
   const state = createMessageGraphSessionResumeState(args.agent, args.file, args.messages)
   for await (const line of args.lines) {
     state.consumeLine(line)

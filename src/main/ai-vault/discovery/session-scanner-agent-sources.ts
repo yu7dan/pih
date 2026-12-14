@@ -1,16 +1,11 @@
-import { homedir } from 'node:os'
-import { join } from 'node:path'
 import type { AiVaultAgent } from '../../../shared/ai-vault/contracts/ai-vault-types'
 import type { AiVaultFileDeletableAgent } from '../../../shared/ai-vault/contracts/ai-vault-session-deletion'
 import { sessionRootDirs } from './session-scanner-roots'
 import type { AiVaultScanOptions, FileWithMtime } from '../session-scanner-types'
-import { normalizeAgentSessionsDir } from './agent-session-directories'
+import { piSessionsDir } from './agent-session-directories'
 
 export function piSessionHistorySessionsDir(): string {
-  return normalizeAgentSessionsDir(
-    process.env.PI_CODING_AGENT_DIR?.trim() || join(homedir(), '.pi', 'agent', 'sessions'),
-    '.pi'
-  )
+  return piSessionsDir({ env: process.env })
 }
 
 /** Shared discovery rules constrain which paths the delete validator accepts. */

@@ -9,12 +9,10 @@ import type {
   StructuredAgentSessionAcquireInput,
   StructuredAgentSessionAdapter
 } from '../../native-chat/agent-session-wire/providers/structured-agent-session-adapter'
-import type { StructuredAgentSessionAtRestCommands } from '../../native-chat/agent-session-wire/options/structured-agent-session-at-rest-commands'
 import { ProviderAcquisitionStarts } from '../../provider-process/provider-acquisition-starts'
 import { piStartExitError } from './rpc-exit-classification'
 import { compactPiRpcSession } from './rpc-compaction'
-import type { PiRpcResolvedLaunch } from './launch/rpc-launch-resolution'
-import { PiRpcSession, type PiRpcSessionDeps, type PiRpcConnection } from './rpc-session'
+import { PiRpcSession, type PiRpcConnection } from './rpc-session'
 import { dispatchPiRpcMessage } from './rpc-message-dispatch'
 import { piAcquireFailure } from './rpc-startup-outcome'
 import * as piStart from './rpc-startup-open'
@@ -24,15 +22,14 @@ import { supportsSupervisedProviderChildLocation } from '../../provider-process/
 import * as piHistory from './history/rpc-history-capture'
 import * as piRelay from './relay/pi-relay-launch'
 import { piSessionKeptOutgrown, piSessionRelayOpenWork } from './relay/pi-relay-reattach'
+import {
+  rememberPiSessionVersion,
+  renamePiProviderSession,
+  runPiSessionTree
+} from './tree/rpc-session-adapter-tree'
 
-export type PiRpcSessionAdapterDeps = PiRpcSessionDeps & {
-  resolveLaunch: (input: {
-    [K in 'identity' | 'spawnToken']: StructuredAgentSessionAcquireInput[K]
-  }) => Promise<PiRpcResolvedLaunch>
-  readProcessStartTime?: (pid: number) => Promise<number | null>
-  managedExtensionsEnabled?: () => boolean
-  atRestCommands?: StructuredAgentSessionAtRestCommands
-}
+export type { PiRpcSessionAdapterDeps } from './launch/pi-rpc-session-adapter-deps'
+import type { PiRpcSessionAdapterDeps } from './launch/pi-rpc-session-adapter-deps'
 
 export class PiRpcSessionAdapter implements StructuredAgentSessionAdapter {
   private readonly sessions = new Map<string, PiRpcSession>()
@@ -103,6 +100,7 @@ export class PiRpcSessionAdapter implements StructuredAgentSessionAdapter {
         () => this.sessions.get(id)?.generation === generation
       )
       this.sessions.set(id, session)
+      rememberPiSessionVersion(session, launch.launchVersion)
       void (session.endedBeforeAcquire ? this.ended.set(id, generation) : this.ended.delete(id))
       piStart.watchPiStartExit(session, input, this.endings)
       this.starts.track(attempt, session.connection)
@@ -206,17 +204,19 @@ export class PiRpcSessionAdapter implements StructuredAgentSessionAdapter {
   readOptions: NonNullable<StructuredAgentSessionAdapter['readOptions']> = async (input) =>
     this.session(input.sessionId, input.fence).readOptions()
   readCommands = (id: string) => this.sessions.get(id)?.startup.commands
-  /** Pi's /name uses the owned running session; at-rest startup/teardown is not implemented. */
-  renameProviderSession: NonNullable<StructuredAgentSessionAdapter['renameProviderSession']> =
-    async ({ record, providerSessionId, name }) => {
-      const session = this.sessions.get(record.sessionId)
-      if (session?.connection.closed !== false) {
-        return
-      }
-      if (session.openedLink?.handle.nativeId === providerSessionId) {
-        await session.connection.request('set_session_name', { name }, { timeoutMs: 5_000 })
-      }
-    }
+  sessionTree: NonNullable<StructuredAgentSessionAdapter['sessionTree']> = (input) =>
+    runPiSessionTree(this.sessions.get(input.sessionId), input)
+  /** Live Pi owns its rename RPC; an idle chat appends Pi's session_info entry at rest. */
+  renameProviderSession: NonNullable<StructuredAgentSessionAdapter['renameProviderSession']> = (
+    input
+  ) =>
+    renamePiProviderSession({
+      session: this.sessions.get(input.record.sessionId),
+      sessionId: input.record.sessionId,
+      providerSessionId: input.providerSessionId,
+      name: input.name,
+      logger: this.deps.logger
+    })
   holdsDispatch = (id: string): boolean => this.sessions.get(id)?.turns.holdsDispatch ?? false
   confirmIdle = (id: string) => this.sessions.get(id)?.dialogs.backgroundWork.confirmIdle()
   relayOpenWork: NonNullable<StructuredAgentSessionAdapter['relayOpenWork']> = (id, working) =>

@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { lazyZodSchema } from '../../../shared/schema/lazy-zod-schema'
 import { AiVaultSessionAccountHomeSchema } from '../../../shared/ai-vault/contracts/ai-vault-session-account-home'
+import { AiVaultPiSessionTreeSummarySchema } from '../../../shared/ai-vault/contracts/ai-vault-pi-tree'
 import {
   AI_VAULT_AGENTS,
   AI_VAULT_SCOPE_PATHS_MAX_COUNT,
@@ -86,6 +87,7 @@ const aiVaultSessionSchema = lazyZodSchema(() =>
     lastUserPrompt: z.string().nullable().optional(),
     queuedMessageCount: z.number().default(0),
     subagentTranscriptCount: z.number().default(0),
+    piTree: AiVaultPiSessionTreeSummarySchema.optional().catch(undefined),
     resumeCommand: z.string(),
     structuredSession: z
       .object({

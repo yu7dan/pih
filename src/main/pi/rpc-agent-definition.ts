@@ -9,6 +9,7 @@ export const PI_RPC_AGENT: DirectoryAccountAgentDefinition = {
   capabilities: {
     rewind: true,
     portableRewind: true,
+    // Native fork/clone RPCs exist; registry requires copyConversation before this can leave portable.
     fork: 'portable',
     compact: true,
     compactInstructions: true,
