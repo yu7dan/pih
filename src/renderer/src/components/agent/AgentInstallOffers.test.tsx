@@ -71,7 +71,7 @@ beforeEach(() => {
 
 afterEach(cleanup)
 
-it('offers one-click managed install for Claude and Codex without closing the menu, excluding disabled agents', async () => {
+it('offers one-click managed install for Pi without closing the menu, excluding disabled agents', async () => {
   mockUseManagedRuntimeInstall.mockImplementation((_target, agent, shown) =>
     shown ? activeObservation(agent) : { kind: 'inactive' }
   )
@@ -82,7 +82,7 @@ it('offers one-click managed install for Claude and Codex without closing the me
       <DropdownMenuTrigger>Open</DropdownMenuTrigger>
       <DropdownMenuContent>
         <AgentInstallOffers
-          disabledAgents={['pi']}
+          disabledAgents={[]}
           leadingChoices={[{ id: 'blank', label: 'Blank Terminal', onSelect: vi.fn() }]}
           onOpenAgentSettings={onOpenSettings}
         />
@@ -91,10 +91,9 @@ it('offers one-click managed install for Claude and Codex without closing the me
   )
 
   expect(screen.getByText('Blank Terminal')).toBeTruthy()
-  expect(screen.getByText('Claude')).toBeTruthy()
-  expect(screen.queryByText('Codex')).toBeNull()
+  expect(screen.getByText('Pi')).toBeTruthy()
   expect(screen.getByText('Agent settings…')).toBeTruthy()
-  expect(screen.getByText('Claude').closest('[role="menuitem"]')).toBeTruthy()
+  expect(screen.getByText('Pi').closest('[role="menuitem"]')).toBeTruthy()
 
   const installBtn = screen.getByRole('button', { name: 'Install' })
   await act(async () => {
@@ -129,8 +128,7 @@ it('falls back to chat setup rows when managed runtime is inactive and omits dea
     </DropdownMenu>
   )
 
-  expect(screen.getByText('Claude')).toBeTruthy()
-  expect(screen.queryByText('Codex')).toBeNull()
+  expect(screen.getByText('Pi')).toBeTruthy()
 
   rerender(
     <DropdownMenu open modal={false}>
@@ -157,7 +155,7 @@ it('falls back to chat setup rows when managed runtime is inactive and omits dea
   )
 
   expect(screen.getByText('No agents detected')).toBeTruthy()
-  expect(screen.queryByText('Claude')).toBeNull()
+  expect(screen.queryByText('Pi')).toBeNull()
   expect(screen.queryByText('Codex')).toBeNull()
 })
 
@@ -293,8 +291,7 @@ it('keeps New Home Chat and shows AgentInstallOffers in bot + menu when 0 offere
 
   expect(screen.getByText('New Home Chat')).toBeTruthy()
   expect(screen.queryByText('Side chats with Helper')).toBeNull()
-  expect(screen.getByText('Claude')).toBeTruthy()
-  expect(screen.getByText('Codex')).toBeTruthy()
+  expect(screen.getByText('Pi')).toBeTruthy()
 })
 
 it('does not render install offers or empty search copy beneath a detection error in the + menu', () => {
@@ -329,7 +326,7 @@ it('does not render install offers or empty search copy beneath a detection erro
   expect(screen.getByText('Couldn’t list terminal agents for this workspace')).toBeTruthy()
   expect(screen.queryByText('No agents detected')).toBeNull()
   expect(screen.queryByText('No agents match your search.')).toBeNull()
-  expect(screen.queryByText('Claude')).toBeNull()
+  expect(screen.queryByText('Pi')).toBeNull()
 })
 
 it('says why a relayed WSL host cannot list its agents instead of the generic failure', () => {
@@ -422,7 +419,7 @@ it('omits misleading chat setup Install rows in AgentLaunchPicker when managed r
   })
 
   expect(screen.getByText('No agents detected')).toBeTruthy()
-  expect(screen.queryByText('Claude')).toBeNull()
+  expect(screen.queryByText('Pi')).toBeNull()
   expect(screen.queryByText('Install')).toBeNull()
   expect(screen.queryByText('Agent settings…')).toBeNull()
 })
@@ -476,5 +473,5 @@ it('omits install offers for teammate shared bots even when model has a chat set
 
   expect(screen.getByText('New Home Chat')).toBeTruthy()
   expect(screen.getByText('No agents detected')).toBeTruthy()
-  expect(screen.queryByText('Claude')).toBeNull()
+  expect(screen.queryByText('Pi')).toBeNull()
 })

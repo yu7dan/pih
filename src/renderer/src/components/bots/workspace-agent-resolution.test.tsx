@@ -624,8 +624,8 @@ describe('workspace-scoped agent resolution', () => {
         })
       )
       const envCountBeforeSidePicker = envCalls.length
-      fireEvent.change(picker.getByRole('combobox'), { target: { value: 'Codex' } })
-      fireEvent.click(await picker.findByRole('option', { name: /New Codex Chat/i }))
+      fireEvent.change(picker.getByRole('combobox'), { target: { value: 'Pi' } })
+      fireEvent.click(await picker.findByRole('option', { name: /New Pi Chat/i }))
       await vi.waitFor(() =>
         expect(envCalls.slice(envCountBeforeSidePicker)).toContainEqual({
           selector: VIEW_ENV_ID,

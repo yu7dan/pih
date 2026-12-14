@@ -41,11 +41,11 @@ describe('useBotOfferAgentCheck retry invalidation', () => {
       const cardB = renderHook(() => useBotOfferAgentCheck(hostId, 'pi'))
       expect(callRuntimeRpcMock).toHaveBeenCalledTimes(1)
 
-      // Initial answer: claude check-failed on this computer.
+      // Initial answer: pi check-failed on this computer.
       await act(async () => {
         pendingReplies.shift()?.({
           agents: ['pi'],
-          unavailable: { claude: 'check-failed' }
+          unavailable: { pi: 'check-failed' }
         })
       })
       await waitFor(() => {

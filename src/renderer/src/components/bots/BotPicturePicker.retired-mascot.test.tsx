@@ -74,7 +74,7 @@ describe('BotPicturePicker with no image agent found', () => {
     fireEvent.change(field, { target: { value: 'a fox' } })
 
     await waitFor(() => expect(readAvatarCapability()).toEqual([]))
-    expect(screen.getByText('Needs Codex or Grok signed in.')).toBeTruthy()
+    expect(screen.getByText('Needs Pi signed in.')).toBeTruthy()
     const send = screen.getAllByRole('button', { name: 'Generate' }).find((b) => b !== generate)
     expect(send?.hasAttribute('disabled')).toBe(true)
     fireEvent.keyDown(field, { key: 'Escape' })

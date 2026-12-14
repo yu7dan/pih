@@ -3,13 +3,13 @@ import { RuntimeRpcCallError } from '@/runtime/rpc/calls/runtime-rpc-result'
 import type { RuntimeRpcFailure } from '../../../../shared/remote-runtime/rpc/runtime-rpc-envelope'
 import { botCreateErrorMessage, botErrorMessage } from './bot-presentation'
 
-// The host's reply when a bot's Hermes is older than chats support (#46746).
+// The host's reply when a bot's Pi is older than chats support.
 const TOO_OLD_REPLY: RuntimeRpcFailure = {
   id: 'desktop-ipc',
   ok: false,
   error: {
     code: 'runtime_error',
-    message: 'Your Hermes CLI on this computer is 0.20.5. Chats need 0.23.0 or newer.',
+    message: 'Your Pi CLI on this computer is 0.20.5. Chats need 0.23.0 or newer.',
     data: {
       refusal: {
         code: 'structured_agent_session_unsupported',
@@ -50,7 +50,7 @@ describe('botErrorMessage', () => {
   it('names the agent release a refused bot chat needs', () => {
     const message = botErrorMessage(new RuntimeRpcCallError(TOO_OLD_REPLY))
 
-    expect(message).toContain('Hermes')
+    expect(message).toContain('Pi')
     expect(message).toContain('0.20.5')
     expect(message).toContain('0.23.0')
   })
