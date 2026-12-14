@@ -4,6 +4,7 @@ import {
   GitBranch,
   House,
   ListChecks,
+  ListTree,
   MessagesSquare,
   Plug,
   Users,
@@ -106,6 +107,12 @@ export function getDefaultRightSidebarActivityItems({
       id: 'vault',
       icon: AgentSessionHistoryIcon,
       title: t('auto.components.right.sidebar.index.aiVaultSessionHistory', 'Agents'),
+      shortcut: ''
+    },
+    {
+      id: 'session-tree',
+      icon: ListTree,
+      title: t('components.native-chat.sessionTree.title', 'Session tree'),
       shortcut: ''
     },
     {

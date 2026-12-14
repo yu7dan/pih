@@ -20,6 +20,28 @@ export const StructuredAgentSessionTreeParams = lazyZodSchema(() =>
         entryId: z.string().min(1).max(512)
       })
       .strict(),
+    z
+      .object({
+        action: z.literal('selectLeaf'),
+        sessionId: SessionId,
+        entryId: z.string().min(1).max(512)
+      })
+      .strict(),
+    z
+      .object({
+        action: z.literal('setLabel'),
+        sessionId: SessionId,
+        entryId: z.string().min(1).max(512),
+        label: z.string().max(4096).nullable()
+      })
+      .strict(),
+    z
+      .object({
+        action: z.literal('rewind'),
+        sessionId: SessionId,
+        entryId: z.string().min(1).max(512)
+      })
+      .strict(),
     z.object({ action: z.literal('clone'), sessionId: SessionId }).strict(),
     z
       .object({
@@ -72,11 +94,28 @@ export type StructuredAgentSessionTreeStats = {
   branchCount: number
   branchingNodeCount: number
 }
+export type StructuredAgentSessionTreeCapabilities = {
+  version?: string | null
+  tree?: boolean
+  fork?: boolean
+  selectLeaf?: boolean
+  setLeaf?: boolean
+  setLabel?: boolean
+  rewind?: boolean
+}
+export type StructuredAgentSessionTreeActions = {
+  selectLeaf: boolean
+  fork: boolean
+  rewind: boolean
+  setLabel: boolean
+}
 export type StructuredAgentSessionTreeState = {
   tree: StructuredAgentSessionTreeNode[]
   leafId: string | null
   activeBranch: StructuredAgentSessionTreeEntry[]
   stats: StructuredAgentSessionTreeStats
+  capabilities?: StructuredAgentSessionTreeCapabilities
+  actions?: StructuredAgentSessionTreeActions
 }
 export type StructuredAgentSessionTreeEntriesAnswer = {
   entries: StructuredAgentSessionTreeEntry[]
@@ -87,6 +126,8 @@ export type StructuredAgentSessionTreeForkAnswer = { cancelled: boolean; text: s
 export type StructuredAgentSessionTreeCancelledAnswer = { cancelled: boolean }
 export type StructuredAgentSessionTreeExportAnswer = { path: string }
 export type StructuredAgentSessionTreeNameAnswer = { name: string }
+export type StructuredAgentSessionTreeLabelAnswer = { entryId: string; label: string | null }
+export type StructuredAgentSessionTreeRewindAnswer = { itemId: string; epoch: string }
 
 export type StructuredAgentSessionTreeFailure = {
   ok: false
@@ -98,6 +139,9 @@ export type StructuredAgentSessionTreeResult =
   | { ok: true; action: 'entries'; value: StructuredAgentSessionTreeEntriesAnswer }
   | { ok: true; action: 'forkMessages'; value: StructuredAgentSessionTreeForkMessage[] }
   | { ok: true; action: 'fork'; value: StructuredAgentSessionTreeForkAnswer }
+  | { ok: true; action: 'selectLeaf'; value: StructuredAgentSessionTreeCancelledAnswer }
+  | { ok: true; action: 'setLabel'; value: StructuredAgentSessionTreeLabelAnswer }
+  | { ok: true; action: 'rewind'; value: StructuredAgentSessionTreeRewindAnswer }
   | { ok: true; action: 'clone'; value: StructuredAgentSessionTreeCancelledAnswer }
   | { ok: true; action: 'switchSession'; value: StructuredAgentSessionTreeCancelledAnswer }
   | { ok: true; action: 'newSession'; value: StructuredAgentSessionTreeCancelledAnswer }
