@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest'
 import { resolveAgentLaunchCommand } from '../../../../../../../../shared/agent-launch/startup/tui-agent-launch-command'
+import { tokenizeStartupCommand } from '../../../../../../../../shared/agent-launch/startup/tui-agent-startup-shell'
 import { resolveWorkerLaunchPreferences } from './worker-launch-preferences'
 
 it('threads Pi --model and --effort into the terminal launch argv', () => {
@@ -27,7 +28,14 @@ it('threads Pi --model and --effort into the terminal launch argv', () => {
   if (!resolved.ok) {
     throw new Error(resolved.error)
   }
-  expect(resolved.command).toBe('pi --model anthropic/claude-sonnet-4-5 --thinking low')
+  const tokens = tokenizeStartupCommand(resolved.command, 'bash')
+  expect(tokens.ok && tokens.tokens).toEqual([
+    'pi',
+    '--model',
+    'anthropic/claude-sonnet-4-5',
+    '--thinking',
+    'low'
+  ])
   expect(resolved.appliedSessionOptions).toEqual({
     model: 'anthropic/claude-sonnet-4-5',
     effort: 'low'
