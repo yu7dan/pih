@@ -19,6 +19,11 @@ export const CODEX_STRUCTURED_HANDLE_NAMESPACE = {
   agent: 'codex'
 } as const satisfies AgentSessionProviderHandleNamespace
 
+export const PI_RPC_HANDLE_NAMESPACE = {
+  transport: 'jsonl-rpc',
+  agent: 'pi'
+} as const satisfies AgentSessionProviderHandleNamespace
+
 /** The typed lanes' namespaces: their handles can only ever be stored in these. */
 function builtInHandleNamespace(agent: string): AgentSessionProviderHandleNamespace | null {
   return agent === CLAUDE_STRUCTURED_HANDLE_NAMESPACE.agent
@@ -247,15 +252,22 @@ export type AgentSessionWireProviderHandle = Exclude<
 export function agentSessionProviderHandleFromWire(
   wire: AgentSessionWireProviderHandle
 ): AgentSessionProviderHandle {
-  return wire.kind === 'claude'
-    ? claudeProviderHandle(wire.sessionId, wire.leafUuid)
-    : codexProviderHandle(wire.threadId)
+  if (wire.kind === 'claude') {
+    return claudeProviderHandle(wire.sessionId, wire.leafUuid)
+  }
+  if (wire.kind === 'pi') {
+    return { ...PI_RPC_HANDLE_NAMESPACE, nativeId: wire.sessionId }
+  }
+  return codexProviderHandle(wire.threadId)
 }
 
 /** Null for a transport the attach wire cannot carry. */
 export function agentSessionWireProviderHandle(
   handle: AgentSessionProviderHandle
 ): AgentSessionWireProviderHandle | null {
+  if (isAgentSessionProviderHandleInNamespace(handle, PI_RPC_HANDLE_NAMESPACE)) {
+    return { kind: 'pi', sessionId: handle.nativeId }
+  }
   const stored = encodePersistedAgentSessionProviderHandle(handle)
   if (!('provider' in stored)) {
     return null

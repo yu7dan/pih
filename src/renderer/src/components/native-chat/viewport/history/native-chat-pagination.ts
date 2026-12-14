@@ -1,5 +1,4 @@
 import type { AgentType } from '../../../../../../shared/agent-status/contracts/agent-status-types'
-import { resolveNativeChatTranscriptAgent } from '../../../../../../shared/native-chat/native-chat-agent-support'
 import type { NativeChatMessage } from '../../../../../../shared/native-chat/native-chat-types'
 
 export const NATIVE_CHAT_INITIAL_LIMIT = 300
@@ -22,12 +21,12 @@ export function hasMoreNativeChatHistory(returnedCount: number, requestedLimit: 
   return returnedCount >= requestedLimit
 }
 
-/** JSONL rows page by record byte start; OpenCode-family routes keep the full reread and its existing depth limits. */
+/** JSONL rows page by record byte start. */
 export function nativeChatHistoryCursor(
-  agent: AgentType,
+  _agent: AgentType,
   message: NativeChatMessage | undefined
 ): number | undefined {
-  if (!message || resolveNativeChatTranscriptAgent(agent) === 'opencode') {
+  if (!message) {
     return undefined
   }
   const cursor = message.transcriptOrder

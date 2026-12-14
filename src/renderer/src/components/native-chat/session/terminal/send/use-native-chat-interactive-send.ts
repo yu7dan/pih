@@ -6,12 +6,10 @@ import type { AgentType } from '../../../../../../../shared/agent-status/contrac
 import {
   nativeChatAskRequiresTerminal,
   nativeChatStopSendsSecondEscape,
-  resolveNativeChatTranscriptAgent,
   shouldStepNativeChatAskAnswer
 } from '../../../../../../../shared/native-chat/native-chat-agent-support'
 import {
   buildAskAnswerKeys,
-  buildCodexAskAnswerKeys,
   formatAskAnswer,
   hasAskAnswer,
   type AskAnswerSelection
@@ -99,7 +97,6 @@ export function useNativeChatInteractiveSend(
       cancelInFlight()
       // Selector TUIs ignore pasted labels; Codex uses a different key sequence.
       const stepsAnswer = !prompt.replyAsMessage && shouldStepNativeChatAskAnswer(agent)
-      const buildsCodexAnswer = resolveNativeChatTranscriptAgent(agent) === 'codex'
       // Capture the question baseline before paced/remote delivery so late settlement cannot clear a replacement question’s wait.
       const questionStatusBaseline = stepsAnswer
         ? useAppStore.getState().agentStatusByPaneKey.get(paneKey)
@@ -124,13 +121,7 @@ export function useNativeChatInteractiveSend(
         onDeliverySettled?.(delivered)
       }
       const handle: NativeChatSendHandle = stepsAnswer
-        ? sendNativeChatAskAnswer(
-            targetPtyId,
-            buildsCodexAnswer
-              ? buildCodexAskAnswerKeys(prompt, selections)
-              : buildAskAnswerKeys(prompt, selections),
-            onSettled
-          )
+        ? sendNativeChatAskAnswer(targetPtyId, buildAskAnswerKeys(prompt, selections), onSettled)
         : sendNativeChatMessage(targetPtyId, formatAskAnswer(prompt, selections), {
             onDeliverySettled: onSettled
           })

@@ -64,10 +64,10 @@ function pageForClient(
   beforeOffset: number,
   clientKind: RpcContext['clientKind'],
   limit: number,
-  agent: NativeChatTranscriptAgent | null,
+  _agent: NativeChatTranscriptAgent | null,
   budget: number | undefined
 ): NativeChatTranscriptPage {
-  const windowed = agent === 'opencode' ? messages : windowTranscript(messages, limit)
+  const windowed = windowTranscript(messages, limit)
   const sanitized = sanitizeForClient(windowed, clientKind)
   return budget === undefined
     ? { messages: sanitized, hasMore, beforeOffset }
@@ -119,11 +119,7 @@ export const NATIVE_CHAT_METHODS = [
     permission: 'workspace',
     share: 'not-shared',
     params: NativeChatSession,
-    handler: async (
-      params,
-      { runtime, connectionId, clientKind, signal },
-      emitAny
-    ) => {
+    handler: async (params, { runtime, connectionId, clientKind, signal }, emitAny) => {
       const emit = (frame: NativeChatTranscriptFrame): void => emitAny(frame)
       if (signal?.aborted) {
         return
@@ -141,8 +137,8 @@ export const NATIVE_CHAT_METHODS = [
       // Mobile shells end a stream on any frame over their cap, so mobile frames get the bridge's payload budget.
       const mobile = clientKind === 'mobile'
       const appendBudget = mobile ? MOBILE_BRIDGE_STREAM_EVENT_PAYLOAD_BUDGET_BYTES : historyBudget
-      // Trimming a page needs a row cursor: OpenCode rows always carry one, JSONL rows only with source order.
-      const pageHasCursor = agent === 'opencode' || sourceOrder
+      // Trimming a Pi JSONL page needs a row cursor only with source order.
+      const pageHasCursor = sourceOrder
       const pageBudget =
         mobile && pageHasCursor ? MOBILE_BRIDGE_STREAM_EVENT_PAYLOAD_BUDGET_BYTES : historyBudget
       const cleanup = (): void => {

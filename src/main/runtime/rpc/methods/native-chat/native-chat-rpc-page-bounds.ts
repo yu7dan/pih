@@ -6,7 +6,6 @@ import {
 import { agentSessionHostStatusBody } from '../../../../../shared/agent-session/view/agent-session-host-status-rows'
 import { boundJournalKeyComponent } from '../../../../../shared/agent-session/journal/agent-session-journal-item-key'
 import type { NativeChatTranscriptAgent } from '../../../../../shared/native-chat/native-chat-agent-support'
-import { HISTORY_PAGE_CONTENT_BUDGET_BYTES } from '../../../../native-chat/agent-session-wire/publication/history/agent-session-history-page-bounds'
 
 function oversizedRow(message: NativeChatMessage): NativeChatMessage {
   const { text, presentation } = agentSessionHostStatusBody('history-item-too-large')
@@ -40,9 +39,11 @@ function rowGroups(messages: readonly NativeChatMessage[]): NativeChatMessage[][
   return groups
 }
 
-/** Outside mobile stream frames only OpenCode's database pages are bounded; JSONL tails are windowed by row count. */
-export function openCodeHistoryBudget(agent: NativeChatTranscriptAgent | null): number | undefined {
-  return agent === 'opencode' ? HISTORY_PAGE_CONTENT_BUDGET_BYTES : undefined
+/** Pi JSONL tails are windowed by row count, so no extra byte budget applies. */
+export function openCodeHistoryBudget(
+  _agent: NativeChatTranscriptAgent | null
+): number | undefined {
+  return undefined
 }
 
 export function boundNativeChatRpcPageByBytes(

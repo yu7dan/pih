@@ -11,6 +11,7 @@ export type AgentJournalCursor = {
 export type AgentSessionJournalProviderHandle =
   | { kind: 'codex'; threadId: string }
   | { kind: 'claude'; sessionId: string; leafUuid: string | null }
+  | { kind: 'pi'; sessionId: string }
   | { kind: 'opaque'; agent: AgentType; value: string }
 
 /** The narrow slice of the durable session record the journal needs. The full
@@ -35,5 +36,7 @@ export type AgentJournalItemIdentity =
   | { provider: 'claude'; sessionId: string; uuid: string }
   /** A submission Orca minted before any provider echo existed. */
   | { provider: 'orca'; clientMessageId: string }
+  /** Pi transcript entry identity: session file plus entry id. */
+  | { provider: 'pi'; sessionId: string; recordId: string }
   /** Bridge-era transcript record with no provider-stable identity. */
   | { provider: 'legacy'; agent: AgentType; sessionId: string; recordId: string }

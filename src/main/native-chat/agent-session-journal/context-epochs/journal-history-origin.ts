@@ -7,6 +7,7 @@ const handle = lazyZodSchema(() =>
   z.discriminatedUnion('kind', [
     z.object({ kind: z.literal('codex'), threadId: text }),
     z.object({ kind: z.literal('claude'), sessionId: text, leafUuid: text.nullable() }),
+    z.object({ kind: z.literal('pi'), sessionId: text }),
     z.object({ kind: z.literal('opaque'), agent: text, value: text })
   ])
 )
@@ -52,6 +53,9 @@ export function sameJournalConversation(a: unknown, b: unknown): boolean {
     return x.threadId === y.threadId
   }
   if (x.kind === 'claude' && y.kind === 'claude') {
+    return x.sessionId === y.sessionId
+  }
+  if (x.kind === 'pi' && y.kind === 'pi') {
     return x.sessionId === y.sessionId
   }
   return x.kind === 'opaque' && y.kind === 'opaque' && x.agent === y.agent && x.value === y.value

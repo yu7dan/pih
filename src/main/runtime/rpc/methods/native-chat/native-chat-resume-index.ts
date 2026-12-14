@@ -6,10 +6,9 @@ import type { NativeChatResumePoint } from '../../../../../shared/rpc-contract/n
 export function resumeIndex(
   messages: readonly NativeChatMessage[],
   resumeAfter: NativeChatResumePoint | undefined,
-  agent: NativeChatTranscriptAgent | null
+  _agent: NativeChatTranscriptAgent | null
 ): number {
-  // OpenCode rows can change after they are written, so holding the newest says nothing about the rest.
-  if (!resumeAfter || agent === 'opencode') {
+  if (!resumeAfter) {
     return -1
   }
   return messages.findLastIndex(

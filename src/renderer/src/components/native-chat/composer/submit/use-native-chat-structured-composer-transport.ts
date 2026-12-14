@@ -15,6 +15,8 @@ import type { NativeChatStructuredViewProps } from '@/components/native-chat/nat
 import type { useStructuredAgentSession } from '@/components/native-chat/session/structured/use-structured-agent-session'
 import type { AgentSessionThreadGoalOutcome } from '../../../../../../shared/agent-session/failures/agent-session-write-failure'
 import type { NativeChatPaneForks } from '@/components/native-chat/messages/actions/use-native-chat-fork'
+import { callStructuredAgentSession } from '@/runtime/native-chat/requests/structured-agent-session-call'
+import type { NativeChatShellExecution } from '../../../../../../shared/native-chat/input/commands/native-chat-shell-run'
 import type { AgentType } from '../../../../../../shared/agent-status/contracts/agent-status-types'
 import type { AgentSessionThreadGoalChange } from '../../../../../../shared/agent-session/thread-goals/agent-session-thread-goal-wire'
 import { translate } from '@/i18n/i18n'
@@ -154,6 +156,27 @@ export function useNativeChatStructuredComposerTransport(args: {
             ? threadGoal.change(change)
             : Promise.resolve('refused')
       : null
+
+    const runShell =
+      props.agent === 'pi'
+        ? async (command: string): Promise<NativeChatShellExecution> => {
+            try {
+              return await callStructuredAgentSession<NativeChatShellExecution>(
+                props.target,
+                'agentSession.runShell',
+                { sessionId: props.sessionId, command }
+              )
+            } catch (error) {
+              return {
+                command,
+                output: '',
+                exitCode: null,
+                ok: false,
+                error: error instanceof Error ? error.message : String(error)
+              }
+            }
+          }
+        : undefined
     const compact =
       controller.conversationCommands?.includes('compact') === true &&
       controller.runConversationCommand
@@ -165,6 +188,7 @@ export function useNativeChatStructuredComposerTransport(args: {
     return {
       mcpPanel,
       ...(compact ? { compact } : {}),
+      ...(runShell ? { runShell } : {}),
       fork: nativeChatForkCommand({ fork, sideChat }, controller.isWorking, props.agent),
       capturePresentation: controller.capturePresentation,
       ...(sideChat ? { sideChat } : {}),

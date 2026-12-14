@@ -256,13 +256,6 @@ export abstract class OrcaRuntimeWithGetTerminalInteractiveWait extends OrcaRunt
     return this.resolveOrchestrationAgentLauncher(selector, platform, shell)
   }
 
-  async probeOrchestrationOpenCodeModelLaunchSupport(_target: {
-    worktree?: string
-    model?: string
-  }): Promise<boolean> {
-    return false
-  }
-
   validateOrchestrationAgentLauncher(agent: TuiAgent): void {
     const settings = this.store?.getSettings()
     if (!settings) {

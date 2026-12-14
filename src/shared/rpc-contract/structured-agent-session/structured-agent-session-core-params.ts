@@ -25,7 +25,8 @@ export const ProviderHandle = lazyZodSchema(() =>
         sessionId: Identifier('Invalid provider session id'),
         leafUuid: Identifier('Invalid leaf uuid').nullable()
       })
-      .strict()
+      .strict(),
+    z.object({ kind: z.literal('pi'), sessionId: Identifier('Invalid Pi session id') }).strict()
   ])
 )
 
@@ -58,7 +59,7 @@ export const ExecutionLocation = lazyZodSchema(() =>
 export const AccountHome = lazyZodSchema(() =>
   z
     .object({
-      variable: z.enum(['CLAUDE_CONFIG_DIR', 'CODEX_HOME']),
+      variable: z.enum(['CLAUDE_CONFIG_DIR', 'CODEX_HOME', 'PI_CODING_AGENT_DIR']),
       path: z.string().min(1).max(4096)
     })
     .strict()
@@ -70,7 +71,7 @@ export const AttachParams = lazyZodSchema(() =>
     .object({
       envelope: MutationEnvelope,
       location: ExecutionLocation,
-      provider: z.enum(['codex', 'claude']),
+      provider: z.enum(['codex', 'claude', 'pi']),
       agent: Identifier('Invalid agent'),
       accountHome: AccountHome,
       runtimeKind: z.literal('native'),

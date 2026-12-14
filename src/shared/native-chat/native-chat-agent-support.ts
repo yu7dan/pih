@@ -1,9 +1,9 @@
 import type { TuiAgent } from '../agent-launch/catalog/tui-agent'
 
-export type NativeChatTranscriptAgent = never
+export type NativeChatTranscriptAgent = 'pi'
 
 /** Agents whose transcripts the native chat view can parse and render. */
-export const NATIVE_CHAT_SUPPORTED_AGENT_LIST: readonly TuiAgent[] = []
+export const NATIVE_CHAT_SUPPORTED_AGENT_LIST: readonly TuiAgent[] = ['pi']
 
 export const NATIVE_CHAT_SUPPORTED_AGENTS: ReadonlySet<string> = new Set(
   NATIVE_CHAT_SUPPORTED_AGENT_LIST
@@ -30,9 +30,9 @@ export function nativeChatStopSendsSecondEscape(_agent: string | null | undefine
 }
 
 export function resolveNativeChatTranscriptAgent(
-  _agent: string | null | undefined
+  agent: string | null | undefined
 ): NativeChatTranscriptAgent | null {
-  return null
+  return agent === 'pi' ? 'pi' : null
 }
 
 export function nativeChatApprovalAcceptKey(_agent: string | null | undefined): string {
