@@ -61,6 +61,7 @@ import { registerLazyRareIpcHandlers } from './lazy-rare-ipc-handlers'
 import { registerLazyAccountAndDiagnosticIpcHandlers } from './lazy-account-and-diagnostic-ipc-handlers'
 import { registerLazySecondaryIpcHandlers } from './lazy-secondary-ipc-handlers'
 import { registerLazySetupIpcHandlers } from './lazy-setup-ipc-handlers'
+import { registerLazyIpcHandleGroup } from '../lazy-ipc-handle-group'
 
 let registration: Promise<void> | null = null
 
@@ -100,6 +101,10 @@ export async function registerCoreHandlers(
     registerWslDistroUnregisteredHandler()
     registerLazyRareIpcHandlers(store)
     registerLazySetupIpcHandlers(store, keybindings)
+    registerLazyIpcHandleGroup(['piEcosystem:discover', 'piEcosystem:openFolder'], async (ipc) => {
+      const { registerPiEcosystemHandlers } = await import('../../pi/ecosystem/pi-ecosystem-ipc')
+      registerPiEcosystemHandlers(ipc)
+    })
     registerAgentHookHandlers(runtime, { getPtyIdForPaneKey })
     registerLazyAccountAndDiagnosticIpcHandlers()
     registerLazyRateLimitHandlers(rateLimits)

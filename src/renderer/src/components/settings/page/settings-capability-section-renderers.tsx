@@ -1,5 +1,6 @@
 import { runtimeTargetEnvironmentId } from '@/runtime/rpc/targets/runtime-client-target'
 import { AgentsPane } from '../agents/AgentsPane'
+import { PiEcosystemPane } from '../pi-ecosystem/PiEcosystemPane'
 import { AgentDefaultSurfaceSection } from '../agents/surfaces/AgentDefaultSurfaceSection'
 import { ComputerUsePane } from '../computer-use/ComputerUsePane'
 import { LinearAgentSkillPane } from '../skills/linear/LinearAgentSkillPane'
@@ -49,6 +50,26 @@ export function renderAgentsSettingsSection(
           />
         </div>
       ) : null}
+    </SettingsSection>
+  )
+}
+
+export function renderPiEcosystemSettingsSection(
+  context: SettingsRenderContext,
+  t: Translate = translate
+): React.JSX.Element {
+  const { navigation, view } = context
+  return (
+    <SettingsSection
+      id="pi-ecosystem"
+      title={t('settings.piEcosystem.title', 'Pi Ecosystem')}
+      description={t(
+        'settings.piEcosystem.description',
+        'Manage Pi skills, extensions, prompt templates, themes, providers, and auth.'
+      )}
+      searchEntries={navigation.getSectionSearchEntries('pi-ecosystem')}
+    >
+      {view.isSectionMounted('pi-ecosystem') ? <PiEcosystemPane /> : null}
     </SettingsSection>
   )
 }

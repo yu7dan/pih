@@ -23,6 +23,7 @@ type SettingsSectionGroupId =
 
 const CAPABILITY_SECTIONS = new Set([
   'agents',
+  'pi-ecosystem',
   'mcp-servers',
   'orchestration',
   'linear',
@@ -67,6 +68,7 @@ const LazyCapabilityGroup = lazyWithPreload(() =>
       return (
         <>
           {m.renderAgentsSettingsSection(context, t)}
+          {m.renderPiEcosystemSettingsSection(context, t)}
           {m.renderMcpServersSettingsSection(context, t)}
           {m.renderOrchestrationSettingsSection(context, t)}
           {m.renderLinearSettingsSection(context, t)}
