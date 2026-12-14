@@ -18,17 +18,17 @@ import {
   BotSlackTeam
 } from '../../../../shared/rpc-contract/bots-connector-setup-params'
 import {
+  connectorSessionMatches,
+  UNREADABLE_ANSWER,
   withBotsCloudClient,
   type BotsCloudClient
-} from '../../../connector-cloud/bots-cloud-client'
+} from '../../../bots/connector-local-types'
 import {
   botSlackApps,
   type Bot,
   type BotSlackApp,
   type BotSlackLink
 } from '../../../../shared/bot-types'
-import { connectorSessionMatches } from '../../../connector-cloud/connector-transport'
-import { UNREADABLE_ANSWER } from '../../../connector-cloud/connector-cloud-request'
 import { CONNECT_ACCOUNT_CHANGED } from '../../../../shared/connectors/connector-cloud-contract'
 import type { OrcaRuntimeService } from '../../orca-runtime'
 import { defineMethod, type RpcContext } from '../core'

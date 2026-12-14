@@ -27,8 +27,6 @@ export function sanitizeRendererSettingsUpdate(
   delete sanitizedArgs.worktreeCardStyleInSettings
   delete sanitizedArgs.workspaceBoardAvailable
   delete sanitizedArgs.orcaChatHistoryNoticeEligible
-  // Telemetry identity, consent, and cohorts are main-owned.
-  delete sanitizedArgs.telemetry
   if (
     'browserPasswordsFillRequiresReauth' in sanitizedArgs &&
     typeof sanitizedArgs.browserPasswordsFillRequiresReauth !== 'boolean'

@@ -275,11 +275,6 @@ export function updateSettings(
   if (historyWithPreviousLayout) {
     sanitizedUpdates.workspaceDirHistory = historyWithPreviousLayout
   }
-  // Partial telemetry updates must preserve siblings such as installId.
-  const mergedTelemetry =
-    sanitizedUpdates.telemetry !== undefined
-      ? { ...operations.state.settings.telemetry, ...sanitizedUpdates.telemetry }
-      : operations.state.settings.telemetry
   reconcileSourceControlSettingsUpdate(operations.state.settings, sanitizedUpdates)
   const previousSettings = operations.state.settings
   operations.state.settings = {
@@ -288,8 +283,7 @@ export function updateSettings(
     notifications: normalizeNotificationSettings({
       ...operations.state.settings.notifications,
       ...sanitizedUpdates.notifications
-    }),
-    ...(mergedTelemetry !== undefined ? { telemetry: mergedTelemetry } : {})
+    })
   }
   publishSettingsUpdate(operations, updates, sanitizedUpdates, previousSettings, options)
   return operations.state.settings

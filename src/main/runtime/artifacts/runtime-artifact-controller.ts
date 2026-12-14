@@ -9,55 +9,42 @@ import type {
   ArtifactWriteRequest
 } from '../../../shared/artifacts/artifacts'
 import { SharingUnavailableOnHostError } from '../../../shared/remote-runtime/host-status/sharing-unavailable-on-host'
-import type { ArtifactCloudService } from '../../artifacts/artifact-cloud-service'
 
+/** Cloud artifact publishing is removed in Pih; local artifacts remain intact. */
 export class RuntimeArtifactController {
-  private service: ArtifactCloudService | null = null
-
-  setService(service: ArtifactCloudService): void {
-    this.service = service
-  }
-
   hasService(): boolean {
-    return this.service !== null
+    return false
   }
 
-  list(options: ArtifactListOptions): Promise<ArtifactCloudOperation<ArtifactListPage>> {
-    return this.requireService().list(options)
+  list(_options: ArtifactListOptions): Promise<ArtifactCloudOperation<ArtifactListPage>> {
+    return Promise.reject(new SharingUnavailableOnHostError())
   }
 
   getPublishedLink(
-    request: ArtifactCloudOptions & { sourceKey: string }
+    _request: ArtifactCloudOptions & { sourceKey: string }
   ): Promise<ArtifactCloudOperation<ArtifactPublishedLink | null>> {
-    return this.requireService().getPublishedLink(request)
+    return Promise.reject(new SharingUnavailableOnHostError())
   }
 
-  share(request: ArtifactWriteRequest): Promise<ArtifactCloudOperation<ArtifactListItem>> {
-    return this.requireService().share(request)
+  share(_request: ArtifactWriteRequest): Promise<ArtifactCloudOperation<ArtifactListItem>> {
+    return Promise.reject(new SharingUnavailableOnHostError())
   }
 
-  publish(request: ArtifactWriteRequest): Promise<ArtifactCloudOperation<ArtifactPublishResult>> {
-    return this.requireService().publish(request)
+  publish(_request: ArtifactWriteRequest): Promise<ArtifactCloudOperation<ArtifactPublishResult>> {
+    return Promise.reject(new SharingUnavailableOnHostError())
   }
 
-  update(request: ArtifactWriteRequest): Promise<ArtifactCloudOperation<ArtifactListItem>> {
-    return this.requireService().update(request)
+  update(_request: ArtifactWriteRequest): Promise<ArtifactCloudOperation<ArtifactListItem>> {
+    return Promise.reject(new SharingUnavailableOnHostError())
   }
 
   unshare(
-    request: ArtifactCloudOptions & { sourceKey: string }
+    _request: ArtifactCloudOptions & { sourceKey: string }
   ): Promise<ArtifactCloudOperation<void>> {
-    return this.requireService().unshare(request)
+    return Promise.reject(new SharingUnavailableOnHostError())
   }
 
-  delete(id: string, options: ArtifactCloudOptions): Promise<ArtifactCloudOperation<void>> {
-    return this.requireService().delete(id, options)
-  }
-
-  private requireService(): ArtifactCloudService {
-    if (!this.service) {
-      throw new SharingUnavailableOnHostError()
-    }
-    return this.service
+  delete(_id: string, _options: ArtifactCloudOptions): Promise<ArtifactCloudOperation<void>> {
+    return Promise.reject(new SharingUnavailableOnHostError())
   }
 }

@@ -4,8 +4,6 @@ import { useAppStore } from '@/store/index'
 import { selectOnboardingWorkspaceId } from './onboarding-workspace-selection'
 import { applyDocumentTheme } from '@/app-shell/appearance/document-theme'
 import { resolvePaintedTheme } from '@/app-shell/appearance/terminal-app-theme'
-import { track } from '@/diagnostics/telemetry/telemetry'
-import { buildAgentPickedPayload } from './agent-picked-payload'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 import type { OnboardingState } from '../../../../shared/onboarding/onboarding-state-types'
 import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
@@ -27,7 +25,6 @@ import {
 } from './onboarding-flow-state'
 import { useOnboardingIntegrationsAutoAdvance } from './use-onboarding-integrations-auto-advance'
 import { useOnboardingFlowActions } from './use-onboarding-flow-actions'
-import { useOnboardingFlowTelemetry } from './use-onboarding-flow-telemetry'
 
 export function useOnboardingFlow(
   onboarding: OnboardingState,
@@ -101,37 +98,12 @@ export function useOnboardingFlow(
     themeInteractedRef.current = true
     setTheme(value)
   }, [])
-  const detectedAgentIdsRef = useRef<readonly TuiAgent[]>(detectedAgentIds ?? [])
-  const isDetectingRef = useRef<boolean>(isDetectingAgents)
   const selectedAgentRef = useRef(selectedAgent)
-  // Stable selection handlers need current hydration evidence at click time.
-  const pathSourceRef = useRef(pathSource)
-  const pathFailureReasonRef = useRef(pathFailureReason)
   selectedAgentRef.current = selectedAgent
-  detectedAgentIdsRef.current = detectedAgentIds ?? []
-  isDetectingRef.current = isDetectingAgents
-  pathSourceRef.current = pathSource
-  pathFailureReasonRef.current = pathFailureReason
   const setSelectedAgentInteractive = useCallback(
-    (value: TuiAgent | null, fromCollapsedSection = false) => {
+    (value: TuiAgent | null, _fromCollapsedSection = false) => {
       agentInteractedRef.current = true
-      const prev = selectedAgentRef.current
       setSelectedAgent(value)
-      if (value === null || value === prev) {
-        return
-      }
-      // Track picks at click time so telemetry captures changes before step completion.
-      track(
-        'onboarding_agent_picked',
-        buildAgentPickedPayload({
-          agent: value,
-          detectedAgentIds: detectedAgentIdsRef.current,
-          isDetecting: isDetectingRef.current,
-          fromCollapsedSection,
-          pathSource: pathSourceRef.current,
-          pathFailureReason: pathFailureReasonRef.current
-        })
-      )
     },
     []
   )
@@ -207,21 +179,15 @@ export function useOnboardingFlow(
     setStepIndex
   })
 
-  const {
-    consumeStepDurationMs,
-    setLifecycleRootRef,
-    trackTaskSourcesSnapshot,
-    trackCurrentStepCompleted
-  } = useOnboardingFlowTelemetry({
-    settings,
-    remappedLastCompletedStep,
-    currentStep,
-    paintedThemeRef,
-    preflightStatus,
-    preflightStatusLoading,
-    linearStatus,
-    linearStatusChecked
-  })
+  useEffect(() => {
+    return () => {
+      applyDocumentTheme(paintedThemeRef.current)
+    }
+  }, [])
+  const consumeStepDurationMs = useCallback(() => 0, [])
+  const setLifecycleRootRef = useCallback((_node: HTMLElement | null) => {}, [])
+  const trackTaskSourcesSnapshot = useCallback(() => {}, [])
+  const trackCurrentStepCompleted = useCallback(() => {}, [])
 
   // Why: auto-pick only on first mount; otherwise re-running would clobber/race the user's own agent selection.
   const didAutoSelectRef = useRef(false)

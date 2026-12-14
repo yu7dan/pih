@@ -10,10 +10,6 @@ import {
   type ContextualTourStepAction
 } from '../../../../shared/feature-education/contextual-tours/contextual-tours'
 import type { ContextualTourOutcome } from '../../../../shared/feature-education/feature-education-telemetry'
-import {
-  trackContextualTourOutcome,
-  trackContextualTourShown
-} from '@/diagnostics/telemetry/feature-education-telemetry'
 import { isContextualTourAllowedForModal } from './contextual-tour-gate'
 import {
   areContextualTourRenderStatesEqual,
@@ -94,7 +90,7 @@ export function ContextualTourOverlay(): JSX.Element | null {
   )
 
   const emitContextualTourOutcome = useCallback(
-    (outcome: ContextualTourOutcome): void => {
+    (_outcome: ContextualTourOutcome): void => {
       if (
         !activeTourId ||
         telemetryOutcomeSentRef.current ||
@@ -103,22 +99,8 @@ export function ContextualTourOverlay(): JSX.Element | null {
         return
       }
       telemetryOutcomeSentRef.current = true
-      const furthestStepIndex = telemetryFurthestStepIndexRef.current
-      trackContextualTourOutcome({
-        tourId: activeTourId,
-        source: activeTourSource,
-        outcome,
-        stepsSeen: telemetryStepsSeenRef.current.size,
-        totalSteps: telemetryTotalStepsRef.current,
-        ...(furthestStepIndex > 0
-          ? {
-              furthestStepIndex,
-              definedStepCount: telemetryDefinedStepCountRef.current
-            }
-          : {})
-      })
     },
-    [activeTourId, activeTourSource]
+    [activeTourId]
   )
 
   useLayoutEffect(() => {
@@ -302,12 +284,7 @@ export function ContextualTourOverlay(): JSX.Element | null {
       telemetryFurthestStepIndexRef.current,
       activeStepIndex + 1
     )
-    trackContextualTourShown({
-      tourId: activeTourId,
-      source: activeTourSource,
-      wasFeaturePreviouslyInteracted
-    })
-  }, [activeStepIndex, activeTourId, activeTourSource, renderState, wasFeaturePreviouslyInteracted])
+  }, [activeStepIndex, activeTourId, renderState])
 
   useEffect(() => {
     if (!activeTourId || !renderState) {

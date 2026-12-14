@@ -26,7 +26,6 @@ import {
   WorktreeForceDeleteBranch,
   WorktreeRemove,
   WorktreePreviewNestedRemoval,
-  WorktreeResolveMrBase,
   WorktreeResolvePrBase,
   WorktreeRunApprovedSetup,
   WorktreeSortOrder,
@@ -193,20 +192,6 @@ export const WORKTREE_METHODS = [
         prNumber: params.prNumber,
         headRefName: params.headRefName,
         baseRefName: params.baseRefName,
-        isCrossRepository: params.isCrossRepository,
-        wakeWslDistro: params.wakeWslDistro
-      })
-  }),
-  defineMethod({
-    name: 'worktree.resolveMrBase',
-    ...notShared('workspace'),
-    params: WorktreeResolveMrBase,
-    handler: async (params, { runtime }) =>
-      runtime.resolveManagedMrBase({
-        repoSelector: params.repo,
-        mrIid: params.mrIid,
-        sourceBranch: params.sourceBranch,
-        targetBranch: params.targetBranch,
         isCrossRepository: params.isCrossRepository,
         wakeWslDistro: params.wakeWslDistro
       })

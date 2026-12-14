@@ -10,7 +10,7 @@ import {
   type ConnectorShareHoldRequest
 } from '../../../shared/connector-share-contract'
 import { CONNECTOR_PATHS } from '../../../shared/connectors/connector-cloud-paths'
-import type { ConnectorCloud } from '../../connector-cloud/connector-cloud'
+import type { ConnectorCloud } from '../connector-local-types'
 
 /** One accepted share's device, whose offer from the host the next share-list read waits for. */
 export type SharedBotOfferWait = { shareId: string; devicePublicKey: string }

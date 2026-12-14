@@ -12,7 +12,7 @@ import {
   needsWorkflows
 } from '../../shared/automation-github-triggers'
 import { botLinearWorkspaces, botSlackApps, type Bot } from '../../shared/bot-types'
-import type { BotsCloudClient } from '../connector-cloud/bots-cloud-client'
+import type { BotsCloudClient } from '../bots/connector-local-types'
 
 type Person = { id: string; name: string }
 /** The people a source lists for the query; null when Orca Cloud can't say now. */

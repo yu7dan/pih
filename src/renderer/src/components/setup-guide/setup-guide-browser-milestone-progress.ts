@@ -4,7 +4,7 @@ import {
   FEATURE_WALL_SETUP_STEPS,
   type FeatureWallSetupStepId
 } from '../../../../shared/feature-education/explore/feature-wall-setup-steps'
-import type { FeatureWallSetupProgress } from '../feature-wall/setup/feature-wall-setup-progress'
+import type { SetupGuideProgress as FeatureWallSetupProgress } from './setup-guide-progress-types'
 
 export function useSetupGuideBrowserMilestoneProgress(
   rawProgress: FeatureWallSetupProgress,

@@ -26,16 +26,11 @@ import { workspaceSpaceApi } from './api/workspaces/workspace-space-bridge'
 import { workspacePortsApi } from './api/workspaces/workspace-ports-bridge'
 import { linkPreviewApi } from './api/link-preview/link-preview-bridge'
 import { ptyApi } from './api/terminal/pty-bridge'
-import { feedbackApi } from './api/diagnostics/feedback-bridge'
 import { crashReportsApi } from './api/diagnostics/crash-reports-bridge'
 import { exportApi } from './api/document-preview/export-bridge'
 import { ghApi } from './api/github/gh-bridge'
 import { hostedReviewApi } from './api/hosted-review/hosted-review-bridge'
-import { glApi } from './api/gitlab/gitlab'
-import { bitbucketApi } from './api/hosted-review/bitbucket-bridge'
 import { linearApi } from './api/work-items/linear-bridge'
-import { jiraApi } from './api/work-items/jira-bridge'
-import { starNagApi } from './api/onboarding/star-nag-bridge'
 import { diagnosticsApi } from './api/diagnostics/diagnostics-bridge'
 import { settingsApi } from './api/preferences/settings-bridge'
 import { agentAwakeApi } from './api/agent-status/agent-awake-bridge'
@@ -58,7 +53,6 @@ import { developerPermissionsApi } from './api/desktop-permissions/developer-per
 import { computerUsePermissionsApi } from './api/desktop-permissions/computer-use-permissions-bridge'
 import { shellApi } from './api/terminal/shell-bridge'
 import { botChangesApi } from './api/bot-changes-bridge'
-import { googleSetupApi } from './api/google-setup-bridge'
 import { oauthLoopbackApi } from './api/oauth-loopback-bridge'
 import { slackHandOffApi } from './api/slack-hand-off-bridge'
 import { sharedBotHostsApi } from './api/shared-bot-hosts-bridge'
@@ -108,17 +102,6 @@ import { speechApi } from './api/speech/speech-bridge'
 
 installBrowserFindListener()
 
-const telemetryTrackApi: PreloadApi['telemetryTrack'] = (name, props) =>
-  ipcRenderer.invoke('telemetry:track', name, props)
-const telemetrySetOptInApi: PreloadApi['telemetrySetOptIn'] = (optedIn) =>
-  ipcRenderer.invoke('telemetry:setOptIn', optedIn)
-const telemetryAcknowledgeBannerApi: PreloadApi['telemetryAcknowledgeBanner'] = () =>
-  ipcRenderer.invoke('telemetry:acknowledgeBanner')
-const telemetryAssignBrowserExtensionsBannerApi: PreloadApi['telemetryAssignBrowserExtensionsBanner'] =
-  () => ipcRenderer.invoke('telemetry:assignBrowserExtensionsBanner')
-const telemetryGetConsentStateApi: PreloadApi['telemetryGetConsentState'] = () =>
-  ipcRenderer.invoke('telemetry:getConsentState')
-
 const api = {
   app: appApi,
   orcaProfiles: orcaProfilesApi,
@@ -141,21 +124,11 @@ const api = {
   workspacePorts: workspacePortsApi,
   linkPreview: linkPreviewApi,
   pty: ptyApi,
-  feedback: feedbackApi,
   crashReports: crashReportsApi,
   export: exportApi,
   gh: ghApi,
   hostedReview: hostedReviewApi,
-  gl: glApi,
-  bitbucket: bitbucketApi,
   linear: linearApi,
-  jira: jiraApi,
-  starNag: starNagApi,
-  telemetryTrack: telemetryTrackApi,
-  telemetrySetOptIn: telemetrySetOptInApi,
-  telemetryAcknowledgeBanner: telemetryAcknowledgeBannerApi,
-  telemetryGetConsentState: telemetryGetConsentStateApi,
-  telemetryAssignBrowserExtensionsBanner: telemetryAssignBrowserExtensionsBannerApi,
   diagnostics: diagnosticsApi,
   settings: settingsApi,
   agentAwake: agentAwakeApi,
@@ -178,7 +151,6 @@ const api = {
   computerUsePermissions: computerUsePermissionsApi,
   shell: shellApi,
   botChanges: botChangesApi,
-  googleSetup: googleSetupApi,
   oauthLoopback: oauthLoopbackApi,
   slackHandOff: slackHandOffApi,
   sharedBotHosts: sharedBotHostsApi,

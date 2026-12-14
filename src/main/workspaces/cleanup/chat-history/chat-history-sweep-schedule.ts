@@ -7,7 +7,6 @@ import {
   deleteChatHistoryOfDeletedWorkspaces,
   type ChatHistorySweepOptions
 } from './deleted-workspace-chat-history'
-import { reportDeletedChatsSweep } from '../../../telemetry/deleted-chats-telemetry'
 import { getStructuredAgentSessionHost } from '../../../native-chat/agent-session-wire/host/structured-agent-session-registry'
 import { waitForPromiseWithSignal } from '../../../../shared/concurrency/abort-signal-reason'
 import { withSpan } from '../../../observability/tracer'
@@ -103,7 +102,6 @@ export class ChatHistorySweepSchedule {
     // Listening from the start: a chat skipped early may be copied before the sweep ends.
     try {
       this.listenForCopies()
-      const settings = this.store.getSettings()
       const started = performance.now()
       const { transcripts, orcaChats, resumeAfter } = await this.runSweep(undefined, {
         resumeAfter: this.resumeAfter ?? undefined,
@@ -113,14 +111,6 @@ export class ChatHistorySweepSchedule {
       if (this.resumeAfter === null) {
         this.lastSweptAt = now
       }
-      reportDeletedChatsSweep({
-        trigger,
-        orcaChatsOn: settings.deleteOrcaChatsWithWorkspace === true,
-        transcriptsOn: settings.deleteAgentTranscriptsWithWorkspace === true,
-        orcaChats,
-        transcripts,
-        elapsedMs: performance.now() - started
-      })
       this.lastAttemptAt = performance.now()
       this.leaveSkipped(orcaChats.skipped ?? [])
       return {
@@ -259,16 +249,7 @@ export class ChatHistorySweepSchedule {
     this.copied = new Set()
     this.lastAttemptAt = performance.now()
     try {
-      const started = performance.now()
-      const { transcripts, orcaChats } = await this.runSweep(ids)
-      reportDeletedChatsSweep({
-        trigger: 'retry',
-        orcaChatsOn: true,
-        transcriptsOn: settings.deleteAgentTranscriptsWithWorkspace === true,
-        orcaChats,
-        transcripts,
-        elapsedMs: performance.now() - started
-      })
+      const { orcaChats } = await this.runSweep(ids)
       if (generation === this.generation) {
         const left = new Set(orcaChats.skipped)
         this.leaveSkipped([...this.skipped].filter((id) => !ids.has(id) || left.has(id)))

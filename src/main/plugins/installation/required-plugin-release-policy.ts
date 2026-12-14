@@ -6,7 +6,6 @@ import {
 } from '../catalog/plugin-marketplace-team-policy'
 import type { PluginLockEntry } from '../../../shared/plugins/installation/plugin-install-lockfile'
 import type { RequiredPluginRule } from '../../../shared/orca-profiles/orca-cloud-team-policy'
-import { getActiveTeamCapabilities } from '../../orca-profiles/cloud-auth/active-team-capabilities'
 
 export function requiredPluginReleaseAllowed(
   rules: readonly RequiredPluginRule[] | undefined,
@@ -41,7 +40,7 @@ function matchesCatalog(
 
 export function requiredPluginInstallError(
   entry: Pick<PluginLockEntry, 'pluginKey' | 'version'> & Partial<Pick<PluginLockEntry, 'source'>>,
-  rules = getActiveTeamCapabilities()?.teamPolicy?.requiredPluginRules
+  rules?: readonly RequiredPluginRule[]
 ): string | null {
   const source = entry.source?.kind === 'marketplace' ? entry.source.marketplace : undefined
   return requiredPluginReleaseAllowed(rules, entry.pluginKey, entry.version, source)

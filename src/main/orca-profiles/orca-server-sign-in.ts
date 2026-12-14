@@ -7,7 +7,6 @@ import {
 } from '../../shared/orca-account-server-sign-in'
 import { CallerOwnedSignInFlows } from '../runtime/caller-owned-sign-in-flows'
 import { readOrcaAccountStorage, toServerStatus } from './orca-account-server-status'
-import { onOrcaCloudSessionInvalidated } from './cloud-session/profile-cloud-session-invalidation'
 import {
   intentOf,
   runServerSignIn,
@@ -52,11 +51,8 @@ export class OrcaServerSignIn {
           next.endsWith(':approve')
       }
     )
-    const stopInvalidation = onOrcaCloudSessionInvalidated(() => this.publish())
-    // The desktop window signs out through the account service directly, not through signOut() here.
     const stopSignOutWatch = deps.account.onSignOutStarted?.(() => this.cancelActive())
     this.stopInvalidation = () => {
-      stopInvalidation()
       stopSignOutWatch?.()
     }
   }

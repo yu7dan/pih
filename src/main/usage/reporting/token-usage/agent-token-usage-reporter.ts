@@ -1,14 +1,14 @@
 import { readFile, stat } from 'node:fs/promises'
 import { z } from 'zod'
-import {
-  agentTokenCountsSchema,
-  type AgentTokenCounts,
-  type AgentTokenProvider
-} from '../../../../shared/telemetry/schemas/telemetry-agent-token-usage-schema'
 import type { UsageTelemetryHost } from '../../usage-store-host'
 import { UsageCacheSnapshotWriter } from '../../cache/usage-cache-snapshot-writer'
 import { getLocalUsageDay, shiftDay } from '../range-query/usage-calendar-range'
-import type { AgentTokenDay } from './agent-token-usage'
+import {
+  agentTokenCountsSchema,
+  type AgentTokenCounts,
+  type AgentTokenDay,
+  type AgentTokenProvider
+} from './agent-token-usage'
 import { lazyZodSchema } from '../../../../shared/schema/lazy-zod-schema'
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/

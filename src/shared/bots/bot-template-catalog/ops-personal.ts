@@ -132,7 +132,7 @@ export const BOT_TEMPLATES_PERSONAL: readonly BotTemplate[] = [
     watches: 'Your inbox',
     does: 'Lists emails that need a reply from you, newest first. Never sends email.',
     reports: 'Here, weekdays at 9 AM and 2 PM',
-    connectors: ['google'],
+    connectors: [],
     schedules: [
       {
         id: 'morning',
@@ -168,18 +168,9 @@ export const BOT_TEMPLATES_PERSONAL: readonly BotTemplate[] = [
     watches: 'Your calendar',
     does: 'Before each meeting, lists the issues, pull requests and docs it is about.',
     reports: 'Here, before each meeting',
-    connectors: ['google', 'github', 'linear'],
+    connectors: ['github', 'linear'],
     schedules: [],
-    events: [
-      {
-        id: 'meeting-soon',
-        name: '15 minutes before a meeting: prep note',
-        source: 'calendar',
-        event: 'starting_soon',
-        prompt:
-          'A meeting starts in 15 minutes. Write a short prep note: who is in it, and the issues, pull requests and docs it is about, with links.'
-      }
-    ],
+    events: [],
     skills: [],
     example: [
       'Mobile sync at 11: ORC-902 needs a decision; #4130 is waiting on you.',

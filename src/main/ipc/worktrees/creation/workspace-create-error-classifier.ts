@@ -1,6 +1,9 @@
-// Emit only error-class enums, never interpolated paths or branch names; keep reviewed matches narrow and unknown otherwise.
-
-import type { WorkspaceCreateErrorClass } from '../../../../shared/telemetry/schemas/telemetry-property-schemas'
+export type WorkspaceCreateErrorClass =
+  | 'base_ref_missing'
+  | 'path_collision'
+  | 'permission_denied'
+  | 'git_failed'
+  | 'unknown'
 
 export function classifyWorkspaceCreateError(error: unknown): WorkspaceCreateErrorClass {
   const text = (error instanceof Error ? error.message : '').toLowerCase()

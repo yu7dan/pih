@@ -3,7 +3,6 @@ import Module, { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { readWindowsManagedPolicy } from '../orca-profiles/managed-policy/managed-policy-reader'
 import {
   loadWindowsNativeRegistry,
   type WindowsNativeRegistryModule
@@ -124,20 +123,12 @@ describe('windows native registry addon error contract', () => {
     }
   )
 
-  it('rejects a stale pre-contract addon at runtime so managed policy fails closed', async () => {
+  it('rejects a stale pre-contract addon at runtime', async () => {
     const staleRegistry = loadRegistryPackageWithSeededAddon({ getKey: () => null })
-    const regExeBlocked = async () => {
-      throw new Error('spawn blocked by AppLocker')
-    }
 
     expect(() => staleRegistry.getRegistryKey(staleRegistry.HK.LM, 'SECURITY')).toThrow(
       /Stale @orca\/windows-registry native addon/
     )
-    // Repeat call must still fail closed (stale binary must never be cached).
-    const policy = await readWindowsManagedPolicy(undefined, regExeBlocked, (path) =>
-      staleRegistry.getRegistryKey(staleRegistry.HK.LM, path)
-    )
-    expect(policy.status).toBe('invalid')
 
     const wrongVersionRegistry = loadRegistryPackageWithSeededAddon({
       getKey: () => null,
@@ -151,10 +142,7 @@ describe('windows native registry addon error contract', () => {
       getKey: () => null,
       contractVersion: 2
     })
-    const unmanagedPolicy = await readWindowsManagedPolicy(undefined, regExeBlocked, (path) =>
-      currentRegistry.getRegistryKey(currentRegistry.HK.LM, path)
-    )
-    expect(unmanagedPolicy).toEqual({ status: 'none' })
+    expect(currentRegistry.getRegistryKey(currentRegistry.HK.LM, 'SECURITY')).toBeNull()
   })
 
   it('flags stale, partial-contract, and wrong-architecture addon binaries in native probes', async () => {

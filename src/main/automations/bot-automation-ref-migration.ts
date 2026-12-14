@@ -14,7 +14,7 @@ import { isRefOf } from '../../shared/connector-place-names'
 import type {
   ConnectorRefResolver,
   ConnectorRefRole
-} from '../connector-cloud/connector-ref-resolution'
+} from '../bots/connector-local-types'
 import { resolvedResultPlace, sameBotPlaces, shownName } from './bot-automation-place-refs'
 
 type Row = Pick<Automation, 'id' | 'on' | 'bot'>

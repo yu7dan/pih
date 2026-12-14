@@ -30,7 +30,6 @@ import {
 import { detectRepoLocalMetadata } from '../../repository-icons/repo-icon-autodetect'
 import { prepareLocalWorktreeRootForRepo } from '../../workspaces/creation/worktree-root-preparation'
 import { invalidateAuthorizedRootsCache } from '../worktrees/removal/registered-worktree-roots-cache'
-import { emitRepoAdded } from './repo-added-telemetry'
 import { notifyReposChanged } from './repos-changed-notification'
 import { runWithResolvedClonePathLock } from '../../git/repositories/cloning/clone-path-lock'
 import { emitCloneProgressFromText } from './repo-clone-progress'
@@ -70,11 +69,10 @@ export function registerRepoCloneHandlers(
           getRepoExecutionHostId(r) === LOCAL_EXECUTION_HOST_ID
       )
 
-  const finalizeClonedRepo = async (repo: Repo, reused: boolean): Promise<Repo> => {
+  const finalizeClonedRepo = async (repo: Repo, _reused: boolean): Promise<Repo> => {
     await prepareLocalWorktreeRootForRepo(store, repo)
     invalidateAuthorizedRootsCache()
     notifyReposChanged(mainWindow)
-    emitRepoAdded('clone_url', reused, true)
     return repo
   }
 
@@ -109,7 +107,6 @@ export function registerRepoCloneHandlers(
                 pendingController.signal
               )
               if (reused) {
-                emitRepoAdded('clone_url', true, true)
                 return reused
               }
               throwIfSignalAborted(pendingController.signal)

@@ -1,10 +1,4 @@
-import { randomInt } from 'node:crypto'
-import {
-  parseOnboardingAgentSurfaceCohort,
-  type OnboardingAgentSurfaceCohort
-} from '../../../../shared/telemetry/telemetry-settings-types'
 import { ORCA_DESKTOP_CORE_OWNER_IS_BACKEND } from '../../../../shared/backend/desktop-core-owner-switch'
-import { getMainE2EConfig } from '../../../startup/testing/e2e-config'
 import type { AutomationStorageAuthority } from '../../scheduling-automations/automation-owner-projection'
 import '../database/profile-state-database'
 import { isSqliteAvailable as isProfileStateSqliteAvailable } from '../../../sqlite/sync-database'
@@ -59,16 +53,8 @@ export async function createProfileStateStoreForStartup(
   if (options.runtime === 'orcad' && !isProfileStateSqliteAvailable()) {
     throw new ProfileStateStartupAuthorityError()
   }
-  // Serve mode uses runtime storage authority even when the Electron desktop binary hosts it.
-  const assignOnboardingAgentSurfaceCohort =
-    options.runtime === 'desktop' && options.storageAuthority === 'desktop'
-      ? getOnboardingAgentSurfaceAssignment(options.onboardingAgentSurfaceLaunch)
-      : undefined
   const result = await createLiveProfileStateStore(
-    {
-      ...options,
-      assignOnboardingAgentSurfaceCohort
-    },
+    options,
     {
       onSaveDelayChanged: options.onPersistenceSaveDelayChanged,
       writerIdleStopMs:
@@ -90,19 +76,4 @@ export async function createProfileStateStoreForStartup(
       .catch((error: unknown) => console.error('[worktrees] startup re-key failed:', error))
   }
   return result
-}
-
-function getOnboardingAgentSurfaceAssignment(
-  launch: ProfileStateStartupAuthorityOptions['onboardingAgentSurfaceLaunch']
-): (() => OnboardingAgentSurfaceCohort) | undefined {
-  if (!launch) {
-    return undefined
-  }
-  const forced = getMainE2EConfig().enabled
-    ? parseOnboardingAgentSurfaceCohort(process.env.ORCA_E2E_ONBOARDING_AGENT_SURFACE_ARM)
-    : undefined
-  if (forced) {
-    return () => forced
-  }
-  return launch === 'interactive' ? () => (randomInt(2) === 0 ? 'control' : 'treatment') : undefined
 }

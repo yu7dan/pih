@@ -2,7 +2,7 @@ import { AGENT_DONE_QUIET_MS } from '../../../shared/agent-status/lifecycle/agen
 import {
   AGENT_KIND_VALUES,
   type AgentKind
-} from '../../../shared/telemetry/schemas/telemetry-property-schemas'
+} from '../../../shared/agent-status/identity/agent-launch-source-types'
 
 export const ASSISTANT_MESSAGE_RETRY_ATTEMPTS = 5
 export const ASSISTANT_MESSAGE_RETRY_MS = 50

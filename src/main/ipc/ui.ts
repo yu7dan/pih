@@ -7,16 +7,8 @@ import {
   isTrustedMainRendererSender,
   type MainRendererSender
 } from './renderer-requests/main-renderer-sender-trust'
-import { registerLazyIpcHandleGroup } from './lazy-ipc-handle-group'
 import { activityMarkRegistryFor } from '../runtime/client/activity-marks/activity-mark-registry'
 import type { ActivityMarkPatch } from '../../shared/agent-status/activity-marks/activity-mark-patch'
-
-const UI_JIRA_FILTER_IPC_CHANNELS = [
-  'ui:getJiraQuickFilters',
-  'ui:setJiraQuickFilters',
-  'ui:getJiraSavedFilters',
-  'ui:mutateJiraSavedFilters'
-] as const
 
 let trustedUIRendererWebContentsId: number | null = null
 
@@ -65,10 +57,6 @@ export function registerUIHandlers(
 ): void {
   store.onUIChanged((ui) => sendToTrustedUIRenderer('ui:stateChanged', ui))
 
-  registerLazyIpcHandleGroup(UI_JIRA_FILTER_IPC_CHANNELS, async (ipc) => {
-    const { registerUiJiraFilterHandlers } = await import('./ui-jira-filters-ipc')
-    registerUiJiraFilterHandlers(store, ipc)
-  })
   ipcMain.handle('ui:get', () => {
     return store.getUI()
   })

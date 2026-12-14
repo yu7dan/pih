@@ -8,7 +8,7 @@ import {
   projectRuntimeRepairSentence,
   projectRuntimeRepairSourceSentence
 } from '../../../../../shared/execution-host/project-runtime-repair-message'
-import { stripClientEnvironmentFooter } from '../../../../../shared/feedback/client-environment-info'
+import { stripClientEnvironmentFooter } from '../../../../../shared/diagnostics/client-environment-info'
 
 /** The pane's own context: a project opened from a `\\wsl.localhost\<distro>` share names that distro. */
 export type WslDistroMissingContext = { bridgeDistro?: string | null }

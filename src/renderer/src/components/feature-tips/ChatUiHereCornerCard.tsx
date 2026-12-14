@@ -130,10 +130,7 @@ export function ChatUiHereCornerCard({ onClose }: { onClose: () => void }): JSX.
             <FeatureTipActions
               currentTip={tip}
               primaryBusy={state.stage === 'saving'}
-              swapButtons={
-                settings?.telemetry?.chatUiLaunchTipButtonEmphasis === 'swapped' ||
-                settings?.telemetry?.chatUiLaunchTipCohort === 'treatment-swapped-buttons'
-              }
+              swapButtons={false}
               onPrimaryAction={(event) => void handleUseChatUi(event)}
               onSkip={handleStayInTerminal}
               showSkip={secondaryLabel !== null}

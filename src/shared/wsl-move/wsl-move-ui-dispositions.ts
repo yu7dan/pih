@@ -70,11 +70,6 @@ export const UI_STATE_DISPOSITIONS = {
     item: 38,
     note: 'Single-select: a filter on this desktop widens to All hosts once, if the move carried automations.'
   },
-  jiraQuickFilterState: notApplicableDisposition(38, 'Filters belong to the Jira host.'),
-  jiraSavedFilterState: notApplicableDisposition(
-    38,
-    'Filters belong to the Jira host, not a moved workspace.'
-  ),
   taskResumeState: notApplicableDisposition(38),
   hiddenWslMovedProjectKeys: notApplicableDisposition(
     38,

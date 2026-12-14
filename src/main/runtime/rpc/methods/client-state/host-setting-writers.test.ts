@@ -5,7 +5,6 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { ORCHESTRATION_PERSON_APPROVALS_CLIENT_CAPABILITY } from '../../../../../shared/orchestration/orchestration-runtime-capabilities'
 import { CLI_AGENT_CALLER_CLIENT_CAPABILITY } from '../../../../../shared/remote-runtime/cli-agent-caller-capability'
 import { PAIRED_DESKTOP_ONLY_HOST_SETTING_KEYS } from '../../../../../shared/settings/host-owned-settings'
-import { ArtifactCloudService } from '../../../../artifacts/artifact-cloud-service'
 import { Store } from '../../../../persistence/loading-store/store'
 import {
   closeTestStores,
@@ -84,9 +83,6 @@ it('lets only a person at a paired desktop app change the settings that limit ag
   const store = createSqliteTestStore(Store, { dataFile })
   store.updateSettings({ artifactSharingEnabled: false })
   const runtime = new OrcaRuntimeService(store)
-  runtime.setArtifactService(
-    new ArtifactCloudService(directory, () => store.getSettings().artifactSharingEnabled === true)
-  )
   runtime.setSkillCloudService(new SkillCloudService(directory))
   const update = (options: RpcDispatchStreamingOptions, params: unknown) =>
     new RpcDispatcher({ runtime, methods: CLIENT_UI_METHODS }).dispatch(

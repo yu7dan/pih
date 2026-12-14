@@ -3,7 +3,6 @@ import {
   type FeatureInteractionState
 } from './interactions/feature-interactions'
 import type { FeatureInteractionId } from './interactions/feature-interaction-catalog'
-import type { TelemetrySettings } from '../telemetry/telemetry-settings-types'
 
 export type FeatureTipId =
   | 'chat-ui-here'
@@ -17,10 +16,11 @@ const CHAT_UI_HERE_EXTRA_SEEN_IDS = ['chat-ui-here-rollout-v1', 'chat-ui-here-v2
 
 export type FeatureTipSeenId = FeatureTipId | (typeof CHAT_UI_HERE_EXTRA_SEEN_IDS)[number]
 
-type ChatUiLaunchTipSavedSettings = Pick<
-  TelemetrySettings,
-  'chatUiLaunchTipCohort' | 'chatUiLaunchTipRolloutCohort' | 'chatUiLaunchTipTargeting'
->
+type ChatUiLaunchTipSavedSettings = {
+  chatUiLaunchTipCohort?: string
+  chatUiLaunchTipRolloutCohort?: string
+  chatUiLaunchTipTargeting?: { mode: string; eligible?: boolean }
+}
 
 /** Saved values that keep their own targeting; anything else, including an unknown value, is a default profile. */
 export function isChatUiLaunchTipTargeted(telemetry: ChatUiLaunchTipSavedSettings | undefined) {

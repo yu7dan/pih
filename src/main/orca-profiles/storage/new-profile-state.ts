@@ -17,7 +17,7 @@ import {
 
 export function initializeNewOrcaProfileState(
   profileId: string,
-  telemetry: GlobalSettings['telemetry'],
+  _telemetry?: unknown,
   userDataPath = getProfileUserDataPath(),
   creator?: Pick<GlobalSettings, 'workspaceBoardAvailable'>
 ): void {
@@ -33,22 +33,7 @@ export function initializeNewOrcaProfileState(
     }
     const defaults = getDefaultPersistedState(homedir())
     const cohorts = new LoadedCohortMigrationOperations({ loadNeedsSave: false })
-    // Inherited consent belongs to an install that already existed, so its milestone cohort is not fresh.
-    const initial = cohorts.migrateCohortSeeds(
-      telemetry
-        ? cohorts.migrateTelemetry(
-            {
-              ...defaults,
-              settings: {
-                ...defaults.settings,
-                telemetry: { ...telemetry, protectedMilestones: { installCohort: 'existing' } }
-              }
-            },
-            true
-          )
-        : cohorts.migrateTelemetry(defaults, false),
-      false
-    )
+    const initial = cohorts.migrateCohortSeeds(defaults, false)
     const initialState = createInitialHomeWorkspaceState(
       cohorts.seedDeleteOrcaChatsWithWorkspace(
         cohorts.seedWorktreeCardStyle(inheritWorkspaceBoard(initial, creator), undefined),

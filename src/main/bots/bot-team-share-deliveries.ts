@@ -15,7 +15,7 @@ import {
   shareOfferPath,
   type ConnectorShareOfferRequest
 } from '../../shared/connector-share-contract'
-import type { ConnectorCloud } from '../connector-cloud/connector-cloud'
+import type { ConnectorCloud } from './connector-local-types'
 import {
   sealBotTeamShareOffer,
   type BotTeamShareOffer

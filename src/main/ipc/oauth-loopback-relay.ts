@@ -14,11 +14,11 @@ import {
   serveHeldLoopbackCallback,
   type HeldLoopbackReturn,
   type LoopbackBindHost
-} from '../orca-profiles/cloud-auth/loopback-callback'
+} from '../network/loopback-callback'
 import {
   orcaCallbackOutcome,
   orcaCallbackReceivedPage
-} from '../orca-profiles/cloud-auth/profile-cloud-callback-page'
+} from '../network/oauth-callback-page'
 import type { IpcHandleRegistrar } from './lazy-ipc-handle-group'
 import { abortWhenRendererGone } from './renderer-requests/renderer-lifetime-abort'
 

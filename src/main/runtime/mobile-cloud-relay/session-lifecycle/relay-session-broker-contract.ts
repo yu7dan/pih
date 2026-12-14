@@ -1,5 +1,4 @@
 import type WebSocket from 'ws'
-import type { OrcaCloudAuthConfig } from '../../../orca-profiles/cloud-auth/profile-cloud-auth-config'
 import type { MobileRelayStatusPublisher } from '../../../../shared/remote-runtime/relay/mobile-relay-status'
 import type { E2EEKeypair } from '../../rpc/server/pairing/e2ee-keypair'
 import type { MobileSocketWiring } from '../../rpc/mobile/mobile-socket-wiring'
@@ -9,6 +8,12 @@ import type {
   RelayRegionDecision,
   RelayRegionWindow
 } from '../region-selection/relay-region-correction-protocol'
+
+export type RelayCloudAuthConfig = {
+  refreshEndpoint: string
+  relayTokenEndpoint: string
+  relayDirectorUrl: string
+}
 
 export type RelayIdentity = {
   userId: string
@@ -22,7 +27,7 @@ export type RelayAccessTokenRefresh =
   | { accessToken: null; hostCloseReason?: RelayHostCloseReason }
 
 export type RelaySessionBrokerOptions = {
-  authConfig: OrcaCloudAuthConfig
+  authConfig: RelayCloudAuthConfig
   accessToken: string
   identity: RelayIdentity
   keypair: E2EEKeypair

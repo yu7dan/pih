@@ -14,7 +14,6 @@ import {
   LEGACY_JOURNAL_DELETE_DIAGNOSTICS_CAPABILITY,
   LEGACY_JOURNAL_RETIREMENT_CLIENT_CAPABILITY
 } from './legacy-journal-retirement-relay'
-import { GOOGLE_SETUP_CARDS_CLIENT_CAPABILITY } from '../../google/google-connect-types'
 import {
   AGENT_STATUS_RESTORED_UNCONFIRMED_RUNTIME_CAPABILITY,
   SESSION_TABS_RETIREMENT_PROOF_DELTA_RUNTIME_CAPABILITY,
@@ -58,8 +57,6 @@ export const ELECTRON_REMOTE_RUNTIME_CLIENT_CAPABILITIES = [
   AGENT_STATUS_RESTORED_UNCONFIRMED_RUNTIME_CAPABILITY,
   // A person answers worker approvals in this window.
   ORCHESTRATION_PERSON_APPROVALS_CLIENT_CAPABILITY,
-  // The renderer draws an agent's Google setup cards, Connect included.
-  GOOGLE_SETUP_CARDS_CLIENT_CAPABILITY,
   // History's Show more counts the rows a host hid, so a chat may list once.
   AI_VAULT_CHAT_ROWS_CLIENT_CAPABILITY
 ] as const

@@ -24,7 +24,6 @@ import {
   NativeChatCardStatus
 } from './NativeChatCardFrame'
 import { NativeChatOfferActions, useNativeChatOffer } from './NativeChatOfferActions'
-import { NativeChatGoogleOfferCard } from './NativeChatGoogleOfferCard'
 import { notReaching, ServerSignInOffer, SignInOffer } from './NativeChatSignInOffer'
 import { OrcaCloudSignInLine, orcaCloudSignInReason } from '../bots/orca-cloud-sign-in'
 import { useOrcaCloudNeedsSignIn } from '../bots/orca-cloud-signed-out'
@@ -83,7 +82,6 @@ function offerFootnote(source: ConnectorOfferSource): string | null {
         'It can also work in Linear as you, through your own Linear sign-in in Orca.'
       )
     case 'slack':
-    case 'google':
       return null
   }
 }
@@ -122,14 +120,11 @@ function OfferCard({
         service: label
       })
   const footer = connected ? (
-    // Connected still adds access: GitHub repositories or organizations, or another workspace.
-    offer.source === 'google' ? undefined : (
-      <NativeChatCardActions>
-        <Button type="button" variant="outline" size="sm" onClick={() => setup.start(offer.source)}>
-          {connectorAddAccessLabel(offer.source)}
-        </Button>
-      </NativeChatCardActions>
-    )
+    <NativeChatCardActions>
+      <Button type="button" variant="outline" size="sm" onClick={() => setup.start(offer.source)}>
+        {connectorAddAccessLabel(offer.source)}
+      </Button>
+    </NativeChatCardActions>
   ) : (
     <NativeChatOfferActions offer={answering}>
       <Button
@@ -228,8 +223,6 @@ function SourceOffer(props: OfferProps): React.JSX.Element {
       return <SlackOffer {...props} />
     case 'github':
       return <GitHubOffer {...props} />
-    case 'google':
-      return <NativeChatGoogleOfferCard bot={props.bot} messageId={props.messageId} />
     case 'linear':
       return (
         <OfferCard
@@ -264,10 +257,6 @@ export function NativeChatConnectorOfferCard({
     )
   }
   const source = offer.source
-  // Google's events come from the host's own Google sign-in, not through Orca Cloud.
-  if (source === 'google') {
-    return <NativeChatGoogleOfferCard bot={bot} messageId={messageId} />
-  }
   const props = { bot, offer: { ...offer, source }, messageId }
   return bot.hostId === LOCAL_EXECUTION_HOST_ID ? (
     <LocalOffer {...props} />

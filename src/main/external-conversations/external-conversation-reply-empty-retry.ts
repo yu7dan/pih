@@ -8,7 +8,7 @@ import { connectorReplyTurnOutcome } from '../../shared/agent-session/journal/jo
 import { structuredAgentSessionMessageSendMutation } from '../../shared/agent-session/requests/structured-agent-session-send-mutation'
 import { BOT_QUIET_MARKER } from '../../shared/bot-quiet-result'
 import { createStructuredAgentSessionOperationId } from '../../shared/agent-session/lifecycle/operations/structured-agent-session-mutation'
-import type { ConnectorReplyCutJournal } from '../connector-cloud/connector-reply-outbox'
+import type { ConnectorReplyCutJournal } from '../bots/connector-local-types'
 import { connectorPostAttempts } from './connector-post-attempts'
 import {
   callerFor,

@@ -17,9 +17,11 @@ import {
   type SlackMirrorTypist
 } from '../../shared/connectors/connector-slack-mirror-contract'
 import type { ConnectorConversation } from '../../shared/connectors/connector-cloud-contract'
-import type { ConnectorResult } from '../connector-cloud/connector-cloud-request'
-import type { ConnectorTransport } from '../connector-cloud/connector-machine'
-import { postWithRetries } from '../connector-cloud/connector-replies'
+import {
+  postWithRetries,
+  type ConnectorResult,
+  type ConnectorTransport
+} from '../bots/connector-local-types'
 
 export type SlackMirrorCloud = ConnectorTransport & {
   cloudFeatures(): ReadonlySet<string> | null

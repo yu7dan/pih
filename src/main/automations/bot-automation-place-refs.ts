@@ -24,7 +24,7 @@ import {
   ConnectorRefNotFoundError,
   type ConnectorRefResolver,
   type ConnectorRefRole
-} from '../connector-cloud/connector-ref-resolution'
+} from '../bots/connector-local-types'
 
 export type BotPlaces = { on?: AutomationEventTrigger[]; resultsTo?: AutomationBotResultsTo }
 type ResultPlace = Extract<AutomationBotResultsTo, object>

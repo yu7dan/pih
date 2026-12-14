@@ -18,14 +18,8 @@ import { MANAGED_SERVER_COMMAND_SPECS } from './managed-server'
 import { AGENT_HOOK_COMMAND_SPECS } from './agent-hooks'
 import { AGENT_LAUNCH_COMMAND_SPECS } from './agent-launch'
 import { SLACK_COMMAND_SPECS } from './slack'
-import { GOOGLE_COMMAND_SPECS } from './google'
-import { GOOGLE_READ_COMMAND_SPECS } from './google-read'
-import { GOOGLE_FILES_COMMAND_SPECS } from './google-files'
-import { GOOGLE_WRITE_COMMAND_SPECS } from './google-write'
 import { BOT_COMMAND_SPECS } from './bot'
 import { BOT_ITEM_COMMAND_SPECS } from './bot-items'
-import { BOT_GOOGLE_SETUP_COMMAND_SPECS } from './bot-google-setup'
-import { BOT_COMPOSIO_COMMAND_SPECS } from './bot-composio'
 import { WEBHOOK_COMMAND_SPECS } from './webhooks'
 import { AGENT_CONVERSATION_COMMAND_SPECS } from './agent-conversations'
 import { DIAGNOSTICS_COMMAND_SPECS } from './diagnostics'
@@ -33,7 +27,6 @@ import { SPEECH_COMMAND_SPECS } from './speech'
 import { TERMINAL_DAEMON_COMMAND_SPECS } from './terminal-daemon'
 import { EMULATOR_COMMAND_SPECS } from './emulator'
 import { INTROSPECTION_COMMAND_SPECS } from './introspection'
-import { JIRA_COMMAND_SPECS } from './jira'
 import { LINEAR_COMMAND_SPECS } from './linear'
 import { VM_COMMAND_SPECS } from './vm'
 import { VM_ENV_COMMAND_SPECS } from './vm-env'
@@ -72,14 +65,8 @@ export const COMMAND_SPECS: CommandSpec[] = [
   ...AGENT_CONVERSATION_COMMAND_SPECS,
   ...CHAT_COMMAND_SPECS,
   ...SLACK_COMMAND_SPECS,
-  ...GOOGLE_COMMAND_SPECS,
-  ...GOOGLE_READ_COMMAND_SPECS,
-  ...GOOGLE_FILES_COMMAND_SPECS,
-  ...GOOGLE_WRITE_COMMAND_SPECS,
   ...BOT_COMMAND_SPECS,
   ...BOT_ITEM_COMMAND_SPECS,
-  ...BOT_GOOGLE_SETUP_COMMAND_SPECS,
-  ...BOT_COMPOSIO_COMMAND_SPECS,
   ...WEBHOOK_COMMAND_SPECS,
   ...DIAGNOSTICS_COMMAND_SPECS,
   ...SPEECH_COMMAND_SPECS,
@@ -87,7 +74,6 @@ export const COMMAND_SPECS: CommandSpec[] = [
   ...INTROSPECTION_COMMAND_SPECS,
   ...ENVIRONMENT_COMMAND_SPECS,
   ...MANAGED_SERVER_COMMAND_SPECS,
-  ...JIRA_COMMAND_SPECS,
   ...LINEAR_COMMAND_SPECS,
   ...VM_COMMAND_SPECS,
   ...VM_ENV_COMMAND_SPECS,

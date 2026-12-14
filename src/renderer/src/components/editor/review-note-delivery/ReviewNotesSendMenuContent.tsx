@@ -42,16 +42,14 @@ import {
   deriveNotesSendAgentTargets,
   type NotesSendAgentTarget
 } from '@/lib/agent-session/messaging/notes-send-agent-targets'
-import { agentKindForAgentType } from '@/lib/agent-status/aggregation/worktree-agent-status'
 import { formatAgentTypeLabel } from '../../../../../shared/agent-status/presentation/agent-type-label'
-import { track } from '@/diagnostics/telemetry/telemetry'
 import { useNow } from '@/lib/window-activity/use-now'
 import type { DashboardAgentRow as DashboardAgentRowData } from '@/components/dashboard/rows/dashboard-agent-row'
 import { lastEnteredDoneAt } from '@/components/dashboard/rows/agent-finished-timestamp'
 import { useWorktreeAgentRows } from '@/components/sidebar/workspace-card/activity/useWorktreeAgentRows'
 import { useAgentRowConversationName } from '@/components/dashboard/rows/use-agent-row-conversation-name'
 import { getAgentRowPrimaryText } from '../../../../../shared/agent-status/presentation/agent-row-primary-text'
-import type { LaunchSource } from '../../../../../shared/telemetry/schemas/telemetry-property-schemas'
+import type { LaunchSource } from '../../../../../shared/agent-status/identity/agent-launch-source-types'
 import { agentRowDisplayDotState } from '../../../../../shared/agent-row-dot-state'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
@@ -240,12 +238,6 @@ export function ReviewNotesSendMenuContent({
       () => sendMessageToAgent({ worktreeId, prompt, target: target.messageTarget }),
       () => {
         onPromptDelivered?.()
-        // Match sidebar telemetry for follow-up notes sent through the dropdown.
-        track('agent_prompt_sent', {
-          agent_kind: agentKindForAgentType(target.agentType),
-          launch_source: launchSource,
-          request_kind: 'followup'
-        })
       },
       { explicitTarget: true, structured: target.messageTarget.kind === 'structured-session' }
     )

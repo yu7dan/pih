@@ -1,4 +1,3 @@
-import type { ArtifactCloudService } from '../../artifacts/artifact-cloud-service'
 import type {
   ArtifactCloudOperation,
   ArtifactCloudOptions,
@@ -12,10 +11,6 @@ import type {
 import { LegacyWorkerTerminalSurface } from '../orchestration/terminal-authority/legacy-worker-terminal-surface'
 
 export abstract class RuntimeArtifactOperations extends LegacyWorkerTerminalSurface {
-  setArtifactService(service: ArtifactCloudService): void {
-    this.artifacts.setService(service)
-  }
-
   listArtifacts(options: ArtifactListOptions): Promise<ArtifactCloudOperation<ArtifactListPage>> {
     return this.artifacts.list(options)
   }

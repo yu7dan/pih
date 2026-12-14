@@ -13,38 +13,11 @@ export const LAZY_INTEGRATION_RPC_METHOD_GROUPS: readonly LazyRpcMethodGroup[] =
     ])
     return [...CONNECTOR_METHODS, ...CONNECTOR_SLACK_MIRROR_METHODS]
   }),
-  prefixRpcMethodGroup(['google.'], async () => {
-    const [
-      { GOOGLE_METHODS },
-      { GOOGLE_READ_METHODS },
-      { GOOGLE_FILES_METHODS },
-      { GOOGLE_WRITE_METHODS }
-    ] = await Promise.all([
-      import('./google'),
-      import('./google-read'),
-      import('./google-files'),
-      import('./google-write')
-    ])
-    return [
-      ...GOOGLE_METHODS,
-      ...GOOGLE_READ_METHODS,
-      ...GOOGLE_FILES_METHODS,
-      ...GOOGLE_WRITE_METHODS
-    ]
-  }),
   prefixRpcMethodGroup(
     ['emulator.'],
     async () => (await import('./emulator/emulator')).EMULATOR_METHODS
   ),
   prefixRpcMethodGroup(['speech.'], async () => (await import('./speech/speech')).SPEECH_METHODS),
-  prefixRpcMethodGroup(
-    ['gitlab.'],
-    async () => (await import('./source-control/gitlab/gitlab')).GITLAB_METHODS
-  ),
-  prefixRpcMethodGroup(
-    ['bitbucket.'],
-    async () => (await import('./source-control/bitbucket/bitbucket')).BITBUCKET_METHODS
-  ),
   prefixRpcMethodGroup(
     ['hostedReview.'],
     async () => (await import('./source-control/reviews/hosted-review')).HOSTED_REVIEW_METHODS
@@ -56,11 +29,6 @@ export const LAZY_INTEGRATION_RPC_METHOD_GROUPS: readonly LazyRpcMethodGroup[] =
     ])
     return [...LINEAR_METHODS, ...LINEAR_AGENT_ACCESS_METHODS]
   }),
-  prefixRpcMethodGroup(
-    ['jira.'],
-    async () => (await import('./integrations/jira/jira')).JIRA_METHODS,
-    { streamingNames: ['jira.attachmentImage', 'jira.getIssueStream', 'jira.issueCommentsStream'] }
-  ),
   prefixRpcMethodGroup(
     ['computer.'],
     async () => (await import('./computer/computer')).COMPUTER_METHODS

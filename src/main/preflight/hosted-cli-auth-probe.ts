@@ -13,7 +13,6 @@ import {
 import { GH_NOT_LOGGED_IN } from '../git/command-runner/hosted-cli/github-cli-host-fallback'
 import { extractExecError } from '../git/command-runner/process-capture/exec-error'
 import { noteRepositoryRateLimitSpend } from '../github/api/rate-limit'
-import { DEFAULT_GITLAB_HOSTS } from '../gitlab/projects/project-ref-parser'
 
 export type HostedCliAuthProbeTarget = {
   wslTarget?: WslPreflightTarget | null
@@ -95,33 +94,6 @@ export async function isGhAuthenticated(
   }
 }
 
-// glab versions split auth status across stdout/stderr; inspect both.
-export async function isGlabAuthenticated(probe: HostedCliAuthProbeTarget): Promise<boolean> {
-  try {
-    await (probe.wslTarget
-      ? execCommandInWslOrThrow(probe.wslTarget, `${quotePosixShell('glab')} auth status`)
-      : execLocalPreflightCommandOrThrow(probe.binary ?? 'glab', ['auth', 'status'], {
-          configuredProxy: true,
-          terminationBarrier: true
-        }))
-    return true
-  } catch (error) {
-    if (isTimeout(error)) {
-      if (probe.wslTarget) {
-        return false
-      }
-      // Reads env, keyring and config; the env stops glab's update check and telemetry calling out.
-      // glab gets no previous answer; undecided reads as signed out.
-      const stored = await hasStoredToken(
-        probe.binary ?? 'glab',
-        ['config', 'get', 'token', '--host', DEFAULT_GITLAB_HOSTS[0]],
-        { GLAB_CHECK_UPDATE: 'false', GLAB_SEND_TELEMETRY: 'false' }
-      )
-      return stored ?? false
-    }
-    const stdout = (error as { stdout?: string }).stdout ?? ''
-    const stderr = (error as { stderr?: string }).stderr ?? ''
-    const output = `${stdout}\n${stderr}`
-    return output.includes('Logged in')
-  }
+export async function isGlabAuthenticated(_probe: HostedCliAuthProbeTarget): Promise<boolean> {
+  return false
 }

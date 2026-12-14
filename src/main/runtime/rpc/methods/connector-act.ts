@@ -11,8 +11,11 @@ import {
   lookAroundConnectorVerbAllowed,
   REPLY_ONLY_REFUSAL
 } from '../../../bots/bot-look-around-policy'
-import { postConnectorAction } from '../../../connector-cloud/connector-actions'
-import { actionGoesToSlack, slackActionArgs } from '../../../connector-cloud/connector-slack-text'
+import {
+  actionGoesToSlack,
+  postConnectorAction,
+  slackActionArgs
+} from '../../../bots/connector-local-types'
 import { cloudConversation } from '../../../../shared/connectors/connector-cloud-contract'
 import { chatPaneKey } from '../../../external-conversations/external-conversation-chat'
 import { defineMethod, type RpcContext } from '../core'

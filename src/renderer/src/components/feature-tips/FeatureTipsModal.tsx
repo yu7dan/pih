@@ -331,10 +331,7 @@ export default function FeatureTipsModal(): JSX.Element | null {
         open={isOpen}
         tip={currentTip}
         variant={chatUiLaunchTipVariant}
-        swapButtons={
-          settings?.telemetry?.chatUiLaunchTipButtonEmphasis === 'swapped' ||
-          settings?.telemetry?.chatUiLaunchTipCohort === 'treatment-swapped-buttons'
-        }
+        swapButtons={false}
         onOpenChange={handleOpenChange}
         onPrimaryAction={() => void handlePrimaryAction()}
         onSkip={() => void handleTerminalChoice()}

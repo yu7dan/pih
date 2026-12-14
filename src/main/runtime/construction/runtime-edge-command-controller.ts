@@ -7,13 +7,8 @@ import type { RuntimeEmulatorCommands } from '../emulator/runtime-emulator-comma
 import { EmulatorViewers } from '../emulator/emulator-viewers'
 import type { RuntimeBrowserScreencastController } from '../browser/screencast/runtime-browser-screencast-controller'
 import { createRuntimeBrowserCommands } from '../browser/installation/runtime-browser-commands-factory'
-import type { RuntimeJiraCommands } from '../integrations/jira/runtime-jira-commands'
 import type { RpcBinarySender } from '../rpc/transports/rpc-binary-sender'
-import {
-  bindLazyAsyncMethods,
-  EMULATOR_COMMAND_NAMES,
-  JIRA_ASYNC_COMMAND_NAMES
-} from './lazy-edge-command-bindings'
+import { bindLazyAsyncMethods, EMULATOR_COMMAND_NAMES } from './lazy-edge-command-bindings'
 
 type PublicMethods<T> = Pick<T, keyof T>
 type BrowserSurface = Omit<PublicMethods<RuntimeBrowserCommands>, 'browserScreencast'> & {
@@ -34,7 +29,6 @@ type BrowserSurface = Omit<PublicMethods<RuntimeBrowserCommands>, 'browserScreen
 type ViewedEmulatorCommand = 'emulatorAttach' | 'emulatorShutdown' | 'emulatorKill'
 
 export type RuntimeEdgeCommandSurface = BrowserSurface &
-  PublicMethods<RuntimeJiraCommands> &
   Omit<PublicMethods<RuntimeEmulatorCommands>, ViewedEmulatorCommand> &
   Pick<EmulatorViewers, ViewedEmulatorCommand>
 
@@ -168,9 +162,6 @@ function bindBrowserMethods<T extends object>(
 }
 
 export class RuntimeEdgeCommandController {
-  private jiraInstance: RuntimeJiraCommands | null = null
-  private jiraPromise: Promise<RuntimeJiraCommands> | null = null
-  private readonly jiraHost: ConstructorParameters<typeof RuntimeJiraCommands>[0]
   private emulatorInstance: RuntimeEmulatorCommands | null = null
   private emulatorPromise: Promise<RuntimeEmulatorCommands> | null = null
   private readonly emulatorHost: EmulatorHost
@@ -183,12 +174,10 @@ export class RuntimeEdgeCommandController {
 
   constructor(args: {
     browserHost: RuntimeBrowserCommandHost
-    jiraHost: ConstructorParameters<typeof RuntimeJiraCommands>[0]
     screencast: Omit<ScreencastDependencies, 'getCommands'>
     emulatorHost: EmulatorHost
     getBrowserCommands?: () => RuntimeBrowserCommands
   }) {
-    this.jiraHost = args.jiraHost
     this.emulatorHost = args.emulatorHost
     this.emulatorViewers = new EmulatorViewers(args.emulatorHost, () => this.loadEmulator())
     this.browser = createRuntimeBrowserCommands(args.browserHost)
@@ -198,11 +187,6 @@ export class RuntimeEdgeCommandController {
     }
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the bound name lists are checked against the classes above; spreading loses their key types.
     this.surface = {
-      ...bindLazyAsyncMethods(() => this.loadJira(), JIRA_ASYNC_COMMAND_NAMES),
-      jiraCancelGenerateIssueSummary: (cancelArgs, owner) =>
-        this.jiraInstance
-          ? this.jiraInstance.jiraCancelGenerateIssueSummary(cancelArgs, owner)
-          : { ok: true },
       ...bindBrowserMethods(this.browser, BROWSER_COMMAND_NAMES),
       ...bindLazyAsyncMethods(() => this.loadEmulator(), EMULATOR_COMMAND_NAMES),
       // Attaches and pane closes are counted per viewer, so one person's close keeps another's stream.
@@ -212,24 +196,6 @@ export class RuntimeEdgeCommandController {
       browserScreencast: async (params, options) =>
         (await this.loadScreencasts()).start(params, options)
     } as RuntimeEdgeCommandSurface
-  }
-
-  private loadJira(): Promise<RuntimeJiraCommands> {
-    if (this.jiraInstance) {
-      return Promise.resolve(this.jiraInstance)
-    }
-    if (!this.jiraPromise) {
-      this.jiraPromise = import('../integrations/jira/runtime-jira-commands')
-        .then(({ RuntimeJiraCommands }) => {
-          this.jiraInstance = new RuntimeJiraCommands(this.jiraHost)
-          return this.jiraInstance
-        })
-        .catch((error: unknown) => {
-          this.jiraPromise = null
-          throw error
-        })
-    }
-    return this.jiraPromise
   }
 
   private loadEmulator(): Promise<RuntimeEmulatorCommands> {

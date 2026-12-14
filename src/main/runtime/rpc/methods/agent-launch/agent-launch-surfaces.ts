@@ -2,7 +2,6 @@ import { terminalImageViewerSupported } from '../../../terminal/launch/terminal-
 /** Use ordinary user-facing terminal/chat creation; worker factories add redrive, mailbox and background-tab behavior.
  * The executor selects surface and prompt delivery; this factory supplies the wire-shaped runtime calls. */
 
-import { callerLaunchSource } from '../../../../agent-launch/agent-started-telemetry'
 import { randomUUID } from 'node:crypto'
 import {
   narrowStructuredLaunchSeedOptions,
@@ -157,7 +156,6 @@ export function agentLaunchSurfaceFactory(
     }) => {
       assertActive?.()
       const launchPreferences = toAgentLaunchPreferences(options, agent)
-      const attributedLaunchSource = callerLaunchSource(context, launchSource)
       // Plugin CLI prompts go through the programmatic prompt hook after the agent starts.
       const commandPrompt = context.agentLaunchPolicy?.deliverTerminalPromptAfterStart
         ? undefined
@@ -192,7 +190,7 @@ export function agentLaunchSurfaceFactory(
         ...(launchPreferences ? { launchPreferences } : {}),
         // A live reserved pane would be attached, not launched into, so the runtime refuses it.
         ...(paneKey ? { ...paneIdentity(paneKey), requireFreshPane: true } : {}),
-        ...(attributedLaunchSource ? { launchSource: attributedLaunchSource } : {}),
+        ...(launchSource ? { launchSource } : {}),
         ...(viewMode ? { viewMode } : {}),
         ...(accountEnv ? { accountEnv: { ...accountEnv } } : {}),
         ...(presentation && (!movesHostWindow || !hasEarlyTab || presentation === 'background')

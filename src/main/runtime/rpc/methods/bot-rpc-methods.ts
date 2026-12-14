@@ -13,8 +13,6 @@ import { BOT_TIDY_UP_METHODS } from './bots-tidy-up'
 import { BOT_WORK_METHODS } from './bots-work'
 import { BOT_ITEMS_METHODS } from './bots-items'
 import { BOT_CONNECTOR_OFFER_METHOD } from './bots-connector-offer'
-import { GOOGLE_SETUP_METHODS } from './bots-google-setup'
-import { GOOGLE_SETUP_SAVED_KEY_METHODS } from './bots-google-setup-saved-key'
 import { BOT_REQUEST_OUTCOME_METHOD } from './bots-request-outcome'
 import { WORKTREE_RELEASE_BOT_HOME_METHOD } from './bots-home-release'
 import { BOT_CREATE_OFFER_METHOD } from './bots-create-offer'
@@ -34,8 +32,6 @@ import { BOT_TOOLS_OWNED_SIGN_IN_METHODS } from './bots-tools-owned-sign-in'
 import { MCP_SERVER_METHODS } from './mcp-servers'
 import { MCP_SERVER_SIGN_IN_METHODS } from './mcp-servers-sign-in'
 import { MCP_SERVER_PASTE_METHODS } from './mcp-servers-paste'
-import { BOT_COMPOSIO_METHODS } from './bots-composio'
-import { BOT_COMPOSIO_EVENTS_METHODS } from './bots-composio-events'
 import { WEBHOOK_METHODS } from './webhooks'
 
 export const BOT_RPC_METHODS = [
@@ -54,8 +50,6 @@ export const BOT_RPC_METHODS = [
   ...BOT_WORK_METHODS,
   ...BOT_ITEMS_METHODS,
   BOT_CONNECTOR_OFFER_METHOD,
-  ...GOOGLE_SETUP_METHODS,
-  ...GOOGLE_SETUP_SAVED_KEY_METHODS,
   BOT_REQUEST_OUTCOME_METHOD,
   WORKTREE_RELEASE_BOT_HOME_METHOD,
   BOT_CREATE_OFFER_METHOD,
@@ -75,7 +69,5 @@ export const BOT_RPC_METHODS = [
   ...MCP_SERVER_METHODS,
   ...MCP_SERVER_SIGN_IN_METHODS,
   ...MCP_SERVER_PASTE_METHODS,
-  ...BOT_COMPOSIO_METHODS,
-  ...BOT_COMPOSIO_EVENTS_METHODS,
   ...WEBHOOK_METHODS
 ] as const

@@ -3,7 +3,7 @@ import type {
   AgentKind,
   LaunchSource,
   RequestKind
-} from '../../telemetry/schemas/telemetry-property-schemas'
+} from '../../agent-status/identity/agent-launch-source-types'
 import type { SleepingAgentLaunchConfig } from '../../agent-session/lifecycle/agent-session-resume'
 import type { SetupRunnerShell } from '../../agent-launch/startup/setup-runner-command'
 import type { OrcaDefaultTabTemplate } from '../../workspace-setup/orca-yaml-hook-types'

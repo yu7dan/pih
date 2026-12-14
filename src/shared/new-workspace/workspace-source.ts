@@ -1,7 +1,6 @@
 import { getLinearOrganizationUrlKeyFromIssueUrl } from '../linear/links'
 import { branchRefLabel } from '../git/refs/branch-ref-label'
 import type { WorkspaceLinkedItem as FolderWorkspaceLinkedTask } from '../worktree/types'
-import type { JiraIssue } from '../jira/jira-types'
 import type { LinearIssue } from '../linear/issue-types'
 import {
   getLinkedWorkItemSuggestedName,
@@ -144,9 +143,11 @@ export function buildLinearWorkspaceSource(
   }
 }
 
-export function buildJiraWorkspaceSource(
-  issue: Pick<JiraIssue, 'key' | 'title' | 'url'>
-): JiraWorkspaceSource {
+export function buildJiraWorkspaceSource(issue: {
+  key: string
+  title: string
+  url: string
+}): JiraWorkspaceSource {
   return {
     provider: 'jira',
     type: 'issue',

@@ -4,7 +4,7 @@ import { lazyZodSchema } from '../../shared/schema/lazy-zod-schema'
 import {
   WEBHOOK_OPERATIONS,
   WEBHOOK_ROUTES
-} from '../../../cloud/packages/connector-contract/src/webhook-routes'
+} from '../../shared/connectors/contracts/webhook-routes'
 import { WebhookCallStartAnswer } from '../../shared/connector-webhook-contract'
 import {
   WebhookCalls,
@@ -21,8 +21,7 @@ import {
 } from '../../shared/automation-event-triggers'
 import type { Automation } from '../../shared/automations/automation-definition'
 import type { WebhookSummary } from '../../shared/rpc-contract/webhooks-params'
-import type { ConnectorCloud } from '../connector-cloud/connector-cloud'
-import type { ConnectorResult } from '../connector-cloud/connector-cloud-request'
+import type { ConnectorCloud, ConnectorResult } from '../bots/connector-local-types'
 
 const START_TIMEOUT_MS = 5000
 

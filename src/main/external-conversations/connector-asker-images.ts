@@ -2,7 +2,7 @@ import { extname } from 'node:path'
 import type { ConnectorAsker } from '../../shared/connectors/connector-cloud-contract'
 import type { ConnectorActionResponse } from '../../shared/connector-action-contract'
 import { detectImageFileSignature } from '../../shared/file-content/image-file-signature'
-import type { ConnectorResult } from '../connector-cloud/connector-cloud-request'
+import type { ConnectorResult } from '../bots/connector-local-types'
 import { PI_UNSHRUNK_IMAGE_LIMITS } from '../pi/rpc/prompts/rpc-prompt'
 
 /** The images on a request, saved where a chat's attachments live; each path is one the agent can

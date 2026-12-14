@@ -11,7 +11,6 @@ import type {
   SkillCloudShare,
   SkillCloudVersion
 } from '../../../shared/skills/sharing/skill-cloud-contract'
-import { resolveArtifactCloudApiUrl } from '../../artifacts/artifact-cloud-config'
 import { runSkillCloudOperation } from './skill-cloud-auth'
 import { uploadSkillPackageToSignedPolicy } from './skill-cloud-direct-upload'
 import { skillCloudRequest } from './skill-cloud-request'
@@ -298,7 +297,11 @@ export class SkillCloudService {
     options: SkillCloudOptions,
     operation: (apiUrl: string) => Promise<T>
   ): Promise<SkillCloudOperation<T>> {
-    const value = await operation(resolveArtifactCloudApiUrl(options.apiUrl))
+    const apiUrl = options.apiUrl?.trim()
+    if (!apiUrl) {
+      return { status: 'unconfigured', message: 'Cloud sharing is disabled in Pih.' }
+    }
+    const value = await operation(apiUrl)
     return { status: 'ok', value }
   }
 }

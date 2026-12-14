@@ -6,7 +6,6 @@ import type {
   SkillCloudOperation,
   SkillCloudOptions
 } from '../../../shared/skills/sharing/skill-cloud-contract'
-import { resolveArtifactCloudApiUrl } from '../../artifacts/artifact-cloud-config'
 import { runSkillCloudOperation } from '../../skills/cloud/skill-cloud-auth'
 import { uploadSkillPackageToSignedPolicy } from '../../skills/cloud/skill-cloud-direct-upload'
 import { skillCloudRequest } from '../../skills/cloud/skill-cloud-request'
@@ -296,10 +295,14 @@ export class BotShareClient {
     shareId: string,
     versionId?: string
   ): Promise<BotSharedVersion | BotShareMoved | null> {
+    const apiUrl = this.options.apiUrl?.trim()
+    if (!apiUrl) {
+      return null
+    }
     const query = versionId ? `?versionId=${id(versionId)}` : ''
     try {
       const result = await this.request<{ share: { version: unknown } }>({
-        apiUrl: resolveArtifactCloudApiUrl(this.options.apiUrl),
+        apiUrl,
         path: `/v1/bot-shares/${id(shareId)}${query}`
       })
       return BotSharedVersionSchema.parse(result.share.version)
@@ -319,9 +322,13 @@ export class BotShareClient {
     shareId: string,
     versionId: string
   ): Promise<{ grant: unknown; version: BotSharedVersion } | BotShareMoved | null> {
+    const apiUrl = this.options.apiUrl?.trim()
+    if (!apiUrl) {
+      return null
+    }
     try {
       const result = await this.request<{ grant: unknown; version: unknown }>({
-        apiUrl: resolveArtifactCloudApiUrl(this.options.apiUrl),
+        apiUrl,
         path: `/v1/bot-shares/${id(shareId)}/download-grants`,
         method: 'POST',
         body: { versionId }

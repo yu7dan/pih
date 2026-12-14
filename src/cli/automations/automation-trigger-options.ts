@@ -22,17 +22,9 @@ import {
   WORKFLOW_WAIT_RECIPE
 } from './automation-event-words'
 import { WEBHOOK_TRIGGER_OPTIONS } from '../webhooks/webhook-trigger-spec'
-import { GOOGLE_TRIGGER_OPTIONS } from '../google/google-event-trigger-spec'
-import { GOOGLE_EVENT_SOURCES, isGoogleTrigger } from '../../shared/automation-google-triggers'
 
 // Offered only for a bot whose host's Orca Cloud takes webhooks.
-const ALL_SOURCES: readonly AutomationEventSource[] = [
-  'slack',
-  'github',
-  'linear',
-  ...GOOGLE_EVENT_SOURCES,
-  'webhook'
-]
+const ALL_SOURCES: readonly AutomationEventSource[] = ['slack', 'github', 'linear', 'webhook']
 
 function isKnownSource(raw: string): raw is AutomationEventSource {
   return ALL_SOURCES.some((source) => source === raw)
@@ -55,11 +47,6 @@ export function formatAutomationTriggerOptions(
   const sources = offeredEventSources(only, bot).map((source) => {
     if (source === 'webhook') {
       return WEBHOOK_TRIGGER_OPTIONS
-    }
-    if (isGoogleTrigger({ source })) {
-      return bot && !heard?.includes(source)
-        ? `${source}: none of these start ${bot.name}: Google is off for it. Its owner can turn it on with \`orca google bot "${bot.name}" --on\`.`
-        : GOOGLE_TRIGGER_OPTIONS[source]
     }
     const words: Record<string, string> = EVENT_WORDS[source]
     if (bot && !heard?.includes(source)) {

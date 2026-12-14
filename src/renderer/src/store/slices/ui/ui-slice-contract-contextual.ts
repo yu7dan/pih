@@ -52,7 +52,6 @@ export type UISliceContextual = {
     | 'project-added'
     | 'worktree-visibility'
     | 'setup-guide'
-    | 'feature-wall'
     | 'bot-templates'
     | 'feature-tips'
     | 'new-workspace-composer'

@@ -1,4 +1,3 @@
-import { resolveArtifactCloudApiUrl } from '../../artifacts/artifact-cloud-config'
 import { createSkillCloudDeadline } from './skill-cloud-deadline'
 import { SKILL_CLOUD_UNCODED_ERROR, SkillCloudRequestError } from './skill-cloud-request-error'
 
@@ -13,7 +12,10 @@ export async function skillCloudRequest<T>(input: {
   fetcher?: typeof fetch
   timeoutMs?: number
 }): Promise<T> {
-  const apiUrl = resolveArtifactCloudApiUrl(input.apiUrl)
+  const apiUrl = input.apiUrl?.trim().replace(/\/+$/, '')
+  if (!apiUrl) {
+    throw new Error('skill-cloud-unconfigured')
+  }
   const url = new URL(input.path, `${apiUrl}/`)
   if (url.origin !== apiUrl || !url.pathname.startsWith('/v1/')) {
     throw new Error('skill-cloud-request-path-invalid')

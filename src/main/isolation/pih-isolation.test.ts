@@ -47,7 +47,6 @@ import { resolveOrcadPath, resolveUserDataPath } from '../orcad/host-runtime/orc
 import { orcadCredentialRoot } from '../orcad/credentials/orcad-plaintext-credential-migration'
 import { resolveOrcadLegacyKeyringReader } from '../orcad/credentials/orcad-legacy-keyring-key'
 import { getMacosNotificationBundleId } from '../notifications/macos-notification-bundle-id'
-import { MACOS_MANAGED_PREFERENCES_BUNDLE_ID } from '../orca-profiles/managed-policy/managed-policy-paths'
 import { isOrcaPreferencesDomain } from '../window/desktop-integration/macos-press-and-hold-default'
 import {
   DEFAULT_MAC_COMMAND_PATH,
@@ -91,7 +90,6 @@ describe('Pih runtime isolation guard', () => {
     expectIsolatedFromOrca(devIdentity.appUserModelId, 'devIdentity.appUserModelId')
 
     expect(getMacosNotificationBundleId()).toBe('dev.pih.app')
-    expect(MACOS_MANAGED_PREFERENCES_BUNDLE_ID).toBe('dev.pih.app')
     expect(LOCAL_BUILD_COMPATIBILITY_CONTRACT.appId).toBe('dev.pih.app')
     expect(isOrcaPreferencesDomain('dev.pih.app')).toBe(true)
     expect(isOrcaPreferencesDomain('dev.pih.app.dev')).toBe(true)

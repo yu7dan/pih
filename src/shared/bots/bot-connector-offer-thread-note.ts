@@ -18,15 +18,12 @@ export type ConnectorOfferCardKind = { googleAnotherAccount?: boolean }
  */
 export function connectorOfferOpenLine(
   offer: ConnectorOffer,
-  kind: ConnectorOfferCardKind = {}
+  _kind: ConnectorOfferCardKind = {}
 ): string {
   if (offer.signIn || offer.source === 'webhook') {
     return 'Open Orca to sign in to Orca Cloud.'
   }
-  if (offer.source === 'google' && kind.googleAnotherAccount) {
-    return 'Open Orca to add another Google account.'
-  }
-  if (offer.addAccess && offer.source !== 'google') {
+  if (offer.addAccess) {
     return `Open Orca to add ${addAccessWhat(offer.source)}.`
   }
   return `Open Orca to connect ${CONNECTOR_OFFER_NAMES[offer.source]}.`

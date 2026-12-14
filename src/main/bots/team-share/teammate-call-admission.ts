@@ -14,7 +14,6 @@ import {
 } from './teammate-rules'
 import { botLinearWorkspaces, botSlackApps } from '../../../shared/bot-types'
 import { botOfSession } from '../bot-session-tabs'
-import { webhookAgentOf } from '../../runtime/rpc/methods/bots-composio-ingress'
 import {
   admitBotShareCall,
   type BotShareRefusal
@@ -95,7 +94,10 @@ function namesAnotherAgent(
       return true
     }
   }
-  return named.hookId !== undefined && webhookAgentOf(context.runtime, named.hookId) !== scope.botId
+  return (
+    named.hookId !== undefined &&
+    (context.runtime.getWebhooks()?.automationOf(named.hookId).bot?.botId ?? null) !== scope.botId
+  )
 }
 
 /** Rule 4: in their own Home a teammate's tab writes land in their own workspace; the host's list

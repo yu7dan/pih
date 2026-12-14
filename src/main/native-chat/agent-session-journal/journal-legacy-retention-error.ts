@@ -1,12 +1,10 @@
 import type { z } from 'zod'
+import { isSqliteCorruption, isSqliteStorageFailure } from '../../sqlite/sqlite-read-failure'
 import {
   LEGACY_JOURNAL_RETIREMENT_REASONS,
-  legacyJournalDeleteFailureSchema
-} from '../../../shared/telemetry/schemas/telemetry-legacy-journal-retirement-schema'
-import { isSqliteCorruption, isSqliteStorageFailure } from '../../sqlite/sqlite-read-failure'
-import type {
-  LegacyJournalRetirementEvent,
-  LegacyJournalRetirementOutcome
+  legacyJournalDeleteFailureSchema,
+  type LegacyJournalRetirementEvent,
+  type LegacyJournalRetirementOutcome
 } from './journal-legacy-retirement-outcome'
 import type { LegacyProofCounts } from './journal-legacy-retirement-state'
 

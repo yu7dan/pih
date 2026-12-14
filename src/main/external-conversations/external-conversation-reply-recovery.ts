@@ -15,7 +15,7 @@ import { connectorFailure } from './external-conversation-failure'
 import type {
   ConnectorReplyCutJournal,
   ConnectorReplyJournal
-} from '../connector-cloud/connector-reply-outbox'
+} from '../bots/connector-local-types'
 import type { ConversationReplyFill } from './external-conversation-reply-fill'
 import { fillRecoveredTurn } from './external-conversation-reply-turn-fill'
 import { heldHeads } from './external-conversation-reply-empty-retry'
