@@ -5,6 +5,7 @@ import type {
 } from '../journal/agent-session-journal-types'
 import type { AgentSessionMutationEnvelope } from '../agent-session-wire'
 import type { z } from 'zod'
+import type { StructuredAgentSessionDeliveryIntent } from './structured-agent-session-send-delivery'
 import {
   MAX_SKILL_REFS,
   type SendBody
@@ -15,6 +16,8 @@ import { structuredAgentSessionPayloadFingerprint } from '../lifecycle/operation
 /** Control fields affect the operation fingerprint, never the body hash used for provider echoes. */
 export type StructuredAgentSessionSendControl = {
   delivery?: 'queue-if-active'
+  /** Explicit Pi steer/follow-up intent; operation fingerprint only, never body hash. */
+  deliveryIntent?: StructuredAgentSessionDeliveryIntent
   options?: Readonly<Record<string, string>>
   selection?: Readonly<Record<string, string>>
   /** Harness the client's options/selection were composed for; mismatch drops stale options after a switch. */
@@ -42,6 +45,7 @@ export function agentSessionSendControlFields(
 ): StructuredAgentSessionSendControl {
   return {
     ...(send.delivery ? { delivery: send.delivery } : {}),
+    ...(send.deliveryIntent ? { deliveryIntent: send.deliveryIntent } : {}),
     ...(send.options ? { options: send.options } : {}),
     ...(send.selection !== undefined ? { selection: send.selection } : {}),
     ...(send.optionsAgent ? { optionsAgent: send.optionsAgent } : {}),

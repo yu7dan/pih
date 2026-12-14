@@ -82,15 +82,6 @@ export function getAgentSlashCommands(agent: AgentType): readonly SlashCommandSu
   return COMMANDS_BY_AGENT[agent] ?? COMMON_COMMANDS
 }
 
-/** Pi is the only shipped chat agent; keep its catalog available to shared pickers. */
-export const PI_SLASH_COMMANDS = PI_COMMANDS
-
-/** Known slash commands for an agent, falling back to a small common set so the
- *  `/` menu is never empty for a recognized agent. */
-export function getAgentSlashCommands(agent: AgentType): readonly SlashCommandSuggestion[] {
-  return COMMANDS_BY_AGENT[agent] ?? COMMON_COMMANDS
-}
-
 /** Session reports own command presence/descriptions; curated rows fill missing prose. Exclude skills into their own picker group. */
 export function sessionSlashCommandSuggestions(
   agent: AgentType,

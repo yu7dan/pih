@@ -1,7 +1,7 @@
 import { NativeChatPromptEditor } from './NativeChatPromptEditor'
 import { notifyNativeChatComposerState } from '../focus/native-chat-composer-mount'
 import type { NativeChatComposerInput } from './native-chat-composer-input'
-import { useCallback, useId, useLayoutEffect, useMemo, useRef } from 'react'
+import { useCallback, useId, useLayoutEffect, useMemo, useRef, type ComponentProps } from 'react'
 import { flushSync } from 'react-dom'
 import { cn } from '@/lib/class-names'
 import { NativeChatComposerMenus } from '../pickers/NativeChatComposerMenus'
@@ -28,6 +28,10 @@ import { useNativeChatThinkingCycle } from '../../session/options/controls/use-n
 function noop(): void {}
 
 export type { NativeChatComposerFieldProps } from '../../native-chat-composer-field-props'
+
+type NativeChatComposerFieldComponentProps = NativeChatComposerFieldProps & {
+  midTurnDelivery?: ComponentProps<typeof NativeChatComposerActions>['midTurnDelivery']
+}
 
 export function NativeChatComposerField({
   editSession,
@@ -90,8 +94,9 @@ export function NativeChatComposerField({
   agent,
   launchPrompt,
   workspaceFooter,
-  sideChat
-}: NativeChatComposerFieldProps): React.JSX.Element {
+  sideChat,
+  midTurnDelivery
+}: NativeChatComposerFieldComponentProps): React.JSX.Element {
   const t = useTranslate()
   // Save is disabled and so never focused: the box names why too, so Enter doing nothing is explained.
   const saveReasonId = useId()
@@ -414,6 +419,7 @@ export function NativeChatComposerField({
                 focusComposer={focusComposer}
                 onExitGoalMode={goalMode?.active ? exitGoalMode : undefined}
                 launchPrompt={launch}
+                midTurnDelivery={midTurnDelivery}
                 {...(agent ? { agent } : {})}
               />
             </div>

@@ -22,6 +22,8 @@ export type NativeChatComposerSendState = {
   sendButtonDisabled: boolean
   /** While the agent works: what Cmd/Ctrl+Enter would do instead of a plain send, when it differs. */
   alternateSend: NativeChatFollowUpBehavior | undefined
+  /** While the agent works: what a plain send does, surfaced in the Send affordance. */
+  midTurnDelivery: NativeChatFollowUpBehavior | undefined
   /** Cmd/Ctrl+Enter on an empty composer sends the head queued card now: into the running turn, or with none running (a paused queue after Stop), as its own. */
   chordSteersHead: boolean
   /** Mid-turn sends cancel the running turn first: steer hints and previews read Interrupt & send. */
@@ -117,6 +119,10 @@ export function nativeChatComposerSendState(
         ? 'steer'
         : 'queue'
       : undefined
+  const midTurnDelivery: NativeChatFollowUpBehavior | undefined =
+    input.messageDelivery && !input.editSession && input.isWorking
+      ? (followUp?.action ?? 'steer')
+      : undefined
   const translateText = t ?? translate
   return {
     // The host's reason labels Send only while it holds this draft.
@@ -142,6 +148,7 @@ export function nativeChatComposerSendState(
     hasDraft,
     sendButtonDisabled,
     alternateSend,
+    midTurnDelivery,
     // Never where the chord queues, or a second press would steer the card the first one just queued.
     chordSteersHead:
       input.messageDelivery &&

@@ -11,7 +11,7 @@ import type { AgentJournalCursor } from '../../../../../../../shared/agent-sessi
 import type { AgentJournalSubmission } from '../../../../../../../shared/agent-session/journal/agent-session-journal-types'
 import type { RuntimeClientTarget } from '../../../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import {
-  structuredAgentSessionQueueRequest,
+  structuredAgentSessionSendQueues,
   type StructuredAgentSessionQueueDelivery
 } from '../../../queue/structured-agent-session-queue-request'
 import {
@@ -122,11 +122,18 @@ export function useStructuredAgentSessionSends(args: {
       if (!text.trim() && attachments.length === 0) {
         return false
       }
+      const queues = structuredAgentSessionSendQueues(queue, request?.alternate)
       const wire = structuredAgentSessionSendWire({
-        requested: structuredAgentSessionQueueRequest(queue, request?.alternate),
+        requested: queues ? 'queue-if-active' : undefined,
         queueSupported: queue.capability === 'supported',
         targetSelection: request?.targetSelection,
-        currentAgent: activeAgent
+        currentAgent: activeAgent,
+        ...(queue.isWorking || request?.deliveryIntent
+          ? {
+              deliveryIntent:
+                request?.deliveryIntent ?? (queues ? ('follow-up' as const) : ('steer' as const))
+            }
+          : {})
       })
       const captured = sendSelection?.() ?? { options: sendOptions?.() }
       const sent = sendStructuredAgentSessionMessage({
