@@ -48,7 +48,6 @@ export function NativeChatUsageLimitActionsProvider({
   recovery: {
     readCurrent: boolean
     canSwitchAccount: boolean | undefined
-    canSwitchAntigravityAccount?: boolean | undefined
     epoch?: string | null
     messages: readonly NativeChatMessage[]
   }

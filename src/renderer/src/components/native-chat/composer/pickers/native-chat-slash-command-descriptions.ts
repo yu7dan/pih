@@ -1,7 +1,5 @@
 import { translate } from '@/i18n/i18n'
-import { CODEX_SLASH_COMMAND_DESCRIPTIONS } from './native-chat-codex-slash-command-descriptions'
-import { OMP_SLASH_COMMAND_DESCRIPTIONS } from './native-chat-omp-slash-command-descriptions'
-import { OPENCODE_SLASH_COMMAND_DESCRIPTIONS } from './native-chat-opencode-slash-command-descriptions'
+import { PI_SLASH_COMMAND_DESCRIPTIONS } from './native-chat-pi-slash-command-descriptions'
 
 /** Command name -> curated English description -> localized copy. */
 export type SlashCommandDescriptionCopy = Record<string, Record<string, () => string>>
@@ -37,34 +35,9 @@ const SHARED_SLASH_COMMAND_DESCRIPTIONS: SlashCommandDescriptionCopy = {
         'Compact conversation context'
       )
   },
-  init: {
-    'Initialize a CLAUDE.md': () =>
-      translate(
-        'components.native-chat.slashCommandDescriptions.initClaude',
-        'Initialize a CLAUDE.md'
-      )
-  },
-  review: {
-    'Review the current changes': () =>
-      translate(
-        'components.native-chat.slashCommandDescriptions.review',
-        'Review the current changes'
-      )
-  },
-  context: {
-    'Show context usage': () =>
-      translate(
-        'components.native-chat.slashCommandDescriptions.contextUsage',
-        'Show context usage'
-      )
-  },
   model: {
     'Choose the model': () =>
       translate('components.native-chat.slashCommandDescriptions.model', 'Choose the model')
-  },
-  effort: {
-    'Choose reasoning effort': () =>
-      translate('components.native-chat.slashCommandDescriptions.effort', 'Choose reasoning effort')
   },
   mcp: {
     'Manage MCP servers': () =>
@@ -74,9 +47,7 @@ const SHARED_SLASH_COMMAND_DESCRIPTIONS: SlashCommandDescriptionCopy = {
 
 const SLASH_COMMAND_DESCRIPTION_TABLES = [
   SHARED_SLASH_COMMAND_DESCRIPTIONS,
-  CODEX_SLASH_COMMAND_DESCRIPTIONS,
-  OMP_SLASH_COMMAND_DESCRIPTIONS,
-  OPENCODE_SLASH_COMMAND_DESCRIPTIONS
+  PI_SLASH_COMMAND_DESCRIPTIONS
 ]
 
 /** Localize curated descriptions by command name; agent-reported or older-host text passes through. */

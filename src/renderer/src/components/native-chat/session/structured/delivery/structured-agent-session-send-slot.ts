@@ -12,6 +12,7 @@ import {
   type StructuredAgentSessionTargetSelection
 } from '../../../../../../../shared/agent-session/requests/structured-agent-session-send-mutation'
 import type { RuntimeClientTarget } from '../../../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
+import type { StructuredAgentSessionDeliveryIntent } from '../../../../../../../shared/agent-session/requests/structured-agent-session-send-delivery'
 import type {
   StructuredAgentSessionSendOutcome,
   StructuredAgentSessionSendSettlement,
@@ -43,6 +44,8 @@ export type StructuredAgentSessionSendInput = {
   attachments?: readonly StructuredAgentSessionAttachment[]
   /** Asks the host to hold it as a card while the agent works; decided once, at the send. */
   delivery?: 'queue-if-active'
+  /** Explicit Pi steer/follow-up intent; absent while idle. */
+  deliveryIntent?: StructuredAgentSessionDeliveryIntent
   /** The composer's model and effort for the turn it starts, read once at the send. */
   selection?: Readonly<Record<string, string>>
   options?: Readonly<Record<string, string>>
@@ -68,6 +71,7 @@ export type StructuredAgentSessionSendInput = {
 export type StructuredAgentSessionSendRequest = Pick<
   StructuredAgentSessionSendInput,
   | 'callerKeepsText'
+  | 'deliveryIntent'
   | 'usageLimitContinuationOfTurnItemId'
   | 'skills'
   | 'onCreated'
@@ -124,6 +128,7 @@ export function takeStructuredAgentSessionSendSlot(
     previewUris: attachments.map((attachment) => attachment.previewUri),
     queuedAt: input.now ?? Date.now(),
     ...(input.delivery ? { delivery: input.delivery } : {}),
+    ...(input.deliveryIntent ? { deliveryIntent: input.deliveryIntent } : {}),
     ...(input.options ? { options: { ...input.options } } : {}),
     ...(input.selection !== undefined ? { selection: { ...input.selection } } : {}),
     ...(input.optionsAgent ? { optionsAgent: input.optionsAgent } : {}),

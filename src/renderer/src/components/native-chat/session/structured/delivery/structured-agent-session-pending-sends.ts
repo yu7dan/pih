@@ -3,6 +3,7 @@ import type {
   StructuredAgentSessionTargetSelection
 } from '../../../../../../../shared/agent-session/requests/structured-agent-session-send-mutation'
 import type { AgentJournalCursor } from '../../../../../../../shared/agent-session/journal/agent-session-journal-identity'
+import type { StructuredAgentSessionDeliveryIntent } from '../../../../../../../shared/agent-session/requests/structured-agent-session-send-delivery'
 // Keep unanswered sends in memory only for the sender and mounted views.
 
 export type StructuredAgentSessionPendingSend = {
@@ -12,6 +13,7 @@ export type StructuredAgentSessionPendingSend = {
   previewUris: readonly string[]
   queuedAt: number
   delivery?: 'queue-if-active'
+  deliveryIntent?: StructuredAgentSessionDeliveryIntent
   selection?: Readonly<Record<string, string>>
   options?: Readonly<Record<string, string>>
   optionsAgent?: string

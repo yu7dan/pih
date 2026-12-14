@@ -9,6 +9,8 @@ type NativeChatEffortSliderProps = {
   stops: readonly NativeChatEffortStop[]
   value: string | undefined
   onValueChange: (value: string) => void
+  /** Double-click or Alt+Arrow cycles supported levels, matching Pi's Shift+Tab thinking cycle. */
+  onCycle?: () => void
   ariaLabel: string
   /** Shown as the level when there are no stops. */
   emptyReason?: string
@@ -48,6 +50,7 @@ export function NativeChatEffortSlider({
   stops,
   value,
   onValueChange,
+  onCycle,
   ariaLabel,
   emptyReason,
   labelSizers,
@@ -204,7 +207,28 @@ export function NativeChatEffortSlider({
             setDrag(null)
           }
         }}
+        onDoubleClick={(event) => {
+          if (off || busy || !onCycle) {
+            return
+          }
+          event.preventDefault()
+          onCycle()
+        }}
         onKeyDown={(event) => {
+          if (
+            event.altKey &&
+            (event.key === 'ArrowUp' ||
+              event.key === 'ArrowDown' ||
+              event.key === 'ArrowLeft' ||
+              event.key === 'ArrowRight') &&
+            onCycle &&
+            !off &&
+            !busy
+          ) {
+            event.preventDefault()
+            onCycle()
+            return
+          }
           if (off) {
             return
           }

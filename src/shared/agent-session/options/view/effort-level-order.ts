@@ -1,3 +1,4 @@
+// Pi exposes seven thinking levels weak-to-strong; legacy `none` folds into `off`.
 const EFFORT_RANK: ReadonlyMap<string, number> = new Map([
   ['none', 0],
   ['off', 0],
@@ -6,12 +7,19 @@ const EFFORT_RANK: ReadonlyMap<string, number> = new Map([
   ['medium', 3],
   ['high', 4],
   ['xhigh', 5],
-  ['max', 6],
-  ['ultra', 7]
+  ['max', 6]
 ])
 
-/** Every effort level Orca knows by name, weakest first. */
-export const KNOWN_EFFORT_LEVELS: readonly string[] = [...EFFORT_RANK.keys()]
+/** Every thinking level Orca knows by name, weakest first. */
+export const KNOWN_EFFORT_LEVELS: readonly string[] = [
+  'off',
+  'minimal',
+  'low',
+  'medium',
+  'high',
+  'xhigh',
+  'max'
+]
 
 const effortRank = (value: string): number | undefined => EFFORT_RANK.get(value.toLowerCase())
 
@@ -29,4 +37,17 @@ export function orderEffortLevels<T extends { value: string }>(choices: readonly
     ...levels.map((choice) => (effortRank(choice.value) === undefined ? choice : ranked[next++]!)),
     ...choices.filter((choice) => isDefaultEffort(choice.value))
   ]
+}
+
+/** Next thinking level after `current`, wrapping; undefined when there are no levels. */
+export function nextEffortLevel(
+  choices: readonly { value: string }[],
+  current: string | undefined
+): string | undefined {
+  const levels = orderEffortLevels(choices)
+  if (levels.length === 0) {
+    return undefined
+  }
+  const index = levels.findIndex((choice) => choice.value === current)
+  return levels[(index + 1) % levels.length]!.value
 }

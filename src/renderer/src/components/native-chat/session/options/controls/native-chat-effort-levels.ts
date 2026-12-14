@@ -2,24 +2,24 @@ import type { SessionOptionSelectChoice } from '../../../../../../../shared/nati
 import { TEXT_ACTION_DEFAULT_MODEL } from '../../../../../../../shared/agent-launch/picker/agent-launch-picker-text-action'
 import { orderEffortLevels } from '../../../../../../../shared/agent-session/options/view/effort-level-order'
 
-/** A workflow mode stored as an effort value; it is a toggle beside the levels, not a stop. */
+/** Legacy workflow-mode value kept out of Pi's stops; exported for older pickers. */
 export const ULTRACODE_EFFORT = 'ultracode'
 
-/** Effort set by a recipe's own Arguments: a state to show, never a level to pick. */
+/** Thinking set by a recipe's own Arguments: a state to show, never a level to pick. */
 export const ARGUMENTS_EFFORT = 'arguments'
 
 /** The agent's own default level: no effort chosen means this stop. */
 export const isDefaultEffortLevel = (choice: SessionOptionSelectChoice): boolean =>
   choice.value === TEXT_ACTION_DEFAULT_MODEL || choice.value.toLowerCase() === 'default'
 
-/** The slider's stops weakest first, with the agent's own default leading, and the Ultracode mode apart. */
+/** Pi's thinking stops weakest first (off → max), with an explicit default sentinel first when present. */
 export function effortSliderLevels(choices: readonly SessionOptionSelectChoice[]): {
   stops: SessionOptionSelectChoice[]
-  ultracode: SessionOptionSelectChoice | undefined
+  ultracode?: SessionOptionSelectChoice
 } {
   const ordered = orderEffortLevels(
     choices.filter(
-      (choice) => choice.value !== ULTRACODE_EFFORT && choice.value !== ARGUMENTS_EFFORT
+      (choice) => choice.value !== ARGUMENTS_EFFORT && choice.value !== ULTRACODE_EFFORT
     )
   )
   return {
@@ -27,19 +27,29 @@ export function effortSliderLevels(choices: readonly SessionOptionSelectChoice[]
       ...ordered.filter(isDefaultEffortLevel),
       ...ordered.filter((choice) => !isDefaultEffortLevel(choice))
     ],
-    ultracode: choices.find((choice) => choice.value === ULTRACODE_EFFORT)
+    ultracode: undefined
   }
 }
 
-/** The level Ultracode returns to when turned off: the last one picked, else the one it runs at. */
+/** Legacy helper for non-Pi pickers: the last thinking level before Ultracode. */
 export function effortLevelUnderUltracode(
   stops: readonly SessionOptionSelectChoice[],
   remembered: string | undefined
 ): string | undefined {
   const has = (value: string | undefined): value is string =>
     value !== undefined && stops.some((stop) => stop.value === value)
-  if (has(remembered)) {
-    return remembered
+  return has(remembered) ? remembered : (stops[0]?.value ?? undefined)
+}
+
+/** The next thinking level, wrapping; the default sentinel is not a selected level. */
+export function nextEffortSliderLevel(
+  stops: readonly SessionOptionSelectChoice[],
+  current: string | undefined
+): string | undefined {
+  const levels = stops.filter((stop) => !isDefaultEffortLevel(stop))
+  if (levels.length === 0) {
+    return undefined
   }
-  return has('xhigh') ? 'xhigh' : stops[0]?.value
+  const index = levels.findIndex((stop) => stop.value === current)
+  return levels[(index + 1) % levels.length]!.value
 }

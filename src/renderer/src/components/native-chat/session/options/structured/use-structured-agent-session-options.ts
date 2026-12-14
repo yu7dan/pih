@@ -21,6 +21,7 @@ import { structuredAgentSessionShownSnapshot } from '../../../../../../../shared
 import { useHostModelCatalogUpgrade } from '../catalog/use-host-model-catalog-upgrade'
 import { useNativeChatCliUpdate } from '../../../host-access/native-chat-cli-update'
 import { useStructuredAgentSessionOptionState } from './use-structured-agent-session-option-state'
+import { withPiAutoCompactionOption } from '../controls/native-chat-auto-compaction-option'
 import { agentSessionWriteFailureText } from '../../../messages/notices/agent-session-write-notice-text'
 import {
   flushStructuredSessionSelectionOptions,
@@ -85,7 +86,7 @@ export function useStructuredAgentSessionOptions(args: StructuredAgentSessionOpt
     lockSnapshotRef.current = lockSnapshot
   })
   const renderedView = optionView(optionState, launchSeedOptions, launch?.explicitOptions)
-  const optionSnapshot = structuredAgentSessionOptionAvailability({
+  const baseOptionSnapshot = structuredAgentSessionOptionAvailability({
     controller,
     view: renderedView,
     snapshot: lockSnapshot(structuredAgentSessionShownSnapshot(renderedView)),
@@ -93,6 +94,10 @@ export function useStructuredAgentSessionOptions(args: StructuredAgentSessionOpt
     providerStarting,
     isCurrentContext
   })
+  const optionSnapshot = withPiAutoCompactionOption(
+    baseOptionSnapshot,
+    support?.fence === fence ? support.autoCompactionEnabled : undefined
+  )
   const modelOption = optionSnapshot.find((row) => row.id === 'model')
   const hostCatalog = useHostModelCatalogUpgrade({
     agent,

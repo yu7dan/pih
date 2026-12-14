@@ -16,7 +16,7 @@ export const openingRetry = defineFixture({
       <NativeChatComposerNotices
         notices={structuredSessionNotices({
           launch: { lifecycle: 'visibility-unknown', failure: null, retry: () => {} },
-          agentLabel: 'Codex',
+          agentLabel: 'Pi',
           sessionError: structuredAgentSessionReadFailureNotice(refusal).text,
           readRefusal: refusal,
           composerError: null
@@ -26,7 +26,7 @@ export const openingRetry = defineFixture({
   )
 })
 
-export const claudeSignIn = defineFixture({
+export const piSignIn = defineFixture({
   width: 720,
   render: () => (
     <div className="native-chat-appearance p-4">
@@ -41,7 +41,7 @@ export const claudeSignIn = defineFixture({
             },
             retry: () => {}
           },
-          agentLabel: 'Claude',
+          agentLabel: 'Pi',
           sessionError: null,
           composerError: null,
           setup: { signIn: { signingIn: false, signIn: () => {} }, install: null }
@@ -78,11 +78,10 @@ function cliInstall(agentLabel: string, phase: 'install' | 'recheck' = 'install'
   })
 }
 
-export const codexInstall = cliInstall('Codex')
-export const antigravityInstall = cliInstall('Antigravity')
-export const antigravityInstallRecheck = cliInstall('Antigravity', 'recheck')
+export const piInstall = cliInstall('Pi')
+export const piInstallRecheck = cliInstall('Pi', 'recheck')
 
-export const antigravitySignIn = defineFixture({
+export const piSignInAgain = defineFixture({
   width: 720,
   render: () => (
     <div className="native-chat-appearance p-4">
@@ -97,7 +96,7 @@ export const antigravitySignIn = defineFixture({
             },
             retry: () => {}
           },
-          agentLabel: 'Antigravity',
+          agentLabel: 'Pi',
           sessionError: null,
           composerError: null
         })}
@@ -121,7 +120,7 @@ export const conversationInOtherFolder = defineFixture({
             },
             retry: () => {}
           },
-          agentLabel: 'Claude',
+          agentLabel: 'Pi',
           sessionError: null,
           composerError: null
         })}
@@ -131,14 +130,13 @@ export const conversationInOtherFolder = defineFixture({
 })
 
 const TOO_OLD = {
-  codex: { label: 'Codex', installedVersion: '0.130.0', minimumVersion: '0.136.0' },
-  antigravity: { label: 'Antigravity', installedVersion: '1.5.2', minimumVersion: '1.5.5' }
+  pi: { label: 'Pi', installedVersion: '1.4.0', minimumVersion: '1.7.0' }
 } as const
 
 function cliTooOld(
   phase: 'idle' | 'running' | 'failed',
   hostName = 'this computer',
-  agent: keyof typeof TOO_OLD = 'codex'
+  agent: keyof typeof TOO_OLD = 'pi'
 ) {
   const { label, installedVersion, minimumVersion } = TOO_OLD[agent]
   return defineFixture({
@@ -182,8 +180,7 @@ function cliTooOld(
   })
 }
 
-export const codexTooOldUpdate = cliTooOld('idle')
-export const codexTooOldUpdating = cliTooOld('running')
-export const codexTooOldUpdateFailed = cliTooOld('failed')
-export const codexTooOldOnServer = cliTooOld('idle', 'Build server')
-export const antigravityTooOldUpdate = cliTooOld('idle', 'this computer', 'antigravity')
+export const piTooOldUpdate = cliTooOld('idle')
+export const piTooOldUpdating = cliTooOld('running')
+export const piTooOldUpdateFailed = cliTooOld('failed')
+export const piTooOldOnServer = cliTooOld('idle', 'Build server')

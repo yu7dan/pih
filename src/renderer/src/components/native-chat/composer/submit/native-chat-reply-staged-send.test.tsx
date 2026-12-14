@@ -87,11 +87,10 @@ const scope = 'agent-session:reply'
 const excerpt = 'Updated the three cards.\nThe Continue button is blue now.'
 const words = 'Check /local/spec.md here'
 const ORIGINAL = 'm-original'
-const prepared = withNativeChatReplyContext(
-  words,
-  { author: 'agent', excerpt },
-  'Codex'
-).replaceAll('/local/', '/host/uploads/')
+const prepared = withNativeChatReplyContext(words, { author: 'agent', excerpt }, 'Pi').replaceAll(
+  '/local/',
+  '/host/uploads/'
+)
 
 function fixture() {
   const transport: NativeChatStructuredComposerTransport = {
@@ -294,7 +293,7 @@ describe('a staged reply while its upload is pending', () => {
     await send(plain)
     mocks.uploads[0]!.finish()
     await flush()
-    const admittedPlain = withNativeChatReplyContext(plain, { author: 'agent', excerpt }, 'Codex')
+    const admittedPlain = withNativeChatReplyContext(plain, { author: 'agent', excerpt }, 'Pi')
     expect(dispatchedBodies()).toEqual([admittedPlain])
     expect(nativeChatReplyTargetFromSentText(admittedPlain).target).toMatchObject({ messageId: '' })
     expect(storedIdentity()).toEqual([])
@@ -330,7 +329,7 @@ describe('a staged reply while its upload is pending', () => {
     await flush()
     // The same words as the new Reply, but that one is live: the returned quote stays in the words.
     expect(readNativeChatComposerDraft(scope).text).toBe(
-      withNativeChatReplyContext(words, { author: 'agent', excerpt }, 'Codex')
+      withNativeChatReplyContext(words, { author: 'agent', excerpt }, 'Pi')
     )
     expect(readNativeChatReplyTarget(scope)).toMatchObject({
       id: 'reply-new',
@@ -355,7 +354,7 @@ describe('a staged reply while its upload is pending', () => {
     await flush()
     // The user dismissed their reply after this send took its own: neither comes back as a strip.
     expect(readNativeChatComposerDraft(scope).text).toBe(
-      withNativeChatReplyContext(words, { author: 'agent', excerpt }, 'Codex')
+      withNativeChatReplyContext(words, { author: 'agent', excerpt }, 'Pi')
     )
     expect(readNativeChatReplyTarget(scope)).toBeNull()
     expect(storedIdentity()).toEqual([])

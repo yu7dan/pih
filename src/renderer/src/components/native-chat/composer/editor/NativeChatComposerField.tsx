@@ -1,12 +1,13 @@
 import { NativeChatPromptEditor } from './NativeChatPromptEditor'
 import { notifyNativeChatComposerState } from '../focus/native-chat-composer-mount'
 import type { NativeChatComposerInput } from './native-chat-composer-input'
-import { useCallback, useId, useLayoutEffect, useMemo, useRef } from 'react'
+import { useCallback, useId, useLayoutEffect, useMemo, useRef, type ComponentProps } from 'react'
 import { flushSync } from 'react-dom'
 import { cn } from '@/lib/class-names'
 import { NativeChatComposerMenus } from '../pickers/NativeChatComposerMenus'
 import { NativeChatComposerActions } from '../controls/NativeChatComposerActions'
 import { NativeChatComposerNotices } from '../controls/NativeChatComposerNotices'
+import { NativeChatShellPillForDraft } from '../controls/NativeChatShellSurfaces'
 import { NativeChatReplyStrip } from '../reply/NativeChatReplyStrip'
 import { NativeChatImageAttachmentPreview } from '../../attachments/chips/NativeChatImageAttachmentPreview'
 
@@ -23,10 +24,18 @@ import {
 } from './native-chat-prompt-suggestion-accept'
 import { NativeChatPromptSuggestionBadge } from './NativeChatPromptSuggestionBadge'
 import { useNativeChatDockJoinedCard } from '../../pane/dock/native-chat-dock-joined-card'
+import {
+  isNativeChatThinkingCycleShortcut,
+  useNativeChatThinkingCycle as useThinkingCycle
+} from '../../session/options/controls/use-native-chat-thinking-cycle'
 
 function noop(): void {}
 
 export type { NativeChatComposerFieldProps } from '../../native-chat-composer-field-props'
+
+type NativeChatComposerFieldComponentProps = NativeChatComposerFieldProps & {
+  midTurnDelivery?: ComponentProps<typeof NativeChatComposerActions>['midTurnDelivery']
+}
 
 export function NativeChatComposerField({
   editSession,
@@ -89,8 +98,9 @@ export function NativeChatComposerField({
   agent,
   launchPrompt,
   workspaceFooter,
-  sideChat
-}: NativeChatComposerFieldProps): React.JSX.Element {
+  sideChat,
+  midTurnDelivery
+}: NativeChatComposerFieldComponentProps): React.JSX.Element {
   const t = useTranslate()
   // Save is disabled and so never focused: the box names why too, so Enter doing nothing is explained.
   const saveReasonId = useId()
@@ -140,7 +150,13 @@ export function NativeChatComposerField({
     !goalMode?.active &&
     placeholderHint == null &&
     suggestion == null
+  const cycleThinking = useThinkingCycle(sessionOptionsSurface, sessionOptionsSnapshot)
   const editorKeyDownCapture = useLatestHandler((event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (cycleThinking && isNativeChatThinkingCycleShortcut(event, autocomplete.mode !== 'none')) {
+      event.preventDefault()
+      cycleThinking()
+      return
+    }
     if (
       !imeEnterGesture.ownsKeyDown(event) &&
       !acceptNativeChatPromptSuggestion(
@@ -279,6 +295,7 @@ export function NativeChatComposerField({
             )}
           >
             <NativeChatReplyStrip scopeKey={draftScopeKey} agent={agent} onDone={focusComposer} />
+            <NativeChatShellPillForDraft draft={draft} />
             {imageAttachments.length > 0 ? (
               <div className="mb-2 flex flex-wrap gap-2 px-1 pt-1.5">
                 {imageAttachments.map((attachment, index) => (
@@ -401,6 +418,7 @@ export function NativeChatComposerField({
                 focusComposer={focusComposer}
                 onExitGoalMode={goalMode?.active ? exitGoalMode : undefined}
                 launchPrompt={launch}
+                midTurnDelivery={midTurnDelivery}
                 {...(agent ? { agent } : {})}
               />
             </div>

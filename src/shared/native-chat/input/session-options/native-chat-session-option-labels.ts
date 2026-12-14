@@ -8,7 +8,7 @@ import {
 // English pieces for the session option pickers; desktop translates each one, mobile shows them as is.
 export const NATIVE_CHAT_SESSION_OPTION_COPY = {
   model: 'Model',
-  effort: 'Effort',
+  effort: 'Thinking',
   fastMode: 'Fast mode',
   speed: 'Speed',
   thinking: 'Thinking',
@@ -21,13 +21,11 @@ export const NATIVE_CHAT_SESSION_OPTION_COPY = {
   high: 'High',
   xhigh: 'Extra high',
   max: 'Max',
-  ultra: 'Ultra',
-  ultracode: 'Ultracode',
   minimalShort: 'Min',
   mediumShort: 'Med',
   xhighShort: 'XHigh',
   fast: 'Fast',
-  noEffortLevels: 'No effort levels',
+  noEffortLevels: 'No thinking levels',
   notSet: 'Not set',
   toggleOption: 'Toggle {{value0}}',
   chooseInAgentPicker: 'Choose in agent picker…',
@@ -58,9 +56,7 @@ const LEVEL_IDS = {
   medium: 'medium',
   high: 'high',
   xhigh: 'xhigh',
-  max: 'max',
-  ultra: 'ultra',
-  ultracode: 'ultracode'
+  max: 'max'
 } as const satisfies Record<string, NativeChatSessionOptionCopyId>
 
 const SHORT_LEVEL_IDS = {
@@ -100,7 +96,7 @@ export function nativeChatSessionOptionLabel(
     case 'model':
       return say('model')
     case 'effort':
-      return say('effort')
+      return say('thinking')
     case 'fastMode':
       return say('fastMode')
     case 'serviceTier':

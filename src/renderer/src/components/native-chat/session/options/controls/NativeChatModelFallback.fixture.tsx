@@ -6,11 +6,11 @@ import { projectStructuredItemToNativeChat } from '../../../../../../../shared/a
 
 const head = JSON.stringify({
   type: 'fallback',
-  from: { model: 'claude-opus-5-5' },
-  to: { model: 'claude-opus-4-8' }
+  from: { model: 'openai/gpt-5.5' },
+  to: { model: 'openai/gpt-5.4' }
 })
 const raw = {
-  text: 'Claude sent content Orca cannot display yet',
+  text: 'Pi sent content Orca cannot display yet',
   providerFrame: {
     provider: 'pi',
     kind: 'message:assistant:content:fallback',
@@ -46,10 +46,10 @@ function ModelPicker({ fallbackModel }: { fallbackModel?: string }) {
           ...(fallbackModel ? { fallbackModel } : {}),
           kind: {
             type: 'select',
-            currentValue: 'claude-opus-5-5',
+            currentValue: 'openai/gpt-5.5',
             choices: [
-              { value: 'claude-opus-5-5', label: 'Opus 5.5' },
-              { value: 'claude-opus-4-8', label: 'Opus 4.8' }
+              { value: 'openai/gpt-5.5', label: 'GPT-5.5' },
+              { value: 'openai/gpt-5.4', label: 'GPT-5.4' }
             ]
           }
         }
@@ -62,7 +62,7 @@ function FallbackNotice() {
   return message ? (
     <MessageRow
       message={message}
-      agentName="Claude"
+      agentName="Pi"
       expandSignal={false}
       onScrollMessageToTop={() => {}}
     />
@@ -84,7 +84,7 @@ export const composer = defineFixture({
   width: 360,
   render: () => (
     <div className="native-chat-appearance p-4">
-      <ModelPicker fallbackModel="claude-opus-4-8" />
+      <ModelPicker fallbackModel="openai/gpt-5.4" />
     </div>
   )
 })
@@ -107,7 +107,7 @@ export const after = defineFixture({
   render: () => (
     <div className="native-chat-appearance space-y-4 p-4">
       <FallbackNotice />
-      <ModelPicker fallbackModel="claude-opus-4-8" />
+      <ModelPicker fallbackModel="openai/gpt-5.4" />
     </div>
   )
 })

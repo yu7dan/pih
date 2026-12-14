@@ -58,4 +58,34 @@ describe('structuredAgentSessionSendDelivery', () => {
       targetSelection: { agent: 'antigravity' }
     })
   })
+
+  it('carries explicit steer/follow-up intent, never steering a cross-agent pick', () => {
+    expect(
+      structuredAgentSessionSendWire({
+        requested: undefined,
+        queueSupported: true,
+        targetSelection: undefined,
+        currentAgent: 'pi',
+        deliveryIntent: 'steer'
+      })
+    ).toEqual({ deliveryIntent: 'steer' })
+    expect(
+      structuredAgentSessionSendWire({
+        requested: 'queue-if-active',
+        queueSupported: true,
+        targetSelection: undefined,
+        currentAgent: 'pi',
+        deliveryIntent: 'follow-up'
+      })
+    ).toEqual({ delivery: 'queue-if-active', deliveryIntent: 'follow-up' })
+    expect(
+      structuredAgentSessionSendWire({
+        requested: undefined,
+        queueSupported: true,
+        targetSelection: { agent: 'pi' },
+        currentAgent: 'codex',
+        deliveryIntent: 'steer'
+      })
+    ).toMatchObject({ deliveryIntent: 'follow-up', targetSelection: { agent: 'pi' } })
+  })
 })

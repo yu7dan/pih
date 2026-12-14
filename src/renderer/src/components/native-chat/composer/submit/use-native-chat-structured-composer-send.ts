@@ -13,11 +13,6 @@ import {
   captureNativeChatStagedInput
 } from '../../drafts/native-chat-draft-attachment-staging'
 import { mayHoldAgentReferences } from '../../../../../../shared/orchestration/mailbox/orchestration-agent-reference'
-import { getAgentLabel } from '@/lib/agent-catalog/agent-catalog'
-import { formatAgentTypeLabel } from '../../../../../../shared/agent-status/presentation/agent-type-label'
-import { isTuiAgent } from '../../../../../../shared/agent-launch/catalog/tui-agent-config'
-import { MAX_SKILL_REFS } from '../../../../../../shared/rpc-contract/structured-agent-session/structured-agent-session-message-params'
-import { SkillRefLimitError } from '../../../../../../shared/agent-session/requests/structured-agent-session-send-mutation'
 import {
   promptHasInteractionModeSkill,
   promptSkillRefs
@@ -35,9 +30,11 @@ import type { NativeChatComposerSendIntent } from './native-chat-composer-send-i
 import type { NativeChatStructuredComposerTransport } from './native-chat-structured-composer-transport'
 import type { NativeChatComposerImageAttachment } from '../../attachments/chips/native-chat-image-attachment'
 import { nativeChatAttachImagesAgainReason } from '../../attachments/chips/native-chat-image-reattach'
-import { nativeChatNoticeFromError } from '../controls/native-chat-composer-notice'
-import { agentSessionWriteNoticeText } from '../../messages/notices/agent-session-write-notice-text'
+import { formatAgentTypeLabel } from '../../../../../../shared/agent-status/presentation/agent-type-label'
 import { translate } from '@/i18n/i18n'
+import { useNativeChatShellControl } from '../controls/native-chat-shell-context'
+import { sendNativeChatStructuredShell } from './native-chat-shell-send'
+import { nativeChatStructuredSendErrorNotice } from './native-chat-structured-send-error'
 import {
   captureNativeChatComposerSubmission,
   subscribeToNativeChatComposerDraftAppend
@@ -84,6 +81,7 @@ export function useNativeChatStructuredComposerSend({
   setDraft,
   setCaret
 }: UseNativeChatStructuredComposerSendArgs): NativeChatStructuredComposerSend {
+  const shell = useNativeChatShellControl()
   return useCallback<NativeChatStructuredComposerSend>(
     async (text, attachments = imageAttachments, intent): Promise<boolean> => {
       // Picked commands must also wait for pending attachments to acquire paths.
@@ -98,6 +96,19 @@ export function useNativeChatStructuredComposerSend({
       text = projectNativeChatPastedText(text, submitted.pastedTextFiles)
       const pickedModeSkill = promptHasInteractionModeSkill(agent, text, submitted.document)
       const classification = classifySend(text)
+      if (classification === 'shell') {
+        return (
+          (await sendNativeChatStructuredShell({
+            draft: text,
+            attachments,
+            shell,
+            transport: structuredTransport,
+            setDraft,
+            setCaret,
+            clearSkillOrigin
+          })) === true
+        )
+      }
       const hostCommand =
         !pickedModeSkill &&
         isStructuredAgentSessionHostCommand(
@@ -280,19 +291,7 @@ export function useNativeChatStructuredComposerSend({
           if (hostCommand && !isCurrent()) {
             return false
           }
-          const notice = nativeChatNoticeFromError(
-            error,
-            error instanceof SkillRefLimitError
-              ? translate(
-                  'components.native-chat.composer.tooManySkills',
-                  'Your message was not sent to {{agent}}. Keep at most {{limit}} selected skill files and try again.',
-                  {
-                    agent: isTuiAgent(agent) ? getAgentLabel(agent) : formatAgentTypeLabel(agent),
-                    limit: MAX_SKILL_REFS
-                  }
-                )
-              : agentSessionWriteNoticeText([hostCommand ? 'notDoneCommand' : 'notDoneSend'])
-          )
+          const notice = nativeChatStructuredSendErrorNotice(error, agent, hostCommand)
           structuredTransport.onError(notice.text, { errorText: notice.errorText })
           return false
         })
@@ -312,6 +311,7 @@ export function useNativeChatStructuredComposerSend({
       isComposing,
       setCaret,
       setDraft,
+      shell,
       structuredTransport
     ]
   )

@@ -47,6 +47,8 @@ export type NativeChatComposerActionsProps = {
   hasDraft?: boolean
   /** While the agent works: what Cmd/Ctrl+Enter would do instead of a plain send, when it differs. */
   alternateSend?: NativeChatFollowUpBehavior
+  /** While the agent works: what a plain send does, surfaced in the Send affordance. */
+  midTurnDelivery?: NativeChatFollowUpBehavior
   /** This client's Stop request is in flight: the Stop control is disabled and says so. */
   isStopping?: boolean
   isDictating: boolean
@@ -90,6 +92,7 @@ export const NativeChatComposerActions = memo(function NativeChatComposerActions
   isWorking,
   hasDraft = false,
   alternateSend,
+  midTurnDelivery,
   isStopping = false,
   isDictating,
   isDictationHoldMode,
@@ -154,7 +157,14 @@ export const NativeChatComposerActions = memo(function NativeChatComposerActions
         : t('components.native-chat.composer.alternateQueueHint', '{{shortcut}} to queue', {
             shortcut: getScreenSubmitShortcutLabel()
           })
-      : null)
+      : !stops && midTurnDelivery === 'steer'
+        ? t(
+            'components.native-chat.composer.sendsAsSteerHint',
+            'Sends into the running turn as a steer'
+          )
+        : !stops && midTurnDelivery === 'queue'
+          ? t('components.native-chat.composer.sendsAsQueueHint', 'Queues as a follow-up card')
+          : null)
   const interruptsPreview =
     steerInterrupts && isWorking && (steerPreview === 'steer' || steerPreview === 'steer-queued')
   const steerPreviewLabel =
@@ -187,6 +197,7 @@ export const NativeChatComposerActions = memo(function NativeChatComposerActions
   ) : (
     <NativeChatComposerPrimaryButton
       data-native-chat-critical-action={stops ? 'stop' : undefined}
+      data-mid-turn-delivery={stops ? undefined : midTurnDelivery}
       focusComposer={focusComposer}
       aria-label={
         stops

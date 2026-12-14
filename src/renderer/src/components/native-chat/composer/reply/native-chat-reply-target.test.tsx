@@ -240,9 +240,7 @@ describe('reply strip', () => {
   it('lets an open picker take Esc first, then Esc cancels the reply and says so', async () => {
     setNativeChatReplyTarget('scope', reply('r', 'm-7'))
     const view = render(<Chat messages={['m-7']} pickerOpen />)
-    await vi.waitFor(() =>
-      expect(screen.getByRole('status').textContent).toBe('Replying to Claude')
-    )
+    await vi.waitFor(() => expect(screen.getByRole('status').textContent).toBe('Replying to Pi'))
     fireEvent.keyDown(screen.getByTestId('input'), { key: 'Escape' })
     expect(dismissPicker).toHaveBeenCalledTimes(1)
     expect(readNativeChatReplyTarget('scope')?.id).toBe('r')

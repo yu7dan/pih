@@ -10,7 +10,7 @@ const base = { transport: 'agent-session', settable: true, valueSource: 'applied
 const effort = (choices: string[]): SessionOptionDescriptor => ({
   ...base,
   id: 'effort',
-  label: 'Effort',
+  label: 'Thinking',
   category: 'thought_level',
   kind: {
     type: 'select',
@@ -18,116 +18,50 @@ const effort = (choices: string[]): SessionOptionDescriptor => ({
     choices: choices.map((value) => ({ value, label: value }))
   }
 })
-const FAST: SessionOptionDescriptor = {
-  ...base,
-  id: 'fastMode',
-  label: 'Fast mode',
-  kind: { type: 'boolean', currentValue: false }
-}
-const TIERS: SessionOptionDescriptor = {
-  ...base,
-  id: 'serviceTier',
-  label: 'Speed',
-  kind: {
-    type: 'select',
-    currentValue: 'default',
-    choices: [
-      { value: 'default', label: 'Standard' },
-      { value: 'priority', label: 'Fast' },
-      { value: 'flex', label: 'Flex' }
-    ]
-  }
-}
 
-// Each footer shape an agent can produce: levels with Ultracode and Fast, a speed list, and nothing.
-const SHAPES: SessionOptionDescriptor[][] = [
-  [effort(['low', 'medium', 'high', 'xhigh', 'max', 'ultracode']), FAST],
-  [effort(['low', 'medium', 'high']), TIERS],
-  []
-]
-
-// What each footer must show in its chip slot, in order, after the track.
-const CHIPS = ['Ultracode|fastMode', 'serviceTier', '']
-
-it('puts effort, Ultracode and speed on one row whose track and label column match for every agent', () => {
-  for (const layout of ['inline', 'menu'] as const) {
-    SHAPES.forEach((options, shape) => {
-      const { container } = render(
-        <NativeChatSessionOptionRows
-          options={options}
-          shownReason={null}
-          pendingIds={new Set()}
-          divided={false}
-          layout={layout}
-          onSet={() => {}}
-          onAction={() => {}}
-        />
-      )
-      const slider = screen.queryByRole('slider')
-      // The in-chat picker draws nothing for a model without options.
-      expect(slider === null).toBe(layout === 'menu' && options.length === 0)
-      if (slider) {
-        const placeholder = [...container.querySelectorAll('.invisible')].find(
-          (node) => node.textContent === 'Fast'
-        )!
-        const chips = placeholder.parentElement!.parentElement!
-        const row = chips.parentElement!
-        // The track is the slot's only neighbour, so its length depends on nothing the agent offers.
-        expect(row.children).toHaveLength(2)
-        expect(chips.previousElementSibling!.contains(slider)).toBe(true)
-        expect(chips.firstElementChild!.textContent).toBe('FastUltracode')
-        const shown = [...chips.lastElementChild!.children].map(
-          (chip) =>
-            chip.querySelector('[data-option-id]')?.getAttribute('data-option-id') ??
-            chip.textContent
-        )
-        expect(shown.join('|')).toBe(CHIPS[shape])
-        // Nothing sits on a row of its own: every option is inside this one.
-        for (const node of container.querySelectorAll('[data-option-id]')) {
-          expect(row.contains(node)).toBe(true)
-        }
-        const label = slider.previousElementSibling!
-        expect(
-          [...label.querySelectorAll(':scope > .invisible')]
-            .map((node) => node.textContent)
-            .join('|')
-        ).toBe('Default|None|Off|Min|Low|Med|High|XHigh|Max|Ultra|—')
-      }
-      cleanup()
-    })
-  }
+it('renders Pi thinking off→max on one row with a cycle control and no legacy placeholders', () => {
+  render(
+    <NativeChatSessionOptionRows
+      options={[effort(['max', 'off', 'minimal', 'low', 'medium', 'high', 'xhigh'])]}
+      shownReason={null}
+      pendingIds={new Set()}
+      divided={false}
+      layout="menu"
+      onSet={() => {}}
+      onAction={() => {}}
+    />
+  )
+  const slider = screen.getByRole('slider', { name: 'Thinking' })
+  expect(slider.querySelectorAll('[data-effort-stop]')).toHaveLength(7)
+  expect(screen.getByRole('button', { name: 'Cycle thinking level' })).toBeTruthy()
+  expect(screen.queryByText('Ultracode')).toBeNull()
+  expect(screen.queryByText('Fast')).toBeNull()
+  const label = slider.previousElementSibling!
+  expect(
+    [...label.querySelectorAll(':scope > .invisible')].map((node) => node.textContent)
+  ).toEqual(['Default', 'Off', 'Min', 'Low', 'Med', 'High', 'XHigh', 'Max', '—'])
 })
 
-it("shows no chosen effort on a launch draft's Default stop, and an unreported live one as the agent default", () => {
-  const levels = (choices: string[]): SessionOptionDescriptor => {
-    const descriptor = effort(choices)
-    return descriptor.kind.type === 'select'
-      ? {
-          ...descriptor,
-          valueSource: 'unknown',
-          kind: { ...descriptor.kind, currentValue: undefined }
-        }
-      : descriptor
+it('shows the agent default for an unreported live thinking level', () => {
+  const descriptor: SessionOptionDescriptor = {
+    ...effort(['off', 'low', 'high']),
+    valueSource: 'unknown',
+    kind: {
+      type: 'select',
+      currentValue: undefined,
+      choices: ['off', 'low', 'high'].map((value) => ({ value, label: value }))
+    }
   }
-  for (const [options, expected] of [
-    [[levels(['__text_action_default__', 'low', 'high'])], '__text_action_default__'],
-    [[levels(['low', 'high'])], undefined],
-    // A live session's own `default` is a real level: an unreported effort is not assumed to be it.
-    [[levels(['default', 'low', 'high'])], undefined]
-  ] as const) {
-    render(
-      <NativeChatSessionOptionRows
-        options={options}
-        shownReason={null}
-        pendingIds={new Set()}
-        divided={false}
-        layout="inline"
-        onSet={() => {}}
-        onAction={() => {}}
-      />
-    )
-    const slider = screen.getByRole('slider')
-    expect(slider.getAttribute('aria-valuetext')).toBe(expected ?? 'Default')
-    cleanup()
-  }
+  render(
+    <NativeChatSessionOptionRows
+      options={[descriptor]}
+      shownReason={null}
+      pendingIds={new Set()}
+      divided={false}
+      layout="inline"
+      onSet={() => {}}
+      onAction={() => {}}
+    />
+  )
+  expect(screen.getByRole('slider').getAttribute('aria-valuetext')).toBe('Default')
 })

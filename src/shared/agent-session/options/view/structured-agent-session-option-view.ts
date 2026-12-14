@@ -11,8 +11,7 @@ import type { SessionOptionDescriptor } from '../../../native-chat/input/native-
 import {
   cloneStructuredAgentSessionOptionRecord,
   createStructuredAgentSessionOptionRecord,
-  structuredAgentSessionModelId,
-  structuredAgentSessionOwnValue
+  structuredAgentSessionModelId
 } from '../reconciliation/structured-agent-session-option-state'
 import { AGENT_CHAT_PERMISSION_MODE_OPTION_ID } from '../../../agent-launch/permissions/agent-chat-permission-mode-option-id'
 
@@ -83,15 +82,7 @@ export function structuredAgentSessionShownSnapshot(
   const described = structuredAgentSessionDescribedModel(view, model)
   const effort = described?.options.find((option) => option.id === 'effort')?.kind
   const declaration = described?.declaredDefaultEffort
-  const fallback =
-    declaration !== undefined
-      ? declaration
-      : view.record.agent === 'codex' &&
-          view.verifiedModelIds?.includes(model) &&
-          effort?.type === 'select' &&
-          effort.defaultIsCliDefault
-        ? effort.defaultValue
-        : undefined
+  const fallback = declaration !== undefined ? declaration : undefined
   const currentValue =
     fallback &&
     effort?.type === 'select' &&
@@ -135,39 +126,11 @@ function modelOptionView(
   return commitStructuredAgentSessionOptionValues(view, held)
 }
 
-/** Claude keeps the legacy baseline for older hosts; current hosts never send a shown default or a report. */
+/** Pi keeps its selections in the record and sends only accepted input; no legacy baseline is synthesized. */
 export function structuredAgentSessionSendSelection(
-  view: StructuredAgentSessionOptionState
+  _view: StructuredAgentSessionOptionState
 ): Record<string, string> | undefined {
-  if (view.record.agent !== 'claude') {
-    return undefined
-  }
-  const snapshot =
-    view.catalog?.defaultModelIsCliDefault === true && !view.defaultsUnsent
-      ? structuredAgentSessionOptionSnapshot(view)
-      : []
-  const shown = (id: string): string | undefined => {
-    const kind = snapshot.find((descriptor) => descriptor.id === id)?.kind
-    return kind?.type === 'select' ? kind.currentValue : undefined
-  }
-  const accepted = view.acceptedInputSources
-  const tracked = view.record.values.model
-  // A local pick the host has not saved yet still counts; a report does not.
-  const model =
-    accepted === undefined
-      ? (structuredAgentSessionOwnValue(view.record, 'model') ?? shown('model'))
-      : accepted.model || (tracked && tracked.source !== 'reported')
-        ? structuredAgentSessionOwnValue(view.record, 'model')
-        : undefined
-  const effort =
-    accepted !== undefined
-      ? accepted.effort
-        ? view.record.values.effort?.value
-        : undefined
-      : (structuredAgentSessionOwnValue(view.record, 'effort') ?? shown('effort'))
-  return model || effort
-    ? { ...(model ? { model: String(model) } : {}), ...(effort ? { effort: String(effort) } : {}) }
-    : undefined
+  return undefined
 }
 
 const MESSAGE_SELECTION_OPTION_IDS = [

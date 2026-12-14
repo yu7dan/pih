@@ -107,7 +107,7 @@ function renderPicker(harnessSwitch: NativeChatHarnessSwitchControl, conversatio
       </NativeChatPaneLifetime>
     </TooltipProvider>
   )
-  return screen.getByRole('button', { name: /^Opus, Claude/ })
+  return screen.getByRole('button', { name: /^Opus, Pi/ })
 }
 
 // Perf contract: hovering or focusing the closed model pill must not read agent catalogs,

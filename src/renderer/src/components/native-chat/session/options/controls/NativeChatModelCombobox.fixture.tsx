@@ -5,37 +5,37 @@ import type {
 } from '../../../../../../../shared/native-chat/input/native-chat-session-options'
 import { NativeChatModelCombobox } from './NativeChatModelCombobox'
 
-const claudeChoices: SessionOptionSelectChoice[] = [
-  { value: 'claude-opus-5', label: 'Opus 5' },
-  { value: 'claude-sonnet-5', label: 'Sonnet 5' },
-  { value: 'claude-opus-4-8', label: 'Opus 4.8', legacy: true }
+const providerChoices: SessionOptionSelectChoice[] = [
+  { value: 'openai/gpt-5.5', label: 'OpenAI · GPT-5.5' },
+  { value: 'openai/gpt-5.5-mini', label: 'OpenAI · GPT-5.5 Mini' },
+  { value: 'openai/gpt-5.4', label: 'OpenAI · GPT-5.4', legacy: true }
 ]
-const codexChoices: SessionOptionSelectChoice[] = [
-  { value: 'gpt-6.1-sol', label: 'GPT-6.1-Sol' },
-  { value: 'gpt-6.1-terra', label: 'GPT-6.1 Terra' },
-  { value: 'gpt-6-sol', label: 'GPT-6-Sol', legacy: true }
+const reasoningChoices: SessionOptionSelectChoice[] = [
+  { value: 'google/gemini-2.5-pro', label: 'Google · Gemini 2.5 Pro' },
+  { value: 'google/gemini-2.5-flash', label: 'Google · Gemini 2.5 Flash' },
+  { value: 'google/gemini-2.5', label: 'Google · Gemini 2.5', legacy: true }
 ]
 
 const noop = () => {}
-const claudeUpdate = (
+const providerUpdate = (
   phase: SessionOptionsCliUpdate['phase'],
   runnable = true
 ): SessionOptionsCliUpdate => ({
   agent: 'pi',
-  models: [{ id: 'claude-opus-5-5', name: 'Opus 5.5', minVersion: '2.1.280' }],
+  models: [{ id: 'openai/gpt-5.5-20260101', name: 'GPT-5.5 2026', minVersion: '1.7.0' }],
   runnable,
   phase,
   start: noop,
   openFailure: noop
 })
-const codexUpdate = (
+const reasoningUpdate = (
   phase: SessionOptionsCliUpdate['phase'],
   runnable = true
 ): SessionOptionsCliUpdate => ({
   agent: 'pi',
   models: [
-    { id: 'gpt-6.2-sol', name: 'GPT-6.2-Sol', minVersion: '0.169.1' },
-    { id: 'gpt-6.2-astra', name: 'GPT-6.2-Astra', minVersion: '0.169.1' }
+    { id: 'google/gemini-2.5-ultra', name: 'Gemini 2.5 Ultra', minVersion: '1.7.0' },
+    { id: 'google/gemini-2.5-pro-preview', name: 'Gemini 2.5 Pro Preview', minVersion: '1.7.0' }
   ],
   runnable,
   phase,
@@ -73,12 +73,20 @@ async function hoverModelName(frame: HTMLElement): Promise<void> {
   await new Promise((resolve) => setTimeout(resolve, 900))
 }
 
-export const claudeTooOld = picker(claudeChoices, claudeUpdate('idle'))
-export const claudeUpdating = picker(claudeChoices, claudeUpdate('running'))
-export const claudeUpdateFailed = picker(claudeChoices, claudeUpdate('failed'))
-export const claudeTooOldTooltip = picker(claudeChoices, claudeUpdate('idle'), hoverModelName)
-export const codexTooOld = picker(codexChoices, codexUpdate('idle'))
-export const codexUpdating = picker(codexChoices, codexUpdate('running'))
-export const codexUpdateFailed = picker(codexChoices, codexUpdate('failed'))
-export const codexManualUpdate = picker(codexChoices, codexUpdate('idle', false))
-export const codexTooOldTooltip = picker(codexChoices, codexUpdate('idle'), hoverModelName)
+export const piProviderTooOld = picker(providerChoices, providerUpdate('idle'))
+export const piProviderUpdating = picker(providerChoices, providerUpdate('running'))
+export const piProviderUpdateFailed = picker(providerChoices, providerUpdate('failed'))
+export const piProviderTooOldTooltip = picker(
+  providerChoices,
+  providerUpdate('idle'),
+  hoverModelName
+)
+export const piReasoningTooOld = picker(reasoningChoices, reasoningUpdate('idle'))
+export const piReasoningUpdating = picker(reasoningChoices, reasoningUpdate('running'))
+export const piReasoningUpdateFailed = picker(reasoningChoices, reasoningUpdate('failed'))
+export const piReasoningManualUpdate = picker(reasoningChoices, reasoningUpdate('idle', false))
+export const piReasoningTooOldTooltip = picker(
+  reasoningChoices,
+  reasoningUpdate('idle'),
+  hoverModelName
+)

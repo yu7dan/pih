@@ -11,12 +11,15 @@ import type {
 import type { AgentDedicatedChoices } from '../../../../../../../shared/agent-launch/choices/agent-launch-choices'
 import type { AgentSessionModelCatalogResult } from '../../../../../../../shared/agent-session/agent-session-wire'
 
-// Grok's ACP listing reports its levels highest-first; the fixtures feed that order as-is.
-const GROK_EFFORTS = [
-  { value: 'xhigh', label: 'Extra High', description: 'Maximum reasoning for the hardest tasks.' },
-  { value: 'high', label: 'High', description: 'Thorough reasoning and quality. Recommended.' },
-  { value: 'medium', label: 'Medium', description: 'Strong quality with a faster turnaround.' },
-  { value: 'low', label: 'Low', description: 'Fastest responses. Best for simple tasks.' }
+// Pi lists its seven thinking levels weak-to-strong; fixtures feed the model-filtered choices.
+const PI_EFFORTS = [
+  { value: 'off', label: 'Off' },
+  { value: 'minimal', label: 'Minimal' },
+  { value: 'low', label: 'Low' },
+  { value: 'medium', label: 'Medium' },
+  { value: 'high', label: 'High' },
+  { value: 'xhigh', label: 'Extra high' },
+  { value: 'max', label: 'Max' }
 ]
 
 const SNAPSHOT: SessionOptionDescriptor[] = [
@@ -29,27 +32,27 @@ const SNAPSHOT: SessionOptionDescriptor[] = [
     valueSource: 'applied',
     kind: {
       type: 'select',
-      currentValue: 'grok-4.7',
+      currentValue: 'openai/gpt-5.5',
       choices: [
-        { value: 'grok-4.7', label: 'Grok 4.7' },
-        { value: 'grok-4.6', label: 'Grok 4.6' }
+        { value: 'openai/gpt-5.5', label: 'OpenAI · GPT-5.5' },
+        { value: 'google/gemini-2.5-pro', label: 'Google · Gemini 2.5 Pro' }
       ]
     }
   },
   {
     id: 'effort',
-    label: 'Reasoning effort',
+    label: 'Thinking',
     category: 'thought_level',
     transport: 'agent-session',
     settable: true,
     valueSource: 'applied',
-    kind: { type: 'select', currentValue: 'high', choices: GROK_EFFORTS }
+    kind: { type: 'select', currentValue: 'high', choices: PI_EFFORTS }
   }
 ]
 
 const settle = () => new Promise((resolve) => setTimeout(resolve, 250))
 
-export const grokComposerPicker = defineFixture({
+export const piComposerPicker = defineFixture({
   width: 420,
   render: () => (
     <div className="flex min-h-[360px] items-end bg-background p-4">
@@ -74,19 +77,19 @@ export const grokComposerPicker = defineFixture({
   }
 })
 
-const GROK_MODELS = [
+const PI_MODELS = [
   {
-    id: 'grok-4.7',
-    label: 'Grok 4.7',
+    id: 'openai/gpt-5.5',
+    label: 'OpenAI · GPT-5.5',
     isDefault: true,
-    efforts: GROK_EFFORTS,
+    efforts: PI_EFFORTS,
     defaultEffort: 'high'
   }
 ]
 
-const GROK_ENTRY: AgentPickerEntry = {
+const PI_ENTRY: AgentPickerEntry = {
   agent: 'pi',
-  label: 'Grok',
+  label: 'Pi',
   rows: [{ kind: 'cli', agent: 'pi', chat: true }],
   surfaces: ['chat', 'terminal'],
   defaultSurface: 'chat',
@@ -96,16 +99,16 @@ const GROK_ENTRY: AgentPickerEntry = {
     origin: 'probe',
     fetchedAt: 1,
     listingNamesConfiguredModel: true,
-    models: GROK_MODELS
+    models: PI_MODELS
   },
   catalogRead: 'settled'
 }
 
-function GrokLaunchField(): React.JSX.Element {
+function PiLaunchField(): React.JSX.Element {
   const [draft, setDraft] = useState<AgentPickerDraft>({
     agent: 'pi',
     surface: 'chat',
-    choices: { model: 'grok-4.7', options: { effort: 'high' } }
+    choices: { model: 'openai/gpt-5.5', options: { effort: 'high' } }
   })
   return (
     <div className="min-h-[420px] bg-background p-4">
@@ -113,18 +116,18 @@ function GrokLaunchField(): React.JSX.Element {
         <AgentLaunchPicker
           model={{
             state: 'settled',
-            rows: GROK_ENTRY.rows,
+            rows: PI_ENTRY.rows,
             detection: {
-              detectedIds: ['grok'],
+              detectedIds: ['pi'],
               isLoading: false,
               isRefreshing: false,
               detectionFailed: false,
               needsServerUpdate: false,
-              refresh: async () => ['grok']
+              refresh: async () => ['pi']
             }
           }}
-          entries={[GROK_ENTRY]}
-          agent="grok"
+          entries={[PI_ENTRY]}
+          agent="pi"
           value={draft}
           onPick={(_agent, next) => next && setDraft(next)}
         />
@@ -140,28 +143,28 @@ const openLaunchPicker = async () => {
   await settle()
 }
 
-export const grokLaunchPicker = defineFixture({
+export const piLaunchPicker = defineFixture({
   width: 460,
-  render: () => <GrokLaunchField />,
+  render: () => <PiLaunchField />,
   interact: openLaunchPicker
 })
 
-const GROK_LIVE: AgentSessionModelCatalogResult = {
+const PI_LIVE: AgentSessionModelCatalogResult = {
   origin: 'probe',
   fetchedAt: 1,
-  models: GROK_MODELS
+  models: PI_MODELS
 }
 
-// A saved level the listing omits (Medium here) is appended to the menu.
-const GROK_LIVE_WITHOUT_MEDIUM: AgentSessionModelCatalogResult = {
-  ...GROK_LIVE,
-  models: GROK_MODELS.map((model) => ({
+// A saved level the listing omits (High here) is appended to the menu.
+const PI_LIVE_WITHOUT_HIGH: AgentSessionModelCatalogResult = {
+  ...PI_LIVE,
+  models: PI_MODELS.map((model) => ({
     ...model,
-    efforts: model.efforts.filter((effort) => effort.value !== 'medium')
+    efforts: model.efforts.filter((effort) => effort.value !== 'high')
   }))
 }
 
-function GrokSettingsEffort(props: {
+function PiSettingsEffort(props: {
   initial: AgentDedicatedChoices
   live: AgentSessionModelCatalogResult
 }): React.JSX.Element {
@@ -169,7 +172,7 @@ function GrokSettingsEffort(props: {
   return (
     <div className="min-h-[300px] w-[360px] bg-background p-4">
       <AgentChoiceControls
-        agent="grok"
+        agent="pi"
         value={value}
         liveCatalog={props.live}
         layout="rows"
@@ -189,19 +192,16 @@ const openLastMenu = async () => {
   await settle()
 }
 
-export const grokSettingsEffortMenu = defineFixture({
+export const piSettingsEffortMenu = defineFixture({
   width: 400,
-  render: () => <GrokSettingsEffort initial={{ model: 'grok-4.7' }} live={GROK_LIVE} />,
+  render: () => <PiSettingsEffort initial={{ model: 'openai/gpt-5.5' }} live={PI_LIVE} />,
   interact: openLastMenu
 })
 
-export const grokSettingsSavedEffortMenu = defineFixture({
+export const piSettingsSavedEffortMenu = defineFixture({
   width: 400,
   render: () => (
-    <GrokSettingsEffort
-      initial={{ options: { effort: 'medium' } }}
-      live={GROK_LIVE_WITHOUT_MEDIUM}
-    />
+    <PiSettingsEffort initial={{ options: { effort: 'high' } }} live={PI_LIVE_WITHOUT_HIGH} />
   ),
   interact: openLastMenu
 })

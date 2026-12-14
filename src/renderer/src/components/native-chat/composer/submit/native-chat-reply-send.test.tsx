@@ -105,7 +105,7 @@ describe('replying to a message from a structured chat', () => {
       await send('Why blue?')
     })
     expect(transport.send).toHaveBeenCalledWith(
-      '> Replying to the earlier message from Codex:\n> Updated the three cards.\n> The Continue button is blue now.\n\nWhy blue?',
+      '> Replying to the earlier message from Pi:\n> Updated the three cards.\n> The Continue button is blue now.\n\nWhy blue?',
       [],
       // Read if the message comes back, so its reply returns only while nothing changed it.
       expect.objectContaining({ replyCustody: expect.any(Function) })
@@ -224,7 +224,7 @@ describe('replying to a message from a structured chat', () => {
   })
 
   const quoted = (words: string) =>
-    withNativeChatReplyContext(words, { author: 'agent', excerpt: target.excerpt }, 'Codex')
+    withNativeChatReplyContext(words, { author: 'agent', excerpt: target.excerpt }, 'Pi')
 
   it.each(['/src/app.ts has the bug', '$HOME is unset'])(
     'quotes words that only start like a command (%s) and clears the reply when accepted',
@@ -360,7 +360,7 @@ describe('replying to a message from a terminal chat', () => {
       send()
     })
     const quoted =
-      '> Replying to the earlier message from Codex:\n> Updated the three cards.\n> The Continue button is blue now.\n\nWhy blue?'
+      '> Replying to the earlier message from Pi:\n> Updated the three cards.\n> The Continue button is blue now.\n\nWhy blue?'
     expect(runtimeSend.sendNativeChatMessage).toHaveBeenLastCalledWith(
       'pty-1',
       quoted,
@@ -394,7 +394,7 @@ describe('replying to a message from a terminal chat', () => {
     expect(runtimeSend.sendWithImages).toHaveBeenCalledWith(
       'pi',
       'pty-1',
-      '> Replying to the earlier message from Codex:\n> Updated the three cards.\n> The Continue button is blue now.\n\n/Users/me/shot.png looks off',
+      '> Replying to the earlier message from Pi:\n> Updated the three cards.\n> The Continue button is blue now.\n\n/Users/me/shot.png looks off',
       ['/tmp/shot.png'],
       expect.anything()
     )
@@ -431,7 +431,7 @@ describe('replying to a message from a terminal chat', () => {
     act(() => {
       command()
     })
-    expect(runtimeSend.sendNativeChatTypedCommand).toHaveBeenCalledWith(
+    expect(runtimeSend.sendNativeChatMessage).toHaveBeenCalledWith(
       'pty-1',
       '/compact',
       expect.anything()

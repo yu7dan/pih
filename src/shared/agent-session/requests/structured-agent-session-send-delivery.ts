@@ -1,5 +1,12 @@
 import type { StructuredAgentSessionTargetSelection } from './structured-agent-session-send-mutation'
 
+/**
+ * Explicit steer/follow-up intent, independent of whether Orca holds the message as a queued card.
+ * Contract for Pi backend: `steer` -> Pi RPC prompt `streamingBehavior: 'steer'`;
+ * `follow-up` -> `streamingBehavior: 'followUp'`; absent while idle (omit streamingBehavior).
+ */
+export type StructuredAgentSessionDeliveryIntent = 'steer' | 'follow-up'
+
 /** A message picked for another agent than the chat runs. */
 export function structuredAgentSessionSendSwitchesAgent(
   targetAgent: string | undefined,
@@ -26,15 +33,32 @@ export function structuredAgentSessionSendWire(input: {
   queueSupported: boolean
   targetSelection: StructuredAgentSessionTargetSelection | undefined
   currentAgent: string
-}): { delivery?: 'queue-if-active'; targetSelection?: StructuredAgentSessionTargetSelection } {
+  /** Explicit mid-turn steer/follow-up intent; omitted when idle or when no intent was chosen. */
+  deliveryIntent?: StructuredAgentSessionDeliveryIntent
+}): {
+  delivery?: 'queue-if-active'
+  deliveryIntent?: StructuredAgentSessionDeliveryIntent
+  targetSelection?: StructuredAgentSessionTargetSelection
+} {
+  const switches = structuredAgentSessionSendSwitchesAgent(
+    input.targetSelection?.agent,
+    input.currentAgent
+  )
   const queues =
     structuredAgentSessionSendDelivery({
       requested: input.requested,
       targetAgent: input.targetSelection?.agent,
       currentAgent: input.currentAgent
     }) === 'queue'
+  const intent =
+    input.deliveryIntent === undefined
+      ? undefined
+      : switches && input.deliveryIntent === 'steer'
+        ? ('follow-up' as const)
+        : input.deliveryIntent
   return {
     ...(queues && input.queueSupported ? { delivery: 'queue-if-active' as const } : {}),
+    ...(intent ? { deliveryIntent: intent } : {}),
     ...(input.targetSelection ? { targetSelection: input.targetSelection } : {})
   }
 }

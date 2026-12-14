@@ -29,6 +29,7 @@ export function useNativeChatComposerHandle(
   const {
     insertTypedText,
     appendText: appendPlainText,
+    replaceText,
     acceptsText,
     insertPastedText,
     focus: focusInput,
@@ -50,6 +51,27 @@ export function useNativeChatComposerHandle(
       }
     },
     [appendPlainText, attachmentScopeKey]
+  )
+
+  const setHandleDraft = useCallback(
+    (text: string, options?: { mode?: 'replace' | 'append'; glow?: boolean }): boolean => {
+      const clean = stripNativeChatAddedText(attachmentScopeKey, text)
+      if (options?.mode === 'append') {
+        appendText(clean, options)
+        return acceptsText()
+      }
+      const replaced = replaceText(clean)
+      if (replaced && options?.glow && attachmentScopeKey) {
+        glowNativeChatComposer(attachmentScopeKey)
+      }
+      return replaced
+    },
+    [acceptsText, appendText, attachmentScopeKey, replaceText]
+  )
+  const prefill = useCallback(
+    (text: string, options?: { append?: boolean; glow?: boolean }): boolean =>
+      setHandleDraft(text, { mode: options?.append ? 'append' : 'replace', ...options }),
+    [setHandleDraft]
   )
 
   const focus = useCallback(
@@ -106,6 +128,8 @@ export function useNativeChatComposerHandle(
       insertPastedText: insertPastedTextOrFile,
       acceptsText,
       appendText,
+      setDraft: setHandleDraft,
+      prefill,
       handlePasteEvent,
       pasteFromClipboard,
       attachGeneratedImage,
@@ -120,6 +144,8 @@ export function useNativeChatComposerHandle(
       insertPastedTextOrFile,
       acceptsText,
       appendText,
+      setHandleDraft,
+      prefill,
       handlePasteEvent,
       pasteFromClipboard,
       attachGeneratedImage,
