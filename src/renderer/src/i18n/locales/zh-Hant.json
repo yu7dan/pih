@@ -774,12 +774,7 @@
         "customCommandDescription": "選擇「自訂命令」的操作方案共用此命令列。使用 {prompt} 將輸入作為引數傳遞，否則會以管線傳送至標準輸入。",
         "saveFailed": "無法儲存聊天命名設定。",
         "searchAgent": "代理程式",
-        "searchTemplate": "命令範本",
-        "antigravity": "使用 Antigravity 產生聊天標題",
-        "antigravityEnterprise": "將每個聊天的第一則訊息傳送給 Antigravity 來命名，會使用你的 Gemini Enterprise 配額。",
-        "antigravityApiKey": "將每個聊天的第一則訊息傳送給 Antigravity 來命名，費用計入你的 Gemini API 金鑰。",
-        "antigravityAgentPlatform": "將每個聊天的第一則訊息傳送給 Antigravity 來命名，費用計入你的 Google Cloud 專案。",
-        "antigravityGoogle": "將每個聊天的第一則訊息傳送給 Antigravity 來命名，會使用你的 Google 帳戶的 Antigravity 配額。"
+        "searchTemplate": "命令範本"
       },
       "providers": {
         "title": "提供者",
@@ -885,26 +880,15 @@
         "german": "Deutsch"
       },
       "statusBar": {
-        "claudeToggleDescription": "顯示目前工作區的 Claude token 用量與費用。",
-        "codexToggleDescription": "顯示目前工作區的 Codex token 用量與費用。",
-        "geminiToggleDescription": "顯示目前工作區的 Gemini token 用量與費用。",
-        "opencodeGoToggleDescription": "顯示目前工作區的 OpenCode Go token 用量與費用。",
-        "kimiToggleDescription": "顯示目前工作區的 Kimi 訂閱用量。",
-        "minimaxToggleDescription": "顯示目前工作區的 MiniMax 訂閱用量。",
         "sshToggleDescription": "當有可用且已設定的 SSH 和遠端 Orca 主機時，顯示這些主機。",
         "resourceUsageToggleDescription": "顯示資源管理員。點選可檢視 CPU、記憶體、工作階段、常駐程式控制和工作區磁碟掃描。",
         "portsToggleDescription": "顯示即時工作區連接埠。點選可檢視工作區範圍的連接埠和外部監聽器。",
-        "grokToggleDescription": "透過 Grok CLI 登入後顯示 Grok 訂閱額度用量。",
-        "cursorToggleDescription": "透過 cursor-agent 或 Cursor IDE 登入後顯示 Cursor 方案用量。",
-        "zcodeToggleDescription": "顯示 ZCode Coding Plan 配額用量。",
-        "museToggleDescription": "顯示來自 Muse CLI 的 Muse 訂閱配額。",
         "gitBlameTitle": "Git blame",
         "gitBlameDescription": "在狀態列中顯示最後修改游標所在行的人。",
         "gitBlameKeywordBlame": "追溯",
         "gitBlameKeywordAuthor": "作者",
         "gitBlameKeywordCommit": "提交",
-        "gitBlameToggleDescription": "顯示游標所在行的作者，以及修改距今多久。點選即可開啟該提交。",
-        "antigravityToggleDescription": "顯示目前工作區的 Antigravity 訂閱用量。"
+        "gitBlameToggleDescription": "顯示游標所在行的作者，以及修改距今多久。點選即可開啟該提交。"
       },
       "menuBarIcon": {
         "description": "在 macOS 選單列中保留 Orca 捷徑和活動指示器。",
@@ -1217,14 +1201,6 @@
       "permissionsTitle": "權限",
       "permissionsChoiceExplanation": "每個代理程式無須詢問即可執行的操作。可在下方為個別代理程式另行設定。",
       "permissionEachOwn": "各代理程式自身的設定",
-      "codexTerminalServerIsolation": {
-        "title": "讓每個 Codex 終端機在各自的伺服器上執行",
-        "description": "確保 Orca 的狀態顯示與關閉分頁功能正常運作。停用後可使用 Codex 的共用伺服器及其代理程式總覽。適用於新的終端機。"
-      },
-      "codexSharedServerWarning": {
-        "title": "當 Codex 分頁共用伺服器時發出警告",
-        "description": "當你自行啟動的 Codex 與其他分頁共用伺服器時顯示通知，因為其代理程式狀態可能不正確。"
-      },
       "environmentName": "環境變數名稱",
       "environmentValue": "{{name}} 的值",
       "savedEnvironment": "已儲存的值 · 輸入以替換",
@@ -1283,12 +1259,6 @@
       "permissionOverrideMore_other": "另外 {{count}} 個",
       "permissionOverridesUse": "使用 {{mode}}",
       "approveForMe": "代為核准",
-      "codexHistorySharing": {
-        "title": "在帳戶之間共用 Codex 歷史記錄",
-        "description": "讓每個 Codex 帳戶以及你自己的 ~/.codex 都能繼續在其他帳戶中開始的對話。關閉後，每個帳戶的歷史記錄將保持獨立。關閉不會移除任何已共用的內容。",
-        "unsupported": "請更新 {{host}} 上的 Orca 以在那裡變更此設定。",
-        "updateFailed": "無法更新 {{host}} 上的設定。"
-      },
       "installCliForTerminal": "安裝 {{value0}} CLI 即可在終端機中開啟。",
       "chatRuntime": "聊天執行環境",
       "chatChoiceTitle": "以聊天或 CLI 開啟",
@@ -1461,7 +1431,6 @@
         "deleteNotConfigured": "此建置版本未設定診斷資訊上傳端點",
         "createFailed": "無法建立檢視檔案",
         "openFailed": "無法開啟檢視檔案",
-        "sendFailed": "無法傳送診斷資訊",
         "discardFailed": "無法丟棄檢視檔案",
         "deleteFailed": "無法刪除已傳送的診斷資訊"
       }
@@ -1806,15 +1775,6 @@
       "windowsUnsupported": "需要 Windows 11 22H2 版或更新版本。",
       "fc2ba9b528": "視窗材質"
     },
-    "sharedLinks": {
-      "bots": "Bots",
-      "skills": "技能",
-      "title": "共用連結",
-      "description": "你已發布的連結。",
-      "keywordBots": "機器人",
-      "keywordSkills": "技能",
-      "keywordShare": "分享"
-    },
     "breadcrumb": {
       "settings": "設定",
       "label": "設定階層導覽",
@@ -1839,80 +1799,6 @@
       "supportedKeys": "只定義支援的鍵：`scripts` 和 `setup`。",
       "supportedArchiveKeys": "只定義支援的鍵：`scripts`、`setup` 和 `archive`。",
       "invalidArchive": "檔案存在，但 Orca 找不到有效的設定或封存指令碼。"
-    },
-    "uninstall": {
-      "groupTitle": "解除安裝",
-      "title": "解除安裝 Orca",
-      "searchDescription": "移除代理程式鉤子、orca 指令、orca serve 伺服器，以及 SSH 主機上的鉤子。",
-      "keywords": {
-        "uninstall": "解除安裝",
-        "remove": "移除",
-        "delete": "刪除",
-        "cleanup": "清理",
-        "hooks": "鉤子"
-      },
-      "copyCommand": "複製指令",
-      "quit": "結束 Orca",
-      "next": {
-        "unknown": "結束 Orca，然後刪除應用程式。",
-        "macApp": "結束 Orca，然後將它從「應用程式」資料夾拖到垃圾桶。",
-        "homebrew": "Orca 是透過 Homebrew 安裝的。執行以下指令來移除應用程式：",
-        "linuxPackage": "執行以下指令來移除套件：",
-        "windows": "請在 Windows 解除安裝程式中完成。解除安裝程式開啟時，Orca 會結束。",
-        "appImage": "結束 Orca，然後刪除 <path>{{path}}</path>。"
-      },
-      "openUninstaller": "開啟解除安裝程式",
-      "agentStatusOff": "「代理程式狀態鉤子」已關閉。除非你到「設定 → 代理程式」重新開啟，否則 Orca 不會再加入鉤子。",
-      "loadFailed": "Orca 無法檢查它安裝了哪些項目。",
-      "tryAgain": "再試一次",
-      "keeps": "專案、工作樹和 Orca 設定會保留。",
-      "keepsShared": "{{name}} 也已安裝，因此它共用的鉤子也會保留。",
-      "closesTerminals": "開啟中的終端機將會關閉。",
-      "removing": "正在移除…",
-      "button": "解除安裝",
-      "uninstalling": "正在解除安裝…",
-      "rows": {
-        "hooksIn": "{{targets}} 中的鉤子",
-        "cliCommand": "PATH 中的 <cmd>{{name}}</cmd> CLI",
-        "service": "<cmd>orca serve</cmd> 伺服器",
-        "hookScripts": "鉤子指令碼",
-        "terminalDaemon": "終端機背景行程"
-      },
-      "retry": "重試",
-      "hookTargets": {
-        "agents_other": "{{count}} 個代理程式",
-        "sshHosts_other": "{{count}} 個 SSH 主機"
-      },
-      "path": {
-        "codexAccount": "Orca 管理的 Codex 帳戶",
-        "appData": "Orca 應用程式資料"
-      },
-      "host": {
-        "ssh": "SSH",
-        "connected": "已連線",
-        "notConnected": "未連線。",
-        "notConnectedRetry": "未連線。請連線此主機，然後按「重試」。"
-      },
-      "summary": {
-        "hooksIn": "{{targets}} 中的鉤子",
-        "cliCommand": "<cmd>{{name}}</cmd> CLI",
-        "service": "<cmd>orca serve</cmd> 伺服器",
-        "terminalDaemon": "終端機背景行程",
-        "hookScripts": "鉤子指令碼",
-        "nothing": "應用程式以外沒有需要移除的項目。",
-        "loading": "正在檢查 Orca 安裝了哪些項目…",
-        "done": "已移除。刪除應用程式即可完成。",
-        "problems_other": "刪除應用程式前，還有 {{count}} 個項目需要你處理。",
-        "stillInUse": "部分 Orca 檔案仍在使用中，因此暫時保留。"
-      },
-      "status": {
-        "running": "移除中",
-        "done": "完成",
-        "problem": "需要處理",
-        "kept": "已保留"
-      },
-      "stepFailed": "Orca 無法完成此步驟。",
-      "finishFailed": "Orca 無法執行此操作。"
     },
     "notifications": {
       "perfNotices": {
@@ -2148,7 +2034,6 @@
           "auto_save": "自動儲存",
           "source": "來源",
           "share": "分享",
-          "star": "星號",
           "gsd": "GSD",
           "update": "更新",
           "markdown": "Markdown",
@@ -3540,7 +3425,6 @@
         "225071c560": "實驗性",
         "e338c507c1": "用於故障排除的低階相容性設定。",
         "580a04cd81": "進階",
-        "8400cfe1c1": "匿名使用資料和遙測控制。",
         "3618579df6": "隱私與遙測",
         "65ec7d1968": "由終端機啟動的開發者工具所需的 macOS 隱私存取權限。",
         "d91ae31fbd": "macOS 權限",
@@ -3573,7 +3457,6 @@
         "85f4fd7710": "任務來源",
         "ab4b21b58e": "分支命名、基礎參照和 Git AI Author。",
         "09607cb0fe": "Git 和原始碼控制",
-        "33a5e1d597": "連線 GitHub、GitLab、Linear 和原始碼代管服務。",
         "2b043783ef": "整合",
         "2cd4ea75da": "工作區預設值、應用程式設定和維護。",
         "13241992bd": "一般",
@@ -6571,312 +6454,6 @@
           }
         }
       },
-      "stats": {
-        "ClaudeUsageDailyChart": {
-          "2a6360c7cb": "快取寫入",
-          "61c58f8976": "快取讀取",
-          "7d2efeff5e": "輸出",
-          "d7fb787e6b": "輸入",
-          "a7902d3c1d": "token",
-          "059945f71d": "按天彙總的輸入、輸出、快取讀取和快取寫入。",
-          "c9f7cd30e9": "每日用量"
-        },
-        "ClaudeUsagePane": {
-          "21ea00bfa8": "快取",
-          "a8b7487ff7": "輸出",
-          "faf3444859": "輸入",
-          "0f03975d59": "輪次",
-          "1afc25eb06": "模型",
-          "c17bed0416": "專案",
-          "01476891c7": "最後活躍",
-          "abfc4a4943": "快取重複使用率：",
-          "7e76c84153": "最近的工作階段",
-          "f97435845c": "用量最高的專案：",
-          "7dc9e5613b": "按專案",
-          "c3fdbc5474": "用量最高的模型：",
-          "0f394c24e3": "按模型",
-          "51ae85fa00": "快取重複使用率 = 快取讀取 token /（輸入 token + 快取讀取 token）。",
-          "b26d4ddb58": "預估 API 等效成本",
-          "0f3e696ca9": "工作階段 / 輪次",
-          "8cc23be4a3": "零快取讀取輪次",
-          "1634c4f404": "快取重複使用率",
-          "b786fb4a70": "快取寫入",
-          "268cf0af51": "快取讀取",
-          "2b8a2f14aa": "輸出 token",
-          "ea71fae8fc": "輸入 token",
-          "7dde9331fd": "此範圍內尚無本機 Claude 用量記錄。",
-          "424cd50412": "啟用 Claude 用量分析",
-          "8d18bbb771": "重新整理",
-          "c5b9b344d0": "重新整理 Claude 用量",
-          "505be9aac4": "時間範圍",
-          "f61cffb9c8": "範圍",
-          "dd29209b21": "篩選",
-          "e9bf9fce0e": "Claude 用量選項",
-          "6afacbee37": "Claude 用量追蹤",
-          "0cb1a36d7d": "讀取本機 Claude 用量記錄檔，顯示 token、模型和工作階段統計。",
-          "5ce4842c2c": "所有本機 Claude 用量",
-          "4f8368c272": "僅 Orca 工作樹",
-          "cfe2282ffa": "未知",
-          "7765a4c3e1": "不適用",
-          "2d41fd45c6": "• 上次掃描錯誤：{{value0}}",
-          "rangeLast7Days": "過去 7 天",
-          "rangeLast30Days": "過去 30 天",
-          "rangeLast90Days": "過去 90 天",
-          "rangeAllTime": "全部時間"
-        },
-        "CodexUsageDailyChart": {
-          "1e6f62d7e3": "推理",
-          "c646e1783c": "快取輸入",
-          "7b596a88b2": "輸出",
-          "99a91d3143": "輸入",
-          "e4bdcf0071": "token",
-          "c756cda6a8": "按天彙總的輸入、快取輸入、輸出和推理。",
-          "609aa96e8b": "每日用量"
-        },
-        "CodexUsagePane": {
-          "e0b988599d": "總計",
-          "bbd20344b8": "輸出",
-          "3acc582214": "輸入",
-          "bd0822ca47": "事件",
-          "c2478bcc3c": "模型",
-          "1a65900aea": "專案",
-          "0c36b100be": "最後活躍",
-          "0bd8655475": "此範圍內最近的本機 Codex 工作階段。",
-          "0cb0983c07": "最近的工作階段",
-          "829ee743f2": "用量最高的專案：",
-          "b98718aaab": "按專案",
-          "95d2d89285": "用量最高的模型：",
-          "5a0d1d69cd": "按模型",
-          "94ac1f1ee7": "顯示推理 token 便於檢視，但成本僅按未快取輸入、快取輸入和輸出計算。",
-          "1a18fbd56b": "預估 API 等效成本",
-          "907b31865f": "工作階段 / 事件",
-          "6e18146e9b": "推理輸出",
-          "a9ac0f423a": "快取輸入",
-          "5d8eba87bd": "輸出 token",
-          "e365eaa6fd": "輸入 token",
-          "4c865393b4": "此範圍內尚無本機 Codex 用量記錄。",
-          "f7c1affbd5": "啟用 Codex 用量分析",
-          "3022cda443": "重新整理",
-          "ec4d270e2c": "重新整理 Codex 用量",
-          "89162e019b": "時間範圍",
-          "6d68e8399a": "範圍",
-          "1af1a39b2f": "篩選",
-          "70b5b8581f": "Codex 用量選項",
-          "408210470c": "Codex 用量追蹤",
-          "13badcd8f2": "讀取本機 Codex 用量記錄檔，顯示 token、模型和工作階段統計。",
-          "4fe8820098": "所有本機 Codex 用量",
-          "201766b754": "僅 Orca 工作樹",
-          "bf6cf2d4dd": "未知",
-          "8a6655f7a2": "• 上次掃描錯誤：{{value0}}",
-          "rangeLast7Days": "過去 7 天",
-          "rangeLast30Days": "過去 30 天",
-          "rangeLast90Days": "過去 90 天",
-          "rangeAllTime": "全部時間",
-          "costExcludesUnpricedModels": "• 不包含未定價模型"
-        },
-        "OpenCodeUsagePane": {
-          "349f7c3f5c": "總計",
-          "dfc4513657": "輸出",
-          "0f2f266c9d": "輸入",
-          "d416f5cf92": "事件",
-          "08c78441b7": "模型",
-          "a4738de041": "專案",
-          "d97bdf6e27": "最後活躍",
-          "81817a641a": "此範圍內的最新本機 OpenCode 工作階段。",
-          "4799177b1c": "最近的工作階段",
-          "048ffe4d65": "用量最高的專案：",
-          "0f0a1684bb": "按專案",
-          "a15206a63a": "用量最高的模型：",
-          "040c044d39": "按模型",
-          "e5bb23d85e": "若助理訊息中有記錄成本，則從本機 OpenCode 資料庫取得該成本。",
-          "15c34d4b08": "已記錄的成本",
-          "7e9433469a": "工作階段 / 事件",
-          "5a65d68b77": "推理輸出",
-          "603504ee3b": "快取輸入",
-          "7aa4d8ce35": "輸出 token",
-          "d637a892ed": "輸入 token",
-          "bb6363e08c": "此範圍內尚無本機 OpenCode 用量記錄。",
-          "f04131b3be": "啟用 OpenCode 用量分析",
-          "603cd138dc": "重新整理",
-          "bed558df0b": "重新整理 OpenCode 用量",
-          "b5ed5c9fd0": "時間範圍",
-          "40d283c837": "範圍",
-          "01583b30aa": "篩選條件",
-          "230d6de108": "OpenCode 用量選項",
-          "bea80ceae0": "OpenCode 用量追蹤",
-          "b8b3522436": "讀取本機 OpenCode 用量記錄檔以顯示 token、模型和工作階段統計資訊。",
-          "144a6050e9": "所有本機 OpenCode 用量",
-          "e04c58327c": "僅 Orca 工作樹",
-          "362231082f": "未知",
-          "6cc7782458": "• 上次掃描錯誤：{{value0}}",
-          "rangeLast7Days": "過去 7 天",
-          "rangeLast30Days": "過去 30 天",
-          "rangeLast90Days": "過去 90 天",
-          "rangeAllTime": "全部時間"
-        },
-        "ShareUsageButton": {
-          "7d6b25323d": "分享到 X",
-          "b295c1c75d": "複製影像",
-          "bd82c76a70": "已複製",
-          "bce08eccb9": "分享用量",
-          "cecefa7c32": "分享"
-        },
-        "ShareUsageCard": {
-          "4a4c6c79a3": "工作階段 ·",
-          "66c83284cf": "每日 token",
-          "b760c0b622": "用量最高的模型",
-          "2d9eb39264": "token 總數",
-          "beb6f24f37": "預計成本",
-          "da62578d9d": "用量",
-          "0eb31e79ee": "Orca IDE",
-          "960324e9b8": "事件",
-          "6adac63cfe": "輪次"
-        },
-        "StatsPane": {
-          "42d3e0bdf7": "用量分析供應商：{{value0}}",
-          "c79f073d4c": "用量分析",
-          "a58aba506f": "已建立 PR",
-          "1c96f433e2": "代理程式工作時間",
-          "9dbec9e675": "已啟動代理程式",
-          "73ed07859c": "啟動第一個代理程式以開始統計",
-          "1e696db2f6": "OpenCode",
-          "7d26110cea": "Codex",
-          "85457c02fe": "Claude",
-          "b2cf4310ce": "概覽",
-          "grokUsageTab": "Grok",
-          "trackingSince": "自 {{value0}} 開始追蹤"
-        },
-        "UsageOverviewPane": {
-          "33f7b043d2": "供應商",
-          "70f36452d4": "快取占比",
-          "327603fe8b": "活躍天數",
-          "0eaf937335": "預計成本",
-          "3887b94ce5": "token 總數",
-          "2d13e57f72": "啟用 OpenCode",
-          "2f1ee2878b": "啟用 Codex",
-          "0ea0cae435": "啟用 Claude",
-          "6c00c46815": "啟用供應商以掃描本機代理程式日誌並建置組合的 token 帳本。",
-          "49405ccc8d": "開始追蹤 token",
-          "ca6bc5fded": "重新整理",
-          "e06d1baf5c": "重新整理用量概覽",
-          "c760c481c5": "用量概覽",
-          "55c910f4f1": "- 部分模型價格不詳",
-          "enableMuse": "啟用 Muse",
-          "noLocalUsageYet": "目前尚未找到本機 Claude、Codex、OpenCode 或 Muse 用量。下一次代理程式工作階段寫入 Token 記錄後，這裡就會顯示資料。",
-          "providersEnabledWithData": "{{enabled}} 個已啟用 - {{withData}} 個有資料",
-          "sessionCount_other": "{{formatted}} 個工作階段"
-        },
-        "share": {
-          "card": {
-            "utils": {
-              "19f4b4dc75": "github.com/stablyai/orca",
-              "d864fc5f98": "輸出",
-              "5d66fdd7c2": "輸入",
-              "7080aeaebb": "推理",
-              "4ee864629a": "快取輸入",
-              "33d38e2177": "輸出",
-              "c2d7b23d57": "輸入",
-              "9d166247ee": "快取寫入",
-              "cc28cb965e": "快取讀取"
-            }
-          }
-        },
-        "stats": {
-          "search": {
-            "cb6a9f0334": "快取",
-            "eaf251e183": "Token",
-            "6953af58e6": "opencode",
-            "b77826fca3": "codex",
-            "e9dc37d889": "claude",
-            "8efeae0b22": "追蹤",
-            "5acbe1fdf2": "時間",
-            "ef8bbf7739": "PR",
-            "ce8533f02e": "代理程式",
-            "0bba8ca244": "統計資料",
-            "0e2a0b6431": "用量",
-            "372debfac0": "統計資料",
-            "26bb901fcd": "Orca 統計、Claude／Codex／OpenCode／Muse Token 分析及 Grok 訂閱用量。",
-            "cb2430ae6a": "統計和用量",
-            "f8a1b2c3d4": "grok",
-            "e7f0a1b2c3": "訂閱",
-            "d6e9f0a1b2": "額度",
-            "a3b6c7d8e9": "grok 用量",
-            "9f2a3b4c5d": "xai",
-            "museKeyword": "muse"
-          }
-        },
-        "usage": {
-          "overview": {
-            "model": {
-              "bc474051e5": "OpenCode",
-              "eb220d193b": "Codex",
-              "544d6d4c16": "Claude"
-            },
-            "sections": {
-              "32330a6e66": "{{value0}}：{{value1}} token",
-              "57d1448ef8": "啟用",
-              "f6df0d7d6d": "更多的",
-              "1dd166c920": "較少的",
-              "52d9221dc0": "近期 token 活動熱圖",
-              "c424eb3f8e": "最好的：",
-              "69e2b50427": "每日強度",
-              "3a795542fa": "綜合 token 分佈",
-              "e65084cb4b": "推理",
-              "3bc4a01b24": "彙總已啟用供應商的輸入、輸出和快取 token。",
-              "4ff104da47": "token 分佈",
-              "0015facc1f": "快取",
-              "7f270458af": "輸出",
-              "9365b14a4e": "新輸入",
-              "3de9bf87fc": "還沒有模型",
-              "statusScanning": "掃描",
-              "statusEnabled": "啟用",
-              "statusOff": "關",
-              "recentCombinedActivity": "近期 Claude、Codex、OpenCode 與 Muse 的 Token 活動。",
-              "sessionsAndActivity": "{{sessions}} - {{activity}}",
-              "tokenTotal": "{{tokens}} token",
-              "sessionCount_other": "{{formatted}} 個工作階段",
-              "turnCount_other": "{{formatted}} 輪",
-              "eventCount_other": "{{formatted}} 個事件"
-            }
-          }
-        },
-        "UsageBreakdownSection": {
-          "7765a4c3e1": "不適用",
-          "247c93ca92": "• 推估價格"
-        },
-        "GrokUsagePane": {
-          "g8h9i0j1k2": "Grok 用量",
-          "b2d3e4f5c6": "來自 Grok CLI OAuth（~/.grok/auth.json）的每週訂閱額度。與狀態列使用同一來源。",
-          "c3e4f5a6b7": "在帳戶中設定",
-          "h9i0j1k2l3": " • {{value0}}",
-          "i0j1k2l3m4": "重新整理 Grok 用量",
-          "d4f5a6b7c8": "重新整理",
-          "e5a6b7c8d9": "已用每週額度",
-          "f6b7c8d9e0": "計費週期重設",
-          "a7b8c9d0e1": "Grok 帳戶設定"
-        },
-        "MuseUsagePane": {
-          "title": "Muse 用量追蹤",
-          "enableLabel": "啟用 Muse 用量分析",
-          "disabledDescription": "讀取本機 Muse 工作階段記錄，顯示 Token、模型與工作階段統計。",
-          "scopeAll": "所有本機 Muse 用量",
-          "optionsLabel": "Muse 用量選項",
-          "refreshAriaLabel": "重新整理 Muse 用量",
-          "emptyMessage": "此範圍目前沒有本機 Muse 用量資料。",
-          "noCostNote": "Muse 工作階段記錄包含 Token 數量，但不包含費用，因此不顯示費用估計。",
-          "recentSessionsDescription": "此範圍內最近的本機 Muse 工作階段。"
-        },
-        "usageFormatters": {
-          "notScannedYet": "尚未掃描",
-          "updatedAt": "更新於 {{time}}",
-          "unknownLocation": "未知位置"
-        },
-        "StatsHostScope": {
-          "remoteCaption": "記錄於 {{value0}} 的統計與用量。「啟用」和「重新整理」會作用於 {{value0}}。",
-          "tooOldTitle": "{{value0}} 目前還無法回報用量",
-          "tooOldBody": "它執行的是舊版 Orca。請更新 {{value0}} 上的 Orca，才能在這裡查看其 token 用量。"
-        }
-      },
       "sparse": {
         "SparseCheckoutPresetSelect": {
           "c4ac80151d": "新預設",
@@ -9519,18 +9096,6 @@
           "b9c2a85346": "切換按鈕位置",
           "dd7eb9270a": "狀態列"
         },
-        "AgentCacheTimerSection": {
-          "05de84a104": "1 小時",
-          "54395ecd7c": "5 分鐘",
-          "8b9e202e0a": "請將此設為與供應商的快取 TTL 相同的時間。預設值為 5 分鐘。",
-          "487b176240": "Claude 代理程式閒置後，在側邊欄中顯示倒數計時。",
-          "9c20253679": "在 Claude 代理程式閒置後顯示倒數計時。",
-          "fe590653c1": "Claude 會快取對話以降低成本。閒置過久後快取會過期，下一則訊息將以更高成本重新傳送完整上下文。此倒數計時可幫助你瞭解何時繼續。",
-          "80c454e8a6": "請將此設為與供應商的快取 TTL 相同的時間。",
-          "915265188a": "提示詞快取計時器",
-          "988e060497": "快取計時器",
-          "eec81ddfee": "計時器持續時間"
-        },
         "GeneralEditorSettingsSection": {
           "f80603d293": "在所有 Markdown 檢視中顯示 Markdown 筆記控制元件，並在代理程式交接操作中包含這些筆記。",
           "5f02e6fb21": "在 Markdown 檔案中顯示本機 Markdown 審查筆記控制元件。",
@@ -9586,10 +9151,6 @@
           "editor_preview_tabs": "瀏覽檔案時重複使用預覽分頁",
           "confirm_running_work_close": "關閉使用中的聊天或終端機前先確認",
           "5cb5475664": "關閉固定分頁前確認"
-        },
-        "GeneralSupportSection": {
-          "6922c1fa2b": "在 GitHub 上為 Orca 加上星號",
-          "964acc6bb4": "加上星號"
         },
         "GeneralUpdateSettingsSection": {
           "02dc082e70": "無法開始更新下載。",
@@ -9733,7 +9294,6 @@
         "IntegrationsPane": {
           "3ba07f933b": "連線至議題追蹤器，讓 Orca 能瀏覽任務，並使用關聯的上下文啟動工作區。",
           "70e885705b": "任務供應商",
-          "1683acbac4": "連線 Orca 可用於 PR、合併要求、檢查和審查狀態的原始碼主機。",
           "298c65ecac": "審查供應商"
         },
         "KagiSessionLinkForm": {
@@ -9914,7 +9474,6 @@
           "05f5c5ab50": "代理程式需要輸入"
         },
         "OpenAiTranscriptionKeyDialog": {
-          "d246b2bdb3": "本機執行階段金鑰使用 Electron 加密儲存（如果可用）儲存在 ~/.orca 中。",
           "c3380e4ca5": "sk-...",
           "2f797018f0": "API 金鑰已設定",
           "07ed3e512e": "僅當選擇 OpenAI 語音模型時，音訊才會傳送到 OpenAI。",
@@ -9987,24 +9546,10 @@
         "PrivacyDiagnosticBundleControls": {
           "dc8404a930": "建立診斷檔案",
           "a5acaffdb6": "放棄",
-          "aca2c8a367": "傳送給支援團隊",
-          "798b6f0be5": "開啟檢視檔案",
-          "2ae9a6b63e": "完成",
-          "7f14a1733c": "刪除已傳送檔案",
-          "2801d4ce22": "複製參考 ID",
-          "d8be621237": "請先開啟檢視檔案。",
-          "61676df223": "診斷資訊已傳送。請將此參考 ID 分享給支援團隊：{{value0}}。",
-          "fd7b3891af": "你已開啟檢視檔案（{{value0}}）。可以將此檔案傳送給支援團隊，或將其丟棄。",
-          "62340d4439": "檢視檔案已準備好（{{value0}}）。開啟它檢視將傳送的內容，然後選擇是否傳送給支援團隊。",
-          "19ec5e29b3": "將最近的應用程式活動和錯誤收集到一個已遮蔽敏感資訊的檔案中，供你在傳送前檢視。只有在你選擇傳送後才會上傳。"
+          "798b6f0be5": "開啟檢視檔案"
         },
         "PrivacyDiagnosticsSection": {
-          "af2fc82cde": "將應用程式診斷資訊傳送給支援團隊",
-          "c18cbe45df": "已刪除傳送的診斷資訊",
-          "7a4944595b": "無法複製參考 ID",
-          "13eb2c65a1": "已複製參考 ID",
           "860bca9ec9": "已丟棄檢視檔案",
-          "49fc6c80e8": "診斷資訊已傳送",
           "db3228e01a": "已開啟檢視檔案",
           "a2b3505c77": "已建立檢視檔案"
         },
@@ -10366,14 +9911,12 @@
           "8b017f2506": "實驗性",
           "499c1cd7f9": "用於故障排除的低階相容性設定。",
           "1c87f8d024": "進階",
-          "c1b43dc4e2": "匿名使用資料和遙測控制。",
           "9b83cc62c2": "從終端機啟動的開發工具所需的 macOS 隱私權限。",
           "65660d4548": "macOS 權限",
           "c6c01ac209": "透過手機控制終端機和代理程式。",
           "c40dadaac8": "行動版",
           "c2ee313198": "透過 SSH 使用已有機器處理檔案、終端機、Git 和工作區。",
           "7686cb5c36": "將此瀏覽器連線到已儲存的 Orca 伺服器。",
-          "8acf3f22e0": "Orca 統計、Claude／Codex／OpenCode／Muse token 分析及 Grok 訂閱用量。",
           "a737a4bb22": "常見操作的鍵盤快速鍵。",
           "23bf7a1ad4": "快速鍵",
           "7210ac09c4": "針對代理程式活動和終端機事件的原生桌面通知。",
@@ -10389,7 +9932,6 @@
           "b79b5b31e9": "Shell、算繪器、工作階段和終端機行為。",
           "3de4bbb841": "終端機",
           "cfa34f4465": "分支命名、基底參照和 Git AI Author。",
-          "b07041697f": "連線 GitHub、GitLab、Linear 和原始碼代管服務。",
           "c9ca101a3b": "整合",
           "f9b77539fd": "工作區預設值、應用程式設定和維護。",
           "7807c11c4d": "一般",
@@ -10427,7 +9969,6 @@
           "3eac6fb97f": "開發工具",
           "4198aae333": "AI 供應商帳戶",
           "3f3e11cb5d": "電腦控制",
-          "084f34826d": "統計和用量",
           "742ca66ea6": "隱私與遙測",
           "c2bb9fc528": "浮動工作區",
           "f1fddf7764": "輸入與編輯",
@@ -10489,7 +10030,6 @@
           "25b0004fbf": "終端機作用中",
           "781cb74d22": "從終端機窗格執行。",
           "cb02e00202": "終端機",
-          "d8c988dab4": "~/.orca/keybindings.json",
           "shortcutUnavailable": "此快速鍵已不再可用。",
           "9a3a3ca03d": "鍵盤快速鍵"
         },
@@ -11130,11 +10670,6 @@
             "042c551bc5": "設定",
             "f412abbba5": "claude",
             "5ded38b843": "codex",
-            "7e15b89f6e": "伺服器",
-            "ff457e1e7b": "常駐程式 守護行程 常駐行程",
-            "9f3becc4e8": "共用",
-            "34337ed5c7": "隔離",
-            "9a84e65118": "代理程式概覽",
             "be7ea3553b": "分頁",
             "6956646a1e": "標題",
             "32836788b0": "產生的標題",
@@ -11316,13 +10851,6 @@
             "museUsageDescription": "在狀態列中顯示 Muse 訂閱配額。",
             "muse": "muse",
             "meta": "meta",
-            "statusBarUsageFormat": {
-              "title": "用量格式",
-              "description": "使用預留位置自訂各供應商用量在狀態列中的顯示方式。",
-              "format": "格式",
-              "template": "範本",
-              "placeholder": "預留位置"
-            },
             "37e6b58b0e": "使用者介面縮放",
             "931c53cd16": "Claude 用量",
             "1b404ee6ad": "顯示 Orca Mobile 按鈕",
@@ -11700,13 +11228,6 @@
         },
         "general": {
           "search": {
-            "bdfb6dc21b": "喜歡",
-            "e6b01c8e30": "回饋",
-            "b65665703a": "支援",
-            "06ea5a69a6": "GitHub",
-            "e4fb4516d0": "星星",
-            "e0b8c8bc25": "透過 gh CLI 在 GitHub 上為此專案加上星號，以示支援。",
-            "36a72f0d9e": "在 GitHub 上為 Orca 加上星號",
             "95b63edde7": "claude",
             "3462308bd3": "Token",
             "660528b048": "成本",
@@ -11946,37 +11467,11 @@
             "c450244ad7": "整合",
             "7319e3015b": "Linear",
             "16a486a49d": "連線 Linear 以瀏覽和連結議題。",
-            "20540996ef": "憑證",
-            "2ec2bd328c": "API 權杖",
-            "7345b7c3e6": "Atlassian",
-            "e1263dd748": "Jira",
-            "76f6af7c57": "連線 Jira Cloud 或更新 Jira API 權杖憑證。",
-            "8c568d761c": "PR",
-            "33180e8c10": "自行架設",
-            "129fc59aa8": "Gitea",
-            "d0d019dc29": "透過 API 權杖環境變數進行 Gitea 身分驗證。",
-            "03a7b275be": "ADO",
-            "ed63380247": "Azure Repos",
-            "b38b5d27f1": "Azure DevOps",
-            "7b1f3984bb": "透過權杖環境變數進行 Azure DevOps Repos 身分驗證。",
-            "50d20817f7": "bitbucket",
-            "371ee914d2": "合併請求",
-            "581844769a": "MR",
-            "b40cbe5de4": "glab",
-            "b939695c69": "GitLab",
-            "6e2ab619c6": "透過 glab CLI 進行 GitLab 身分驗證。",
             "41ccade05c": "gh",
             "b79c21bd42": "GitHub",
             "7166b9090c": "透過 gh CLI 進行 GitHub 身分驗證。",
-            "760e2446e0": "使用已儲存的 API 權杖或環境變數進行 Bitbucket Cloud 驗證。",
-            "af5ae87847": "存取權杖",
-            "d8906d60a9": "Jira 整合",
-            "9e238582e8": "Bitbucket 整合",
             "a17a94d0b0": "GitHub 整合",
-            "86a08aa60c": "Gitea 整合",
-            "cd74b2f587": "GitLab 整合",
-            "d905b3ecee": "Linear 整合",
-            "b3efe7ab71": "Azure DevOps 整合"
+            "d905b3ecee": "Linear 整合"
           }
         },
         "jira": {
@@ -13063,7 +12558,6 @@
           "followsGlobalDefault": "此專案遵循「設定 > 專案執行環境」中的預設值。"
         },
         "PrivacyDiagnosticsRows": {
-          "5a7cbe069a": "已設定 DO_NOT_TRACK=1，建立和傳送診斷檔案已停用。",
           "63d03261d1": "已設定 ORCA_TELEMETRY_DISABLED=1，建立和傳送診斷檔案已停用。",
           "d37e92a06b": "已設定 ORCA_DIAGNOSTICS_DISABLED=1，應用程式診斷已關閉。",
           "5ebb31e1fb": "正在 CI 中執行，診斷已關閉。",
@@ -13159,13 +12653,6 @@
           "notificationPlayground": "通知測試面板",
           "notificationPlaygroundDescription": "用於檢查提示版面配置、恢復操作和長文案換行的開發專用觸發器。",
           "devOnly": "僅開發",
-          "orcaCloud": "Orca Cloud",
-          "orcaCloudDescription": "僅限開發環境的第一方雲端登入預覽。在正式環境中隱藏；在開發環境中，設定 ORCA_CLOUD_API_URL 和 ORCA_CLOUD_CLIENT_ID 後也會出現在側邊欄帳戶切換器中。",
-          "orcaCloudStatus": "狀態",
-          "orcaCloudSignOut": "登出",
-          "orcaCloudConnect": "連線設定檔",
-          "orcaCloudRefresh": "重新整理狀態",
-          "orcaCloudNotConfigured": "設定 ORCA_CLOUD_API_URL 和 ORCA_CLOUD_CLIENT_ID 以在此開發版本中預覽 Orca Cloud 登入。",
           "deleteAnywayClicked": "已點選「仍然刪除」"
         },
         "EphemeralVmRecipeRow": {
@@ -13791,7 +13278,6 @@
           "63b8513f1e": "開啟管理工作階段"
         },
         "artifacts": {
-          "signIn": "登入 Orca",
           "title": "成品",
           "description": "與團隊分享 HTML 和 Markdown 檔案，並管理公開連結。",
           "howToTitle": "如何使用成品",
@@ -13803,10 +13289,6 @@
           "manageStepTitle": "在 Orca 中管理成品",
           "manageStepDescription": "從側邊欄開啟成品以預覽或刪除連結。",
           "showButtonDescription": "在側邊欄顯示「成品」捷徑。",
-          "openArtifactsDescriptionV2": "預覽、複製和管理透過你的帳戶分享的連結。",
-          "signInTitle": "登入以分享成品",
-          "signInDescription": "使用 Orca 帳戶上傳成品並管理公開連結。",
-          "signInAgain": "重新登入",
           "enableStepTitle": "啟用成品分享",
           "enableStepWebDescription": "在主機裝置的 Orca 桌面應用程式中開啟「設定」→「成品」，並啟用發布。",
           "enableStepDescription": "開啟上方的「允許發布公開成品連結」。",
@@ -13903,29 +13385,6 @@
           "b3249d1abc": "GitHub 帳戶"
         },
         "shareSkills": {
-          "description": "透過未列出的連結分享你的技能。任何擁有它的人都可以安裝它們。",
-          "allowAgentPublishing": "允許代理程式和 Orca CLI 發布技能連結",
-          "allowAgentPublishingDescription": "讓命令發布明確指定名稱的已安裝技能。技能資料夾可以包含腳本、設定或機密，因此預設此功能處於關閉狀態。",
-          "allowAgentPublishingWebDescription": "僅限桌面。在主機裝置上開啟「設定」→「分享技能」以變更此設定。",
-          "selectTitle": "選擇一項或多項技能",
-          "selectDescription": "開啟「技能」，選擇「分享技能」，然後選擇要打包並透過同一個連結分享的技能。",
-          "reviewTitle": "審查並發布",
-          "reviewDescription": "上傳不可變更的套件前，請先審查其中的檔案、腳本和可執行檔。",
-          "copyTitle": "複製未列出的連結",
-          "copyDescription": "知道該連結的任何人都可以在不登入的情況下檢查並安裝所有或選定的技能。",
-          "manageTitle": "管理或撤銷連結",
-          "manageDescription": "撤銷會阻止將來的存取。已安裝在另一台機器上的技能仍保留在那裡。",
-          "linkTitle": "未列出的技能連結",
-          "linkDescription": "分享的套件無法在 Orca 中搜尋或列出。該連結是憑證，因此僅將其傳送給你信任的人。",
-          "signInTitle": "登入以分享技能",
-          "signInWebDescription": "Orca 桌面應用程式提供發布和連結管理。",
-          "signInDescription": "使用你的 Orca 帳戶發布套件並管理其連結。收件者不需要帳戶。",
-          "signInAgain": "重新登入",
-          "signIn": "登入 Orca",
-          "howToTitle": "如何分享技能",
-          "howToDescription": "透過同一個連結發布一項技能或一個套件，例如包含 30 項技能的集合。",
-          "openSkillsDescription": "發布套件、從連結安裝或管理已安裝和共享的技能。",
-          "searchDescription": "透過未列出的連結分享你的技能。任何擁有它的人都可以安裝它們。",
           "linksReconnect": "再次登入以管理共用連結。",
           "linksUnavailable": "共用連結目前不可用。",
           "linkCopied": "分享連結已複製",
@@ -13936,18 +13395,7 @@
           "noActiveLinks": "目前沒有啟用中的連結。從「技能」發布技能套件即可建立連結。",
           "copyLink": "複製連結",
           "confirmUnshare": "確認取消共享",
-          "unshare": "取消分享",
-          "showButton": "顯示技能按鈕",
-          "showButtonDescription": "在側邊欄顯示技能捷徑。",
-          "keywordSkills": "技能",
-          "keywordShare": "分享",
-          "keywordBundle": "套件",
-          "keywordLink": "連結",
-          "keywordUnlisted": "未公開列出",
-          "keywordRevoke": "撤銷",
-          "ca754fefa1": "分享技能",
-          "57e360b791": "在「技能」中管理",
-          "c07ba8ab0b": "開啟技能"
+          "unshare": "取消分享"
         },
         "bitbucket": {
           "credentials": {
@@ -14164,8 +13612,6 @@
             "unverifiable": "未完成：Orca 無法確認此伺服器上正在執行什麼。請在可連線至主機時重試。",
             "migration": "未完成：遷移到此伺服器的操作尚未完成。請先繼續該操作。",
             "deferred": "尚未完成：伺服器尚未準備好執行此操作。請稍後重試。",
-            "stopIncomplete": "未完成：Orca 無法確認目前的伺服器已結束，因此沒有開始更新。請先檢查主機上 ~/.orca-remote 中伺服器安裝資料夾內的 orcad.log，再重試。",
-            "rollbackStopIncomplete": "未完成：Orca 無法確認目前的伺服器已結束，因此沒有回復舊版。請先檢查主機上 ~/.orca-remote 中伺服器安裝資料夾內的 orcad.log，再重試。",
             "failed": "Orca 無法在伺服器上完成此操作。請重試。",
             "wslMoveRunning": "未完成：有專案正在移至此伺服器。移動完成後，Orca 會更新它。",
             "recoveryRequired": "未完成：中斷的更新或停止作業正佔用此主機。如果 Orca 提供「恢復」或「取消停止」，請使用後再重試。",
@@ -14233,20 +13679,6 @@
           "windowsNoExtractor": "此 Windows 主機既沒有 tar.exe，也沒有 PowerShell 的 Expand-Archive，因此 Orca 無法在該處解壓縮伺服器。請在主機上安裝 Windows PowerShell 5.1，再重新連線。",
           "linkedProjects": "此主機的 Orca 伺服器已有 {{paths}}，因此此桌面現在使用伺服器的副本。此桌面在那裡的分頁和 {{count}} 個自動化未被遷移，它在那裡建立的工作樹會顯示為外部工作樹。",
           "olderTerminals": "由舊版本 Orca 啟動的 {{count}} 個終端機仍在此主機上執行，且不會自行停止。請在該版本的 Orca 中關閉它們，或在主機上結束它們，然後重新連線。"
-        },
-        "ZcodeCliSetupSection": {
-          "title": "透過 ZCode 使用 GLM",
-          "description": "登入後即可將 GLM 用作程式設計代理程式。上方的配額 API 金鑰僅用於監控用量；ZCode 自行管理登入和模型選擇。",
-          "help": "選擇對應方案網站的瀏覽器登入，或使用 ZCode 的隱藏輸入 API 金鑰設定。登入後，啟動 ZCode 並使用 /model 選擇 GLM 模型。",
-          "zai": "Z.AI 瀏覽器登入",
-          "bigmodel": "BigModel 瀏覽器登入",
-          "apiKey": "ZCode API 金鑰設定",
-          "close": "關閉設定終端機",
-          "loading": "正在載入登入終端機…",
-          "terminalTitle": "ZCode 登入",
-          "terminalLabel": "ZCode 登入終端機",
-          "apiKeyInstructions": "按 Enter 啟動 ZCode，然後輸入 /login 並選擇方案網站的 API 金鑰選項。依照 ZCode 的提示詞輸入金鑰，輸入內容會隱藏。",
-          "oauthInstructions": "按 Enter 執行登入命令，然後開啟 ZCode 輸出的授權網址。登入資訊儲存在此終端機的執行主機上。"
         },
         "ZcodePlanAccountsSection": {
           "site": {
@@ -14577,17 +14009,6 @@
           "reclaimedNotStarted": "已清除鎖定，但 Orca 伺服器未啟動。",
           "manualDeleteCommand": "在主機上手動刪除鎖定檔：",
           "manualDeleteWarning": "確認沒有其他共用此家目錄的電腦使用此設定檔執行 Orca 後，才可執行此操作。"
-        },
-        "claudeSubagentNavigation": {
-          "title": "Claude 子代理程式導覽",
-          "description": "從側邊欄開啟 Claude 子代理程式。會在 Claude 的 keybindings.json 中新增快速鍵，並在新的 Orca 窗格中載入 Orca mod。需要 Claude 2.1.300+ 和狀態掛鉤。關閉時會移除 Orca 新增的快速鍵；已刪除的快速鍵不會復原。",
-          "search": {
-            "subagent": "子代理程式",
-            "navigation": "導覽",
-            "plugin": "外掛",
-            "mod": "mod",
-            "shortcut": "快速鍵"
-          }
         },
         "notification": {
           "settings": {
@@ -15043,20 +14464,6 @@
           "codexSignInTimedOut": "Codex 登入花費太久，未能完成。請再試一次。",
           "codexSignInUnavailable": "Codex 登入暫時無法使用。請過一分鐘再試一次。",
           "claudeSignInFailed": "Claude 登入失敗。請再試一次。"
-        },
-        "StatusBarUsageFormatSetting": {
-          "reset": "重設",
-          "previewLabel": "預覽",
-          "previewBuiltin": "留空以使用 Orca 的內建格式。",
-          "placeholder": {
-            "provider": "供應商名稱",
-            "plan": "方案（Codex）",
-            "windows": "用量週期百分比",
-            "reset": "距離重設的時間，例如 3h 15m",
-            "resetAt": "重設的時刻，例如 20:50",
-            "optional": "其中任一預留位置為空時，整段省略",
-            "namedUsagePools": "命名用量池，例如 Antigravity 與 Cursor 方案池"
-          }
         },
         "RepositoryRemoveProjectSection": {
           "filesNoteVmRecipe": "虛擬機器環境範本決定是否刪除其環境與檔案。",
@@ -23491,11 +22898,6 @@
           "bold": "粗體",
           "bright": "亮色",
           "ansi": "ansi"
-        },
-        "claudeCodeThemeSync": {
-          "description": "這台電腦上的 Claude Code 會使用你的終端機配色，並即時跟隨主題變更，包括在 Orca 之外。關閉此選項會還原你先前的 Claude Code 主題。在 Claude Code 中選擇主題會停止同步。",
-          "claude": "claude",
-          "9353305ea6": "讓 Claude Code 與終端機主題一致"
         }
       },
       "nativeChat": {
@@ -24002,10 +23404,6 @@
           "unsupported": "請更新 {{host}} 上的 Orca，才能在該主機使用此設定。",
           "cancel": "取消",
           "turnOn": "開啟",
-          "codexHistoryBadge": "Codex 歷史記錄：{{size}}",
-          "codexHistoryBadgeAtLeast": "Codex 歷史記錄：{{size}}+",
-          "codexHistoryTooltip": "Codex 在 {{host}} 上存放自身聊天記錄所用的空間，包括你仍保有的工作區中的聊天。",
-          "codexHistoryTooltipAtLeast": "Codex 在 {{host}} 上存放自身聊天記錄至少用了這麼多空間，包括你仍保有的工作區中的聊天。",
           "chat": "聊天",
           "transcripts": "對話記錄",
           "diskSpace": "磁碟空間",
@@ -24013,10 +23411,6 @@
           "chatHistory": "刪除聊天記錄",
           "orcaConfirmTitle": "刪除已刪除工作區的 Orca 聊天？",
           "orcaConfirmDescription": "Orca 會刪除已不存在的工作區中的 Orca 聊天，今天以前刪除的工作區也包括在內。現有工作區中的聊天會保留。刪除的聊天無法復原。",
-          "cliConfirmTitle": "刪除已刪除工作區的 Claude Code 和 Codex 歷史記錄？",
-          "cliConfirmDescription": "Orca 會刪除已不存在的工作區中的 Claude Code 和 Codex 聊天，今天以前刪除的工作區也包括在內。現有工作區中的聊天會保留。刪除的聊天無法復原。",
-          "cliTitle": "刪除工作區時一併刪除 Claude Code 和 Codex 歷史記錄",
-          "cliDescription": "已刪除工作區中的 Claude Code 和 Codex 對話記錄會自動移除，以釋放磁碟空間。移除後無法復原。",
           "orcaTitle": "刪除工作區時一併刪除 Orca 聊天",
           "orcaDescription": "已刪除工作區中的 Orca 聊天會自動移除，以釋放磁碟空間。移除後無法復原。",
           "legacyTitle": "刪除工作區時一併刪除代理程式歷史記錄",

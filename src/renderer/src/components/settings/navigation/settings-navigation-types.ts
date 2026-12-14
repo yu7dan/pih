@@ -39,7 +39,6 @@ const SETTINGS_NAV_TARGETS = [
   'dev',
   'voice',
   'shortcuts',
-  'stats',
   'ssh',
   'experimental',
   'plugins',
@@ -48,11 +47,8 @@ const SETTINGS_NAV_TARGETS = [
   'orchestration',
   'artifacts',
   'session-history',
-  'share-skills',
-  'shared-links',
   'automations',
   'bots',
-  'orca-account',
   'linear',
   'setup-guide',
   'servers',
@@ -74,7 +70,9 @@ const SETTINGS_NAV_INTENTS = [
 const SETTINGS_NAV_TARGET_SET: ReadonlySet<string> = new Set(SETTINGS_NAV_TARGETS)
 const SETTINGS_NAV_INTENT_SET: ReadonlySet<string> = new Set(SETTINGS_NAV_INTENTS)
 
-export type SettingsNavTarget = (typeof SETTINGS_NAV_TARGETS)[number]
+/** Panes removed in Pih; kept in the type so legacy call sites still compile, rejected by validation. */
+export type RetiredSettingsNavTarget = 'orca-account' | 'stats' | 'share-skills' | 'shared-links'
+export type SettingsNavTarget = (typeof SETTINGS_NAV_TARGETS)[number] | RetiredSettingsNavTarget
 export const FULL_DISK_ACCESS_SETTINGS_TARGET_ID = 'developer-permissions-full-disk-access'
 export const BROWSER_TERMINAL_LINK_ACTIONS_SETTINGS_TARGET_ID = 'browser-terminal-link-actions'
 export const BROWSER_CLIENT_HOSTED_REMOTE_SETTINGS_TARGET_ID = 'browser-client-hosted-remote'

@@ -57,12 +57,7 @@
         "customCommandDescription": "选择自定义命令的配置共用此命令行，使用 {prompt} 将输入作为参数传递，否则通过标准输入传递",
         "saveFailed": "无法保存聊天命名设置",
         "searchAgent": "代理",
-        "searchTemplate": "命令模板",
-        "antigravity": "用 Antigravity 生成聊天标题",
-        "antigravityEnterprise": "将每个聊天的第一条消息发送给 Antigravity 来命名，会占用你的 Gemini Enterprise 配额",
-        "antigravityApiKey": "将每个聊天的第一条消息发送给 Antigravity 来命名，费用计入你的 Gemini API 密钥",
-        "antigravityAgentPlatform": "将每个聊天的第一条消息发送给 Antigravity 来命名，费用计入你的 Google Cloud 项目",
-        "antigravityGoogle": "将每个聊天的第一条消息发送给 Antigravity 来命名，会占用你 Google 账户的 Antigravity 配额"
+        "searchTemplate": "命令模板"
       },
       "providers": {
         "title": "提供方",
@@ -168,28 +163,15 @@
         "german": "Deutsch"
       },
       "statusBar": {
-        "claudeToggleDescription": "显示当前工作区的 Claude Token 与费用消耗情况",
-        "codexToggleDescription": "显示当前工作区的 Codex Token 与费用消耗情况",
-        "geminiToggleDescription": "显示当前工作区的 Gemini Token 与费用消耗情况",
-        "opencodeGoToggleDescription": "显示当前工作区的 OpenCode Go Token 与费用消耗情况",
-        "kimiToggleDescription": "显示当前工作区的 Kimi 订阅使用情况",
-        "minimaxToggleDescription": "显示当前工作区的 MiniMax 订阅使用情况",
         "sshToggleDescription": "当有可用的 SSH 和远程 Orca 主机时显示它们",
         "resourceUsageToggleDescription": "显示资源管理器，点击可查看 CPU、内存、会话、守护进程控制和工作区磁盘扫描",
         "portsToggleDescription": "显示实时工作区端口，点击可查看工作区范围的端口和外部监听器",
-        "grokToggleDescription": "通过 Grok CLI 登录后显示 Grok 订阅额度使用情况",
-        "cursorToggleDescription": "通过 cursor-agent 或 Cursor IDE 登录后显示 Cursor 套餐用量",
-        "zcodeToggleDescription": "显示 ZCode 编码计划配额使用情况",
-        "museToggleDescription": "显示 Muse CLI 提供的 Muse 订阅配额",
         "gitBlameTitle": "Git blame",
         "gitBlameDescription": "在状态栏中显示光标所在行的最后修改者",
         "gitBlameKeywordBlame": "追溯",
         "gitBlameKeywordAuthor": "作者",
         "gitBlameKeywordCommit": "提交",
-        "gitBlameToggleDescription": "显示光标所在行的作者和修改时间，点击可打开对应的提交",
-        "antigravityToggleDescription": "显示当前工作区的 Antigravity 订阅使用情况",
-        "deepseekToggleDescription": "显示 DeepSeek API 预付余额",
-        "copilotToggleDescription": "显示你的 GitHub Copilot CLI 账户剩余的 AI 额度"
+        "gitBlameToggleDescription": "显示光标所在行的作者和修改时间，点击可打开对应的提交"
       },
       "menuBarIcon": {
         "description": "在 macOS 菜单栏中保留 Orca 快捷方式和活动指示器",
@@ -506,14 +488,6 @@
       "permissionsTitle": "权限",
       "permissionsChoiceExplanation": "每个智能体无需询问即可执行的操作。你可以在下方为单个智能体单独设置",
       "permissionEachOwn": "各智能体自己的设置",
-      "codexTerminalServerIsolation": {
-        "title": "每个 Codex 终端使用独立服务器",
-        "description": "可确保 Orca 的状态显示和关闭标签页正常工作，关闭后将使用 Codex 的共享服务器及其代理概览，仅对新终端生效"
-      },
-      "codexSharedServerWarning": {
-        "title": "Codex 标签页共享服务器时提醒",
-        "description": "当你自行启动的 Codex 与其他标签页共享服务器时显示提示，因为其代理状态可能不准确"
-      },
       "environmentName": "环境变量名称",
       "environmentValue": "{{name}} 的值",
       "savedEnvironment": "已保存的值 · 输入以替换",
@@ -569,12 +543,6 @@
       "rowPermissionsLabel": "{{agent}} 权限",
       "replaceWithPermissionMode": "替换为{{mode}}",
       "approveForMe": "代我批准",
-      "codexHistorySharing": {
-        "title": "在账户之间共享 Codex 历史记录",
-        "description": "让每个 Codex 账户以及你自己的 ~/.codex 都能继续在其他账户中开始的对话。关闭后，每个账户的历史记录将保持独立。关闭不会移除任何已共享的内容",
-        "unsupported": "请更新 {{host}} 上的 Orca 以在那里更改此设置",
-        "updateFailed": "无法更新 {{host}} 上的设置"
-      },
       "installCliForTerminal": "安装 {{value0}} CLI 即可在终端中打开",
       "chatRuntime": "聊天运行时",
       "chatChoiceTitle": "以聊天或 CLI 打开",
@@ -750,7 +718,6 @@
         "deleteNotConfigured": "此构建版本未配置诊断信息上传端点",
         "createFailed": "无法创建查看文件",
         "openFailed": "无法打开查看文件",
-        "sendFailed": "无法发送诊断信息",
         "discardFailed": "无法丢弃查看文件",
         "deleteFailed": "无法删除已发送的诊断信息"
       }
@@ -792,15 +759,6 @@
       "710343e374": "格式化程序命令",
       "placeholder": "npx --no-install prettier --stdin-filepath \"${file}\""
     },
-    "sharedLinks": {
-      "bots": "Bots",
-      "skills": "技能",
-      "title": "分享链接",
-      "description": "你已发布的链接",
-      "keywordBots": "bots",
-      "keywordSkills": "技能",
-      "keywordShare": "分享"
-    },
     "groupHooks": {
       "example": "示例：在每个仓库中创建一个工作树（仅限此计算机）",
       "useExample": "使用此示例",
@@ -809,80 +767,6 @@
       "supportedKeys": "只定义受支持的键：`scripts` 和 `setup`",
       "supportedArchiveKeys": "只定义受支持的键：`scripts`、`setup` 和 `archive`",
       "invalidArchive": "文件存在，但 Orca 找不到有效的设置或归档脚本"
-    },
-    "uninstall": {
-      "groupTitle": "卸载",
-      "title": "卸载 Orca",
-      "searchDescription": "移除智能体钩子、orca 命令、orca serve 服务器和 SSH 主机上的钩子",
-      "keywords": {
-        "uninstall": "卸载",
-        "remove": "移除",
-        "delete": "删除",
-        "cleanup": "清理",
-        "hooks": "钩子"
-      },
-      "copyCommand": "复制命令",
-      "quit": "退出 Orca",
-      "next": {
-        "unknown": "退出 Orca，然后删除应用",
-        "macApp": "退出 Orca，然后将它从“应用程序”文件夹拖到废纸篓",
-        "homebrew": "Orca 是通过 Homebrew 安装的，运行以下命令即可移除应用：",
-        "linuxPackage": "运行以下命令即可移除软件包：",
-        "windows": "请在 Windows 卸载程序中完成卸载，卸载程序打开时 Orca 会退出",
-        "appImage": "退出 Orca，然后删除 <path>{{path}}</path>"
-      },
-      "openUninstaller": "打开卸载程序",
-      "agentStatusOff": "智能体状态已关闭，除非你在“设置 → 智能体”中重新开启，否则 Orca 不会再添加钩子",
-      "loadFailed": "Orca 无法检查它安装了哪些内容",
-      "tryAgain": "重试",
-      "keeps": "项目、工作树和 Orca 设置会保留",
-      "keepsShared": "{{name}} 也已安装，因此与它共用的钩子也会保留",
-      "closesTerminals": "打开的终端将会关闭",
-      "removing": "正在移除…",
-      "button": "卸载",
-      "uninstalling": "正在卸载…",
-      "rows": {
-        "hooksIn": "{{targets}}的钩子",
-        "cliCommand": "PATH 中的 <cmd>{{name}}</cmd> 命令行工具",
-        "service": "<cmd>orca serve</cmd> 服务器",
-        "hookScripts": "钩子脚本",
-        "terminalDaemon": "终端后台进程"
-      },
-      "retry": "重试",
-      "hookTargets": {
-        "agents_other": "{{count}} 个智能体",
-        "sshHosts_other": "{{count}} 个 SSH 主机"
-      },
-      "path": {
-        "codexAccount": "Orca 管理的 Codex 账户",
-        "appData": "Orca 应用数据"
-      },
-      "host": {
-        "ssh": "SSH",
-        "connected": "已连接",
-        "notConnected": "未连接",
-        "notConnectedRetry": "未连接。请连接此主机，然后点击“重试”"
-      },
-      "summary": {
-        "hooksIn": "{{targets}}的钩子",
-        "cliCommand": "<cmd>{{name}}</cmd> 命令行工具",
-        "service": "<cmd>orca serve</cmd> 服务器",
-        "terminalDaemon": "终端后台进程",
-        "hookScripts": "钩子脚本",
-        "nothing": "应用之外没有需要移除的内容",
-        "loading": "正在检查 Orca 安装了哪些内容…",
-        "done": "已移除，删除应用即可完成卸载",
-        "problems_other": "删除应用前，还有 {{count}} 项需要你处理",
-        "stillInUse": "部分 Orca 文件仍在使用中，暂时保留"
-      },
-      "status": {
-        "running": "正在移除",
-        "done": "完成",
-        "problem": "需要处理",
-        "kept": "已保留"
-      },
-      "stepFailed": "Orca 无法完成此步骤",
-      "finishFailed": "Orca 无法完成此操作"
     },
     "notifications": {
       "perfNotices": {
@@ -939,7 +823,6 @@
           "auto_save": "自动保存",
           "source": "来源",
           "share": "分享",
-          "star": "星标",
           "gsd": "GSD",
           "update": "更新",
           "markdown": "markdown",
@@ -2829,7 +2712,6 @@
         "225071c560": "实验性",
         "e338c507c1": "排查问题用的底层兼容性设置",
         "580a04cd81": "高级",
-        "8400cfe1c1": "匿名使用数据与遥测控制",
         "3618579df6": "隐私与遥测",
         "65ec7d1968": "终端启动的开发者工具所需的 macOS 隐私权限",
         "d91ae31fbd": "macOS 权限",
@@ -2862,7 +2744,6 @@
         "85f4fd7710": "任务来源",
         "ab4b21b58e": "分支命名、基础引用和 Git AI Author",
         "09607cb0fe": "Git 和源代码控制",
-        "33a5e1d597": "连接 GitHub、GitLab、Linear 和代码托管服务",
         "2b043783ef": "集成",
         "2cd4ea75da": "工作区默认值、应用设置与维护",
         "13241992bd": "通用",
@@ -5839,312 +5720,6 @@
           }
         }
       },
-      "stats": {
-        "ClaudeUsageDailyChart": {
-          "2a6360c7cb": "缓存写入",
-          "61c58f8976": "缓存读取",
-          "7d2efeff5e": "输出",
-          "d7fb787e6b": "输入",
-          "a7902d3c1d": "Token",
-          "059945f71d": "按天汇总的输入、输出、缓存读取和缓存写入",
-          "c9f7cd30e9": "每日使用量"
-        },
-        "ClaudeUsagePane": {
-          "21ea00bfa8": "缓存",
-          "a8b7487ff7": "输出",
-          "faf3444859": "输入",
-          "0f03975d59": "轮次",
-          "1afc25eb06": "模型",
-          "c17bed0416": "项目",
-          "01476891c7": "最后活跃",
-          "abfc4a4943": "缓存复用率：",
-          "7e76c84153": "最近的会话",
-          "f97435845c": "用量最高的项目：",
-          "7dc9e5613b": "按项目",
-          "c3fdbc5474": "常用模型：",
-          "0f394c24e3": "按模型",
-          "51ae85fa00": "缓存复用率 = 缓存读取 Token /(输入 Token + 缓存读取 Token)",
-          "b26d4ddb58": "预估 API 等效成本",
-          "0f3e696ca9": "会话/轮次",
-          "8cc23be4a3": "零缓存读取轮次",
-          "1634c4f404": "缓存复用率",
-          "b786fb4a70": "缓存写入",
-          "268cf0af51": "缓存读取",
-          "2b8a2f14aa": "输出 Token",
-          "ea71fae8fc": "输入 Token",
-          "7dde9331fd": "此范围内尚无本地 Claude 使用记录",
-          "424cd50412": "启用 Claude 使用量分析",
-          "8d18bbb771": "刷新",
-          "c5b9b344d0": "刷新 Claude 使用量",
-          "505be9aac4": "时间范围",
-          "f61cffb9c8": "范围",
-          "dd29209b21": "筛选",
-          "e9bf9fce0e": "Claude 使用量选项",
-          "6afacbee37": "Claude 使用量跟踪",
-          "0cb1a36d7d": "读取本地 Claude 使用日志，显示 Token、模型和会话统计",
-          "5ce4842c2c": "所有本地 Claude 使用情况",
-          "4f8368c272": "仅 Orca 工作树",
-          "cfe2282ffa": "未知",
-          "7765a4c3e1": "不适用",
-          "2d41fd45c6": "• 上次扫描错误：{{value0}}",
-          "rangeLast7Days": "过去 7 天",
-          "rangeLast30Days": "过去 30 天",
-          "rangeLast90Days": "过去 90 天",
-          "rangeAllTime": "全部时间"
-        },
-        "CodexUsageDailyChart": {
-          "1e6f62d7e3": "推理",
-          "c646e1783c": "缓存输入",
-          "7b596a88b2": "输出",
-          "99a91d3143": "输入",
-          "e4bdcf0071": "Token",
-          "c756cda6a8": "按天汇总的输入、缓存输入、输出和推理",
-          "609aa96e8b": "每日使用量"
-        },
-        "CodexUsagePane": {
-          "e0b988599d": "总计",
-          "bbd20344b8": "输出",
-          "3acc582214": "输入",
-          "bd0822ca47": "事件",
-          "c2478bcc3c": "模型",
-          "1a65900aea": "项目",
-          "0c36b100be": "最后活跃",
-          "0bd8655475": "此范围内最近的本地 Codex 会话",
-          "0cb0983c07": "最近的会话",
-          "829ee743f2": "用量最高的项目：",
-          "b98718aaab": "按项目",
-          "95d2d89285": "常用模型：",
-          "5a0d1d69cd": "按模型",
-          "94ac1f1ee7": "显示推理 Token 便于查看，但成本仅按未缓存输入、缓存输入和输出计算",
-          "1a18fbd56b": "预估 API 等效成本",
-          "907b31865f": "会话/事件",
-          "6e18146e9b": "推理输出",
-          "a9ac0f423a": "缓存输入",
-          "5d8eba87bd": "输出 Token",
-          "e365eaa6fd": "输入 Token",
-          "4c865393b4": "此范围内尚无本地 Codex 使用记录",
-          "f7c1affbd5": "启用 Codex 使用量分析",
-          "3022cda443": "刷新",
-          "ec4d270e2c": "刷新 Codex 使用量",
-          "89162e019b": "时间范围",
-          "6d68e8399a": "范围",
-          "1af1a39b2f": "筛选",
-          "70b5b8581f": "Codex 使用量选项",
-          "408210470c": "Codex 使用量跟踪",
-          "13badcd8f2": "读取本地 Codex 使用日志，显示 Token、模型和会话统计",
-          "4fe8820098": "所有本地 Codex 使用情况",
-          "201766b754": "仅 Orca 工作树",
-          "bf6cf2d4dd": "未知",
-          "8a6655f7a2": "• 上次扫描错误：{{value0}}",
-          "rangeLast7Days": "过去 7 天",
-          "rangeLast30Days": "过去 30 天",
-          "rangeLast90Days": "过去 90 天",
-          "rangeAllTime": "全部时间",
-          "costExcludesUnpricedModels": "• 不含未定价模型"
-        },
-        "OpenCodeUsagePane": {
-          "349f7c3f5c": "总计",
-          "dfc4513657": "输出",
-          "0f2f266c9d": "输入",
-          "d416f5cf92": "活动",
-          "08c78441b7": "模型",
-          "a4738de041": "项目",
-          "d97bdf6e27": "最后活跃",
-          "81817a641a": "此范围内的最新本地 OpenCode 会话",
-          "4799177b1c": "最近的会话",
-          "048ffe4d65": "顶级项目：",
-          "0f0a1684bb": "按项目",
-          "a15206a63a": "顶级型号：",
-          "040c044d39": "按型号",
-          "e5bb23d85e": "当助理消息记录了一条时，成本数据将从本地 OpenCode 数据库中获取",
-          "15c34d4b08": "记录成本",
-          "7e9433469a": "会话/活动",
-          "5a65d68b77": "推理输出",
-          "603504ee3b": "缓存输入",
-          "7aa4d8ce35": "输出 Token",
-          "d637a892ed": "输入 Token",
-          "bb6363e08c": "尚未在此作用域内找到任何本地 OpenCode 的使用情况",
-          "f04131b3be": "启用 OpenCode 使用情况分析",
-          "603cd138dc": "刷新",
-          "bed558df0b": "刷新 OpenCode 使用情况",
-          "b5ed5c9fd0": "范围",
-          "40d283c837": "范围",
-          "01583b30aa": "筛选条件",
-          "230d6de108": "OpenCode 使用选项",
-          "bea80ceae0": "OpenCode 使用情况跟踪",
-          "b8b3522436": "读取本地 OpenCode 使用日志以显示 Token、模型和会话统计信息",
-          "144a6050e9": "所有本地 OpenCode 使用情况",
-          "e04c58327c": "仅 Orca 工作树",
-          "362231082f": "未知",
-          "6cc7782458": "• 上次扫描错误：{{value0}}",
-          "rangeLast7Days": "过去 7 天",
-          "rangeLast30Days": "过去 30 天",
-          "rangeLast90Days": "过去 90 天",
-          "rangeAllTime": "全部时间"
-        },
-        "ShareUsageButton": {
-          "7d6b25323d": "分享到 X",
-          "b295c1c75d": "复制图像",
-          "bd82c76a70": "已复制",
-          "bce08eccb9": "分享使用情况",
-          "cecefa7c32": "分享"
-        },
-        "ShareUsageCard": {
-          "4a4c6c79a3": "会话·",
-          "66c83284cf": "每日 Token",
-          "b760c0b622": "顶级模型",
-          "2d9eb39264": "Token 总数",
-          "beb6f24f37": "预计成本",
-          "da62578d9d": "用法",
-          "0eb31e79ee": "Orca IDE",
-          "960324e9b8": "事件",
-          "6adac63cfe": "轮次"
-        },
-        "StatsPane": {
-          "42d3e0bdf7": "使用情况分析提供商：{{value0}}",
-          "c79f073d4c": "使用情况分析",
-          "a58aba506f": "已创建 PR",
-          "1c96f433e2": "代理工作时间",
-          "9dbec9e675": "已启动代理",
-          "73ed07859c": "启动第一个代理以开始统计",
-          "1e696db2f6": "OpenCode",
-          "7d26110cea": "Codex",
-          "85457c02fe": "Claude",
-          "b2cf4310ce": "概览",
-          "grokUsageTab": "Grok",
-          "trackingSince": "自 {{value0}} 起跟踪"
-        },
-        "UsageOverviewPane": {
-          "33f7b043d2": "供应商",
-          "70f36452d4": "缓存共享",
-          "327603fe8b": "活跃天数",
-          "0eaf937335": "预计成本",
-          "3887b94ce5": "Token 总数",
-          "2d13e57f72": "启用 OpenCode",
-          "2f1ee2878b": "启用 Codex",
-          "0ea0cae435": "启用 Claude",
-          "6c00c46815": "启用提供商以扫描本地代理日志并构建组合的 Token 账本",
-          "49405ccc8d": "开始跟踪 Token",
-          "ca6bc5fded": "刷新",
-          "e06d1baf5c": "刷新使用概览",
-          "c760c481c5": "使用概述",
-          "55c910f4f1": "- 部分型号价格不详",
-          "enableMuse": "启用 Muse",
-          "noLocalUsageYet": "尚未找到本地 Claude、Codex、OpenCode 或 Muse 使用情况，概览将在下一个智能体会话写入token日志后填充",
-          "providersEnabledWithData": "{{enabled}} 个已启用 - {{withData}} 个有数据",
-          "sessionCount_other": "{{formatted}} 个会话"
-        },
-        "share": {
-          "card": {
-            "utils": {
-              "19f4b4dc75": "github.com/stablyai/orca",
-              "d864fc5f98": "输出",
-              "5d66fdd7c2": "输入",
-              "7080aeaebb": "推理",
-              "4ee864629a": "缓存输入",
-              "33d38e2177": "输出",
-              "c2d7b23d57": "输入",
-              "9d166247ee": "缓存写入",
-              "cc28cb965e": "缓存读取"
-            }
-          }
-        },
-        "stats": {
-          "search": {
-            "cb6a9f0334": "缓存",
-            "eaf251e183": "Token",
-            "6953af58e6": "opencode",
-            "b77826fca3": "codex",
-            "e9dc37d889": "claude",
-            "8efeae0b22": "追踪",
-            "5acbe1fdf2": "时间",
-            "ef8bbf7739": "PR",
-            "ce8533f02e": "代理",
-            "0bba8ca244": "统计数据",
-            "0e2a0b6431": "用量",
-            "372debfac0": "统计数据",
-            "26bb901fcd": "Orca 统计，以及 Claude、Codex、OpenCode、Muse Token 分析和 Grok 订阅使用量",
-            "cb2430ae6a": "统计和使用情况",
-            "f8a1b2c3d4": "grok",
-            "e7f0a1b2c3": "订阅",
-            "d6e9f0a1b2": "额度",
-            "a3b6c7d8e9": "grok 使用量",
-            "9f2a3b4c5d": "xai",
-            "museKeyword": "muse"
-          }
-        },
-        "usage": {
-          "overview": {
-            "model": {
-              "bc474051e5": "OpenCode",
-              "eb220d193b": "Codex",
-              "544d6d4c16": "Claude"
-            },
-            "sections": {
-              "32330a6e66": "{{value0}}：{{value1}} Token",
-              "57d1448ef8": "启用",
-              "f6df0d7d6d": "多",
-              "1dd166c920": "少",
-              "52d9221dc0": "近期 Token 活动热图",
-              "c424eb3f8e": "最好的：",
-              "69e2b50427": "每日强度",
-              "3a795542fa": "综合 Token 分布",
-              "e65084cb4b": "推理",
-              "3bc4a01b24": "已启用提供商的输入、输出和缓存 Token 汇总",
-              "4ff104da47": "Token 分布",
-              "0015facc1f": "缓存",
-              "7f270458af": "输出",
-              "9365b14a4e": "新输入",
-              "3de9bf87fc": "还没有型号",
-              "recentCombinedActivity": "近期 Claude、Codex、OpenCode 和 Muse 的综合 Token 活动",
-              "statusScanning": "扫描中",
-              "statusEnabled": "已启用",
-              "statusOff": "关",
-              "sessionsAndActivity": "{{sessions}} - {{activity}}",
-              "tokenTotal": "{{tokens}} token",
-              "sessionCount_other": "{{formatted}} 个会话",
-              "turnCount_other": "{{formatted}} 轮",
-              "eventCount_other": "{{formatted}} 个事件"
-            }
-          }
-        },
-        "UsageBreakdownSection": {
-          "7765a4c3e1": "不适用",
-          "247c93ca92": "• 推理价格"
-        },
-        "GrokUsagePane": {
-          "g8h9i0j1k2": "Grok 使用量",
-          "b2d3e4f5c6": "来自 Grok CLI OAuth(~/.grok/auth.json)的每周订阅额度，与状态栏使用同一来源",
-          "c3e4f5a6b7": "在账户中设置",
-          "h9i0j1k2l3": " • {{value0}}",
-          "i0j1k2l3m4": "刷新 Grok 使用量",
-          "d4f5a6b7c8": "刷新",
-          "e5a6b7c8d9": "已用每周额度",
-          "f6b7c8d9e0": "计费周期重置",
-          "a7b8c9d0e1": "Grok 账户设置"
-        },
-        "MuseUsagePane": {
-          "title": "Muse 使用情况跟踪",
-          "enableLabel": "启用 Muse 使用情况分析",
-          "disabledDescription": "读取本地 Muse 会话日志以显示token、模型和会话统计信息",
-          "scopeAll": "所有本地 Muse 使用情况",
-          "optionsLabel": "Muse 使用情况选项",
-          "refreshAriaLabel": "刷新 Muse 使用情况",
-          "emptyMessage": "尚未找到此范围内的本地 Muse 使用情况",
-          "noCostNote": "Muse 会话日志只记录token而不记录费用，因此不显示费用估算",
-          "recentSessionsDescription": "此范围内最近的本地 Muse 会话"
-        },
-        "usageFormatters": {
-          "notScannedYet": "尚未扫描",
-          "updatedAt": "更新于 {{time}}",
-          "unknownLocation": "未知位置"
-        },
-        "StatsHostScope": {
-          "remoteCaption": "统计和使用情况记录于 {{value0}}。“启用”和“刷新”将作用于 {{value0}}",
-          "tooOldTitle": "{{value0}} 暂时无法报告用量",
-          "tooOldBody": "它运行的是旧版 Orca。请在 {{value0}} 上更新 Orca，以便在此处查看其 Token 用量"
-        }
-      },
       "sparse": {
         "SparseCheckoutPresetSelect": {
           "c4ac80151d": "新预设",
@@ -8774,18 +8349,6 @@
           "b9c2a85346": "切换按钮位置",
           "dd7eb9270a": "状态栏"
         },
-        "AgentCacheTimerSection": {
-          "05de84a104": "1小时",
-          "54395ecd7c": "5分钟",
-          "8b9e202e0a": "将此与你的提供商的缓存 TTL 相匹配，默认值为 5 分钟",
-          "487b176240": "Claude 代理空闲后，在侧边栏中显示倒计时",
-          "9c20253679": "在 Claude 代理空闲后显示倒计时",
-          "fe590653c1": "Claude 会缓存对话以降低成本，空闲过久后缓存过期，下一条消息成本更高，此倒计时提示何时继续",
-          "80c454e8a6": "将此与你的提供商的缓存 TTL 相匹配",
-          "915265188a": "提示缓存定时器",
-          "988e060497": "缓存定时器",
-          "eec81ddfee": "定时器持续时间"
-        },
         "GeneralEditorSettingsSection": {
           "f80603d293": "在所有 Markdown 视图中显示 Markdown 注释控件，并在智能体切换操作中包含这些注释",
           "5f02e6fb21": "在 Markdown 文件中显示本地 Markdown 评审笔记控件",
@@ -8841,10 +8404,6 @@
           "5cb5475664": "关闭固定标签页前确认",
           "editor_preview_tabs": "浏览文件时复用预览标签页",
           "confirm_running_work_close": "关闭活动聊天或终端前确认"
-        },
-        "GeneralSupportSection": {
-          "6922c1fa2b": "点击 Orca Star 支持项目",
-          "964acc6bb4": "加星标"
         },
         "GeneralUpdateSettingsSection": {
           "02dc082e70": "无法开始更新下载",
@@ -8949,7 +8508,6 @@
         "IntegrationsPane": {
           "3ba07f933b": "连接 Orca 可用于浏览任务并启动带链接上下文工作区的议题追踪器",
           "70e885705b": "任务提供商",
-          "1683acbac4": "连接 Orca 可用于拉取请求、合并请求、检查和评审状态的源代码主机",
           "298c65ecac": "评审提供商"
         },
         "KagiSessionLinkForm": {
@@ -9130,7 +8688,6 @@
           "05f5c5ab50": "智能体需要输入"
         },
         "OpenAiTranscriptionKeyDialog": {
-          "d246b2bdb3": "本地运行时密钥使用 Electron 加密存储(如果可用)存储在 ~/.orca 中",
           "c3380e4ca5": "sk-...",
           "2f797018f0": "API 密钥已配置",
           "07ed3e512e": "仅当选择 OpenAI 语音模型时，音频才会发送到 OpenAI",
@@ -9203,24 +8760,10 @@
         "PrivacyDiagnosticBundleControls": {
           "dc8404a930": "创建诊断文件",
           "a5acaffdb6": "放弃",
-          "aca2c8a367": "发送给支持团队",
-          "798b6f0be5": "打开查看文件",
-          "2ae9a6b63e": "完成",
-          "7f14a1733c": "删除已发送文件",
-          "2801d4ce22": "复制参考 ID",
-          "d8be621237": "请先打开查看文件",
-          "61676df223": "诊断信息已发送，请将此参考 ID 分享给支持团队：{{value0}}",
-          "fd7b3891af": "你已打开查看文件({{value0}})，可以将此文件发送给支持团队，或将其丢弃",
-          "62340d4439": "查看文件已准备好({{value0}})，打开它查看将发送的内容，然后选择是否发送给支持团队",
-          "19ec5e29b3": "将最近的应用活动和错误收集到一个已编辑的文件中，供你在发送前查看，只有在你选择发送后才会上传"
+          "798b6f0be5": "打开查看文件"
         },
         "PrivacyDiagnosticsSection": {
-          "af2fc82cde": "将应用诊断信息发送给支持团队",
-          "c18cbe45df": "已删除发送的诊断信息",
-          "7a4944595b": "无法复制参考 ID",
-          "13eb2c65a1": "已复制参考 ID",
           "860bca9ec9": "已丢弃查看文件",
-          "49fc6c80e8": "诊断信息已发送",
           "db3228e01a": "已打开查看文件",
           "a2b3505c77": "已创建查看文件"
         },
@@ -9576,14 +9119,12 @@
           "8b017f2506": "实验性",
           "499c1cd7f9": "排查问题用的底层兼容性设置",
           "1c87f8d024": "高级",
-          "c1b43dc4e2": "匿名使用数据与遥测控制",
           "9b83cc62c2": "终端启动的开发者工具所需的 macOS 隐私权限",
           "65660d4548": "macOS 权限",
           "c6c01ac209": "用手机控制终端和代理",
           "c40dadaac8": "移动端",
           "c2ee313198": "通过 SSH 在已有机器上处理文件、终端、Git 和工作区",
           "7686cb5c36": "将此浏览器连接到已保存的 Orca 服务器",
-          "8acf3f22e0": "Orca 统计，以及 Claude、Codex、OpenCode、Muse Token 分析和 Grok 订阅使用量",
           "a737a4bb22": "常用操作的键盘快捷键",
           "23bf7a1ad4": "快捷键",
           "7210ac09c4": "代理与终端事件的桌面通知",
@@ -9599,7 +9140,6 @@
           "b79b5b31e9": "Shell、渲染器、会话和终端行为",
           "3de4bbb841": "终端",
           "cfa34f4465": "分支命名、基础引用和 Git AI Author",
-          "b07041697f": "连接 GitHub、GitLab、Linear 和代码托管服务",
           "c9ca101a3b": "集成",
           "f9b77539fd": "工作区默认值、应用设置与维护",
           "7807c11c4d": "通用",
@@ -9637,7 +9177,6 @@
           "3eac6fb97f": "开发工具",
           "4198aae333": "AI 提供商账户",
           "3f3e11cb5d": "计算机控制",
-          "084f34826d": "统计和使用情况",
           "742ca66ea6": "隐私与遥测",
           "c2bb9fc528": "浮动工作区",
           "f1fddf7764": "输入与编辑",
@@ -9699,7 +9238,6 @@
           "25b0004fbf": "终端活跃",
           "781cb74d22": "从终端窗口运行",
           "cb02e00202": "终端",
-          "d8c988dab4": "~/.orca/keybindings.json",
           "shortcutUnavailable": "此快捷键已不再可用",
           "9a3a3ca03d": "键盘快捷键"
         },
@@ -10370,11 +9908,6 @@
             "manual": "手动",
             "skip": "跳过",
             "checks": "检查",
-            "7e15b89f6e": "服务器",
-            "ff457e1e7b": "守护进程",
-            "9f3becc4e8": "共享",
-            "34337ed5c7": "隔离",
-            "9a84e65118": "代理概览",
             "1523c4190f": "智能体运行时",
             "788559d398": "智能体权限"
           }
@@ -10551,13 +10084,6 @@
             "c29089716e": "Kimi 使用情况",
             "96e32c1118": "MiniMax 使用情况",
             "aff6e6afdf": "IDE字体",
-            "statusBarUsageFormat": {
-              "title": "用量格式",
-              "description": "使用占位符自定义各提供商的用量在状态栏中的显示方式",
-              "format": "格式",
-              "template": "模板",
-              "placeholder": "占位符"
-            },
             "museUsageDescription": "在状态栏中显示 Muse 订阅配额",
             "muse": "muse",
             "meta": "meta",
@@ -10929,13 +10455,6 @@
         },
         "general": {
           "search": {
-            "bdfb6dc21b": "喜欢",
-            "e6b01c8e30": "反馈",
-            "b65665703a": "支持",
-            "06ea5a69a6": "GitHub",
-            "e4fb4516d0": "星星",
-            "e0b8c8bc25": "点赞 GitHub Star 支持该项目(通过 gh CLI)",
-            "36a72f0d9e": "在 GitHub 上 Star Orca",
             "95b63edde7": "claude",
             "3462308bd3": "Token",
             "660528b048": "成本",
@@ -11175,37 +10694,11 @@
             "c450244ad7": "集成",
             "7319e3015b": "Linear",
             "16a486a49d": "连接 Linear 以浏览和链接议题",
-            "20540996ef": "凭据",
-            "2ec2bd328c": "API Token",
-            "7345b7c3e6": "Atlassian",
-            "e1263dd748": "Jira",
-            "76f6af7c57": "连接 Jira Cloud 或更新 Jira API 令牌凭据",
-            "8c568d761c": "PR",
-            "33180e8c10": "自托管",
-            "129fc59aa8": "Gitea",
-            "d0d019dc29": "通过 API 令牌环境变量进行 Gitea 身份验证",
-            "03a7b275be": "ADO",
-            "ed63380247": "天蓝色 repos",
-            "b38b5d27f1": "天蓝色 devops",
-            "7b1f3984bb": "通过 Token 环境变量进行 Azure DevOps Repos 身份验证",
-            "50d20817f7": "Bitbucket",
-            "371ee914d2": "合并请求",
-            "581844769a": "MR",
-            "b40cbe5de4": "glab",
-            "b939695c69": "GitLab",
-            "6e2ab619c6": "通过 glab CLI 进行 GitLab 身份验证",
             "41ccade05c": "gh",
             "b79c21bd42": "GitHub",
             "7166b9090c": "通过 gh CLI 进行 GitHub 身份验证",
-            "760e2446e0": "使用保存的 API 令牌或环境变量进行 Bitbucket Cloud 身份验证",
-            "af5ae87847": "访问令牌",
-            "d8906d60a9": "Jira 集成",
-            "9e238582e8": "Bitbucket 集成",
             "a17a94d0b0": "GitHub 集成",
-            "86a08aa60c": "Gitea 集成",
-            "cd74b2f587": "GitLab 集成",
-            "d905b3ecee": "Linear 集成",
-            "b3efe7ab71": "Azure DevOps 集成"
+            "d905b3ecee": "Linear 集成"
           }
         },
         "jira": {
@@ -12373,7 +11866,6 @@
           "followsGlobalDefault": "此项目遵循“设置 > 项目运行时”中的默认值"
         },
         "PrivacyDiagnosticsRows": {
-          "5a7cbe069a": "已设置 DO_NOT_TRACK=1，创建和发送诊断文件已停用",
           "63d03261d1": "已设置 ORCA_TELEMETRY_DISABLED=1，创建和发送诊断文件已停用",
           "d37e92a06b": "已设置 ORCA_DIAGNOSTICS_DISABLED=1，应用诊断已关闭",
           "5ebb31e1fb": "正在 CI 中运行，诊断已关闭",
@@ -12469,13 +11961,6 @@
           "notificationPlayground": "通知测试面板",
           "notificationPlaygroundDescription": "用于检查提示布局、恢复操作和长文案换行的开发触发器",
           "devOnly": "仅开发",
-          "orcaCloud": "Orca Cloud",
-          "orcaCloudDescription": "开发环境云登录预览(生产隐藏)，配置 ORCA_CLOUD_API_URL 与 ORCA_CLOUD_CLIENT_ID 后可出现在账户切换器",
-          "orcaCloudStatus": "状态",
-          "orcaCloudSignOut": "退出登录",
-          "orcaCloudConnect": "连接配置文件",
-          "orcaCloudRefresh": "刷新状态",
-          "orcaCloudNotConfigured": "设置 ORCA_CLOUD_API_URL 和 ORCA_CLOUD_CLIENT_ID 以在此开发版本中预览 Orca Cloud 登录",
           "deleteAnywayClicked": "已点击“仍然删除”"
         },
         "EphemeralVmRecipeRow": {
@@ -13169,7 +12654,6 @@
           "63b8513f1e": "打开管理会话"
         },
         "artifacts": {
-          "signIn": "登录 Orca",
           "title": "产物",
           "description": "与团队分享 HTML 和 Markdown 文件，并管理其公开链接",
           "howToTitle": "如何使用产物",
@@ -13181,10 +12665,6 @@
           "manageStepTitle": "在 Orca 中管理",
           "manageStepDescription": "从侧边栏打开产物以预览或移除链接",
           "showButtonDescription": "在侧边栏显示产物快捷入口",
-          "openArtifactsDescriptionV2": "预览、复制并管理通过账户分享的链接",
-          "signInTitle": "登录以分享产物",
-          "signInDescription": "使用 Orca 账户上传产物并管理其公开链接",
-          "signInAgain": "重新登录",
           "enableStepTitle": "启用产物分享",
           "enableStepWebDescription": "在主机设备的 Orca 桌面应用中打开 设置 → 产物并启用发布",
           "enableStepDescription": "打开上方的“允许发布公开产物链接”",
@@ -13258,29 +12738,6 @@
           "9cb6e73d53": "开放式自动化"
         },
         "shareSkills": {
-          "description": "通过非公开链接分享技能，任何拥有链接的人都可以安装",
-          "allowAgentPublishing": "允许代理和 Orca CLI 发布技能链接",
-          "allowAgentPublishingDescription": "允许命令发布明确指定的已安装技能，技能文件夹可能包含脚本、配置或密钥，因此默认关闭",
-          "allowAgentPublishingWebDescription": "仅限桌面端，请在主机设备上打开“设置 → 分享技能”更改此设置",
-          "selectTitle": "选择一个或多个技能",
-          "selectDescription": "打开“技能”，选择“分享技能”，然后选择要通过同一链接打包的技能",
-          "reviewTitle": "检查并发布",
-          "reviewDescription": "上传不可变的技能包前，请检查其中的文件、脚本和可执行文件",
-          "copyTitle": "复制非公开链接",
-          "copyDescription": "任何拥有链接的人无需登录即可查看并安装全部或所选技能",
-          "manageTitle": "管理或撤销链接",
-          "manageDescription": "撤销链接会阻止后续访问，已安装到其他设备的技能仍会保留",
-          "linkTitle": "非公开技能链接",
-          "linkDescription": "已分享的技能包不会出现在 Orca 的搜索或列表中，链接即为访问凭证，请仅发送给信任的人",
-          "signInTitle": "登录以分享技能",
-          "signInWebDescription": "请在 Orca 桌面应用中发布和管理链接",
-          "signInDescription": "使用 Orca 账户发布技能包并管理链接，接收者无需账户",
-          "signInAgain": "重新登录",
-          "signIn": "登录 Orca",
-          "howToTitle": "如何分享技能",
-          "howToDescription": "通过一个链接发布单个技能或包含多个技能的技能包",
-          "openSkillsDescription": "发布技能包、从链接安装，或管理已安装和已分享的技能",
-          "searchDescription": "通过非公开链接分享技能，任何拥有链接的人都可以安装",
           "linksReconnect": "请重新登录以管理分享链接",
           "linksUnavailable": "分享链接当前不可用",
           "linkCopied": "分享链接已复制",
@@ -13291,18 +12748,7 @@
           "noActiveLinks": "没有有效链接，请从“技能”中发布技能包以创建链接",
           "copyLink": "复制链接",
           "confirmUnshare": "确认取消分享",
-          "unshare": "取消分享",
-          "showButton": "显示“技能”按钮",
-          "showButtonDescription": "在侧边栏显示“技能”快捷入口",
-          "keywordSkills": "技能",
-          "keywordShare": "分享",
-          "keywordBundle": "技能包",
-          "keywordLink": "链接",
-          "keywordUnlisted": "非公开",
-          "keywordRevoke": "撤销",
-          "ca754fefa1": "分享技能",
-          "57e360b791": "管理技能",
-          "c07ba8ab0b": "开放技能"
+          "unshare": "取消分享"
         },
         "bitbucket": {
           "credentials": {
@@ -13400,20 +12846,6 @@
           "usageDescription": "Cursor 按两个随账单周期重置的额度池计费，用完后按需计费",
           "usageLabel": "用量",
           "usageTitle": "套餐用量"
-        },
-        "ZcodeCliSetupSection": {
-          "title": "通过 ZCode 使用 GLM",
-          "description": "登录后即可将 GLM 用作编程代理，上方的配额 API 密钥仅用于监控用量，ZCode 自行管理登录和模型选择",
-          "help": "选择对应套餐站点的浏览器登录，或使用 ZCode 的隐藏输入 API 密钥设置，登录后，启动 ZCode 并使用 /model 选择 GLM 模型",
-          "zai": "Z.AI 浏览器登录",
-          "bigmodel": "BigModel 浏览器登录",
-          "apiKey": "ZCode API 密钥设置",
-          "close": "关闭设置终端",
-          "loading": "正在加载登录终端…",
-          "terminalTitle": "ZCode 登录",
-          "terminalLabel": "ZCode 登录终端",
-          "apiKeyInstructions": "按 Enter 启动 ZCode，然后输入 /login 并选择套餐站点的 API 密钥选项，在 ZCode 的隐藏输入提示中输入密钥",
-          "oauthInstructions": "按 Enter 运行登录命令，然后打开 ZCode 输出的授权网址，登录信息保存在此终端的执行主机上"
         },
         "ZcodePlanAccountsSection": {
           "site": {
@@ -13571,8 +13003,6 @@
             "unverifiable": "未完成：Orca 无法确认此服务器上正在运行什么，请在主机可访问时重试",
             "migration": "未完成：迁移到此服务器的操作尚未完成，请先继续该操作",
             "deferred": "尚未完成：服务器尚未准备好执行此操作，请稍后重试",
-            "stopIncomplete": "未完成：Orca 无法确认当前服务器已退出，因此未开始更新，请先查看主机上 ~/.orca-remote 中服务器安装文件夹内的 orcad.log 再重试",
-            "rollbackStopIncomplete": "未完成：Orca 无法确认当前服务器已退出，因此未回滚，请先查看主机上 ~/.orca-remote 中服务器安装文件夹内的 orcad.log 再重试",
             "failed": "Orca 无法在服务器上完成此操作，请重试",
             "wslMoveRunning": "未完成：有项目正在移到此服务器上。移动完成后，Orca 会更新它",
             "recoveryRequired": "未完成：中断的更新或停止操作正占用此主机，如果 Orca 提供“恢复”或“取消停止”，请使用后重试",
@@ -13920,17 +13350,6 @@
           "manualDeleteWarning": "仅在没有其他共享此主目录的机器在此配置文件上运行 Orca 时才这样做",
           "close": "关闭",
           "reclaimedNotStarted": "锁已清除，但 Orca 服务器未启动"
-        },
-        "claudeSubagentNavigation": {
-          "title": "Claude 子智能体导航",
-          "description": "从侧边栏打开 Claude 子智能体。会在 Claude 的 keybindings.json 中添加快捷键，并在新的 Orca 窗格中加载 Orca mod。需要 Claude 2.1.300+ 和状态钩子。关闭时会移除 Orca 添加的快捷键；你删除过的快捷键保持删除状态",
-          "search": {
-            "subagent": "子智能体",
-            "navigation": "导航",
-            "plugin": "插件",
-            "mod": "mod",
-            "shortcut": "快捷键"
-          }
         },
         "ReleaseBuildPicker": {
           "build": "版本",
@@ -14302,20 +13721,6 @@
           "codexSignInTimedOut": "Codex 登录等待超时，请重试",
           "codexSignInUnavailable": "Codex 登录暂时不可用，请一分钟后重试",
           "claudeSignInFailed": "Claude 登录失败，请重试"
-        },
-        "StatusBarUsageFormatSetting": {
-          "reset": "重置",
-          "previewLabel": "预览",
-          "previewBuiltin": "留空以使用 Orca 的内置格式",
-          "placeholder": {
-            "provider": "提供商名称",
-            "plan": "套餐（Codex）",
-            "windows": "时间窗口的已用或剩余百分比",
-            "reset": "距重置的时间，例如 3h 15m",
-            "resetAt": "重置时刻，例如 20:50",
-            "optional": "其中的占位符为空时省略该组",
-            "namedUsagePools": "命名用量池，例如 Antigravity 和 Cursor 套餐池"
-          }
         },
         "editorTypography": {
           "fontSizeUnit": "px",
@@ -22835,11 +22240,6 @@
           "bold": "粗体",
           "bright": "亮色",
           "ansi": "ansi"
-        },
-        "claudeCodeThemeSync": {
-          "description": "此计算机上的 Claude Code 会使用你的终端配色，并实时跟随主题变化（包括在 Orca 之外），关闭后将恢复你之前的 Claude Code 主题，在 Claude Code 中选择主题会停止同步",
-          "claude": "claude",
-          "9353305ea6": "Claude Code 跟随终端主题"
         }
       },
       "nativeChat": {
@@ -23346,10 +22746,6 @@
           "unsupported": "请更新 {{host}} 上的 Orca 以在那里使用此设置",
           "cancel": "取消",
           "turnOn": "开启",
-          "codexHistoryBadge": "Codex 历史记录：{{size}}",
-          "codexHistoryBadgeAtLeast": "Codex 历史记录：{{size}}+",
-          "codexHistoryTooltip": "Codex 在 {{host}} 上用于存储自身聊天记录的空间，包括你现有工作区中的聊天",
-          "codexHistoryTooltipAtLeast": "Codex 在 {{host}} 上存储自身聊天记录至少占用了这么多空间，包括你现有工作区中的聊天",
           "chat": "聊天",
           "transcripts": "对话记录",
           "diskSpace": "磁盘空间",
@@ -23357,10 +22753,6 @@
           "chatHistory": "删除聊天记录",
           "orcaConfirmTitle": "要删除已删除工作区的 Orca 聊天吗？",
           "orcaConfirmDescription": "Orca 将删除已不存在的工作区中的 Orca 聊天，包括今天之前删除的工作区。你现有工作区中的聊天会保留。删除的聊天无法恢复。",
-          "cliConfirmTitle": "要删除已删除工作区的 Claude Code 和 Codex 历史记录吗？",
-          "cliConfirmDescription": "Orca 将删除已不存在的工作区中的 Claude Code 和 Codex 聊天，包括今天之前删除的工作区。你现有工作区中的聊天会保留。删除的聊天无法恢复。",
-          "cliTitle": "删除工作区时一并删除 Claude Code 和 Codex 历史记录",
-          "cliDescription": "已删除工作区中的 Claude Code 和 Codex 对话记录会被自动移除，以释放磁盘空间。移除后无法恢复。",
           "orcaTitle": "删除工作区时一并删除 Orca 聊天",
           "orcaDescription": "已删除工作区中的 Orca 聊天会被自动移除，以释放磁盘空间。移除后无法恢复。",
           "legacyTitle": "删除工作区时一并删除智能体历史记录",

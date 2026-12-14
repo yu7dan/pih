@@ -37,10 +37,7 @@ export function IntegrationsPane({
       <div className="space-y-8">
         <SettingsGroup
           title={t('auto.components.settings.IntegrationsPane.298c65ecac', 'Review providers')}
-          description={t(
-            'auto.components.settings.IntegrationsPane.1683acbac4',
-            'Connect the source hosts Orca can use for pull requests, merge requests, checks, and review status.'
-          )}
+          description={t('settings.integrations.description', 'Connect GitHub and Linear.')}
         >
           <ProviderRow id={INTEGRATION_SETTING_TARGET_IDS.github}>
             <GitHubIntegrationCard />

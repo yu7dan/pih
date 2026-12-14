@@ -61,6 +61,7 @@ import type { StartupDraftUiApi } from './api/window-ui/ui-startup-draft-api'
 import type { UiWindowApi } from './api/window-ui/ui-window-api'
 import type { BotLinkEventApi } from './api/bot-link-event-api'
 import type { UpdaterApi } from './api/updater/updater-api'
+import type { PiEcosystemApi } from './api/pi-ecosystem/pi-ecosystem-api'
 import type { WorkspaceCleanupApi, WorkspaceSpaceApi } from './api/workspaces/workspace-cleanup-api'
 import type {
   LocalhostWorktreeLabelsApi,
@@ -121,6 +122,7 @@ export type PreloadApi = {
   sharedBotHosts: SharedBotHostsApi
   avatarGeneration: AvatarGenerationApi
   skills: SkillsApi
+  piEcosystem: PiEcosystemApi
   pet: PetApi
   appIcon: AppIconApi
   browser: BrowserApi

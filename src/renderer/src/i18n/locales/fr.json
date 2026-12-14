@@ -472,12 +472,7 @@
         "customCommandDescription": "Ligne de commande partagée par les recettes qui sélectionnent Commande personnalisée. Utilisez {prompt} pour transmettre le texte en argument ; sinon, il est envoyé sur l’entrée standard.",
         "saveFailed": "Impossible d’enregistrer les paramètres de nom des chats.",
         "searchAgent": "agent",
-        "searchTemplate": "modèle de commande",
-        "antigravity": "Générer les titres des chats avec Antigravity",
-        "antigravityEnterprise": "Envoie le premier message de chaque chat à Antigravity pour nommer le chat, ce qui utilise votre quota Gemini Enterprise.",
-        "antigravityApiKey": "Envoie le premier message de chaque chat à Antigravity pour nommer le chat, avec facturation sur votre clé API Gemini.",
-        "antigravityAgentPlatform": "Envoie le premier message de chaque chat à Antigravity pour nommer le chat, avec facturation sur votre projet Google Cloud.",
-        "antigravityGoogle": "Envoie le premier message de chaque chat à Antigravity pour nommer le chat, ce qui utilise le quota Antigravity de votre compte Google."
+        "searchTemplate": "modèle de commande"
       },
       "providers": {
         "title": "Fournisseurs",
@@ -583,28 +578,15 @@
         "german": "Deutsch"
       },
       "statusBar": {
-        "claudeToggleDescription": "Afficher l'utilisation des tokens et des coûts de Claude pour l'espace de travail actif.",
-        "codexToggleDescription": "Afficher l'utilisation des tokens et des coûts de Codex pour l'espace de travail actif.",
-        "geminiToggleDescription": "Afficher l'utilisation des tokens et des coûts de Gemini pour l'espace de travail actif.",
-        "opencodeGoToggleDescription": "Afficher l'utilisation des tokens et des coûts d'OpenCode Go pour l'espace de travail actif.",
-        "kimiToggleDescription": "Afficher l'utilisation de l'abonnement Kimi pour l'espace de travail actif.",
-        "minimaxToggleDescription": "Afficher l'utilisation de l'abonnement MiniMax pour l'espace de travail actif.",
         "sshToggleDescription": "Afficher les hôtes SSH et les hôtes Orca distants configurés lorsqu'ils sont disponibles.",
         "resourceUsageToggleDescription": "Afficher le gestionnaire de ressources. Cliquez dessus pour le CPU, la mémoire, les sessions, les contrôles des daemons et les analyses disque des espaces de travail.",
         "portsToggleDescription": "Afficher les ports actifs de l'espace de travail. Cliquez dessus pour les ports par espace de travail et les écouteurs externes.",
-        "grokToggleDescription": "Afficher l'utilisation des crédits de l'abonnement Grok lorsque vous êtes connecté via Grok CLI.",
-        "cursorToggleDescription": "Afficher l'utilisation du forfait Cursor lorsque vous êtes connecté via cursor-agent ou Cursor IDE.",
-        "zcodeToggleDescription": "Afficher l'utilisation du quota du plan de codage ZCode.",
-        "museToggleDescription": "Afficher le quota d'abonnement Muse depuis le CLI Muse.",
         "gitBlameTitle": "Git blame",
         "gitBlameDescription": "Afficher dans la barre d'état qui a modifié en dernier la ligne du curseur.",
         "gitBlameKeywordBlame": "blame",
         "gitBlameKeywordAuthor": "auteur",
         "gitBlameKeywordCommit": "commit",
-        "gitBlameToggleDescription": "Afficher l'auteur et l'ancienneté de la ligne du curseur. Cliquez dessus pour ouvrir le commit.",
-        "antigravityToggleDescription": "Afficher l'utilisation de l'abonnement Antigravity pour l'espace de travail actif.",
-        "copilotToggleDescription": "Afficher les crédits IA restants pour votre compte GitHub Copilot CLI.",
-        "deepseekToggleDescription": "Afficher le solde prépayé de l’API DeepSeek."
+        "gitBlameToggleDescription": "Afficher l'auteur et l'ancienneté de la ligne du curseur. Cliquez dessus pour ouvrir le commit."
       },
       "menuBarIcon": {
         "description": "Garder un raccourci Orca et un indicateur d'activité dans la barre de menus macOS.",
@@ -920,14 +902,6 @@
       }
     },
     "agents": {
-      "codexTerminalServerIsolation": {
-        "title": "Exécutez chaque terminal Codex sur son propre serveur",
-        "description": "Maintient le bon fonctionnement du statut d'Orca et des onglets de fermeture. Désactivez-la pour utiliser le serveur partagé du Codex et l'aperçu de ses agents. S'applique aux nouveaux terminaux."
-      },
-      "codexSharedServerWarning": {
-        "title": "Avertir lorsqu'un onglet Codex partage un serveur",
-        "description": "Affiche un avis sur un Codex que vous avez démarré vous-même lorsqu'il partage un serveur avec d'autres onglets, car son statut d'agent peut être erroné."
-      },
       "environmentName": "Nom de la variable d’environnement",
       "environmentValue": "Valeur de {{name}}",
       "savedEnvironment": "Valeur enregistrée · saisir pour remplacer",
@@ -992,12 +966,6 @@
       "permissionOverrideMore_many": "et {{count}} de plus",
       "permissionOverridesUse": "Utiliser {{mode}}",
       "approveForMe": "approuver pour moi",
-      "codexHistorySharing": {
-        "title": "Partager l'historique Codex entre les comptes",
-        "description": "Permet à chaque compte Codex, ainsi qu'à votre propre ~/.codex, de reprendre les conversations commencées sur les autres. Désactivez-le pour garder l'historique de chaque compte séparé. Le désactiver ne supprime rien de ce qui a déjà été partagé.",
-        "unsupported": "Mettez à jour Orca sur {{host}} pour y modifier ce réglage.",
-        "updateFailed": "Impossible de mettre à jour le réglage sur {{host}}."
-      },
       "installCliForTerminal": "Installez la CLI {{value0}} pour l’ouvrir dans un terminal.",
       "chatRuntime": "Environnement de chat",
       "chatChoiceTitle": "Ouvrir en chat ou en CLI",
@@ -1173,7 +1141,6 @@
         "deleteNotConfigured": "le point de terminaison de téléversement des diagnostics n’est pas configuré pour cette version",
         "createFailed": "Impossible de créer le fichier de révision",
         "openFailed": "Impossible d’ouvrir le fichier de révision",
-        "sendFailed": "Impossible d’envoyer les diagnostics",
         "discardFailed": "Impossible d’abandonner le fichier de révision",
         "deleteFailed": "Impossible de supprimer les diagnostics envoyés"
       }
@@ -1215,15 +1182,6 @@
       "placeholder": "npx --no-install prettier --stdin-filepath \"${file}\"",
       "710343e374": "Commande de formatage"
     },
-    "sharedLinks": {
-      "bots": "Bots",
-      "skills": "Skills",
-      "title": "Liens partagés",
-      "description": "Liens que vous avez publiés.",
-      "keywordBots": "bots",
-      "keywordSkills": "skills",
-      "keywordShare": "partager"
-    },
     "breadcrumb": {
       "settings": "Paramètres",
       "label": "Fil d'Ariane des paramètres",
@@ -1248,86 +1206,6 @@
       "supportedKeys": "Définissez uniquement les clés prises en charge : `scripts` et `setup`.",
       "supportedArchiveKeys": "Ne définissez que les clés prises en charge : `scripts`, `setup` et `archive`.",
       "invalidArchive": "Le fichier est présent, mais Orca n'a trouvé aucun script de configuration ou d'archivage valide."
-    },
-    "uninstall": {
-      "groupTitle": "Désinstallation",
-      "title": "Désinstaller Orca",
-      "searchDescription": "Supprimer les hooks des agents, la commande orca, le serveur orca serve et les hooks sur les hôtes SSH.",
-      "keywords": {
-        "uninstall": "désinstaller",
-        "remove": "retirer",
-        "delete": "supprimer",
-        "cleanup": "nettoyage",
-        "hooks": "hooks"
-      },
-      "copyCommand": "Copier la commande",
-      "quit": "Quitter Orca",
-      "next": {
-        "unknown": "Quittez Orca, puis supprimez l'application.",
-        "macApp": "Quittez Orca, puis faites-le glisser d'Applications vers la Corbeille.",
-        "homebrew": "Orca a été installé avec Homebrew. Exécutez ceci pour supprimer l'application :",
-        "linuxPackage": "Exécutez ceci pour supprimer le paquet :",
-        "windows": "Terminez dans le programme de désinstallation de Windows. Orca se ferme à son ouverture.",
-        "appImage": "Quittez Orca, puis supprimez <path>{{path}}</path>."
-      },
-      "openUninstaller": "Ouvrir le programme de désinstallation",
-      "agentStatusOff": "Le statut des agents est désactivé. Orca ne rajoutera pas de hooks, sauf si vous l'activez dans Paramètres → Agents.",
-      "loadFailed": "Orca n'a pas pu vérifier ce qu'il a installé.",
-      "tryAgain": "Réessayer",
-      "keeps": "Les projets, les worktrees et les paramètres d'Orca sont conservés.",
-      "keepsShared": "{{name}} est aussi installé, donc les hooks qu'il partage sont également conservés.",
-      "closesTerminals": "Les terminaux ouverts seront fermés.",
-      "removing": "Suppression…",
-      "button": "Désinstaller",
-      "uninstalling": "Désinstallation…",
-      "rows": {
-        "hooksIn": "Hooks dans {{targets}}",
-        "cliCommand": "CLI <cmd>{{name}}</cmd> dans votre PATH",
-        "service": "Serveur <cmd>orca serve</cmd>",
-        "hookScripts": "Scripts de hooks",
-        "terminalDaemon": "Processus d'arrière-plan des terminaux"
-      },
-      "retry": "Réessayer",
-      "hookTargets": {
-        "agents_one": "{{count}} agent",
-        "agents_other": "{{count}} agents",
-        "agents_many": "{{count}} agents",
-        "sshHosts_one": "{{count}} hôte SSH",
-        "sshHosts_other": "{{count}} hôtes SSH",
-        "sshHosts_many": "{{count}} hôtes SSH"
-      },
-      "path": {
-        "codexAccount": "Compte Codex géré par Orca",
-        "appData": "Données de l'application Orca"
-      },
-      "host": {
-        "ssh": "SSH",
-        "connected": "Connecté",
-        "notConnected": "Non connecté.",
-        "notConnectedRetry": "Non connecté. Connectez cet hôte, puis cliquez sur Réessayer."
-      },
-      "summary": {
-        "hooksIn": "les hooks dans {{targets}}",
-        "cliCommand": "le CLI <cmd>{{name}}</cmd>",
-        "service": "le serveur <cmd>orca serve</cmd>",
-        "terminalDaemon": "le processus d'arrière-plan des terminaux",
-        "hookScripts": "les scripts de hooks",
-        "nothing": "Rien à supprimer en dehors de l'application.",
-        "loading": "Vérification de ce qu'Orca a installé…",
-        "done": "Supprimé. Supprimez l'application pour terminer.",
-        "problems_one": "{{count}} élément nécessite votre intervention avant de supprimer l'application.",
-        "problems_other": "{{count}} éléments nécessitent votre intervention avant de supprimer l'application.",
-        "problems_many": "{{count}} éléments nécessitent votre intervention avant de supprimer l'application.",
-        "stillInUse": "Certains fichiers d'Orca sont encore utilisés, ils restent donc pour l'instant."
-      },
-      "status": {
-        "running": "Suppression",
-        "done": "Terminé",
-        "problem": "Attention requise",
-        "kept": "Conservé"
-      },
-      "stepFailed": "Orca n'a pas pu terminer cette étape.",
-      "finishFailed": "Orca n'a pas pu effectuer cette action."
     },
     "notifications": {
       "perfNotices": {
@@ -1742,7 +1620,6 @@
           "auto_save": "enregistrement automatique",
           "source": "source",
           "share": "partager",
-          "star": "étoile",
           "gsd": "GSD",
           "update": "mise à jour",
           "markdown": "markdown",
@@ -3296,7 +3173,6 @@
         "225071c560": "Expérimental",
         "e338c507c1": "Paramètres de compatibilité bas niveau pour le dépannage.",
         "580a04cd81": "Avancé",
-        "8400cfe1c1": "Données d'utilisation anonymes et contrôles de télémétrie.",
         "3618579df6": "Confidentialité & télémétrie",
         "65ec7d1968": "Accès de confidentialité macOS pour les outils de développement lancés depuis le terminal.",
         "d91ae31fbd": "Autorisations macOS",
@@ -3329,7 +3205,6 @@
         "85f4fd7710": "Sources de tâches",
         "ab4b21b58e": "Nommage des branches, refs de base et Git AI Author.",
         "09607cb0fe": "Git & gestion de code source",
-        "33a5e1d597": "Connectez GitHub, GitLab, Linear et les services d'hébergement de sources.",
         "2b043783ef": "Intégrations",
         "2cd4ea75da": "Valeurs par défaut des espaces de travail, configuration de l'app et maintenance.",
         "13241992bd": "Général",
@@ -6436,320 +6311,6 @@
           }
         }
       },
-      "stats": {
-        "ClaudeUsageDailyChart": {
-          "2a6360c7cb": "Écriture en cache",
-          "61c58f8976": "Lecture du cache",
-          "7d2efeff5e": "Sortie",
-          "d7fb787e6b": "Entrée",
-          "a7902d3c1d": "tokens",
-          "059945f71d": "Totaux quotidiens d'entrées, de sorties, de lectures et d'écritures en cache.",
-          "c9f7cd30e9": "Utilisation quotidienne"
-        },
-        "ClaudeUsagePane": {
-          "21ea00bfa8": "Cache",
-          "a8b7487ff7": "Sortie",
-          "faf3444859": "Entrée",
-          "0f03975d59": "Tours",
-          "1afc25eb06": "Modèle",
-          "c17bed0416": "Projet",
-          "01476891c7": "Dernière activité",
-          "abfc4a4943": "Taux de réutilisation du cache :",
-          "7e76c84153": "Sessions récentes",
-          "f97435845c": "Projet principal :",
-          "7dc9e5613b": "Par projet",
-          "c3fdbc5474": "Modèle principal :",
-          "0f394c24e3": "Par modèle",
-          "51ae85fa00": "Le taux de réutilisation du cache est calculé ainsi : tokens de lecture du cache / (tokens d'entrée + tokens de lecture du cache).",
-          "b26d4ddb58": "Coût estimé équivalent API",
-          "0f3e696ca9": "Sessions / Tours",
-          "8cc23be4a3": "Tours sans lecture du cache",
-          "1634c4f404": "Taux de réutilisation du cache",
-          "b786fb4a70": "Écriture en cache",
-          "268cf0af51": "Lecture du cache",
-          "2b8a2f14aa": "Tokens de sortie",
-          "ea71fae8fc": "Tokens d'entrée",
-          "7dde9331fd": "Aucune utilisation locale de Claude trouvée pour l'instant dans ce périmètre.",
-          "424cd50412": "Activer les statistiques d'utilisation Claude",
-          "8d18bbb771": "Actualiser",
-          "c5b9b344d0": "Actualiser l'utilisation Claude",
-          "505be9aac4": "Période",
-          "f61cffb9c8": "Portée",
-          "dd29209b21": "Filtres",
-          "e9bf9fce0e": "Options d'utilisation Claude",
-          "6afacbee37": "Suivi de l'utilisation Claude",
-          "0cb1a36d7d": "Lit les journaux locaux d'utilisation de Claude pour afficher les statistiques de tokens, de modèles et de sessions.",
-          "5ce4842c2c": "Toute l'utilisation locale de Claude",
-          "4f8368c272": "Worktrees Orca uniquement",
-          "cfe2282ffa": "Inconnu",
-          "7765a4c3e1": "n/d",
-          "2d41fd45c6": " • Dernière erreur d'analyse : {{value0}}",
-          "rangeLast7Days": "7 derniers jours",
-          "rangeLast30Days": "30 derniers jours",
-          "rangeLast90Days": "90 derniers jours",
-          "rangeAllTime": "Depuis toujours"
-        },
-        "CodexUsageDailyChart": {
-          "1e6f62d7e3": "Raisonnement",
-          "c646e1783c": "Entrées en cache",
-          "7b596a88b2": "Sortie",
-          "99a91d3143": "Entrée",
-          "e4bdcf0071": "tokens",
-          "c756cda6a8": "Totaux quotidiens d'entrées, d'entrées en cache, de sorties et de raisonnement.",
-          "609aa96e8b": "Utilisation quotidienne"
-        },
-        "CodexUsagePane": {
-          "e0b988599d": "Total",
-          "bbd20344b8": "Sortie",
-          "3acc582214": "Entrée",
-          "bd0822ca47": "Événements",
-          "c2478bcc3c": "Modèle",
-          "1a65900aea": "Projet",
-          "0c36b100be": "Dernière activité",
-          "0bd8655475": "Sessions locales Codex les plus récentes dans ce périmètre.",
-          "0cb0983c07": "Sessions récentes",
-          "829ee743f2": "Projet principal :",
-          "b98718aaab": "Par projet",
-          "95d2d89285": "Modèle principal :",
-          "5a0d1d69cd": "Par modèle",
-          "94ac1f1ee7": "Les tokens de raisonnement sont affichés à titre indicatif, mais le coût est calculé uniquement à partir des entrées hors cache, des entrées en cache et des sorties.",
-          "1a18fbd56b": "Coût estimé équivalent API",
-          "907b31865f": "Sessions / Événements",
-          "6e18146e9b": "Sortie de raisonnement",
-          "a9ac0f423a": "Entrées en cache",
-          "5d8eba87bd": "Tokens de sortie",
-          "e365eaa6fd": "Tokens d'entrée",
-          "4c865393b4": "Aucune utilisation locale de Codex trouvée pour l'instant dans ce périmètre.",
-          "f7c1affbd5": "Activer les statistiques d'utilisation Codex",
-          "3022cda443": "Actualiser",
-          "ec4d270e2c": "Actualiser l'utilisation Codex",
-          "89162e019b": "Période",
-          "6d68e8399a": "Portée",
-          "1af1a39b2f": "Filtres",
-          "70b5b8581f": "Options d'utilisation Codex",
-          "408210470c": "Suivi de l'utilisation Codex",
-          "13badcd8f2": "Lit les journaux locaux d'utilisation de Codex pour afficher les statistiques de tokens, de modèles et de sessions.",
-          "4fe8820098": "Toute l'utilisation locale de Codex",
-          "201766b754": "Worktrees Orca uniquement",
-          "bf6cf2d4dd": "Inconnu",
-          "8a6655f7a2": " • Dernière erreur d'analyse : {{value0}}",
-          "rangeLast7Days": "7 derniers jours",
-          "rangeLast30Days": "30 derniers jours",
-          "rangeLast90Days": "90 derniers jours",
-          "rangeAllTime": "Depuis toujours",
-          "costExcludesUnpricedModels": "• exclut les modèles sans prix"
-        },
-        "OpenCodeUsagePane": {
-          "349f7c3f5c": "Total",
-          "dfc4513657": "Sortie",
-          "0f2f266c9d": "Entrée",
-          "d416f5cf92": "Événements",
-          "08c78441b7": "Modèle",
-          "a4738de041": "Projet",
-          "d97bdf6e27": "Dernière activité",
-          "81817a641a": "Sessions locales OpenCode les plus récentes dans ce périmètre.",
-          "4799177b1c": "Sessions récentes",
-          "048ffe4d65": "Projet principal :",
-          "0f0a1684bb": "Par projet",
-          "a15206a63a": "Modèle principal :",
-          "040c044d39": "Par modèle",
-          "e5bb23d85e": "Le coût provient de la base de données locale d'OpenCode lorsque le message de l'assistant en enregistre un.",
-          "15c34d4b08": "Coût enregistré",
-          "7e9433469a": "Sessions / Événements",
-          "5a65d68b77": "Sortie de raisonnement",
-          "603504ee3b": "Entrées en cache",
-          "7aa4d8ce35": "Tokens de sortie",
-          "d637a892ed": "Tokens d'entrée",
-          "bb6363e08c": "Aucune utilisation locale d'OpenCode trouvée pour l'instant dans ce périmètre.",
-          "f04131b3be": "Activer les statistiques d'utilisation OpenCode",
-          "603cd138dc": "Actualiser",
-          "bed558df0b": "Actualiser l'utilisation OpenCode",
-          "b5ed5c9fd0": "Période",
-          "40d283c837": "Portée",
-          "01583b30aa": "Filtres",
-          "230d6de108": "Options d'utilisation OpenCode",
-          "bea80ceae0": "Suivi de l'utilisation OpenCode",
-          "b8b3522436": "Lit les journaux locaux d'utilisation d'OpenCode pour afficher les statistiques de tokens, de modèles et de sessions.",
-          "144a6050e9": "Toute l'utilisation locale d'OpenCode",
-          "e04c58327c": "Worktrees Orca uniquement",
-          "362231082f": "Inconnu",
-          "6cc7782458": " • Dernière erreur d'analyse : {{value0}}",
-          "rangeLast7Days": "7 derniers jours",
-          "rangeLast30Days": "30 derniers jours",
-          "rangeLast90Days": "90 derniers jours",
-          "rangeAllTime": "Depuis toujours"
-        },
-        "ShareUsageButton": {
-          "7d6b25323d": "Partager sur X",
-          "b295c1c75d": "Copier l'image",
-          "bd82c76a70": "Copied",
-          "bce08eccb9": "Partager l'utilisation",
-          "cecefa7c32": "Partager"
-        },
-        "ShareUsageCard": {
-          "4a4c6c79a3": "sessions ·",
-          "66c83284cf": "Tokens quotidiens",
-          "b760c0b622": "Modèle principal",
-          "2d9eb39264": "Total de tokens",
-          "beb6f24f37": "Coût estimé",
-          "da62578d9d": "Utilisation",
-          "0eb31e79ee": "IDE Orca",
-          "960324e9b8": "événements",
-          "6adac63cfe": "tours"
-        },
-        "StatsPane": {
-          "42d3e0bdf7": "Fournisseur de statistiques d'utilisation : {{value0}}",
-          "c79f073d4c": "Statistiques d'utilisation",
-          "a58aba506f": "PRs créées",
-          "1c96f433e2": "Temps de travail des agents",
-          "9dbec9e675": "Agents lancés",
-          "73ed07859c": "Lancez votre premier agent pour commencer le suivi",
-          "1e696db2f6": "OpenCode",
-          "7d26110cea": "Codex",
-          "85457c02fe": "Claude",
-          "b2cf4310ce": "Vue d'ensemble",
-          "grokUsageTab": "Grok",
-          "trackingSince": "Suivi depuis {{value0}}"
-        },
-        "UsageOverviewPane": {
-          "33f7b043d2": "Fournisseurs",
-          "70f36452d4": "Part du cache",
-          "327603fe8b": "Jours actifs",
-          "0eaf937335": "Coût estimé",
-          "3887b94ce5": "Total de tokens",
-          "2d13e57f72": "Activer OpenCode",
-          "2f1ee2878b": "Activer Codex",
-          "0ea0cae435": "Activer Claude",
-          "6c00c46815": "Activez un fournisseur pour analyser les journaux locaux des agents et construire le registre combiné de tokens.",
-          "49405ccc8d": "Commencer le suivi des tokens",
-          "ca6bc5fded": "Actualiser",
-          "e06d1baf5c": "Actualiser la vue d'ensemble de l'utilisation",
-          "c760c481c5": "Vue d'ensemble de l'utilisation",
-          "55c910f4f1": "- certains prix de modèles sont indisponibles",
-          "enableMuse": "Activer Muse",
-          "noLocalUsageYet": "Aucune utilisation locale de Claude, Codex, OpenCode ou Muse trouvée pour l'instant. L'aperçu se remplira dès que la prochaine session d'agent écrira des journaux de tokens.",
-          "providersEnabledWithData": "Activés : {{enabled}} - avec des données : {{withData}}",
-          "sessionCount_one": "{{formatted}} session",
-          "sessionCount_other": "{{formatted}} sessions",
-          "sessionCount_many": "{{formatted}} sessions"
-        },
-        "share": {
-          "card": {
-            "utils": {
-              "19f4b4dc75": "github.com/stablyai/orca",
-              "d864fc5f98": "sortie",
-              "5d66fdd7c2": "entrée",
-              "7080aeaebb": "Raisonnement",
-              "4ee864629a": "Entrées en cache",
-              "33d38e2177": "Sortie",
-              "c2d7b23d57": "Entrée",
-              "9d166247ee": "Écriture en cache",
-              "cc28cb965e": "Lecture du cache"
-            }
-          }
-        },
-        "stats": {
-          "search": {
-            "cb6a9f0334": "cache",
-            "eaf251e183": "tokens",
-            "6953af58e6": "opencode",
-            "b77826fca3": "codex",
-            "e9dc37d889": "claude",
-            "8efeae0b22": "suivi",
-            "5acbe1fdf2": "temps",
-            "ef8bbf7739": "prs",
-            "ce8533f02e": "agents",
-            "0bba8ca244": "statistiques",
-            "0e2a0b6431": "utilisation",
-            "372debfac0": "stats",
-            "26bb901fcd": "Statistiques Orca, plus analyses de tokens Claude, Codex, OpenCode, Muse et utilisation d'abonnement Grok.",
-            "cb2430ae6a": "Statistiques & usage",
-            "f8a1b2c3d4": "grok",
-            "e7f0a1b2c3": "abonnement",
-            "d6e9f0a1b2": "crédits",
-            "a3b6c7d8e9": "utilisation grok",
-            "9f2a3b4c5d": "xai",
-            "museKeyword": "muse"
-          }
-        },
-        "usage": {
-          "overview": {
-            "model": {
-              "bc474051e5": "OpenCode",
-              "eb220d193b": "Codex",
-              "544d6d4c16": "Claude"
-            },
-            "sections": {
-              "32330a6e66": "{{value0}} : {{value1}} tokens",
-              "57d1448ef8": "Activer",
-              "f6df0d7d6d": "Plus",
-              "1dd166c920": "Moins",
-              "52d9221dc0": "Heatmap d'activité récente des tokens",
-              "c424eb3f8e": "Meilleur :",
-              "69e2b50427": "Intensité quotidienne",
-              "3a795542fa": "Répartition combinée des tokens",
-              "e65084cb4b": "raisonnement",
-              "3bc4a01b24": "Tokens d'entrée, de sortie et de cache cumulés sur les fournisseurs activés.",
-              "4ff104da47": "Répartition des tokens",
-              "0015facc1f": "Cache",
-              "7f270458af": "Sortie",
-              "9365b14a4e": "Nouvelle entrée",
-              "3de9bf87fc": "Aucun modèle pour l'instant",
-              "statusScanning": "Analyse en cours",
-              "statusEnabled": "Activé",
-              "statusOff": "Désactivé",
-              "recentCombinedActivity": "Activité récente combinée des tokens Claude, Codex, OpenCode et Muse.",
-              "sessionsAndActivity": "{{sessions}} - {{activity}}",
-              "tokenTotal": "Tokens : {{tokens}}",
-              "sessionCount_one": "{{formatted}} session",
-              "sessionCount_other": "{{formatted}} sessions",
-              "sessionCount_many": "{{formatted}} sessions",
-              "turnCount_one": "{{formatted}} tour",
-              "turnCount_other": "{{formatted}} tours",
-              "turnCount_many": "{{formatted}} tours",
-              "eventCount_one": "{{formatted}} événement",
-              "eventCount_other": "{{formatted}} événements",
-              "eventCount_many": "{{formatted}} événements"
-            }
-          }
-        },
-        "UsageBreakdownSection": {
-          "7765a4c3e1": "n/d",
-          "247c93ca92": "• tarification déduite"
-        },
-        "GrokUsagePane": {
-          "g8h9i0j1k2": "Utilisation Grok",
-          "b2d3e4f5c6": "Crédits hebdomadaires de l'abonnement via OAuth du Grok CLI (~/.grok/auth.json). Même source que la barre d'état.",
-          "c3e4f5a6b7": "Configurer dans Comptes",
-          "h9i0j1k2l3": " • {{value0}}",
-          "i0j1k2l3m4": "Actualiser l'utilisation Grok",
-          "d4f5a6b7c8": "Actualiser",
-          "e5a6b7c8d9": "Crédits hebdomadaires utilisés",
-          "f6b7c8d9e0": "Réinitialisation de la période de facturation",
-          "a7b8c9d0e1": "Paramètres du compte Grok"
-        },
-        "MuseUsagePane": {
-          "title": "Suivi de l'utilisation de Muse",
-          "enableLabel": "Activer l'analyse d'utilisation de Muse",
-          "disabledDescription": "Lit les journaux de session Muse locaux pour afficher les statistiques de tokens, de modèles et de sessions.",
-          "scopeAll": "Toute l'utilisation locale de Muse",
-          "optionsLabel": "Options d'utilisation de Muse",
-          "refreshAriaLabel": "Actualiser l'utilisation de Muse",
-          "emptyMessage": "Aucune utilisation locale de Muse trouvée pour l'instant dans cette portée.",
-          "noCostNote": "Les journaux de session Muse enregistrent les tokens mais pas le coût, aucune estimation de coût n'est donc affichée.",
-          "recentSessionsDescription": "Sessions Muse locales les plus récentes dans cette portée."
-        },
-        "usageFormatters": {
-          "notScannedYet": "Pas encore analysé",
-          "updatedAt": "Mis à jour : {{time}}",
-          "unknownLocation": "Emplacement inconnu"
-        },
-        "StatsHostScope": {
-          "remoteCaption": "Statistiques et utilisation enregistrées sur {{value0}}. Activer et Actualiser agissent sur {{value0}}.",
-          "tooOldTitle": "{{value0}} ne peut pas encore signaler son utilisation",
-          "tooOldBody": "Il exécute une ancienne version d'Orca. Mettez à jour Orca sur {{value0}} pour voir son utilisation de jetons ici."
-        }
-      },
       "sparse": {
         "SparseCheckoutPresetSelect": {
           "c4ac80151d": "Nouveau préréglage",
@@ -9518,18 +9079,6 @@
           "b9c2a85346": "Emplacement du bouton d'activation",
           "dd7eb9270a": "Barre d'état"
         },
-        "AgentCacheTimerSection": {
-          "05de84a104": "1 heure",
-          "54395ecd7c": "5 minutes",
-          "8b9e202e0a": "Alignez cette durée sur le TTL de cache de votre fournisseur. Par défaut : 5 minutes.",
-          "487b176240": "Afficher un compte à rebours dans la barre latérale quand un agent Claude devient inactif.",
-          "9c20253679": "Afficher un compte à rebours quand un agent Claude devient inactif.",
-          "fe590653c1": "Claude met votre conversation en cache pour réduire les coûts. Après une trop longue inactivité, le cache expire et le message suivant renvoie tout le contexte, à un coût plus élevé. Ce compte à rebours vous indique quand reprendre.",
-          "80c454e8a6": "Alignez cette durée sur le TTL de cache de votre fournisseur.",
-          "915265188a": "Minuteur de cache de prompt",
-          "988e060497": "Minuteur de cache",
-          "eec81ddfee": "Durée du minuteur"
-        },
         "GeneralEditorSettingsSection": {
           "f80603d293": "Afficher les contrôles des notes markdown dans toutes les vues markdown et inclure ces notes dans les actions de passation aux agents.",
           "5f02e6fb21": "Afficher les contrôles des notes de revue markdown locales dans les fichiers markdown.",
@@ -9585,10 +9134,6 @@
           "5cb5475664": "Confirmer avant de fermer les onglets épinglés",
           "editor_preview_tabs": "Réutiliser un onglet d'aperçu lors de la navigation dans les fichiers",
           "confirm_running_work_close": "Confirmer avant de fermer des conversations ou terminaux actifs"
-        },
-        "GeneralSupportSection": {
-          "6922c1fa2b": "Ajouter une étoile à Orca sur GitHub",
-          "964acc6bb4": "Ajouter une étoile"
         },
         "GeneralUpdateSettingsSection": {
           "02dc082e70": "Impossible de démarrer le téléchargement de la mise à jour.",
@@ -9731,7 +9276,6 @@
         "IntegrationsPane": {
           "3ba07f933b": "Connectez les trackers d'issues qu'Orca peut utiliser pour parcourir les tâches et démarrer des espaces de travail avec le contexte associé.",
           "70e885705b": "Fournisseurs de tâches",
-          "1683acbac4": "Connectez les hébergeurs de code qu'Orca peut utiliser pour les pull requests, merge requests, vérifications et statuts de revue.",
           "298c65ecac": "Fournisseurs de revue"
         },
         "KagiSessionLinkForm": {
@@ -9913,7 +9457,6 @@
           "05f5c5ab50": "L'agent attend une saisie"
         },
         "OpenAiTranscriptionKeyDialog": {
-          "d246b2bdb3": "Les clés locales d'exécution sont stockées dans ~/.orca via le stockage chiffré d'Electron quand celui-ci est disponible.",
           "c3380e4ca5": "sk-...",
           "2f797018f0": "Clé API configurée",
           "07ed3e512e": "L'audio n'est envoyé à OpenAI que lorsqu'un modèle vocal OpenAI est sélectionné.",
@@ -9987,24 +9530,10 @@
         "PrivacyDiagnosticBundleControls": {
           "dc8404a930": "Créer le fichier de diagnostic",
           "a5acaffdb6": "Abandonner",
-          "aca2c8a367": "Envoyer au support",
-          "798b6f0be5": "Ouvrir le fichier de révision",
-          "2ae9a6b63e": "Terminé",
-          "7f14a1733c": "Supprimer le fichier envoyé",
-          "2801d4ce22": "Copier l'ID de référence",
-          "d8be621237": "Ouvrez d'abord le fichier de révision.",
-          "61676df223": "Diagnostics envoyés. Communiquez cet ID de référence au support : {{value0}}.",
-          "fd7b3891af": "Vous avez ouvert le fichier de révision ({{value0}}). Envoyez ce fichier au support, ou abandonnez-le.",
-          "62340d4439": "Votre fichier de révision est prêt ({{value0}}). Ouvrez-le pour voir ce qui serait envoyé, puis choisissez de l'envoyer ou non au support.",
-          "19ec5e29b3": "Collecte l'activité récente de l'app et les erreurs dans un fichier expurgé que vous pouvez consulter avant l'envoi. Rien n'est téléversé tant que vous n'avez pas choisi de l'envoyer."
+          "798b6f0be5": "Ouvrir le fichier de révision"
         },
         "PrivacyDiagnosticsSection": {
-          "af2fc82cde": "Envoyer les diagnostics de l'app au support",
-          "c18cbe45df": "Diagnostics envoyés supprimés",
-          "7a4944595b": "Impossible de copier l'ID de référence",
-          "13eb2c65a1": "ID de référence copié",
           "860bca9ec9": "Fichier de révision abandonné",
-          "49fc6c80e8": "Diagnostics envoyés",
           "db3228e01a": "Fichier de révision ouvert",
           "a2b3505c77": "Fichier de révision créé"
         },
@@ -10366,14 +9895,12 @@
           "8b017f2506": "Expérimental",
           "499c1cd7f9": "Paramètres de compatibilité bas niveau pour le dépannage.",
           "1c87f8d024": "Avancé",
-          "c1b43dc4e2": "Données d'utilisation anonymes et contrôles de télémétrie.",
           "9b83cc62c2": "Accès de confidentialité macOS pour les outils de développement lancés depuis le terminal.",
           "65660d4548": "Autorisations macOS",
           "c6c01ac209": "Contrôlez les terminaux et les agents depuis votre téléphone.",
           "c40dadaac8": "Mobile",
           "c2ee313198": "Utilisez des machines existantes via SSH pour les fichiers, les terminaux, Git et les espaces de travail.",
           "7686cb5c36": "Connectez ce navigateur à un serveur Orca enregistré.",
-          "8acf3f22e0": "Statistiques Orca, plus analyses de tokens Claude, Codex, OpenCode, Muse et utilisation d'abonnement Grok.",
           "a737a4bb22": "Raccourcis clavier pour les actions courantes.",
           "23bf7a1ad4": "Raccourcis",
           "7210ac09c4": "Notifications natives du bureau pour l'activité des agents et les événements du terminal.",
@@ -10389,7 +9916,6 @@
           "b79b5b31e9": "Shells, moteur de rendu, sessions et comportement du terminal.",
           "3de4bbb841": "Terminal",
           "cfa34f4465": "Nommage des branches, refs de base et Git AI Author.",
-          "b07041697f": "Connectez GitHub, GitLab, Linear et les services d'hébergement de sources.",
           "c9ca101a3b": "Intégrations",
           "f9b77539fd": "Valeurs par défaut des espaces de travail, configuration de l'app et maintenance.",
           "7807c11c4d": "Général",
@@ -10427,7 +9953,6 @@
           "3eac6fb97f": "Outils dev",
           "4198aae333": "Comptes de fournisseurs d'IA",
           "3f3e11cb5d": "Computer Use",
-          "084f34826d": "Statistiques & usage",
           "742ca66ea6": "Confidentialité & télémétrie",
           "c2bb9fc528": "Espace de travail flottant",
           "f1fddf7764": "Saisie & édition",
@@ -10489,7 +10014,6 @@
           "25b0004fbf": "Terminal actif",
           "781cb74d22": "S'exécute depuis les volets de terminal.",
           "cb02e00202": "Terminal",
-          "d8c988dab4": "~/.orca/keybindings.json",
           "shortcutUnavailable": "Le raccourci n'est plus disponible.",
           "9a3a3ca03d": "Raccourcis clavier"
         },
@@ -11151,11 +10675,6 @@
             "manual": "manuel",
             "skip": "sauter",
             "checks": "chèques",
-            "7e15b89f6e": "serveur",
-            "ff457e1e7b": "démon",
-            "9f3becc4e8": "commun",
-            "34337ed5c7": "isoler",
-            "9a84e65118": "aperçu des agents",
             "1523c4190f": "Runtime des agents",
             "788559d398": "Permissions des agents"
           }
@@ -11316,13 +10835,6 @@
             "museUsageDescription": "Afficher le quota d'abonnement Muse dans la barre d'état.",
             "muse": "muse",
             "meta": "meta",
-            "statusBarUsageFormat": {
-              "title": "Format d'utilisation",
-              "description": "Personnalisez avec des espaces réservés la façon dont l'utilisation de chaque fournisseur est affichée dans la barre d'état.",
-              "format": "format",
-              "template": "modèle",
-              "placeholder": "espace réservé"
-            },
             "37e6b58b0e": "Zoom de l'interface",
             "931c53cd16": "Utilisation Claude",
             "1b404ee6ad": "Afficher le bouton Orca Mobile",
@@ -11700,13 +11212,6 @@
         },
         "general": {
           "search": {
-            "bdfb6dc21b": "j'aime",
-            "e6b01c8e30": "commentaires",
-            "b65665703a": "assistance",
-            "06ea5a69a6": "github",
-            "e4fb4516d0": "étoile",
-            "e0b8c8bc25": "Soutenez le projet avec une étoile GitHub via la CLI gh.",
-            "36a72f0d9e": "Ajouter une étoile à Orca sur GitHub",
             "95b63edde7": "claude",
             "3462308bd3": "tokens",
             "660528b048": "coût",
@@ -11946,37 +11451,11 @@
             "c450244ad7": "intégration",
             "7319e3015b": "linear",
             "16a486a49d": "Connectez Linear pour parcourir et lier des issues.",
-            "20540996ef": "identifiants",
-            "2ec2bd328c": "jeton API",
-            "7345b7c3e6": "atlassian",
-            "e1263dd748": "jira",
-            "76f6af7c57": "Connectez Jira Cloud ou mettez à jour les identifiants du jeton API Jira.",
-            "8c568d761c": "pull request",
-            "33180e8c10": "auto-hébergé",
-            "129fc59aa8": "gitea",
-            "d0d019dc29": "Authentification Gitea via des variables d'environnement de jeton API.",
-            "03a7b275be": "ado",
-            "ed63380247": "azure repos",
-            "b38b5d27f1": "azure devops",
-            "7b1f3984bb": "Authentification Azure DevOps Repos via des variables d'environnement de jeton.",
-            "50d20817f7": "bitbucket",
-            "371ee914d2": "merge request",
-            "581844769a": "mr",
-            "b40cbe5de4": "glab",
-            "b939695c69": "gitlab",
-            "6e2ab619c6": "Authentification GitLab via la CLI glab.",
             "41ccade05c": "gh",
             "b79c21bd42": "github",
             "7166b9090c": "Authentification GitHub via la CLI gh.",
-            "760e2446e0": "Authentification Bitbucket Cloud avec un jeton API enregistré ou des variables d'environnement.",
-            "af5ae87847": "jeton d'accès",
-            "d8906d60a9": "Intégration Jira",
-            "9e238582e8": "Intégration Bitbucket",
             "a17a94d0b0": "Intégration GitHub",
-            "86a08aa60c": "Intégration Gitea",
-            "cd74b2f587": "Intégration GitLab",
-            "d905b3ecee": "Intégration Linear",
-            "b3efe7ab71": "Intégration Azure DevOps"
+            "d905b3ecee": "Intégration Linear"
           }
         },
         "jira": {
@@ -13064,7 +12543,6 @@
           "followsGlobalDefault": "Ce projet suit la valeur par défaut de Paramètres > Runtime du projet."
         },
         "PrivacyDiagnosticsRows": {
-          "5a7cbe069a": "DO_NOT_TRACK=1 est défini — la création et l'envoi de fichiers de diagnostic sont désactivés.",
           "63d03261d1": "ORCA_TELEMETRY_DISABLED=1 est défini — la création et l'envoi de fichiers de diagnostic sont désactivés.",
           "d37e92a06b": "ORCA_DIAGNOSTICS_DISABLED=1 est défini — les diagnostics de l'app sont désactivés.",
           "5ebb31e1fb": "Exécution en CI — diagnostics désactivés.",
@@ -13160,13 +12638,6 @@
           "notificationPlayground": "Terrain d'essai des notifications",
           "notificationPlaygroundDescription": "Déclencheurs réservés au développement pour vérifier la disposition des toasts, les actions de récupération et le retour à la ligne des textes longs.",
           "devOnly": "Réservé au développement",
-          "orcaCloud": "Orca Cloud",
-          "orcaCloudDescription": "Aperçu réservé au développement de la connexion au cloud officiel. Masqué en production ; en dev, il apparaît aussi dans le sélecteur de comptes de la barre latérale dès que ORCA_CLOUD_API_URL et ORCA_CLOUD_CLIENT_ID sont définis.",
-          "orcaCloudStatus": "Statut",
-          "orcaCloudSignOut": "Se déconnecter",
-          "orcaCloudConnect": "Connecter le profil",
-          "orcaCloudRefresh": "Actualiser le statut",
-          "orcaCloudNotConfigured": "Définissez ORCA_CLOUD_API_URL et ORCA_CLOUD_CLIENT_ID pour prévisualiser la connexion à Orca Cloud dans ce build de développement.",
           "deleteAnywayClicked": "Supprimer quand même cliqué"
         },
         "EphemeralVmRecipeRow": {
@@ -13845,7 +13316,6 @@
           "63b8513f1e": "Ouvrir Gérer les sessions"
         },
         "artifacts": {
-          "signIn": "Se connecter à Orca",
           "title": "Artefacts",
           "description": "Partagez des fichiers HTML et Markdown avec votre équipe et gérez leurs liens publics.",
           "howToTitle": "Comment utiliser Artifacts",
@@ -13857,10 +13327,6 @@
           "manageStepTitle": "Gérer dans Orca",
           "manageStepDescription": "Ouvrez Artifacts depuis la barre latérale pour prévisualiser ou supprimer des liens.",
           "showButtonDescription": "Afficher le raccourci Artifacts dans la barre latérale.",
-          "openArtifactsDescriptionV2": "Prévisualisez, copiez et gérez les liens partagés via votre compte.",
-          "signInTitle": "Se connecter pour partager des artifacts",
-          "signInDescription": "Utilisez votre compte Orca pour téléverser des artifacts et gérer leurs liens publics.",
-          "signInAgain": "Se reconnecter",
           "enableStepTitle": "Activer le partage d'artifacts",
           "enableStepWebDescription": "Ouvrez Paramètres → Artifacts dans l'app Orca de bureau sur l'appareil hôte et activez la publication.",
           "enableStepDescription": "Activez « Autoriser la publication de liens d'artifacts publics » ci-dessus.",
@@ -13939,29 +13405,6 @@
           "off": "Désactivé"
         },
         "shareSkills": {
-          "description": "Partagez vos skills avec un lien non répertorié. Toute personne qui l'a peut les installer.",
-          "allowAgentPublishing": "Autoriser les agents et la CLI Orca à publier des liens de skills",
-          "allowAgentPublishingDescription": "Permet aux commandes de publier des skills installées nommées explicitement. Les dossiers de skills peuvent contenir des scripts, de la configuration ou des secrets, c'est donc désactivé par défaut.",
-          "allowAgentPublishingWebDescription": "Bureau uniquement. Ouvrez Paramètres → Partage de skills sur l'appareil hôte pour modifier ce paramètre.",
-          "selectTitle": "Sélectionnez une ou plusieurs skills",
-          "selectDescription": "Ouvrez Skills, choisissez Partager des skills, puis sélectionnez les skills à regrouper derrière un seul lien.",
-          "reviewTitle": "Vérifier et publier",
-          "reviewDescription": "Vérifiez les fichiers, scripts et exécutables inclus avant de téléverser le bundle immuable.",
-          "copyTitle": "Copier le lien non répertorié",
-          "copyDescription": "Quiconque possède le lien peut inspecter et installer toutes les skills ou celles sélectionnées, sans se connecter.",
-          "manageTitle": "Gérer ou révoquer les liens",
-          "manageDescription": "La révocation bloque tout accès futur. Les skills déjà installées sur une autre machine y restent.",
-          "linkTitle": "Liens de skills non répertoriés",
-          "linkDescription": "Les bundles partagés ne sont ni recherchables ni listés dans Orca. Le lien tient lieu d'identifiant : envoyez-le uniquement à des personnes de confiance.",
-          "signInTitle": "Se connecter pour partager des skills",
-          "signInWebDescription": "La publication et la gestion des liens sont disponibles dans l'app Orca de bureau.",
-          "signInDescription": "Utilisez votre compte Orca pour publier des bundles et gérer leurs liens. Les destinataires n'ont pas besoin de compte.",
-          "signInAgain": "Se reconnecter",
-          "signIn": "Se connecter à Orca",
-          "howToTitle": "Comment partager des skills",
-          "howToDescription": "Publiez une seule skill ou un bundle, par exemple une collection de 30 skills, derrière un seul lien.",
-          "openSkillsDescription": "Publiez un bundle, installez depuis un lien ou gérez les skills installées et partagées.",
-          "searchDescription": "Partagez vos skills avec un lien non répertorié. Toute personne qui l'a peut les installer.",
           "linksReconnect": "Reconnectez-vous pour gérer les liens partagés.",
           "linksUnavailable": "Les liens partagés sont indisponibles pour le moment.",
           "linkCopied": "Lien de partage copié",
@@ -13972,18 +13415,7 @@
           "noActiveLinks": "Aucun lien actif. Publiez un bundle de skills depuis Skills pour en créer un.",
           "copyLink": "Copier le lien",
           "confirmUnshare": "Confirmer l'arrêt du partage",
-          "unshare": "Ne plus partager",
-          "showButton": "Afficher le bouton Skills",
-          "showButtonDescription": "Afficher le raccourci Skills dans la barre latérale.",
-          "keywordSkills": "compétences",
-          "keywordShare": "partager",
-          "keywordBundle": "paquet",
-          "keywordLink": "lien",
-          "keywordUnlisted": "non répertorié",
-          "keywordRevoke": "révoquer",
-          "ca754fefa1": "Partage de skills",
-          "57e360b791": "Gérer dans Skills",
-          "c07ba8ab0b": "Ouvrir Skills"
+          "unshare": "Ne plus partager"
         },
         "bitbucket": {
           "credentials": {
@@ -14289,8 +13721,6 @@
             "unverifiable": "Non effectué : Orca n'a pas pu confirmer ce qui tourne sur ce serveur. Réessayez lorsque l'hôte est joignable.",
             "migration": "Non effectué : un déplacement vers ce serveur est inachevé. Reprenez-le d'abord.",
             "deferred": "Pas encore effectué : le serveur n'est pas prêt pour cela. Réessayez plus tard.",
-            "stopIncomplete": "Non effectué : Orca n'a pas pu confirmer l'arrêt du serveur actuel et n'a donc pas lancé la mise à jour. Consultez orcad.log dans le dossier d'installation du serveur, sous ~/.orca-remote sur l'hôte, avant de réessayer.",
-            "rollbackStopIncomplete": "Non effectué : Orca n'a pas pu confirmer l'arrêt du serveur actuel et n'est donc pas revenu en arrière. Consultez orcad.log dans le dossier d'installation du serveur, sous ~/.orca-remote sur l'hôte, avant de réessayer.",
             "failed": "Orca n'a pas pu terminer cette action sur le serveur. Réessayez.",
             "wslMoveRunning": "Non effectué : un projet est en cours de déplacement vers ce serveur. Orca le mettra à jour une fois le déplacement terminé.",
             "recoveryRequired": "Non effectué : une mise à jour ou un arrêt interrompu bloque cet hôte. Utilisez « Récupérer » ou « Annuler l'arrêt » si Orca le propose, puis réessayez.",
@@ -14390,20 +13820,6 @@
           "description": "Orca s’installe sur {{host}} sans les éléments enregistrés ci-dessous. Ils restent sur cet ordinateur et n’apparaissent pas sur {{host}}. Les modifications non enregistrées sont conservées, jamais supprimées.",
           "cancel": "Annuler",
           "confirm": "Déplacer quand même"
-        },
-        "ZcodeCliSetupSection": {
-          "title": "Utiliser GLM avec ZCode",
-          "description": "Connectez-vous pour utiliser GLM comme agent de codage. La clé API de quota ci-dessus ne fait que surveiller l'utilisation ; ZCode gère sa propre connexion et le choix du modèle.",
-          "help": "Choisissez la connexion par navigateur pour votre site d'abonnement, ou utilisez la configuration de clé API masquée de ZCode. Après vous être connecté, démarrez ZCode et utilisez /model pour choisir un modèle GLM.",
-          "zai": "Connexion par navigateur Z.AI",
-          "bigmodel": "Connexion par navigateur BigModel",
-          "apiKey": "Configuration de clé API ZCode",
-          "close": "Fermer le terminal de configuration",
-          "loading": "Chargement du terminal de connexion…",
-          "terminalTitle": "Connexion ZCode",
-          "terminalLabel": "Terminal de connexion ZCode",
-          "apiKeyInstructions": "Appuyez sur Entrée pour démarrer ZCode, puis saisissez /login et choisissez l'option de clé API pour votre site d'abonnement. Saisissez la clé dans l'invite masquée de ZCode.",
-          "oauthInstructions": "Appuyez sur Entrée pour exécuter la commande de connexion, puis ouvrez l'URL d'autorisation affichée par ZCode. La connexion est enregistrée sur l'hôte d'exécution de ce terminal."
         },
         "SettingsHostScopePicker": {
           "label": "Hôte",
@@ -14932,17 +14348,6 @@
           "manualDeleteCommand": "Supprimez le verrou manuellement sur l’hôte :",
           "manualDeleteWarning": "Ne faites cela que si aucune autre machine partageant ce dossier personnel n’exécute Orca pour ce profil."
         },
-        "claudeSubagentNavigation": {
-          "title": "Navigation entre sous-agents Claude",
-          "description": "Ouvrez les sous-agents Claude depuis la barre latérale. Ajoute un raccourci au keybindings.json de Claude et charge un mod Orca dans les nouveaux volets Orca. Nécessite Claude 2.1.300+ et les hooks d’état. La désactivation supprime le raccourci d’Orca ; les raccourcis que vous supprimez restent supprimés.",
-          "search": {
-            "subagent": "sous-agent",
-            "navigation": "navigation",
-            "plugin": "plugin",
-            "mod": "mod",
-            "shortcut": "raccourci"
-          }
-        },
         "PluginUpdateReview": {
           "title": "Examiner la mise à jour de {{value0}}",
           "approve": "Approuver et mettre à jour",
@@ -15074,20 +14479,6 @@
           "codexSignInTimedOut": "La connexion Codex a pris trop de temps. Réessayez.",
           "codexSignInUnavailable": "La connexion Codex est temporairement indisponible. Réessayez dans une minute.",
           "claudeSignInFailed": "Échec de la connexion Claude. Réessayez."
-        },
-        "StatusBarUsageFormatSetting": {
-          "reset": "Réinitialiser",
-          "previewLabel": "Aperçu",
-          "previewBuiltin": "Laissez vide pour utiliser le format intégré d'Orca.",
-          "placeholder": {
-            "provider": "nom du fournisseur",
-            "plan": "forfait (Codex)",
-            "windows": "pourcentage de la fenêtre",
-            "reset": "temps restant avant réinitialisation, p. ex. 3h 15min",
-            "resetAt": "heure de réinitialisation, p. ex. 20:50",
-            "optional": "omis lorsqu'un espace réservé à l'intérieur est vide",
-            "namedUsagePools": "groupes d’utilisation nommés, p. ex. pools Antigravity et Cursor"
-          }
         },
         "RepositoryRemoveProjectSection": {
           "filesNoteVmRecipe": "Les recettes de VM déterminent si leurs environnements et fichiers sont supprimés.",
@@ -23896,11 +23287,6 @@
           "bold": "gras",
           "bright": "vif",
           "ansi": "ansi"
-        },
-        "claudeCodeThemeSync": {
-          "description": "Claude Code sur cet ordinateur utilise les couleurs de votre terminal et suit les changements de thème en direct, y compris en dehors d'Orca. Désactiver cette option restaure votre ancien thème Claude Code. Choisir un thème dans Claude Code arrête la synchronisation.",
-          "claude": "claude",
-          "9353305ea6": "Aligner Claude Code sur le thème du terminal"
         }
       },
       "nativeChat": {
@@ -24429,10 +23815,6 @@
           "unsupported": "Mettez à jour Orca sur {{host}} pour y utiliser ce paramètre.",
           "cancel": "Annuler",
           "turnOn": "Activer",
-          "codexHistoryBadge": "Historique Codex : {{size}}",
-          "codexHistoryBadgeAtLeast": "Historique Codex : {{size}}+",
-          "codexHistoryTooltip": "Espace qu'utilise Codex pour son propre historique de chats sur {{host}}, y compris les chats des espaces de travail que vous avez encore.",
-          "codexHistoryTooltipAtLeast": "Codex utilise au moins cet espace pour son propre historique de chats sur {{host}}, y compris les chats des espaces de travail que vous avez encore.",
           "chat": "chat",
           "transcripts": "transcriptions",
           "diskSpace": "espace disque",
@@ -24440,10 +23822,6 @@
           "chatHistory": "supprimer l'historique des chats",
           "orcaConfirmTitle": "Supprimer les chats Orca des espaces de travail supprimés ?",
           "orcaConfirmDescription": "Orca supprimera ses chats des espaces de travail qui n'existent plus, y compris ceux supprimés avant aujourd'hui. Les chats des espaces de travail que vous avez encore sont conservés. Les chats supprimés ne peuvent pas être récupérés.",
-          "cliConfirmTitle": "Supprimer l'historique Claude Code et Codex des espaces de travail supprimés ?",
-          "cliConfirmDescription": "Orca supprimera les chats Claude Code et Codex des espaces de travail qui n'existent plus, y compris ceux supprimés avant aujourd'hui. Les chats des espaces de travail que vous avez encore sont conservés. Les chats supprimés ne peuvent pas être récupérés.",
-          "cliTitle": "Supprimer l'historique Claude Code et Codex à la suppression d'un espace de travail",
-          "cliDescription": "Les transcriptions Claude Code et Codex des espaces de travail supprimés sont retirées automatiquement pour libérer de l'espace disque. Elles ne peuvent pas être récupérées.",
           "orcaTitle": "Supprimer les chats Orca à la suppression d'un espace de travail",
           "orcaDescription": "Les chats Orca des espaces de travail supprimés sont retirés automatiquement pour libérer de l'espace disque. Ils ne peuvent pas être récupérés.",
           "legacyTitle": "Supprimer l'historique des agents à la suppression d'un espace de travail",

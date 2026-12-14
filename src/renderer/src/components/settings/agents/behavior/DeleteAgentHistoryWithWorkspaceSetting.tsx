@@ -20,11 +20,7 @@ import { SearchableSetting } from '../../section-layout/SearchableSetting'
 import type { SettingsHostScope } from '../../host-scope/settings-host-scope'
 import { useHostSetting, useSettingsHostLabel } from '../../host-scope/use-host-setting'
 import { formatBytes } from '../../../../../../shared/text/format-bytes'
-import {
-  getDeleteAgentHistorySearchEntry,
-  getDeleteOrcaChatsSearchEntry
-} from './delete-agent-history-search'
-import { useCodexHistoryDiskUsage } from './use-codex-history-disk-usage'
+import { getDeleteOrcaChatsSearchEntry } from './delete-agent-history-search'
 import { useOrcaChatHistoryDiskUsage } from './use-orca-chat-history-disk-usage'
 import { matchesSettingsSearch } from '../../search/settings-search'
 
@@ -34,12 +30,7 @@ type HistorySettingProps = { hostScope: SettingsHostScope; settings: GlobalSetti
 export function DeleteAgentHistoryWithWorkspaceSetting(
   props: HistorySettingProps
 ): React.JSX.Element {
-  return (
-    <>
-      <DeleteOrcaChatsSwitch {...props} />
-      <DeleteCliHistorySwitch {...props} />
-    </>
-  )
+  return <DeleteOrcaChatsSwitch {...props} />
 }
 
 function DeleteOrcaChatsSwitch(props: HistorySettingProps): React.JSX.Element {
@@ -100,76 +91,6 @@ function DeleteOrcaChatsSwitch(props: HistorySettingProps): React.JSX.Element {
   )
 }
 
-function DeleteCliHistorySwitch(props: HistorySettingProps): React.JSX.Element {
-  const t = useTranslate()
-  const search = getDeleteAgentHistorySearchEntry()
-  const hostLabel = useSettingsHostLabel(props.hostScope.target)
-  const query = useAppStateValue((state) => state.settingsSearchQuery)
-  // The row stays mounted while search hides it, so the size is read only when it can be seen.
-  const diskUsage = useCodexHistoryDiskUsage(
-    props.hostScope.target,
-    matchesSettingsSearch(query, search)
-  )
-  const historySize = diskUsage && diskUsage.rollouts > 0 ? formatBytes(diskUsage.bytes) : null
-  return (
-    <HistoryDeletionSwitch
-      {...props}
-      settingKey="deleteAgentTranscriptsWithWorkspace"
-      search={search}
-      whenUnsupported={null}
-      detail={
-        historySize && diskUsage ? (
-          <Tooltip>
-            <TooltipTrigger asChild>
-              {/* Focusable so keyboard users reach the explanation too. */}
-              <span
-                tabIndex={0}
-                className="ml-2 inline-flex rounded-full align-middle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <SettingsBadge tone="muted" className="wrap-anywhere">
-                  {diskUsage.complete
-                    ? t(
-                        'components.settings.agents.deleteHistoryWithWorkspace.codexHistoryBadge',
-                        'Codex history: {{size}}',
-                        { size: historySize }
-                      )
-                    : t(
-                        'components.settings.agents.deleteHistoryWithWorkspace.codexHistoryBadgeAtLeast',
-                        'Codex history: {{size}}+',
-                        { size: historySize }
-                      )}
-                </SettingsBadge>
-              </span>
-            </TooltipTrigger>
-            <TooltipContent side="bottom" className="max-w-72">
-              {diskUsage.complete
-                ? t(
-                    'components.settings.agents.deleteHistoryWithWorkspace.codexHistoryTooltip',
-                    'Space Codex uses for its own chat history on {{host}}, including chats from workspaces you still have.',
-                    { host: hostLabel }
-                  )
-                : t(
-                    'components.settings.agents.deleteHistoryWithWorkspace.codexHistoryTooltipAtLeast',
-                    'Codex uses at least this much space for its own chat history on {{host}}, including chats from workspaces you still have.',
-                    { host: hostLabel }
-                  )}
-            </TooltipContent>
-          </Tooltip>
-        ) : null
-      }
-      confirmTitle={t(
-        'components.settings.agents.deleteHistoryWithWorkspace.cliConfirmTitle',
-        'Delete Claude Code and Codex history from deleted workspaces?'
-      )}
-      confirmDescription={t(
-        'components.settings.agents.deleteHistoryWithWorkspace.cliConfirmDescription',
-        "Orca will delete Claude Code and Codex chats from workspaces that no longer exist, including ones deleted before today. Chats from workspaces you still have are kept. Deleted chats can't be recovered."
-      )}
-    />
-  )
-}
-
-/** The single switch hosts before the split read: Orca, Claude Code and Codex history together. */
 function LegacyCombinedHistorySwitch(props: HistorySettingProps): React.JSX.Element {
   const t = useTranslate()
   const search = getDeleteOrcaChatsSearchEntry()
@@ -184,8 +105,8 @@ function LegacyCombinedHistorySwitch(props: HistorySettingProps): React.JSX.Elem
           'Delete agent history when a workspace is deleted'
         ),
         description: t(
-          'components.settings.agents.deleteHistoryWithWorkspace.legacyDescription',
-          "Orca, Claude Code and Codex chats from deleted workspaces are removed automatically to free disk space. They can't be recovered."
+          'settings.agents.deleteHistoryWithWorkspace.piLegacyDescription',
+          "Pih chats from deleted workspaces are removed automatically to free disk space. They can't be recovered."
         )
       }}
       confirmTitle={t(
@@ -193,8 +114,8 @@ function LegacyCombinedHistorySwitch(props: HistorySettingProps): React.JSX.Elem
         'Delete agent history from deleted workspaces?'
       )}
       confirmDescription={t(
-        'components.settings.agents.deleteHistoryWithWorkspace.legacyConfirmDescription',
-        "Orca will delete Orca, Claude Code and Codex chats from workspaces that no longer exist, including ones deleted before today. Chats from workspaces you still have are kept. Deleted chats can't be recovered."
+        'settings.agents.deleteHistoryWithWorkspace.piLegacyConfirmDescription',
+        "Pih will delete chats from workspaces that no longer exist, including ones deleted before today. Chats from workspaces you still have are kept. Deleted chats can't be recovered."
       )}
     />
   )
@@ -217,7 +138,7 @@ function HistoryDeletionSwitch({
     | 'deleteAgentTranscriptsWithWorkspace'
     | 'deleteChatHistoryWithWorkspace'
   >
-  /** What a host that predates this switch shows instead (null hides the row); absent shows "Update Orca". */
+  /** What a host that predates this switch shows instead (null hides the row); absent shows "Update Pih". */
   whenUnsupported?: React.JSX.Element | null
   search: { title: string; description: string; keywords: string[] }
   badge?: string

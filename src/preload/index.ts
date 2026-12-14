@@ -54,6 +54,7 @@ import { slackHandOffApi } from './api/slack-hand-off-bridge'
 import { sharedBotHostsApi } from './api/shared-bot-hosts-bridge'
 import { avatarGenerationApi } from './api/avatar-generation-bridge'
 import { skillsApi } from './api/skills/skills-bridge'
+import { piEcosystemApi } from './api/pi-ecosystem/pi-ecosystem-bridge'
 import { petApi } from './api/pets/pet-bridge'
 import { appIconApi } from './api/window-ui/app-icon-bridge'
 import { browserPasswordsApi } from './api/browser/browser-passwords-bridge'
@@ -137,6 +138,7 @@ const api = {
   sharedBotHosts: sharedBotHostsApi,
   avatarGeneration: avatarGenerationApi,
   skills: skillsApi,
+  piEcosystem: piEcosystemApi,
   pet: petApi,
   appIcon: appIconApi,
   browser: browserApi,

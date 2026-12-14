@@ -6,13 +6,6 @@ import { translateSearchKeyword } from '../search/settings-search-keywords'
 import { getAppRailSearchEntry } from '../../app-rail/app-rail-search-entry'
 import { getActivityCenterSearchEntry } from '../../activity/settings/activity-center-search-entry'
 import { getEphemeralVmsSearchEntry } from '../virtual-machines/recipes/ephemeral-vms-search'
-import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
-
-/** Only a desktop's own chats read the switch: a web client's chats run on a host the switch
- *  never reaches. */
-export function sharedCodexServersSettingAvailable(): boolean {
-  return !isWebClientLocation()
-}
 
 export const getExperimentalSearchEntry = createLocalizedCatalog(
   () =>
@@ -102,30 +95,6 @@ export const getExperimentalSearchEntry = createLocalizedCatalog(
           )
         ]
       },
-      sharedCodexServers: {
-        title: translate(
-          'auto.components.settings.experimental.search.sharedCodexServers.title',
-          'Shared Codex servers'
-        ),
-        description: translate(
-          'auto.components.settings.experimental.search.sharedCodexServers.description',
-          'Codex chats with the same setup share one background process instead of starting one per chat.'
-        ),
-        keywords: [
-          ...translateSearchKeyword(
-            'auto.components.settings.experimental.search.0d24759f14',
-            'experimental'
-          ),
-          ...translateSearchKeyword(
-            'auto.components.settings.experimental.search.sharedCodexServers.codex',
-            'codex'
-          ),
-          ...translateSearchKeyword(
-            'auto.components.settings.experimental.search.sharedCodexServers.memory',
-            'memory'
-          )
-        ]
-      },
       agentHibernation: {
         title: translate(
           'auto.components.settings.experimental.search.agentHibernation.title',
@@ -196,17 +165,10 @@ function isOptInOnlyExperimentKey(key: string): key is OptInOnlyExperimentKey {
   return key === 'agentDashboard'
 }
 
-const getAvailableExperimentalSearchEntries = createLocalizedCatalog(
-  (): [string, SettingsSearchEntry][] =>
-    Object.entries(getExperimentalSearchEntry()).filter(
-      ([key]) => key !== 'sharedCodexServers' || sharedCodexServersSettingAvailable()
-    )
-)
-
 export function getExperimentalPaneSearchEntries(
   optInOnlyVisibility: OptInOnlyExperimentVisibility
 ): SettingsSearchEntry[] {
-  return getAvailableExperimentalSearchEntries().flatMap(([key, entry]) =>
+  return Object.entries(getExperimentalSearchEntry()).flatMap(([key, entry]) =>
     isOptInOnlyExperimentKey(key) && !optInOnlyVisibility[key] ? [] : [entry]
   )
 }

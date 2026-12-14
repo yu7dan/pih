@@ -27,16 +27,6 @@ export function getAgentStatusHooksSearchKeywords(): string[] {
     { key: 'auto.components.settings.agents.search.ea71995548', fallback: 'remove' },
     { key: 'auto.components.settings.agents.search.c1317fe641', fallback: 'restore' },
     { key: 'auto.components.settings.agents.search.5963143e00', fallback: 'settings' },
-    { key: 'auto.components.settings.agents.search.042c551bc5', fallback: 'config' },
-    {
-      key: 'auto.components.settings.agents.search.f412abbba5',
-      fallback: 'claude',
-      englishOnly: true
-    },
-    {
-      key: 'auto.components.settings.agents.search.5ded38b843',
-      fallback: 'codex',
-      englishOnly: true
-    }
+    { key: 'auto.components.settings.agents.search.042c551bc5', fallback: 'config' }
   ])
 }

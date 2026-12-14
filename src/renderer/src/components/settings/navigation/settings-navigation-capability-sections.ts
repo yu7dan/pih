@@ -8,6 +8,7 @@ import { getMcpServersPaneSearchEntries } from '@/components/settings/mcp-server
 import { getMobileSettingsPaneSearchEntries } from '@/components/settings/mobile/mobile-settings-search'
 import { OrcaLogoSettingsIcon } from '@/components/settings/page/orca-logo-settings-icon'
 import { getOrchestrationPaneSearchEntries } from '@/components/settings/orchestration/orchestration-search'
+import { getPiEcosystemSearchEntries } from '@/components/settings/pi-ecosystem/pi-ecosystem-search'
 import { getVoicePaneSearchEntries } from '@/components/settings/voice/voice-pane-search'
 import { getWorkspaceCleanupSettingsSearchEntries } from '@/components/settings/workspace-cleanup/workspace-cleanup-settings-search'
 import { translate } from '@/i18n/i18n'
@@ -20,6 +21,7 @@ import {
   Mic,
   MousePointerClick,
   Network,
+  Package,
   Plug,
   SlidersHorizontal,
   Smartphone
@@ -50,11 +52,25 @@ export function buildCapabilitySettingsSections(
         includeAgentChatChoice: !isWebClient,
         includeAgentRuntime: isLocalWindowsHost,
         includeAgentWorkspaceTrust: !isWebClient,
-        includeDeleteAgentHistory: !isWebClient,
-        includeCodexTerminalServerIsolation: !isWebClient
+        includeDeleteAgentHistory: !isWebClient
       }),
       group: 'capabilities'
     },
+    ...(showDesktopOnlySettings
+      ? [
+          {
+            id: 'pi-ecosystem',
+            title: t('settings.piEcosystem.title', 'Pi Ecosystem'),
+            description: t(
+              'settings.piEcosystem.description',
+              'Manage Pi skills, extensions, prompt templates, themes, providers, and auth.'
+            ),
+            icon: Package,
+            searchEntries: getPiEcosystemSearchEntries(),
+            group: 'capabilities' as const
+          }
+        ]
+      : []),
     ...(mcpServersAvailable
       ? [
           {
@@ -187,10 +203,7 @@ export function buildSetupSettingsSections(
     {
       id: 'integrations',
       title: t('auto.hooks.useSettingsNavigationMetadata.2b043783ef', 'Integrations'),
-      description: t(
-        'auto.hooks.useSettingsNavigationMetadata.33a5e1d597',
-        'Connect GitHub, GitLab, Linear, and source-hosting services.'
-      ),
+      description: t('settings.integrations.description', 'Connect GitHub and Linear.'),
       icon: Blocks,
       searchEntries: getIntegrationsPaneSearchEntries(),
       group: 'setup'

@@ -24,16 +24,6 @@ export function getAgentWorkspaceTrustSearchKeywords(): string[] {
     { key: 'auto.components.settings.agents.search.agent-trust-worktree', fallback: 'worktree' },
     { key: 'auto.components.settings.agents.search.c64059f50d', fallback: 'prompt' },
     { key: 'auto.components.settings.agents.search.0d752916f8', fallback: 'hooks' },
-    { key: 'auto.components.settings.agents.search.96ba2373b6', fallback: 'agent' },
-    {
-      key: 'auto.components.settings.agents.search.f412abbba5',
-      fallback: 'claude',
-      englishOnly: true
-    },
-    {
-      key: 'auto.components.settings.agents.search.5ded38b843',
-      fallback: 'codex',
-      englishOnly: true
-    }
+    { key: 'auto.components.settings.agents.search.96ba2373b6', fallback: 'agent' }
   ])
 }

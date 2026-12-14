@@ -23,6 +23,7 @@ type SettingsSectionGroupId =
 
 const CAPABILITY_SECTIONS = new Set([
   'agents',
+  'pi-ecosystem',
   'mcp-servers',
   'orchestration',
   'linear',
@@ -37,8 +38,6 @@ const SETUP_WORKFLOW_SECTIONS = new Set([
   'mobile',
   'automations',
   'artifacts',
-  'share-skills',
-  'shared-links',
   'session-history',
   'workspace-cleanup'
 ])
@@ -58,8 +57,7 @@ const INTERFACE_SECONDARY_SECTIONS = new Set([
   'chat',
   'input',
   'notifications',
-  'shortcuts',
-  'stats'
+  'shortcuts'
 ])
 
 const REMOTE_SECURITY_SECTIONS = new Set(['servers', 'ssh', 'developer-permissions', 'privacy'])
@@ -70,6 +68,7 @@ const LazyCapabilityGroup = lazyWithPreload(() =>
       return (
         <>
           {m.renderAgentsSettingsSection(context, t)}
+          {m.renderPiEcosystemSettingsSection(context, t)}
           {m.renderMcpServersSettingsSection(context, t)}
           {m.renderOrchestrationSettingsSection(context, t)}
           {m.renderLinearSettingsSection(context, t)}
@@ -92,8 +91,6 @@ const LazySetupWorkflowGroup = lazyWithPreload(() =>
           {m.renderMobileSettingsSection(context, t)}
           {m.renderAutomationsSettingsSection(context, t)}
           {m.renderArtifactsSettingsSection(context, t)}
-          {m.renderShareSkillsSettingsSection(context, t)}
-          {m.renderSharedLinksSettingsSection(context, t)}
           {m.renderSessionHistorySettingsSection(context, t)}
         </>
       )
@@ -140,7 +137,6 @@ const LazyInterfaceSecondaryGroup = lazyWithPreload(() =>
           {m.renderInputSettingsSection(context, t)}
           {m.renderNotificationsSettingsSection(context, t)}
           {m.renderShortcutsSettingsSection(context, t)}
-          {m.renderStatsSettingsSection(context, t)}
         </>
       )
     }

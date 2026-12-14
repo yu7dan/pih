@@ -1,0 +1,190 @@
+import { readdir, stat } from 'node:fs/promises'
+import { extname, join } from 'node:path'
+import type {
+  PiEcosystemResource,
+  PiEcosystemScope
+} from '../../../shared/rpc-contract/pi-ecosystem/pi-ecosystem-types'
+import {
+  fileMeta,
+  firstBodyLine,
+  parseMarkdownFrontmatter,
+  readTextCapped
+} from './pi-ecosystem-resource-io'
+import { isRecord, safeString } from './pi-ecosystem-json'
+
+export async function scanExtensions(
+  directory: string,
+  scope: PiEcosystemScope
+): Promise<PiEcosystemResource[]> {
+  const resources: PiEcosystemResource[] = []
+  let entries
+  try {
+    entries = await readdir(directory, { withFileTypes: true })
+  } catch {
+    return resources
+  }
+  entries.sort((a, b) => a.name.localeCompare(b.name))
+  for (const entry of entries) {
+    if (
+      entry.name.startsWith('.') ||
+      entry.name.includes('.test.') ||
+      entry.name.includes('.spec.')
+    ) {
+      continue
+    }
+    const entryPath = join(directory, entry.name)
+    if (entry.isFile()) {
+      const ext = extname(entry.name).toLowerCase()
+      if (!['.ts', '.js', '.mjs', '.cjs'].includes(ext)) {
+        continue
+      }
+      const name = entry.name.slice(0, -ext.length)
+      resources.push({
+        id: `${scope}:extension:${entry.name}`,
+        kind: 'extension',
+        name,
+        scope,
+        path: entryPath,
+        relativePath: entry.name,
+        format: ext.slice(1),
+        ...(await fileMeta(entryPath))
+      })
+      continue
+    }
+    if (!entry.isDirectory()) {
+      continue
+    }
+    const indexCandidates = ['index.ts', 'index.js', 'index.mjs', 'index.cjs']
+    let indexFile: string | null = null
+    for (const candidate of indexCandidates) {
+      try {
+        if ((await stat(join(entryPath, candidate))).isFile()) {
+          indexFile = join(entryPath, candidate)
+          break
+        }
+      } catch {
+        // try next candidate
+      }
+    }
+    let packageName: string | undefined
+    let packageDescription: string | undefined
+    let manifestExtensions = false
+    try {
+      const parsed: unknown = JSON.parse(await readTextCapped(join(entryPath, 'package.json')))
+      if (isRecord(parsed)) {
+        packageName = safeString(parsed.name)
+        packageDescription = safeString(parsed.description)
+        const manifest = parsed.pi
+        manifestExtensions =
+          isRecord(manifest) &&
+          (Array.isArray(manifest.extensions) || typeof manifest.extensions === 'string')
+      }
+    } catch {
+      // no package manifest
+    }
+    if (!indexFile && !manifestExtensions) {
+      continue
+    }
+    resources.push({
+      id: `${scope}:extension:${entry.name}`,
+      kind: 'extension',
+      name: packageName ?? entry.name,
+      description: packageDescription,
+      scope,
+      path: entryPath,
+      relativePath: entry.name,
+      format: 'directory',
+      ...(await fileMeta(indexFile ?? entryPath))
+    })
+  }
+  return resources
+}
+
+export async function scanPrompts(
+  directory: string,
+  scope: PiEcosystemScope
+): Promise<PiEcosystemResource[]> {
+  const resources: PiEcosystemResource[] = []
+  let entries
+  try {
+    entries = await readdir(directory, { withFileTypes: true })
+  } catch {
+    return resources
+  }
+  entries.sort((a, b) => a.name.localeCompare(b.name))
+  for (const entry of entries) {
+    if (
+      !entry.isFile() ||
+      entry.name.startsWith('.') ||
+      !entry.name.toLowerCase().endsWith('.md')
+    ) {
+      continue
+    }
+    const entryPath = join(directory, entry.name)
+    const text = await readTextCapped(entryPath).catch(() => '')
+    const { frontmatter, body } = parseMarkdownFrontmatter(text)
+    const fileName = entry.name.replace(/\.md$/i, '')
+    resources.push({
+      id: `${scope}:prompt:${entry.name}`,
+      kind: 'prompt',
+      name: fileName,
+      description: frontmatter.description ?? firstBodyLine(body),
+      scope,
+      path: entryPath,
+      relativePath: entry.name,
+      format: 'markdown',
+      ...(await fileMeta(entryPath))
+    })
+  }
+  return resources
+}
+
+export async function scanThemes(
+  directory: string,
+  scope: PiEcosystemScope
+): Promise<PiEcosystemResource[]> {
+  const resources: PiEcosystemResource[] = []
+  let entries
+  try {
+    entries = await readdir(directory, { withFileTypes: true })
+  } catch {
+    return resources
+  }
+  entries.sort((a, b) => a.name.localeCompare(b.name))
+  for (const entry of entries) {
+    if (
+      !entry.isFile() ||
+      entry.name.startsWith('.') ||
+      !entry.name.toLowerCase().endsWith('.json')
+    ) {
+      continue
+    }
+    const entryPath = join(directory, entry.name)
+    const fileName = entry.name.replace(/\.json$/i, '')
+    let name = fileName
+    let description: string | undefined
+    const warnings: string[] = []
+    try {
+      const parsed: unknown = JSON.parse(await readTextCapped(entryPath))
+      if (isRecord(parsed)) {
+        name = safeString(parsed.name) ?? name
+        description = safeString(parsed.description)
+      }
+    } catch {
+      warnings.push('Invalid theme JSON')
+    }
+    resources.push({
+      id: `${scope}:theme:${entry.name}`,
+      kind: 'theme',
+      name,
+      description,
+      scope,
+      path: entryPath,
+      relativePath: entry.name,
+      format: 'json',
+      ...(await fileMeta(entryPath)),
+      ...(warnings.length ? { warnings } : {})
+    })
+  }
+  return resources
+}

@@ -153,8 +153,8 @@ export function OpenAiCompatibleProviderDialog({
           <p className="flex items-center gap-1.5 text-[11px] text-muted-foreground/70">
             <Lock className="size-3 shrink-0" />
             {t(
-              'auto.components.settings.OpenAiTranscriptionKeyDialog.d246b2bdb3',
-              'Local runtime keys are stored in ~/.orca using Electron encrypted storage when available.'
+              'settings.voice.localKeyStorageNote',
+              'Local runtime keys are stored in ~/.pih using Electron encrypted storage when available.'
             )}
           </p>
           <DialogFooter>

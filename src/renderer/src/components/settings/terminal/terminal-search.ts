@@ -10,7 +10,6 @@ import {
   getTerminalPaneInteractionSearchEntries
 } from './appearance/terminal-pane-appearance-search'
 import {
-  getClaudeCodeThemeSyncSearchEntry,
   getTerminalDarkThemeSearchEntries,
   getTerminalLightThemeSearchEntries,
   getTerminalThemeTargetSearchEntries,
@@ -58,8 +57,7 @@ const getTerminalAppearanceSearchEntriesWithImports = createLocalizedCatalog(
     ...getTerminalAppearanceSearchEntriesWithoutImports(),
     ...getTerminalConfigImportSearchEntries(),
     ...getTerminalWarpImportSearchEntries(),
-    ...getTerminalYamlImportSearchEntries(),
-    ...getClaudeCodeThemeSyncSearchEntry()
+    ...getTerminalYamlImportSearchEntries()
   ]
 )
 

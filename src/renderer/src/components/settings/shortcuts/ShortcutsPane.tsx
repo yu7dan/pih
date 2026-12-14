@@ -182,10 +182,7 @@ export function ShortcutsPane(): React.JSX.Element {
               )}{' '}
               <span className="font-mono text-[11px]">
                 {keybindingSnapshot?.path ??
-                  t(
-                    'auto.components.settings.ShortcutsPane.d8c988dab4',
-                    '~/.orca/keybindings.json'
-                  )}
+                  t('settings.shortcuts.keybindingsPathFallback', '~/.pih/keybindings.json')}
               </span>{' '}
               {t('auto.components.settings.ShortcutsPane.4b7ae34062', 'directly.')}
             </>

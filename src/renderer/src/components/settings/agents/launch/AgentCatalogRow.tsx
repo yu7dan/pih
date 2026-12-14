@@ -13,10 +13,6 @@ import {
   DropdownMenuTrigger
 } from '../../../ui/dropdown-menu'
 import { SettingsBadge } from '../../form-controls/SettingsFormControls'
-import {
-  type AgentSessionSourceHomeControl,
-  AgentSessionSourceHomeInput
-} from '../../../agent/launch-settings/codex-session-source-home-control'
 import { stringifyAgentDefaultEnvDraft } from '../../../agent/launch-settings/agent-default-env-draft'
 import { liftAgentPermissionArgs } from '../../../../../../shared/agent-launch/permissions/tui-agent-permission-lift'
 import {
@@ -57,7 +53,6 @@ export type AgentCatalogRowProps = {
   onSaveOverride: (value: string) => void | Promise<void>
   onSaveArgs: (value: string) => void | Promise<void>
   onSaveEnv: (value: Record<string, string>) => void | Promise<void>
-  sessionSourceHome?: AgentSessionSourceHomeControl
   environmentNames?: readonly string[]
   /** Absent for agents without a configurable permission mode on this host. */
   permission?: AgentRowPermission
@@ -98,7 +93,6 @@ export function AgentCatalogRow({
   onSaveOverride,
   onSaveArgs,
   onSaveEnv,
-  sessionSourceHome,
   environmentNames,
   environmentEditor,
   launchChoiceEditor,
@@ -367,16 +361,6 @@ export function AgentCatalogRow({
                     defaultEnv={defaultEnv}
                     envOverride={envOverride}
                     onSaveEnv={onSaveEnv}
-                  />
-                </div>
-              )}
-              {sessionSourceHome && (
-                <div className="mt-2">
-                  <AgentSessionSourceHomeInput
-                    key={`${agentId}:${sessionSourceHome.runtimeLabel}:${sessionSourceHome.value}`}
-                    runtimeLabel={sessionSourceHome.runtimeLabel}
-                    value={sessionSourceHome.value}
-                    onSave={sessionSourceHome.onSave}
                   />
                 </div>
               )}

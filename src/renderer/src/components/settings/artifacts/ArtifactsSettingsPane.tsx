@@ -3,13 +3,9 @@ import type { GlobalSettings } from '../../../../../shared/settings/global-setti
 import { Button } from '@/components/ui/button'
 import { SettingsSwitchRow } from '../form-controls/SettingsFormControls'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
-import { useOrcaProfileAuthStatusRefresh } from '@/components/orca-profiles/use-orca-profile-auth-status-refresh'
 import { useAppStore } from '@/store/index'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { useTranslate } from '@/i18n/use-translate'
-import { OrcaSignInButton, OrcaSignInWaitNotice } from '../../orca-profiles/OrcaSignInProgress'
-import { useOrcaTeamFeatureBlocked } from '@/lib/orca-team-policy'
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../shared/orca-profiles/orca-cloud-team-policy'
 import type { SettingsHostScope } from '../host-scope/settings-host-scope'
 import {
   getHostSettingUnsupportedNote,
@@ -45,10 +41,7 @@ export function ArtifactsSettingsPane({
 }): React.JSX.Element {
   const t = useTranslate()
   const openArtifactsPage = useAppStore((state) => state.openArtifactsPage)
-  const authStatus = useAppStore((state) => state.orcaProfileAuthStatus)
-  const signedIn = authStatus?.state === 'connected'
   const isWebClient = isWebClientLocation()
-  const localTeamBlocked = useOrcaTeamFeatureBlocked(ORCA_CLOUD_TEAM_POLICY_FLAGS.artifactSharing)
   const environmentId = runtimeTargetEnvironmentId(hostScope.target)
   const hostLabel = useSettingsHostLabel(hostScope.target)
   const { setting, update } = useServerSettingValue({
@@ -60,13 +53,11 @@ export function ArtifactsSettingsPane({
     ? setting.state === 'ready'
       ? setting.value
       : undefined
-    : { enabled: settings.artifactSharingEnabled === true, blockedByTeam: localTeamBlocked }
+    : { enabled: settings.artifactSharingEnabled === true, blockedByTeam: false }
   const teamBlocked = sharing?.blockedByTeam === true
   const sharingEnabled = !teamBlocked && sharing?.enabled === true
   const canChangeSharing = !isWebClient && hostScope.available && sharing?.blockedByTeam === false
   const showEnableInstructions = !sharingEnabled && (canChangeSharing || isWebClient)
-
-  useOrcaProfileAuthStatusRefresh()
 
   function publishingDescription(): string {
     if (teamBlocked) {
@@ -181,27 +172,6 @@ export function ArtifactsSettingsPane({
             void updateSettings({ showArtifactsButton: !settings.showArtifactsButton })
           }
         />
-        {!signedIn && !localTeamBlocked ? (
-          <section data-settings-row="" className="flex flex-wrap items-center gap-4 py-3">
-            <div className="min-w-0 flex-1 space-y-1">
-              <h3 className="text-sm font-medium">
-                {t('auto.components.settings.artifacts.signInTitle', 'Sign in to share artifacts')}
-              </h3>
-              <p className="text-xs leading-relaxed text-muted-foreground">
-                {t(
-                  'auto.components.settings.artifacts.signInDescription',
-                  'Use your Orca account to upload artifacts and manage their public links.'
-                )}
-              </p>
-            </div>
-            <OrcaSignInButton size="sm" disabled={authStatus?.configured !== true}>
-              {authStatus?.state === 'reconnect-required'
-                ? t('auto.components.settings.artifacts.signInAgain', 'Sign in again')
-                : t('auto.components.settings.artifacts.signIn', 'Sign in to Orca')}
-            </OrcaSignInButton>
-            <OrcaSignInWaitNotice className="basis-full" />
-          </section>
-        ) : null}
       </SettingsGroup>
       <SettingsGroup
         title={t('auto.components.settings.artifacts.howToTitle', 'How to use Artifacts')}
@@ -254,8 +224,8 @@ export function ArtifactsSettingsPane({
               </span>
               <span className="block text-xs font-normal text-muted-foreground">
                 {t(
-                  'auto.components.settings.artifacts.openArtifactsDescriptionV2',
-                  'Preview, copy, and manage links shared through your account.'
+                  'settings.artifacts.openDescription',
+                  'Preview, copy, and manage links shared from this computer.'
                 )}
               </span>
             </span>

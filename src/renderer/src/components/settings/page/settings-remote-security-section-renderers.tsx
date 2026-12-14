@@ -99,8 +99,8 @@ export function renderPrivacySettingsSection(
       id="privacy"
       title={t('auto.components.settings.Settings.742ca66ea6', 'Privacy & diagnostics')}
       description={t(
-        'auto.components.settings.Settings.c1b43dc4e2',
-        'Anonymous usage data and telemetry controls.'
+        'settings.privacy.sectionDescription',
+        'Local app diagnostics and troubleshooting.'
       )}
       searchEntries={navigation.getSectionSearchEntries('privacy')}
     >
