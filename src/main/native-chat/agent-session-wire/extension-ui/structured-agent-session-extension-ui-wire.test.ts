@@ -102,5 +102,20 @@ it('publishes extension UI events through the event sink to structured subscribe
       prefill: { text: 'next prompt' }
     })
   })
+  const lateEvents: AgentSessionSubscribeEvent[] = []
+  const stopLate = await rig.host.subscribe({
+    id: 'extension-ui-late-reader',
+    sessionId: SESSION,
+    emit: (event) => lateEvents.push(event)
+  })
+  await vi.waitFor(() => {
+    const snapshot = lateEvents.find((event) => event.type === 'snapshot')
+    expect(snapshot).toBeDefined()
+    expect(extensionFrames([snapshot!]).at(-1)?.extensionUi).toMatchObject({
+      state: { tabTitle: 'Build chat' },
+      prefill: { text: 'next prompt' }
+    })
+  })
+  stopLate()
   stop()
 })
