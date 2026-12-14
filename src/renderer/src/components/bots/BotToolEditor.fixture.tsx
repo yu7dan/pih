@@ -5,7 +5,7 @@ import type { BotToolDetails } from '../../../../shared/bot-tools'
 const context = {
   agent: 'pi' as const,
   platform: 'darwin' as const,
-  folder: '/preview/.orca/bots/atlas'
+  folder: '/preview/.pih/bots/atlas'
 }
 const saved: BotToolDetails = {
   version: 'a'.repeat(64),

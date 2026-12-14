@@ -12,7 +12,7 @@ export async function showActivePaneAsNativeChat(
   await page.evaluate(
     async ({ paneKey, worktreeId, agentType, title }) => {
       const settings = await window.api.settings.set({
-        nativeChatProviders: { claude: true, codex: true }
+        nativeChatProviders: { pi: true }
       })
       const store = window.__store
       if (!store) {

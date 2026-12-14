@@ -24,9 +24,10 @@ import { DISCORD_SNOWFLAKE_PATTERN } from '../connector-bot-discord-contract'
 export const BOT_HELD_BACK_AGENTS = [] as const
 
 /** Bots run in a native chat; Pi only. */
-export const BOT_AGENTS = [
-  'pi'
-] as const satisfies readonly Exclude<NativeChatAgent, (typeof BOT_HELD_BACK_AGENTS)[number]>[]
+export const BOT_AGENTS = ['pi'] as const satisfies readonly Exclude<
+  NativeChatAgent,
+  (typeof BOT_HELD_BACK_AGENTS)[number]
+>[]
 
 /** A new bot's automatic agent, by priority. */
 export const BOT_NEW_AGENT_PRIORITY: readonly BotAgent[] = ['pi'] as const
@@ -132,7 +133,7 @@ export const BotSchema = lazyZodSchema(() =>
     name: BotNameSchema,
     /** v1 bots live on this computer; SSH and WSL hosts come later. */
     hostId: z.literal(LOCAL_EXECUTION_HOST_ID),
-    /** The home's name in ~/.orca/bots, reserved at create; never a path, so it cannot point outside. */
+    /** The home's name in ~/.pih/bots, reserved at create; never a path, so it cannot point outside. */
     folder: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
     /** The bot's home folder workspace, in the hidden Bots project group. */
     folderWorkspaceId: z.string().min(1),

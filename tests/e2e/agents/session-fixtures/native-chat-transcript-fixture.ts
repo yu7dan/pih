@@ -2,9 +2,7 @@ import type { Page } from '@stablyai/playwright-test'
 
 export async function enableNativeChatSetting(page: Page): Promise<void> {
   await page.evaluate(async () => {
-    await window.__store
-      ?.getState()
-      .updateSettings({ nativeChatProviders: { claude: true, codex: true } })
+    await window.__store?.getState().updateSettings({ nativeChatProviders: { pi: true } })
   })
 }
 

@@ -7,7 +7,7 @@ import type { CommandSpec } from '../discovery/command-spec'
 import { CLI_GLOBAL_FLAGS as GLOBAL_FLAGS } from '../../shared/cli/cli-argument-boundary'
 import { SLACK_MARKDOWN, SLACK_MENTION, TEXT_FILE } from './slack'
 
-const BOT_NOTES = ['A bot lives on the computer that runs the command, in ~/.orca/bots/<name>.']
+const BOT_NOTES = ['A bot lives on the computer that runs the command, in ~/.pih/bots/<name>.']
 
 export const BOT_COMMAND_SPECS: CommandSpec[] = [
   {
@@ -35,7 +35,7 @@ export const BOT_COMMAND_SPECS: CommandSpec[] = [
       '--on names the saved Orca server where the bot would live. Omit it to propose a bot on this chat’s computer. --environment still selects the runtime receiving the command. A remote offer requires remote creation support to accept and cannot include --worktree.',
       '--purpose becomes the first line of its SOUL.md, written before its first turn; it starts by reading and reporting only. --template takes a built-in template id (pr-review, release, support…; a wrong id lists them all) and fills --name, --purpose, --watches, --does and --reports when you leave them out.',
       "--worktree takes id:<id> or name:<workspace name>, as `orca worktree ps` shows them; the new bot's first turn takes each over. Repeat it for several.",
-      '--agent: the agent the new bot runs on (claude, codex…; a wrong id lists them all). Your owner sees it on the card and can change it. Default: the agent you run on.'
+      '--agent: the agent the new bot runs on (pi). Your owner sees it on the card and can change it. Default: the agent you run on.'
     ]
   },
   {
@@ -191,8 +191,7 @@ export const BOT_COMMAND_SPECS: CommandSpec[] = [
   },
   {
     path: ['bot', 'tools'],
-    summary:
-      "List a bot's own tools (MCP servers) and the ones it gets from your Claude Code or Codex",
+    summary: "List a bot's own tools (MCP servers) and the ones it gets from your Pi",
     usage: 'orca bot tools [--bot <name>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'bot'],
     notes: [

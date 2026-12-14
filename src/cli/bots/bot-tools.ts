@@ -17,7 +17,7 @@ import { type AuthInterruptSource, processInterrupts } from '../accounts/auth-in
 import { callBots, findBot } from './bot'
 import { assertHostCapability, driveHostSignInAs } from '../accounts/host-sign-in-driver'
 
-const AGENT_NAMES: Readonly<Record<string, string>> = { claude: 'Claude Code', codex: 'Codex' }
+const AGENT_NAMES: Readonly<Record<string, string>> = { pi: 'Pi' }
 
 async function target(context: Pick<HandlerContext, 'flags' | 'client'>) {
   const selector = getOptionalStringFlag(context.flags, 'bot')
@@ -42,7 +42,7 @@ export function formatBotTools(
     const problem = problems[tool.name]
     return `${tool.name}  ${tool.detail}${problem ? `  (${problemText(problem)})` : ''}`
   })
-  // Only Claude Code's and Codex's own config is read for the tools a bot inherits.
+  // Pi's own config is read for the tools a bot inherits.
   const agent = AGENT_NAMES[tools.agent]
   return [
     ...(own.length > 0 ? own : ['No tools of its own yet.']),

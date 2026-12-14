@@ -51,7 +51,7 @@ export function BotWslNoAgentHint({
   useWslAgentReprobeOnReturn(environmentId)
   const inventoryKey = getRuntimeAgentInventoryKey(environmentId)
   const isRefreshing = useAppStore((s) => s.isRefreshingRuntimeAgents[inventoryKey] ?? false)
-  const command = agentSessionInstallCommand('claude', 'linux') ?? ''
+  const command = agentSessionInstallCommand('pi', 'linux') ?? ''
   const { copyText, status } = useClipboardTextCopyFeedback(command)
   return (
     <div

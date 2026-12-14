@@ -1,8 +1,6 @@
-// A bot's own skills: one folder in its home, skills/<name>/SKILL.md, with a link to each in every
-// agent's skills folder so whichever agent the bot runs on loads them. For Antigravity on Windows,
-// where `agy` skips junctions/symlinks, `.agents/skills/<name>` is materialized as a tracked copy
-// instead and kept in sync without touching user-owned folders. Skills an agent's folder holds
-// itself (older bots) stay where they are and load for that agent only.
+// A bot's own skills: one folder in its home, skills/<name>/SKILL.md, with a link to each in Pi's
+// `.agents/skills` folder so the bot loads them. Skills an agent's folder holds itself (older bots,
+// including legacy `.claude/skills` links) stay where they are and are never deleted.
 import { lstat, mkdir, readdir, readlink, realpath, symlink, unlink } from 'node:fs/promises'
 import { join } from 'node:path'
 import {
@@ -30,22 +28,18 @@ export type LinkBotOwnSkillsOptions = {
 
 type ActiveLinkState = {
   running: Promise<void>
-  pending: { copy: boolean; promise: Promise<void> } | null
+  pending: Promise<void> | null
 }
 
 const activeLinks = new Map<string, ActiveLinkState>()
 
 /** Serializes per bot home without reusing a run whose source snapshot already started; callers
  *  arriving mid-run share one queued follow-up pass that snapshots fresh after the active run. */
-function coalescedLink(
-  key: string,
-  copy: boolean,
-  run: (copy: boolean) => Promise<void>
-): Promise<void> {
+function coalescedLink(key: string, run: () => Promise<void>): Promise<void> {
   const existing = activeLinks.get(key)
   if (!existing) {
     const state: ActiveLinkState = { running: Promise.resolve(), pending: null }
-    const promise = run(copy).finally(() => {
+    const promise = run().finally(() => {
       if (activeLinks.get(key) === state && state.running === promise && !state.pending) {
         activeLinks.delete(key)
       }
@@ -55,26 +49,21 @@ function coalescedLink(
     return promise
   }
   if (existing.pending) {
-    if (copy) {
-      existing.pending.copy = true
-    }
-    return existing.pending.promise
+    return existing.pending
   }
-  const pending = { copy, promise: Promise.resolve() }
   const promise = existing.running
     .catch(() => {})
     .then(() => {
       existing.running = promise
       existing.pending = null
-      return run(pending.copy)
+      return run()
     })
     .finally(() => {
       if (activeLinks.get(key) === existing && existing.running === promise && !existing.pending) {
         activeLinks.delete(key)
       }
     })
-  pending.promise = promise
-  existing.pending = pending
+  existing.pending = promise
   return promise
 }
 
@@ -137,7 +126,6 @@ export type BotOwnSkills = {
 }
 
 const AGENT_FOLDERS: readonly (readonly [BotAgentSkillsFolder, string])[] = [
-  ['claude', BOT_AGENT_SKILLS_FOLDERS.claude],
   ['agents', BOT_AGENT_SKILLS_FOLDERS.agents]
 ]
 
@@ -177,17 +165,14 @@ export async function readBotOwnSkills(
   const agentFound: BotOwnSkills['agentFound'] = []
   for (const [found, folder] of AGENT_FOLDERS) {
     const scanned = await scanSkillsFolder(join(home, folder), signal)
-    const normalized =
-      found === 'agents'
-        ? await normalizeManagedAgentSkills({
-            home,
-            realHome,
-            ownSkills: skills,
-            scanned,
-            platform,
-            signal
-          })
-        : scanned
+    const normalized = await normalizeManagedAgentSkills({
+      home,
+      realHome,
+      ownSkills: skills,
+      scanned,
+      platform,
+      signal
+    })
     for (const skill of normalized) {
       agentFound.push({ ...skill, found })
     }
@@ -236,86 +221,76 @@ export async function botOwnSkillsView(
   }
 }
 
-/** Creates each missing link from the agents' folders to skills/ and removes those whose skill was
- *  deleted. For Antigravity on Windows, materializes tracked real copies in `.agents/skills` (and
- *  keeps tracked copies synced/pruned) while leaving any user-owned file, folder, or link untouched. */
+/** Creates each missing link from `.agents/skills` to skills/ and removes those whose skill was
+ *  deleted, leaving any user-owned file, folder, or link untouched. */
 export async function linkBotOwnSkills(
   home: string,
   options: LinkBotOwnSkillsOptions = {}
 ): Promise<void> {
   const platform = options.platform ?? process.platform
-  const copyAgentsFolder = platform === 'win32' && options.agent === 'antigravity'
   const realHome = await realpath(home)
   const lockKey = `${platform}:${platform === 'win32' ? realHome.toLowerCase() : realHome}`
-  return coalescedLink(lockKey, copyAgentsFolder, async (shouldCopyAgentsFolder) => {
+  return coalescedLink(lockKey, async () => {
     const skills = await ownSkillEntries(home, realHome)
     const manifest = await readManagedSkillCopies(home, realHome)
     const recorded = manifest.status === 'ok' ? manifest.entries : null
     const activeKeys = new Set(skills.map((skill) => normalizeSkillEntryKey(skill.entry, platform)))
-    for (const [found, folder] of AGENT_FOLDERS) {
-      const segments = folder.split('/')
-      const targetDir = join(realHome, ...segments)
-      let manifestDirty = false
-      if (found === 'agents' && recorded && recorded.size > 0) {
-        if (
-          await recoverPendingSkillCopyBackups({
-            home,
-            realHome,
-            agentSkillsDir: targetDir,
-            recorded,
-            platform
-          })
-        ) {
-          manifestDirty = true
-        }
-        if (
-          await pruneOrphanedSkillCopies({
-            home,
-            realHome,
-            agentSkillsDir: targetDir,
-            recorded,
-            activeKeys,
-            platform
-          })
-        ) {
-          manifestDirty = true
-        }
-      }
-      const state = await realFolderUnderRoot(home, realHome, segments)
-      if (state === 'real') {
-        await pruneDanglingSkillLinks(realHome, targetDir, folder, activeKeys, platform)
-      }
-      if (skills.length === 0 || state === 'other') {
-        if (manifestDirty && recorded) {
-          await writeManagedSkillCopies(home, realHome, recorded).catch((error: unknown) => {
-            console.warn('[bots] skill copy manifest could not be updated after prune', error)
-          })
-        }
-        continue
-      }
-      if (state === 'missing') {
-        await mkdir(targetDir, { recursive: true })
-      }
-      if (found === 'agents') {
-        await syncManagedAgentSkillsFolder({
+    const folder = BOT_AGENT_SKILLS_FOLDERS.agents
+    const segments = folder.split('/')
+    const targetDir = join(realHome, ...segments)
+    let manifestDirty = false
+    if (recorded && recorded.size > 0) {
+      if (
+        await recoverPendingSkillCopyBackups({
           home,
           realHome,
-          folder,
-          targetDir,
-          skills,
+          agentSkillsDir: targetDir,
           recorded,
-          manifestDirty,
-          copyAgentsFolder: shouldCopyAgentsFolder,
-          platform,
-          createLink: (source, target, entry) =>
-            createSkillLink(source, target, folder, entry, platform)
+          platform
         })
-        continue
+      ) {
+        manifestDirty = true
       }
-      for (const skill of skills) {
-        const source = join(realHome, BOT_OWN_SKILLS_FOLDER, skill.entry)
-        await createSkillLink(source, join(targetDir, skill.entry), folder, skill.entry, platform)
+      if (
+        await pruneOrphanedSkillCopies({
+          home,
+          realHome,
+          agentSkillsDir: targetDir,
+          recorded,
+          activeKeys,
+          platform
+        })
+      ) {
+        manifestDirty = true
       }
     }
+    const state = await realFolderUnderRoot(home, realHome, segments)
+    if (state === 'real') {
+      await pruneDanglingSkillLinks(realHome, targetDir, folder, activeKeys, platform)
+    }
+    if (skills.length === 0 || state === 'other') {
+      if (manifestDirty && recorded) {
+        await writeManagedSkillCopies(home, realHome, recorded).catch((error: unknown) => {
+          console.warn('[bots] skill copy manifest could not be updated after prune', error)
+        })
+      }
+      return
+    }
+    if (state === 'missing') {
+      await mkdir(targetDir, { recursive: true })
+    }
+    await syncManagedAgentSkillsFolder({
+      home,
+      realHome,
+      folder,
+      targetDir,
+      skills,
+      recorded,
+      manifestDirty,
+      copyAgentsFolder: false,
+      platform,
+      createLink: (source, target, entry) =>
+        createSkillLink(source, target, folder, entry, platform)
+    })
   })
 }

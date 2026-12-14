@@ -41,20 +41,15 @@ export function botStartingPermission(
   return { mode: appDefault === 'own' ? null : appDefault, fellBackFrom: null }
 }
 
-/** The lines under a permission, in order: the fallback, Codex's sandbox (only Codex sets one), the caveat. */
+/** The lines under a permission, in order: the fallback, the caveat. */
 export function botPermissionNotes(
-  agent: string,
+  _agent: string,
   permission: BotStartingPermission
 ): BotAccessCopyId[] {
   const { mode } = permission
   const notes: BotAccessCopyId[] = []
   if (permission.fellBackFrom) {
     notes.push('permissionFellBack')
-  }
-  if (agent === 'codex' && mode) {
-    notes.push(
-      mode === 'full-access' ? 'codexNoSandbox' : mode === 'auto' ? 'codexOwnSandbox' : 'codexAsk'
-    )
   }
   // Approvals are answered in the thread, by whoever asked (external-conversation-chat-prompts).
   if (mode !== 'full-access') {
