@@ -138,7 +138,7 @@ export function deriveWorkerOutputReferenceFromSavedState(args: {
       status: chatForgotten ? 'unavailable' : 'captured',
       content: {
         version: 3,
-        // Without its record the provider is unknown; the read resolves it rather than persisting a Claude guess.
+        // Without its record the provider is unknown; the read resolves it rather than guessing.
         agent: chatForgotten
           ? (structuredWorker.agent ?? undefined)
           : structuredWorkerAgent(structuredWorker),

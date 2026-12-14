@@ -28,7 +28,7 @@ function startWorker(runId: string, federated: boolean): string {
     creator: { kind: 'system' },
     maxDepth: 50,
     taskId: task.id,
-    startOptions: { agent: 'codex' },
+    startOptions: { agent: 'pi' },
     ...(federated ? { federation: FEDERATION } : {})
   })
   return dispatch.id

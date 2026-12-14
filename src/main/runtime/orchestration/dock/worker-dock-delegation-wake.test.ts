@@ -77,7 +77,7 @@ function workerBy(creator: OrcaSessionId): string {
     creator: { kind: 'session', orcaSessionId: creator },
     maxDepth: 10,
     taskId: task.id,
-    startOptions: { agent: 'codex' }
+    startOptions: { agent: 'pi' }
   }).dispatch.id
 }
 

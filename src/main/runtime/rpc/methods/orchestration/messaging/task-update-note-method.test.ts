@@ -31,7 +31,7 @@ describe('orchestration.taskUpdate passive --note and self-dispatch invariants',
       creator: { kind: 'session', orcaSessionId: CREATOR_SESSION },
       maxDepth: 10,
       taskId: task.id,
-      startOptions: { agent: 'codex' }
+      startOptions: { agent: 'pi' }
     })
     state.db.prepareStartingWorkerAuthority({
       dispatchId: dispatch.id,
@@ -375,7 +375,7 @@ describe('orchestration.taskUpdate passive --note and self-dispatch invariants',
       creator: { kind: 'terminal', handle: WORKER_HANDLE, paneKey: WORKER_PANE },
       maxDepth: 10,
       taskId: childTask.id,
-      startOptions: { agent: 'codex' }
+      startOptions: { agent: 'pi' }
     })
     db.prepareStartingWorkerAuthority({
       dispatchId: child.id,
@@ -452,7 +452,7 @@ describe('orchestration.taskUpdate passive --note and self-dispatch invariants',
       creator: { kind: 'system' },
       maxDepth: 10,
       taskId: fedTask.id,
-      startOptions: { agent: 'codex' },
+      startOptions: { agent: 'pi' },
       federation: {
         environmentId: 'env_remote',
         environmentName: 'remote',

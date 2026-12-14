@@ -23,7 +23,7 @@ import {
 } from './federation-setup'
 import { FederationAttachStartParams } from '../../../../shared/rpc-contract/orchestration/orchestration-federation-start-params'
 import { failFederatedAttachmentWithReceipt } from './federation-start-receipt'
-import { prepareFederationWorkerLaunchOnHost } from '../../rpc/methods/orchestration/worker/start/launch/worker-opencode-model-preflight'
+import { prepareFederationConfiguredWorkerStart } from '../../rpc/methods/orchestration/worker/start/launch/worker-configured-agent-preflight'
 import { reusedWorkerLaunchReceipt } from '../../rpc/methods/orchestration/worker/start/launch/worker-launch-preferences'
 import {
   isWorkerStartTimeoutWithinTimerLimit,
@@ -75,7 +75,7 @@ export const ORCHESTRATION_FEDERATION_ATTACH_METHODS = [
         requestedWorktree: params.worktree
       })
       const { agent, launch } = await refuseUnmatchedWorkerSelector(targetLabel, () =>
-        prepareFederationWorkerLaunchOnHost({ params, createsWorktree, runtime })
+        prepareFederationConfiguredWorkerStart({ params, createsWorktree, runtime })
       )
       if (createsWorktree) {
         await refuseUnmatchedWorkerSelector(targetLabel, () =>

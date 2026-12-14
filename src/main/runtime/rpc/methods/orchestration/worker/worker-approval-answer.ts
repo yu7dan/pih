@@ -93,7 +93,7 @@ export async function answerWorkerApproval(
       dispatchId: dispatch.id,
       approvalId: params.prompt,
       decision: params.decision,
-      // Claude gives the model this text word for word, and the turn continues.
+      // The agent receives this text verbatim and the turn continues.
       message: access.reason ?? 'Denied by the owner.'
     })
     if (!answered.ok) {
@@ -112,7 +112,7 @@ export async function answerWorkerApproval(
       }
       throw new OrchestrationError(answered.code, answered.message, { effectsApplied: false })
     }
-    // Claude's hook deny carries the coordinator's message; allows and keystroke answers mail it.
+    // A deny carries the coordinator's message when the agent can take it; otherwise Orca mails it.
     const reasonDelivered = answered.reasonDelivered ?? params.decision === 'deny'
     const reasonMessage = reasonDelivered
       ? null

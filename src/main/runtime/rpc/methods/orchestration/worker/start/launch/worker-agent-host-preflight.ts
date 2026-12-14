@@ -7,10 +7,7 @@ import {
   THIS_COMPUTER,
   workerAgentNotInstalledMessage
 } from '../../../../../../orchestration/workers/launch/worker-agent-computer-words'
-import {
-  joinWorkerStartWarnings,
-  settleWorkerLaunchPreferencesForMode
-} from './worker-launch-preferences'
+import { joinWorkerStartWarnings } from './worker-launch-preferences'
 import type { AgentLaunchPreferences } from '../../../../../../../../shared/agent-session/lifecycle/operations/agent-session-host-authority'
 import type { OrchestrationWorkerLaunchReceipt } from './worker-launch-preferences'
 
@@ -53,14 +50,11 @@ export async function preflightWorkerLaunchMode(
     }),
     args.chat
   )
-  const settled = settleWorkerLaunchPreferencesForMode(
-    args.agent,
-    mode.mode,
-    args.params.inheritedLaunchPreferences,
-    args.resolvedLaunch.launch,
-    args.resolvedLaunch.warning
-  )
-  return { mode, launch: settled.launch, warning: joinWorkerStartWarnings(settled.warning) }
+  return {
+    mode,
+    launch: args.resolvedLaunch.launch,
+    warning: joinWorkerStartWarnings(args.resolvedLaunch.warning)
+  }
 }
 
 /** A paired server's not-installed refusal, naming the server as this Orca calls it. */
@@ -137,7 +131,7 @@ export async function refuseUninstalledWorkerAgent(
   if (!context || context.agents.includes(agent)) {
     return
   }
-  // Chat-only installs (e.g. official `dsh` without `dsh-tui`) still satisfy structured workers on the native host.
+  // Chat-only installs still satisfy structured workers on the native host.
   const localChatHost =
     target.mode === 'structured' &&
     context.executionContext.kind === 'host' &&

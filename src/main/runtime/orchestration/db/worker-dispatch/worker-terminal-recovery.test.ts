@@ -16,7 +16,7 @@ function readyWorkerOnLastAttempt(): { dispatchId: string; taskId: string } {
     creator: { kind: 'system' },
     maxDepth: 10,
     taskId: task.id,
-    startOptions: { agent: 'codex' }
+    startOptions: { agent: 'pi' }
   })
   db.db
     .prepare("UPDATE worker_dispatches SET state = 'ready' WHERE dispatch_id = ?")
@@ -49,7 +49,7 @@ describe('reconcileMissingWorkerTerminal', () => {
         maxDepth: 10,
         taskId,
         retryOf: dispatchId,
-        startOptions: { agent: 'codex' }
+        startOptions: { agent: 'pi' }
       })
       expect(retry.dispatch.failure_count).toBe(2)
     }

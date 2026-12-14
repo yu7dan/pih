@@ -101,7 +101,7 @@ describe('worker release once the exact process is proven exited', () => {
     loseWorkerTerminal(() => listing.promise)
     const { dispatchId } = await startSettledWorker()
     const resourceId = db.getWorkerTerminalResourceByOwner(dispatchId)!.id
-    saveSession(resourceId, 'claude-session-a')
+    saveSession(resourceId, 'pi-session-a')
     goneAfterSettle()
 
     const release = call('orchestration.workerRelease', { dispatch: dispatchId })
@@ -109,7 +109,7 @@ describe('worker release once the exact process is proven exited', () => {
       expect(db.getWorkerTerminalResourceByOwner(dispatchId)?.release_state).toBe('requested')
     )
     // A /clear lands while the exit proof is pending; the archive must name the newer conversation.
-    const transcriptPath = saveSession(resourceId, 'claude-session-b')
+    const transcriptPath = saveSession(resourceId, 'pi-session-b')
     listing.resolve({ processes: [], inProcessOwner: false })
 
     await expect(release).resolves.toMatchObject({
@@ -118,8 +118,8 @@ describe('worker release once the exact process is proven exited', () => {
       archive: { source: 'transcript', status: 'captured' }
     })
     expect(JSON.parse(db.getWorkerTerminalArchive(dispatchId)!.content)).toMatchObject({
-      agent: 'claude',
-      sessionId: 'claude-session-b',
+      agent: 'pi',
+      sessionId: 'pi-session-b',
       transcriptPath
     })
     await expect(
@@ -549,13 +549,13 @@ describe('worker release once the exact process is proven exited', () => {
       serveLocalDaemon(twoGenerationDaemon(otherGeneration, otherGeneration, false))
       let transcriptPath = ''
       const dispatchId = await stoppedWorkerFromBeforeTheSweep((resourceId) => {
-        transcriptPath = saveSession(resourceId, `claude-swept-${resourceId}`)
+        transcriptPath = saveSession(resourceId, `pi-swept-${resourceId}`)
       })
       writeFileSync(
         transcriptPath,
         `${JSON.stringify({
-          type: 'assistant',
-          uuid: 'swept-1',
+          type: 'message',
+          id: 'swept-1',
           timestamp: '2026-11-24T00:00:00.000Z',
           message: { role: 'assistant', content: [{ type: 'text', text: 'swept worker output' }] }
         })}\n`
@@ -569,7 +569,7 @@ describe('worker release once the exact process is proven exited', () => {
           archive_status: 'captured'
         })
         expect(JSON.parse(db.getWorkerTerminalArchive(dispatchId)!.content)).toMatchObject({
-          agent: 'claude',
+          agent: 'pi',
           transcriptPath
         })
         expect(
@@ -583,7 +583,7 @@ describe('worker release once the exact process is proven exited', () => {
     it('keeps the archive a stopped worker already had, byte for byte, when the sweep releases it', async () => {
       setup()
       serveLocalDaemon(twoGenerationDaemon(otherGeneration, otherGeneration, false))
-      const content = '{"version":3,"agent":"claude","sessionId":"kept-session"}'
+      const content = '{"version":3,"agent":"pi","sessionId":"kept-session"}'
       const dispatchId = await stoppedWorkerFromBeforeTheSweep((resourceId, owner) => {
         saveSession(resourceId, 'newer-session')
         db.storeWorkerTerminalArchiveBeforeStop({

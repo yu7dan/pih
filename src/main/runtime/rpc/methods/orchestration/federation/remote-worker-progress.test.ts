@@ -79,7 +79,7 @@ it('relays a paired worker status as progress at home and still wakes for action
     creator: { kind: 'system' },
     taskId: task.id,
     maxDepth: 10,
-    startOptions: { agent: 'codex' }
+    startOptions: { agent: 'pi' }
   })
   const paneKey = 'tab_worker:bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'
   server.db.prepareStartingWorkerAuthority({

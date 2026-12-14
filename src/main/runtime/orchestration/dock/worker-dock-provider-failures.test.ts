@@ -62,7 +62,7 @@ it.each(['agent', 'command'] as const)(
               }
             }
           ],
-          'claude'
+          'pi'
         )
         sink.publishChildWork!(
           parent,
@@ -75,7 +75,7 @@ it.each(['agent', 'command'] as const)(
               lastMessage: 'Verification exited with code 1.'
             }
           ],
-          'claude'
+          'pi'
         )
       }
       fail('first')
@@ -85,7 +85,7 @@ it.each(['agent', 'command'] as const)(
         state: 'failed',
         reason: 'Verification exited with code 1.'
       })
-      sink.publishChildWork!(parent, [{ type: 'turn-started', observedAt: 300 }], 'claude')
+      sink.publishChildWork!(parent, [{ type: 'turn-started', observedAt: 300 }], 'pi')
       db.close()
       db = new OrchestrationDb(file)
       expect(readWorkerDock(db, { party, direction: 'around' }).rows).toEqual([failure])
@@ -164,7 +164,7 @@ it('never keeps a failed foreground command, which only its transcript tool row 
           outcome: 'failed'
         }
       ],
-      'claude'
+      'pi'
     )
     expect(
       readWorkerDock(db, { party: `orca_session_id:${session}`, direction: 'around' }).identities

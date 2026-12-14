@@ -277,7 +277,7 @@ describe("a keep-open during a stopped or abandoned worker's exit proof", () => 
       reason: 'user_requested'
     })
     expect(revisionOf(resourceId)).toBe(1)
-    fixture.saveSession(resourceId, 'claude-session-a')
+    fixture.saveSession(resourceId, 'pi-session-a')
     fixture.goneAfterSettle()
 
     const release = call('orchestration.workerRelease', { dispatch: dispatchId })
@@ -291,7 +291,7 @@ describe("a keep-open during a stopped or abandoned worker's exit proof", () => 
         'UPDATE worker_terminal_release_attempts SET attempt = attempt + 1 WHERE resource_id = ?'
       )
       .run(resourceId)
-    const transcriptPath = fixture.saveSession(resourceId, 'claude-session-b')
+    const transcriptPath = fixture.saveSession(resourceId, 'pi-session-b')
     listing.resolve({ processes: [], inProcessOwner: false })
 
     await expect(release).resolves.toMatchObject({
@@ -304,7 +304,7 @@ describe("a keep-open during a stopped or abandoned worker's exit proof", () => 
       release_state: 'released'
     })
     expect(JSON.parse(db.getWorkerTerminalArchive(dispatchId)!.content)).toMatchObject({
-      sessionId: 'claude-session-b',
+      sessionId: 'pi-session-b',
       transcriptPath
     })
     expect(revisionOf(resourceId)).toBe(2)

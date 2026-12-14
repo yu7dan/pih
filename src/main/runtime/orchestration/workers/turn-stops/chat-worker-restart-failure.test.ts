@@ -60,7 +60,7 @@ function restartFailed(id: string): StructuredAgentSessionRequestFailure {
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the escalation reads only the failure fact of `death`, not the ended child's identity.
   return {
     sessionId: SESSION,
-    agent: 'antigravity',
+    agent: 'pi',
     kind: 'turn',
     id,
     outcome: 'interruption',

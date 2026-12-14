@@ -100,7 +100,7 @@ describe('orchestration.send concurrent active-dispatch settlement race', () => 
       taskRunId: runId,
       creator: { kind: 'session', orcaSessionId: SESSION_X },
       maxDepth: 3,
-      startOptions: { agent: 'claude' },
+      startOptions: { agent: 'pi' },
       runtimeEpoch: h.runtime.getRuntimeId()
     })
     h.db.prepareStartingWorkerAuthority({
@@ -257,7 +257,7 @@ describe('orchestration.send concurrent active-dispatch settlement race', () => 
       revealSession: async (sessionId) => ({
         sessionId,
         workspaceId: WORKSPACE_X,
-        agent: 'claude',
+        agent: 'pi',
         readable: true
       }),
       send: async (_caller, request) => {

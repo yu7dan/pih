@@ -1,6 +1,5 @@
 import type { AgentType } from '../../../../../shared/agent-status/contracts/agent-status-types'
 import type { NativeChatMessage } from '../../../../../shared/native-chat/native-chat-types'
-import { resolveNativeChatTranscriptAgent } from '../../../../../shared/native-chat/native-chat-agent-support'
 import type { OrchestrationWorkerReadFallbackReason } from '../../../../../shared/orchestration/workers/orchestration-worker-output'
 import { resolveSessionFilePath } from '../../../../native-chat/session-file-resolver'
 import {
@@ -47,7 +46,7 @@ export type WorkerTranscriptReadResult = WorkerTranscriptReadFailure | WorkerTra
 
 /** Whether readWorkerTranscript can read this agent's transcript at all. */
 export function canReadWorkerTranscript(agent: AgentType): boolean {
-  return Boolean(resolveNativeChatTranscriptAgent(agent) && nativeChatLineDecoderForAgent(agent))
+  return Boolean(nativeChatLineDecoderForAgent(agent))
 }
 
 export async function readWorkerTranscript(args: {
@@ -63,10 +62,6 @@ export async function readWorkerTranscript(args: {
   /** Hash of the bounded content immediately before a cursor offset. */
   expectedBoundaryCheckpoint?: string
 }): Promise<WorkerTranscriptReadResult> {
-  const transcriptAgent = resolveNativeChatTranscriptAgent(args.agent)
-  if (!transcriptAgent) {
-    return { ok: false, reason: 'provider_unsupported', warnings: [] }
-  }
   const decode = nativeChatLineDecoderForAgent(args.agent)
   if (!decode) {
     return { ok: false, reason: 'provider_unsupported', warnings: [] }

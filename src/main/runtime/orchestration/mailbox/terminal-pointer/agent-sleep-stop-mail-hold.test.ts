@@ -27,10 +27,10 @@ it('holds mail while Agent Sleep stops the agent, and delivers it once the stop 
     write,
     writeWithSettlement: settledWriteStub(write),
     kill: vi.fn(),
-    getForegroundProcess: async () => 'codex',
+    getForegroundProcess: async () => 'pi',
     supportsForegroundObservation: () => true,
     inspectProcess: async () => ({
-      foregroundProcess: 'codex',
+      foregroundProcess: 'pi',
       hasChildProcesses: true,
       foregroundObservation: {
         ptyId: PTY_ID,
@@ -41,7 +41,7 @@ it('holds mail while Agent Sleep stops the agent, and delivers it once the stop 
         verdict: 'observed',
         source: 'pty-master',
         foregroundKind: 'non-shell',
-        processName: 'codex'
+        processName: 'pi'
       }
     })
   })

@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { OrchestrationDb } from '../../../../../orchestration/db/orchestration-db'
-import { STRUCTURED_AGENT_RUNTIME_METADATA } from '../../../../../agent-session/installation/structured-agent-runtime-metadata'
 import {
   decideWorkerStartMode,
   downgradeWorkerStartModeForHost
@@ -15,35 +14,25 @@ import {
 const TERMINAL_SETTINGS = { agentDefaultSurface: 'terminal' as const, nativeChatProviders: {} }
 
 describe('a chat-lineage worker start', () => {
-  it('never picks a terminal for an agent whose chat can run here, whatever the settings say', () => {
-    const agents = STRUCTURED_AGENT_RUNTIME_METADATA.map(({ definition }) => definition.agent)
-    expect(agents.length).toBeGreaterThan(20)
-    for (const agent of agents.filter((name) => name !== 'hermes')) {
-      const settings = { ...TERMINAL_SETTINGS, nativeChatProviders: { [agent]: false } }
-      expect(decideWorkerStartMode({ params: { agent }, settings, chatLineage: true }).mode).toBe(
-        'structured'
-      )
-      expect(decideWorkerStartMode({ params: { agent }, settings }).mode).toBe('terminal')
-    }
+  it('never picks a terminal for Pi chat when its chat can run here, whatever the settings say', () => {
+    const settings = { ...TERMINAL_SETTINGS, nativeChatProviders: { pi: false } }
+    expect(
+      decideWorkerStartMode({ params: { agent: 'pi' }, settings, chatLineage: true }).mode
+    ).toBe('structured')
+    expect(decideWorkerStartMode({ params: { agent: 'pi' }, settings }).mode).toBe('terminal')
   })
 
   it('falls back to a terminal with its reason instead of refusing where no chat can run', () => {
     const lead = "Workers started from a persistent agent's home"
     const reused = decideWorkerStartMode({
-      params: { agent: 'claude', terminal: 'term_x' },
+      params: { agent: 'pi', terminal: 'term_x' },
       settings: TERMINAL_SETTINGS,
       chatLineage: true
     })
     expect(reused).toMatchObject({ mode: 'terminal', reason: 'reused_terminal' })
     expect(reused.detail).toContain(lead)
-    const hermes = decideWorkerStartMode({
-      params: { agent: 'hermes' },
-      settings: TERMINAL_SETTINGS,
-      chatLineage: true
-    })
-    expect(hermes).toMatchObject({ mode: 'terminal', reason: 'chat_cannot_run_orca_commands' })
     const chosen = decideWorkerStartMode({
-      params: { agent: 'codex' },
+      params: { agent: 'pi' },
       settings: TERMINAL_SETTINGS,
       chatLineage: true
     })
@@ -191,14 +180,14 @@ describe('a chat-lineage start that took a terminal', () => {
     const runtime = {
       requireStore: () => ({ getSettings: () => TERMINAL_SETTINGS })
     } as unknown as Parameters<typeof lineageModeForResolvedAgent>[0]
-    const params = { agent: 'my-claude' }
+    const params = { agent: 'my-pi' }
     const decided = decideWorkerStartMode({
       params,
       settings: TERMINAL_SETTINGS,
       chatLineage: true
     })
     expect(decided.mode).toBe('terminal')
-    const start = { chatLineage: true, params, agent: 'claude' }
+    const start = { chatLineage: true, params, agent: 'pi' }
     expect(lineageModeForResolvedAgent(runtime, decided, start).mode).toBe('structured')
     expect(lineageModeForResolvedAgent(runtime, decided, { ...start, chatLineage: false })).toBe(
       decided

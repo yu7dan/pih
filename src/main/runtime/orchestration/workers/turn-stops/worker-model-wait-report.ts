@@ -25,7 +25,7 @@ export type WorkerModelWaitNotice = {
   lastSeen?: string
   waitedMs?: number
   toolName?: string
-  /** Claude's transcript shows no model request since its last tool returned, at this time. */
+  /** The transcript shows no model request since its last tool returned, at this time. */
   toolReturnedAt?: number
   /** Receives a disposer that removes this recorded stall when its owning watch clears or ends. */
   onStallRecorded?: (clear: () => void) => void

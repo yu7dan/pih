@@ -22,7 +22,7 @@ function seedWorkers(count: number): { dispatchId: string; paneKey: string; sess
       creator: { kind: 'system' },
       maxDepth: Number.MAX_SAFE_INTEGER,
       taskId: task.id,
-      startOptions: { topology: 'current', agent: 'claude' }
+      startOptions: { topology: 'current', agent: 'pi' }
     })
     const paneKey = `tab_${i}:leaf_${i}`
     const sessionId = `session-${i}`
@@ -43,7 +43,7 @@ function seedWorkers(count: number): { dispatchId: string; paneKey: string; sess
       )
       .run(
         JSON.stringify({
-          agent: 'claude',
+          agent: 'pi',
           providerSession: { key: 'session_id', id: sessionId },
           connectionId: null
         }),

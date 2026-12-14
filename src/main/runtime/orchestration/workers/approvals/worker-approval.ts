@@ -74,39 +74,6 @@ export function redactWorkerApprovalPayload(
   }
 }
 
-export function antigravityApprovalPayload(
-  hold: {
-    approvalId: string
-    handle: string
-    dispatch: { id: string; task_id: string }
-    prompt: {
-      title: string
-      tool?: string
-      detail: string | null
-      reason: string | null
-      allow: unknown
-      deny: unknown
-    }
-  },
-  outcome?: WorkerApprovalOutcome
-): WorkerApprovalPayload {
-  const { prompt, handle, dispatch } = hold
-  const open: WorkerApprovalPayload = {
-    v: 1,
-    approvalId: hold.approvalId,
-    state: 'open',
-    worker: { handle, dispatchId: dispatch.id, taskId: dispatch.task_id },
-    summary: {
-      title: prompt.title,
-      ...(prompt.tool ? { tool: prompt.tool } : {}),
-      detail: prompt.detail,
-      reason: prompt.reason
-    },
-    allowedActions: (['allow', 'deny'] as const).filter((action) => Boolean(prompt[action]))
-  }
-  return redactWorkerApprovalPayload(outcome ? closedApproval(open, outcome) : open)
-}
-
 const INTENT_OF: Record<WorkerApprovalDecision, AgentJournalPromptOption['intent']> = {
   allow: 'allow_once',
   deny: 'reject_once'

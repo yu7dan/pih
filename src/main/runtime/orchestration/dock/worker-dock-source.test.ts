@@ -89,7 +89,7 @@ function workerStartedBy(orcaSessionId: typeof HOME): string {
     creator: { kind: 'session', orcaSessionId },
     maxDepth: 10,
     taskId: task.id,
-    startOptions: { agent: 'codex' }
+    startOptions: { agent: 'pi' }
   }).dispatch.id
 }
 
@@ -154,7 +154,7 @@ describe('worker dock source of a cleared chat', () => {
         },
         { type: 'ended', observedAt: 200, handle, outcome: 'failed', lastMessage: 'Exit 1.' }
       ],
-      'claude'
+      'pi'
     )
     for (const session of [HOME, LIVE]) {
       const dock = readWorkerDock(db, {

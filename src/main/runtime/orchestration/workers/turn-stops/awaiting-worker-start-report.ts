@@ -18,6 +18,7 @@ import {
 
 export const START_BLOCKED_FENCE = 'start-blocked'
 
+// Legacy persisted blocked reasons stay readable alongside their generic successors.
 const BLOCKED_SCREENS: Record<RuntimeTerminalWaitBlockedReason, string> = {
   'codex-update-prompt': 'an update prompt',
   'agent-update-prompt': 'an update prompt',

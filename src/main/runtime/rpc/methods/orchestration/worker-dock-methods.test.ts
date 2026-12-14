@@ -207,7 +207,7 @@ it('stops a worker once for a double-clicked and then retried dock Stop', async 
     creator: { kind: 'system' },
     maxDepth: 10,
     taskId: task.id,
-    startOptions: { agent: 'codex' }
+    startOptions: { agent: 'pi' }
   })
   db.db
     .prepare(

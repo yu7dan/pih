@@ -80,13 +80,13 @@ function importReport(payload: Record<string, unknown>): string {
 }
 
 it("names the paired server a worker's agent needs signing in on", () => {
-  expect(importReport({ agent: 'claude', failureKind: 'notSignedIn' })).toBe(
-    "Claude on g16 isn't signed in: run `claude auth login` there.\nError: Claude is not signed in."
+  expect(importReport({ agent: 'pi', failureKind: 'notSignedIn' })).toBe(
+    "Pi on g16 isn't signed in: run `pi` there.\nError: Claude is not signed in."
   )
 })
 
 it('leaves every other report as the server wrote it', () => {
-  expect(importReport({ agent: 'claude', failureKind: 'usageLimitReached' })).toBe(
+  expect(importReport({ agent: 'pi', failureKind: 'usageLimitReached' })).toBe(
     'Error: Claude is not signed in.'
   )
 })

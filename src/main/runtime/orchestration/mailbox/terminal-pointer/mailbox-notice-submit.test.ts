@@ -45,7 +45,11 @@ async function deliverToCodex(options: {
 }) {
   vi.useFakeTimers()
   const db = createDatabase('orca-notice-submit-')
-  const { runtime, write } = await createRuntime(db)
+  const { runtime, write } = await createRuntime(db, {
+    launchAgent: 'codex',
+    foregroundProcess: 'codex',
+    title: 'Codex'
+  })
   // Orca started this process, so its own typed notice is not a person's draft.
   runtime.terminalRunFacts.recordSpawnCommit({ id: PTY_ID, incarnationId: 'mailbox-incarnation' })
   let sequence = 10
@@ -66,7 +70,7 @@ async function deliverToCodex(options: {
     return true
   })
   try {
-    await driveToLiveIdle(runtime)
+    await driveToLiveIdle(runtime, 'Codex done')
     if (options.unreadable) {
       // The prototype method every composer read goes through.
       unreadable = vi

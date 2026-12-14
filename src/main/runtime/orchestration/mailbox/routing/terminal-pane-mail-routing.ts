@@ -9,7 +9,6 @@ import {
   makePaneKey
 } from '../../../../../shared/workspace-layout/stable-pane-id'
 import { detectAgentStatusFromTitle } from '../../../../../shared/agent-status/title/agent-title-status'
-import { isClaudeManagementTitle } from '../../../../../shared/agent-status/title/agent-title-core'
 import {
   GENERIC_PROCESS_NAME_AGENTS,
   recognizeAgentProcess
@@ -104,11 +103,6 @@ export abstract class OrcaRuntimeWithGetPtyRecordForPaneKey extends RuntimeSlept
     if (!trimmed) {
       return
     }
-    if (isClaudeManagementTitle(trimmed)) {
-      pty.managementTitle = trimmed
-      pty.managementTitleAt = observedAt
-      return
-    }
     if (
       detectAgentStatusFromTitle(trimmed) !== null &&
       observedAt >= (pty.managementTitleAt ?? -1)
@@ -123,7 +117,6 @@ export abstract class OrcaRuntimeWithGetPtyRecordForPaneKey extends RuntimeSlept
     return this.titleObservationSequence
   }
 
-  // Agent titles prove presence, but Claude management titles do not imply task activity.
   async isTerminalRunningAgent(
     handle: string,
     options?: RuntimeTerminalAgentPresenceOptions
@@ -144,7 +137,7 @@ export abstract class OrcaRuntimeWithGetPtyRecordForPaneKey extends RuntimeSlept
       }
       let foregroundProcess = await this.ptyController.getForegroundProcess(ptyId)
       let agent = recognizeAgentProcess(foregroundProcess)?.agent
-      // Confirm unfamiliar foreground names (macOS Claude p_comm can be 2.1.258) before downgrading atomic paste to truncating unframed chunks.
+      // Confirm unfamiliar foreground names before downgrading atomic paste to truncating unframed chunks.
       if (agent === undefined && this.ptyController.confirmForegroundProcess) {
         foregroundProcess = await this.ptyController.confirmForegroundProcess(ptyId)
         agent = recognizeAgentProcess(foregroundProcess)?.agent

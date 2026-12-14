@@ -67,8 +67,8 @@ export abstract class OrcaRuntimeWithWriteOrchestrationPointerPty extends OrcaRu
     }
   }
 
-  /** On a Windows host, a pointer's Enter waits as a sent prompt's does: an input-record TUI such as
-   *  Codex reads the text a key at a time and keeps an early Enter as a newline. */
+  /** On a Windows host, a pointer's Enter waits as a sent prompt's does: an input-record TUI reads
+   *  the text a key at a time and keeps an early Enter as a newline. */
   private getWindowsPointerEnterDelayMs(ptyId: string, pointer: string): number | null {
     const platform = this.getPtyWriteHostPlatform(ptyId)
     if (platform !== 'win32') {
