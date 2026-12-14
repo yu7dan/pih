@@ -1,6 +1,3 @@
-import { z } from 'zod'
-import { lazyZodSchema } from '../../../../shared/schema/lazy-zod-schema'
-
 export type PiSessionVersion = 1 | 2 | 3
 
 export type PiSessionHeader = {
@@ -42,17 +39,20 @@ export type PiSessionTreeConsumeResult =
   | { kind: 'entry'; entry: PiSessionTreeEntry; duplicate: boolean }
   | { kind: 'skip' }
 
-const headerSchema = lazyZodSchema(() =>
-  z.looseObject({
-    type: z.literal('session'),
-    version: z.number().int().optional(),
-    id: z.string().optional(),
-    cwd: z.string().optional(),
-    timestamp: z.string().optional(),
-    title: z.string().optional(),
-    parentSession: z.string().optional()
-  })
-)
+function isSessionHeaderRecord(record: Record<string, unknown>): boolean {
+  if (record.type !== 'session') {
+    return false
+  }
+  if (
+    record.version !== undefined &&
+    (typeof record.version !== 'number' || !Number.isInteger(record.version))
+  ) {
+    return false
+  }
+  return (['id', 'cwd', 'timestamp', 'title', 'parentSession'] as const).every(
+    (key) => record[key] === undefined || typeof record[key] === 'string'
+  )
+}
 
 function stringField(record: Record<string, unknown>, key: string): string | null {
   const value = record[key]
@@ -85,12 +85,11 @@ export class PiSessionTreeNormalizer {
   consume(record: Record<string, unknown>): PiSessionTreeConsumeResult {
     const recordIndex = this.nextRecordIndex++
     if (record.type === 'session') {
-      const parsed = headerSchema.safeParse(record)
-      if (!parsed.success) {
+      if (!isSessionHeaderRecord(record)) {
         return { kind: 'skip' }
       }
       const header: PiSessionHeader = {
-        version: normalizeVersion(parsed.data.version),
+        version: normalizeVersion(typeof record.version === 'number' ? record.version : undefined),
         id: trimmedStringField(record, 'id'),
         cwd: stringField(record, 'cwd'),
         timestamp: stringField(record, 'timestamp'),
