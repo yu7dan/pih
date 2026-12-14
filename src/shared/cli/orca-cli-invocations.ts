@@ -4,11 +4,12 @@ import {
 } from '../shell/command-resolution/command-token-scanner'
 import { tokenizeCommandLine } from '../agent-status/process/agent-command-line-entrypoint'
 
-// The published launcher names per platform, plus the dev build's.
-const ORCA_CLI_BASENAME = /^orca(?:-dev|-ide)?(?:\.cmd|\.exe)?$/i
+// Pih launchers, with legacy Orca names kept only for old records and shells.
+const PIH_CLI_BASENAME = /^pih(?:-dev)?(?:\.cmd|\.exe)?$/i
+const LEGACY_ORCA_CLI_BASENAME = /^orca(?:-dev|-ide)?(?:\.cmd|\.exe)?$/i
 const ENV_ASSIGNMENT = /^[A-Za-z_][A-Za-z0-9_]*=/
 
-/** The arguments of each `orca ...` a shell command line runs, in order. Quoted text is an argument, never a command. */
+/** The arguments of each `pih ...` or legacy `orca ...` a shell command line runs, in order. Quoted text is an argument, never a command. */
 export function orcaCliInvocations(command: string): string[][] {
   const invocations: string[][] = []
   for (const segment of splitUnquotedSegments(command.slice(0, COMMAND_TOKEN_SCAN_MAX_CHARS))) {
@@ -18,7 +19,8 @@ export function orcaCliInvocations(command: string): string[][] {
       index += 1
     }
     const binary = tokens[index]
-    if (binary !== undefined && ORCA_CLI_BASENAME.test(getCommandTokenPathBasename(binary))) {
+    const basename = binary === undefined ? '' : getCommandTokenPathBasename(binary)
+    if (PIH_CLI_BASENAME.test(basename) || LEGACY_ORCA_CLI_BASENAME.test(basename)) {
       invocations.push(tokens.slice(index + 1))
     }
   }
@@ -26,11 +28,11 @@ export function orcaCliInvocations(command: string): string[][] {
 }
 
 /** Canonical form a child row carries for a worker wait; raw commands outgrow the operation preview. */
-export const ORCA_ORCHESTRATION_WAIT_COMMAND = 'orca orchestration check --wait'
+export const ORCA_ORCHESTRATION_WAIT_COMMAND = 'pih orchestration check --wait'
 /** Canonical form a child row carries for a backgrounded worker-start command. */
-export const ORCA_ORCHESTRATION_WORKER_START_COMMAND = 'orca orchestration worker-start'
+export const ORCA_ORCHESTRATION_WORKER_START_COMMAND = 'pih orchestration worker-start'
 
-/** A command that blocks on `orca orchestration check --wait` is waiting on worker agents, not monitoring. */
+/** A command that blocks on `pih orchestration check --wait` is waiting on worker agents, not monitoring. */
 export function runsOrcaOrchestrationWait(command: unknown): boolean {
   return (
     typeof command === 'string' &&

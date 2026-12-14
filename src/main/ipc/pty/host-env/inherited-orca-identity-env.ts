@@ -6,6 +6,8 @@
 import {
   BOT_TOOLS_TOKEN_ENV,
   MCP_TOKEN_ENV,
+  LEGACY_ORCA_AGENT_SESSION_SPAWN_TOKEN_ENV,
+  LEGACY_ORCA_AGENT_SESSION_TOOL_TOKEN_ENV,
   ORCA_ACP_DIRECT_MCP_AGENT_ENV,
   ORCA_AGENT_SESSION_SPAWN_TOKEN_ENV,
   ORCA_AGENT_SESSION_TOOL_TOKEN_ENV,
@@ -18,7 +20,10 @@ import {
   ORCHESTRATION_COMPATIBILITY_HOST_INCARNATION_ENV,
   ORCHESTRATION_COMPATIBILITY_HOST_KIND_ENV
 } from '../../../../shared/orchestration/orchestration-compatibility-evidence'
-import { INHERITED_ORCA_HOST_ENV_KEYS } from '../../../../shared/pih-identity'
+import {
+  INHERITED_ORCA_HOST_ENV_KEYS,
+  isInheritedOrcaHostEnvKey
+} from '../../../../shared/pih-identity'
 import { AGENT_PANE_HOOK_ENV_KEYS, ORCA_AGENT_SESSION_CALLER_ENV_KEYS } from './spawn-env-keys'
 
 export { REMOTE_RUNTIME_SELECTOR_ENV_KEYS }
@@ -33,6 +38,8 @@ export const INHERITED_ORCA_IDENTITY_ENV_KEYS = [
   ...ORCA_AGENT_SESSION_CALLER_ENV_KEYS,
   ORCA_AGENT_SESSION_SPAWN_TOKEN_ENV,
   ORCA_AGENT_SESSION_TOOL_TOKEN_ENV,
+  LEGACY_ORCA_AGENT_SESSION_SPAWN_TOKEN_ENV,
+  LEGACY_ORCA_AGENT_SESSION_TOOL_TOKEN_ENV,
   ORCA_SHARED_TOOL_PROCESS_PROVIDER_ENV,
   ORCA_ACP_DIRECT_MCP_AGENT_ENV,
   // Shared Antigravity server exports these to child shells; strip so nested providers cannot inherit them.
@@ -69,5 +76,10 @@ export function dropInheritedOrcaIdentityEnv(env: NodeJS.ProcessEnv = process.en
   }
   for (const key of INHERITED_ORCA_IDENTITY_ENV_KEYS) {
     delete env[key]
+  }
+  for (const key of Object.keys(env)) {
+    if (isInheritedOrcaHostEnvKey(key)) {
+      delete env[key]
+    }
   }
 }

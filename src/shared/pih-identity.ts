@@ -33,6 +33,7 @@ export const PIH_PROFILE_INDEX_FILENAME = 'pih-profile-index.json'
 export const PIH_RUNTIME_METADATA_FILENAME = 'pih-runtime.json'
 export const PIH_SHORT_DAEMON_SOCKET_DIR_PREFIX = '/tmp/.pih-daemon-'
 export const PIH_WINDOWS_DAEMON_PIPE_PREFIX = 'pih-terminal-host'
+export const PIH_DAEMON_PROCESS_NAME = 'pih-agents'
 
 export const PIH_KEYCHAIN_SERVICE = 'dev.pih.app'
 export const PIH_HEADLESS_KEYCHAIN_SERVICE = 'pih-headless-secret-store'
@@ -60,7 +61,12 @@ export const PIH_ENV = {
   CHAT_SCRATCH_DIR: 'PIH_CHAT_SCRATCH_DIR',
   SERVE_USER_DATA_PATH: 'PIH_SERVE_USER_DATA_PATH',
   TELEMETRY_DISABLED: 'PIH_TELEMETRY_DISABLED',
-  DISABLE_HTTP2: 'PIH_DISABLE_HTTP2'
+  DISABLE_HTTP2: 'PIH_DISABLE_HTTP2',
+  AGENT_SESSION_ID: 'PIH_AGENT_SESSION_ID',
+  AGENT_SESSION_SPAWN_TOKEN: 'PIH_AGENT_SESSION_SPAWN_TOKEN',
+  AGENT_SESSION_TOOL_TOKEN: 'PIH_AGENT_SESSION_TOOL_TOKEN',
+  PI_CODING_AGENT_DIR: 'PIH_PI_CODING_AGENT_DIR',
+  PI_SOURCE_AGENT_DIR: 'PIH_PI_SOURCE_AGENT_DIR'
 } as const
 
 /**
@@ -91,8 +97,40 @@ export const INHERITED_ORCA_HOST_ENV_KEYS = [
   'ORCA_SERVE_USER_DATA_PATH',
   'ORCA_APP_EXECUTABLE',
   'ORCA_APP_EXECUTABLE_NEEDS_APP_ROOT',
-  'ORCA_APP_VERSION'
+  'ORCA_APP_VERSION',
+  'ORCA_PI_CODING_AGENT_DIR',
+  'ORCA_PI_SOURCE_AGENT_DIR',
+  'ORCA_AGENT_SESSION_ID',
+  'ORCA_AGENT_SESSION_SPAWN_TOKEN',
+  'ORCA_AGENT_SESSION_TOOL_TOKEN',
+  'ORCA_STRUCTURED_SESSION',
+  'ORCA_ORCHESTRATION_COMPATIBILITY_HOST_KIND',
+  'ORCA_ORCHESTRATION_COMPATIBILITY_HOST_ID',
+  'ORCA_ORCHESTRATION_COMPATIBILITY_HOST_INCARNATION',
+  'ORCA_ORCHESTRATION_COMPATIBILITY_ATTACHMENT',
+  'ORCA_PANE_KEY',
+  'ORCA_TAB_ID',
+  'ORCA_WORKTREE_ID',
+  'ORCA_TERMINAL_HANDLE',
+  'ORCA_WORKSPACE_ID',
+  'ORCA_WORKSPACE_ROOT',
+  'ORCA_PROJECT_GROUP_ID',
+  'ORCA_AGENT_LAUNCH_TOKEN'
 ] as const
+
+/** Host Orca env families that are always stripped, including keys added by newer Orca builds. */
+export const INHERITED_ORCA_HOST_ENV_KEY_PREFIXES = [
+  'ORCA_PI_',
+  'ORCA_AGENT_SESSION_',
+  'ORCA_ORCHESTRATION_'
+] as const
+
+export function isInheritedOrcaHostEnvKey(key: string): boolean {
+  return (
+    (INHERITED_ORCA_HOST_ENV_KEYS as readonly string[]).includes(key) ||
+    INHERITED_ORCA_HOST_ENV_KEY_PREFIXES.some((prefix) => key.startsWith(prefix))
+  )
+}
 
 /** Resolve Pih's home directory (`PIH_HOME` if set, otherwise `~/.pih`). Ignores `ORCA_HOME`. */
 export function resolvePihHomeDir(
@@ -111,5 +149,10 @@ export function resolvePihHomeDir(
 export function stripInheritedOrcaHostEnv(env: NodeJS.ProcessEnv = process.env): void {
   for (const key of INHERITED_ORCA_HOST_ENV_KEYS) {
     delete env[key]
+  }
+  for (const key of Object.keys(env)) {
+    if (isInheritedOrcaHostEnvKey(key)) {
+      delete env[key]
+    }
   }
 }

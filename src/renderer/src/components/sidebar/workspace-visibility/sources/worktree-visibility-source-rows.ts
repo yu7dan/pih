@@ -25,13 +25,11 @@ export type WorktreeVisibilitySourceRow =
   | { kind: 'custom'; source: CustomWorktreeVisibilitySource }
   | { kind: 'other' }
 
-/** Built-ins first, then custom roots, with the catch-all last. */
+/** Custom roots first, with the catch-all last; removed non-Pi built-ins stay hidden but readable. */
 export function listWorktreeVisibilitySourceRows(
   customSources: readonly CustomWorktreeVisibilitySource[]
 ): WorktreeVisibilitySourceRow[] {
   return [
-    { kind: 'built-in', id: 'claude' },
-    { kind: 'built-in', id: 'gsd' },
     ...customSources.map((source) => ({ kind: 'custom' as const, source })),
     { kind: 'other' }
   ]
@@ -42,9 +40,7 @@ export function getWorktreeVisibilitySourceLabel(
   t: Translate = translate
 ): string {
   if (source.kind === 'built-in') {
-    return source.id === 'claude'
-      ? t('auto.components.sidebar.WorktreeVisibilitySourceList.claude', 'Claude Code')
-      : t('auto.components.sidebar.WorktreeVisibilitySourceList.gsd', 'GSD')
+    return source.id
   }
   if (source.kind === 'other') {
     return t('auto.components.sidebar.WorktreeVisibilitySourceList.other', 'Other locations')
@@ -60,7 +56,7 @@ export function getWorktreeVisibilitySourcePath(
   t: Translate = translate
 ): string {
   if (source.kind === 'built-in') {
-    return source.id === 'claude' ? '.claude/worktrees/*' : '.gsd-workspaces/*'
+    return `${source.id}/*`
   }
   if (source.kind === 'other') {
     return t(
