@@ -2,19 +2,7 @@ import { type AgentCatalogEntry, getAgentCatalog } from '@/lib/agent-catalog/age
 import { supportsTerminalAgentQuickCommand } from '../../../../shared/terminal/quick-commands/terminal-quick-commands'
 import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
 
-const QUICK_COMMAND_AGENT_PRESENTATION_ORDER = [
-  'claude',
-  'codex',
-  'gemini',
-  'copilot',
-  'opencode',
-  'pi',
-  'omp',
-  'cursor',
-  'droid',
-  'command-code',
-  'openclaude'
-] as const satisfies readonly TuiAgent[]
+const QUICK_COMMAND_AGENT_PRESENTATION_ORDER = ['pi'] as const satisfies readonly TuiAgent[]
 
 const QUICK_COMMAND_AGENT_ORDER_RANK = new Map<TuiAgent, number>(
   QUICK_COMMAND_AGENT_PRESENTATION_ORDER.map((agent, index) => [agent, index])

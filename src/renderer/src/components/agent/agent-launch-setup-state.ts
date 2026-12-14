@@ -6,7 +6,6 @@ import {
   findCatalogModel,
   getAgentSessionOptionLaunchCatalog
 } from '../../../../shared/agent-session/options/agent-session-option-catalog'
-import { claudeListedModelLabel } from '../../../../shared/agent-session/options/model-catalog/claude-model-list-probe'
 import { readHostModelCatalogSnapshot } from '@/runtime/native-chat/model-catalogs/host-model-catalog-snapshots'
 import { structuredAgentSessionTargetForHost } from '@/runtime/native-chat/session-ownership/structured-agent-session-owner'
 import { agentPickerArgumentsKnown } from '../../../../shared/agent-launch/picker/agent-launch-picker-authority'
@@ -114,7 +113,7 @@ export function agentLaunchSetupState(
 }
 
 // Why: a closed picker reads no listings, so its trigger names the model the user last picked from
-// one (a live-only Codex model, say) by the row that pick came from. Only picks write here, keyed
+// one (a live-only model, say) by the row that pick came from. Only picks write here, keyed
 // by agent, host and model, so no other surface's listing can replace a name.
 const PICKED_MODELS_KEPT = 32
 const pickedModels = new Map<string, AgentPickerModel>()
@@ -233,10 +232,5 @@ function agentLaunchModelLabel(entry: AgentPickerEntry, modelId: string): string
       ? cached.models.find((candidate) => candidate.id === modelId)?.label
       : undefined
   const seed = getAgentSessionOptionLaunchCatalog(entry.agent)
-  return (
-    listed ??
-    (seed ? findCatalogModel(seed, modelId)?.label : undefined) ??
-    // Claude's listing names a row by the model id it runs; reuse that naming.
-    (entry.agent === 'claude' ? claudeListedModelLabel(modelId) : modelId)
-  )
+  return listed ?? (seed ? findCatalogModel(seed, modelId)?.label : undefined) ?? modelId
 }

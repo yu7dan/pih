@@ -25,8 +25,8 @@ import type { NewTabAgentMenuModel } from './launch-menu/new-tab-agent-menu-mode
 
 const LOCAL_TARGET: RuntimeClientTarget = { kind: 'local' }
 
-/** Zero-installed fallback shared by + menus, bot + menus, and launch pickers: offers Claude and
- *  Codex with host-aware one-click Install, omitting any disabled or non-installable agent. */
+/** Zero-installed fallback shared by + menus, bot + menus, and launch pickers: offers Pi with
+ *  host-aware one-click Install, omitting it when disabled. */
 export function AgentInstallOffers({
   model,
   entries,
@@ -91,17 +91,8 @@ export function AgentInstallOffers({
           : undefined
   const candidates = agentInstallOfferCandidates(effectiveDisabled)
   const target = hostTarget ?? LOCAL_TARGET
-  const observations: Record<'claude' | 'codex', ManagedRuntimeInstallObservation> = {
-    claude: useManagedRuntimeInstall(
-      target,
-      'claude',
-      hostTarget !== null && candidates.includes('claude')
-    ),
-    codex: useManagedRuntimeInstall(
-      target,
-      'codex',
-      hostTarget !== null && candidates.includes('codex')
-    )
+  const observations: Record<'pi', ManagedRuntimeInstallObservation> = {
+    pi: useManagedRuntimeInstall(target, 'pi', hostTarget !== null && candidates.includes('pi'))
   }
   const setupRowFor = (agent: TuiAgent): NewTabAgentMenuRow | undefined =>
     (model?.state === 'settled'
@@ -114,10 +105,7 @@ export function AgentInstallOffers({
   const offers = candidates
     .map((agent) => {
       const label = getAgentLabel(agent)
-      const obs =
-        hostTarget !== null && (agent === 'claude' || agent === 'codex')
-          ? observations[agent]
-          : null
+      const obs = hostTarget !== null && agent === 'pi' ? observations.pi : null
       if (obs?.kind === 'active') {
         return (
           <ManagedRuntimeInstallRow key={agent} observation={obs} agentLabel={label} menu={false}>
