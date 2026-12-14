@@ -26,7 +26,6 @@ describe('parseArgs', () => {
 
   it.each([
     [['linear', 'issue', '--activity', 'ENG-123'], 'activity', 'id', 'ENG-123'],
-    [['google', 'bot', '--on', 'Scout'], 'on', 'bot', 'Scout'],
     [['plugin', 'shot', '--window', 'acme.todos'], 'window', 'plugin', 'acme.todos'],
     [['automations', 'edit', '--once', '2f9e1c'], 'once', 'id', '2f9e1c'],
     [['automations', 'edit', '--disabled', '2f9e1c'], 'disabled', 'id', '2f9e1c'],
@@ -47,14 +46,12 @@ describe('parseArgs', () => {
     [['worktree', 'set', '--worktree', 'active', '--unread=x'], 'unread'],
     [['worktree', 'create', '--name', 'x', '--no-parent=true'], 'no-parent'],
     [['worktree', 'set', '--worktree', 'active', '--no-parent=true'], 'no-parent'],
-    [['google', 'disconnect', '--revoke=true'], 'revoke'],
-    [['calendar', 'list', '--calendars=true'], 'calendars'],
     [['browser', 'identity', 'set', '--mode', 'clean', '--reset=true'], 'reset'],
     [['bot', 'look-around', 'set', '--weekdays-only=true'], 'weekdays-only'],
     [['bot', 'look-around', 'set', '--on=true'], 'on'],
     [['bot', 'look-around', 'set', '--off=true'], 'off'],
     [['bot', 'look-around', 'set', '--every-day=true'], 'every-day'],
-    [['mcp', 'exec', '--agent', 'codex', '--outside-workspace=true'], 'outside-workspace']
+    [['mcp', 'exec', '--agent', 'pi', '--outside-workspace=true'], 'outside-workspace']
   ])('refuses a value for the switch in %j', (argv, flag) => {
     const paths = COMMAND_SPECS.map((spec) => spec.path)
     const parsed = parseArgs(argv, paths, COMMAND_SPECS)

@@ -20,7 +20,7 @@ export const FLAG_HELP_TEXT: Record<string, string> = {
   environment:
     "--environment <selector> Run against a saved paired Pih server (id or name), or `local` for this machine's own Pih over PIH_ENVIRONMENT/PIH_PAIRING_CODE; terminal handles belong to the server that issued them",
   'pairing-code':
-    '--pairing-code <code>  Run against a remote Pih server using an pih://pair?... code',
+    '--pairing-code <code>  Run against a remote Pih server using a pih://pair?... code',
   'element-index': '--element-index <n>   Element index from get-app-state',
   title: '--title <text>         Custom title for the terminal tab (omit to reset)',
   enter: '--enter                Append Enter after sending text',

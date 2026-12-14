@@ -68,18 +68,13 @@ export function parseCliAgent(value: string): TuiAgent {
   return value
 }
 
-export function readCliAgentLaunch(
-  flags: Flags,
-  agent: TuiAgent,
-  target: { createsWorktree: boolean }
-): CliAgentLaunch {
+export function readCliAgentLaunch(flags: Flags, agent: TuiAgent): CliAgentLaunch {
   const surface = readSurfaceFlag(flags)
   const checked = checkAgentLaunchModelPreferences({
     agent,
     surface,
     model: getOptionalStringFlag(flags, 'model'),
-    effort: getOptionalStringFlag(flags, 'effort'),
-    createsWorktree: target.createsWorktree
+    effort: getOptionalStringFlag(flags, 'effort')
   })
   if ('refusal' in checked) {
     throw new RuntimeClientError(checked.refusal.code, checked.refusal.message)

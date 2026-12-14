@@ -33,7 +33,7 @@ describe('automations --on except= RPC round-trip', () => {
               {
                 id: 'agent-1',
                 name: 'Scout',
-                agent: 'claude',
+                agent: 'pi',
                 linear: { workspaceId: 'org-1', workspaceName: 'Acme' }
               }
             ],

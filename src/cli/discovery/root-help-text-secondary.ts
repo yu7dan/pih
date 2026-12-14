@@ -110,7 +110,7 @@ export const ROOT_HELP_TEXT_SECONDARY = [
   '',
   'Output Options:',
   '  --json                    Emit machine-readable JSON instead of human text',
-  '  --pairing-code <code>      Connect to a remote Pih runtime using an pih://pair?... code',
+  '  --pairing-code <code>      Connect to a remote Pih runtime using a pih://pair?... code',
   "  --environment <selector>   Connect using a saved environment id or name; `local` is this machine's own Pih",
   '  --help                    Show this help message',
   '',
