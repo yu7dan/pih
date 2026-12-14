@@ -50,6 +50,7 @@ import {
   piBotToolsConfig
 } from '../../../bots/bot-tools-pi'
 import { writePiExtensionFile } from './pi-extension-file'
+import { PI_RPC_MINIMUM_VERSIONS } from './pi-rpc-versions'
 
 export type PiRpcResolvedLaunch = PiRpcLaunchOptions & {
   previous: AgentSessionProviderHandleLink | null
@@ -70,8 +71,6 @@ export type PiRpcLaunchPartDeps = {
   dataDirectory: string
 }
 
-// RPC turns require agent_settled (Pi 0.84+); older versions remain terminal-only.
-export const PI_RPC_MINIMUM_VERSIONS = ['0.84.0'] as const
 // Before 1.5.1 Pi shrinks prompt images but sends steered and follow-up ones as given.
 const PI_SHRINKS_EVERY_IMAGE_VERSION = '1.5.1'
 

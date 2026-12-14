@@ -9,7 +9,7 @@ import {
   type StructuredAgentCommandSettings
 } from '../native-chat/agent-launch/structured-agent-command-resolution'
 import { PI_RPC_AGENT } from './rpc-agent-definition'
-import { PI_RPC_MINIMUM_VERSIONS } from './rpc/launch/rpc-launch-resolution'
+import { PI_RPC_MINIMUM_VERSIONS } from './rpc/launch/pi-rpc-versions'
 import { createPiModelCatalogProbe } from './rpc/options/rpc-model-catalog-probe'
 import { PI_SESSION_HISTORY } from './transcripts/pi-session-history'
 import { PI_TRANSCRIPT_IMPORT } from './transcripts/pi-transcript-import'
