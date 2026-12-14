@@ -1,6 +1,10 @@
 import {
   LEGACY_ORCA_AGENT_SESSION_ID_ENV,
-  ORCA_AGENT_SESSION_ID_ENV
+  LEGACY_ORCA_AGENT_SESSION_SPAWN_TOKEN_ENV,
+  LEGACY_ORCA_AGENT_SESSION_TOOL_TOKEN_ENV,
+  ORCA_AGENT_SESSION_ID_ENV,
+  ORCA_AGENT_SESSION_SPAWN_TOKEN_ENV,
+  ORCA_AGENT_SESSION_TOOL_TOKEN_ENV
 } from '../../../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
 import { CLAUDE_HOOK_PLUGIN_DIR_ENV } from '../../../../shared/agent-hook-listener/providers/claude/claude-hook-plugin'
 import { ORCA_STRUCTURED_SESSION_ENV } from '../../../../shared/agent-launch/environment/structured-session-marker'
@@ -35,5 +39,9 @@ export const AGENT_PANE_HOOK_ENV_KEYS = [
 export const ORCA_AGENT_SESSION_CALLER_ENV_KEYS = [
   ORCA_AGENT_SESSION_ID_ENV,
   LEGACY_ORCA_AGENT_SESSION_ID_ENV,
+  ORCA_AGENT_SESSION_SPAWN_TOKEN_ENV,
+  LEGACY_ORCA_AGENT_SESSION_SPAWN_TOKEN_ENV,
+  ORCA_AGENT_SESSION_TOOL_TOKEN_ENV,
+  LEGACY_ORCA_AGENT_SESSION_TOOL_TOKEN_ENV,
   ORCA_STRUCTURED_SESSION_ENV
 ] as const
