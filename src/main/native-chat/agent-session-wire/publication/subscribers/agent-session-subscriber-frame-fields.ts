@@ -10,6 +10,7 @@ import type {
 import type { AgentSessionBackgroundTaskState } from '../../../../../shared/agent-session/background-tasks/agent-session-background-task-wire'
 import type { AgentSessionCommandDetailTuple } from '../../../../../shared/agent-session/background-tasks/agent-session-command-details'
 import type { QueuePublication } from '../../delivery/structured-agent-session-queued-publication'
+import type { NativeChatExtensionUiPublication } from '../../../../../shared/native-chat/extension-ui'
 import { boundedFrames } from '../history/agent-session-bounded-frames'
 import { rememberSubscriberHostWork } from './agent-session-subscriber-live-text'
 // Deduplicate against last sent values only; withheld fields must not suppress final replacements.
@@ -42,6 +43,8 @@ export type SubscriberFieldState = {
   creditedRoster?: AgentSessionBackgroundTaskState
   /** The fence on the frame that carried it. */
   creditedFence?: number
+  /** Fingerprint of the last extension UI publication sent to this subscriber. */
+  extensionUi?: string
 }
 
 /** What a background-task lane entry sends, sampled in one synchronous host read when it runs. */
@@ -69,6 +72,7 @@ export type SubscriberFieldHooks = {
   readBackgroundTasks?: (sessionId: string) => AgentSessionBackgroundTaskState | null
   /** The fence and roster (or, without a conversation, availability) a lane entry sends. */
   readBackgroundTaskLane?: (sessionId: string) => BackgroundTaskLaneRead | undefined
+  readExtensionUi?: (sessionId: string) => NativeChatExtensionUiPublication | null
 }
 
 type SubscriberFrame = {
@@ -80,6 +84,18 @@ type SubscriberFrame = {
   queued: QueuePublication | undefined
   backgroundTasks: string | undefined
   backgroundTaskState: AgentSessionBackgroundTaskState | null | undefined
+  extensionUi?: string
+}
+
+type ExtensionUiFrame = AgentSessionSubscribeEvent & {
+  extensionUi?: NativeChatExtensionUiPublication | null
+}
+
+function withExtensionUi(
+  frame: AgentSessionSubscribeEvent,
+  extensionUi: NativeChatExtensionUiPublication | null | undefined
+): AgentSessionSubscribeEvent {
+  return extensionUi === undefined ? frame : ({ ...frame, extensionUi } as ExtensionUiFrame)
 }
 
 export function backgroundTaskFingerprint(state: AgentSessionBackgroundTaskState | null): string {
@@ -128,37 +144,52 @@ async function buildSubscriberFrame(
   const sideQueued = attachedQueued
     ? (subscriber.projectQueuePublication?.(queued) ?? queued)
     : undefined
+  const extensionUi =
+    subscriber.boundedFrames || event.type === 'end'
+      ? undefined
+      : (hooks.readExtensionUi?.(subscriber.sessionId) ?? null)
+  const extensionUiFingerprint = extensionUi === undefined ? undefined : JSON.stringify(extensionUi)
+  const includeExtensionUi =
+    extensionUi !== undefined &&
+    (subscriber.extensionUi === undefined
+      ? extensionUi !== null
+      : extensionUiFingerprint !== subscriber.extensionUi)
+  const frames: AgentSessionSubscribeEvent[] = subscriber.boundedFrames
+    ? boundedFrames(event, { queued: sideQueued, backgroundTasks }, subscriber.cursor).map(
+        (frame, index) =>
+          index === 0 &&
+          frame.type !== 'end' &&
+          subscriber.commandsOnRequest &&
+          (event.type !== 'batch' || event.commandsChanged || commands !== subscriber.commands)
+            ? { ...frame, commandsChanged: true }
+            : frame
+      )
+    : [
+        {
+          ...event,
+          ...(includeCommands ? { commands: commands ?? null } : {}),
+          ...(sideQueued
+            ? {
+                queuedMessages: sideQueued.queuedMessages,
+                queuePause: sideQueued.queuePause,
+                nextQueuedMessageId: sideQueued.nextQueuedMessageId
+              }
+            : {}),
+          ...(backgroundTasks !== undefined ? { backgroundTasks } : {})
+        }
+      ]
   return {
-    frames: subscriber.boundedFrames
-      ? boundedFrames(event, { queued: sideQueued, backgroundTasks }, subscriber.cursor).map(
-          (frame, index) =>
-            index === 0 &&
-            frame.type !== 'end' &&
-            subscriber.commandsOnRequest &&
-            (event.type !== 'batch' || event.commandsChanged || commands !== subscriber.commands)
-              ? { ...frame, commandsChanged: true }
-              : frame
-        )
-      : [
-          {
-            ...event,
-            ...(includeCommands ? { commands: commands ?? null } : {}),
-            ...(sideQueued
-              ? {
-                  queuedMessages: sideQueued.queuedMessages,
-                  queuePause: sideQueued.queuePause,
-                  nextQueuedMessageId: sideQueued.nextQueuedMessageId
-                }
-              : {}),
-            ...(backgroundTasks !== undefined ? { backgroundTasks } : {})
-          }
-        ],
+    frames:
+      includeExtensionUi && frames.length > 0
+        ? frames.map((frame, index) => (index === 0 ? withExtensionUi(frame, extensionUi) : frame))
+        : frames,
     commands,
     attachedQueued,
     queued,
     backgroundTasks:
       backgroundTasks === undefined ? undefined : backgroundTaskFingerprint(backgroundTasks),
-    backgroundTaskState: backgroundTasks
+    backgroundTaskState: backgroundTasks,
+    ...(extensionUiFingerprint !== undefined ? { extensionUi: extensionUiFingerprint } : {})
   }
 }
 
@@ -263,6 +294,9 @@ export async function emitSubscriberFrame(
       const fence = event.type !== 'end' ? (event.fence ?? subscriber.fence) : subscriber.fence
       recordDetailCredit(subscriber, built.backgroundTaskState, fence)
     }
+  }
+  if (built.extensionUi !== undefined) {
+    subscriber.extensionUi = built.extensionUi
   }
   rememberSubscriberHostWork(subscriber, event)
 }
