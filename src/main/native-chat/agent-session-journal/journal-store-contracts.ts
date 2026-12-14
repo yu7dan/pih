@@ -21,6 +21,7 @@ import type { AgentJournalTurnScope } from '../../../shared/agent-session/journa
 import type { AgentSessionMessageSource } from '../../../shared/agent-session/journal/agent-session-message-source'
 import type { AgentSessionExecutionOptions } from '../../../shared/agent-session/options/protocol/agent-session-execution-options'
 import type { StructuredAgentSessionTargetSelection } from '../../../shared/agent-session/requests/structured-agent-session-send-mutation'
+import type { StructuredAgentSessionDeliveryIntent } from '../../../shared/agent-session/requests/structured-agent-session-send-delivery'
 import type { JournalTransactionalDatabase } from './database/journal-host-database'
 import type { JournalSqlDatabase } from './database/journal-sql-database'
 import type { JournalLifecycleMutationInput } from './writing/journal-lifecycle-mutation'
@@ -193,6 +194,7 @@ export type JournalSubmissionInput = {
   /** Persist only the sender kind. */
   source?: Pick<AgentSessionMessageSource, 'kind'>
   options?: AgentSessionExecutionOptions
+  deliveryIntent?: StructuredAgentSessionDeliveryIntent
   targetSelection?: StructuredAgentSessionTargetSelection
 }
 

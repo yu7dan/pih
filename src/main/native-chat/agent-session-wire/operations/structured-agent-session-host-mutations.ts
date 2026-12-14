@@ -10,6 +10,7 @@ import type {
   AgentSessionSendResult
 } from '../../../../shared/agent-session/agent-session-wire'
 import type { AgentJournalMessageItem } from '../../../../shared/agent-session/journal/agent-session-journal-types'
+import type { StructuredAgentSessionDeliveryIntent } from '../../../../shared/agent-session/requests/structured-agent-session-send-delivery'
 import { sendTellingAdmitted } from './structured-agent-session-message-admitted'
 import type {
   AgentSessionThreadGoalChange,
@@ -66,6 +67,7 @@ export function sendStructuredAgentSessionTurn(
     body: AgentJournalMessageItem
     retryUnknown?: true
     delivery?: 'queue-if-active'
+    deliveryIntent?: StructuredAgentSessionDeliveryIntent
     queuedImageCards?: boolean
     options?: Readonly<Record<string, string>>
     selection?: Readonly<Record<string, string>>

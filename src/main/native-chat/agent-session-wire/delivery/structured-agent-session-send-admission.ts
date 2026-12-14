@@ -7,6 +7,7 @@ import {
 } from '../../../../shared/agent-session/journal/agent-session-message-source'
 import { agentSessionSendBodyFingerprint } from '../../../../shared/agent-session/requests/structured-agent-session-send-mutation'
 import type { StructuredAgentSessionTargetSelection } from '../../../../shared/agent-session/requests/structured-agent-session-send-mutation'
+import type { StructuredAgentSessionDeliveryIntent } from '../../../../shared/agent-session/requests/structured-agent-session-send-delivery'
 import {
   structuredAgentSessionSendDelivery,
   structuredAgentSessionSendSwitchesAgent
@@ -45,6 +46,8 @@ export type StructuredSendAdmissionParams = {
   envelope: { clientOperationId: string; expectedRuntimeFence?: number | null }
   body: AgentJournalMessageItem
   delivery?: 'queue-if-active'
+  /** Explicit Pi steer/follow-up intent; persisted with the submission until handover. */
+  deliveryIntent?: StructuredAgentSessionDeliveryIntent
   queuedImageCards?: boolean
   options?: Readonly<Record<string, string>>
   selection?: Readonly<Record<string, string>>
@@ -210,6 +213,7 @@ export async function admitStructuredAgentSessionSend(
             : {}),
           ...(source ? { source } : {}),
           options: captured.options,
+          ...(params.deliveryIntent ? { deliveryIntent: params.deliveryIntent } : {}),
           ...(targetSelection ? { targetSelection } : {})
         },
         fromPerson,

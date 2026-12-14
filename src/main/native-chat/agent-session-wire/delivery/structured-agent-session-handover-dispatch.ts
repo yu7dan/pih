@@ -5,7 +5,10 @@ import { isAgentSessionOptionRejectedError } from '../options/structured-agent-s
 import type { AgentSessionHandoverContext } from '../host/structured-agent-session-host-types'
 import type { AgentSessionDispatchOutcome } from '../providers/structured-agent-session-adapter'
 import type { AgentSessionPrependedContext } from '../providers/structured-agent-session-dispatch-input'
-import type { AgentJournalMessageItem } from '../../../../shared/agent-session/journal/agent-session-journal-types'
+import type {
+  AgentJournalMessageItem,
+  AgentJournalSubmission
+} from '../../../../shared/agent-session/journal/agent-session-journal-types'
 import { messageWords } from '../../../../shared/agent-session/lifecycle/stopping/agent-session-stopped-history'
 import { StructuredAgentSessionInputNotAdmitted } from './structured-agent-session-input-admission'
 import { agentSessionFailureWords } from '../../../../shared/agent-session/failures/agent-session-failure-words'
@@ -22,6 +25,7 @@ export async function dispatchSafely(
   own: AgentJournalMessageItem,
   requestedAt: number,
   executionOptions: AgentSessionExecutionOptions | undefined,
+  deliveryIntent: AgentJournalSubmission['deliveryIntent'],
   queued: boolean,
   isCurrent: () => boolean,
   prepare: (fence: number) => Promise<AgentJournalMessageItem>,
@@ -35,6 +39,7 @@ export async function dispatchSafely(
       clientMessageId,
       body,
       ...(prependedContext ? { prependedContext } : {}),
+      ...(deliveryIntent ? { deliveryIntent } : {}),
       ...(executionOptions ? { executionOptions } : {}),
       ...(signal ? { signal } : {}),
       ...(admitFreshInput

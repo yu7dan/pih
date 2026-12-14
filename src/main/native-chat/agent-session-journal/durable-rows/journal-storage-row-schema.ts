@@ -137,6 +137,7 @@ const createCommonRows = () => {
         .optional(),
       source: z.object({ kind: value }).optional(),
       options: legacyOptions,
+      deliveryIntent: value,
       targetSelection: targetSelection.optional()
     }),
     z.object({

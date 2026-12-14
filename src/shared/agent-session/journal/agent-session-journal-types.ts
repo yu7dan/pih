@@ -18,6 +18,7 @@ import type { NativeChatToolMetadata } from '../../native-chat/tools/native-chat
 import type { NativeChatBlock, NativeChatRole } from '../../native-chat/native-chat-types'
 import type { AgentMessageSource } from './agent-session-message-source'
 import type { AgentSessionExecutionOptions } from '../options/protocol/agent-session-execution-options'
+import type { StructuredAgentSessionDeliveryIntent } from '../requests/structured-agent-session-send-delivery'
 import type { StructuredAgentSessionTargetSelection } from '../requests/structured-agent-session-send-mutation'
 import type { AgentJournalOrcaCardItem } from '../../agent-journal-orca-card-items'
 export type {
@@ -420,6 +421,8 @@ export type AgentJournalSubmission = {
    *  card, so no surface draws this send, before or after the card is sent, edited or deleted.
    *  Recorded in the rejection's own transaction (`journal-unsent-send-hold.ts`). */
   keptAsQueuedMessageId?: string
+  /** Explicit Pi steer/follow-up intent captured on acceptance; host-only, absent on older sends. */
+  deliveryIntent?: StructuredAgentSessionDeliveryIntent
   /** Immutable choices captured on acceptance and applied when the agent is handed the message;
    *  absent on older submissions. The host's alone: clients ignore it. */
   options?: AgentSessionExecutionOptions

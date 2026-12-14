@@ -217,6 +217,7 @@ export async function beginSubmissionHandover(
                       body,
                       requestedAt,
                       submission.options,
+                      submission.deliveryIntent,
                       queued,
                       ownsChild,
                       prepareFresh,
@@ -309,6 +310,4 @@ export async function beginSubmissionHandover(
   }
 }
 
-function isSignalAborted(signal: AbortSignal | undefined): boolean {
-  return signal?.aborted === true
-}
+const isSignalAborted = (signal: AbortSignal | undefined): boolean => signal?.aborted === true

@@ -61,6 +61,7 @@ export function journalSubmissionFromRow(
     // Preserve source presence: unknown/unreadable kinds must not become legacy user sends.
     ...(row.source !== undefined ? { source: { kind: storedSourceKind(row.source) } } : {}),
     ...(options ? { options } : {}),
+    ...(row.deliveryIntent ? { deliveryIntent: row.deliveryIntent } : {}),
     ...(row.targetSelection ? { targetSelection: row.targetSelection } : {})
   }
 }

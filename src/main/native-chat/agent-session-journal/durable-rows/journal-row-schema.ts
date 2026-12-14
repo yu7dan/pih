@@ -2,6 +2,7 @@ import type { JournalInputContext, JournalInputLineage } from '../input-order/jo
 import type { JournalItemEcho } from '../projection/journal-item-echo'
 import type { AgentSessionFailureFact } from '../../../../shared/agent-session/failures/agent-session-failure'
 import type { AgentSessionExecutionOptions } from '../../../../shared/agent-session/options/protocol/agent-session-execution-options'
+import type { StructuredAgentSessionDeliveryIntent } from '../../../../shared/agent-session/requests/structured-agent-session-send-delivery'
 import type { StructuredAgentSessionTargetSelection } from '../../../../shared/agent-session/requests/structured-agent-session-send-mutation'
 import type * as journalTypes from '../../../../shared/agent-session/journal/agent-session-journal-types'
 import { AGENT_SESSION_JOURNAL_SCHEMA_VERSION } from '../../../../shared/agent-session/journal/agent-session-journal-types'
@@ -134,6 +135,7 @@ export type JournalSubmissionRow = JournalRowBase & {
   source?: { kind: string }
   /** Apply accepted execution choices at handover; ignore unknown legacy option keys. */
   options?: AgentSessionExecutionOptions
+  deliveryIntent?: StructuredAgentSessionDeliveryIntent
   targetSelection?: StructuredAgentSessionTargetSelection
 }
 

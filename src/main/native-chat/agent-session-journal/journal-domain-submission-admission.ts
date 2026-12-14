@@ -146,6 +146,7 @@ export function applyJournalDomainSubmission(
       : {}),
     ...(input.source !== undefined ? { source: { kind: input.source.kind } } : {}),
     ...(options ? { options } : {}),
+    ...(input.deliveryIntent ? { deliveryIntent: input.deliveryIntent } : {}),
     ...(input.targetSelection ? { targetSelection: input.targetSelection } : {})
   }
   const itemId = agentJournalSubmissionKey(input.clientMessageId)

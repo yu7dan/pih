@@ -35,6 +35,7 @@ export const AgentJournalSubmissionSchema = lazyZodSchema(() =>
     // The kind only; an object's other keys (a sender) are stripped, never published.
     source: z.object({ kind: z.string() }).optional(),
     keptAsQueuedMessageId: z.string().min(1).optional(),
+    deliveryIntent: z.enum(['steer', 'follow-up']).optional(),
     options: AgentSessionExecutionOptionsSchema.optional()
   })
 )
