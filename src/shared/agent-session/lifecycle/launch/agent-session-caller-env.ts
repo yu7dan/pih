@@ -1,4 +1,5 @@
 /** Injected session identity resolves the orchestration caller without guessing a terminal. Valid only on the same host/user: refuse claims across SSH, pairing or WSL, and omit it from SSH passthrough. */
+import { PIH_ENV } from '../../../pih-identity'
 import { ORCA_SESSION_ADDRESS_PREFIX } from '../../identity/orca-session-address-prefix'
 import { isStructuredWorkerHandle } from '../../../orchestration/workers/structured-worker-handle'
 import { ORCA_STRUCTURED_SESSION_ENV } from '../../../agent-launch/environment/structured-session-marker'
@@ -8,14 +9,23 @@ import {
   RUNTIME_SOURCE_PROFILE_PATH_ENV
 } from '../../../remote-runtime/host-catalog/runtime-source-env'
 
-export const ORCA_AGENT_SESSION_ID_ENV = 'ORCA_AGENT_SESSION_ID'
+export const PIH_AGENT_SESSION_ID_ENV = PIH_ENV.AGENT_SESSION_ID
+export const PIH_AGENT_SESSION_SPAWN_TOKEN_ENV = PIH_ENV.AGENT_SESSION_SPAWN_TOKEN
+export const PIH_AGENT_SESSION_TOOL_TOKEN_ENV = PIH_ENV.AGENT_SESSION_TOOL_TOKEN
+
+/** Legacy names still read from children spawned by earlier builds. */
+export const LEGACY_ORCA_AGENT_SESSION_ID_ENV = 'ORCA_AGENT_SESSION_ID'
+export const LEGACY_ORCA_AGENT_SESSION_SPAWN_TOKEN_ENV = 'ORCA_AGENT_SESSION_SPAWN_TOKEN'
+export const LEGACY_ORCA_AGENT_SESSION_TOOL_TOKEN_ENV = 'ORCA_AGENT_SESSION_TOOL_TOKEN'
+
+export const ORCA_AGENT_SESSION_ID_ENV = PIH_AGENT_SESSION_ID_ENV
 
 /** The reservation token distinguishes its live child from a process that reused the PID. */
-export const ORCA_AGENT_SESSION_SPAWN_TOKEN_ENV = 'ORCA_AGENT_SESSION_SPAWN_TOKEN'
+export const ORCA_AGENT_SESSION_SPAWN_TOKEN_ENV = PIH_AGENT_SESSION_SPAWN_TOKEN_ENV
 
 /** Set per session by a tool process several chats share, which can't carry any one chat's identity:
- *  Orca's CLI trades it with this host for that session's identity once per command. */
-export const ORCA_AGENT_SESSION_TOOL_TOKEN_ENV = 'ORCA_AGENT_SESSION_TOOL_TOKEN'
+ *  Pih's CLI trades it with this host for that session's identity once per command. */
+export const ORCA_AGENT_SESSION_TOOL_TOKEN_ENV = PIH_AGENT_SESSION_TOOL_TOKEN_ENV
 
 /** Set on a shared ACP server process whose tools read their per-session token from disk. */
 export const ORCA_SHARED_TOOL_PROCESS_PROVIDER_ENV = 'ORCA_SHARED_TOOL_PROCESS_PROVIDER'
@@ -84,6 +94,7 @@ export const SHARED_TOOL_PROCESS_CLI_ENV: readonly string[] = [
 /** What names the calling chat or bot: a process other chats share must never carry one chat's. */
 export const CALLER_IDENTITY_ENV: readonly string[] = [
   ORCA_AGENT_SESSION_ID_ENV,
+  LEGACY_ORCA_AGENT_SESSION_ID_ENV,
   'ORCA_TERMINAL_HANDLE',
   BOT_TOOLS_TOKEN_ENV,
   MCP_TOKEN_ENV
@@ -99,7 +110,8 @@ export function readInjectedBotToken(
 export function readInjectedAgentSessionId(
   env: Readonly<Record<string, string | undefined>> = process.env
 ): string | undefined {
-  const value = env[ORCA_AGENT_SESSION_ID_ENV]?.trim()
+  const value =
+    env[ORCA_AGENT_SESSION_ID_ENV]?.trim() ?? env[LEGACY_ORCA_AGENT_SESSION_ID_ENV]?.trim()
   return value ? value : undefined
 }
 

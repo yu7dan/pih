@@ -25,6 +25,13 @@ import {
 import { restoreOrStripOverlayEnv } from '../../../../shared/agent-launch/startup/agent-overlay-env'
 import { AGENT_HOOK_RUNTIME_ENV_KEYS } from './spawn-env-keys'
 import { applyRemoteViewerClipboardEnv } from './remote-viewer-clipboard-env'
+import {
+  LEGACY_ORCA_PI_CODING_AGENT_DIR_ENV,
+  LEGACY_ORCA_PI_SOURCE_AGENT_DIR_ENV,
+  PIH_PI_CODING_AGENT_DIR_ENV,
+  PIH_PI_SOURCE_AGENT_DIR_ENV,
+  mirrorPiSourceAgentDir
+} from '../../../../shared/agent-launch/environment/pih-agent-env'
 
 /** Mutate host-local PTY environment only for local execution; SSH cannot use these loopback endpoints or filesystem paths. */
 export function buildPtyHostEnv(
@@ -85,8 +92,13 @@ export function buildPtyHostEnv(
   } else {
     restoreOrStripOverlayEnv(baseEnv, {
       primary: 'PI_CODING_AGENT_DIR',
-      overlay: 'ORCA_PI_CODING_AGENT_DIR',
-      source: 'ORCA_PI_SOURCE_AGENT_DIR'
+      overlay: PIH_PI_CODING_AGENT_DIR_ENV,
+      source: PIH_PI_SOURCE_AGENT_DIR_ENV
+    })
+    restoreOrStripOverlayEnv(baseEnv, {
+      primary: 'PI_CODING_AGENT_DIR',
+      overlay: LEGACY_ORCA_PI_CODING_AGENT_DIR_ENV,
+      source: LEGACY_ORCA_PI_SOURCE_AGENT_DIR_ENV
     })
   }
 
@@ -97,7 +109,7 @@ export function buildPtyHostEnv(
   if (wslHookRelay && explicitPiAgentKind === 'pi') {
     const guestPiDir = wslHookRelay.getGuestAgentPath(opts.wslDistro ?? null, 'pi')
     if (guestPiDir) {
-      baseEnv.ORCA_PI_SOURCE_AGENT_DIR = guestPiDir
+      mirrorPiSourceAgentDir(baseEnv, guestPiDir)
     }
   }
 

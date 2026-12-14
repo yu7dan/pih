@@ -14,6 +14,10 @@ import {
 import { ORCA_PI_EXTENSION_FILE, getPiTitlebarExtensionSource } from './titlebar-extension-source'
 import { safeRemoveOverlay } from '../../pty/scrollback/overlay-mirror'
 import type { PiAgentKind } from '../../../shared/agent-launch/catalog/pi-agent-kind'
+import {
+  LEGACY_ORCA_PI_SOURCE_AGENT_DIR_ENV,
+  PIH_PI_SOURCE_AGENT_DIR_ENV
+} from '../../../shared/agent-launch/environment/pih-agent-env'
 
 const PI_AGENT_SUBDIR = 'agent'
 export const ORCA_MANAGED_EXTENSION_MARKER = '@orca-managed-pi-extension'
@@ -133,7 +137,10 @@ export class PiTitlebarExtensionService {
     }
 
     const installed = this.installManagedExtensions(sourceAgentDir, kind)
-    return { ORCA_PI_SOURCE_AGENT_DIR: installed.sourceAgentDir }
+    return {
+      [PIH_PI_SOURCE_AGENT_DIR_ENV]: installed.sourceAgentDir,
+      [LEGACY_ORCA_PI_SOURCE_AGENT_DIR_ENV]: installed.sourceAgentDir
+    }
   }
 
   clearPty(ptyId: string): void {

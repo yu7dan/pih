@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { hasStructuredSessionMarker } from '../../shared/agent-launch/environment/structured-session-marker'
 import {
   CALLER_IDENTITY_ENV,
+  LEGACY_ORCA_AGENT_SESSION_TOOL_TOKEN_ENV,
   ORCA_ACP_DIRECT_MCP_AGENT_ENV,
   ORCA_AGENT_SESSION_TOOL_TOKEN_ENV,
   ORCA_SHARED_TOOL_PROCESS_PROVIDER_ENV,
@@ -112,7 +113,10 @@ async function readRequiredSharedProviderSession(
       "This command's Orca session identity file was unreadable, so it ran nothing. Start a new chat and try again."
     )
   }
-  const fileToken = readNonEmptyString(published[ORCA_AGENT_SESSION_TOOL_TOKEN_ENV])
+  const fileToken = readNonEmptyString(
+    published[ORCA_AGENT_SESSION_TOOL_TOKEN_ENV] ??
+      published[LEGACY_ORCA_AGENT_SESSION_TOOL_TOKEN_ENV]
+  )
   if (!fileToken) {
     throw new RuntimeClientError(
       'session_tool_caller_missing',
@@ -206,7 +210,9 @@ export async function adoptSessionToolCaller(
   env: NodeJS.ProcessEnv,
   trade: (token: string) => Promise<unknown>
 ): Promise<void> {
-  let token = env[ORCA_AGENT_SESSION_TOOL_TOKEN_ENV]?.trim()
+  let token = (
+    env[ORCA_AGENT_SESSION_TOOL_TOKEN_ENV] ?? env[LEGACY_ORCA_AGENT_SESSION_TOOL_TOKEN_ENV]
+  )?.trim()
   let matched: Record<string, unknown> | undefined
   const sharedProvider = env[ORCA_SHARED_TOOL_PROCESS_PROVIDER_ENV]?.trim()
   if (!token && sharedProvider) {
@@ -229,7 +235,9 @@ export async function adoptSessionToolCaller(
   if (!matched && !sharedProvider) {
     const entries = await readPluginPublishedSessions(env)
     matched = entries.find(
-      (entry) => entry.record[ORCA_AGENT_SESSION_TOOL_TOKEN_ENV] === token
+      (entry) =>
+        (entry.record[ORCA_AGENT_SESSION_TOOL_TOKEN_ENV] ??
+          entry.record[LEGACY_ORCA_AGENT_SESSION_TOOL_TOKEN_ENV]) === token
     )?.record
   }
   // Load the session's CLI routing env before trading the token so the local client connects to this session's Orca.
