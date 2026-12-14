@@ -44,7 +44,7 @@ async function providerTurn(
       ? { state }
       : { state, completedAt: HOST_TEST_NOW, ...(outcome ? { outcome } : {}) }
   await journal.appendItem(
-    { provider: 'pi', threadId: HOST_TEST_THREAD, turnId: `turn-of-${id}`, ordinal: 0 },
+    { provider: 'codex', threadId: HOST_TEST_THREAD, turnId: `turn-of-${id}`, ordinal: 0 },
     {
       kind: 'turn',
       turnId: `turn-of-${id}`,
@@ -78,7 +78,7 @@ describe('worker-mail silent-drop delivery guarantees', () => {
       taskRunId: s.activeRunId!,
       creator: { kind: 'terminal', handle: 'term_coord', paneKey: harness.coordinatorPaneKey },
       maxDepth: 5,
-      startOptions: { agent: 'pi' },
+      startOptions: { agent: 'codex' },
       runtimeEpoch: s.runtime.getRuntimeId()
     })
     if (ready) {

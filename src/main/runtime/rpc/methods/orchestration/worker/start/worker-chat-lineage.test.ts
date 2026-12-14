@@ -40,15 +40,6 @@ describe('a chat-lineage worker start', () => {
     expect(wsl).toMatchObject({ mode: 'terminal', reason: 'wsl_execution_runtime' })
     expect(wsl.detail).toContain(lead)
   })
-
-  it('keeps a removed agent id on the terminal path instead of pretending its chat runs here', () => {
-    const decided = decideWorkerStartMode({
-      params: { agent: 'codex' },
-      settings: TERMINAL_SETTINGS,
-      chatLineage: true
-    })
-    expect(decided.mode).toBe('terminal')
-  })
 })
 
 describe('the chat-lineage stamp', () => {

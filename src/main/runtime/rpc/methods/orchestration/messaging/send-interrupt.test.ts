@@ -31,7 +31,7 @@ async function providerTurn(
   const journal = rig.host.collaboratorsForTests().sessions.get(HOST_TEST_SESSION)!.journal
   const fence = rig.host.deps.store.getConversation(HOST_TEST_SESSION)?.currentFence ?? 1
   await journal.appendItem(
-    { provider: 'pi', threadId: HOST_TEST_THREAD, turnId: `turn-of-${id}`, ordinal: 0 },
+    { provider: 'codex', threadId: HOST_TEST_THREAD, turnId: `turn-of-${id}`, ordinal: 0 },
     {
       kind: 'turn',
       turnId: `turn-of-${id}`,

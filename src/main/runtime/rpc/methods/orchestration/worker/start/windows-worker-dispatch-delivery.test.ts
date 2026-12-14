@@ -370,6 +370,7 @@ describe('Windows worker dispatch brief pointer launch and delivery', () => {
       processIncarnation: 'inc_1',
       generation: 1
     })
+    // The carried launch prompt waits until aborted by brief_fetched_at.
     vi.spyOn(runtime, 'observeTerminalAgentPrompt').mockImplementation(
       (_handle, _prompt, _timeoutMs, signal) =>
         new Promise((_resolve, reject) => {
@@ -388,6 +389,7 @@ describe('Windows worker dispatch brief pointer launch and delivery', () => {
       requestId: 'req_carried'
     })
     const effects: WorkerEffect[] = []
+    db.recordDispatchBriefFetched(dispatch.id)
     const settlePromise = deliverAndSettleWorkerStartReadiness({
       runtime,
       db,
@@ -412,10 +414,6 @@ describe('Windows worker dispatch brief pointer launch and delivery', () => {
       effects,
       terminalRevealWarning: undefined,
       onStage: () => undefined
-    })
-
-    queueMicrotask(() => {
-      db.recordDispatchBriefFetched(dispatch.id)
     })
 
     const settled = await settlePromise
