@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState, type Dispatch, type SetStateAction } from 'react'
-import type { NestedRepoTelemetryRuntimeKind } from '../../../../../../shared/telemetry/nested-repo-telemetry'
+import type { NestedRepoRuntimeKind } from '../../../../../../shared/project/groups/nested-repo-runtime-kind'
 import type { NestedRepoScanResult } from '../../../../../../shared/project/groups/project-group-types'
 import type { PausedLocalPathAdd } from '../dialog/add-repo-local-path-batch'
 import {
@@ -14,7 +14,7 @@ export type ShowNestedRepoReviewArgs = {
   selectedPath: string
   connectionId: string | null
   attemptId: string
-  runtimeKind: NestedRepoTelemetryRuntimeKind
+  runtimeKind: NestedRepoRuntimeKind
   inProgress: boolean
   scanId: string | null
   runtimeEnvironmentId?: string | null
@@ -39,7 +39,7 @@ export function useAddRepoNestedReviewState({
   nestedGroupName: string
   nestedConnectionId: string | null
   nestedAttemptId: string | null
-  nestedRuntimeKind: NestedRepoTelemetryRuntimeKind | null
+  nestedRuntimeKind: NestedRepoRuntimeKind | null
   nestedScanInProgress: boolean
   nestedScanId: string | null
   nestedImportScanId: string | null
@@ -47,7 +47,7 @@ export function useAddRepoNestedReviewState({
   setNestedSelectedPaths: Dispatch<SetStateAction<Set<string>>>
   setNestedGroupName: Dispatch<SetStateAction<string>>
   setNestedScanInProgress: Dispatch<SetStateAction<boolean>>
-  getNestedRepoRuntimeKind: (connectionId: string | null) => NestedRepoTelemetryRuntimeKind
+  getNestedRepoRuntimeKind: (connectionId: string | null) => NestedRepoRuntimeKind
   showNestedRepoReview: (args: ShowNestedRepoReviewArgs) => void
   /** Hands over the pending reporter once, so a later close cannot settle it with null. */
   takeNestedProjectReporter: () => NestedProjectReporter | null
@@ -60,9 +60,7 @@ export function useAddRepoNestedReviewState({
   const [nestedGroupName, setNestedGroupName] = useState('')
   const [nestedConnectionId, setNestedConnectionId] = useState<string | null>(null)
   const [nestedAttemptId, setNestedAttemptId] = useState<string | null>(null)
-  const [nestedRuntimeKind, setNestedRuntimeKind] = useState<NestedRepoTelemetryRuntimeKind | null>(
-    null
-  )
+  const [nestedRuntimeKind, setNestedRuntimeKind] = useState<NestedRepoRuntimeKind | null>(null)
   const [nestedScanInProgress, setNestedScanInProgress] = useState(false)
   const [nestedScanId, setNestedScanId] = useState<string | null>(null)
   const [nestedImportScanId, setNestedImportScanId] = useState<string | null>(null)
@@ -77,7 +75,7 @@ export function useAddRepoNestedReviewState({
   }, [])
 
   const getNestedRepoRuntimeKind = useCallback(
-    (connectionId: string | null): NestedRepoTelemetryRuntimeKind => {
+    (connectionId: string | null): NestedRepoRuntimeKind => {
       if (connectionId) {
         return 'ssh'
       }

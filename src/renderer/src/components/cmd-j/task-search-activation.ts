@@ -20,7 +20,6 @@ import {
   type TaskSourceContext
 } from '../../../../shared/work-items/task-source-context'
 import type { CmdJTaskSearchResult } from './task-search-results'
-import { getJiraIssueWorkspaceSeed } from '../task-page/task-page-source-context'
 
 function sourceMatches(source: TaskSourceContext, target: TaskSourceContext): boolean {
   if (source.provider !== target.provider || source.hostId !== target.hostId) {
@@ -83,20 +82,17 @@ export function openCmdJTask(result: CmdJTaskSearchResult, createWorkspace = fal
       task.provider === 'linear'
         ? buildLinearWorkspaceSource(task.issue)
         : {
-            provider: task.provider,
+            provider: 'github',
             type: 'issue',
-            number: task.provider === 'jira' ? 0 : task.issue.number,
+            number: task.issue.number,
             title: task.issue.title,
-            url: task.issue.url,
-            ...(task.provider === 'jira' ? { jiraIdentifier: task.issue.key } : {})
+            url: task.issue.url
           }
     const prefilledName =
       task.provider === 'linear'
         ? getLinearIssueWorkspaceName(task.issue)
-        : task.provider === 'jira'
-          ? getJiraIssueWorkspaceSeed(task.issue)
-          : (getLinkedWorkItemWorkspaceName(linkedWorkItem)?.seedName ??
-            getLinkedWorkItemSuggestedName(linkedWorkItem))
+        : (getLinkedWorkItemWorkspaceName(linkedWorkItem)?.seedName ??
+          getLinkedWorkItemSuggestedName(linkedWorkItem))
     queueMicrotask(() =>
       useAppStore.getState().openModal('new-workspace-composer', {
         linkedWorkItem,
@@ -115,19 +111,11 @@ export function openCmdJTask(result: CmdJTaskSearchResult, createWorkspace = fal
   state.openTaskPage(
     task.provider === 'linear'
       ? { ...common, openLinearIssue: task.issue, openLinearSourceContext: result.sourceContext }
-      : task.provider === 'jira'
-        ? { ...common, openJiraIssue: task.issue, openJiraSourceContext: result.sourceContext }
-        : task.provider === 'github'
-          ? {
-              ...common,
-              openGitHubWorkItem: task.issue,
-              openGitHubSourceContext: result.sourceContext
-            }
-          : {
-              ...common,
-              openGitLabWorkItem: task.issue,
-              openGitLabSourceContext: result.sourceContext
-            },
+      : {
+          ...common,
+          openGitHubWorkItem: task.issue,
+          openGitHubSourceContext: result.sourceContext
+        },
     { recordTasksInteraction: false }
   )
 }

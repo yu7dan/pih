@@ -1,30 +1,24 @@
 import { useState } from 'react'
-import { Github, Gitlab } from 'lucide-react'
+import { Github } from 'lucide-react'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 
 import {
   type TaskProvider,
-  TASK_PROVIDERS,
   normalizeVisibleTaskProviders,
   resolveVisibleTaskProvider
 } from '../../../../../shared/work-items/task-providers'
-import { JiraIcon } from '@/components/icons/JiraIcon'
 import { LinearIcon } from '@/components/icons/LinearIcon'
 import { Button } from '@/components/ui/button'
 import { useAppStore } from '@/store/index'
 import { SearchableSetting } from '../section-layout/SearchableSetting'
 import { CodeHostSetupSteps } from './TaskSourceCodeHostSetup'
-import { JiraSetupSteps } from './TaskSourceJiraSetup'
 import { TaskSourceLinearSetup } from './TaskSourceLinearSetup'
 import { TaskSourceProviderCard } from './TaskSourceProviderCard'
 import {
   getStalledVisibleTaskProviders,
   resolveStickyAutoExpandedTaskProvider
 } from './task-source-setup-state'
-import {
-  JIRA_INTEGRATION_SECTION_ID,
-  LINEAR_INTEGRATION_SECTION_ID
-} from '../../integrations/task-trackers/task-provider-integration-section-ids'
+import { LINEAR_INTEGRATION_SECTION_ID } from '../../integrations/task-trackers/task-provider-integration-section-ids'
 import { getTasksPaneSearchKeywords } from './tasks-search'
 import { useIntegrationProviderStatusRefresh } from '../../../runtime/hosts/observations/use-integration-provider-status-refresh'
 import { useTaskSourceProviderReadiness } from './use-task-source-provider-readiness'
@@ -37,8 +31,10 @@ type TasksPaneProps = {
   updateSettings: (updates: Partial<GlobalSettings>) => void
 }
 
+const DISPLAYED_TASK_PROVIDERS = ['github', 'linear'] as const satisfies readonly TaskProvider[]
+
 const PROVIDER_META: Record<
-  TaskProvider,
+  (typeof DISPLAYED_TASK_PROVIDERS)[number],
   {
     label: string
     description: string
@@ -57,18 +53,6 @@ const PROVIDER_META: Record<
     },
     Icon: ({ className }) => <Github className={className} />
   },
-  gitlab: {
-    get label() {
-      return translate('auto.components.settings.TasksPane.7c5d7fdc20', 'GitLab')
-    },
-    get description() {
-      return translate(
-        'auto.components.settings.TasksPane.gitlabDescription',
-        'Browse GitLab issues and start workspaces from them.'
-      )
-    },
-    Icon: ({ className }) => <Gitlab className={className} />
-  },
   linear: {
     get label() {
       return translate('auto.components.settings.TasksPane.09ae2d7c51', 'Linear')
@@ -81,18 +65,7 @@ const PROVIDER_META: Record<
     },
     Icon: ({ className }) => <LinearIcon className={className} />
   },
-  jira: {
-    get label() {
-      return translate('auto.components.settings.TasksPane.6b23a34f6d', 'Jira')
-    },
-    get description() {
-      return translate(
-        'auto.components.settings.TasksPane.jiraDescription',
-        'Connect Jira Cloud or self-hosted Jira and show it in Tasks.'
-      )
-    },
-    Icon: ({ className }) => <JiraIcon className={className} />
-  }
+
 }
 
 export function TasksPane({ settings, updateSettings }: TasksPaneProps): React.JSX.Element {
@@ -100,17 +73,16 @@ export function TasksPane({ settings, updateSettings }: TasksPaneProps): React.J
   const visibleProviders = normalizeVisibleTaskProviders(settings.visibleTaskProviders)
   const openSettingsPage = useAppStore((s) => s.openSettingsPage)
   const openSettingsTarget = useAppStore((s) => s.openSettingsTarget)
-  const checkJiraConnection = useAppStore((s) => s.checkJiraConnection)
   const refreshPreflightStatus = useAppStore((s) => s.refreshPreflightStatus)
   const readinessByProvider = useTaskSourceProviderReadiness(visibleProviders)
   useIntegrationProviderStatusRefresh()
 
   // Warn only about started-then-stalled setup; untouched providers are the default.
-  const stalledVisible = getStalledVisibleTaskProviders(TASK_PROVIDERS, readinessByProvider)
+  const stalledVisible = getStalledVisibleTaskProviders(DISPLAYED_TASK_PROVIDERS, readinessByProvider)
   // Claim sticky expansion through render state before passive effects; rechecks must preserve open install terminals without impure ref writes.
   const [previousAutoExpanded, setPreviousAutoExpanded] = useState<TaskProvider | null>(null)
   const autoExpandedProvider = resolveStickyAutoExpandedTaskProvider({
-    providers: TASK_PROVIDERS,
+    providers: DISPLAYED_TASK_PROVIDERS,
     readinessByProvider,
     previousAutoExpanded
   })
@@ -126,7 +98,7 @@ export function TasksPane({ settings, updateSettings }: TasksPaneProps): React.J
 
     const nextProviders = isVisible
       ? visibleProviders.filter((entry) => entry !== provider)
-      : TASK_PROVIDERS.filter((entry) => entry === provider || visibleProviders.includes(entry))
+      : DISPLAYED_TASK_PROVIDERS.filter((entry) => entry === provider || visibleProviders.includes(entry))
 
     updateSettings({
       visibleTaskProviders: nextProviders,
@@ -182,7 +154,7 @@ export function TasksPane({ settings, updateSettings }: TasksPaneProps): React.J
         keywords={getTasksPaneSearchKeywords()}
         className="divide-y divide-border"
       >
-        {TASK_PROVIDERS.map((provider) => {
+        {DISPLAYED_TASK_PROVIDERS.map((provider) => {
           const meta = PROVIDER_META[provider]
           const readiness = readinessByProvider[provider]
           const Icon = meta.Icon
@@ -209,16 +181,6 @@ export function TasksPane({ settings, updateSettings }: TasksPaneProps): React.J
                   canHide={canHide}
                   onToggleVisible={() => toggleProvider('linear')}
                   onOpenIntegrations={() => openIntegrations(LINEAR_INTEGRATION_SECTION_ID)}
-                />
-              ) : provider === 'jira' ? (
-                <JiraSetupSteps
-                  connected={readiness.connected}
-                  checking={readiness.checking}
-                  visible={visible}
-                  canHide={canHide}
-                  onToggleVisible={() => toggleProvider('jira')}
-                  onConnected={() => void checkJiraConnection()}
-                  onOpenIntegrations={() => openIntegrations(JIRA_INTEGRATION_SECTION_ID)}
                 />
               ) : (
                 <CodeHostSetupSteps

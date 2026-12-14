@@ -34,25 +34,6 @@ function getRepositorySearchParts(
     options.isLocalWindowsProject ??
     showsProjectRuntimeSetting(repo, Boolean(options.windowsRuntimeSupported))
 
-  const jira = {
-    title: t('components.RepositoryJiraProjectSection.title', 'Default Jira project'),
-    description: t(
-      'components.RepositoryJiraProjectSection.description',
-      'Default the Jira issue picker and Tasks list to this project. You can change it for each worktree.'
-    ),
-    keywords: [
-      repo.displayName,
-      ...translateSearchKeyword('components.RepositoryJiraProjectSection.keywordJira', 'jira'),
-      ...translateSearchKeyword(
-        'components.RepositoryJiraProjectSection.keywordDefaultProject',
-        'default project'
-      ),
-      ...translateSearchKeyword(
-        'components.RepositoryJiraProjectSection.keywordIssuePicker',
-        'issue picker'
-      )
-    ]
-  }
   const displayName = {
     title: t('auto.components.settings.repository.search.7f380f89ea', 'Display name'),
     description: t(
@@ -201,7 +182,6 @@ function getRepositorySearchParts(
   return {
     agentTrust: getRepositoryAgentTrustSearchEntry(),
     browserProfile: getRepositoryBrowserProfileSearchEntry(t),
-    jira,
     displayName,
     icon,
     github,
@@ -225,7 +205,6 @@ export function getRepositoryPaneSearchEntries(
     getRepositoryFormatterSearchEntry(t),
     parts.agentTrust,
     parts.browserProfile,
-    parts.jira,
     parts.displayName,
     parts.icon
   ]
@@ -265,7 +244,6 @@ export function getRepositoryPaneSearchMetadata(
   const identity = [
     parts.agentTrust,
     parts.browserProfile,
-    parts.jira,
     parts.displayName,
     parts.icon
   ]

@@ -1,5 +1,3 @@
-import { gitLabApiFor } from '@/runtime/repository-gitlab/gitlab-owner-api'
-import { getRepoExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
 import { useCallback, useState } from 'react'
 import { toast } from 'sonner'
 import { useConfirmationDialog } from '@/components/dismiss/confirmation/confirmation-dialog-context'
@@ -34,7 +32,6 @@ export type HostedReviewActionInfo = Pick<
       | 'autoMergeAllowed'
       | 'mergeQueueRequired'
       | 'mergeStateStatus'
-      | 'gitlabProject'
     >
   >
 
@@ -75,7 +72,6 @@ export function useHostedReviewActions({
   const [actionError, setActionError] = useState<string | null>(null)
   const { readying, handleMarkReadyForReview } = useReadyHostedReviewAction({
     reviewNumber: review.number,
-    gitlabProject: review.gitlabProject,
     githubPR,
     repo,
     isGitLab,
@@ -105,24 +101,14 @@ export function useHostedReviewActions({
       setMerging(true)
       setActionError(null)
       try {
-        const result = isGitLab
-          ? await gitLabApiFor({
-              repoPath: repo.path,
-              repoOwnerExecutionHostId: getRepoExecutionHostId(repo)
-            }).mergeMR({
-              repoPath: repo.path,
-              repoId: repo.id,
-              iid: review.number,
-              projectRef: review.gitlabProject,
-              method
-            })
-          : await mergeGitHubHostedReview({
-              repo,
-              prNumber: review.number,
-              method,
-              prRepo: githubPR?.prRepo ?? null,
-              expectedHeadSha: githubPR?.headSha ?? null
-            })
+        void isGitLab
+        const result = await mergeGitHubHostedReview({
+          repo,
+          prNumber: review.number,
+          method,
+          prRepo: githubPR?.prRepo ?? null,
+          expectedHeadSha: githubPR?.headSha ?? null
+        })
         if (!result.ok) {
           setActionError(codeHostErrorText(result))
         }
@@ -143,14 +129,13 @@ export function useHostedReviewActions({
       defaultMergeMethod,
       onRefreshReview,
       repo,
-      review.gitlabProject,
       review.mergeQueueRequired,
       review.number
     ]
   )
 
   const handleAutoMerge = useCallback(async () => {
-    if (isGitLab || !autoMergeAction) {
+    if (!autoMergeAction) {
       return
     }
     const enabled = autoMergeAction.kind === 'enable'
@@ -203,32 +188,13 @@ export function useHostedReviewActions({
       setStateUpdating(nextState)
       setActionError(null)
       try {
-        const result = isGitLab
-          ? isClosing
-            ? await gitLabApiFor({
-                repoPath: repo.path,
-                repoOwnerExecutionHostId: getRepoExecutionHostId(repo)
-              }).closeMR({
-                repoPath: repo.path,
-                repoId: repo.id,
-                iid: review.number,
-                projectRef: review.gitlabProject
-              })
-            : await gitLabApiFor({
-                repoPath: repo.path,
-                repoOwnerExecutionHostId: getRepoExecutionHostId(repo)
-              }).reopenMR({
-                repoPath: repo.path,
-                repoId: repo.id,
-                iid: review.number,
-                projectRef: review.gitlabProject
-              })
-          : await updateGitHubHostedReviewState({
-              repo,
-              prNumber: review.number,
-              prRepo: githubPR?.prRepo ?? null,
-              nextState
-            })
+        void isGitLab
+        const result = await updateGitHubHostedReviewState({
+          repo,
+          prNumber: review.number,
+          prRepo: githubPR?.prRepo ?? null,
+          nextState
+        })
         if (!result.ok) {
           const message = codeHostErrorText(result)
           setActionError(message)
@@ -263,7 +229,6 @@ export function useHostedReviewActions({
       isGitLab,
       onRefreshReview,
       repo,
-      review.gitlabProject,
       review.number,
       reviewLabel,
       shortLabel,

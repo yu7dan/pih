@@ -37,9 +37,6 @@ export function ContextualTourOverlay(): JSX.Element | null {
   const activeTourId = useAppStore((s) => s.activeContextualTourId)
   const activeStepIndex = useAppStore((s) => s.activeContextualTourStepIndex)
   const activeTourSource = useAppStore((s) => s.activeContextualTourSource)
-  const wasFeaturePreviouslyInteracted = useAppStore(
-    (s) => s.activeContextualTourWasFeaturePreviouslyInteracted
-  )
   const activeModal = useAppStore((s) => s.activeModal)
   const onboardingVisible = useAppStore((s) => s.contextualToursOnboardingVisible)
   const blockingSurfaceVisible = useAppStore((s) => s.contextualToursBlockingSurfaceVisible)

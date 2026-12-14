@@ -5,27 +5,14 @@ import {
   nextChecksPollBackoffMs
 } from '../../../../../../shared/github/checks/checks-detail-polling-policy'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import {
-  gitLabPipelineJobsToPRChecks,
-  gitLabPipelineToPRCheck
-} from '../../../../../../shared/source-control/checks/gitlab/gitlab-pipeline-checks'
-import {
-  checksPanelAsyncResultKey,
-  checksPanelHostedReviewAsyncResultKey
-} from './checks-panel-async-result-key'
+import { checksPanelAsyncResultKey } from './checks-panel-async-result-key'
 import type { ChecksPanelContextState } from '../review-state/use-checks-panel-context-state'
 import type { ChecksPanelControllerState } from '../panel/use-checks-panel-controller-state'
 import type { ChecksPanelComposerState } from '../review-actions/use-checks-panel-composer-state'
-import {
-  fetchGitLabMRDetailsForChecks,
-  gitLabMRCommentsToPRComments
-} from '../review-data/gitlab-review-client'
 import { checksPanelLoadErrorMessage } from '../review-data/checks-panel-forge-owner'
-import { forgeOwnerHostIdForWorkspace } from '@/runtime/source-control/forge/forge-credential-target'
 import { isWslDistroNotRunningRefusal } from '../../../../../../shared/remote-runtime/wsl-hosts/wsl-distro-not-running-refusal'
-import { translate } from '@/i18n/i18n'
 import { runWithFinally } from '@/lib/run-with-finally'
-import type { GitLabProjectRef } from '../../../../../../shared/gitlab/gitlab-types'
+import type { HostedReviewProjectRef } from './checks-panel-async-result-key'
 
 export type ChecksPanelPollingInput = Pick<
   ChecksPanelContextState,
@@ -69,14 +56,11 @@ export function useChecksPanelPolling(model: ChecksPanelPollingInput) {
     activeGitLabReview ? 'gitlab' : 'github',
     activeGitLabReview?.number ?? prNumber,
     activeGitLabReview?.headSha ?? pr?.headSha,
-    activeGitLabReview?.gitlabProject?.host,
-    activeGitLabReview?.gitlabProject?.path,
     pr?.prRepo?.owner,
     pr?.prRepo?.repo,
     pr?.prRepo?.host,
     activeGitLabReview ? hostedReviewCacheKey : prCacheKey
   ])
-  const gitLabDetailsLoadingGenerationRef = useRef(0)
   const fetchChecks = useCallback(
     async ({
       force = false,
@@ -185,135 +169,14 @@ export function useChecksPanelPolling(model: ChecksPanelPollingInput) {
   )
 
   const fetchGitLabDetails = useCallback(
-    async ({
-      mrNumberOverride,
-      headShaOverride,
-      projectRefOverride,
-      commitAsCurrent = false,
-      isRequestCurrent,
-      background = false
-    }: {
+    async (_args: {
       mrNumberOverride?: number | null
       headShaOverride?: string | null
-      projectRefOverride?: GitLabProjectRef
+      projectRefOverride?: HostedReviewProjectRef
       commitAsCurrent?: boolean
       isRequestCurrent?: () => boolean
-      /** A poll or tab entry: refused rather than booting a stopped WSL distro. */
       background?: boolean
-    } = {}) => {
-      const {
-        activeGitLabReview,
-        repo,
-        branch,
-        hostedReviewCacheKey,
-        asyncResultKeyRef,
-        activeWorktree,
-        isCurrentAsyncResult,
-        gitLabProjectRefRef,
-        setChecks,
-        setChecksError,
-        setChecksLoading,
-        setComments,
-        setCommentsError,
-        setCommentsLoading,
-        pollIntervalRef,
-        prevChecksRef
-      } = modelRef.current
-      const targetMRNumber = mrNumberOverride ?? activeGitLabReview?.number ?? null
-      // Why: the project must belong to the same review as the iid; a missing one stays out of the payload.
-      const targetProjectRef =
-        mrNumberOverride == null ? activeGitLabReview?.gitlabProject : projectRefOverride
-      const targetHeadSha =
-        headShaOverride === undefined ? (activeGitLabReview?.headSha ?? null) : headShaOverride
-      if (!repo || !targetMRNumber) {
-        return
-      }
-      const requestKey = checksPanelHostedReviewAsyncResultKey(
-        hostedReviewCacheKey,
-        branch,
-        'gitlab',
-        targetMRNumber,
-        targetProjectRef,
-        targetHeadSha
-      )
-      // Without commitAsCurrent the caller only reads for the selected review; skip a target the panel doesn't own.
-      if (
-        isRequestCurrent?.() === false ||
-        (!commitAsCurrent && !isCurrentAsyncResult(requestKey))
-      ) {
-        return
-      }
-      if (commitAsCurrent) {
-        asyncResultKeyRef.current = requestKey
-      }
-      const loadingGeneration = gitLabDetailsLoadingGenerationRef.current + 1
-      gitLabDetailsLoadingGenerationRef.current = loadingGeneration
-      setChecksLoading(true)
-      setCommentsLoading(true)
-      const reportGitLabError = (err: unknown): void => {
-        if (isRequestCurrent?.() === false || !isCurrentAsyncResult(requestKey)) {
-          return
-        }
-        if (!isWslDistroNotRunningRefusal(err)) {
-          console.warn('Failed to fetch GitLab MR checks:', err)
-        }
-        // One MR details request contains both pipeline and discussion; report failure for both.
-        const message = checksPanelLoadErrorMessage(err, getRepoExecutionHostId(repo))
-        setChecksError(message)
-        setCommentsError(message)
-        policyRef.current.fail()
-        pollIntervalRef.current = nextChecksPollBackoffMs(pollIntervalRef.current, 'failed')
-      }
-      await runWithFinally(
-        async () => {
-          try {
-            const details = await fetchGitLabMRDetailsForChecks({
-              repoPath: repo.path,
-              repoId: repo.id,
-              iid: targetMRNumber,
-              repoOwnerExecutionHostId: forgeOwnerHostIdForWorkspace(repo, activeWorktree),
-              projectRef: targetProjectRef,
-              background
-            })
-            if (isRequestCurrent?.() === false || !isCurrentAsyncResult(requestKey)) {
-              return
-            }
-            if (details === null) {
-              reportGitLabError(new Error('GitLab MR details are unavailable'))
-              return
-            }
-            gitLabProjectRefRef.current = details.item.projectRef ?? null
-            const result = gitLabPipelineJobsToPRChecks(details.pipelineJobs ?? [])
-            const pipelineCheck = details.pipeline
-              ? gitLabPipelineToPRCheck(
-                  details.pipeline,
-                  translate('auto.components.GitLabItemDialog.02cbe2de44', 'Pipeline'),
-                  details.headSha
-                )
-              : null
-            setChecks(result, pipelineCheck)
-            setComments(gitLabMRCommentsToPRComments(details?.comments))
-            const signature = policyRef.current.accept(result, pipelineCheck)
-            pollIntervalRef.current = nextChecksPollBackoffMs(
-              pollIntervalRef.current,
-              signature === prevChecksRef.current ? 'unchanged' : 'changed'
-            )
-            prevChecksRef.current = signature
-          } catch (err) {
-            reportGitLabError(err)
-          }
-        },
-        () => {
-          if (
-            gitLabDetailsLoadingGenerationRef.current === loadingGeneration &&
-            isCurrentAsyncResult(requestKey)
-          ) {
-            setChecksLoading(false)
-            setCommentsLoading(false)
-          }
-        }
-      )
-    },
+    } = {}) => {},
     []
   )
 

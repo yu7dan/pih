@@ -25,7 +25,6 @@ import {
 } from '../../../../../shared/new-workspace/workspace-source'
 import {
   type SmartNameMode,
-  isBlockingJiraUrlIntent
 } from '../../../../../shared/new-workspace/smart-workspace-source-results'
 import type { GitPushTarget } from '../../../../../shared/worktree/types'
 import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
@@ -53,9 +52,7 @@ export function useWorkspaceIdentityState(input: WorkspaceIdentityStateInput) {
     initialParentWorktreeId,
     initialLinearBranchName,
     initialLinkedWorkItem,
-    linkedWorkItem,
     linkedWorkItemSeedIdentity,
-    name,
     newWorkspaceDraft,
     persistDraft,
     selectedRepoConnectionId,
@@ -142,8 +139,7 @@ export function useWorkspaceIdentityState(input: WorkspaceIdentityStateInput) {
 
   const [smartNameMode, setSmartNameMode] = useState<SmartNameMode>('smart')
 
-  // Why: a pasted Jira URL is not a workspace name yet — block create until it resolves to an issue.
-  const sourceIntentBlocksCreate = !linkedWorkItem && isBlockingJiraUrlIntent(smartNameMode, name)
+  const sourceIntentBlocksCreate = false
 
   const [reuseEligibleBranch, setReuseEligibleBranch] = useState<string | null>(null)
 

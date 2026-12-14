@@ -1,12 +1,10 @@
 import { useCallback, useRef, useState, type Dispatch, type SetStateAction } from 'react'
-import { track } from '@/diagnostics/telemetry/telemetry'
 import { isGitRepoKind } from '../../../../../../shared/repository/repo-kind'
 import {
-  buildNestedRepoScanTelemetry,
-  createNestedRepoTelemetryAttemptId,
-  type NestedRepoTelemetryRuntimeKind
-} from '../../../../../../shared/telemetry/nested-repo-telemetry'
-import type { AddRepoExistingWorkspaceSource } from '../../../../../../shared/telemetry/schemas/telemetry-property-schemas'
+  createNestedRepoScanAttemptId,
+  type NestedRepoRuntimeKind
+} from '../../../../../../shared/project/groups/nested-repo-runtime-kind'
+import type { AddRepoExistingWorkspaceSource } from '../../../../../../shared/agent-status/identity/agent-launch-source-types'
 import type { NestedRepoScanResult } from '../../../../../../shared/project/groups/project-group-types'
 import type { Repo } from '../../../../../../shared/repository/repo-types'
 import type { WorktreeFetchOptions } from '@/store/slices/worktrees/listing/worktree-fetch-options'
@@ -30,7 +28,7 @@ type ShowNestedRepoReview = (args: {
   selectedPath: string
   connectionId: string | null
   attemptId: string
-  runtimeKind: NestedRepoTelemetryRuntimeKind
+  runtimeKind: NestedRepoRuntimeKind
   inProgress: boolean
   scanId: string | null
   runtimeEnvironmentId?: string | null
@@ -60,7 +58,7 @@ export function useAddRepoServerPathFlow({
   activeRuntimeEnvironmentId: string | null
   closeModal: () => void
   fetchWorktrees: (repoId: string, options?: WorktreeFetchOptions) => Promise<unknown>
-  getNestedRepoRuntimeKind: (connectionId: string | null) => NestedRepoTelemetryRuntimeKind
+  getNestedRepoRuntimeKind: (connectionId: string | null) => NestedRepoRuntimeKind
   scanNestedRepos: (
     path: string,
     connectionId: string | undefined,
@@ -124,7 +122,7 @@ export function useAddRepoServerPathFlow({
       await runWithFinally(
         async () => {
           if (kind === 'git') {
-            const attemptId = createNestedRepoTelemetryAttemptId()
+            const attemptId = createNestedRepoScanAttemptId()
             const runtimeKind = getNestedRepoRuntimeKind(null)
             const supportsStreamingScan = runtimeKind !== 'runtime'
             const scanId = supportsStreamingScan ? createNestedRepoScanId() : null
@@ -164,15 +162,6 @@ export function useAddRepoServerPathFlow({
             }
             setNestedScanInProgress(false)
             setActiveNestedScanId(null)
-            track(
-              'add_repo_nested_scan_result',
-              buildNestedRepoScanTelemetry({
-                attemptId,
-                surface: 'sidebar',
-                runtimeKind,
-                scan
-              })
-            )
             if (scan?.selectedPathKind === 'non_git_folder' && scan.repos.length > 0) {
               showNestedRepoReview({
                 scan,

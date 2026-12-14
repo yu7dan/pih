@@ -50,7 +50,6 @@ export function useWorktreeJumpPaletteTaskSearch({
   const t = useTranslate()
   const connectionScope = useAppStore(
     useShallow((state) => ({
-      jira: state.jiraConnectionRevisions,
       linear: state.linearStatus,
       linearContext: state.linearStatusContextKey
     }))

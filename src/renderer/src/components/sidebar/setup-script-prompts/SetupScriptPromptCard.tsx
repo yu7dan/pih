@@ -159,7 +159,7 @@ function SetupScriptPromptCard(): React.JSX.Element | null {
       actionPrefix: 'save_detected_setup' | 'import'
       editedBeforeSave?: boolean
     }) => {
-      const { candidate, hasSharedHooks, actionPrefix, editedBeforeSave } = input
+      const { candidate, hasSharedHooks, actionPrefix } = input
       if (!activeRepo) {
         return
       }

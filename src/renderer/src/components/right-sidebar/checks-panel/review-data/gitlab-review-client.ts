@@ -1,11 +1,6 @@
 import type { PRComment } from '../../../../../../shared/github/comments/comment-types'
-import type {
-  GitLabDiscussionResolveResult,
-  GitLabProjectRef,
-  GitLabWorkItemDetails
-} from '../../../../../../shared/gitlab/gitlab-types'
-import { gitLabApiFor } from '@/runtime/repository-gitlab/gitlab-owner-api'
 import type { HostedReviewInfo as ChecksPanelReview } from '../../../../../../shared/source-control/hosted-review/hosted-review-contracts'
+import type { HostedReviewProjectRef } from '../refresh/checks-panel-async-result-key'
 
 export function isGitLabChecksPanelReview(
   review: ChecksPanelReview | null
@@ -13,51 +8,29 @@ export function isGitLabChecksPanelReview(
   return review?.provider === 'gitlab'
 }
 
-export function gitLabMRCommentsToPRComments(
-  comments: GitLabWorkItemDetails['comments'] | undefined
-): PRComment[] {
-  return (comments ?? []).map((comment) => {
-    const { reactions: _reactions, ...compatibleComment } = comment
-    // Omit open-ended GitLab award names; the shared renderer expects GitHub reaction enums.
-    return compatibleComment
-  })
+export function gitLabMRCommentsToPRComments(_comments?: unknown): PRComment[] {
+  return []
 }
 
-export async function fetchGitLabMRDetailsForChecks(args: {
+export async function fetchGitLabMRDetailsForChecks(_args: {
   repoPath: string
   repoId?: string
   iid: number
   repoOwnerExecutionHostId?: string
   background?: boolean
-  projectRef?: GitLabProjectRef
-}): Promise<GitLabWorkItemDetails | null> {
-  return gitLabApiFor(args).workItemDetails({
-    repoPath: args.repoPath,
-    repoId: args.repoId,
-    repoOwnerExecutionHostId: args.repoOwnerExecutionHostId,
-    iid: args.iid,
-    type: 'mr',
-    includeReviewDetails: false,
-    projectRef: args.projectRef,
-    ...(args.background ? { background: true } : {})
-  })
+  projectRef?: HostedReviewProjectRef
+}): Promise<null> {
+  return null
 }
 
-export async function resolveGitLabMRDiscussionForChecks(args: {
+export async function resolveGitLabMRDiscussionForChecks(_args: {
   repoPath: string
   repoId?: string
   iid: number
   discussionId: string
   resolved: boolean
   repoOwnerExecutionHostId?: string
-  projectRef?: GitLabProjectRef
-}): Promise<GitLabDiscussionResolveResult> {
-  return gitLabApiFor(args).resolveMRDiscussion({
-    repoPath: args.repoPath,
-    repoId: args.repoId,
-    iid: args.iid,
-    discussionId: args.discussionId,
-    resolved: args.resolved,
-    projectRef: args.projectRef
-  })
+  projectRef?: HostedReviewProjectRef
+}): Promise<{ ok: boolean; error?: string }> {
+  return { ok: false }
 }

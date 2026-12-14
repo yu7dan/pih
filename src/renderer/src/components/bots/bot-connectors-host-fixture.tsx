@@ -6,7 +6,6 @@ import { publishBots } from '@/lib/bot-catalog-snapshot'
 import { refreshBotGitHub } from '@/lib/bot-github-state'
 import { refreshBotLinear } from '@/lib/bot-linear-state'
 import { emitBotsChangedWindowEvent } from '@/lib/bots-changed-window-event'
-import { resetComposioClientForTest } from './composio/composio-client'
 import { resetBotToolSignInsForTest } from './bot-tools-client'
 import { retryBotToolCheck } from './bot-tools-revision'
 import type { Bot } from '../../../../shared/bot-types'
@@ -118,8 +117,6 @@ export function stub(options: StubOptions): void {
   const bots = options.bots ?? [base, empty, slackOnly, switchedToCodex, twoOfEach]
   publishBots(bots)
   retryBotToolCheck()
-  // The page stays warm between fixtures; each starts from no Composio read.
-  resetComposioClientForTest()
   resetBotToolSignInsForTest()
   if (options.host) {
     Reflect.set(window, '__ORCA_WEB_CLIENT__', true)

@@ -33,14 +33,10 @@ import {
   type BotReachLine,
   type BotStartingPermission,
   CONNECTOR_REACH_COPY,
-  GOOGLE_REACH_COPY,
-  type GoogleReachArea
+  GOOGLE_REACH_COPY
 } from '../../../../shared/bots/bot-access-reach'
 import { finalSentenceStop, joinSentences } from '../../../../shared/text/sentence-joining'
 import { botAgentLabel, botErrorMessage } from './bot-presentation'
-import { useBotGoogleReach } from './google/google-connect-client'
-import { setBotGoogle } from './google/set-bot-google'
-import { useTurnOnBotGoogle } from './google/use-turn-on-bot-google'
 import { useBotAccessPlace } from './use-bot-access-place'
 import { useBotNewChatPermission } from './use-bot-new-chat-permission'
 
@@ -53,16 +49,14 @@ const copy = (t: Translate, id: BotAccessCopyId, values: Record<string, unknown>
 /** What the desktop reads to word a bot's access: its starting permission and whether Google reaches. */
 export function useBotAccessSignals(bot: Bot): {
   permission: BotStartingPermission
-  google: GoogleReachArea[]
-  /** Google is on but its status isn't known yet, so it may reach anything. */
+  google: []
   googleUnknown: boolean
 } {
   const appDefault = useBotNewChatPermission(bot)
-  const { areas, unknown } = useBotGoogleReach(bot)
   return {
     permission: botStartingPermission(bot, appDefault ?? null),
-    google: areas,
-    googleUnknown: unknown
+    google: [],
+    googleUnknown: false
   }
 }
 
@@ -246,7 +240,6 @@ function BotAccessAdvice({
   const place = useBotAccessPlace(bot.hostId)
   const [applied, setApplied] = useState<Applied[]>([])
   const [newBotOpen, setNewBotOpen] = useState(false)
-  const turnOnGoogle = useTurnOnBotGoogle()
   const [busy, setBusy] = useState(false)
   // One fix at a time, so a double click can't apply it twice.
   const run = <T,>(work: () => Promise<T>, then?: (result: T) => void): void => {
@@ -262,12 +255,6 @@ function BotAccessAdvice({
       return
     }
     if (fix === 'google-off') {
-      // Undo gives back the same accounts it had, from off: a change made since is refused.
-      const undo = (): Promise<boolean> => turnOnGoogle(bot, bot.googleAccounts, { on: false })
-      run(
-        () => setBotGoogle(bot, false),
-        () => setApplied((all) => [...all, { fix, undo }])
-      )
       return
     }
     const before = bot.permissionMode ?? null

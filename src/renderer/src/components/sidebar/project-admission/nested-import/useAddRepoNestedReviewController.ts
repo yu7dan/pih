@@ -1,5 +1,5 @@
 import type { Dispatch, SetStateAction } from 'react'
-import type { AddRepoExistingWorkspaceSource } from '../../../../../../shared/telemetry/schemas/telemetry-property-schemas'
+import type { AddRepoExistingWorkspaceSource } from '../../../../../../shared/agent-status/identity/agent-launch-source-types'
 import type { ProjectGroupImportResult } from '../../../../../../shared/project/groups/project-group-types'
 import type { WorktreeFetchOptions } from '@/store/slices/worktrees/listing/worktree-fetch-options'
 import { useAddRepoNestedImportFlow } from './useAddRepoNestedImportFlow'
@@ -48,7 +48,6 @@ export function useAddRepoNestedReviewController({
     | 'handleImportNestedRepos'
     | 'handleOpenNestedRootFolder'
     | 'resetNestedImportFlow'
-    | 'trackNestedBackAction'
   > {
   const review = useAddRepoNestedReviewState({
     activeRuntimeEnvironmentId: reviewRuntimeEnvironmentId,

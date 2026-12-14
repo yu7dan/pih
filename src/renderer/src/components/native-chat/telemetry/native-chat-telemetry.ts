@@ -1,7 +1,7 @@
 import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
 
 export type NativeChatTelemetryAgent = TuiAgent | (string & {}) | null | undefined
-export type NativeChatRuntime = 'local' | 'ssh' | 'wsl' | 'container' | 'unknown'
+export type NativeChatRuntime = 'local' | 'remote' | 'unknown'
 
 export function emitNativeChatToggled(_args: {
   from: 'terminal' | 'chat'

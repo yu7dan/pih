@@ -4,7 +4,7 @@ import {
   LOCAL_EXECUTION_HOST_ID,
   type ExecutionHostId
 } from '../../../../../../shared/execution-host/execution-host'
-import type { AddRepoExistingWorkspaceSource } from '../../../../../../shared/telemetry/schemas/telemetry-property-schemas'
+import type { AddRepoExistingWorkspaceSource } from '../../../../../../shared/agent-status/identity/agent-launch-source-types'
 import { AddRepoWslHostOffer } from './AddRepoWslHostOffer'
 import { AddRepoExistingWslHostOffer } from './AddRepoExistingWslHostOffer'
 import type { DroppedHostPath } from './add-repo-wsl-host-folder-picker'

@@ -1,4 +1,4 @@
-export type AppRailAutoHideSource = 'handle' | 'menu' | 'shortcut' | 'settings'
+export type AppRailAutoHideSource = 'hide_handle' | 'customize_menu'
 
 export function trackAppRailAutoHideToggled(
   _autoHide: boolean,

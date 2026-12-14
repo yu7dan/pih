@@ -3,13 +3,20 @@ import type { ChatUiLaunchTipVariant } from '../../../../shared/feature-educatio
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 
 export type OrcaCliFeatureTipSource = 'app_open' | 'manual'
-export type OrcaCliFeatureTipSetupResult = 'installed' | 'already_installed' | 'cancelled' | 'error'
+export type OrcaCliFeatureTipSetupResult =
+  | 'installed'
+  | 'needs_attention'
+  | 'dev_preview'
+  | 'failed'
 export type CmdJPaletteFeatureTipSource = 'app_open' | 'manual'
 export type ChatUiFeatureTipAction =
-  | 'enable_chat_ui'
+  | 'use_chat_ui'
   | 'stay_in_terminal'
+  | 'switch_to_terminal'
   | 'open_settings'
-  | 'dismiss'
+  | 'open_live_switching'
+  | 'live_switching_shown'
+  | 'dismissed'
 
 export function getOrcaCliFeatureTipTelemetrySource(value: unknown): OrcaCliFeatureTipSource {
   return value === 'app_open' ? 'app_open' : 'manual'

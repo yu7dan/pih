@@ -8,15 +8,10 @@ import {
   useBotConnectorInventory
 } from '@/components/bots/bot-connector-entries'
 import { ACCOUNT_CONNECTORS, useBotConnectorAvailable } from '@/components/bots/bot-connectors'
-import {
-  BotComposioAppRow,
-  BotComposioProblemRow
-} from '@/components/bots/composio/BotComposioAppRow'
 import { useWebhooksConnector } from '@/components/bots/webhooks/use-webhooks-connector'
 import { Button } from '@/components/ui/button'
 import { BotDiscordCard } from '@/components/bots/discord/BotDiscordCard'
 import { BotGitHubCard } from '@/components/bots/github/BotGitHubCard'
-import { BotGoogleCard } from '@/components/bots/google/BotGoogleCard'
 import { BotLinearCard } from '@/components/bots/linear/BotLinearCard'
 import { BotSlackCard } from '@/components/bots/slack/BotSlackCard'
 import { BotWebhooksCard } from '@/components/bots/webhooks/BotWebhooksCard'
@@ -65,21 +60,12 @@ function BotConnectorEntryCard({
       return <BotDiscordCard bot={bot} server={entry.discord} title={title} />
     case 'github':
       return <BotGitHubCard bot={bot} installation={entry.installation} title={title} />
-    case 'google':
-      return <BotGoogleCard bot={bot} title={title} />
     case 'webhooks':
       return <BotWebhooksCard bot={bot} title={title} />
+    case 'google':
     case 'composio':
-      return (
-        <BotComposioAppRow
-          bot={bot}
-          connection={entry.connection}
-          problem={entry.problem}
-          title={title}
-        />
-      )
     case 'composio-problem':
-      return <BotComposioProblemRow bot={bot} problem={entry.problem} title={title} />
+      return null
     case 'app':
       return <BotToolAppRow bot={bot} entry={entry} title={title} />
   }

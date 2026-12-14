@@ -1,5 +1,4 @@
 import { getRepoExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
-import { forgeOwnerHostIdForWorkspace } from '@/runtime/source-control/forge/forge-credential-target'
 import React, { useCallback } from 'react'
 import { toast } from 'sonner'
 import { refreshHostedReviewCard } from '@/store/slices/hosted-review/hosted-review-card-refresh'
@@ -12,7 +11,6 @@ import {
   hasGitHubCheckHandle
 } from '../../../../../../shared/source-control/checks/pr-checks-fix-prompt'
 
-import { loadGitLabJobLogDetails } from '@/runtime/repository-gitlab/gitlab-job-trace-client'
 import { startFixChecksAgent } from '@/lib/source-control/checks/fix-checks-agent-launch'
 import { openChecksPanelHostedReviewUrl } from './checks-panel-hosted-review-click-routing'
 import { isMacPlatform } from '../../../terminal-pane/links/terminal-link-open-hints'
@@ -36,7 +34,6 @@ export function useChecksPanelCheckAndReviewActions(model: ChecksPanelCheckAndRe
     fetchPRComments,
     fetchPRForBranch,
     gitLabPipelineCheck,
-    gitLabProjectRefRef,
     isCurrentAsyncResult,
     isFixingChecksWithAI,
     linkedAzureDevOpsPR,
@@ -87,34 +84,21 @@ export function useChecksPanelCheckAndReviewActions(model: ChecksPanelCheckAndRe
         const checkRunDetailsByCheckKey = await collectFixChecksPromptDetails(
           fixChecks,
           async (check) => {
-            const isGitLabJob = Boolean(check.gitlabJobId)
-            if (
-              !isGitLabJob &&
-              (activeReview.provider === 'gitlab' || !hasGitHubCheckHandle(check))
-            ) {
+            if (activeReview.provider === 'gitlab' || !hasGitHubCheckHandle(check)) {
               return null
             }
             try {
-              // Give GitLab fix prompts the same failure logs as the sidebar, not just check names.
-              return isGitLabJob
-                ? await loadGitLabJobLogDetails({
-                    repoPath: repo.path,
-                    repoId: repo.id,
-                    repoOwnerExecutionHostId: forgeOwnerHostIdForWorkspace(repo, activeWorktree),
-                    check,
-                    projectRef: gitLabProjectRefRef.current
-                  })
-                : await fetchPRCheckDetails(
-                    repo.path,
-                    {
-                      checkRunId: check.checkRunId,
-                      workflowRunId: check.workflowRunId,
-                      checkName: check.name,
-                      url: check.url,
-                      prRepo: pr?.prRepo ?? null
-                    },
-                    { repoId: repo.id, repoOwnerExecutionHostId: getRepoExecutionHostId(repo) }
-                  )
+              return await fetchPRCheckDetails(
+                repo.path,
+                {
+                  checkRunId: check.checkRunId,
+                  workflowRunId: check.workflowRunId,
+                  checkName: check.name,
+                  url: check.url,
+                  prRepo: pr?.prRepo ?? null
+                },
+                { repoId: repo.id, repoOwnerExecutionHostId: getRepoExecutionHostId(repo) }
+              )
             } catch {
               console.warn('[ChecksPanel] failed to load check details for AI fix prompt')
               return null
@@ -125,7 +109,7 @@ export function useChecksPanelCheckAndReviewActions(model: ChecksPanelCheckAndRe
           return
         }
         const basePrompt = buildFixBrokenChecksPrompt({
-          reviewKind: activeReview.provider === 'gitlab' ? 'MR' : 'PR',
+          reviewKind: 'PR',
           reviewNumber: activeReview.number,
           reviewTitle: activeReview.title,
           reviewUrl: activeReview.url,
@@ -160,11 +144,9 @@ export function useChecksPanelCheckAndReviewActions(model: ChecksPanelCheckAndRe
     isFixingChecksWithAI,
     pr?.prRepo,
     repo,
-    activeWorktree,
     sourceControlAiActionsVisible,
     stateRequestKey,
-    setIsFixingChecksWithAI,
-    gitLabProjectRefRef
+    setIsFixingChecksWithAI
   ])
 
   // Read outside the callback so its deps name exactly what it uses.

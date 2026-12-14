@@ -23,7 +23,6 @@ import { isReviewThreadResolutionInFlight } from '@/store/github/review-threads/
 import { worktreeLaunchWorkspace } from '@/lib/agent-session/launch/routing/agent-launch-route-input'
 import { codeHostErrorText } from '@/lib/source-control/remote/code-host-error-copy'
 import { errorMessage } from '../../../../../../shared/errors/error-message'
-import type { GitLabDiscussionResolveResult } from '../../../../../../shared/gitlab/gitlab-types'
 
 type ChecksPanelCommentResolutionInput = Pick<
   ChecksPanelControllerState,
@@ -85,7 +84,7 @@ export function useChecksPanelCommentResolution(model: ChecksPanelCommentResolut
       }
       if (repo && activeGitLabReview) {
         let previousThreadComments: PRComment[] = []
-        let result: GitLabDiscussionResolveResult
+        let result: { ok: boolean; error?: string }
         try {
           const repoOwnerExecutionHostId = forgeOwnerHostIdForWorkspace(repo, activeWorktree)
           setComments((prev) => {
@@ -98,8 +97,7 @@ export function useChecksPanelCommentResolution(model: ChecksPanelCommentResolut
             iid: activeGitLabReview.number,
             discussionId: threadId,
             resolved: resolve,
-            repoOwnerExecutionHostId,
-            projectRef: activeGitLabReview.gitlabProject
+            repoOwnerExecutionHostId
           })
         } catch (error) {
           result = { ok: false, error: errorMessage(error) }

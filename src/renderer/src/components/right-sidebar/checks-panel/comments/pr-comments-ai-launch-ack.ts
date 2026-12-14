@@ -1,5 +1,4 @@
 import type { PRComment } from '../../../../../../shared/github/comments/comment-types'
-import type { GitLabProjectRef } from '../../../../../../shared/gitlab/gitlab-types'
 import type { PRInfo } from '../../../../../../shared/github/pull-requests/pull-request-types'
 import type { HostedReviewInfo } from '../../../../../../shared/source-control/hosted-review/hosted-review-contracts'
 import type { PRCommentGroup } from '../../../../../../shared/source-control/review-comments/pr-comment-groups'
@@ -151,7 +150,7 @@ export type PendingPRCommentAiAckGitlabTarget = {
   /** The MR's credential host, pinned at launch; repo ids can repeat across hosts. */
   ownerHostId: string
   /** The project the MR was read from, pinned at launch. */
-  projectRef?: GitLabProjectRef
+  projectRef?: { host: string; path: string }
 }
 
 /** What a queued comment-resolution launch must still ack once its prompt is delivered. */

@@ -22,7 +22,7 @@ import {
 type LanguagePackInstallPhase = PluginInstallPhase | { kind: 'preparing' }
 
 export function useLanguagePackSelection(
-  onboarding: boolean,
+  _onboarding: boolean,
   /** `announce: false` when a modal stays open over the toast layer and confirms the change. */
   { announce = true }: { announce?: boolean } = {}
 ) {

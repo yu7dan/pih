@@ -13,7 +13,6 @@ export const LANGUAGE_PICKER_FOOTER_CLASS =
 export function LanguageRequestForm({
   onBack,
   onDone,
-  onboarding,
   initialDraft = ''
 }: {
   onBack: () => void

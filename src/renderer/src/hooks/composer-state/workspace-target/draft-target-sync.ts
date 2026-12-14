@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import type { ComposerModel } from '../composer-model'
+import type { NewWorkspaceDraft } from '@/store/slices/ui/ui-slice-contract-core'
 import { pickerRepos } from '../../../../../shared/project/catalog/hidden-projects'
 
 export type DraftTargetSyncInput = Pick<
@@ -95,7 +96,7 @@ export function useDraftTargetSync(state: DraftTargetSyncInput): void {
       prompt: agentPrompt,
       note,
       attachments: attachmentPaths,
-      linkedWorkItem,
+      linkedWorkItem: linkedWorkItem as NewWorkspaceDraft['linkedWorkItem'],
       linkedTaskSourceContext: taskSourceContext,
       agent: tuiAgent,
       linkedIssue,

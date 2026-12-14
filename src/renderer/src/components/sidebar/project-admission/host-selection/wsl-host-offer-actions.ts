@@ -1,4 +1,4 @@
-import type { AddRepoExistingWorkspaceSource } from '../../../../../../shared/telemetry/schemas/telemetry-property-schemas'
+import type { AddRepoExistingWorkspaceSource } from '../../../../../../shared/agent-status/identity/agent-launch-source-types'
 import type { GlobalSettings } from '../../../../../../shared/settings/global-settings-types'
 import type { WslHostAddResult } from '../../../../../../shared/remote-runtime/wsl-hosts/wsl-host-types'
 

@@ -6,21 +6,14 @@ import {
 } from '@/store/slices/linear/linear-issue-write-publication'
 import { defaultScopeSource } from '@/runtime/hosts/selection/default-creation-host'
 import type { TaskPageGitHubIssueDraftModel } from './github/issue-creation/use-task-page-github-issue-draft'
-import { useState, useMemo, useCallback, useLayoutEffect, useRef } from 'react'
+import { useMemo, useCallback, useLayoutEffect, useRef } from 'react'
 import type { LinearIssue } from '../../../../shared/linear/issue-types'
-import type { JiraIssue } from '../../../../shared/jira/jira-types'
 import { useAppStore } from '@/store'
-import { useShallow } from 'zustand/react/shallow'
-import {
-  findTaskPageJiraIssue,
-  pickNewerJiraIssue
-} from '@/components/task-page/jira/listing/task-page-jira-cache-selectors'
 export function useTaskPageDetailRouting(model: TaskPageGitHubIssueDraftModel) {
   const {
     pageData,
     openTaskPage,
     linearTaskSourceContext,
-    jiraTaskSourceContext,
     setDialogWorkItem
   } = model
   const linearDetailSourceContext =
@@ -161,16 +154,7 @@ export function useTaskPageDetailRouting(model: TaskPageGitHubIssueDraftModel) {
     },
     [openLinearDetailPage]
   )
-  const [selectedJiraIssueKeyState, setSelectedJiraIssueKey] = useState<string | null>(null)
-  const [selectedJiraIssueFallbackState, setSelectedJiraIssueFallback] = useState<JiraIssue | null>(
-    null
-  )
-  const setSelectedJiraIssue = useCallback((issue: JiraIssue | null) => {
-    setSelectedJiraIssueKey(issue?.key ?? null)
-    setSelectedJiraIssueFallback(issue)
-  }, [])
   const closeTaskDetailPage = useCallback(() => {
-    setSelectedJiraIssue(null)
     const state = useAppStore.getState()
     const currentEntry = state.worktreeNavHistory[state.worktreeNavHistoryIndex]
     if (
@@ -189,78 +173,11 @@ export function useTaskPageDetailRouting(model: TaskPageGitHubIssueDraftModel) {
         openGitHubWorkItem: undefined,
         openGitHubSourceContext: undefined,
         openGitHubInitialTab: undefined,
-        openGitLabWorkItem: undefined,
-        openGitLabSourceContext: undefined,
         openLinearIssue: undefined,
-        openLinearSourceContext: undefined,
-        openJiraIssue: undefined,
-        openJiraSourceContext: undefined
+        openLinearSourceContext: undefined
       }
     }))
-  }, [clearSelectedLinearIssue, setDialogWorkItem, setSelectedJiraIssue])
-  const selectedJiraIssueKey = pageData.openJiraIssue?.key ?? selectedJiraIssueKeyState
-  const selectedJiraIssueFallback = pageData.openJiraIssue ?? selectedJiraIssueFallbackState
-  const jiraCacheSnapshot = useAppStore(
-    useShallow((s) => ({
-      issueCache: s.jiraIssueCache,
-      searchCache: s.jiraSearchCache
-    }))
-  )
-  const selectedJiraSiteId =
-    selectedJiraIssueFallback?.siteId ?? pageData.openJiraIssue?.siteId ?? null
-  const cachedSelectedJiraIssue = useMemo(
-    () =>
-      findTaskPageJiraIssue(
-        jiraCacheSnapshot.issueCache,
-        jiraCacheSnapshot.searchCache,
-        selectedJiraIssueKey,
-        { sourceContext: jiraTaskSourceContext, siteId: selectedJiraSiteId }
-      ),
-    [
-      jiraCacheSnapshot.issueCache,
-      jiraCacheSnapshot.searchCache,
-      selectedJiraIssueKey,
-      jiraTaskSourceContext,
-      selectedJiraSiteId
-    ]
-  )
-  const selectedJiraIssue = selectedJiraIssueKey
-    ? cachedSelectedJiraIssue && selectedJiraIssueFallback
-      ? pickNewerJiraIssue(selectedJiraIssueFallback, cachedSelectedJiraIssue)
-      : (cachedSelectedJiraIssue ?? selectedJiraIssueFallback)
-    : null
-  const jiraDetailSourceContext = useMemo(() => {
-    if (
-      selectedJiraIssue &&
-      pageData.openJiraSourceContext?.provider === 'jira' &&
-      pageData.openJiraIssue?.key === selectedJiraIssue.key &&
-      pageData.openJiraIssue.siteId === selectedJiraIssue.siteId
-    ) {
-      return pageData.openJiraSourceContext
-    }
-    return jiraTaskSourceContext
-  }, [
-    jiraTaskSourceContext,
-    pageData.openJiraIssue,
-    pageData.openJiraSourceContext,
-    selectedJiraIssue
-  ])
-  const openJiraDetailPage = useCallback(
-    (issue: JiraIssue) => {
-      openTaskPage(
-        {
-          taskSource: 'jira',
-          openJiraIssue: issue,
-          openJiraSourceContext: jiraTaskSourceContext
-        },
-        {
-          recordTasksInteraction: false
-        }
-      )
-    },
-    [jiraTaskSourceContext, openTaskPage]
-  )
-
+  }, [clearSelectedLinearIssue, setDialogWorkItem])
   const nextModel = Object.assign(model, {
     linearSelectionRequest: linearSelection.request,
     selectedLinearIssueId: selectedLinearIssueId,
@@ -273,16 +190,6 @@ export function useTaskPageDetailRouting(model: TaskPageGitHubIssueDraftModel) {
     openLinearDetailPage: openLinearDetailPage,
     openRelatedLinearIssue: openRelatedLinearIssue,
     closeTaskDetailPage: closeTaskDetailPage,
-    selectedJiraIssueKey: selectedJiraIssueKey,
-    setSelectedJiraIssueKey: setSelectedJiraIssueKey,
-    selectedJiraIssueFallback: selectedJiraIssueFallback,
-    setSelectedJiraIssueFallback: setSelectedJiraIssueFallback,
-    jiraCacheSnapshot: jiraCacheSnapshot,
-    cachedSelectedJiraIssue: cachedSelectedJiraIssue,
-    selectedJiraIssue: selectedJiraIssue,
-    jiraDetailSourceContext: jiraDetailSourceContext,
-    setSelectedJiraIssue: setSelectedJiraIssue,
-    openJiraDetailPage: openJiraDetailPage
   })
   return nextModel
 }
