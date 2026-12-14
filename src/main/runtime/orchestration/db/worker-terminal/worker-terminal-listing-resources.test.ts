@@ -14,7 +14,7 @@ function settledWorker(followUpOf?: string): string {
     maxDepth: 100,
     taskId: task.id,
     followUpOf,
-    startOptions: { agent: 'codex' }
+    startOptions: { agent: 'pi' }
   })
   db.db
     .prepare(

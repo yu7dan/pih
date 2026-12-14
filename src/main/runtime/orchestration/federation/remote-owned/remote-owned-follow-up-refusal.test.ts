@@ -52,7 +52,7 @@ it('names the paired server when it refuses a follow-up for an agent it lacks', 
       throw new OrchestrationError(
         'worker_agent_unavailable',
         "Codex isn't installed on this computer, so no worker was started there.",
-        { effectsApplied: false, agent: 'codex', reason: 'not_installed' }
+        { effectsApplied: false, agent: 'pi', reason: 'not_installed' }
       )
     }
   } as unknown as OrcaRuntimeService

@@ -14,7 +14,7 @@ function addActiveWorker(handle: string): string {
     creator: { kind: 'system' },
     maxDepth: 10,
     taskId: task.id,
-    startOptions: { agent: 'codex' }
+    startOptions: { agent: 'pi' }
   })
   db.db
     .prepare(

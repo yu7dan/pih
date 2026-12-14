@@ -19,7 +19,7 @@ it("refuses an older home's worker whose agent this computer lacks before attach
     { id: 'repo::worktree', repoId: 'repo' } as never
   )
   vi.spyOn(runtime, 'detectProjectLaunchContext').mockResolvedValue({
-    agents: ['claude'],
+    agents: ['pi'],
     workspaceKind: 'git-worktree',
     executionContext: { kind: 'ssh' }
   })
@@ -46,7 +46,7 @@ it("refuses an older home's worker whose agent this computer lacks before attach
           taskSpec: 'work',
           protocolVersion: 3,
           worktree: 'id:repo::worktree',
-          agent: 'codex'
+          agent: 'pi'
         }),
         ctx
       )
@@ -83,7 +83,7 @@ it('refuses a terminal-only federated dsh worker when --model is requested befor
           taskSpec: 'work',
           protocolVersion: 3,
           worktree: 'id:repo::worktree',
-          agent: 'dsh',
+          agent: 'pi',
           model: 'deepseek-official/deepseek-v4-flash',
           effort: 'high'
         }),

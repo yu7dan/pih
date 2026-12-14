@@ -19,7 +19,6 @@ import { readWorkerPresence } from '../../db/worker-presence/worker-presence-sto
 import { redactFailure } from './worker-turn-stop-wording'
 import {
   presenceReportId,
-  sendWorkerReport,
   type WorkerTurnStopDispatch,
   type WorkerTurnStopReportDeps
 } from './worker-turn-stop-report'
@@ -29,11 +28,6 @@ import {
   settleCurrentChatWorkerTurn,
   settleRemoteChatWorkerTurnFailure
 } from './worker-turn-failure-settlement'
-import {
-  autoContinueReportId,
-  isAntigravityNotFoundTurn,
-  runAntigravityNotFoundContinue
-} from './chat-worker-not-found-continue'
 import { readChatWorkerUsageLimitAfterSwitch } from './chat-worker-usage-limit-read'
 import { parsePayload } from './chat-worker-usage-limit-stall-report'
 import { dispatchReportMailbox } from '../reports/dispatch-report-mailbox'
@@ -169,7 +163,6 @@ export async function escalateChatWorkerError(
     const { kind } = error
     const text = redactFailure(error.text)
     const detail = error.detail && redactFailure(error.detail)
-    const notFoundCandidate = isAntigravityNotFoundTurn(request, error)
     const limit =
       kind === 'usageLimitReached' && request.kind === 'turn'
         ? await readChatWorkerUsageLimitAfterSwitch(request.sessionId, request.id)
@@ -214,8 +207,6 @@ export async function escalateChatWorkerError(
           current.assignee_handle === dispatch.assignee_handle
         )
       }
-      const dispatchCurrent = () =>
-        dispatchOpen() && !movedOnSince(db, dispatch.id, seen.get(dispatch.id))
       // The journal read awaited: the Dispatch may have settled, or the worker moved on.
       if (
         !dispatchOpen() ||
@@ -251,46 +242,7 @@ export async function escalateChatWorkerError(
         )
         continue
       }
-      let requestError = baseRequestError
-      if (notFoundCandidate && !db.isWorkerStopRequested(dispatch.id)) {
-        const outcome = await runAntigravityNotFoundContinue({
-          db,
-          dispatch,
-          request,
-          isDispatchCurrent: () => dispatchCurrent() && !db.isWorkerStopRequested(dispatch.id),
-          isDispatchOpen: () => dispatchOpen() && !db.isWorkerStopRequested(dispatch.id),
-          recordContinued: () =>
-            sendWorkerReport(
-              db,
-              { kind: 'local', dispatch },
-              {
-                from,
-                reason: 'errored',
-                lastOutput: undefined,
-                requestError: {
-                  ...baseRequestError,
-                  autoContinued: true,
-                  facts: { ...baseRequestError.facts, autoContinued: true }
-                }
-              },
-              autoContinueReportId(dispatch.id),
-              deps
-            )
-        })
-        if (['continued', 'already-continued-this-turn', 'superseded'].includes(outcome)) {
-          continue
-        }
-        if (outcome === 'budget-spent') {
-          requestError = {
-            ...baseRequestError,
-            autoContinueExhausted: true,
-            facts: { ...baseRequestError.facts, autoContinueExhausted: true }
-          }
-        }
-        if (!dispatchCurrent()) {
-          continue
-        }
-      }
+      const requestError = baseRequestError
       const report = (target: WorkerTurnStopDispatch) =>
         observeWorker(
           db,

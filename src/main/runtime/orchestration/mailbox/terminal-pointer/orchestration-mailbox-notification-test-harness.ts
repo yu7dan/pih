@@ -199,7 +199,7 @@ export async function createRuntime(
         : {
             agentLaunchAuthority: {
               launchToken: LAUNCH_TOKEN,
-              launchAgent: options.launchAgent ?? 'codex'
+              launchAgent: options.launchAgent ?? 'pi'
             }
           })
     },
@@ -216,7 +216,7 @@ export async function createRuntime(
       {
         tabId: TAB_ID,
         worktreeId: WORKTREE_ID,
-        title: 'Codex',
+        title: 'Pi',
         activeLeafId: LEAF_ID,
         layout: null
       }
@@ -243,7 +243,7 @@ export async function registerSecondPane(
     tabId: SECOND_TAB_ID,
     leafId,
     incarnationId: 'mailbox-second-incarnation',
-    agentLaunchAuthority: { launchToken: SECOND_LAUNCH_TOKEN, launchAgent: 'codex' }
+    agentLaunchAuthority: { launchToken: SECOND_LAUNCH_TOKEN, launchAgent: 'pi' }
   })
   runtime.registerPreAllocatedHandleForPty(SECOND_PTY_ID, SECOND_TERMINAL_HANDLE)
   await runtime.syncWindowGraph(1, {
@@ -253,7 +253,7 @@ export async function registerSecondPane(
             {
               tabId: TAB_ID,
               worktreeId: WORKTREE_ID,
-              title: 'Codex',
+              title: 'Pi',
               activeLeafId: LEAF_ID,
               layout: null
             }
@@ -262,7 +262,7 @@ export async function registerSecondPane(
       {
         tabId: SECOND_TAB_ID,
         worktreeId: WORKTREE_ID,
-        title: 'Codex',
+        title: 'Pi',
         activeLeafId: leafId,
         layout: null
       }
@@ -292,7 +292,7 @@ export async function registerSecondPane(
 
 export async function driveToLiveIdle(runtime: OrcaRuntimeService): Promise<void> {
   await runtime.listTerminals()
-  runtime.onPtyData(PTY_ID, '\x1b]0;Codex done\x07', 1)
+  runtime.onPtyData(PTY_ID, '\x1b]0;Pi done\x07', 1)
   // Await the model's write chain so the chunk is parsed.
   await runtime.serializeMainTerminalBuffer(PTY_ID)
 }

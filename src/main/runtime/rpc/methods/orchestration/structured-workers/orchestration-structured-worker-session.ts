@@ -21,7 +21,6 @@ import type {
 import type { StructuredAgentSessionHost } from '../../../../../native-chat/agent-session-wire/host/structured-agent-session-host'
 import { getStructuredAgentSessionHost } from '../../../../../native-chat/agent-session-wire/host/structured-agent-session-registry'
 import type { TuiAgent } from '../../../../../../shared/agent-launch/catalog/tui-agent'
-import type { AgentSessionRecord } from '../../../../../../shared/agent-session/lifecycle/agent-session-record'
 import type { OrcaRuntimeService } from '../../../../orca-runtime'
 import { OrchestrationError } from '../../../../orchestration/orchestration-error'
 import { mintAgentSessionOperationId } from '../../../../orchestration/mailbox/structured-pointer/structured-pointer-operation-id'
@@ -86,15 +85,6 @@ export function rebindReusedStructuredWorker(handle: string, db: OrchestrationDb
   if (identity) {
     ensureStructuredWorkerSessionBinding(identity)
   }
-}
-
-/** A chat lists a leveled id's family with a level picker, so seed that row while the chat is at
- *  rest (#46913); without a saved listing to prove the family, the id stays. */
-async function seedListedAntigravityFamily(
-  _host: StructuredAgentSessionHost,
-  record: AgentSessionRecord
-): Promise<Readonly<Record<string, string>> | undefined> {
-  return record.options
 }
 
 /** Whom a new worker chat acts for, stamped before it is founded, once its host can tell it is new. */
@@ -181,7 +171,7 @@ export async function createStructuredWorkerSession(args: {
         'A structured worker must run on the local execution host outside WSL.'
       )
     }
-    const options = await seedListedAntigravityFamily(host, record)
+    const options = record.options
     ensureStructuredWorkerSessionBinding(identity)
     return { identity, host, fence: created.value.fence, options }
   } catch (error) {

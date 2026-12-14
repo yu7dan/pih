@@ -212,7 +212,7 @@ describe('CrewReadModel one-shot read host reuse', () => {
       taskCreatedByPaneKey: f.handles.get('term_coord'),
       creator: { kind: 'terminal', handle: 'term_coord', paneKey: f.handles.get('term_coord') },
       maxDepth: 10,
-      startOptions: { agent: 'claude' }
+      startOptions: { agent: 'pi' }
     })
     const dispatchId = started.dispatch.id
     let dependencyReads = 0
@@ -329,7 +329,7 @@ describe('CrewReadModel one-shot read host reuse', () => {
         paneKey,
         connectionId: null,
         state,
-        agentType: 'claude',
+        agentType: 'pi',
         model: null,
         worktreeId: null,
         restoredUnconfirmed: false,
@@ -550,7 +550,7 @@ describe('CrewReadModel one-shot read host reuse', () => {
         paneKey,
         connectionId: null,
         state: 'working',
-        agentType: 'claude',
+        agentType: 'pi',
         model: null,
         worktreeId: null,
         restoredUnconfirmed: false,

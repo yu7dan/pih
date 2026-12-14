@@ -21,9 +21,6 @@ import {
 } from './worker-turn-stop-report'
 import type { OrchestrationDb } from '../../db/orchestration-db'
 import { observeWorker, type WorkerRest } from './worker-presence-report'
-import { firstWithin } from '../approvals/first-within'
-import { showsAntigravityPermissionPrompt } from '../../../terminal/wait/antigravity-permission-prompt'
-import { showsClaudeDialog } from '../../../terminal/wait/claude-open-dialog-hold'
 import type { WorkerApprovalPayload } from '../../../../../shared/orchestration/approvals/worker-approval-payload'
 import {
   agentBackgroundWait,
@@ -175,12 +172,8 @@ export class TerminalWorkerTurnStops {
     const lastOutput = requestError
       ? undefined
       : (reason === 'finished' && (latest.lastAssistantMessage || stop.row.lastAssistantMessage)) ||
-        (await this.readStopScreen(
-          stopped.handle,
-          reason === 'needs-input' ? stop.row.agentType : undefined
-        ))
+        (await this.readStopScreen(stopped.handle))
     const before = this.stillStopped(stop)
-    // One report per approval; the screen shows Claude's own reason for asking.
     const approval =
       reason === 'needs-input' && before?.target.kind === 'local'
         ? await this.deps.takeOpenApproval(stop.paneKey, before.target.dispatch.id)
@@ -224,25 +217,12 @@ export class TerminalWorkerTurnStops {
     }
   }
 
-  /** A prompt's dialog can paint after its hook or OSC 7501 signal posts. */
-  private async readStopScreen(
-    handle: string,
-    awaitDialogFor?: string
-  ): Promise<string | undefined> {
-    const read = () =>
-      this.deps.readScreen(handle).then((view) => redactWorkerTerminalView(view).tail)
-    const showsDialog =
-      awaitDialogFor === 'claude'
-        ? showsClaudeDialog
-        : awaitDialogFor === 'antigravity'
-          ? showsAntigravityPermissionPrompt
-          : null
-    const dialog = showsDialog
-      ? await firstWithin(this.deps.setTimer, () =>
-          read().then((tail) => (showsDialog(tail) ? tail : null))
-        )
-      : null
-    return (dialog ?? (await read().catch(() => undefined)))?.join('\n')
+  private async readStopScreen(handle: string): Promise<string | undefined> {
+    return this.deps
+      .readScreen(handle)
+      .then((view) => redactWorkerTerminalView(view).tail)
+      .then((tail) => tail.join('\n'))
+      .catch(() => undefined)
   }
 
   private stillStopped(stop: PreparedStop) {

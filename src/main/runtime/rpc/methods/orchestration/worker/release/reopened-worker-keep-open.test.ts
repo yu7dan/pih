@@ -28,7 +28,7 @@ it.each([
       } else if (keptBy === 'the user') {
         db.keepWorkerTerminalOpen(workerPaneKey)
       }
-      fixture.saveSession(db.getWorkerTerminalResourceByOwner(dispatchId)!.id, 'claude-session')
+      fixture.saveSession(db.getWorkerTerminalResourceByOwner(dispatchId)!.id, 'pi-session')
       fixture.goneAfterSettle()
       vi.mocked(runtime.showTerminal).mockImplementation(async (handle) => {
         if (handle === 'term_worker') {

@@ -91,7 +91,7 @@ describe('structured worker journal tailing and cursor continuation', () => {
       dispatchId: DISPATCH_ID,
       workerState: 'ready',
       liveness: 'live',
-      agent: 'antigravity'
+      agent: 'pi'
     })
 
     expect(messageTexts(initial.transcript.messages)).toEqual(
@@ -108,7 +108,7 @@ describe('structured worker journal tailing and cursor continuation', () => {
       dispatchId: DISPATCH_ID,
       workerState: 'ready',
       liveness: 'live',
-      agent: 'antigravity',
+      agent: 'pi',
       cursor: initial.cursor
     })
     expect(idle.transcript.messages).toEqual([])
@@ -120,7 +120,7 @@ describe('structured worker journal tailing and cursor continuation', () => {
       dispatchId: DISPATCH_ID,
       workerState: 'ready',
       liveness: 'live',
-      agent: 'antigravity',
+      agent: 'pi',
       cursor: idle.cursor
     })
 
@@ -156,7 +156,7 @@ describe('structured worker journal tailing and cursor continuation', () => {
       dispatchId: DISPATCH_ID,
       workerState: 'ready',
       liveness: 'live',
-      agent: 'antigravity',
+      agent: 'pi',
       limit: 40
     })
 
@@ -172,7 +172,7 @@ describe('structured worker journal tailing and cursor continuation', () => {
       dispatchId: DISPATCH_ID,
       workerState: 'ready',
       liveness: 'live',
-      agent: 'antigravity',
+      agent: 'pi',
       cursor: initial.cursor
     })
     expect(messageTexts(next.transcript.messages)).toEqual(['AFTER_RECOVERY'])
@@ -190,7 +190,7 @@ describe('structured worker journal tailing and cursor continuation', () => {
       dispatchId: DISPATCH_ID,
       workerState: 'ready',
       liveness: 'live',
-      agent: 'antigravity'
+      agent: 'pi'
     })
     expect(empty.transcript.messages).toEqual([])
     expect(decodeWorkerOutputCursor(empty.cursor, DISPATCH_ID)).toMatchObject({ position: 0 })
@@ -201,7 +201,7 @@ describe('structured worker journal tailing and cursor continuation', () => {
       dispatchId: DISPATCH_ID,
       workerState: 'ready',
       liveness: 'live',
-      agent: 'antigravity',
+      agent: 'pi',
       cursor: empty.cursor,
       limit: 2
     })
@@ -213,7 +213,7 @@ describe('structured worker journal tailing and cursor continuation', () => {
       dispatchId: DISPATCH_ID,
       workerState: 'ready',
       liveness: 'live',
-      agent: 'antigravity',
+      agent: 'pi',
       cursor: resumed.cursor,
       limit: 2
     })
@@ -228,7 +228,7 @@ describe('structured worker journal tailing and cursor continuation', () => {
         dispatchId: DISPATCH_ID,
         workerState: 'ready',
         liveness: 'live',
-        agent: 'antigravity',
+        agent: 'pi',
         cursor: empty.cursor
       })
     ).rejects.toMatchObject({ code: 'source_changed' })
@@ -242,7 +242,7 @@ describe('structured worker journal tailing and cursor continuation', () => {
         dispatchId: DISPATCH_ID,
         workerState: 'ready',
         liveness: 'live',
-        agent: 'antigravity',
+        agent: 'pi',
         cursor: pastEnd
       })
     ).rejects.toMatchObject({ code: 'source_changed' })
@@ -259,7 +259,7 @@ describe('structured worker journal tailing and cursor continuation', () => {
       releaseState: 'released',
       archive: {
         version: 1,
-        agent: 'antigravity',
+        agent: 'pi',
         processIncarnation: IDENTITY.processIncarnation,
         messages,
         limited: false,
@@ -284,7 +284,7 @@ describe('structured worker journal tailing and cursor continuation', () => {
         releaseState: 'released',
         archive: {
           version: 1,
-          agent: 'antigravity',
+          agent: 'pi',
           processIncarnation: IDENTITY.processIncarnation,
           messages,
           limited: false,
@@ -308,7 +308,7 @@ describe('structured worker journal tailing and cursor continuation', () => {
           created_at: '2026-12-04T00:00:00Z',
           content: JSON.stringify({
             version: 1,
-            agent: 'claude',
+            agent: 'pi',
             processIncarnation: 'pty:1',
             messages,
             limited: false,

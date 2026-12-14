@@ -1,6 +1,7 @@
 import { createLocalWorkerStartDispatch } from './local-worker-start-dispatch'
 import type { RpcCallerScope } from '../../../../callers/rpc-caller-scope'
-import { resolveLocalWorkerStartLaunch } from './launch/worker-opencode-model-preflight'
+import { resolveWorkerConfiguredAgentParams } from './launch/worker-configured-agent-preflight'
+import { prepareLocalWorkerStart } from './launch/worker-start-validation'
 import type { OrcaRuntimeService } from '../../../../../orca-runtime'
 import type { OrchestrationDb } from '../../../../../orchestration/db/orchestration-db'
 import type {
@@ -91,16 +92,17 @@ export async function startLocalWorker(args: {
   const existingWorktree =
     requestedWorktree === 'current' ? `id:${coordinatorWorktreeId}` : requestedWorktree
   const targetLabel = workerStartTargetLabel({ ...args.params, createsWorktree, requestedWorktree })
-  const resolvedLaunch = await resolveLocalWorkerStartLaunch({
-    params,
-    createsWorktree,
-    existingWorktree,
-    targetLabel,
-    runtime,
-    resolveTarget: async () =>
+  const launchParams = await refuseUnmatchedWorkerSelector(targetLabel, () =>
+    resolveWorkerConfiguredAgentParams(runtime, params, async () =>
       createsWorktree
         ? { repo: (await creationTargetFor(coordinatorWorktreeId)).repoSelector }
         : { worktree: existingWorktree }
+    )
+  )
+  const resolvedLaunch = prepareLocalWorkerStart({
+    params: launchParams,
+    createsWorktree,
+    runtime
   })
   const { agent } = resolvedLaunch
   const creationTarget = createsWorktree

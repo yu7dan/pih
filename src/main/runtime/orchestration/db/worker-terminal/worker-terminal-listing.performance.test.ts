@@ -62,7 +62,7 @@ function addWorker(opts: {
     maxDepth: 100,
     taskId: task.id,
     followUpOf: opts.followUpOf,
-    startOptions: { agent: 'codex' }
+    startOptions: { agent: 'pi' }
   })
   db.db
     .prepare(
@@ -259,7 +259,7 @@ describe('worker-terminal-listing indexed pushdown, SQL counts, and off-main rea
         creator: { kind: 'system' },
         maxDepth: 100,
         taskId: task.id,
-        startOptions: { agent: 'codex' }
+        startOptions: { agent: 'pi' }
       })
       fileDb.db
         .prepare(

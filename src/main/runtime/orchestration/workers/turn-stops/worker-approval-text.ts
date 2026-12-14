@@ -3,7 +3,7 @@ import type { WorkerApprovalPayload } from '../../../../../shared/orchestration/
 import { ORCA_SESSION_ADDRESS_PREFIX } from '../../../../../shared/agent-session/identity/orca-session-address-prefix'
 import { replaceWrappedDispatchCapabilities } from '../../terminal-authority/views/worker-terminal-redaction'
 
-/** A helper's prompt is held from the worker's terminal: Claude shows it there only after Orca lets go. */
+/** A helper's prompt is held from the worker's terminal until Orca answers it. */
 export function describeHelperHold(chatCoordinator: boolean | undefined): string {
   return `${chatCoordinator ? 'The user has been shown it in your chat. ' : ''}A helper agent inside the worker asked, so the worker's terminal shows it only if nobody answers in Orca within 2 minutes.`
 }

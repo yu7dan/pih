@@ -3,10 +3,10 @@ import { deriveWorkerOutputReferenceFromSavedState } from './worker-output-archi
 
 function savedSession(transcriptPath?: string): string {
   return JSON.stringify({
-    agent: 'claude',
+    agent: 'pi',
     providerSession: {
       key: 'session_id',
-      id: 'claude-session-1',
+      id: 'pi-session-1',
       ...(transcriptPath ? { transcriptPath } : {})
     },
     connectionId: null
@@ -22,14 +22,14 @@ describe('output reference for a worker whose process is gone', () => {
       deriveWorkerOutputReferenceFromSavedState({
         resource: {
           host_scope: wsl,
-          resume_session: savedSession('/home/u/.claude/projects/p/claude-session-1.jsonl')
+          resume_session: savedSession('/home/u/.claude/projects/p/pi-session-1.jsonl')
         },
         platform: 'win32'
       })
     ).toMatchObject({
       kind: 'transcript_pin',
       status: 'captured',
-      content: { sessionId: 'claude-session-1', wslDistro: 'Ubuntu-B' }
+      content: { sessionId: 'pi-session-1', wslDistro: 'Ubuntu-B' }
     })
   })
 
@@ -60,7 +60,7 @@ describe('output reference for a worker whose process is gone', () => {
         structuredWorker: {
           handle: 'structured-worker-1',
           sessionId: 'chat-session-1',
-          agent: 'codex',
+          agent: 'pi',
           paneKey: 'tab_chat:leaf',
           processIncarnation: 'structured:chat-session-1',
           worktreeId: 'repo::wt',
@@ -70,7 +70,7 @@ describe('output reference for a worker whose process is gone', () => {
     ).toEqual({
       kind: 'structured_journal',
       status: 'captured',
-      content: { version: 3, agent: 'codex', processIncarnation: 'structured:chat-session-1' }
+      content: { version: 3, agent: 'pi', processIncarnation: 'structured:chat-session-1' }
     })
   })
 })

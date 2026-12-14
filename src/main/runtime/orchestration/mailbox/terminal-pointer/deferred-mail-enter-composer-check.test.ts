@@ -83,7 +83,7 @@ describe('Deferred mail Enter composer ownership verification (STA-23136)', () =
     vi.useFakeTimers()
     const db = createDatabase('orca-agy-deferred-user-draft-')
     const { runtime, write } = await createRuntime(db, {
-      launchAgent: 'antigravity',
+      launchAgent: 'pi',
       foregroundProcess: 'agy',
       size: { cols: 120, rows: 40 }
     })
@@ -147,7 +147,7 @@ describe('Deferred mail Enter composer ownership verification (STA-23136)', () =
     vi.useFakeTimers()
     const db = createDatabase('orca-agy-deferred-cleared-composer-')
     const { runtime, write } = await createRuntime(db, {
-      launchAgent: 'antigravity',
+      launchAgent: 'pi',
       foregroundProcess: 'agy',
       size: { cols: 120, rows: 40 }
     })
@@ -200,7 +200,7 @@ describe('Deferred mail Enter composer ownership verification (STA-23136)', () =
     vi.useFakeTimers()
     const db = createDatabase('orca-agy-deferred-cleared-read-')
     const { runtime, write } = await createRuntime(db, {
-      launchAgent: 'antigravity',
+      launchAgent: 'pi',
       foregroundProcess: 'agy',
       size: { cols: 120, rows: 40 }
     })
@@ -244,7 +244,7 @@ describe('Deferred mail Enter composer ownership verification (STA-23136)', () =
     vi.useFakeTimers()
     const db = createDatabase('orca-agy-deferred-narrow-wrap-')
     const { runtime, write } = await createRuntime(db, {
-      launchAgent: 'antigravity',
+      launchAgent: 'pi',
       foregroundProcess: 'agy',
       size: { cols: 40, rows: 24 }
     })
@@ -299,7 +299,7 @@ describe('Deferred mail Enter composer ownership verification (STA-23136)', () =
   })
 
   it('never submits a paused user draft on Claude neutral-live or Codex deferred Enter resume', async () => {
-    for (const agent of ['claude', 'codex'] as const) {
+    for (const agent of ['pi', 'pi'] as const) {
       vi.useFakeTimers()
       const db = createDatabase(`orca-deferred-draft-${agent}-`)
       const { runtime, write } = await createRuntime(db, {
@@ -307,7 +307,7 @@ describe('Deferred mail Enter composer ownership verification (STA-23136)', () =
         foregroundProcess: agent,
         size: { cols: 120, rows: 40 }
       })
-      const paint = (text = '') => (agent === 'claude' ? claudeComposer(text) : codexComposer(text))
+      const paint = (text = '') => (agent === 'pi' ? claudeComposer(text) : codexComposer(text))
       try {
         await runtime.listTerminals()
         let seq = 1
@@ -353,8 +353,8 @@ describe('Deferred mail Enter composer ownership verification (STA-23136)', () =
     vi.useFakeTimers()
     const db = createDatabase('orca-deferred-unreadable-sync-')
     const { runtime, write } = await createRuntime(db, {
-      launchAgent: 'codex',
-      foregroundProcess: 'codex',
+      launchAgent: 'pi',
+      foregroundProcess: 'pi',
       size: { cols: 120, rows: 40 }
     })
     try {
@@ -410,7 +410,7 @@ describe('Deferred mail Enter composer ownership verification (STA-23136)', () =
     vi.useFakeTimers()
     const db = createDatabase('orca-agy-provider-deferred-draft-')
     const { runtime, write } = await createRuntime(db, {
-      launchAgent: 'antigravity',
+      launchAgent: 'pi',
       foregroundProcess: 'agy',
       size: { cols: 120, rows: 40 }
     })
@@ -528,7 +528,7 @@ describe('Deferred mail Enter composer ownership verification (STA-23136)', () =
     vi.useFakeTimers()
     const db = createDatabase('orca-deferred-typing-during-catchup-')
     const { runtime, write } = await createRuntime(db, {
-      launchAgent: 'antigravity',
+      launchAgent: 'pi',
       foregroundProcess: 'agy',
       size: { cols: 120, rows: 40 }
     })
@@ -586,8 +586,8 @@ describe('Deferred mail Enter composer ownership verification (STA-23136)', () =
     vi.useFakeTimers()
     const db = createDatabase('orca-deferred-unreadable-cap-')
     const { runtime, write } = await createRuntime(db, {
-      launchAgent: 'codex',
-      foregroundProcess: 'codex',
+      launchAgent: 'pi',
+      foregroundProcess: 'pi',
       size: { cols: 120, rows: 40 }
     })
     try {

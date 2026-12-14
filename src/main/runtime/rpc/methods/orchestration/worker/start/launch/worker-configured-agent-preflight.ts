@@ -20,7 +20,7 @@ export async function resolveWorkerConfiguredAgentParams<T extends { agent?: str
   if (!agent) {
     throw new OrchestrationError(
       'agent_unconfigured',
-      'A configured single-executable agent alias is required.'
+      `Unknown agent ${params.agent}. Use --agent with one of: pi.`
     )
   }
   return { ...params, agent }

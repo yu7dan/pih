@@ -16,7 +16,7 @@ import {
   type WorkerTurnStopReportDeps
 } from '../turn-stops/worker-turn-stop-report'
 
-/** A Claude terminal worker's approval id; a chat worker's is its journal item id. */
+/** A terminal worker's approval id; a chat worker's is its journal item id. */
 export const TERMINAL_APPROVAL_ID_PREFIX = 'apr_'
 
 export type ApprovalReportKind = 'open' | 'closed' | 'refined'

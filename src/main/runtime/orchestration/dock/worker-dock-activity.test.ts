@@ -37,7 +37,7 @@ function readyStructuredWorker(handle: string, sessionId: string): string {
     creator: { kind: 'system' },
     maxDepth: 10,
     taskId: task.id,
-    startOptions: { agent: 'claude' }
+    startOptions: { agent: 'pi' }
   })
   db.db
     .prepare('UPDATE dispatch_contexts SET creator_orca_session_id = ? WHERE id = ?')

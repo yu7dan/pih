@@ -35,7 +35,7 @@ const CLAUDE_COMPOSER = '\x1b[?2031h\x1b[?2004h│ ❯  │\x1b[?25h'
 async function reattachedIdleClaude() {
   vi.useFakeTimers()
   const db = new OrchestrationDb(':memory:')
-  const harness = await createRuntime(db, { launchAgent: 'claude', foregroundProcess: 'claude' })
+  const harness = await createRuntime(db, { launchAgent: 'pi', foregroundProcess: 'pi' })
   const { runtime } = harness
   await runtime.listTerminals()
   // A restart reattached this idle process: its composer was drawn before Orca started, and its
@@ -133,7 +133,7 @@ describe('orchestration mailbox crash recovery', () => {
     vi.useFakeTimers()
     const db = new OrchestrationDb(':memory:')
     const harness = await createRuntime(db, {
-      launchAgent: 'antigravity',
+      launchAgent: 'pi',
       foregroundProcess: 'agy'
     })
     const { runtime, write } = harness

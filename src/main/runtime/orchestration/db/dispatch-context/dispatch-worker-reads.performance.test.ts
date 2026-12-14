@@ -62,7 +62,7 @@ function createWorkerChain(hops: number): string[] {
       maxDepth: 50,
       taskId: task.id,
       followUpOf: prev,
-      startOptions: { agent: 'codex' }
+      startOptions: { agent: 'pi' }
     })
     db.failDispatch(dispatch.id, `exit ${i}`, { workerProcessExited: true })
     ids.push(dispatch.id)
@@ -169,7 +169,7 @@ describe('dispatch worker reads stay off the runtime thread', () => {
       creator: { kind: 'system' },
       maxDepth: 50,
       taskId: task.id,
-      startOptions: { agent: 'codex' }
+      startOptions: { agent: 'pi' }
     })
     db.db
       .prepare('UPDATE tasks SET result = ? WHERE id = ?')
@@ -198,7 +198,7 @@ describe('dispatch worker reads stay off the runtime thread', () => {
       creator: { kind: 'session', orcaSessionId: creatorSessionId },
       maxDepth: 50,
       taskId: task.id,
-      startOptions: { agent: 'codex' }
+      startOptions: { agent: 'pi' }
     })
     db.failDispatch(dispatch.id, 'exit 0', { workerProcessExited: true })
     watchThreads()
@@ -292,7 +292,7 @@ describe('dispatch worker reads stay off the runtime thread', () => {
       paneKey,
       connectionId: null,
       state: 'working',
-      agentType: 'claude',
+      agentType: 'pi',
       prompt: '',
       stateStartedAt: 1_000,
       receivedAt: 1_000,
@@ -343,7 +343,7 @@ describe('dispatch worker reads stay off the runtime thread', () => {
       creator: { kind: 'system' },
       maxDepth: 50,
       taskId: task.id,
-      startOptions: { agent: 'claude' }
+      startOptions: { agent: 'pi' }
     })
     db.db
       .prepare(

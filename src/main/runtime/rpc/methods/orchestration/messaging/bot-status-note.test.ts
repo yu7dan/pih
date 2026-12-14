@@ -209,7 +209,7 @@ describe('a bot status to another bot is recorded on its item, not delivered', (
       taskRunId: run.id,
       creator: { kind: 'session', orcaSessionId: caller(RANGER_THREAD).orcaSessionId },
       maxDepth: 10,
-      startOptions: { agent: 'codex' }
+      startOptions: { agent: 'pi' }
     })
     const handle = 'term_worker'
     const paneKey = 'tab_worker:55555555-5555-4555-8555-555555555555'

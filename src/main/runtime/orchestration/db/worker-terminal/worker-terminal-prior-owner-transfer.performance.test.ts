@@ -58,7 +58,7 @@ it('inserts only the outgoing owner on append and reconciles non-append writes',
       taskRunId: run.id,
       creator: { kind: 'system' },
       maxDepth: 3,
-      startOptions: { agent: 'claude' }
+      startOptions: { agent: 'pi' }
     }).dispatch
 
   const owner = start()
@@ -133,7 +133,7 @@ it('retains candidate-parent sender facts across warm custody transfers at 100 a
         taskRunId: run.id,
         creator: { kind: 'system' },
         maxDepth: 3,
-        startOptions: { agent: 'claude' }
+        startOptions: { agent: 'pi' }
       }).dispatch
       db.db
         .prepare(
@@ -216,7 +216,7 @@ it('batches multi-pane cold starts, external-writer rebuilds, and mid-chain inva
       taskRunId: run.id,
       creator: { kind: 'system' },
       maxDepth: 3,
-      startOptions: { agent: 'claude' }
+      startOptions: { agent: 'pi' }
     }).dispatch
     db.db
       .prepare(
@@ -324,7 +324,7 @@ it('batches multi-pane cold starts, external-writer rebuilds, and mid-chain inva
         taskRunId: extRun.id,
         creator: { kind: 'system' },
         maxDepth: 2,
-        startOptions: { agent: 'claude' }
+        startOptions: { agent: 'pi' }
       }).dispatch
       conn1.db
         .prepare(
@@ -369,7 +369,7 @@ it('batches multi-pane cold starts, external-writer rebuilds, and mid-chain inva
       taskRunId: extRun.id,
       creator: { kind: 'system' },
       maxDepth: 2,
-      startOptions: { agent: 'claude' }
+      startOptions: { agent: 'pi' }
     }).dispatch
     conn2.db
       .prepare(

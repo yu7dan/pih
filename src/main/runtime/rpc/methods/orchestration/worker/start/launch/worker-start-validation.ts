@@ -20,6 +20,8 @@ type WorkerStartLaunch = ReturnType<typeof resolveWorkerLaunchPreferences>
 const TERMINAL_WITH_AGENT_REFUSAL =
   '--terminal continues the agent already running there, in its current conversation. To start fresh, use --worktree or --agent without --terminal.'
 
+const DEFAULT_WORKER_AGENT: TuiAgent = 'pi'
+
 export function validateFederatedWorkerStartPlacement(
   params: WorkerStartInput,
   createsWorktree: boolean
@@ -45,19 +47,12 @@ export function validateFederatedWorkerStartPlacement(
   if (params.terminal && params.agent) {
     throw new OrchestrationError('invalid_argument', TERMINAL_WITH_AGENT_REFUSAL)
   }
-  if (!params.terminal && !params.agent) {
-    throw new OrchestrationError(
-      'agent_unconfigured',
-      'A configured --agent is required when remote worker-start creates a terminal.'
-    )
-  }
 }
 
 export function prepareLocalWorkerStart(args: {
   params: WorkerStartInput
   createsWorktree: boolean
   runtime: OrcaRuntimeService
-  openCodeModelLaunchSupported?: boolean
 }): { agent: TuiAgent | undefined; launch: WorkerStartLaunch } {
   const { params, createsWorktree, runtime } = args
   assertWorkerLaunchPreferencesCreateTerminal(params)
@@ -78,14 +73,12 @@ export function prepareLocalWorkerStart(args: {
   }
   return resolveWorkerStartAgent({
     runtime,
-    openCodeModelLaunchSupported: args.openCodeModelLaunchSupported,
     createsWorktree,
     terminal: params.terminal,
     agent: params.agent,
     model: params.model,
     effort: params.effort,
-    inheritedLaunchPreferences: params.inheritedLaunchPreferences,
-    missingAgentMessage: 'A configured --agent is required when worker-start creates a terminal.'
+    inheritedLaunchPreferences: params.inheritedLaunchPreferences
   })
 }
 
@@ -93,7 +86,6 @@ export function prepareFederationAttachmentWorkerStart(args: {
   params: FederationAttachStartInput
   createsWorktree: boolean
   runtime: OrcaRuntimeService
-  openCodeModelLaunchSupported?: boolean
 }): { agent: TuiAgent | undefined; launch: WorkerStartLaunch } {
   const { params, createsWorktree, runtime } = args
   assertWorkerLaunchPreferencesCreateTerminal(params)
@@ -123,21 +115,17 @@ export function prepareFederationAttachmentWorkerStart(args: {
   }
   return resolveWorkerStartAgent({
     runtime,
-    openCodeModelLaunchSupported: args.openCodeModelLaunchSupported,
     createsWorktree,
     surface: 'terminal',
     terminal: params.terminal,
     agent: params.agent,
     model: params.model,
-    effort: params.effort,
-    missingAgentMessage:
-      'A configured --agent is required when federated worker-start creates a terminal.'
+    effort: params.effort
   })
 }
 
 function resolveWorkerStartAgent(args: {
   runtime: OrcaRuntimeService
-  openCodeModelLaunchSupported?: boolean
   createsWorktree: boolean
   surface?: AgentLaunchSurface
   terminal?: string
@@ -145,13 +133,14 @@ function resolveWorkerStartAgent(args: {
   model?: string
   effort?: string
   inheritedLaunchPreferences?: boolean
-  missingAgentMessage: string
 }): { agent: TuiAgent | undefined; launch: WorkerStartLaunch } {
   const agent = args.agent
     ? isTuiAgent(args.agent)
       ? args.agent
       : args.runtime.resolveOrchestrationAgentLauncher?.(args.agent)
-    : undefined
+    : args.terminal
+      ? undefined
+      : DEFAULT_WORKER_AGENT
   if (!args.terminal && !agent) {
     const { disabledTuiAgents } = args.runtime.getClientSettings()
     const agents = TUI_AGENT_AUTO_PICK_ORDER.filter((id) =>
@@ -159,9 +148,7 @@ function resolveWorkerStartAgent(args: {
     )
     throw new OrchestrationError(
       'agent_unconfigured',
-      agents.length
-        ? `${args.missingAgentMessage} Pass --agent with one of: ${agents.join(', ')}.`
-        : args.missingAgentMessage
+      `Unknown agent ${args.agent}.${agents.length ? ` Use --agent with one of: ${agents.join(', ')}.` : ''}`
     )
   }
   if (agent) {
@@ -170,12 +157,13 @@ function resolveWorkerStartAgent(args: {
       agent,
       launch: resolveWorkerLaunchPreferences({
         agent,
-        openCodeModelLaunchSupported: args.openCodeModelLaunchSupported,
         createsWorktree: args.createsWorktree,
         ...(args.surface ? { surface: args.surface } : {}),
         model: args.model,
         effort: args.effort,
-        inheritedLaunchPreferences: args.inheritedLaunchPreferences
+        ...(args.inheritedLaunchPreferences !== undefined
+          ? { inheritedLaunchPreferences: args.inheritedLaunchPreferences }
+          : {})
       })
     }
   }

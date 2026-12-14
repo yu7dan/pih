@@ -62,7 +62,7 @@ async function writeLeadTurn(
   state: 'running' | 'completed',
   openedBy?: string
 ): Promise<void> {
-  const identity = { provider: 'codex' as const, threadId: HOST_TEST_THREAD, turnId, ordinal: 0 }
+  const identity = { provider: 'pi' as const, threadId: HOST_TEST_THREAD, turnId, ordinal: 0 }
   current.providerEvents().appendLifecycleBatch!(
     `${turnId}:${state}`,
     [
@@ -165,7 +165,7 @@ async function askFromRoomWorker(wakes: number, { directSend = false } = {}) {
         expectedRuntimeFence: null,
         payloadFingerprint: ''
       },
-      providerHandle: { kind: 'codex', threadId: 'engineer-thread' }
+      providerHandle: { kind: 'pi', threadId: 'engineer-thread' }
     })
   )
   expect(attached).toMatchObject({ ok: true })
@@ -182,7 +182,7 @@ async function askFromRoomWorker(wakes: number, { directSend = false } = {}) {
   current.dispatch.mockResolvedValue({
     state: 'accepted',
     providerIdentity: {
-      provider: 'codex',
+      provider: 'pi',
       threadId: 'engineer-thread',
       turnId: 'engineer-work',
       ordinal: 0

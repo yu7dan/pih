@@ -222,7 +222,7 @@ describe('worker release stays within its own custody', () => {
         paneKey: workerPaneKey,
         processIncarnation: workerIncarnation,
         connectionId: null,
-        agent: 'claude',
+        agent: 'pi',
         providerSession: {
           key: 'session_id',
           id: 'predecessor-session',
@@ -472,7 +472,7 @@ describe('worker release stays within its own custody', () => {
       dispatchId: successor,
       resourceId,
       kind: 'transcript_pin',
-      content: '{"version":3,"agent":"claude","sessionId":"successor-session"}',
+      content: '{"version":3,"agent":"pi","sessionId":"successor-session"}',
       archiveSource: 'transcript',
       archiveStatus: 'captured'
     })

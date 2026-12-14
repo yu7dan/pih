@@ -1,7 +1,6 @@
 import { isRootAgentJournalItem } from '../../../../../shared/agent-session/journal/agent-session-journal-producer'
 import type { AgentJournalRenderItem } from '../../../../../shared/agent-session/journal/agent-session-journal-types'
 import { readAgentJournalTurn } from '../../../../../shared/agent-session/lifecycle/records/agent-session-turn-record'
-import { codexCollabRowAgentIds } from '../../../../../shared/agent-hook-listener/providers/codex/codex-collab-agent-tools'
 import { chatWorkerDispatches } from './chat-worker-error-escalation'
 import { hostJournal, type ChatModelWaitJournal } from './chat-model-wait-journal'
 import {
@@ -14,7 +13,7 @@ import { WORKER_MODEL_WAIT_MS, WORKER_QUIET_TOOL_WAIT_MS } from './worker-model-
 
 export type { ChatModelWaitJournal } from './chat-model-wait-journal'
 
-type RunningTool = { name: string; waitingFor?: string[] }
+type RunningTool = { name: string }
 type Watch = ChatWorkerModelWaitReportState & {
   turnKey: string
   turnItemId?: string
@@ -201,7 +200,7 @@ export class ChatWorkerModelWait {
   }
 
   private classify(sessionId: string, watch: Watch, item: AgentJournalRenderItem): void {
-    const { body, itemId, turnScope, agentId } = item
+    const { body, itemId, turnScope } = item
     const inTurn = turnScope?.kind !== 'turn' || turnScope.turnItemId === watch.turnItemId
     if (inTurn && (body.kind !== 'tool-call' || body.state !== 'running')) {
       watch.tools.delete(itemId)
@@ -218,12 +217,8 @@ export class ChatWorkerModelWait {
       return
     }
     if (!isRootAgentJournalItem(item)) {
-      // A Codex wait can make progress in another turn, but only through a helper it names.
       for (const tool of watch.tools.values()) {
-        if (
-          (inTurn && tool.name !== 'wait_agent') ||
-          (agentId && tool.waitingFor?.includes(agentId))
-        ) {
+        if (inTurn && tool.name !== 'wait_agent') {
           this.recordActivity(watch, true)
           return
         }
@@ -246,12 +241,7 @@ export class ChatWorkerModelWait {
       return
     }
     if (body.kind === 'tool-call' && body.state === 'running') {
-      if (body.name === 'wait_agent') {
-        watch.tools.set(itemId, {
-          name: body.name,
-          waitingFor: codexCollabRowAgentIds(body.input)
-        })
-      } else if (watch.tools.get(itemId)?.name !== body.name) {
+      if (watch.tools.get(itemId)?.name !== body.name) {
         watch.tools.set(itemId, { name: body.name })
       }
     }

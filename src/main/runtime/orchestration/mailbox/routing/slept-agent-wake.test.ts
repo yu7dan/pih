@@ -102,7 +102,7 @@ describe('Agent-slept window pane wake', () => {
     })
 
     await waitForWorkerAgentReady(runtime, handle, {
-      agent: 'codex',
+      agent: 'pi',
       reusesTerminal: true,
       timeoutMs: 5_000
     })
@@ -364,7 +364,7 @@ describe('Agent-slept window pane wake', () => {
     // The pane's saved sleep record, which names the handle it slept under.
     internals.sleepingRecords.set(PANE_KEY, {
       paneKey: PANE_KEY,
-      agent: 'codex',
+      agent: 'pi',
       terminalHandle: handle
     })
     const waiting = runtime.waitForTerminal(handle, { condition: 'exit', timeoutMs: 5_000 })
@@ -538,7 +538,7 @@ function saveSleepRecord(
         paneKey: PANE_KEY,
         tabId: TAB_ID,
         worktreeId: WORKTREE_ID,
-        agent: 'codex',
+        agent: 'pi',
         origin: 'worktree-sleep',
         state: 'done',
         prompt: '',

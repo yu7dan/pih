@@ -18,7 +18,7 @@ import type { RunningStructuredSession } from '../session-lineage/structured-ses
 export type OrchestrationAddressableAgent = {
   handle: string
   worktreeId: string
-  /** Absent means "unknown", and `@claude`/`@codex` fail closed on it, exactly as for a pane. */
+  /** Absent means "unknown", and agent groups fail closed on it, exactly as for a pane. */
   agentIdentity?: TerminalAgent
 }
 

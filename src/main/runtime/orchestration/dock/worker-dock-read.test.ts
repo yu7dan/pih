@@ -29,9 +29,9 @@ function worker() {
     maxDepth: 10,
     taskId: task.id,
     startOptions: {
-      agent: 'codex',
+      agent: 'pi',
       model: 'requested-model',
-      launch: { effective: { agent: 'codex', model: 'recorded-model', effort: null } }
+      launch: { effective: { agent: 'pi', model: 'recorded-model', effort: null } }
     }
   })
   db.db
@@ -476,7 +476,7 @@ describe('worker dock lifecycle projection', () => {
       creator: { kind: 'session', orcaSessionId: session },
       maxDepth: 10,
       taskId: task.id,
-      startOptions: { agent: 'codex' }
+      startOptions: { agent: 'pi' }
     })
     const snapshots: ReturnType<typeof read>[] = []
     const stop = subscribeWorkerDock(db, party, (snapshot) => snapshots.push(snapshot))

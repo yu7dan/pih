@@ -35,10 +35,8 @@ export function terminalRequestError(
   if (!fact) {
     return null
   }
-  const provider = adapterLimit?.provider ?? 'claude'
   const words = agentSessionFailureWords(fact, {
-    agentName: adapterLimit?.label ?? 'Claude',
-    ...(provider === 'claude' || provider === 'codex' ? { provider } : {}),
+    agentName: adapterLimit?.label ?? 'Pi',
     surface: 'row'
   })
   const error = failureRequestError(words.text, fact)
@@ -53,7 +51,7 @@ export function terminalRequestError(
     ...(resetsAt !== undefined ? { usageLimit: { resetsAt } } : {}),
     facts: {
       stopReason: 'errored',
-      agent: row.agentType ?? 'claude',
+      agent: row.agentType ?? 'pi',
       turnOutcome: 'failure',
       failureKind: fact.kind,
       error: text,
