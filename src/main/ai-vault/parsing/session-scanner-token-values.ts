@@ -39,6 +39,29 @@ export function tokenTotal(value: unknown): number {
   return fields.reduce<number>((total, current) => total + numberValue(current), 0)
 }
 
+export function usageCostTotal(value: unknown): number {
+  const usage = asRecord(value)
+  if (!usage) {
+    return 0
+  }
+  const cost = usage.cost
+  if (typeof cost === 'number') {
+    return Number.isFinite(cost) && cost > 0 ? cost : 0
+  }
+  const record = asRecord(cost)
+  if (!record) {
+    return 0
+  }
+  const explicit = numberValue(record.total)
+  if (explicit > 0) {
+    return explicit
+  }
+  return ['input', 'output', 'cacheRead', 'cacheWrite'].reduce<number>(
+    (total, key) => total + numberValue(record[key]),
+    0
+  )
+}
+
 export function copilotModelMetricsTotal(metrics: Record<string, unknown>): number {
   let total = 0
   for (const metric of Object.values(metrics)) {
