@@ -4,7 +4,6 @@ import { join } from 'node:path'
 import { expect, type ElectronApplication, type Page } from '@stablyai/playwright-test'
 import type { ArtifactListItem } from '../../../src/shared/artifacts/artifacts'
 import { test as electronTest } from '../desktop/electron-fixtures/orca-app'
-import type { JiraIssue } from '../../../src/shared/jira/jira-types'
 import { waitForSessionReady } from '../desktop/renderer-probes/store'
 
 type Destination = 'artifacts' | 'automations' | 'skills' | 'tasks'
@@ -156,7 +155,7 @@ export async function seedAutomations(page: Page): Promise<void> {
 
 export async function seedTaskProviders(
   orcaPage: Page,
-  jiraIssues: JiraIssue[] = []
+  jiraIssues: unknown[] = []
 ): Promise<void> {
   await waitForSessionReady(orcaPage)
   await orcaPage.evaluate(async (issues) => {

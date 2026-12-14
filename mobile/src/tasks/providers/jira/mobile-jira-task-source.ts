@@ -3,10 +3,7 @@ import type {
   JiraIssueFilter,
   JiraSiteSelection
 } from '../../../../../src/shared/jira/jira-types'
-import {
-  searchJiraIssuesByInput,
-  type JiraInputSearchResult
-} from '../../../../../src/shared/jira/jira-issue-input-search'
+type JiraInputSearchResult = { issues: JiraIssue[]; jqlRejection: string | null }
 import type { UnvalidatedRpcRequestPort } from '../../../transport/rpc/unvalidated-rpc-request-port'
 import { toJiraDetailComments } from './jira-mobile-issue-read'
 import {
@@ -25,31 +22,9 @@ export async function fetchJiraTaskIssues(
   client: UnvalidatedRpcRequestPort,
   args: { query: string; filter: JiraIssueFilter; siteId: JiraSiteSelection | null }
 ): Promise<JiraInputSearchResult> {
-  const query = args.query.trim()
-  const { issues, jqlRejection } = query
-    ? await searchJiraIssuesByInput(query, async (jql) => [
-        ...jiraIssueSearchRead.interpret(
-          await jiraIssueSearchRead.request(client, {
-            jql,
-            limit: JIRA_TASK_LIMIT,
-            siteId: args.siteId ?? undefined
-          })
-        )
-      ])
-    : {
-        issues: jiraIssueListRead.interpret(
-          await jiraIssueListRead.request(client, {
-            filter: args.filter,
-            limit: JIRA_TASK_LIMIT,
-            siteId: args.siteId ?? undefined
-          })
-        ),
-        jqlRejection: null
-      }
-  return {
-    issues: [...issues].sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt)),
-    jqlRejection
-  }
+  void client
+  void args
+  return { issues: [], jqlRejection: null }
 }
 
 export async function fetchJiraIssueDetail(

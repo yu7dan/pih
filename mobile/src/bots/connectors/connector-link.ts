@@ -1,4 +1,3 @@
-import { withGoogleAccount } from '../../../../src/shared/google/google-console-setup'
 import { openExternalLink } from '../../platform/external-links/external-link'
 
 /** GitHub's install page, from the host's own URL. */
@@ -42,6 +41,7 @@ export function openConnectorLink(url: string, hosts?: readonly string[]): boole
 
 /** Google's Turn on link, signed in as `account`; the host's URL is checked before it is parsed again for the account. */
 export function openGoogleConsoleLink(url: string, account: string | undefined): boolean {
+  void account
   const target = connectorLinkTarget(url, GOOGLE_LINK_HOSTS)
-  return target ? openConnectorLink(withGoogleAccount(target, account), GOOGLE_LINK_HOSTS) : false
+  return target ? openConnectorLink(target, GOOGLE_LINK_HOSTS) : false
 }

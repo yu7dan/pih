@@ -58,7 +58,6 @@ import { useTaskCommentDraft, useTaskCreateDraft } from '../item-detail/task-dra
 import { bindTrackerAccount, type TrackerAccountBinding } from '../task-list/tracker-account-host'
 import { useMobileJiraConnectionState } from '../providers/jira/use-mobile-jira-connection-state'
 import type { JiraIssueFilter } from '../../../../src/shared/jira/jira-types'
-import { JIRA_MOBILE_CONNECT_RUNTIME_CAPABILITY } from '../../../../src/shared/work-items/task-source-runtime-capabilities'
 
 export function useMobileTasksRouteAndItemState() {
   const { hostId, taskSource } = useLocalSearchParams<{ hostId: string; taskSource?: string }>()
@@ -127,7 +126,7 @@ export function useMobileTasksRouteAndItemState() {
       ? bindTrackerAccount(client, hostCapabilities, hostId)
       : null
   }, [client, hostCapabilities, hostId])
-  const jiraConnectSupported = hostCapabilities.includes(JIRA_MOBILE_CONNECT_RUNTIME_CAPABILITY)
+  const jiraConnectSupported = false
   const [showJiraConnect, setShowJiraConnect] = useState(false)
   const jiraAccountBindingRef = useRef<TrackerAccountBinding | null>(null)
   // Called as Jira setup opens; its connect and the status read after it share one host.

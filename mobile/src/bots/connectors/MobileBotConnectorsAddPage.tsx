@@ -3,7 +3,6 @@ import type { ReactNode } from 'react'
 import { botLinearWorkspaces, botSlackApps } from '../../../../src/shared/bot-types'
 import { isBotAppTool } from '../../../../src/shared/bots/bot-connector-entries'
 import { botMcpAppUrl } from '../../../../src/shared/bots/bot-mcp-apps'
-import { COMPOSIO_CURATED_APPS } from '../../../../src/shared/composio/composio-curated-apps'
 import { useMobileTranslation } from '../../i18n/use-mobile-translation'
 import type { useMobileComposio } from '../../session/native-chat/transcript/bot-cards/mobile-composio-store'
 import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
@@ -72,12 +71,6 @@ export function MobileBotConnectorsAddPage(props: {
           manage: list
         },
         {
-          id: 'google',
-          added: props.bot.google === true,
-          add: () => props.setPage({ kind: 'google-connect', from: props.page }),
-          manage: list
-        },
-        {
           id: 'webhooks',
           added: props.hasWebhooks,
           // As the desktop: the bot sets hooks up with you in chat.
@@ -88,7 +81,7 @@ export function MobileBotConnectorsAddPage(props: {
         }
       ]}
       composio={{
-        curated: COMPOSIO_CURATED_APPS,
+        curated: [],
         active: signIns
           .filter((connection) => connection.status === 'active')
           .map((connection) => connection.app),

@@ -25,9 +25,7 @@ import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
 import { useMobileColors } from '../../theme/use-mobile-color-scheme'
 import { MobileConnectorLogo } from '../MobileConnectorSourceIcon'
 import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
-import { AppLogo } from './MobileBotComposio'
-import { useComposioCatalog } from './use-composio-catalog'
-import { botMcpAppLine, composioCuratedAppLine } from '../../../../src/shared/bots/bot-app-lines'
+import { botMcpAppLine } from '../../../../src/shared/bots/bot-app-lines'
 
 type Filter = BotAppCategory | 'mine' | null
 
@@ -59,7 +57,7 @@ export function AppLogoMark({ slug }: { slug: string }) {
   const styles = useThemedStyles(stylesSheet)
   return (
     <View style={styles.logo}>
-      <AppLogo slug={slug} size={ICON} />
+      <View style={{ width: ICON, height: ICON }} />
     </View>
   )
 }
@@ -160,29 +158,8 @@ export function MobileBotAddConnector(props: {
         (filter === 'mine' ? props.apps.added.has(app.id) : app.category === filter)) &&
       (needle === '' || `${app.name} ${botMcpAppLine(app, t)}`.toLocaleLowerCase().includes(needle))
   )
-  const { composio } = props
-  const added = (slug: string) => composio.active.includes(slug)
-  // An app listed above is offered there, not again under Composio, as the desktop does.
-  const direct = new Set(mcpApps.flatMap((app) => app.composio ?? []))
-  // Browsing or searching with a key reads Composio's whole catalog, as the desktop's does.
-  const fromCatalog = composio.catalog !== null && (browsing || needle !== '') && filter === null
-  const catalog = useComposioCatalog(
-    composio.catalog?.client ?? null,
-    composio.catalog?.botId ?? '',
-    fromCatalog ? query.trim() : null
-  )
-  const curated = new Map(composio.curated.map((app) => [app.slug, app]))
-  const apps: readonly { slug: string; name: string }[] = fromCatalog
-    ? catalog.apps
-    : composio.curated.filter(
-        (app) =>
-          // Unless signed in already: that sign-in is the bot's, listed as Added.
-          (!direct.has(app.slug) || added(app.slug)) &&
-          (filter === null || (filter === 'mine' && added(app.slug))) &&
-          (needle === '' ||
-            `${app.name} ${composioCuratedAppLine(app, t)}`.toLocaleLowerCase().includes(needle))
-      )
-  const appsShown = fromCatalog || browsing || needle !== '' ? apps : apps.slice(0, COMPOSIO_SHOWN)
+  const apps: readonly { slug: string; name: string }[] = []
+  void browsing
   const categories = BOT_APP_CATEGORIES.filter(
     (category) =>
       listed.some((option) => CATEGORY[option.id] === category) ||
@@ -236,8 +213,7 @@ export function MobileBotAddConnector(props: {
     )
   }
 
-  const nothing =
-    shown.length === 0 && mcpShown.length === 0 && apps.length === 0 && !catalog.loading
+  const nothing = shown.length === 0 && mcpShown.length === 0 && apps.length === 0
   return (
     <>
       <SheetHeader
@@ -300,54 +276,6 @@ export function MobileBotAddConnector(props: {
                   />
                 )
               })}
-            </SettingsSection>
-          ) : null}
-          {apps.length > 0 || fromCatalog ? (
-            <SettingsSection
-              title={t('bots.composio.group', 'More apps with Composio')}
-              first={shown.length === 0 && mcpShown.length === 0}
-              separatorInset={LIST_LEADING_INSET}
-            >
-              {appsShown.map((app) => {
-                const own = curated.get(app.slug)
-                return (
-                  <ListRow
-                    emphasis="content"
-                    key={app.slug}
-                    leading={<AppLogoMark slug={app.slug} />}
-                    title={app.name}
-                    subtitle={own ? composioCuratedAppLine(own, t) : undefined}
-                    subtitleLines={1}
-                    value={added(app.slug) ? addedValue : undefined}
-                    navigates
-                    disabled={props.disabled}
-                    onPress={() => composio.onPick(app)}
-                  />
-                )
-              })}
-              {fromCatalog && catalog.loading ? (
-                <ListRow
-                  leading={null}
-                  title={t('bots.composio.loading', 'Reading Composio’s apps…')}
-                />
-              ) : fromCatalog && catalog.failed ? (
-                <ListRow
-                  leading={null}
-                  title={t('bots.composio.unreadShort', 'Couldn’t load Composio’s apps.')}
-                />
-              ) : catalog.more ? (
-                <ListRow
-                  leading={null}
-                  title={t('bots.composio.showMore', 'Show more')}
-                  onPress={catalog.more}
-                />
-              ) : !fromCatalog && appsShown.length < apps.length ? (
-                <ListRow
-                  leading={null}
-                  title={t('bots.apps.composio.browseAll', 'Browse Composio apps')}
-                  onPress={() => setBrowsing(true)}
-                />
-              ) : null}
             </SettingsSection>
           ) : null}
         </>

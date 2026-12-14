@@ -10,7 +10,6 @@ import {
 import type { RpcClient } from '../../../transport/rpc/rpc-client-contract'
 import type { JiraSite, JiraSiteSelection } from '../../../../../src/shared/jira/jira-types'
 import {
-  isBlockingJiraUrlIntent,
   type SmartWorkspaceSourceRow as SourceRow,
   type SmartNameMode
 } from '../../../../../src/shared/new-workspace/smart-workspace-source-results'
@@ -110,8 +109,7 @@ export function SmartWorkspaceSourceDrawer({
   const effectiveMode = availableModes.includes(mode) ? mode : (availableModes[0] ?? 'text')
 
   // Keep pasted Jira URLs reachable in Smart mode without repo connection; resolving one issue does not touch repo.
-  const jiraUrlIntent =
-    availability.jiraAvailable && isBlockingJiraUrlIntent(effectiveMode, composer.name)
+  const jiraUrlIntent = false
   // Only Linear/Jira search works without repo; other provider/branch searches need connected repo-backed target.
   const searchEnabled =
     visible && (effectiveMode === 'linear' || effectiveMode === 'jira' || jiraUrlIntent || sshReady)

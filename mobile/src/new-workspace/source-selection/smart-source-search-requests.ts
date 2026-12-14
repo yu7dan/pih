@@ -5,8 +5,6 @@ import type { LinearIssue } from '../../../../src/shared/linear/issue-types'
 import type { BaseRefSearchResult } from '../../../../src/shared/repository/repo-types'
 import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
 import type { JiraIssue, JiraSiteSelection } from '../../../../src/shared/jira/jira-types'
-import { getJiraIssueSearchQuery } from '../../../../src/shared/new-workspace/smart-workspace-source-results'
-import { searchJiraIssuesByKeyOrText } from '../../../../src/shared/jira/jira-issue-input-search'
 import { jiraIssueSearchRead } from '../../tasks/providers/jira/mobile-jira-operations'
 import { repoBaseRefSearchRead } from '../../source-control/branches/mobile-repo-base-ref-operations'
 import {
@@ -92,23 +90,11 @@ export async function searchLinearIssues(
 }
 
 export async function searchJiraIssues(
-  client: RpcClient,
-  query: string,
-  siteId: JiraSiteSelection | null | undefined
+  _client: RpcClient,
+  _query: string,
+  _siteId: JiraSiteSelection | null | undefined
 ): Promise<JiraIssue[]> {
-  const searchable = getJiraIssueSearchQuery(query)
-  if (!searchable) {
-    return []
-  }
-  return searchJiraIssuesByKeyOrText(searchable, async (jql) => [
-    ...jiraIssueSearchRead.interpret(
-      await jiraIssueSearchRead.request(client, {
-        jql,
-        limit: JIRA_LIMIT,
-        siteId: siteId ?? undefined
-      })
-    )
-  ])
+  return []
 }
 
 export async function searchBranches(
