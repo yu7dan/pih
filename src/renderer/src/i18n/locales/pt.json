@@ -1703,28 +1703,15 @@
         "german": "Deutsch"
       },
       "statusBar": {
-        "claudeToggleDescription": "Mostra o uso de tokens e custo do Claude para o espaço de trabalho ativo.",
-        "codexToggleDescription": "Mostra o uso de tokens e custo do Codex para o espaço de trabalho ativo.",
-        "geminiToggleDescription": "Mostra o uso de tokens e custo do Gemini para o espaço de trabalho ativo.",
-        "opencodeGoToggleDescription": "Mostra o uso de tokens e custo do OpenCode Go para o espaço de trabalho ativo.",
-        "kimiToggleDescription": "Mostra o uso da assinatura do Kimi para o espaço de trabalho ativo.",
-        "minimaxToggleDescription": "Mostra o uso da assinatura do MiniMax para o espaço de trabalho ativo.",
         "sshToggleDescription": "Mostra hosts SSH e hosts remotos do Orca configurados quando disponíveis.",
         "resourceUsageToggleDescription": "Mostra o Gerenciador de Recursos. Clique para ver CPU, memória, sessões, controles do daemon e varreduras de disco do espaço de trabalho.",
         "portsToggleDescription": "Mostra as portas ativas do espaço de trabalho. Clique para ver portas específicas do espaço de trabalho e listeners externos.",
-        "grokToggleDescription": "Mostra o uso de créditos da assinatura do Grok quando conectado via Grok CLI.",
-        "cursorToggleDescription": "Mostrar o uso do plano Cursor quando você estiver conectado via cursor-agent ou Cursor IDE.",
-        "zcodeToggleDescription": "Mostrar o uso da cota do ZCode Coding Plan.",
-        "museToggleDescription": "Mostrar a cota da assinatura Muse pela Muse CLI.",
         "gitBlameTitle": "Git blame",
         "gitBlameDescription": "Mostrar na barra de status quem alterou por último a linha do cursor.",
         "gitBlameKeywordBlame": "blame",
         "gitBlameKeywordAuthor": "autor",
         "gitBlameKeywordCommit": "commit",
-        "gitBlameToggleDescription": "Mostrar o autor e a idade da linha do cursor. Clique para abrir o commit.",
-        "antigravityToggleDescription": "Mostra o uso da assinatura do Antigravity para o espaço de trabalho ativo.",
-        "copilotToggleDescription": "Mostra os créditos de IA restantes na sua conta do GitHub Copilot CLI.",
-        "deepseekToggleDescription": "Mostra o saldo pré-pago da API DeepSeek."
+        "gitBlameToggleDescription": "Mostrar o autor e a idade da linha do cursor. Clique para abrir o commit."
       },
       "menuBarIcon": {
         "description": "Mantém um atalho do Orca e um indicador de atividade na barra de menus do macOS.",
@@ -2059,12 +2046,7 @@
         "customCommandDescription": "Linha de comando compartilhada pelas receitas que selecionam Comando personalizado. Use {prompt} para passar a entrada como argumento; caso contrário, ela será enviada ao stdin.",
         "saveFailed": "Não foi possível salvar as configurações de nomes dos chats.",
         "searchAgent": "agente",
-        "searchTemplate": "modelo de comando",
-        "antigravity": "Gerar títulos dos chats com o Antigravity",
-        "antigravityEnterprise": "Envia a primeira mensagem de cada chat ao Antigravity para dar nome ao chat, o que usa sua cota do Gemini Enterprise.",
-        "antigravityApiKey": "Envia a primeira mensagem de cada chat ao Antigravity para dar nome ao chat, com cobrança na sua chave de API do Gemini.",
-        "antigravityAgentPlatform": "Envia a primeira mensagem de cada chat ao Antigravity para dar nome ao chat, com cobrança no seu projeto do Google Cloud.",
-        "antigravityGoogle": "Envia a primeira mensagem de cada chat ao Antigravity para dar nome ao chat, o que usa a cota do Antigravity da sua conta Google."
+        "searchTemplate": "modelo de comando"
       },
       "providers": {
         "title": "Provedores",
@@ -2392,7 +2374,6 @@
         "deleteNotConfigured": "o endpoint de upload de diagnósticos não está configurado para este build",
         "createFailed": "Não foi possível criar o arquivo de revisão",
         "openFailed": "Não foi possível abrir o arquivo de revisão",
-        "sendFailed": "Não foi possível enviar os diagnósticos",
         "discardFailed": "Não foi possível descartar o arquivo de revisão",
         "deleteFailed": "Não foi possível excluir os diagnósticos enviados"
       }
@@ -24961,10 +24942,6 @@
           "unsupported": "Atualize o Orca em {{host}} para usar esta configuração lá.",
           "cancel": "Cancelar",
           "turnOn": "Ativar",
-          "codexHistoryBadge": "Histórico do Codex: {{size}}",
-          "codexHistoryBadgeAtLeast": "Histórico do Codex: {{size}}+",
-          "codexHistoryTooltip": "Espaço que o Codex usa para o próprio histórico de chats em {{host}}, incluindo chats de espaços de trabalho que você ainda tem.",
-          "codexHistoryTooltipAtLeast": "O Codex usa pelo menos este espaço para o próprio histórico de chats em {{host}}, incluindo chats de espaços de trabalho que você ainda tem.",
           "chat": "chat",
           "transcripts": "transcrições",
           "diskSpace": "espaço em disco",
@@ -24972,10 +24949,6 @@
           "chatHistory": "excluir histórico de chats",
           "orcaConfirmTitle": "Excluir os chats do Orca dos espaços de trabalho excluídos?",
           "orcaConfirmDescription": "O Orca vai excluir os chats dele de espaços de trabalho que não existem mais, incluindo os excluídos antes de hoje. Os chats dos espaços de trabalho que você ainda tem são mantidos. Chats excluídos não podem ser recuperados.",
-          "cliConfirmTitle": "Excluir o histórico do Claude Code e do Codex dos espaços de trabalho excluídos?",
-          "cliConfirmDescription": "O Orca vai excluir os chats do Claude Code e do Codex de espaços de trabalho que não existem mais, incluindo os excluídos antes de hoje. Os chats dos espaços de trabalho que você ainda tem são mantidos. Chats excluídos não podem ser recuperados.",
-          "cliTitle": "Excluir o histórico do Claude Code e do Codex quando um espaço de trabalho for excluído",
-          "cliDescription": "As transcrições do Claude Code e do Codex de espaços de trabalho excluídos são removidas automaticamente para liberar espaço em disco. Elas não podem ser recuperadas.",
           "orcaTitle": "Excluir os chats do Orca quando um espaço de trabalho for excluído",
           "orcaDescription": "Os chats do Orca de espaços de trabalho excluídos são removidos automaticamente para liberar espaço em disco. Eles não podem ser recuperados.",
           "legacyTitle": "Excluir o histórico de agentes quando um espaço de trabalho for excluído",

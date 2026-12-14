@@ -802,12 +802,7 @@
         "customCommandDescription": "Gemeinsame Befehlszeile für Rezepte mit der Auswahl „Benutzerdefinierter Befehl“. Mit {prompt} die Eingabe als Argument übergeben; andernfalls wird sie an stdin weitergeleitet.",
         "saveFailed": "Die Einstellungen für Chat-Namen konnten nicht gespeichert werden.",
         "searchAgent": "Agent",
-        "searchTemplate": "Befehlsvorlage",
-        "antigravity": "Chat-Titel mit Antigravity generieren",
-        "antigravityEnterprise": "Sendet die erste Nachricht jedes Chats an Antigravity, um ihn zu benennen, und verbraucht dabei dein Gemini-Enterprise-Kontingent.",
-        "antigravityApiKey": "Sendet die erste Nachricht jedes Chats an Antigravity, um ihn zu benennen, abgerechnet über deinen Gemini-API-Schlüssel.",
-        "antigravityAgentPlatform": "Sendet die erste Nachricht jedes Chats an Antigravity, um ihn zu benennen, abgerechnet über dein Google-Cloud-Projekt.",
-        "antigravityGoogle": "Sendet die erste Nachricht jedes Chats an Antigravity, um ihn zu benennen, und verbraucht dabei das Antigravity-Kontingent deines Google-Kontos."
+        "searchTemplate": "Befehlsvorlage"
       },
       "providers": {
         "title": "Anbieter",
@@ -913,28 +908,15 @@
         "german": "Deutsch"
       },
       "statusBar": {
-        "claudeToggleDescription": "Token-Verbrauch und Kosten von Claude für den aktiven Arbeitsbereich anzeigen.",
-        "codexToggleDescription": "Token-Verbrauch und Kosten von Codex für den aktiven Arbeitsbereich anzeigen.",
-        "geminiToggleDescription": "Token-Verbrauch und Kosten von Gemini für den aktiven Arbeitsbereich anzeigen.",
-        "opencodeGoToggleDescription": "Token-Verbrauch und Kosten von OpenCode Go für den aktiven Arbeitsbereich anzeigen.",
-        "kimiToggleDescription": "Nutzung des Kimi-Abonnements für den aktiven Arbeitsbereich anzeigen.",
-        "minimaxToggleDescription": "Nutzung des MiniMax-Abonnements für den aktiven Arbeitsbereich anzeigen.",
         "sshToggleDescription": "Konfigurierte SSH-Hosts und entfernte Orca-Hosts anzeigen, sofern vorhanden.",
         "resourceUsageToggleDescription": "Den Ressourcenverwaltung anzeigen. Ein Klick öffnet eine Übersicht mit CPU- und Arbeitsspeichernutzung, Sitzungen, Daemon-Steuerung und Speicherplatzanalysen für Arbeitsbereiche.",
         "portsToggleDescription": "Aktive Ports der Arbeitsbereiche anzeigen. Ein Klick zeigt Ports des Arbeitsbereichs und externe lauschende Dienste an.",
-        "grokToggleDescription": "Credit-Verbrauch des Grok-Abonnements bei Anmeldung über Grok CLI anzeigen.",
-        "cursorToggleDescription": "Nutzung des Cursor-Tarifs bei Anmeldung über cursor-agent oder Cursor IDE anzeigen.",
-        "zcodeToggleDescription": "Kontingentnutzung des ZCode Coding Plan anzeigen.",
-        "museToggleDescription": "Muse-Abonnementkontingent aus der Muse CLI anzeigen.",
         "gitBlameTitle": "Git Blame",
         "gitBlameDescription": "Zeigt in der Statusleiste, wer die Zeile am Cursor zuletzt geändert hat.",
         "gitBlameKeywordBlame": "blame",
         "gitBlameKeywordAuthor": "Autor",
         "gitBlameKeywordCommit": "Commit",
-        "gitBlameToggleDescription": "Autor und Alter der Zeile am Cursor anzeigen. Klicke darauf, um den Commit zu öffnen.",
-        "antigravityToggleDescription": "Nutzung des Antigravity-Abonnements für den aktiven Arbeitsbereich anzeigen.",
-        "copilotToggleDescription": "Verbleibendes KI-Guthaben für dein GitHub Copilot CLI-Konto anzeigen.",
-        "deepseekToggleDescription": "DeepSeek-API-Prepaid-Guthaben anzeigen."
+        "gitBlameToggleDescription": "Autor und Alter der Zeile am Cursor anzeigen. Klicke darauf, um den Commit zu öffnen."
       },
       "menuBarIcon": {
         "description": "Eine Orca-Verknüpfung und eine Aktivitätsanzeige in der macOS-Menüleiste anzeigen.",
@@ -1611,7 +1593,6 @@
         "deleteNotConfigured": "der Upload-Endpunkt für Diagnosedaten ist für diesen Build nicht konfiguriert",
         "createFailed": "Datei zur Prüfung konnte nicht erstellt werden",
         "openFailed": "Datei zur Prüfung konnte nicht geöffnet werden",
-        "sendFailed": "Diagnosedaten konnten nicht gesendet werden",
         "discardFailed": "Datei zur Prüfung konnte nicht verworfen werden",
         "deleteFailed": "Gesendete Diagnosedaten konnten nicht gelöscht werden"
       }
@@ -23799,10 +23780,6 @@
           "unsupported": "Aktualisiere Orca auf {{host}}, um diese Einstellung dort zu verwenden.",
           "cancel": "Abbrechen",
           "turnOn": "Aktivieren",
-          "codexHistoryBadge": "Codex-Verlauf: {{size}}",
-          "codexHistoryBadgeAtLeast": "Codex-Verlauf: {{size}}+",
-          "codexHistoryTooltip": "Speicherplatz, den Codex auf {{host}} für seinen eigenen Chatverlauf verwendet, einschließlich Chats aus Arbeitsbereichen, die du noch hast.",
-          "codexHistoryTooltipAtLeast": "Codex verwendet auf {{host}} mindestens so viel Speicherplatz für seinen eigenen Chatverlauf, einschließlich Chats aus Arbeitsbereichen, die du noch hast.",
           "chat": "Chat",
           "transcripts": "Transkripte",
           "diskSpace": "Speicherplatz",
@@ -23810,10 +23787,6 @@
           "chatHistory": "Chatverlauf löschen",
           "orcaConfirmTitle": "Orca-Chats aus gelöschten Arbeitsbereichen löschen?",
           "orcaConfirmDescription": "Orca löscht seine Chats aus Arbeitsbereichen, die nicht mehr existieren, auch aus solchen, die vor heute gelöscht wurden. Chats aus Arbeitsbereichen, die du noch hast, bleiben erhalten. Gelöschte Chats lassen sich nicht wiederherstellen.",
-          "cliConfirmTitle": "Claude-Code- und Codex-Verlauf aus gelöschten Arbeitsbereichen löschen?",
-          "cliConfirmDescription": "Orca löscht Claude-Code- und Codex-Chats aus Arbeitsbereichen, die nicht mehr existieren, auch aus solchen, die vor heute gelöscht wurden. Chats aus Arbeitsbereichen, die du noch hast, bleiben erhalten. Gelöschte Chats lassen sich nicht wiederherstellen.",
-          "cliTitle": "Claude-Code- und Codex-Verlauf beim Löschen eines Arbeitsbereichs löschen",
-          "cliDescription": "Claude-Code- und Codex-Transkripte aus gelöschten Arbeitsbereichen werden automatisch entfernt, um Speicherplatz freizugeben. Sie lassen sich nicht wiederherstellen.",
           "orcaTitle": "Orca-Chats beim Löschen eines Arbeitsbereichs löschen",
           "orcaDescription": "Orca-Chats aus gelöschten Arbeitsbereichen werden automatisch entfernt, um Speicherplatz freizugeben. Sie lassen sich nicht wiederherstellen.",
           "legacyTitle": "Agentenverlauf beim Löschen eines Arbeitsbereichs löschen",

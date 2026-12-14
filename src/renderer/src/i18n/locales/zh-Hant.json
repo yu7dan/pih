@@ -774,12 +774,7 @@
         "customCommandDescription": "選擇「自訂命令」的操作方案共用此命令列。使用 {prompt} 將輸入作為引數傳遞，否則會以管線傳送至標準輸入。",
         "saveFailed": "無法儲存聊天命名設定。",
         "searchAgent": "代理程式",
-        "searchTemplate": "命令範本",
-        "antigravity": "使用 Antigravity 產生聊天標題",
-        "antigravityEnterprise": "將每個聊天的第一則訊息傳送給 Antigravity 來命名，會使用你的 Gemini Enterprise 配額。",
-        "antigravityApiKey": "將每個聊天的第一則訊息傳送給 Antigravity 來命名，費用計入你的 Gemini API 金鑰。",
-        "antigravityAgentPlatform": "將每個聊天的第一則訊息傳送給 Antigravity 來命名，費用計入你的 Google Cloud 專案。",
-        "antigravityGoogle": "將每個聊天的第一則訊息傳送給 Antigravity 來命名，會使用你的 Google 帳戶的 Antigravity 配額。"
+        "searchTemplate": "命令範本"
       },
       "providers": {
         "title": "提供者",
@@ -885,26 +880,15 @@
         "german": "Deutsch"
       },
       "statusBar": {
-        "claudeToggleDescription": "顯示目前工作區的 Claude token 用量與費用。",
-        "codexToggleDescription": "顯示目前工作區的 Codex token 用量與費用。",
-        "geminiToggleDescription": "顯示目前工作區的 Gemini token 用量與費用。",
-        "opencodeGoToggleDescription": "顯示目前工作區的 OpenCode Go token 用量與費用。",
-        "kimiToggleDescription": "顯示目前工作區的 Kimi 訂閱用量。",
-        "minimaxToggleDescription": "顯示目前工作區的 MiniMax 訂閱用量。",
         "sshToggleDescription": "當有可用且已設定的 SSH 和遠端 Orca 主機時，顯示這些主機。",
         "resourceUsageToggleDescription": "顯示資源管理員。點選可檢視 CPU、記憶體、工作階段、常駐程式控制和工作區磁碟掃描。",
         "portsToggleDescription": "顯示即時工作區連接埠。點選可檢視工作區範圍的連接埠和外部監聽器。",
-        "grokToggleDescription": "透過 Grok CLI 登入後顯示 Grok 訂閱額度用量。",
-        "cursorToggleDescription": "透過 cursor-agent 或 Cursor IDE 登入後顯示 Cursor 方案用量。",
-        "zcodeToggleDescription": "顯示 ZCode Coding Plan 配額用量。",
-        "museToggleDescription": "顯示來自 Muse CLI 的 Muse 訂閱配額。",
         "gitBlameTitle": "Git blame",
         "gitBlameDescription": "在狀態列中顯示最後修改游標所在行的人。",
         "gitBlameKeywordBlame": "追溯",
         "gitBlameKeywordAuthor": "作者",
         "gitBlameKeywordCommit": "提交",
-        "gitBlameToggleDescription": "顯示游標所在行的作者，以及修改距今多久。點選即可開啟該提交。",
-        "antigravityToggleDescription": "顯示目前工作區的 Antigravity 訂閱用量。"
+        "gitBlameToggleDescription": "顯示游標所在行的作者，以及修改距今多久。點選即可開啟該提交。"
       },
       "menuBarIcon": {
         "description": "在 macOS 選單列中保留 Orca 捷徑和活動指示器。",
@@ -1447,7 +1431,6 @@
         "deleteNotConfigured": "此建置版本未設定診斷資訊上傳端點",
         "createFailed": "無法建立檢視檔案",
         "openFailed": "無法開啟檢視檔案",
-        "sendFailed": "無法傳送診斷資訊",
         "discardFailed": "無法丟棄檢視檔案",
         "deleteFailed": "無法刪除已傳送的診斷資訊"
       }
@@ -23421,10 +23404,6 @@
           "unsupported": "請更新 {{host}} 上的 Orca，才能在該主機使用此設定。",
           "cancel": "取消",
           "turnOn": "開啟",
-          "codexHistoryBadge": "Codex 歷史記錄：{{size}}",
-          "codexHistoryBadgeAtLeast": "Codex 歷史記錄：{{size}}+",
-          "codexHistoryTooltip": "Codex 在 {{host}} 上存放自身聊天記錄所用的空間，包括你仍保有的工作區中的聊天。",
-          "codexHistoryTooltipAtLeast": "Codex 在 {{host}} 上存放自身聊天記錄至少用了這麼多空間，包括你仍保有的工作區中的聊天。",
           "chat": "聊天",
           "transcripts": "對話記錄",
           "diskSpace": "磁碟空間",
@@ -23432,10 +23411,6 @@
           "chatHistory": "刪除聊天記錄",
           "orcaConfirmTitle": "刪除已刪除工作區的 Orca 聊天？",
           "orcaConfirmDescription": "Orca 會刪除已不存在的工作區中的 Orca 聊天，今天以前刪除的工作區也包括在內。現有工作區中的聊天會保留。刪除的聊天無法復原。",
-          "cliConfirmTitle": "刪除已刪除工作區的 Claude Code 和 Codex 歷史記錄？",
-          "cliConfirmDescription": "Orca 會刪除已不存在的工作區中的 Claude Code 和 Codex 聊天，今天以前刪除的工作區也包括在內。現有工作區中的聊天會保留。刪除的聊天無法復原。",
-          "cliTitle": "刪除工作區時一併刪除 Claude Code 和 Codex 歷史記錄",
-          "cliDescription": "已刪除工作區中的 Claude Code 和 Codex 對話記錄會自動移除，以釋放磁碟空間。移除後無法復原。",
           "orcaTitle": "刪除工作區時一併刪除 Orca 聊天",
           "orcaDescription": "已刪除工作區中的 Orca 聊天會自動移除，以釋放磁碟空間。移除後無法復原。",
           "legacyTitle": "刪除工作區時一併刪除代理程式歷史記錄",

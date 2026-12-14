@@ -57,12 +57,7 @@
         "customCommandDescription": "选择自定义命令的配置共用此命令行，使用 {prompt} 将输入作为参数传递，否则通过标准输入传递",
         "saveFailed": "无法保存聊天命名设置",
         "searchAgent": "代理",
-        "searchTemplate": "命令模板",
-        "antigravity": "用 Antigravity 生成聊天标题",
-        "antigravityEnterprise": "将每个聊天的第一条消息发送给 Antigravity 来命名，会占用你的 Gemini Enterprise 配额",
-        "antigravityApiKey": "将每个聊天的第一条消息发送给 Antigravity 来命名，费用计入你的 Gemini API 密钥",
-        "antigravityAgentPlatform": "将每个聊天的第一条消息发送给 Antigravity 来命名，费用计入你的 Google Cloud 项目",
-        "antigravityGoogle": "将每个聊天的第一条消息发送给 Antigravity 来命名，会占用你 Google 账户的 Antigravity 配额"
+        "searchTemplate": "命令模板"
       },
       "providers": {
         "title": "提供方",
@@ -168,28 +163,15 @@
         "german": "Deutsch"
       },
       "statusBar": {
-        "claudeToggleDescription": "显示当前工作区的 Claude Token 与费用消耗情况",
-        "codexToggleDescription": "显示当前工作区的 Codex Token 与费用消耗情况",
-        "geminiToggleDescription": "显示当前工作区的 Gemini Token 与费用消耗情况",
-        "opencodeGoToggleDescription": "显示当前工作区的 OpenCode Go Token 与费用消耗情况",
-        "kimiToggleDescription": "显示当前工作区的 Kimi 订阅使用情况",
-        "minimaxToggleDescription": "显示当前工作区的 MiniMax 订阅使用情况",
         "sshToggleDescription": "当有可用的 SSH 和远程 Orca 主机时显示它们",
         "resourceUsageToggleDescription": "显示资源管理器，点击可查看 CPU、内存、会话、守护进程控制和工作区磁盘扫描",
         "portsToggleDescription": "显示实时工作区端口，点击可查看工作区范围的端口和外部监听器",
-        "grokToggleDescription": "通过 Grok CLI 登录后显示 Grok 订阅额度使用情况",
-        "cursorToggleDescription": "通过 cursor-agent 或 Cursor IDE 登录后显示 Cursor 套餐用量",
-        "zcodeToggleDescription": "显示 ZCode 编码计划配额使用情况",
-        "museToggleDescription": "显示 Muse CLI 提供的 Muse 订阅配额",
         "gitBlameTitle": "Git blame",
         "gitBlameDescription": "在状态栏中显示光标所在行的最后修改者",
         "gitBlameKeywordBlame": "追溯",
         "gitBlameKeywordAuthor": "作者",
         "gitBlameKeywordCommit": "提交",
-        "gitBlameToggleDescription": "显示光标所在行的作者和修改时间，点击可打开对应的提交",
-        "antigravityToggleDescription": "显示当前工作区的 Antigravity 订阅使用情况",
-        "deepseekToggleDescription": "显示 DeepSeek API 预付余额",
-        "copilotToggleDescription": "显示你的 GitHub Copilot CLI 账户剩余的 AI 额度"
+        "gitBlameToggleDescription": "显示光标所在行的作者和修改时间，点击可打开对应的提交"
       },
       "menuBarIcon": {
         "description": "在 macOS 菜单栏中保留 Orca 快捷方式和活动指示器",
@@ -736,7 +718,6 @@
         "deleteNotConfigured": "此构建版本未配置诊断信息上传端点",
         "createFailed": "无法创建查看文件",
         "openFailed": "无法打开查看文件",
-        "sendFailed": "无法发送诊断信息",
         "discardFailed": "无法丢弃查看文件",
         "deleteFailed": "无法删除已发送的诊断信息"
       }
@@ -22765,10 +22746,6 @@
           "unsupported": "请更新 {{host}} 上的 Orca 以在那里使用此设置",
           "cancel": "取消",
           "turnOn": "开启",
-          "codexHistoryBadge": "Codex 历史记录：{{size}}",
-          "codexHistoryBadgeAtLeast": "Codex 历史记录：{{size}}+",
-          "codexHistoryTooltip": "Codex 在 {{host}} 上用于存储自身聊天记录的空间，包括你现有工作区中的聊天",
-          "codexHistoryTooltipAtLeast": "Codex 在 {{host}} 上存储自身聊天记录至少占用了这么多空间，包括你现有工作区中的聊天",
           "chat": "聊天",
           "transcripts": "对话记录",
           "diskSpace": "磁盘空间",
@@ -22776,10 +22753,6 @@
           "chatHistory": "删除聊天记录",
           "orcaConfirmTitle": "要删除已删除工作区的 Orca 聊天吗？",
           "orcaConfirmDescription": "Orca 将删除已不存在的工作区中的 Orca 聊天，包括今天之前删除的工作区。你现有工作区中的聊天会保留。删除的聊天无法恢复。",
-          "cliConfirmTitle": "要删除已删除工作区的 Claude Code 和 Codex 历史记录吗？",
-          "cliConfirmDescription": "Orca 将删除已不存在的工作区中的 Claude Code 和 Codex 聊天，包括今天之前删除的工作区。你现有工作区中的聊天会保留。删除的聊天无法恢复。",
-          "cliTitle": "删除工作区时一并删除 Claude Code 和 Codex 历史记录",
-          "cliDescription": "已删除工作区中的 Claude Code 和 Codex 对话记录会被自动移除，以释放磁盘空间。移除后无法恢复。",
           "orcaTitle": "删除工作区时一并删除 Orca 聊天",
           "orcaDescription": "已删除工作区中的 Orca 聊天会被自动移除，以释放磁盘空间。移除后无法恢复。",
           "legacyTitle": "删除工作区时一并删除智能体历史记录",

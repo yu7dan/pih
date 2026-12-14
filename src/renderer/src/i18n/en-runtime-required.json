@@ -6082,14 +6082,6 @@
     "settings": {
       "agents": {
         "deleteHistoryWithWorkspace": {
-          "cliConfirmDescription": "Orca will delete Claude Code and Codex chats from workspaces that no longer exist, including ones deleted before today. Chats from workspaces you still have are kept. Deleted chats can't be recovered.",
-          "cliConfirmTitle": "Delete Claude Code and Codex history from deleted workspaces?",
-          "cliDescription": "Claude Code and Codex transcripts from deleted workspaces are removed automatically to free disk space. They can't be recovered.",
-          "cliTitle": "Delete Claude Code and Codex history when a workspace is deleted",
-          "codexHistoryBadge": "Codex history: {{size}}",
-          "codexHistoryBadgeAtLeast": "Codex history: {{size}}+",
-          "codexHistoryTooltip": "Space Codex uses for its own chat history on {{host}}, including chats from workspaces you still have.",
-          "codexHistoryTooltipAtLeast": "Codex uses at least this much space for its own chat history on {{host}}, including chats from workspaces you still have.",
           "legacyConfirmDescription": "Orca will delete Orca, Claude Code and Codex chats from workspaces that no longer exist, including ones deleted before today. Chats from workspaces you still have are kept. Deleted chats can't be recovered.",
           "legacyDescription": "Orca, Claude Code and Codex chats from deleted workspaces are removed automatically to free disk space. They can't be recovered."
         }
@@ -6710,23 +6702,6 @@
       "permissionOverridesKept_one": "{{count}} agent still uses their own permission setting:",
       "permissionOverridesKept_other": "{{count}} agents still use their own permission setting:"
     },
-    "appearance": {
-      "statusBar": {
-        "antigravityToggleDescription": "Show Antigravity subscription usage for the active workspace.",
-        "claudeToggleDescription": "Show Claude token and cost usage for the active workspace.",
-        "codexToggleDescription": "Show Codex token and cost usage for the active workspace.",
-        "copilotToggleDescription": "Show remaining AI credits for your GitHub Copilot CLI account.",
-        "cursorToggleDescription": "Show Cursor plan usage when signed in through cursor-agent or Cursor IDE.",
-        "deepseekToggleDescription": "Show DeepSeek API prepaid balance.",
-        "geminiToggleDescription": "Show Gemini token and cost usage for the active workspace.",
-        "grokToggleDescription": "Show Grok subscription credit usage when signed in via Grok CLI.",
-        "kimiToggleDescription": "Show Kimi subscription usage for the active workspace.",
-        "minimaxToggleDescription": "Show MiniMax subscription usage for the active workspace.",
-        "museToggleDescription": "Show Muse subscription quota from the Muse CLI.",
-        "opencodeGoToggleDescription": "Show OpenCode Go token and cost usage for the active workspace.",
-        "zcodeToggleDescription": "Show ZCode Coding Plan quota usage."
-      }
-    },
     "bots": {
       "composioEventsAnotherComputer": "another computer",
       "composioEventsElsewhere": "Composio events for this key go to {{holder}}. Use a separate key on {{host}}.",
@@ -6786,14 +6761,6 @@
         "imported_other": "Imported {{count}} passwords",
         "neverHeading_one": "Never saved for {{count}} site",
         "neverHeading_other": "Never saved for {{count}} sites"
-      }
-    },
-    "chat": {
-      "names": {
-        "antigravityAgentPlatform": "Sends each chat’s first message to Antigravity to name it, billed to your Google Cloud project.",
-        "antigravityApiKey": "Sends each chat’s first message to Antigravity to name it, billed to your Gemini API key.",
-        "antigravityEnterprise": "Sends each chat’s first message to Antigravity to name it, which uses your Gemini Enterprise quota.",
-        "antigravityGoogle": "Sends each chat’s first message to Antigravity to name it, which uses your Antigravity quota on your Google account."
       }
     },
     "cloudConsole": {
@@ -6877,7 +6844,6 @@
         "expiredBeforeSending": "review file has expired; create a new one before sending",
         "previewNotOpened": "open the review file before sending",
         "previewOpenFailed": "could not open review file",
-        "sendFailed": "Could not send diagnostics",
         "sendingDisabled": "sending diagnostics is disabled",
         "sendingNotConfigured": "sending diagnostics is not configured for this build"
       }

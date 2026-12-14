@@ -68,12 +68,7 @@
         "customCommandDescription": "「カスタムコマンド」を選ぶレシピで共有するコマンドです。{prompt} を使うと入力を引数として渡し、使わない場合は標準入力で渡します。",
         "saveFailed": "チャット名の設定を保存できませんでした。",
         "searchAgent": "Agent",
-        "searchTemplate": "コマンドテンプレート",
-        "antigravity": "Antigravity でチャット名を生成",
-        "antigravityEnterprise": "名前を付けるために各チャットの最初のメッセージを Antigravity に送信します。Gemini Enterprise のクォータを使用します。",
-        "antigravityApiKey": "名前を付けるために各チャットの最初のメッセージを Antigravity に送信します。料金は Gemini API キーに請求されます。",
-        "antigravityAgentPlatform": "名前を付けるために各チャットの最初のメッセージを Antigravity に送信します。料金は Google Cloud プロジェクトに請求されます。",
-        "antigravityGoogle": "名前を付けるために各チャットの最初のメッセージを Antigravity に送信します。Google アカウントの Antigravity クォータを使用します。"
+        "searchTemplate": "コマンドテンプレート"
       },
       "providers": {
         "title": "プロバイダー",
@@ -168,27 +163,15 @@
         "german": "Deutsch"
       },
       "statusBar": {
-        "claudeToggleDescription": "アクティブなワークスペースの Claude トークンとコストの使用状況を表示します。",
-        "codexToggleDescription": "アクティブなワークスペースの Codex トークンとコストの使用状況を表示します。",
-        "geminiToggleDescription": "アクティブなワークスペースの Gemini トークンとコストの使用状況を表示します。",
-        "opencodeGoToggleDescription": "アクティブなワークスペースの OpenCode Go トークンと使用コストを表示します。",
-        "kimiToggleDescription": "アクティブなワークスペースの Kimi サブスクリプション使用状況を表示します。",
-        "minimaxToggleDescription": "アクティブなワークスペースの MiniMax サブスクリプション使用状況を表示します。",
         "sshToggleDescription": "設定済み SSH ホストとリモート Orca ホストがある場合に表示します。",
         "resourceUsageToggleDescription": "リソースマネージャーを表示します。クリックすると、CPU、メモリ、セッション、デーモンコントロール、ワークスペースディスクスキャンの情報を確認できます。",
         "portsToggleDescription": "ライブワークスペースポートを表示します。ワークスペーススコープのポートと外部リスナーの場合はこれをクリックします。",
-        "grokToggleDescription": "Grok CLI でサインインしている場合に Grok サブスクリプションのクレジット使用量を表示します。",
-        "cursorToggleDescription": "cursor-agent または Cursor IDE でサインインしている場合に Cursor プランの使用状況を表示します。",
-        "zcodeToggleDescription": "ZCode コーディングプランのクォータ使用量を表示します。",
-        "museToggleDescription": "Muse CLI から取得した Muse サブスクリプションのクォータを表示します。",
         "gitBlameTitle": "Git blame",
         "gitBlameDescription": "カーソル行を最後に変更した人をステータスバーに表示します。",
         "gitBlameKeywordBlame": "blame",
         "gitBlameKeywordAuthor": "作成者",
         "gitBlameKeywordCommit": "コミット",
-        "gitBlameToggleDescription": "カーソル行を最後に変更した人と、その変更からの経過時間を表示します。クリックするとコミットを開きます。",
-        "antigravityToggleDescription": "アクティブなワークスペースの Antigravity サブスクリプション使用量を表示します。",
-        "deepseekToggleDescription": "DeepSeek API のプリペイド残高を表示します。"
+        "gitBlameToggleDescription": "カーソル行を最後に変更した人と、その変更からの経過時間を表示します。クリックするとコミットを開きます。"
       },
       "menuBarIcon": {
         "description": "macOS メニューバーに Orca のショートカットとアクティビティインジケーターを表示します。",
@@ -862,7 +845,6 @@
         "deleteNotConfigured": "このビルドでは診断情報のアップロード先エンドポイントが設定されていません",
         "createFailed": "確認用ファイルを作成できませんでした",
         "openFailed": "確認用ファイルを開けませんでした",
-        "sendFailed": "診断情報を送信できませんでした",
         "discardFailed": "確認用ファイルを破棄できませんでした",
         "deleteFailed": "送信済みの診断情報を削除できませんでした"
       }
@@ -22538,10 +22520,6 @@
           "unsupported": "この設定を使用するには、{{host}} の Orca を更新してください。",
           "cancel": "キャンセル",
           "turnOn": "オンにする",
-          "codexHistoryBadge": "Codex の履歴: {{size}}",
-          "codexHistoryBadgeAtLeast": "Codex の履歴: {{size}} 以上",
-          "codexHistoryTooltip": "{{host}} で Codex が自身のチャット履歴に使用している容量です（残っているワークスペースのチャットを含む）。",
-          "codexHistoryTooltipAtLeast": "{{host}} で Codex が自身のチャット履歴に使用している容量は少なくともこれだけあります（残っているワークスペースのチャットを含む）。",
           "chat": "チャット",
           "transcripts": "トランスクリプト",
           "diskSpace": "ディスク容量",
@@ -22549,10 +22527,6 @@
           "chatHistory": "チャット履歴を削除",
           "orcaConfirmTitle": "削除したワークスペースの Orca のチャットを削除しますか？",
           "orcaConfirmDescription": "Orca は、存在しなくなったワークスペース（今日より前に削除したものを含む）の Orca のチャットを削除します。残っているワークスペースのチャットは保持されます。削除したチャットは復元できません。",
-          "cliConfirmTitle": "削除したワークスペースの Claude Code と Codex の履歴を削除しますか？",
-          "cliConfirmDescription": "Orca は、存在しなくなったワークスペース（今日より前に削除したものを含む）の Claude Code と Codex のチャットを削除します。残っているワークスペースのチャットは保持されます。削除したチャットは復元できません。",
-          "cliTitle": "ワークスペースの削除時に Claude Code と Codex の履歴を削除",
-          "cliDescription": "削除したワークスペースの Claude Code と Codex のトランスクリプトを自動で削除し、ディスク容量を解放します。削除したものは復元できません。",
           "orcaTitle": "ワークスペースの削除時に Orca のチャットを削除",
           "orcaDescription": "削除したワークスペースの Orca のチャットを自動で削除し、ディスク容量を解放します。削除したチャットは復元できません。",
           "legacyTitle": "ワークスペースの削除時に Agent の履歴を削除",

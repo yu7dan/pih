@@ -472,12 +472,7 @@
         "customCommandDescription": "Ligne de commande partagée par les recettes qui sélectionnent Commande personnalisée. Utilisez {prompt} pour transmettre le texte en argument ; sinon, il est envoyé sur l’entrée standard.",
         "saveFailed": "Impossible d’enregistrer les paramètres de nom des chats.",
         "searchAgent": "agent",
-        "searchTemplate": "modèle de commande",
-        "antigravity": "Générer les titres des chats avec Antigravity",
-        "antigravityEnterprise": "Envoie le premier message de chaque chat à Antigravity pour nommer le chat, ce qui utilise votre quota Gemini Enterprise.",
-        "antigravityApiKey": "Envoie le premier message de chaque chat à Antigravity pour nommer le chat, avec facturation sur votre clé API Gemini.",
-        "antigravityAgentPlatform": "Envoie le premier message de chaque chat à Antigravity pour nommer le chat, avec facturation sur votre projet Google Cloud.",
-        "antigravityGoogle": "Envoie le premier message de chaque chat à Antigravity pour nommer le chat, ce qui utilise le quota Antigravity de votre compte Google."
+        "searchTemplate": "modèle de commande"
       },
       "providers": {
         "title": "Fournisseurs",
@@ -583,28 +578,15 @@
         "german": "Deutsch"
       },
       "statusBar": {
-        "claudeToggleDescription": "Afficher l'utilisation des tokens et des coûts de Claude pour l'espace de travail actif.",
-        "codexToggleDescription": "Afficher l'utilisation des tokens et des coûts de Codex pour l'espace de travail actif.",
-        "geminiToggleDescription": "Afficher l'utilisation des tokens et des coûts de Gemini pour l'espace de travail actif.",
-        "opencodeGoToggleDescription": "Afficher l'utilisation des tokens et des coûts d'OpenCode Go pour l'espace de travail actif.",
-        "kimiToggleDescription": "Afficher l'utilisation de l'abonnement Kimi pour l'espace de travail actif.",
-        "minimaxToggleDescription": "Afficher l'utilisation de l'abonnement MiniMax pour l'espace de travail actif.",
         "sshToggleDescription": "Afficher les hôtes SSH et les hôtes Orca distants configurés lorsqu'ils sont disponibles.",
         "resourceUsageToggleDescription": "Afficher le gestionnaire de ressources. Cliquez dessus pour le CPU, la mémoire, les sessions, les contrôles des daemons et les analyses disque des espaces de travail.",
         "portsToggleDescription": "Afficher les ports actifs de l'espace de travail. Cliquez dessus pour les ports par espace de travail et les écouteurs externes.",
-        "grokToggleDescription": "Afficher l'utilisation des crédits de l'abonnement Grok lorsque vous êtes connecté via Grok CLI.",
-        "cursorToggleDescription": "Afficher l'utilisation du forfait Cursor lorsque vous êtes connecté via cursor-agent ou Cursor IDE.",
-        "zcodeToggleDescription": "Afficher l'utilisation du quota du plan de codage ZCode.",
-        "museToggleDescription": "Afficher le quota d'abonnement Muse depuis le CLI Muse.",
         "gitBlameTitle": "Git blame",
         "gitBlameDescription": "Afficher dans la barre d'état qui a modifié en dernier la ligne du curseur.",
         "gitBlameKeywordBlame": "blame",
         "gitBlameKeywordAuthor": "auteur",
         "gitBlameKeywordCommit": "commit",
-        "gitBlameToggleDescription": "Afficher l'auteur et l'ancienneté de la ligne du curseur. Cliquez dessus pour ouvrir le commit.",
-        "antigravityToggleDescription": "Afficher l'utilisation de l'abonnement Antigravity pour l'espace de travail actif.",
-        "copilotToggleDescription": "Afficher les crédits IA restants pour votre compte GitHub Copilot CLI.",
-        "deepseekToggleDescription": "Afficher le solde prépayé de l’API DeepSeek."
+        "gitBlameToggleDescription": "Afficher l'auteur et l'ancienneté de la ligne du curseur. Cliquez dessus pour ouvrir le commit."
       },
       "menuBarIcon": {
         "description": "Garder un raccourci Orca et un indicateur d'activité dans la barre de menus macOS.",
@@ -1159,7 +1141,6 @@
         "deleteNotConfigured": "le point de terminaison de téléversement des diagnostics n’est pas configuré pour cette version",
         "createFailed": "Impossible de créer le fichier de révision",
         "openFailed": "Impossible d’ouvrir le fichier de révision",
-        "sendFailed": "Impossible d’envoyer les diagnostics",
         "discardFailed": "Impossible d’abandonner le fichier de révision",
         "deleteFailed": "Impossible de supprimer les diagnostics envoyés"
       }
@@ -23834,10 +23815,6 @@
           "unsupported": "Mettez à jour Orca sur {{host}} pour y utiliser ce paramètre.",
           "cancel": "Annuler",
           "turnOn": "Activer",
-          "codexHistoryBadge": "Historique Codex : {{size}}",
-          "codexHistoryBadgeAtLeast": "Historique Codex : {{size}}+",
-          "codexHistoryTooltip": "Espace qu'utilise Codex pour son propre historique de chats sur {{host}}, y compris les chats des espaces de travail que vous avez encore.",
-          "codexHistoryTooltipAtLeast": "Codex utilise au moins cet espace pour son propre historique de chats sur {{host}}, y compris les chats des espaces de travail que vous avez encore.",
           "chat": "chat",
           "transcripts": "transcriptions",
           "diskSpace": "espace disque",
@@ -23845,10 +23822,6 @@
           "chatHistory": "supprimer l'historique des chats",
           "orcaConfirmTitle": "Supprimer les chats Orca des espaces de travail supprimés ?",
           "orcaConfirmDescription": "Orca supprimera ses chats des espaces de travail qui n'existent plus, y compris ceux supprimés avant aujourd'hui. Les chats des espaces de travail que vous avez encore sont conservés. Les chats supprimés ne peuvent pas être récupérés.",
-          "cliConfirmTitle": "Supprimer l'historique Claude Code et Codex des espaces de travail supprimés ?",
-          "cliConfirmDescription": "Orca supprimera les chats Claude Code et Codex des espaces de travail qui n'existent plus, y compris ceux supprimés avant aujourd'hui. Les chats des espaces de travail que vous avez encore sont conservés. Les chats supprimés ne peuvent pas être récupérés.",
-          "cliTitle": "Supprimer l'historique Claude Code et Codex à la suppression d'un espace de travail",
-          "cliDescription": "Les transcriptions Claude Code et Codex des espaces de travail supprimés sont retirées automatiquement pour libérer de l'espace disque. Elles ne peuvent pas être récupérées.",
           "orcaTitle": "Supprimer les chats Orca à la suppression d'un espace de travail",
           "orcaDescription": "Les chats Orca des espaces de travail supprimés sont retirés automatiquement pour libérer de l'espace disque. Ils ne peuvent pas être récupérés.",
           "legacyTitle": "Supprimer l'historique des agents à la suppression d'un espace de travail",
