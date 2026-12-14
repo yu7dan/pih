@@ -24,11 +24,7 @@ import { sayNativeChatSessionOptionTranslated as say } from './native-chat-sessi
 import { NativeChatSessionOptionWriteGroup } from './NativeChatSessionOptionWriteGroup'
 import { NativeChatSessionSpeedButton } from './NativeChatSessionSpeedButton'
 import { speedButtonTiers } from '../../../../../../../shared/native-chat/input/session-options/native-chat-session-speed-tiers'
-import {
-  NativeChatEffortChipPlaceholder,
-  NativeChatEffortControl,
-  NativeChatNoEffortSlider
-} from './NativeChatEffortControl'
+import { NativeChatEffortControl, NativeChatNoEffortSlider } from './NativeChatEffortControl'
 
 type NativeChatSessionOptionRowsProps = {
   /** The current model's options, in display order. */
@@ -293,7 +289,7 @@ export function NativeChatSessionOptionRows({
     reasonLine(unshownReason(descriptor))
   const renderEffort = (
     descriptor: SessionOptionDescriptor,
-    part: 'slider' | 'ultracode'
+    part: 'slider' | 'cycle'
   ): React.ReactNode => (
     <NativeChatEffortControl
       descriptor={descriptor}
@@ -347,20 +343,11 @@ export function NativeChatSessionOptionRows({
       ) : (
         <NativeChatNoEffortSlider />
       )}
-      {/* The chips sit over an unseen Fast + Ultracode pair, so the track keeps one length for every agent. */}
-      <div className="grid shrink-0 [&>*]:col-start-1 [&>*]:row-start-1">
-        <div className="flex gap-1.5">
-          <NativeChatEffortChipPlaceholder kind="fast" />
-          <NativeChatEffortChipPlaceholder kind="ultracode" />
-        </div>
-        <div className="flex items-center gap-1.5">
-          {effortRows.map((descriptor) => (
-            <Fragment key={`${descriptor.id}:ultracode`}>
-              {renderEffort(descriptor, 'ultracode')}
-            </Fragment>
-          ))}
-          {footerRows.map((descriptor) => renderRow(descriptor, true))}
-        </div>
+      <div className="flex shrink-0 items-center gap-1.5">
+        {effortRows.map((descriptor) => (
+          <Fragment key={`${descriptor.id}:cycle`}>{renderEffort(descriptor, 'cycle')}</Fragment>
+        ))}
+        {footerRows.map((descriptor) => renderRow(descriptor, true))}
       </div>
     </div>
   )

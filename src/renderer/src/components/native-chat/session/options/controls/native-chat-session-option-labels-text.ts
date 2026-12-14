@@ -8,7 +8,7 @@ import type {
 
 const PIECES: Record<NativeChatSessionOptionCopyId, (values?: { value0: string }) => string> = {
   model: () => translate('components.native-chat.composer.model', 'Model'),
-  effort: () => translate('components.native-chat.composer.effort', 'Effort'),
+  effort: () => translate('components.native-chat.composer.thinking', 'Thinking'),
   fastMode: () => translate('components.native-chat.composer.fastMode', 'Fast mode'),
   speed: () => translate('components.native-chat.composer.speed', 'Speed'),
   thinking: () => translate('components.native-chat.composer.thinking', 'Thinking'),
@@ -21,14 +21,12 @@ const PIECES: Record<NativeChatSessionOptionCopyId, (values?: { value0: string }
   high: () => translate('components.native-chat.composer.optionValue.high', 'High'),
   xhigh: () => translate('components.native-chat.composer.optionValue.xhigh', 'Extra high'),
   max: () => translate('components.native-chat.composer.optionValue.max', 'Max'),
-  ultra: () => translate('components.native-chat.composer.optionValue.ultra', 'Ultra'),
-  ultracode: () => translate('components.native-chat.composer.optionValue.ultracode', 'Ultracode'),
   minimalShort: () => translate('components.native-chat.composer.optionValueShort.minimal', 'Min'),
   mediumShort: () => translate('components.native-chat.composer.optionValueShort.medium', 'Med'),
   xhighShort: () => translate('components.native-chat.composer.optionValueShort.xhigh', 'XHigh'),
   fast: () => translate('components.native-chat.composer.optionValue.fast', 'Fast'),
   noEffortLevels: () =>
-    translate('components.native-chat.composer.noEffortLevels', 'No effort levels'),
+    translate('components.native-chat.composer.noEffortLevels', 'No thinking levels'),
   notSet: () => translate('components.native-chat.composer.notSet', 'Not set'),
   toggleOption: (values) =>
     translate('components.native-chat.composer.toggleOption', 'Toggle {{value0}}', values),

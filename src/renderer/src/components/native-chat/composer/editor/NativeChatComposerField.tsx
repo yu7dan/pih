@@ -23,6 +23,7 @@ import {
 } from './native-chat-prompt-suggestion-accept'
 import { NativeChatPromptSuggestionBadge } from './NativeChatPromptSuggestionBadge'
 import { useNativeChatDockJoinedCard } from '../../pane/dock/native-chat-dock-joined-card'
+import { useNativeChatThinkingCycle } from '../../session/options/controls/use-native-chat-thinking-cycle'
 
 function noop(): void {}
 
@@ -140,7 +141,19 @@ export function NativeChatComposerField({
     !goalMode?.active &&
     placeholderHint == null &&
     suggestion == null
+  const cycleThinking = useNativeChatThinkingCycle(sessionOptionsSurface, sessionOptionsSnapshot)
   const editorKeyDownCapture = useLatestHandler((event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (
+      cycleThinking &&
+      event.altKey &&
+      event.shiftKey &&
+      event.key.toLowerCase() === 't' &&
+      autocomplete.mode === 'none'
+    ) {
+      event.preventDefault()
+      cycleThinking()
+      return
+    }
     if (
       !imeEnterGesture.ownsKeyDown(event) &&
       !acceptNativeChatPromptSuggestion(

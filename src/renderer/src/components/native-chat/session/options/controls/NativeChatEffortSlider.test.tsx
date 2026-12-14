@@ -19,32 +19,32 @@ function renderSlider(props: Partial<Parameters<typeof NativeChatEffortSlider>[0
       stops={STOPS}
       value="medium"
       onValueChange={onValueChange}
-      ariaLabel="Effort"
-      emptyReason="No effort levels"
+      ariaLabel="Thinking"
+      emptyReason="No thinking levels"
       labelSizers={[]}
       {...props}
     />
   )
-  return { onValueChange, slider: screen.getByRole('slider', { name: 'Effort' }) }
+  return { onValueChange, slider: screen.getByRole('slider', { name: 'Thinking' }) }
 }
 
-it('orders each agent’s levels into stops, with the agent default first and Ultracode apart', () => {
-  const claude = effortSliderLevels(
-    ['max', 'default', 'ultracode', 'low', 'xhigh', 'medium', 'high'].map(level)
+it('orders Pi thinking levels off→max with an explicit agent default first when present', () => {
+  const pi = effortSliderLevels(
+    ['max', 'default', 'medium', 'xhigh', 'low', 'minimal', 'off', 'high'].map(level)
   )
-  expect(claude.stops.map((stop) => stop.value)).toEqual([
+  expect(pi.stops.map((stop) => stop.value)).toEqual([
     'default',
+    'off',
+    'minimal',
     'low',
     'medium',
     'high',
     'xhigh',
     'max'
   ])
-  expect(claude.ultracode?.value).toBe('ultracode')
   // Agents may report levels highest-first.
-  const codex = effortSliderLevels(['xhigh', 'high', 'medium', 'low'].map(level))
-  expect(codex.stops.map((stop) => stop.value)).toEqual(['low', 'medium', 'high', 'xhigh'])
-  expect(codex.ultracode).toBeUndefined()
+  const highestFirst = effortSliderLevels(['xhigh', 'high', 'medium', 'low'].map(level))
+  expect(highestFirst.stops.map((stop) => stop.value)).toEqual(['low', 'medium', 'high', 'xhigh'])
   expect(effortSliderLevels(['low', 'high'].map(level)).stops).toHaveLength(2)
   expect(effortSliderLevels([]).stops).toHaveLength(0)
 })
@@ -92,7 +92,7 @@ it('is a disabled full-length track with no stops when the model has no levels',
   const { slider, onValueChange } = renderSlider({ stops: [], value: undefined })
   expect(slider.getAttribute('aria-disabled')).toBe('true')
   expect(slider.hasAttribute('tabindex')).toBe(false)
-  expect(slider.getAttribute('aria-valuetext')).toBe('No effort levels')
+  expect(slider.getAttribute('aria-valuetext')).toBe('No thinking levels')
   expect(slider.querySelectorAll('[data-effort-stop]')).toHaveLength(0)
   expect(slider.className).toContain('flex-1')
   expect(screen.getByText('—')).toBeTruthy()
@@ -211,12 +211,12 @@ it('shows the thumb while a click on an unknown value is held and applied', () =
     stops: STOPS,
     value: undefined,
     onValueChange,
-    ariaLabel: 'Effort',
+    ariaLabel: 'Thinking',
     labelSizers: [],
     unsetText: 'Default'
   }
   const { rerender } = render(<NativeChatEffortSlider {...props} />)
-  const slider = screen.getByRole('slider', { name: 'Effort' })
+  const slider = screen.getByRole('slider', { name: 'Thinking' })
   vi.spyOn(slider, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 222, 28))
   fireEvent.pointerDown(slider, { clientX: 111, button: 0, pointerId: 1 })
   expect(thumbOf(slider).className).not.toContain('invisible')
@@ -253,11 +253,11 @@ it('drops a drag released while a keyed level is still being applied', () => {
     stops: STOPS,
     value: 'medium',
     onValueChange,
-    ariaLabel: 'Effort',
+    ariaLabel: 'Thinking',
     labelSizers: []
   }
   const { rerender } = render(<NativeChatEffortSlider {...props} />)
-  const slider = screen.getByRole('slider', { name: 'Effort' })
+  const slider = screen.getByRole('slider', { name: 'Thinking' })
   vi.spyOn(slider, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 222, 28))
   fireEvent.pointerDown(slider, { clientX: 111, button: 0, pointerId: 1 })
   rerender(<NativeChatEffortSlider {...props} busy />)
@@ -287,11 +287,11 @@ it('commits the level a held drag showed, and nothing once the slider is disable
     stops: STOPS,
     value: 'medium',
     onValueChange,
-    ariaLabel: 'Effort',
+    ariaLabel: 'Thinking',
     labelSizers: []
   }
   const { rerender } = render(<NativeChatEffortSlider {...props} />)
-  const slider = screen.getByRole('slider', { name: 'Effort' })
+  const slider = screen.getByRole('slider', { name: 'Thinking' })
   vi.spyOn(slider, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 222, 28))
   // Press on High (index 2); the list then loses `low`, so index 2 would now be Extra high.
   fireEvent.pointerDown(slider, { clientX: 111, button: 0, pointerId: 1 })
@@ -316,11 +316,11 @@ it('snaps a moved drag’s thumb to the held stop when the stops change', () => 
     stops: STOPS,
     value: 'medium',
     onValueChange,
-    ariaLabel: 'Effort',
+    ariaLabel: 'Thinking',
     labelSizers: []
   }
   const { rerender } = render(<NativeChatEffortSlider {...props} />)
-  const slider = screen.getByRole('slider', { name: 'Effort' })
+  const slider = screen.getByRole('slider', { name: 'Thinking' })
   vi.spyOn(slider, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 222, 28))
   // Drag to 59% of the track (High), then `low` goes away: High is now stop 1 of 0..3.
   fireEvent.pointerDown(slider, { clientX: 11, button: 0, pointerId: 1 })

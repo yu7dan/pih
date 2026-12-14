@@ -11,7 +11,7 @@ const LEVELS = ['low', 'medium', 'high'].map((value) => ({ value, label: value }
 // A running chat at rest that never reported its effort: levels known, value unset.
 const unreported = (over: Partial<SessionOptionDescriptor> = {}): SessionOptionDescriptor => ({
   id: 'effort',
-  label: 'Effort',
+  label: 'Thinking',
   category: 'thought_level',
   transport: 'agent-session',
   settable: true,
@@ -75,13 +75,13 @@ it('does not claim the agent default while levels load or once the option is gon
   cleanup()
   const gone = renderControl(unreported(), true)
   expect(gone.shown).toBe('—')
-  expect(gone.slider.getAttribute('aria-valuetext')).toBe('No effort levels')
+  expect(gone.slider.getAttribute('aria-valuetext')).toBe('No thinking levels')
   expect(gone.slider.querySelectorAll('[data-effort-stop]')).toHaveLength(0)
   cleanup()
   // No levels at all: the disabled empty track, never a Default.
   const empty = renderControl(unreported({ kind: { type: 'select', choices: [] } }))
   expect(empty.shown).toBe('—')
-  expect(empty.slider.getAttribute('aria-valuetext')).toBe('No effort levels')
+  expect(empty.slider.getAttribute('aria-valuetext')).toBe('No thinking levels')
 })
 
 it('still names an effort set by Arguments, without placing it on a level', () => {

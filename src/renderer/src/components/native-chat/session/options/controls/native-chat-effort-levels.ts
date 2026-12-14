@@ -2,44 +2,35 @@ import type { SessionOptionSelectChoice } from '../../../../../../../shared/nati
 import { TEXT_ACTION_DEFAULT_MODEL } from '../../../../../../../shared/agent-launch/picker/agent-launch-picker-text-action'
 import { orderEffortLevels } from '../../../../../../../shared/agent-session/options/view/effort-level-order'
 
-/** A workflow mode stored as an effort value; it is a toggle beside the levels, not a stop. */
-export const ULTRACODE_EFFORT = 'ultracode'
-
-/** Effort set by a recipe's own Arguments: a state to show, never a level to pick. */
+/** Thinking set by a recipe's own Arguments: a state to show, never a level to pick. */
 export const ARGUMENTS_EFFORT = 'arguments'
 
 /** The agent's own default level: no effort chosen means this stop. */
 export const isDefaultEffortLevel = (choice: SessionOptionSelectChoice): boolean =>
   choice.value === TEXT_ACTION_DEFAULT_MODEL || choice.value.toLowerCase() === 'default'
 
-/** The slider's stops weakest first, with the agent's own default leading, and the Ultracode mode apart. */
+/** Pi's thinking stops weakest first (off → max), with an explicit default sentinel first when present. */
 export function effortSliderLevels(choices: readonly SessionOptionSelectChoice[]): {
   stops: SessionOptionSelectChoice[]
-  ultracode: SessionOptionSelectChoice | undefined
 } {
-  const ordered = orderEffortLevels(
-    choices.filter(
-      (choice) => choice.value !== ULTRACODE_EFFORT && choice.value !== ARGUMENTS_EFFORT
-    )
-  )
+  const ordered = orderEffortLevels(choices.filter((choice) => choice.value !== ARGUMENTS_EFFORT))
   return {
     stops: [
       ...ordered.filter(isDefaultEffortLevel),
       ...ordered.filter((choice) => !isDefaultEffortLevel(choice))
-    ],
-    ultracode: choices.find((choice) => choice.value === ULTRACODE_EFFORT)
+    ]
   }
 }
 
-/** The level Ultracode returns to when turned off: the last one picked, else the one it runs at. */
-export function effortLevelUnderUltracode(
+/** The next thinking level, wrapping; the default sentinel is not a selected level. */
+export function nextEffortSliderLevel(
   stops: readonly SessionOptionSelectChoice[],
-  remembered: string | undefined
+  current: string | undefined
 ): string | undefined {
-  const has = (value: string | undefined): value is string =>
-    value !== undefined && stops.some((stop) => stop.value === value)
-  if (has(remembered)) {
-    return remembered
+  const levels = stops.filter((stop) => !isDefaultEffortLevel(stop))
+  if (levels.length === 0) {
+    return undefined
   }
-  return has('xhigh') ? 'xhigh' : stops[0]?.value
+  const index = levels.findIndex((stop) => stop.value === current)
+  return levels[(index + 1) % levels.length]!.value
 }
