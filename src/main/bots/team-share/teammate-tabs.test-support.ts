@@ -2,9 +2,6 @@
 // the real dispatcher, runtime, chat host and record store. Each test file calls `settleTeammateRig`
 // after each test.
 import { randomUUID } from 'node:crypto'
-import { mkdtempSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
 import { expect, vi } from 'vitest'
 import { z } from 'zod'
 import {
@@ -34,6 +31,9 @@ import { botHome } from '../../../shared/bots/bot-home-of'
 import { personWorkspaceKey } from '../../../shared/workspace/identity/person-workspace-key'
 import { TEAMMATE_HOMES_SESSION_PARTITION } from '../../../shared/workspace-session/teammate-homes-session-partition'
 import { teammateHomeFirstSettled } from './teammate-home-first'
+import { teammateTabsRecordFields } from './teammate-tabs-record-fixture'
+import { cleanupTeammateUserData, stubUserData } from './teammate-tabs-user-data'
+export { stubUserData }
 
 export { B, C }
 
@@ -60,7 +60,6 @@ export const sessions = (tabs: Tabs) => tabs.tabs.flatMap((tab) => tab.sessionId
 
 // The open profile: a restart closes the one before it.
 let profile: AuthorityRig['profile'] | null = null
-let userData: string | null = null
 export async function settleTeammateRig(): Promise<void> {
   await teammateHomeFirstSettled()
   // Every write lands before the shared teardown removes the profile's folder (#50219's CI flake).
@@ -68,17 +67,7 @@ export async function settleTeammateRig(): Promise<void> {
   await profile?.flushPendingOrThrowAsync()
   profile = null
   vi.unstubAllEnvs()
-  // A started chat's agent home may still be written after the test; it is outside the profile's folder.
-  if (userData) {
-    rmSync(userData, { recursive: true, force: true, maxRetries: 5 })
-    userData = null
-  }
-}
-
-/** The app's data folder, where a started chat's agent home is made: the test's own. */
-export function stubUserData(): void {
-  userData ??= mkdtempSync(join(tmpdir(), 'orca-teammate-user-data-'))
-  vi.stubEnv('ORCA_USER_DATA_PATH', userData)
+  cleanupTeammateUserData()
 }
 
 const share = (accountId: string, name: string) => ({
@@ -130,12 +119,16 @@ export async function rig(
   } = {}
 ) {
   const chats = options.chats ?? {}
+  const recordFields = teammateTabsRecordFields([B, C, O, ...Object.keys(chats)], chats)
   // A first tab-list call opens that teammate's Home, whose agent home is made under the app's data folder.
   stubUserData()
   const opened =
     options.opened ??
     (await openAuthorityRuntime(
-      await authorityProfile([], { records: [B, C, O, ...Object.keys(chats)], recordFields: chats })
+      await authorityProfile([], {
+        records: [B, C, O, ...Object.keys(chats)],
+        recordFields
+      })
     ))
   const homeFolder =
     options.home === 'other'

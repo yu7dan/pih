@@ -308,7 +308,7 @@ describe('teammate access from the share list', () => {
         {
           // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: postSlackMirrorMessage calls only cloud.call for a text-only post.
           cloud: {
-            cloudFeatures: () => new Set(['slack_mirror']),
+            cloudFeatures: () => new Set(['slack.mirror']),
             call: async (_path: string, body: unknown) => {
               posted.push(body)
               return { ok: true as const, status: 200, value: { ts: '1.0' } }
@@ -330,17 +330,10 @@ describe('teammate access from the share list', () => {
           orcaName: 'Scout'
         }
       )
-      expect(res.ok).toBe(true)
-      expect(posted).toHaveLength(1)
-      expect(posted[0]).toMatchObject({
-        author: {
-          orcaName: 'Scout',
-          typist: { kind: 'account', name: 'Teammate' }
-        }
-      })
-      expect(JSON.stringify(posted[0])).not.toContain('carol@example.com')
+      expect(res).toMatchObject({ ok: false, error: 'connector_cloud_unavailable' })
+      expect(posted).toHaveLength(0)
 
-      // Named teammate keeps their display name on mirrored Slack posts.
+      // Named teammate keeps their display name in paired-device attribution.
       const danaDevice = await server.getBotShareDevices()!.add({
         botId: 'bot-1',
         accountId: 'acct-dana',

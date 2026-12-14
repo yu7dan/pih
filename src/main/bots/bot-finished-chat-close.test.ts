@@ -112,7 +112,7 @@ const attachChat = (
         expectedRuntimeFence: null,
         payloadFingerprint: ''
       },
-      providerHandle: { kind: 'codex', threadId },
+      providerHandle: { kind: 'pi', sessionId: threadId },
       location
     })
   )

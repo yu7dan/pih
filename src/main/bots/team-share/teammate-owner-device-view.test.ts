@@ -117,7 +117,7 @@ it('lets the owner’s paired laptop act in a teammate’s workspace as his wind
     structuredAgentSessionCreateParams({
       sessionId,
       worktree: view.worktree,
-      agent: 'codex',
+      agent: 'pi',
       randomUuid: randomUUID
     })
   )

@@ -31,12 +31,12 @@ async function ownerFork(r: Rig): Promise<string> {
       payloadFingerprint: structuredAgentSessionCreateFingerprint({
         sessionId,
         worktree,
-        agent: 'claude',
+        agent: 'pi',
         forkFrom
       })
     },
     worktree,
-    agent: 'claude',
+    agent: 'pi',
     forkFrom
   })
   return sessionId
@@ -47,7 +47,7 @@ async function ownerLaunch(r: Rig): Promise<string> {
   stubUserData()
   const before = new Set(await r.hostChats())
   await r.send('owner-desk', 'agent.launch', {
-    agent: 'codex',
+    agent: 'pi',
     target: { kind: 'existing', worktree: `id:${r.workspace}` },
     surface: 'chat',
     operationId: `${Date.now()}-${randomUUID().replaceAll('-', '')}`
@@ -61,7 +61,7 @@ it('lands the workers of every chat the owner creates in his shared agent’s Ho
   const r = await rig({
     chats: {
       [C]: {
-        provider: 'claude',
+        provider: 'pi',
         location: {
           executionHostId: 'local',
           wslDistro: null,
@@ -106,11 +106,11 @@ function attachAt(
 ) {
   const fields = {
     location: { executionHostId: 'local', wslDistro: null, workspaceId, workspaceKind: 'folder' },
-    provider: 'codex',
-    agent: 'codex',
-    accountHome: { variable: 'CODEX_HOME', path: '/home/dev/.codex' },
+    provider: 'pi',
+    agent: 'pi',
+    accountHome: { variable: 'PI_CODING_AGENT_DIR', path: '/home/dev/.pi/agent' },
     runtimeKind: 'native',
-    providerHandle: { kind: 'codex', threadId: `thread-${sessionId}` }
+    providerHandle: { kind: 'pi', sessionId: `thread-${sessionId}` }
   }
   const payloadFingerprint = computeAgentSessionPayloadFingerprint({
     method: 'agentSession.attach',
@@ -165,11 +165,11 @@ it('never stamps an owner’s old Home chat a teammate attaches to, so its worke
       payloadFingerprint: structuredAgentSessionCreateFingerprint({
         sessionId: O,
         worktree,
-        agent: 'codex'
+        agent: 'pi'
       })
     },
     worktree,
-    agent: 'codex'
+    agent: 'pi'
   })
 
   expect(readBotConversationActsFor(r.runtime, O)).toBeUndefined()

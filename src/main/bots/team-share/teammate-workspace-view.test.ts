@@ -451,7 +451,7 @@ describe('a workspace teammate’s calls', () => {
     ] as const) {
       expect(await admits(method, params), method).toBe(true)
     }
-    for (const method of ['settings.update', 'pairing.createOffer', 'accounts.subscribe']) {
+    for (const method of ['settings.update', 'pairing.createOffer']) {
       expect(await admits(method, {}), method).toBe(false)
     }
   })

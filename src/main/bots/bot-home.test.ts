@@ -86,7 +86,7 @@ describe('bot home', () => {
     )
     expect(await readFile(join(folder, 'memory', 'repos.md'), 'utf8')).toBe('notes\n')
     expect(await readFile(join(folder, 'AGENTS.md'), 'utf8')).toContain('You are Critic')
-    expect(JSON.parse(await readFile(join(folder, 'bot.json'), 'utf8')).agent).toBe('codex')
+    expect(JSON.parse(await readFile(join(folder, 'bot.json'), 'utf8')).agent).toBe('pi')
   })
 
   it('refuses only a home another bot owns', async () => {

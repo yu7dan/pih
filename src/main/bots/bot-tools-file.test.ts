@@ -81,7 +81,11 @@ describe("a bot's tools file", () => {
       { name: 'composio', url: 'https://backend.composio.dev/tool_router/abc-123/mcp' }
     ])
     const own = botOwnTools(await readBotToolServers(folder), folder)
-    expect(botToolAppsOf(own, {}).map((app) => app.tool.name)).toEqual(['notion', 'linear'])
+    expect(botToolAppsOf(own, {}).map((app) => app.tool.name)).toEqual([
+      'notion',
+      'linear',
+      'composio'
+    ])
   })
 
   it('keeps header values out of the file, sealed in the host store bound to the address', async () => {

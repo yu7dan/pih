@@ -67,9 +67,9 @@ async function bots() {
     }) => ({
       envelope,
       location: HOST_TEST_LOCATION,
-      provider: 'codex',
+      provider: 'pi',
       agent: 'pi',
-      accountHome: { variable: 'CODEX_HOME', path: '/home/dev/.codex' },
+      accountHome: { variable: 'PI_CODING_AGENT_DIR', path: '/home/dev/.pi/agent' },
       runtimeKind: 'native'
     })
   } as unknown as OrcaRuntimeService

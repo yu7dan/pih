@@ -64,7 +64,7 @@ export async function agentHooks(r: Rig) {
         paneKey: row.paneKey,
         worktreeId: row.worktreeId,
         connectionId: null,
-        payload: { state: row.state, prompt: 'task', agentType: 'claude' }
+        payload: { state: row.state, prompt: 'task', agentType: 'pi' }
       }),
     detach: () => {
       detach()

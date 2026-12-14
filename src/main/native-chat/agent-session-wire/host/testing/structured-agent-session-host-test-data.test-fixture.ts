@@ -59,11 +59,11 @@ export function hostTestAttachParams(
       payloadFingerprint: '0'.repeat(64)
     },
     location: HOST_TEST_LOCATION,
-    provider: 'codex',
-    agent: 'codex',
-    accountHome: { variable: 'CODEX_HOME', path: '/home/dev/.codex' },
+    provider: 'pi',
+    agent: 'pi',
+    accountHome: { variable: 'PI_CODING_AGENT_DIR', path: '/home/dev/.pi/agent' },
     runtimeKind: 'native',
-    providerHandle: { kind: 'codex', threadId: HOST_TEST_THREAD },
+    providerHandle: { kind: 'pi', sessionId: HOST_TEST_THREAD },
     ...overrides
   }
   return {

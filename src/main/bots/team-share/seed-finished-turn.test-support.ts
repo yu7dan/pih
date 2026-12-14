@@ -13,9 +13,9 @@ export async function seedFinishedTurn(r: Rig, sessionId: string): Promise<strin
   const record = r.host.deps.store.getRecord(sessionId)!
   const providerSession = activeProviderContext(record).head!.handle.nativeId
   const identity = (uuid: string) => ({
-    provider: 'claude' as const,
+    provider: 'pi' as const,
     sessionId: providerSession,
-    uuid
+    recordId: uuid
   })
   const { session } = await openStructuredAgentSessionConversationJournal(
     r.host.deps,

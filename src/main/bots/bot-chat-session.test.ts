@@ -92,7 +92,7 @@ describe('a Home Chat for each person', () => {
       await current.store.setUserConversationName(sessionId, name, write)
       return null
     }
-    const attach = async (sessionId: string, provider: 'codex' | 'claude' = 'codex') => {
+    const attach = async (sessionId: string) => {
       const attached = await current.host.attach(
         QUEUED_RIG_CALLER,
         hostTestAttachParams(null, {
@@ -102,23 +102,12 @@ describe('a Home Chat for each person', () => {
             expectedRuntimeFence: null,
             payloadFingerprint: ''
           },
-          providerHandle: { kind: 'codex', threadId: `thread-${sessionId}` },
+          providerHandle: { kind: 'pi', sessionId: `thread-${sessionId}` },
           // In the agent's home, as its chats are.
           location: { ...HOST_TEST_LOCATION, workspaceId: 'folder:home', workspaceKind: 'folder' }
         })
       )
       expect(attached).toMatchObject({ ok: true })
-      if (provider !== 'codex') {
-        await current.host.close(sessionId, 'evict')
-        await current.store.updateRecord(sessionId, {
-          kind: 'commit-provider-switch',
-          commit: {
-            provider,
-            accountHome: { variable: 'CLAUDE_CONFIG_DIR', path: '/tmp/claude' },
-            now: 1
-          }
-        })
-      }
     }
     await attach(ALICE_HOME)
     if (aliceHomeName) {
@@ -547,10 +536,10 @@ describe('a Home Chat for each person', () => {
     expect(created).toEqual([])
   })
 
-  it('adopts a continuation chat on another bot agent as the new owner Home', async () => {
+  it('adopts a continued Pi chat as the new owner Home', async () => {
     const { chats, attach, host, bot } = await setup()
     const continued = '00000000-0000-4000-8000-00000000c001'
-    await attach(continued, 'claude')
+    await attach(continued)
     await host.setSessionTabVisibility(continued, true)
 
     // Refuses adopting a teammate's Home or a mismatched replaced session id.
@@ -562,7 +551,7 @@ describe('a Home Chat for each person', () => {
       true
     )
     expect(bot().chatSessionId).toBe(continued)
-    expect(bot().agent).toBe('claude')
+    expect(bot().agent).toBe('pi')
     expect(await chats.ensure('bot-1', 'owner')).toBe(continued)
   })
 })

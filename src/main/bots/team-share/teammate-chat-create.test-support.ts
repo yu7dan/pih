@@ -1,4 +1,4 @@
-// A device's `agentSession.create` of a new codex chat, signed as the client signs it.
+// A device's `agentSession.create` of a new Pi chat, signed as the client signs it.
 import { randomUUID } from 'node:crypto'
 import { structuredAgentSessionCreateFingerprint } from '../../../shared/agent-session/lifecycle/operations/structured-agent-session-mutation'
 
@@ -17,11 +17,11 @@ export async function createChatAs(
       payloadFingerprint: structuredAgentSessionCreateFingerprint({
         sessionId,
         worktree: where,
-        agent: 'codex'
+        agent: 'pi'
       })
     },
     worktree: where,
-    agent: 'codex',
+    agent: 'pi',
     ...(tabPlacement ? { tabPlacement } : {})
   })
   return sessionId

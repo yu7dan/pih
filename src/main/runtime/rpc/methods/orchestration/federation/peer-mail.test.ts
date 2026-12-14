@@ -75,6 +75,7 @@ describe('agent mail between paired Orca servers', () => {
       vi.stubEnv(`ORCA_RUNTIME_SOURCE_${name}`, '')
     }
     const userDataPath = join(dir, side === a ? 'cli-a' : 'cli-b')
+    vi.stubEnv('PIH_USER_DATA_PATH', userDataPath)
     vi.stubEnv('ORCA_USER_DATA_PATH', userDataPath)
     if (!cliServers.has(side)) {
       mkdirSync(userDataPath, { recursive: true })

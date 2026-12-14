@@ -165,7 +165,7 @@ async function askFromRoomWorker(wakes: number, { directSend = false } = {}) {
         expectedRuntimeFence: null,
         payloadFingerprint: ''
       },
-      providerHandle: { kind: 'codex', threadId: 'engineer-thread' }
+      providerHandle: { kind: 'pi', sessionId: 'engineer-thread' }
     })
   )
   expect(attached).toMatchObject({ ok: true })

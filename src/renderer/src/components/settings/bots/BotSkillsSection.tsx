@@ -151,21 +151,17 @@ function ProjectRow(props: {
   )
 }
 
-/** Which agents load a skill, from the agent folders that reach it; no label when both do. */
+/** Which folders reach a skill; Pi loads `.agents/skills`, so no label when one does. */
 function loadedByLabel(
   loadedBy: readonly BotAgentSkillsFolder[] | undefined,
   t: ReturnType<typeof useTranslate>
 ): string | undefined {
-  // Unknown (a host that doesn't say), or both: no label.
-  if (!loadedBy || (loadedBy.includes('claude') && loadedBy.includes('agents'))) {
+  if (!loadedBy || loadedBy.includes('agents')) {
     return undefined
   }
-  if (loadedBy.length === 0) {
-    return t('settings.bots.skills.notLoaded', 'No agent loads it')
-  }
-  return loadedBy.includes('claude')
-    ? t('settings.bots.skills.claudeOnly', 'Claude only')
-    : t('settings.bots.skills.notClaude', 'Not for Claude')
+  return loadedBy.length === 0
+    ? t('settings.bots.skills.notLoaded', 'No agent loads it')
+    : undefined
 }
 
 /** The bot's own skills: skills/ in its home, which every agent loads, then any only one agent's folder holds. */

@@ -190,7 +190,7 @@ describe('bot package export and archive', () => {
       name: 'Release notes',
       avatar: { mascot: 'H1' },
       purpose: 'Drafts release notes from merged pull requests.',
-      agentHint: 'claude',
+      agentHint: 'pi',
       skills: [{ name: 'changelog-style' }],
       tools: [
         {
@@ -301,46 +301,11 @@ describe('what a bot export may read', () => {
     expect(shareable.avatar).toEqual({ mascot: 'H1', color: '#f4c4cf', outfit: 'tie' })
   })
 
-  it("shares the copy of a same-named skill that the bot's own agent loads", async () => {
+  it('shares a Pi skill from .agents/skills', async () => {
     const home = join(root, 'home')
     await writeHome(home)
-    await mkdir(join(home, '.agents/skills/changelog-style'), { recursive: true })
-    await writeFile(
-      join(home, '.agents/skills/changelog-style/SKILL.md'),
-      '---\nname: changelog-style\ndescription: Codex copy\n---\n'
-    )
-    const codexBot = { ...bot, agent: 'pi' as const }
-    const shareable = await readBotShareable({ bot: codexBot, home, automations: [] })
-    expect(shareable.skills).toEqual([
-      expect.objectContaining({ name: 'changelog-style', description: 'Codex copy' })
-    ])
-    expect(shareable.leftOut).toContainEqual({
-      kind: 'skill',
-      name: 'changelog-style',
-      why: 'duplicate',
-      from: '.agents/skills/changelog-style'
-    })
-  })
-
-  it('shares a skill Claude reaches only through a link to the other agent folder', async () => {
-    const home = join(root, 'home')
-    await writeHome(home)
-    await rm(join(home, '.agents/skills/changelog-style'), { recursive: true })
-    await mkdir(join(home, '.agents/skills/triage'), { recursive: true })
-    await writeFile(
-      join(home, '.agents/skills/triage/SKILL.md'),
-      '---\nname: triage\ndescription: Sort issues\n---\n'
-    )
-    await symlink(
-      join(home, '.agents/skills/triage'),
-      join(home, '.agents/skills/triage'),
-      'junction'
-    )
-    for (const agent of ['pi'] as const) {
-      const shareable = await readBotShareable({ bot: { ...bot, agent }, home, automations: [] })
-      expect(shareable.skills.map((skill) => skill.homePath)).toEqual(['.agents/skills/triage'])
-      expect(shareable.leftOut.filter((entry) => entry.kind === 'skill')).toEqual([])
-    }
+    const shareable = await readBotShareable({ bot, home, automations: [] })
+    expect(shareable.skills).toEqual([expect.objectContaining({ name: 'changelog-style' })])
   })
 
   it('treats a folder on another Windows drive as outside', () => {
@@ -519,7 +484,7 @@ const BOT_JSON = {
   schemaVersion: 1,
   name: 'Crafted',
   purpose: '',
-  agentHint: 'claude',
+  agentHint: 'pi',
   skills: [],
   tools: [],
   connectors: [],

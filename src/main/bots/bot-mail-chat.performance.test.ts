@@ -29,12 +29,23 @@ function makeRig(extraTabs: number, retired = false) {
   const chats = new Map<string, ReturnType<typeof agentSessionConversationView>>()
   chats.set(
     HOME,
-    agentSessionConversationView(
-      agentSessionRecordFixture({
+    agentSessionConversationView({
+      ...agentSessionRecordFixture({
         sessionId: HOME,
         location: { workspaceId: folderWorkspaceKey(bot.folderWorkspaceId) }
-      })
-    )
+      }),
+      provider: 'pi',
+      accountHome: { variable: 'PI_CODING_AGENT_DIR', path: '/home/dev/.pi/agent' },
+      providerHandleChain: [
+        {
+          linkId: 'link-1',
+          origin: 'created',
+          mintedAtFence: 7,
+          observedAt: 1_000,
+          handle: { transport: 'jsonl-rpc', agent: 'pi', nativeId: `pi-${HOME}` }
+        }
+      ]
+    })
   )
   for (let i = 0; i < extraTabs; i += 1) {
     const id = `00000000-0000-4000-8000-${String(i).padStart(12, '0')}`
@@ -62,7 +73,20 @@ function makeRig(extraTabs: number, retired = false) {
     isSessionTabVisible: (id: string) => chats.has(id) && !retiredIds.has(id)
   }
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: exercises botHomeMailSession against the read-side store seam.
-  const host = { deps: { store } } as unknown as StructuredAgentSessionHost
+  const host = {
+    deps: {
+      store,
+      logger: { warn: vi.fn(), info: vi.fn(), error: vi.fn(), debug: vi.fn() }
+    },
+    reads: {
+      agentStarting: () => false,
+      startWindingDown: () => false,
+      startAttemptsEnded: async () => true
+    },
+    hasSession: (id: string) => chats.has(id),
+    isSessionTabVisible: (id: string) => chats.has(id) && !retiredIds.has(id),
+    close: async () => {}
+  } as unknown as StructuredAgentSessionHost
   setStructuredAgentSessionHost(host)
   const ensureHost = vi.fn(async () => host)
   const runtimeFields = {
@@ -71,6 +95,25 @@ function makeRig(extraTabs: number, retired = false) {
     lookAround: { botOfLook: () => null, botOfTidyUp: () => null },
     publishStructuredAgentSessionTab: publishTab,
     chatTabPersonOf: () => 'owner',
+    isActiveStructuredAgentSessionTab: () => false,
+    closeChatTabs: async () => ({ hostList: true }),
+    resolveStructuredAgentSessionCreateIntent: async ({
+      envelope
+    }: {
+      envelope: { sessionId: string }
+    }) => ({
+      envelope,
+      location: {
+        executionHostId: 'local',
+        wslDistro: null,
+        workspaceId: folderWorkspaceKey(bot.folderWorkspaceId),
+        workspaceKind: 'folder'
+      },
+      provider: 'pi',
+      agent: 'pi',
+      accountHome: { variable: 'PI_CODING_AGENT_DIR', path: '/home/dev/.pi/agent' },
+      runtimeKind: 'native'
+    }),
     ensureStructuredAgentSessionHost: ensureHost
   }
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: runtime stub for botHomeMailSession perf contract.
@@ -117,7 +160,7 @@ it('reuses a reachable Home Chat with zero tab visibility commands at N and 10N,
   // Control 3: a provider mismatch (saved bot agent changed) does not reuse the old provider's Home.
   const mismatchRig = makeRig(10, false)
   try {
-    mismatchRig.bot.agent = 'pi'
+    mismatchRig.chats.set(HOME, { ...mismatchRig.chats.get(HOME)!, provider: 'claude' })
     await expect(botHomeMailSession(mismatchRig.runtime, mismatchRig.bot)).rejects.toThrow()
   } finally {
     mismatchRig.mail.close()

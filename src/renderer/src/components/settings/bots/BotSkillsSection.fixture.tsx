@@ -45,7 +45,7 @@ const OWN: BotOwnSkillsView = {
       name: 'pr-review-checklist',
       description: 'What to check on every pull request',
       folder: '/Users/owner/.orca/bots/pr-review/skills/pr-review-checklist',
-      loadedBy: ['claude', 'agents']
+      loadedBy: ['agents']
     }
   ],
   agentOnly: [
@@ -53,7 +53,7 @@ const OWN: BotOwnSkillsView = {
       name: 'house-style',
       description: 'Our review tone',
       folder: '/Users/owner/.orca/bots/pr-review/.claude/skills/house-style',
-      loadedBy: ['claude']
+      loadedBy: ['agents']
     }
   ]
 }

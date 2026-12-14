@@ -209,7 +209,7 @@ it('opens a teammate’s fork in their own list, placed and titled by its source
     chats: {
       [C]: {
         conversationName: 'Release',
-        provider: 'claude',
+        provider: 'pi',
         location: {
           executionHostId: 'local',
           wslDistro: null,
@@ -239,12 +239,12 @@ it('opens a teammate’s fork in their own list, placed and titled by its source
         payloadFingerprint: structuredAgentSessionCreateFingerprint({
           sessionId,
           worktree: where,
-          agent: 'claude',
+          agent: 'pi',
           forkFrom
         })
       },
       worktree: where,
-      agent: 'claude',
+      agent: 'pi',
       forkFrom,
       tabPlacement: { afterTabId: `agent-session:${C}` }
     })

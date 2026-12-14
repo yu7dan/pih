@@ -138,7 +138,9 @@ export function createQueuedRigProvider(
             ? claudeProviderHandle(thread, null)
             : identity.agent === 'codex'
               ? codexProviderHandle(thread)
-              : { transport: 'acp', agent: identity.agent, nativeId: thread },
+              : identity.agent === 'pi'
+                ? { transport: 'jsonl-rpc', agent: 'pi', nativeId: thread }
+                : { transport: 'acp', agent: identity.agent, nativeId: thread },
         origin: resumes ? 'resumed' : 'created',
         mintedAtFence: fence,
         observedAt: NOW

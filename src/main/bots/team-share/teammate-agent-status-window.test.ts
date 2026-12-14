@@ -108,7 +108,7 @@ function finished(r: Rig, terminal: { tabId: string; paneKey: string }): void {
     paneKey: terminal.paneKey,
     tabId: terminal.tabId,
     worktreeId: r.workspace,
-    payload: { state: 'done', agentType: 'claude', prompt: '' },
+    payload: { state: 'done', agentType: 'pi', prompt: '' },
     receivedAt: REPORTED_AT,
     stateStartedAt: REPORTED_AT
   } as unknown as EnrichedAgentHookEventPayload
@@ -172,7 +172,7 @@ it('leaves a teammate’s agent out of the statuses the owner’s window pulls o
   const rows = [ownersTerminal, matesTerminal].map((terminal) => ({
     paneKey: terminal.paneKey,
     worktreeId: r.workspace,
-    payload: { state: 'done', agentType: 'claude' }
+    payload: { state: 'done', agentType: 'pi' }
   }))
   vi.spyOn(agentHookServer, 'getStatusSnapshot').mockReturnValue(
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the pull reads only these fields.
@@ -192,7 +192,7 @@ it('keeps a teammate’s agent terminal and its launch recipe off the owner’s 
   const launch = (deviceId: string) =>
     r.call(deviceId, 'session.tabs.createTerminal', {
       worktree: `id:${r.workspace}`,
-      agent: 'claude'
+      agent: 'pi'
     })
   try {
     await launch('mate-desk')
@@ -233,7 +233,7 @@ it('keeps every owner’s status, and drops a teammate’s by its workspace, its
   const row = (paneKey: string, worktreeId?: string) => ({
     paneKey,
     ...(worktreeId ? { worktreeId } : {}),
-    payload: { state: 'done', agentType: 'claude' }
+    payload: { state: 'done', agentType: 'pi' }
   })
   const owners = [
     row(`owner-tab:${LEAF}`, r.workspace),

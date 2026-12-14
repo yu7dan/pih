@@ -35,7 +35,6 @@ import {
 } from './structured-agent-session-host-test-data.test-fixture'
 
 import { createStructuredAgentSessionLogger } from '../structured-agent-session-logger'
-import { codexProviderHandle } from '../../../../../shared/agent-session/lifecycle/provider-handles/agent-session-provider-handle-encoding'
 
 export const REST_TEST_CALLER = { callerKey: 'client-1' }
 
@@ -159,7 +158,7 @@ export async function createRestTestRig(
       process: { hostId: 'local', pid: 4242, processStartTimeMs: 1_700_000_000_000, spawnToken },
       link: {
         linkId: `link-${fence}`,
-        handle: codexProviderHandle(THREAD),
+        handle: { transport: 'jsonl-rpc', agent: 'pi', nativeId: THREAD },
         origin: store.getRecord(SESSION)?.providerHandleChain.length
           ? ('resumed' as const)
           : ('created' as const),

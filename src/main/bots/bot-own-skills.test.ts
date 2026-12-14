@@ -61,7 +61,7 @@ describe('bot own skills', () => {
     await writeText(home, 'skills/kept/SKILL.md', skillDoc('kept'))
     await writeText(home, 'skills/gone/SKILL.md', skillDoc('gone'))
     await linkBotOwnSkills(home, { agent: 'pi' })
-    await symlink(join(root, 'nowhere'), join(home, '.claude/skills/theirs'), linkType)
+    await symlink(join(root, 'nowhere'), join(home, '.agents/skills/theirs'), linkType)
     await writeText(home, '.agents/skills/own/SKILL.md', skillDoc('own'))
 
     await rm(join(home, 'skills/gone'), { recursive: true })
@@ -69,14 +69,13 @@ describe('bot own skills', () => {
 
     expect(await lstat(join(home, '.agents/skills/gone')).catch(() => null)).toBeNull()
     expect((await lstat(join(home, '.agents/skills/kept'))).isSymbolicLink()).toBe(true)
-    expect((await lstat(join(home, '.claude/skills/theirs'))).isSymbolicLink()).toBe(true)
+    expect((await lstat(join(home, '.agents/skills/theirs'))).isSymbolicLink()).toBe(true)
     expect(await readFile(join(home, '.agents/skills/own/SKILL.md'), 'utf8')).toContain('own')
 
     await rm(join(home, 'skills'), { recursive: true })
     await linkBotOwnSkills(home, { agent: 'pi' })
 
-    expect(await readdir(join(home, '.claude/skills'))).toEqual(['theirs'])
-    expect(await readdir(join(home, '.agents/skills'))).toEqual(['own'])
+    expect((await readdir(join(home, '.agents/skills'))).sort()).toEqual(['own', 'theirs'])
   })
 
   it('reports Pi as the folder that loads each own skill in Settings and Share', async () => {

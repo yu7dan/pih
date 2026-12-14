@@ -17,6 +17,17 @@ export function botChat(name: string, sessionId: string) {
   const saved = agentSessionRecordFixture(agentSessionLeaseFixture({ sessionId }))
   const record = agentSessionConversationView({
     ...saved,
+    provider: 'pi',
+    accountHome: { variable: 'PI_CODING_AGENT_DIR', path: '/home/dev/.pi/agent' },
+    providerHandleChain: [
+      {
+        linkId: 'link-1',
+        origin: 'created',
+        mintedAtFence: saved.lease.runtimeFence,
+        observedAt: 1_000,
+        handle: { transport: 'jsonl-rpc', agent: 'pi', nativeId: `pi-${sessionId}` }
+      }
+    ],
     location: { ...saved.location, workspaceId: folderWorkspaceKey(bot.folderWorkspaceId) }
   })
   return { bot, record }
@@ -90,12 +101,20 @@ export function receiveBotHomeMail(
   const notes: string[] = []
   const host = {
     deps: {
+      logger: { warn: vi.fn(), info: vi.fn(), error: vi.fn(), debug: vi.fn() },
       store: {
         getConversation: (id: string) => chats.find((chat) => chat.sessionId === id) ?? null,
         listConversations: () => [home.record],
         ...(retired ? { isSessionTabRetired: (id: string) => id === retired } : {})
       }
     },
+    reads: {
+      agentStarting: () => false,
+      startWindingDown: () => false,
+      startAttemptsEnded: async () => true
+    },
+    hasSession: (id: string) => chats.some((chat) => chat.sessionId === id),
+    subscribeStatus: () => () => {},
     journalReads: runningTurnReads(opener),
     conversation: async () => ({
       journal: { queuedMessages: { failureHolds: async () => held } }
