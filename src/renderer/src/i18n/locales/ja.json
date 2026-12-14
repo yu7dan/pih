@@ -498,14 +498,6 @@
       }
     },
     "agents": {
-      "codexTerminalServerIsolation": {
-        "title": "各 Codex ターミナルを独自のサーバー上で実行する",
-        "description": "Orca のステータスとタブを閉じる動作が正しく動作するようにします。 Codex の共有サーバーとその Agent の概要を使用するには、オフにします。新規ターミナルに適用されます。"
-      },
-      "codexSharedServerWarning": {
-        "title": "Codex タブがサーバーを共有する場合に警告する",
-        "description": "自分で開始した Codex が他のタブとサーバーを共有している場合、Agent のステータスが間違っている可能性があるため、その Codex に関する通知が表示されます。"
-      },
       "environmentName": "環境変数名",
       "environmentValue": "{{name}} の値",
       "savedEnvironment": "保存済みの値 · 置き換えるには入力",
@@ -566,12 +558,6 @@
       "permissionOverrideMore_other": "ほか {{count}} 件",
       "permissionOverridesUse": "{{mode}} を使用",
       "approveForMe": "代わりに承認",
-      "codexHistorySharing": {
-        "title": "アカウント間で Codex の履歴を共有する",
-        "description": "各 Codex アカウントとご自身の ~/.codex で、ほかのアカウントで始めた会話を再開できるようにします。オフにすると、アカウントごとに履歴を分けたままにします。オフにしても、すでに共有されたものは削除されません。",
-        "unsupported": "この設定を変更するには、{{host}} の Orca を更新してください。",
-        "updateFailed": "{{host}} の設定を更新できませんでした。"
-      },
       "installCliForTerminal": "ターミナルで開くには {{value0}} CLI をインストールしてください。",
       "chatRuntime": "チャットランタイム",
       "chatChoiceTitle": "チャットまたは CLI で開く",
@@ -708,7 +694,6 @@
           "auto_save": "自動保存",
           "source": "ソース",
           "share": "共有",
-          "star": "スター",
           "gsd": "GSD",
           "update": "更新",
           "markdown": "markdown",
@@ -969,80 +954,6 @@
       "description": "ワークスペースの作成時にこのフォルダーで実行されるスクリプトです。すべてのワークスペースがこのフォルダーを共有します。ローカルのスクリプトはこのマシンに保存され、`orca.yaml` のスクリプトはチームと共有されます。",
       "supportedArchiveKeys": "サポートされているキーのみを定義してください: `scripts`、`setup`、`archive`。",
       "invalidArchive": "ファイルは存在しますが、Orca は有効なセットアップスクリプトまたはアーカイブスクリプトを見つけられませんでした。"
-    },
-    "uninstall": {
-      "groupTitle": "アンインストール",
-      "title": "Orca をアンインストール",
-      "searchDescription": "Agent のフック、orca コマンド、orca serve サーバー、SSH ホスト上のフックを削除します。",
-      "keywords": {
-        "uninstall": "アンインストール",
-        "remove": "削除",
-        "delete": "削除",
-        "cleanup": "クリーンアップ",
-        "hooks": "フック"
-      },
-      "copyCommand": "コマンドをコピー",
-      "quit": "Orca を終了",
-      "next": {
-        "unknown": "Orca を終了してから、アプリを削除してください。",
-        "macApp": "Orca を終了してから、「アプリケーション」からゴミ箱へドラッグしてください。",
-        "homebrew": "Orca は Homebrew でインストールされています。アプリを削除するには、次を実行してください:",
-        "linuxPackage": "パッケージを削除するには、次を実行してください:",
-        "windows": "Windows のアンインストーラーで完了してください。アンインストーラーが開くと Orca は終了します。",
-        "appImage": "Orca を終了してから、<path>{{path}}</path> を削除してください。"
-      },
-      "openUninstaller": "アンインストーラーを開く",
-      "agentStatusOff": "Agent ステータスはオフです。「設定 → Agent」でオンにしない限り、Orca がフックを再び追加することはありません。",
-      "loadFailed": "Orca はインストールしたものを確認できませんでした。",
-      "tryAgain": "再試行",
-      "keeps": "プロジェクト、ワークツリー、Orca の設定は残ります。",
-      "keepsShared": "{{name}} もインストールされているため、共有しているフックも残ります。",
-      "closesTerminals": "開いているターミナルは閉じられます。",
-      "removing": "削除中…",
-      "button": "アンインストール",
-      "uninstalling": "アンインストール中…",
-      "rows": {
-        "hooksIn": "{{targets}} のフック",
-        "cliCommand": "PATH 上の <cmd>{{name}}</cmd> CLI",
-        "service": "<cmd>orca serve</cmd> サーバー",
-        "hookScripts": "フックスクリプト",
-        "terminalDaemon": "ターミナルのバックグラウンドプロセス"
-      },
-      "retry": "再試行",
-      "hookTargets": {
-        "agents_other": "{{count}} 個の Agent",
-        "sshHosts_other": "{{count}} 個の SSH ホスト"
-      },
-      "path": {
-        "codexAccount": "Orca が管理する Codex アカウント",
-        "appData": "Orca のアプリデータ"
-      },
-      "host": {
-        "ssh": "SSH",
-        "connected": "接続済み",
-        "notConnected": "接続されていません。",
-        "notConnectedRetry": "接続されていません。このホストに接続してから、再試行してください。"
-      },
-      "summary": {
-        "hooksIn": "{{targets}} のフック",
-        "cliCommand": "<cmd>{{name}}</cmd> CLI",
-        "service": "<cmd>orca serve</cmd> サーバー",
-        "terminalDaemon": "ターミナルのバックグラウンドプロセス",
-        "hookScripts": "フックスクリプト",
-        "nothing": "アプリ以外に削除するものはありません。",
-        "loading": "Orca がインストールしたものを確認中…",
-        "done": "削除しました。最後にアプリを削除してください。",
-        "problems_other": "アプリを削除する前に、{{count}} 件の項目に対応が必要です。",
-        "stillInUse": "一部の Orca ファイルはまだ使用中のため、今は残ります。"
-      },
-      "status": {
-        "running": "削除中",
-        "done": "完了",
-        "problem": "対応が必要",
-        "kept": "保持"
-      },
-      "stepFailed": "Orca はこの手順を完了できませんでした。",
-      "finishFailed": "Orca はその操作を実行できませんでした。"
     },
     "notifications": {
       "perfNotices": {
@@ -1348,15 +1259,6 @@
       "askNewHomeChatDescription": "ボットの現在の会話を新規ホームチャットに切り替える前に確認します。",
       "memoryAlreadySaved": "その内容はすでにメモリーにあります。",
       "memoryNoFact": "まず言葉を入力してください。"
-    },
-    "sharedLinks": {
-      "bots": "Bots",
-      "skills": "スキル",
-      "title": "共有リンク",
-      "description": "公開したリンクです。",
-      "keywordBots": "ボット",
-      "keywordSkills": "スキル",
-      "keywordShare": "共有"
     },
     "automaticUpdates": {
       "title": "自動アップデート",
@@ -2833,7 +2735,6 @@
         "225071c560": "実験的機能",
         "e338c507c1": "トラブルシューティングのための低レベルの互換性設定。",
         "580a04cd81": "詳細設定",
-        "8400cfe1c1": "匿名の使用状況データとテレメトリ制御。",
         "3618579df6": "プライバシーとテレメトリ",
         "65ec7d1968": "ターミナルで起動される開発者ツールの macOS プライバシーアクセス。",
         "d91ae31fbd": "macOS のアクセス許可",
@@ -2866,7 +2767,6 @@
         "85f4fd7710": "タスクソース",
         "ab4b21b58e": "ブランチの名前、基本参照、および Git AI 作成者。",
         "09607cb0fe": "Git とソース管理",
-        "33a5e1d597": "GitHub、GitLab、Linear、およびソースホスティングサービスを接続します。",
         "2b043783ef": "連携",
         "2cd4ea75da": "ワークスペースのデフォルト、アプリのセットアップ、メンテナンス。",
         "13241992bd": "一般",
@@ -5863,312 +5763,6 @@
           }
         }
       },
-      "stats": {
-        "ClaudeUsageDailyChart": {
-          "2a6360c7cb": "キャッシュ書き込み",
-          "61c58f8976": "キャッシュ読み取り",
-          "7d2efeff5e": "出力",
-          "d7fb787e6b": "入力",
-          "a7902d3c1d": "トークン",
-          "059945f71d": "日別の入力、出力、キャッシュ読み取り、およびキャッシュ書き込みの合計。",
-          "c9f7cd30e9": "毎日の使用量"
-        },
-        "ClaudeUsagePane": {
-          "21ea00bfa8": "キャッシュ",
-          "a8b7487ff7": "出力",
-          "faf3444859": "入力",
-          "0f03975d59": "ターン",
-          "1afc25eb06": "モデル",
-          "c17bed0416": "プロジェクト",
-          "01476891c7": "最終アクティブ",
-          "abfc4a4943": "キャッシュ再利用率:",
-          "7e76c84153": "最近のセッション",
-          "f97435845c": "トッププロジェクト:",
-          "7dc9e5613b": "プロジェクト別",
-          "c3fdbc5474": "最上位モデル:",
-          "0f394c24e3": "モデル別",
-          "51ae85fa00": "キャッシュの再利用率は、キャッシュ読み取りトークン / (入力トークン + キャッシュ読み取りトークン) として計算されます。",
-          "b26d4ddb58": "API 相当の推定コスト",
-          "0f3e696ca9": "セッション/ターン",
-          "8cc23be4a3": "ゼロキャッシュ読み取りターン",
-          "1634c4f404": "キャッシュ再利用率",
-          "b786fb4a70": "キャッシュ書き込み",
-          "268cf0af51": "キャッシュ読み取り",
-          "2b8a2f14aa": "出力トークン",
-          "ea71fae8fc": "入力トークン",
-          "7dde9331fd": "このスコープのローカル Claude の使用量はまだ見つかりません。",
-          "424cd50412": "Claude の使用状況分析を有効にする",
-          "8d18bbb771": "更新",
-          "c5b9b344d0": "Claude の使用量を更新",
-          "505be9aac4": "範囲",
-          "f61cffb9c8": "スコープ",
-          "dd29209b21": "フィルター",
-          "e9bf9fce0e": "Claude の使用オプション",
-          "6afacbee37": "Claude の使用状況追跡",
-          "0cb1a36d7d": "ローカルの Claude 使用ログを読み取り、トークン、モデル、セッションの統計を表示します。",
-          "5ce4842c2c": "ローカル Claude のすべての使用量",
-          "4f8368c272": "Orca ワークツリーのみ",
-          "cfe2282ffa": "不明",
-          "7765a4c3e1": "該当なし",
-          "2d41fd45c6": " • 最終スキャンエラー: {{value0}}",
-          "rangeLast7Days": "過去 7 日間",
-          "rangeLast30Days": "過去 30 日間",
-          "rangeLast90Days": "過去 90 日間",
-          "rangeAllTime": "全期間"
-        },
-        "CodexUsageDailyChart": {
-          "1e6f62d7e3": "推論",
-          "c646e1783c": "キャッシュされた入力",
-          "7b596a88b2": "出力",
-          "99a91d3143": "入力",
-          "e4bdcf0071": "トークン",
-          "c756cda6a8": "入力、キャッシュされた入力、出力、および推論の日ごとの合計。",
-          "609aa96e8b": "毎日の使用量"
-        },
-        "CodexUsagePane": {
-          "e0b988599d": "合計",
-          "bbd20344b8": "出力",
-          "3acc582214": "入力",
-          "bd0822ca47": "イベント",
-          "c2478bcc3c": "モデル",
-          "1a65900aea": "プロジェクト",
-          "0c36b100be": "最終アクティブ",
-          "0bd8655475": "このスコープ内の最新のローカル Codex セッション。",
-          "0cb0983c07": "最近のセッション",
-          "829ee743f2": "トッププロジェクト:",
-          "b98718aaab": "プロジェクト別",
-          "95d2d89285": "最上位モデル:",
-          "5a0d1d69cd": "モデル別",
-          "94ac1f1ee7": "見やすくするために推論トークンが表示されていますが、コストはキャッシュされていない入力、キャッシュされた入力、および出力からのみ計算されます。",
-          "1a18fbd56b": "API 相当の推定コスト",
-          "907b31865f": "セッション/イベント",
-          "6e18146e9b": "推論出力",
-          "a9ac0f423a": "キャッシュされた入力",
-          "5d8eba87bd": "出力トークン",
-          "e365eaa6fd": "入力トークン",
-          "4c865393b4": "このスコープのローカル Codex の使用量はまだ見つかりません。",
-          "f7c1affbd5": "Codex の使用状況分析を有効にする",
-          "3022cda443": "更新",
-          "ec4d270e2c": "Codex の使用量を更新",
-          "89162e019b": "範囲",
-          "6d68e8399a": "スコープ",
-          "1af1a39b2f": "フィルター",
-          "70b5b8581f": "Codex の使用オプション",
-          "408210470c": "Codex 使用状況の追跡",
-          "13badcd8f2": "ローカルの Codex 使用ログを読み取り、トークン、モデル、セッションの統計を表示します。",
-          "4fe8820098": "ローカル Codex のすべての使用量",
-          "201766b754": "Orca ワークツリーのみ",
-          "bf6cf2d4dd": "不明",
-          "8a6655f7a2": " • 最終スキャンエラー: {{value0}}",
-          "rangeLast7Days": "過去 7 日間",
-          "rangeLast30Days": "過去 30 日間",
-          "rangeLast90Days": "過去 90 日間",
-          "rangeAllTime": "全期間",
-          "costExcludesUnpricedModels": "• 価格のないモデルを除く"
-        },
-        "OpenCodeUsagePane": {
-          "349f7c3f5c": "合計",
-          "dfc4513657": "出力",
-          "0f2f266c9d": "入力",
-          "d416f5cf92": "イベント",
-          "08c78441b7": "モデル",
-          "a4738de041": "プロジェクト",
-          "d97bdf6e27": "最終アクティブ",
-          "81817a641a": "このスコープ内の最新のローカル OpenCode セッション。",
-          "4799177b1c": "最近のセッション",
-          "048ffe4d65": "トッププロジェクト:",
-          "0f0a1684bb": "プロジェクト別",
-          "a15206a63a": "最上位モデル:",
-          "040c044d39": "モデル別",
-          "e5bb23d85e": "コストは、アシスタントメッセージが記録したときにローカル OpenCode データベースから取得されます。",
-          "15c34d4b08": "記録コスト",
-          "7e9433469a": "セッション/イベント",
-          "5a65d68b77": "推論出力",
-          "603504ee3b": "キャッシュされた入力",
-          "7aa4d8ce35": "出力トークン",
-          "d637a892ed": "入力トークン",
-          "bb6363e08c": "このスコープのローカル OpenCode の使用量はまだ見つかりません。",
-          "f04131b3be": "OpenCode の使用状況分析を有効にする",
-          "603cd138dc": "更新",
-          "bed558df0b": "OpenCode の使用量を更新",
-          "b5ed5c9fd0": "範囲",
-          "40d283c837": "スコープ",
-          "01583b30aa": "フィルター",
-          "230d6de108": "OpenCode の使用オプション",
-          "bea80ceae0": "OpenCode の使用状況の追跡",
-          "b8b3522436": "ローカルの OpenCode 使用ログを読み取り、トークン、モデル、セッションの統計を表示します。",
-          "144a6050e9": "ローカル OpenCode のすべての使用量",
-          "e04c58327c": "Orca ワークツリーのみ",
-          "362231082f": "不明",
-          "6cc7782458": " • 最終スキャンエラー: {{value0}}",
-          "rangeLast7Days": "過去 7 日間",
-          "rangeLast30Days": "過去 30 日間",
-          "rangeLast90Days": "過去 90 日間",
-          "rangeAllTime": "全期間"
-        },
-        "ShareUsageButton": {
-          "7d6b25323d": "Xで共有する",
-          "b295c1c75d": "画像をコピーする",
-          "bd82c76a70": "コピーしました",
-          "bce08eccb9": "共有の使用状況",
-          "cecefa7c32": "共有"
-        },
-        "ShareUsageCard": {
-          "4a4c6c79a3": "セッション ·",
-          "66c83284cf": "デイリートークン",
-          "b760c0b622": "最上位モデル",
-          "2d9eb39264": "総トークン数",
-          "beb6f24f37": "推定コスト",
-          "da62578d9d": "使用量",
-          "0eb31e79ee": "Orca IDE",
-          "960324e9b8": "イベント",
-          "6adac63cfe": "ターン"
-        },
-        "StatsPane": {
-          "42d3e0bdf7": "使用状況分析プロバイダー: {{value0}}",
-          "c79f073d4c": "使用状況分析",
-          "a58aba506f": "作成された PR",
-          "1c96f433e2": "Agent 作業時間",
-          "9dbec9e675": "Agent が生成されました",
-          "73ed07859c": "最初の Agent を起動して追跡を開始します",
-          "1e696db2f6": "OpenCode",
-          "7d26110cea": "Codex",
-          "85457c02fe": "Claude",
-          "b2cf4310ce": "概要",
-          "grokUsageTab": "Grok",
-          "trackingSince": "{{value0}} 以降の追跡"
-        },
-        "UsageOverviewPane": {
-          "33f7b043d2": "プロバイダー",
-          "70f36452d4": "キャッシュシェア",
-          "327603fe8b": "アクティブ日数",
-          "0eaf937335": "推定コスト",
-          "3887b94ce5": "総トークン数",
-          "2d13e57f72": "OpenCode を有効にする",
-          "2f1ee2878b": "Codex を有効にする",
-          "0ea0cae435": "Claude を有効にする",
-          "6c00c46815": "プロバイダーがローカル Agent ログをスキャンし、結合されたトークン台帳を構築できるようにします。",
-          "49405ccc8d": "トークンの追跡を開始する",
-          "ca6bc5fded": "更新",
-          "e06d1baf5c": "使用量の概要を更新",
-          "c760c481c5": "使用方法の概要",
-          "55c910f4f1": "- 一部のモデルの価格は利用できません",
-          "enableMuse": "Muse を有効にする",
-          "noLocalUsageYet": "ローカルの Claude、Codex、OpenCode、Muse の使用状況はまだ見つかりません。次の Agent セッションがトークンログを書き込むと、概要に反映されます。",
-          "providersEnabledWithData": "{{enabled}} 件が有効 - {{withData}} 件にデータあり",
-          "sessionCount_other": "{{formatted}} セッション"
-        },
-        "share": {
-          "card": {
-            "utils": {
-              "19f4b4dc75": "github.com/stablyai/orca",
-              "d864fc5f98": "出力",
-              "5d66fdd7c2": "入力",
-              "7080aeaebb": "推論",
-              "4ee864629a": "キャッシュされた入力",
-              "33d38e2177": "出力",
-              "c2d7b23d57": "入力",
-              "9d166247ee": "キャッシュ書き込み",
-              "cc28cb965e": "キャッシュ読み取り"
-            }
-          }
-        },
-        "stats": {
-          "search": {
-            "cb6a9f0334": "キャッシュ",
-            "eaf251e183": "トークン",
-            "6953af58e6": "opencode",
-            "b77826fca3": "codex",
-            "e9dc37d889": "claude",
-            "8efeae0b22": "トラッキング",
-            "5acbe1fdf2": "時間",
-            "ef8bbf7739": "PRs",
-            "ce8533f02e": "Agent",
-            "0bba8ca244": "統計",
-            "0e2a0b6431": "使用量",
-            "372debfac0": "統計",
-            "26bb901fcd": "Orca の統計に加え、Claude、Codex、OpenCode、Muse のトークン分析と Grok サブスクリプション使用状況。",
-            "cb2430ae6a": "統計と使用状況",
-            "f8a1b2c3d4": "grok",
-            "e7f0a1b2c3": "サブスクリプション",
-            "d6e9f0a1b2": "クレジット",
-            "a3b6c7d8e9": "grok の使用状況",
-            "9f2a3b4c5d": "xai",
-            "museKeyword": "muse"
-          }
-        },
-        "usage": {
-          "overview": {
-            "model": {
-              "bc474051e5": "OpenCode",
-              "eb220d193b": "Codex",
-              "544d6d4c16": "Claude"
-            },
-            "sections": {
-              "32330a6e66": "{{value0}}: {{value1}} トークン",
-              "57d1448ef8": "有効化",
-              "f6df0d7d6d": "もっと",
-              "1dd166c920": "少ない",
-              "52d9221dc0": "最近のトークンアクティビティのヒートマップ",
-              "c424eb3f8e": "最高：",
-              "69e2b50427": "毎日の強度",
-              "3a795542fa": "組み合わせたトークンミックス",
-              "e65084cb4b": "推論",
-              "3bc4a01b24": "有効なプロバイダー間で結合された入力、出力、およびキャッシュトークン。",
-              "4ff104da47": "トークンミックス",
-              "0015facc1f": "キャッシュ",
-              "7f270458af": "出力",
-              "9365b14a4e": "新規入力",
-              "3de9bf87fc": "まだモデルがありません",
-              "recentCombinedActivity": "最近の Claude、Codex、OpenCode、Muse のトークンアクティビティの組み合わせ。",
-              "statusScanning": "走査",
-              "statusEnabled": "有効",
-              "statusOff": "オフ",
-              "sessionsAndActivity": "{{sessions}} - {{activity}}",
-              "tokenTotal": "{{tokens}} トークン",
-              "sessionCount_other": "{{formatted}} セッション",
-              "turnCount_other": "{{formatted}} ターン",
-              "eventCount_other": "{{formatted}} イベント"
-            }
-          }
-        },
-        "UsageBreakdownSection": {
-          "7765a4c3e1": "該当なし",
-          "247c93ca92": "• 推定価格"
-        },
-        "GrokUsagePane": {
-          "g8h9i0j1k2": "Grok の使用状況",
-          "b2d3e4f5c6": "Grok CLI OAuth (~/.grok/auth.json) から取得した週次サブスクリプションクレジット。ステータスバーと同じ情報源です。",
-          "c3e4f5a6b7": "アカウントで設定",
-          "h9i0j1k2l3": " • {{value0}}",
-          "i0j1k2l3m4": "Grok 使用状況を更新",
-          "d4f5a6b7c8": "更新",
-          "e5a6b7c8d9": "使用済み週次クレジット",
-          "f6b7c8d9e0": "請求期間のリセット",
-          "a7b8c9d0e1": "Grok アカウント設定"
-        },
-        "MuseUsagePane": {
-          "title": "Muse 使用状況のトラッキング",
-          "enableLabel": "Muse の使用状況分析を有効にする",
-          "disabledDescription": "ローカルの Muse セッションログを読み取り、トークン、モデル、セッションの統計を表示します。",
-          "scopeAll": "ローカルの Muse 使用状況すべて",
-          "optionsLabel": "Muse 使用状況のオプション",
-          "refreshAriaLabel": "Muse の使用状況を更新",
-          "emptyMessage": "このスコープではローカルの Muse 使用状況がまだ見つかりません。",
-          "noCostNote": "Muse のセッションログにはトークンは記録されますがコストは記録されないため、コストの見積もりは表示されません。",
-          "recentSessionsDescription": "このスコープ内の最新のローカル Muse セッション。"
-        },
-        "usageFormatters": {
-          "notScannedYet": "未スキャン",
-          "updatedAt": "更新: {{time}}",
-          "unknownLocation": "不明な場所"
-        },
-        "StatsHostScope": {
-          "remoteCaption": "{{value0}} で記録された統計と使用量です。有効化と更新は {{value0}} に対して行われます。",
-          "tooOldTitle": "{{value0}} はまだ使用量を報告できません",
-          "tooOldBody": "古いバージョンの Orca が動作しています。ここでトークン使用量を確認するには、{{value0}} の Orca を更新してください。"
-        }
-      },
       "sparse": {
         "SparseCheckoutPresetSelect": {
           "c4ac80151d": "新規プリセット",
@@ -8796,18 +8390,6 @@
           "b9c2a85346": "トグルボタンの位置",
           "dd7eb9270a": "ステータスバー"
         },
-        "AgentCacheTimerSection": {
-          "05de84a104": "1時間",
-          "54395ecd7c": "5分",
-          "8b9e202e0a": "これをプロバイダーのキャッシュ TTL と一致させます。デフォルトは 5 分です。",
-          "487b176240": "Claude Agent がアイドル状態になった後、サイドバーにカウントダウンを表示します。",
-          "9c20253679": "Claude Agent がアイドル状態になった後にカウントダウンを表示します。",
-          "fe590653c1": "Claude はコストを削減するために会話をキャッシュします。アイドル状態が長すぎるとキャッシュが期限切れになり、次のメッセージがより高いコストで完全なコンテキストを再送信します。カウントダウンが表示されるので、いつ再開するかがわかります。",
-          "80c454e8a6": "これをプロバイダーのキャッシュ TTL と一致させます。",
-          "915265188a": "プロンプトキャッシュタイマー",
-          "988e060497": "キャッシュタイマー",
-          "eec81ddfee": "タイマーの持続時間"
-        },
         "GeneralEditorSettingsSection": {
           "f80603d293": "すべての markdown ビューで markdown ノートコントロールを表示し、Agent のハンドオフ操作にそれらのノートを含めます。",
           "5f02e6fb21": "markdown ファイルでローカル markdown レビューノートコントロールを表示します。",
@@ -8863,10 +8445,6 @@
           "5cb5475664": "ピン留めしたタブを閉じる前に確認",
           "editor_preview_tabs": "ファイルを参照するときにプレビュータブを再利用する",
           "confirm_running_work_close": "実行中のチャットやターミナルを閉じる前に確認する"
-        },
-        "GeneralSupportSection": {
-          "6922c1fa2b": "GitHub 上のスター Orca",
-          "964acc6bb4": "スター"
         },
         "GeneralUpdateSettingsSection": {
           "02dc082e70": "アップデートのダウンロードを開始できませんでした。",
@@ -9010,7 +8588,6 @@
         "IntegrationsPane": {
           "3ba07f933b": "Orca がタスクの閲覧や、コンテキストを引き継いだワークスペースの作成に使える Issue トラッカーを接続します。",
           "70e885705b": "タスクプロバイダー",
-          "1683acbac4": "Orca が PR、MR、チェック、レビュー状況に使えるソースホストを接続します。",
           "298c65ecac": "レビュープロバイダー"
         },
         "KagiSessionLinkForm": {
@@ -9191,7 +8768,6 @@
           "05f5c5ab50": "Agent が入力を求めている"
         },
         "OpenAiTranscriptionKeyDialog": {
-          "d246b2bdb3": "ローカルランタイムキーは、利用可能な場合は Electron 暗号化ストレージを使用して ~/.orca に保存されます。",
           "c3380e4ca5": "sk-...",
           "2f797018f0": "APIキーが設定されました",
           "07ed3e512e": "音声は、OpenAI 音声モデルが選択されている場合にのみ OpenAI に送信されます。",
@@ -9264,24 +8840,10 @@
         "PrivacyDiagnosticBundleControls": {
           "dc8404a930": "診断ファイルを作成",
           "a5acaffdb6": "破棄",
-          "aca2c8a367": "サポートに送信",
-          "798b6f0be5": "確認用ファイルを開く",
-          "2ae9a6b63e": "完了",
-          "7f14a1733c": "送信済みファイルを削除",
-          "2801d4ce22": "参照 ID をコピー",
-          "d8be621237": "先に確認用ファイルを開いてください。",
-          "61676df223": "診断情報を送信しました。サポートにこの参照 ID を共有してください: {{value0}}。",
-          "fd7b3891af": "確認用ファイル（{{value0}}）を開きました。このファイルをサポートに送信するか、破棄できます。",
-          "62340d4439": "確認用ファイル（{{value0}}）の準備ができました。開いて送信内容を確認してから、サポートに送信するか選択してください。",
-          "19ec5e29b3": "最近のアプリ操作とエラーを、送信前に確認できる編集済みファイルにまとめます。送信を選ぶまで何もアップロードされません。"
+          "798b6f0be5": "確認用ファイルを開く"
         },
         "PrivacyDiagnosticsSection": {
-          "af2fc82cde": "アプリ診断情報をサポートに送信",
-          "c18cbe45df": "送信済みの診断情報を削除しました",
-          "7a4944595b": "参照 ID をコピーできませんでした",
-          "13eb2c65a1": "参照 ID をコピーしました",
           "860bca9ec9": "確認用ファイルを破棄しました",
-          "49fc6c80e8": "診断情報を送信しました",
           "db3228e01a": "確認用ファイルを開きました",
           "a2b3505c77": "確認用ファイルを作成しました"
         },
@@ -9637,14 +9199,12 @@
           "8b017f2506": "実験的機能",
           "499c1cd7f9": "トラブルシューティングのための低レベルの互換性設定。",
           "1c87f8d024": "詳細設定",
-          "c1b43dc4e2": "匿名の使用状況データとテレメトリ制御。",
           "9b83cc62c2": "ターミナルで起動される開発者ツールの macOS プライバシーアクセス。",
           "65660d4548": "macOS のアクセス許可",
           "c6c01ac209": "スマートフォンからターミナルと Agent を操作します。",
           "c40dadaac8": "モバイル",
           "c2ee313198": "ファイル、ターミナル、Git、ワークスペースに既存のマシンを SSH 経由で使用します。",
           "7686cb5c36": "このブラウザを保存された Orca サーバーに接続します。",
-          "8acf3f22e0": "Orca の統計に加え、Claude、Codex、OpenCode、Muse のトークン分析と Grok サブスクリプション使用状況。",
           "a737a4bb22": "よく使う操作のキーボードショートカット。",
           "23bf7a1ad4": "ショートカット",
           "7210ac09c4": "Agent のアクティビティとターミナルイベントに関するネイティブのデスクトップ通知。",
@@ -9660,7 +9220,6 @@
           "b79b5b31e9": "シェル、レンダラー、セッション、およびターミナルの動作。",
           "3de4bbb841": "ターミナル",
           "cfa34f4465": "ブランチの名前、基本参照、および Git AI 作成者。",
-          "b07041697f": "GitHub、GitLab、Linear、およびソースホスティングサービスを接続します。",
           "c9ca101a3b": "連携",
           "f9b77539fd": "ワークスペースのデフォルト、アプリのセットアップ、メンテナンス。",
           "7807c11c4d": "一般",
@@ -9698,7 +9257,6 @@
           "3eac6fb97f": "開発者ツール",
           "4198aae333": "AI プロバイダーアカウント",
           "3f3e11cb5d": "コンピュータ操作",
-          "084f34826d": "統計と使用状況",
           "742ca66ea6": "プライバシーとテレメトリ",
           "c2bb9fc528": "フローティングワークスペース",
           "f1fddf7764": "入力と編集",
@@ -9760,7 +9318,6 @@
           "25b0004fbf": "ターミナルがアクティブです",
           "781cb74d22": "ターミナルペインから実行します。",
           "cb02e00202": "ターミナル",
-          "d8c988dab4": "~/.orca/keybindings.json",
           "shortcutUnavailable": "ショートカットは利用できなくなりました。",
           "9a3a3ca03d": "キーボードショートカット"
         },
@@ -10418,11 +9975,6 @@
             "manual": "マニュアル",
             "skip": "スキップ",
             "checks": "チェック",
-            "7e15b89f6e": "サーバー",
-            "ff457e1e7b": "デーモン",
-            "9f3becc4e8": "共有された",
-            "34337ed5c7": "隔離する",
-            "9a84e65118": "Agent の概要",
             "1523c4190f": "Agent のランタイム",
             "788559d398": "Agent の権限"
           }
@@ -10583,13 +10135,6 @@
             "museUsageDescription": "ステータスバーに Muse のサブスクリプションのクォータを表示します。",
             "muse": "muse",
             "meta": "meta",
-            "statusBarUsageFormat": {
-              "title": "使用量の表示形式",
-              "description": "プレースホルダーを使って、ステータスバーでの各プロバイダーの使用量の表記をカスタマイズします。",
-              "format": "形式",
-              "template": "テンプレート",
-              "placeholder": "プレースホルダー"
-            },
             "37e6b58b0e": "UIズーム",
             "931c53cd16": "Claude 使用量",
             "1b404ee6ad": "Orca Mobile ボタンを表示",
@@ -10967,13 +10512,6 @@
         },
         "general": {
           "search": {
-            "bdfb6dc21b": "のように",
-            "e6b01c8e30": "フィードバック",
-            "b65665703a": "サポート",
-            "06ea5a69a6": "GitHub",
-            "e4fb4516d0": "星",
-            "e0b8c8bc25": "gh CLI を介して GitHub スターでプロジェクトをサポートします。",
-            "36a72f0d9e": "GitHub 上のスター Orca",
             "95b63edde7": "claude",
             "3462308bd3": "トークン",
             "660528b048": "料金",
@@ -11213,37 +10751,11 @@
             "c450244ad7": "連携",
             "7319e3015b": "Linear",
             "16a486a49d": "Linear に接続して Issue を参照し、リンクします。",
-            "20540996ef": "認証情報",
-            "2ec2bd328c": "API トークン",
-            "7345b7c3e6": "アトラシアン",
-            "e1263dd748": "Jira",
-            "76f6af7c57": "Jira Cloud に接続するか、Jira API トークンの認証情報を更新します。",
-            "8c568d761c": "PR",
-            "33180e8c10": "セルフホスト",
-            "129fc59aa8": "Gitea",
-            "d0d019dc29": "API トークン環境変数を介した Gitea 認証。",
-            "03a7b275be": "ADO",
-            "ed63380247": "Azurerepos",
-            "b38b5d27f1": "Azure DevOps",
-            "7b1f3984bb": "トークン環境変数による Azure DevOps リポジトリ認証。",
-            "50d20817f7": "bitbucket",
-            "371ee914d2": "MR",
-            "581844769a": "MR",
-            "b40cbe5de4": "glab",
-            "b939695c69": "gitlab",
-            "6e2ab619c6": "glab CLI を介した GitLab 認証。",
             "41ccade05c": "gh",
             "b79c21bd42": "GitHub",
             "7166b9090c": "gh CLI を介した GitHub 認証。",
-            "760e2446e0": "保存された API トークンまたは環境変数を使用した Bitbucket クラウド認証。",
-            "af5ae87847": "アクセストークン",
-            "d8906d60a9": "Jira 連携",
-            "9e238582e8": "Bitbucket 連携",
             "a17a94d0b0": "GitHub 連携",
-            "86a08aa60c": "Gitea 連携",
-            "cd74b2f587": "GitLab 連携",
-            "d905b3ecee": "Linear 連携",
-            "b3efe7ab71": "Azure DevOps 連携"
+            "d905b3ecee": "Linear 連携"
           }
         },
         "jira": {
@@ -12372,7 +11884,6 @@
           "followsGlobalDefault": "このプロジェクトは [設定] > [プロジェクトランタイム] の既定値に従います。"
         },
         "PrivacyDiagnosticsRows": {
-          "5a7cbe069a": "DO_NOT_TRACK=1 が設定されています — 診断ファイルの作成と送信は無効です。",
           "63d03261d1": "ORCA_TELEMETRY_DISABLED=1 が設定されています — 診断ファイルの作成と送信は無効です。",
           "d37e92a06b": "ORCA_DIAGNOSTICS_DISABLED=1 が設定されています — アプリ診断はオフです。",
           "5ebb31e1fb": "CI で実行中です — 診断はオフです。",
@@ -12468,13 +11979,6 @@
           "notificationPlayground": "通知プレイグラウンド",
           "notificationPlaygroundDescription": "トーストレイアウト、復元操作、長文コピーの折り返しを確認するための開発専用トリガー。",
           "devOnly": "開発専用",
-          "orcaCloud": "Orca Cloud",
-          "orcaCloudDescription": "ファーストパーティクラウドサインインの開発者限定プレビュー。本番環境では非表示。開発環境では、ORCA_CLOUD_API_URLとORCA_CLOUD_CLIENT_IDを設定するとサイドバーのアカウント切替にも表示されます。",
-          "orcaCloudStatus": "状態",
-          "orcaCloudSignOut": "サインアウト",
-          "orcaCloudConnect": "プロファイルを接続",
-          "orcaCloudRefresh": "ステータスを更新",
-          "orcaCloudNotConfigured": "ORCA_CLOUD_API_URLとORCA_CLOUD_CLIENT_IDを設定して、この開発ビルドで Orca Cloudのサインインをプレビューします。",
           "deleteAnywayClicked": "とにかく削除をクリックしました"
         },
         "EphemeralVmRecipeRow": {
@@ -13168,7 +12672,6 @@
           "63b8513f1e": "セッションの管理を開く"
         },
         "artifacts": {
-          "signIn": "Orca にサインインする",
           "title": "アーティファクト",
           "description": "HTML および Markdown ファイルをチームと共有し、パブリックリンクを管理します。",
           "howToTitle": "アーティファクトの使用方法",
@@ -13180,10 +12683,6 @@
           "manageStepTitle": "Orca で管理する",
           "manageStepDescription": "サイドバーからアーティファクトを開いて、リンクをプレビューまたは削除します。",
           "showButtonDescription": "サイドバーにアーティファクトのショートカットを表示します。",
-          "openArtifactsDescriptionV2": "アカウントを通じて共有されたリンクをプレビュー、コピー、管理します。",
-          "signInTitle": "サインインして成果物を共有する",
-          "signInDescription": "Orca アカウントを使用して、アーティファクトをアップロードし、そのパブリックリンクを管理します。",
-          "signInAgain": "再度サインインしてください",
           "enableStepTitle": "アーティファクトの共有を有効にする",
           "enableStepWebDescription": "ホストデバイスの Orca デスクトップアプリで [設定] → [アーティファクト] を開き、公開を有効にします。",
           "enableStepDescription": "上の「パブリックアーティファクトリンクの公開を許可」をオンにします。",
@@ -13257,29 +12756,6 @@
           "9cb6e73d53": "オープンオートメーション"
         },
         "shareSkills": {
-          "description": "非公開リンクを使用してスキルを共有してください。持っている人なら誰でもインストールできます。",
-          "allowAgentPublishing": "Agent と Orca CLI がスキルリンクを公開できるようにする",
-          "allowAgentPublishingDescription": "コマンドが明示的に指定されたインストール済みスキルを公開できるようにします。スキルフォルダーにはスクリプト、設定、またはシークレットを含めることができるため、これはデフォルトではオフになっています。",
-          "allowAgentPublishingWebDescription": "デスクトップのみ。この設定を変更するには、ホストデバイスで [設定] → [スキルの共有] を開きます。",
-          "selectTitle": "1 つ以上のスキルを選択してください",
-          "selectDescription": "[スキル] を開き、[スキルの共有] を選択して、1 つのリンクにバンドルするスキルを選択します。",
-          "reviewTitle": "レビューして公開する",
-          "reviewDescription": "不変バンドルをアップロードする前に、含まれているファイル、スクリプト、および実行可能ファイルを確認してください。",
-          "copyTitle": "非公開リンクをコピーする",
-          "copyDescription": "リンクを知っている人は誰でも、サインインせずにすべてまたは選択したスキルを検査してインストールできます。",
-          "manageTitle": "リンクを管理または取り消す",
-          "manageDescription": "取り消すと、今後のアクセスがブロックされます。別のマシンにすでにインストールされているスキルはそこに残ります。",
-          "linkTitle": "非公開スキルリンク",
-          "linkDescription": "共有バンドルは Orca で検索したりリストしたりすることはできません。リンクは認証情報なので、信頼できる人にのみ送信してください。",
-          "signInTitle": "サインインしてスキルを共有する",
-          "signInWebDescription": "公開とリンク管理は Orca デスクトップアプリで利用できます。",
-          "signInDescription": "Orca アカウントを使用してバンドルを公開し、そのリンクを管理します。受信者にはアカウントは必要ありません。",
-          "signInAgain": "再度サインインしてください",
-          "signIn": "Orca にサインインする",
-          "howToTitle": "スキルを共有する方法",
-          "howToDescription": "1 つのスキル、または 30 個のスキルのコレクションなどのバンドルを 1 つのリンクで公開します。",
-          "openSkillsDescription": "バンドルを公開したり、リンクからインストールしたり、インストールおよび共有されたスキルを管理したりできます。",
-          "searchDescription": "非公開リンクを使用してスキルを共有してください。持っている人なら誰でもインストールできます。",
           "linksReconnect": "共有リンクを管理するには、再度サインインしてください。",
           "linksUnavailable": "現在、共有リンクは利用できません。",
           "linkCopied": "共有リンクがコピーされました",
@@ -13290,18 +12766,7 @@
           "noActiveLinks": "アクティブなリンクはありません。スキルバンドルを作成するには、[スキル] からスキルバンドルを公開します。",
           "copyLink": "リンクをコピー",
           "confirmUnshare": "共有解除の確認",
-          "unshare": "共有を解除する",
-          "showButton": "「スキルを表示」ボタン",
-          "showButtonDescription": "サイドバーにスキルのショートカットを表示します。",
-          "keywordSkills": "スキル",
-          "keywordShare": "共有",
-          "keywordBundle": "バンドル",
-          "keywordLink": "リンク",
-          "keywordUnlisted": "非上場",
-          "keywordRevoke": "取り消す",
-          "ca754fefa1": "スキルを共有する",
-          "57e360b791": "スキルで管理",
-          "c07ba8ab0b": "オープンスキル"
+          "unshare": "共有を解除する"
         },
         "bitbucket": {
           "credentials": {
@@ -13575,8 +13040,6 @@
             "unverifiable": "未完了: Orca はこのサーバーで何が実行中かを確認できませんでした。ホストに到達できるときに、もう一度お試しください。",
             "migration": "未完了: このサーバーへの移動が終わっていません。先に再開してください。",
             "deferred": "まだ未完了です: サーバーはこの操作の準備ができていません。しばらくしてから、もう一度お試しください。",
-            "stopIncomplete": "未完了: Orca は現在のサーバーが終了したことを確認できなかったため、更新を開始しませんでした。もう一度試す前に、ホストの ~/.orca-remote 内にあるサーバーのインストールフォルダーで orcad.log を確認してください。",
-            "rollbackStopIncomplete": "未完了: Orca は現在のサーバーが終了したことを確認できなかったため、ロールバックしませんでした。もう一度試す前に、ホストの ~/.orca-remote 内にあるサーバーのインストールフォルダーで orcad.log を確認してください。",
             "failed": "Orca はサーバー上でこれを完了できませんでした。もう一度お試しください。",
             "wslMoveRunning": "未完了: このサーバーへプロジェクトを移動中です。移動が完了すると Orca が更新します。",
             "recoveryRequired": "未完了: 中断された更新または停止によって、このホストはロックされています。Orca に「回復」または「停止をキャンセル」が表示されている場合はそれを使ってから、もう一度お試しください。",
@@ -13673,20 +13136,6 @@
           "description": "Orca は以下の保存済み項目を含めずに {{host}} に自身をセットアップします。これらはこのコンピューターに残り、{{host}} には表示されません。未保存の編集は保持され、削除されることはありません。",
           "cancel": "キャンセル",
           "confirm": "それでも移行"
-        },
-        "ZcodeCliSetupSection": {
-          "title": "ZCode で GLM を使用する",
-          "description": "コーディング Agent として GLM を使用するにはサインインしてください。上記のクォータ API キーは使用状況の監視のみに使用されます。サインインとモデル選択は ZCode が独自に管理します。",
-          "help": "ご利用のプランサイトのブラウザサインインを選択するか、ZCode のマスクされた API キー設定を使用してください。サインイン後、ZCode を起動し、/model で GLM モデルを選択します。",
-          "zai": "Z.AI ブラウザサインイン",
-          "bigmodel": "BigModel ブラウザサインイン",
-          "apiKey": "ZCode API キー設定",
-          "close": "セットアップターミナルを閉じる",
-          "loading": "サインインターミナルを読み込んでいます…",
-          "terminalTitle": "ZCode サインイン",
-          "terminalLabel": "ZCode サインインターミナル",
-          "apiKeyInstructions": "Enter を押して ZCode を起動し、/login を入力して、ご利用のプランサイトの API キーオプションを選択します。ZCode のマスクされたプロンプトにキーを入力してください。",
-          "oauthInstructions": "Enter を押してサインインコマンドを実行し、ZCode が出力した認証 URL を開きます。サインインはこのターミナルの実行ホストに保存されます。"
         },
         "SettingsHostScopePicker": {
           "label": "ホスト",
@@ -14209,17 +13658,6 @@
           "close": "閉じる",
           "reclaimedNotStarted": "ロックは解除されましたが、Orca のサーバーは起動しませんでした。"
         },
-        "claudeSubagentNavigation": {
-          "title": "Claude のサブ Agent ナビゲーション",
-          "description": "サイドバーから Claude のサブ Agent を開きます。Claude の keybindings.json にショートカットを追加し、新しい Orca ペインで Orca の mod を読み込みます。Claude 2.1.300 以降とステータスフックが必要です。オフにすると Orca のショートカットは削除されますが、自分で削除したショートカットは削除されたままになります。",
-          "search": {
-            "subagent": "サブ Agent",
-            "navigation": "ナビゲーション",
-            "plugin": "プラグイン",
-            "mod": "モッド",
-            "shortcut": "ショートカット"
-          }
-        },
         "PluginUpdateReview": {
           "title": "{{value0}} のアップデートを確認",
           "approve": "承認してアップデート",
@@ -14351,20 +13789,6 @@
           "codexSignInTimedOut": "Codex へのサインインに時間がかかりすぎました。もう一度お試しください。",
           "codexSignInUnavailable": "Codex へのサインインは一時的に利用できません。少し待ってからもう一度お試しください。",
           "claudeSignInFailed": "Claude へのサインインに失敗しました。もう一度お試しください。"
-        },
-        "StatusBarUsageFormatSetting": {
-          "reset": "リセット",
-          "previewLabel": "プレビュー",
-          "previewBuiltin": "空欄にすると Orca の組み込みフォーマットを使用します。",
-          "placeholder": {
-            "provider": "プロバイダー名",
-            "plan": "プラン (Codex)",
-            "windows": "ウィンドウごとの使用率",
-            "reset": "リセットまでの時間 (例: 3h 15m)",
-            "resetAt": "リセット時刻 (例: 20:50)",
-            "optional": "内側のプレースホルダーが空の場合は省略されます",
-            "namedUsagePools": "名前付き使用量プール（例: Antigravity や Cursor のプランプール）"
-          }
         },
         "RepositoryRemoveProjectSection": {
           "filesNoteVmRecipe": "環境とファイルを削除するかどうかは VM レシピによって決まります。",
@@ -22809,11 +22233,6 @@
           "bold": "太字",
           "bright": "明るい",
           "ansi": "ansi"
-        },
-        "claudeCodeThemeSync": {
-          "description": "このコンピュータの Claude Code がターミナルの配色を使用し、Orca の外でもテーマの変更にリアルタイムで追従します。オフにすると、以前の Claude Code のテーマに戻ります。Claude Code でテーマを選ぶと同期は停止します。",
-          "claude": "claude",
-          "9353305ea6": "Claude Code をターミナルのテーマに合わせる"
         }
       },
       "nativeChat": {

@@ -72,7 +72,7 @@ function DeleteOrcaChatsSwitch(props: HistorySettingProps): React.JSX.Element {
             <TooltipContent side="bottom" className="max-w-72">
               {t(
                 'components.settings.agents.deleteHistoryWithWorkspace.orcaChatHistoryTooltip',
-                'Space Pih uses for its chat history on {{host}}, including chats from workspaces you still have.',
+                'Space Orca uses for its chat history on {{host}}, including chats from workspaces you still have.',
                 { host: hostLabel }
               )}
             </TooltipContent>
@@ -81,11 +81,11 @@ function DeleteOrcaChatsSwitch(props: HistorySettingProps): React.JSX.Element {
       }
       confirmTitle={t(
         'components.settings.agents.deleteHistoryWithWorkspace.orcaConfirmTitle',
-        'Delete Pih chats from deleted workspaces?'
+        'Delete Orca chats from deleted workspaces?'
       )}
       confirmDescription={t(
         'components.settings.agents.deleteHistoryWithWorkspace.orcaConfirmDescription',
-        "Pih will delete its chats from workspaces that no longer exist, including ones deleted before today. Chats from workspaces you still have are kept. Deleted chats can't be recovered."
+        "Orca will delete its chats from workspaces that no longer exist, including ones deleted before today. Chats from workspaces you still have are kept. Deleted chats can't be recovered."
       )}
     />
   )
@@ -105,7 +105,7 @@ function LegacyCombinedHistorySwitch(props: HistorySettingProps): React.JSX.Elem
           'Delete agent history when a workspace is deleted'
         ),
         description: t(
-          'components.settings.agents.deleteHistoryWithWorkspace.legacyDescription',
+          'settings.agents.deleteHistoryWithWorkspace.piLegacyDescription',
           "Pih chats from deleted workspaces are removed automatically to free disk space. They can't be recovered."
         )
       }}
@@ -114,7 +114,7 @@ function LegacyCombinedHistorySwitch(props: HistorySettingProps): React.JSX.Elem
         'Delete agent history from deleted workspaces?'
       )}
       confirmDescription={t(
-        'components.settings.agents.deleteHistoryWithWorkspace.legacyConfirmDescription',
+        'settings.agents.deleteHistoryWithWorkspace.piLegacyConfirmDescription',
         "Pih will delete chats from workspaces that no longer exist, including ones deleted before today. Chats from workspaces you still have are kept. Deleted chats can't be recovered."
       )}
     />
@@ -183,7 +183,7 @@ function HistoryDeletionSwitch({
             setting.state === 'unsupported'
               ? t(
                   'components.settings.agents.deleteHistoryWithWorkspace.unsupported',
-                  'Update Pih on {{host}} to use this setting there.',
+                  'Update Orca on {{host}} to use this setting there.',
                   { host: hostLabel }
                 )
               : search.description

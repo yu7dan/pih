@@ -155,7 +155,7 @@ export function buildSetupSettingsSections(
       title: t('auto.hooks.useSettingsNavigationMetadata.ded9e9032f', 'Onboarding checklist'),
       description: t(
         'auto.hooks.useSettingsNavigationMetadata.5f32ac08f3',
-        'Finish the onboarding checklist for core Pih workflows.'
+        'Finish the onboarding checklist for core Orca workflows.'
       ),
       icon: OrcaLogoSettingsIcon,
       searchEntries: [
@@ -167,7 +167,7 @@ export function buildSetupSettingsSections(
           ),
           keywords: [
             t('auto.hooks.useSettingsNavigationMetadata.ea0b1bc7b8', 'setup guide'),
-            t('auto.hooks.useSettingsNavigationMetadata.0505d0df29', 'get started with Pih'),
+            t('auto.hooks.useSettingsNavigationMetadata.0505d0df29', 'get started with Orca'),
             t('auto.hooks.useSettingsNavigationMetadata.724c440e72', 'getting started')
           ]
         }
@@ -203,10 +203,7 @@ export function buildSetupSettingsSections(
     {
       id: 'integrations',
       title: t('auto.hooks.useSettingsNavigationMetadata.2b043783ef', 'Integrations'),
-      description: t(
-        'auto.hooks.useSettingsNavigationMetadata.33a5e1d597',
-        'Connect GitHub and Linear.'
-      ),
+      description: t('settings.integrations.description', 'Connect GitHub and Linear.'),
       icon: Blocks,
       searchEntries: getIntegrationsPaneSearchEntries(),
       group: 'setup'

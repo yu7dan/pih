@@ -89,7 +89,7 @@ export function renderIntegrationsSettingsSection(
     <SettingsSection
       id="integrations"
       title={t('auto.components.settings.Settings.c9ca101a3b', 'Integrations')}
-      description={t('auto.components.settings.Settings.b07041697f', 'Connect GitHub and Linear.')}
+      description={t('settings.integrations.description', 'Connect GitHub and Linear.')}
       searchEntries={navigation.getSectionSearchEntries('integrations')}
     >
       {view.isSectionMounted('integrations') ? (

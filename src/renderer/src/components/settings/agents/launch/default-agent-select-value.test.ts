@@ -8,10 +8,8 @@ import {
   selectValueToDefaultTuiAgent
 } from './default-agent-select-value'
 
-const CATALOG: AgentCatalogEntry[] = [
-  { id: 'pi', label: 'Claude', cmd: 'pi', homepageUrl: 'https://example.com/claude' },
-  { id: 'pi', label: 'Codex', cmd: 'pi', homepageUrl: 'https://example.com/codex' },
-  { id: 'grok', label: 'Grok', cmd: 'grok', homepageUrl: 'https://example.com/grok' }
+const PI_CATALOG: AgentCatalogEntry[] = [
+  { id: 'pi', label: 'Pi', cmd: 'pi', homepageUrl: 'https://pi.dev' }
 ]
 
 describe('default-agent-select-value', () => {
@@ -20,7 +18,6 @@ describe('default-agent-select-value', () => {
     expect(defaultTuiAgentToSelectValue(undefined)).toBe(DEFAULT_AGENT_AUTO_VALUE)
     expect(defaultTuiAgentToSelectValue('blank')).toBe(DEFAULT_AGENT_BLANK_VALUE)
     expect(defaultTuiAgentToSelectValue('pi')).toBe('pi')
-    expect(defaultTuiAgentToSelectValue('pi')).toBe('pi')
     expect(defaultTuiAgentToSelectValue('removed-agent')).toBe(DEFAULT_AGENT_AUTO_VALUE)
   })
 
@@ -28,45 +25,42 @@ describe('default-agent-select-value', () => {
     expect(selectValueToDefaultTuiAgent(DEFAULT_AGENT_AUTO_VALUE)).toBeNull()
     expect(selectValueToDefaultTuiAgent(DEFAULT_AGENT_BLANK_VALUE)).toBe('blank')
     expect(selectValueToDefaultTuiAgent('pi')).toBe('pi')
-    expect(selectValueToDefaultTuiAgent('pi')).toBe('pi')
     expect(selectValueToDefaultTuiAgent('not-an-agent')).toBeNull()
   })
 
-  it('round-trips Auto, Blank Terminal, and agent IDs', () => {
-    const values = [null, 'blank', 'pi', 'pi', 'grok'] as const
+  it('round-trips Auto, Blank Terminal, and Pi', () => {
+    const values = [null, 'blank', 'pi'] as const
     for (const value of values) {
       expect(selectValueToDefaultTuiAgent(defaultTuiAgentToSelectValue(value))).toBe(value)
     }
   })
 
-  it('filters disabled agents and retains an uninstalled saved default', () => {
-    const installed = [CATALOG[0], CATALOG[1]]
+  it('filters disabled agents and drops unknown saved defaults', () => {
+    expect(
+      resolveDefaultAgentSelectOptions({
+        installedAgents: PI_CATALOG,
+        disabledTuiAgents: ['pi'],
+        savedDefault: null,
+        catalog: PI_CATALOG
+      }).map((entry) => entry.id)
+    ).toEqual([])
 
     expect(
       resolveDefaultAgentSelectOptions({
-        installedAgents: installed,
-        disabledTuiAgents: ['pi'],
-        savedDefault: null,
-        catalog: CATALOG
+        installedAgents: PI_CATALOG,
+        disabledTuiAgents: [],
+        savedDefault: 'removed-agent',
+        catalog: PI_CATALOG
       }).map((entry) => entry.id)
     ).toEqual(['pi'])
 
     expect(
       resolveDefaultAgentSelectOptions({
-        installedAgents: installed,
-        disabledTuiAgents: [],
-        savedDefault: 'grok',
-        catalog: CATALOG
-      }).map((entry) => entry.id)
-    ).toEqual(['pi', 'pi', 'grok'])
-
-    expect(
-      resolveDefaultAgentSelectOptions({
-        installedAgents: installed,
+        installedAgents: PI_CATALOG,
         disabledTuiAgents: [],
         savedDefault: 'blank',
-        catalog: CATALOG
+        catalog: PI_CATALOG
       }).map((entry) => entry.id)
-    ).toEqual(['pi', 'pi'])
+    ).toEqual(['pi'])
   })
 })

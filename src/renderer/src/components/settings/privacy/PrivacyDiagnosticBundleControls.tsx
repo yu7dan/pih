@@ -101,7 +101,7 @@ export function getDiagnosticBundleDescription(
         )
   }
   return t(
-    'auto.components.settings.PrivacyDiagnosticBundleControls.19ec5e29b3',
+    'settings.diagnostics.localDescription',
     'Collects recent app activity and errors into a redacted local file you can review. Nothing is uploaded.'
   )
 }

@@ -224,7 +224,7 @@ export function ArtifactsSettingsPane({
               </span>
               <span className="block text-xs font-normal text-muted-foreground">
                 {t(
-                  'auto.components.settings.artifacts.openArtifactsDescriptionV2',
+                  'settings.artifacts.openDescription',
                   'Preview, copy, and manage links shared from this computer.'
                 )}
               </span>

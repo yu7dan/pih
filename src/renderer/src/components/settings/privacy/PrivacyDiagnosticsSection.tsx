@@ -191,7 +191,7 @@ function DiagnosticsDisabledStateNote({
   const message =
     reason === 'do_not_track'
       ? t(
-          'auto.components.settings.PrivacyDiagnosticsRows.5a7cbe069a',
+          'settings.diagnostics.doNotTrackNote',
           'DO_NOT_TRACK=1 is set — creating diagnostic files is disabled.'
         )
       : reason === 'ci'
