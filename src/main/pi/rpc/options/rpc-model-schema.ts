@@ -8,7 +8,8 @@ export const piRpcModelSchema = lazyZodSchema(() =>
     name: z.string().optional(),
     contextWindow: z.number().nonnegative().optional(),
     reasoning: z.boolean().optional(),
-    input: z.array(z.string()).optional()
+    input: z.array(z.string()).optional(),
+    thinkingLevelMap: z.record(z.string(), z.string().nullable()).optional()
   })
 )
 export type PiRpcModel = z.infer<typeof piRpcModelSchema>

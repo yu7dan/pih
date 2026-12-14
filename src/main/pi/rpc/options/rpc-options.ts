@@ -1,10 +1,16 @@
 import {
+  applyPiRpcOptionAction,
   modelSchema,
   piModelOptionId,
   parsePiModelOptionId,
   readPiRpcModelOptions,
+  readPiRpcThinkingLevels,
+  type PiRpcOptionProof,
+  type PiRpcOptionWrite,
   type PiRpcRequester
 } from './rpc-model-options'
+export type { PiRpcOptionAction, PiRpcOptionProof, PiRpcOptionWrite } from './rpc-model-options'
+export { PI_RPC_OPTION_ACTIONS, applyPiRpcOptionAction } from './rpc-model-options'
 
 import { withLiveCatalogListing } from '../../../native-chat/agent-model-catalog/agent-model-catalog-entry'
 import { z } from 'zod'
@@ -13,7 +19,7 @@ import { PI_THINKING_LEVELS } from '../../../../shared/agent-session/options/rec
 import { waitForPromiseWithSignal } from '../../../../shared/concurrency/abort-signal-reason'
 import type { AgentSessionCommandsResult } from '../../../../shared/agent-session/agent-session-wire'
 import type { AgentSessionOptionsResult } from '../../../../shared/agent-session/options/protocol/agent-session-options-result'
-import { piRpcStateSchema } from '../rpc-protocol'
+import { normalizePiRpcThinkingLevel, piRpcStateSchema } from '../rpc-protocol'
 
 const stateSchema = piRpcStateSchema.safeExtend({
   model: modelSchema.nullish()
@@ -34,12 +40,85 @@ export async function readPiRpcSessionOptions(
   rpc: PiRpcRequester,
   beforeStateRead?: () => void
 ): Promise<AgentSessionOptionsResult> {
-  const listed = await readPiRpcModelOptions(rpc)
   beforeStateRead?.()
   const state = stateSchema.parse(await rpc.request('get_state'))
+  const currentModel = state.model ? { provider: state.model.provider, id: state.model.id } : null
+  const thinkingLevels = currentModel ? await readPiRpcThinkingLevels(rpc) : undefined
+  const listed = await readPiRpcModelOptions(rpc, {
+    current: currentModel,
+    ...(thinkingLevels ? { thinkingLevels } : {})
+  })
   return {
     models: listed,
     current: piRpcStateOptions(state)
+  }
+}
+
+export async function applyPiRpcSessionOption(
+  rpc: PiRpcRequester,
+  selected: Map<string, string>,
+  key: string,
+  value: string,
+  options: { timeoutMs?: number | null; signal?: AbortSignal } = {},
+  proof?: PiRpcOptionProof
+): Promise<Readonly<Record<string, string>>> {
+  if (key === 'cycleModel' || key === 'cycleThinkingLevel') {
+    return applyPiRpcOptionAction(rpc, selected, key, options, proof)
+  }
+  let command: string
+  let params: Record<string, unknown>
+  if (key === 'model') {
+    const model = parsePiModelOptionId(value)
+    modelSchema.parse({ provider: model.provider, id: model.modelId })
+    command = 'set_model'
+    params = model
+  } else if (key === 'effort') {
+    if (!PI_THINKING_LEVELS.some((level) => level === value)) {
+      throw new Error(`Unsupported Pi thinking level: ${value}`)
+    }
+    command = 'set_thinking_level'
+    params = { level: value }
+  } else {
+    throw new Error(`Unsupported Pi option: ${key}`)
+  }
+  options.signal?.throwIfAborted()
+  const token = { pending: true }
+  proof?.writes.set(key, token)
+  proof?.current.delete(key)
+  if (key === 'model') {
+    proof?.writes.set('effort', token)
+    proof?.current.delete('effort')
+  }
+  try {
+    await waitForPromiseWithSignal(
+      rpc.request(command, params, { timeoutMs: options.timeoutMs }),
+      options.signal
+    )
+    if (proof && proof.writes.get(key) !== token) {
+      throw new Error('Pi option write was superseded')
+    }
+    selected.set(key, value)
+    proof?.current.set(key, value)
+    return Object.fromEntries(selected)
+  } finally {
+    const settled = { pending: false }
+    for (const [affected, write] of proof?.writes ?? []) {
+      if (write === token) {
+        proof?.writes.set(affected, settled)
+      }
+    }
+  }
+}
+
+export async function readPiRpcCommands(rpc: PiRpcRequester): Promise<AgentSessionCommandsResult> {
+  const { commands } = commandsSchema.parse(await rpc.request('get_commands'))
+  return {
+    commands: commands.map((command) => ({
+      name: command.name,
+      kind: command.source === 'skill' ? 'skill' : 'command',
+      ...(command.source === undefined ? { kindUnspecified: true as const } : {}),
+      ...(command.description ? { description: command.description } : {})
+    }))
   }
 }
 
@@ -48,17 +127,13 @@ export function piRpcStateOptions(state: {
   thinkingLevel?: string
 }): AgentSessionOptionsResult['current'] {
   const model = state.model ? piModelOptionId(state.model.provider, state.model.id) : undefined
+  const effort =
+    normalizePiRpcThinkingLevel(state.thinkingLevel) ?? state.thinkingLevel ?? undefined
   return {
     model: model ?? '',
-    ...(state.thinkingLevel ? { effort: state.thinkingLevel } : {}),
-    confirmed: [...(model ? ['model'] : []), ...(state.thinkingLevel ? ['effort'] : [])]
+    ...(effort ? { effort } : {}),
+    confirmed: [...(model ? ['model'] : []), ...(effort ? ['effort'] : [])]
   }
-}
-
-export type PiRpcOptionWrite = { pending: boolean }
-export type PiRpcOptionProof = {
-  current: Map<string, string>
-  writes: Map<string, PiRpcOptionWrite>
 }
 
 /** Held reports belong to one child; a report cannot cross its native write lifetime. */
@@ -155,70 +230,5 @@ export class PiRpcOptionObservations {
         }
       }
     }
-  }
-}
-
-export async function applyPiRpcSessionOption(
-  rpc: PiRpcRequester,
-  selected: Map<string, string>,
-  key: string,
-  value: string,
-  options: { timeoutMs?: number | null; signal?: AbortSignal } = {},
-  proof?: PiRpcOptionProof
-): Promise<Readonly<Record<string, string>>> {
-  let command: string
-  let params: Record<string, unknown>
-  if (key === 'model') {
-    const model = parsePiModelOptionId(value)
-    modelSchema.parse({ provider: model.provider, id: model.modelId })
-    command = 'set_model'
-    params = model
-  } else if (key === 'effort') {
-    if (!PI_THINKING_LEVELS.some((level) => level === value)) {
-      throw new Error(`Unsupported Pi thinking level: ${value}`)
-    }
-    command = 'set_thinking_level'
-    params = { level: value }
-  } else {
-    throw new Error(`Unsupported Pi option: ${key}`)
-  }
-  options.signal?.throwIfAborted()
-  const token = { pending: true }
-  proof?.writes.set(key, token)
-  proof?.current.delete(key)
-  if (key === 'model') {
-    proof?.writes.set('effort', token)
-    proof?.current.delete('effort')
-  }
-  try {
-    await waitForPromiseWithSignal(
-      rpc.request(command, params, { timeoutMs: options.timeoutMs }),
-      options.signal
-    )
-    if (proof && proof.writes.get(key) !== token) {
-      throw new Error('Pi option write was superseded')
-    }
-    selected.set(key, value)
-    proof?.current.set(key, value)
-    return Object.fromEntries(selected)
-  } finally {
-    const settled = { pending: false }
-    for (const [affected, write] of proof?.writes ?? []) {
-      if (write === token) {
-        proof?.writes.set(affected, settled)
-      }
-    }
-  }
-}
-
-export async function readPiRpcCommands(rpc: PiRpcRequester): Promise<AgentSessionCommandsResult> {
-  const { commands } = commandsSchema.parse(await rpc.request('get_commands'))
-  return {
-    commands: commands.map((command) => ({
-      name: command.name,
-      kind: command.source === 'skill' ? 'skill' : 'command',
-      ...(command.source === undefined ? { kindUnspecified: true as const } : {}),
-      ...(command.description ? { description: command.description } : {})
-    }))
   }
 }
