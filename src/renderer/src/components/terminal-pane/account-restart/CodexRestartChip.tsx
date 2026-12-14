@@ -40,10 +40,6 @@ export default function CodexRestartChip({
   const handleDismiss = (): void => {
     useAppStore.getState().dismissCodexRestartNotices([ptyId])
     onReturnFocus()
-    // Clear the persisted launch record too, or startup recreates this answered renderer notice.
-    void window.api.codexAccounts.forgetStalePanes({ ptyIds: [ptyId] }).catch((err: unknown) => {
-      console.warn('Failed to forget dismissed Codex pane account:', err)
-    })
   }
 
   return (

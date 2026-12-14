@@ -2,7 +2,6 @@
  * Every SSH target's legacy relay bridge, and the one seam the rest of main calls.
  * COMPAT(legacy-relay-bridge): revisit 2027-01-15.
  */
-import type { EventProps } from '../../../../shared/telemetry/telemetry-event-classification'
 import type {
   LegacyRelayBridgeAttachResult,
   LegacyRelayBridgeCloseResult,
@@ -40,7 +39,7 @@ const START_BUDGET_MS = 20_000
 /** How long an attach waits for a target whose connection is still coming up. */
 const CONNECTION_WAIT_MS = 20_000
 
-type ReportPhase = EventProps<'ssh_host_server_legacy_relay_bridge'>['phase']
+type ReportPhase = 'connected' | 'terminal_exited' | 'active'
 
 export type LegacyRelayBridgeHost = {
   leases: (targetId: string) => SshRemotePtyLease[]

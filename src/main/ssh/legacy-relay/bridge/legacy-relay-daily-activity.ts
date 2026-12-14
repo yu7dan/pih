@@ -1,7 +1,6 @@
 /** Report active bridging once per target per UTC day to measure relay retirement. COMPAT(legacy-relay-bridge): revisit 2027-01-15. */
-import type { EventProps } from '../../../../shared/telemetry/telemetry-event-classification'
 
-type TerminalsBucket = EventProps<'ssh_host_server_legacy_relay_bridge'>['terminals']
+type TerminalsBucket = 'none' | '1' | '2_4' | '5_9' | '10_plus'
 type ActivityReport = (targetId: string, phase: 'active', terminals: number) => void
 
 /** An attached terminal can cross midnight without pane or attach events. */

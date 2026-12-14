@@ -16,6 +16,13 @@ import {
 } from '../../../../shared/agent-launch/catalog/tui-agent-config'
 import { isTuiAgentEnabled } from '../../../../shared/agent-launch/catalog/tui-agent-selection'
 import { recognizeAgentLaunchCommand } from '../../../../shared/agent-launch/startup/agent-command-line-intent'
+import type { AgentStartupPlanInputs } from '../../../../shared/agent-launch/startup/agent-startup-plan-inputs'
+import {
+  buildAgentDraftLaunchPlan,
+  buildAgentStartupPlan,
+  type AgentStartupPlan
+} from '../../../../shared/agent-launch/startup/tui-agent-startup'
+import { planStartupWithPromptCandidate } from '../../../../shared/agent-launch/startup/startup-line-prompt-carry'
 
 export function mergeTerminalEnvDeletionKeys(
   first: readonly string[] | undefined,
@@ -140,4 +147,36 @@ export function getAgentLaunchPlatformForRepo(
   return getRepoRoutingConnectionId(repo)
     ? remoteExecutionPlatform(repo.path)
     : executionRuntimePlatform(projectRuntime, undefined, process.platform)
+}
+
+type ExecutionHostStartupScope = {
+  inputs: AgentStartupPlanInputs
+  cwd: string
+  isWsl?: boolean
+  hostIdentity?: string
+  signal?: AbortSignal
+}
+
+export async function buildExecutionHostAgentStartupPlan(
+  options: ExecutionHostStartupScope & {
+    prompt: string
+    promptDelivery?: 'auto-submit' | 'draft'
+  }
+): Promise<AgentStartupPlan | ReturnType<typeof buildAgentDraftLaunchPlan> | null> {
+  return options.promptDelivery === 'draft'
+    ? buildAgentDraftLaunchPlan({ ...options.inputs, draft: options.prompt })
+    : buildAgentStartupPlan({
+        ...options.inputs,
+        prompt: options.prompt,
+        allowEmptyPromptLaunch: true
+      })
+}
+
+export async function planExecutionHostStartupWithPromptCandidate(
+  options: ExecutionHostStartupScope & {
+    prompt: string
+    host: { shellName?: string; provesAgentInFront: boolean }
+  }
+): Promise<{ plan: AgentStartupPlan | null; promptCarried: boolean }> {
+  return planStartupWithPromptCandidate(options.inputs, options.prompt, options.host)
 }

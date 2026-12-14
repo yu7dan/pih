@@ -14,7 +14,6 @@ import { TOGGLE_FLOATING_TERMINAL_EVENT } from '@/components/floating-terminal/w
 import { FloatingTerminalIconContextMenu } from '@/components/floating-terminal/trigger/FloatingTerminalIconContextMenu'
 import { CLOSE_ALL_CONTEXT_MENUS_EVENT } from '@/lib/overlay-interaction/close-all-context-menus'
 import { useStatusBarController } from './composition/use-status-bar-controller'
-import { StatusBarUsageArea } from './StatusBarUsageArea'
 import { attachSidewaysWheel } from '../tab-bar/strip/tab-strip-scroll-metrics'
 import { StatusBarVisibilityMenu } from './composition/StatusBarVisibilityMenu'
 import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrome'
@@ -85,7 +84,6 @@ export function StatusBarSurface({
       }}
     >
       {!isPairedWebClientWindow() ? <PluginStatusBarItems alignment="left" /> : null}
-      <StatusBarUsageArea controller={controller} />
 
       {/* Why: attention segments shrink only after usage reaches its minimum, then scroll instead of
           compressing; the row's padding keeps edge badges and focus rings inside the scroll box. */}

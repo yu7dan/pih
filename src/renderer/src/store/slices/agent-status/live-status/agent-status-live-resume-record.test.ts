@@ -4,7 +4,11 @@ import { makeTab } from '@/store/terminals/testing/terminal-tab.test-fixture'
 
 const paneKey = 'tab-a:22222222-2222-4222-8222-222222222222'
 const routing = { tabId: 'tab-a', worktreeId: 'wt-a' }
-const session = { key: 'session_id' as const, id: '11111111-1111-4111-8111-111111111111' }
+const session = {
+  key: 'session_id' as const,
+  id: '11111111-1111-4111-8111-111111111111',
+  transcriptPath: '/tmp/pi-session.jsonl'
+}
 
 const recordedSession = (): string | undefined =>
   useAppStore.getState().sleepingAgentSessionsByPaneKey[paneKey]?.providerSession.id

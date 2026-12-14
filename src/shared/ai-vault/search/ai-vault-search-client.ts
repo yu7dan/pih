@@ -47,7 +47,7 @@ export function createSessionSearchClient(
           if (agents.length === 0) {
             return { kind: 'unavailable', reason: 'unsupported-agent' }
           }
-          hostRequest = { ...parsed, filters: { ...parsed.filters, agents: agents as never } }
+          hostRequest = { ...parsed, filters: { ...parsed.filters, agents } }
         }
         raw = await call('aiVault.searchSessions', {
           ...hostRequest,

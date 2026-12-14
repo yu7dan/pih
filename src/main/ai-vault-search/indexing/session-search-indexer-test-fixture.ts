@@ -58,6 +58,7 @@ export type SessionSearchIndexerHarness = {
   databasePath: string
   roots: SessionSearchScanRoots
   claudeProjectDir: string
+  piSessionsDir: string
   read: <T>(query: (db: SyncDatabase) => T) => T
   write: <T>(query: (db: SyncDatabase) => T) => T
   cleanup: () => Promise<void>
@@ -74,6 +75,7 @@ export async function openSessionSearchIndexerHarness(
     databasePath,
     roots,
     claudeProjectDir: join(roots.claudeProjectsDir, 'project'),
+    piSessionsDir: roots.piSessionsDir ?? join(root, 'pi-sessions'),
     read: (query) => withConnection(databasePath, true, query),
     write: (query) => withConnection(databasePath, false, query),
     cleanup: () => rm(root, { recursive: true, force: true })
@@ -144,5 +146,35 @@ export async function writeMessageGraphTranscript(
       message: { role: 'assistant', content: `noted: ${turn}` }
     })
   ])
+  await writeFile(path, `${lines.join('\n')}\n`)
+}
+
+export async function writePiTranscript(
+  path: string,
+  turns: readonly string[],
+  sessionId: string
+): Promise<void> {
+  await mkdir(dirname(path), { recursive: true })
+  const lines = [
+    JSON.stringify({
+      type: 'session',
+      version: 3,
+      id: sessionId,
+      timestamp: new Date(CLOCK_EPOCH_MS).toISOString(),
+      cwd: '/repo/app'
+    }),
+    ...turns.flatMap((turn, index) => [
+      JSON.stringify({
+        type: 'message',
+        timestamp: new Date(CLOCK_EPOCH_MS + index * 120_000).toISOString(),
+        message: { role: 'user', content: turn }
+      }),
+      JSON.stringify({
+        type: 'message',
+        timestamp: new Date(CLOCK_EPOCH_MS + index * 120_000 + 60_000).toISOString(),
+        message: { role: 'assistant', content: `noted: ${turn}` }
+      })
+    ])
+  ]
   await writeFile(path, `${lines.join('\n')}\n`)
 }

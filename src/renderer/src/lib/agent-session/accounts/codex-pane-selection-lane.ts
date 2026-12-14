@@ -16,7 +16,6 @@ import { parseWorkspaceKey } from '../../../../../shared/workspace/identity/work
 import { parseWslUncPath } from '../../../../../shared/file-access/wsl-paths'
 import { getLocalProjectExecutionRuntimeContext } from '../../../runtime/hosts/preflight/local-preflight-context'
 import { getRendererAppPlatform } from '../../../app-shell/platform/renderer-app-platform'
-import { wslHostDistroForTarget } from '../../../runtime/provider-accounts/ownership/wsl-host-account-owner'
 import {
   getCachedWindowsTerminalCapabilities,
   hasCachedWindowsTerminalCapabilities
@@ -142,14 +141,7 @@ export function resolveCodexPaneSelectionLaneKey(args: {
     if (!environmentId) {
       return UNATTRIBUTED_REMOTE_LANE_KEY
     }
-    // A WSL host's Codex home is this desktop's selection for its distro (the accounts shim).
-    const wslHostDistro = wslHostDistroForTarget(
-      { kind: 'environment', environmentId },
-      args.state.runtimeEnvironments ?? []
-    )
-    return wslHostDistro
-      ? getCodexSelectionLaneKey({ runtime: 'wsl', wslDistro: wslHostDistro })
-      : `${RUNTIME_ENVIRONMENT_LANE_PREFIX}${environmentId}`
+    return `${RUNTIME_ENVIRONMENT_LANE_PREFIX}${environmentId}`
   }
   if (parseAppSshPtyId(args.ptyId) !== null) {
     return SSH_CONNECTION_LANE_KEY

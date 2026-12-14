@@ -14,12 +14,6 @@ import type { EditorSlice } from './slices/editor/types/editor-slice'
 import type { StatsSlice } from './slices/process-stats/stats'
 import type { MemorySlice } from './slices/process-stats/memory'
 import type { WorkspaceSpaceSlice } from './slices/workspace-cleanup/workspace-space'
-import type {
-  ClaudeUsageSlice,
-  CodexUsageSlice,
-  MuseUsageSlice,
-  OpenCodeUsageSlice
-} from './slices/usage/usage-provider-slice-contract'
 import type { BrowserSlice } from './slices/browser/browser-slice-contract'
 import type { RateLimitSlice } from './slices/usage/rate-limits'
 import type { SshSlice } from './slices/ssh/create-ssh-slice'
@@ -70,10 +64,6 @@ export type AppState = RepoSlice &
   StatsSlice &
   MemorySlice &
   WorkspaceSpaceSlice &
-  ClaudeUsageSlice &
-  CodexUsageSlice &
-  OpenCodeUsageSlice &
-  MuseUsageSlice &
   BrowserSlice &
   RateLimitSlice &
   SshSlice &

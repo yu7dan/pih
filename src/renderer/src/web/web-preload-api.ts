@@ -113,10 +113,6 @@ function createWebPreloadApi(): Omit<Partial<PreloadApi>, 'settings' | 'plugins'
     rateLimits: createRateLimitsApi(),
     cli: createCliApi(),
     macosTccPrompts: createMacosTccPromptsApi(),
-    codexConfigSync: {
-      status: () =>
-        Promise.resolve({ state: 'synced', reason: null, systemConfigPath: '' } as const)
-    },
     developerPermissions: createDeveloperPermissionsApi(),
     computerUsePermissions: createComputerUsePermissionsApi(),
     updater: createUpdaterApi(),

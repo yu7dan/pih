@@ -11,11 +11,11 @@ import {
 import type { RuntimeStore } from '../../construction/runtime-store-contract'
 import type { TerminalWorkspaceLaunchScope } from '../../orchestration/terminal-authority/structured-sessions/runtime-legacy-worker-terminal-recovery-types'
 import type { TerminalCreateOptions } from './terminal-create-options'
-import { resolveBareAgentLaunchCommand } from './runtime-agent-launch-resolution'
 import {
   buildExecutionHostAgentStartupPlan,
-  planExecutionHostStartupWithPromptCandidate
-} from './execution-host-agent-startup-plan'
+  planExecutionHostStartupWithPromptCandidate,
+  resolveBareAgentLaunchCommand
+} from './runtime-agent-launch-resolution'
 import { agentPromptRidesLaunchCommand } from '../../../../shared/agent-launch/startup/tui-agent-startup'
 import {
   launchHostProvesAgentInFront,

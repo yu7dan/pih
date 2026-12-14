@@ -38,48 +38,18 @@ const piProgramDone: ParsedAgentStatusPayload = {
 }
 
 describe('programStatusHookYieldEndsAt', () => {
-  it('yields immediately when Antigravity reports OSC 7501 waiting over a working PreToolUse hook', () => {
-    expect(
-      programStatusHookYieldEndsAt(hookRow('antigravity', 'working', 10_000), {
-        agentType: 'antigravity',
-        state: 'waiting',
-        prompt: ''
-      })
-    ).toBeUndefined()
-  })
-
-  it('keeps the silence window for other agents and for Antigravity done reports', () => {
-    expect(
-      programStatusHookYieldEndsAt(hookRow('claude', 'working', 10_000), {
-        agentType: 'claude',
-        state: 'waiting',
-        prompt: ''
-      })
-    ).toBe(10_000 + HOOK_SILENCE_BEFORE_PROGRAM_STATUS_FALLBACK_MS)
-    expect(
-      programStatusHookYieldEndsAt(hookRow('antigravity', 'working', 10_000), {
-        agentType: 'antigravity',
-        state: 'done',
-        prompt: ''
-      })
-    ).toBe(10_000 + HOOK_SILENCE_BEFORE_PROGRAM_STATUS_FALLBACK_MS)
-  })
-
   // Pi-family extensions withhold agent_end while children run, so a held hook row lists them instead of a done lead.
-  it.each(['pi', 'omp'])(
-    'keeps a held %s row whose roster lists live children over a lapsed child hold',
-    (agentType) => {
-      expect(
-        programStatusHookYieldEndsAt(
-          hookRow(agentType, 'working', 10_000, [runningChild]),
-          { ...piProgramDone, agentType },
-          undefined,
-          undefined,
-          true
-        )
-      ).toBe(Infinity)
-    }
-  )
+  it('keeps a held pi row whose roster lists live children over a lapsed child hold', () => {
+    expect(
+      programStatusHookYieldEndsAt(
+        hookRow('pi', 'working', 10_000, [runningChild]),
+        { ...piProgramDone, agentType: 'pi' },
+        undefined,
+        undefined,
+        true
+      )
+    ).toBe(Infinity)
+  })
 
   it('keeps the silence fallback for a program-reported done and for Pi rows a lapse cannot outrank', () => {
     const fallback = 10_000 + HOOK_SILENCE_BEFORE_PROGRAM_STATUS_FALLBACK_MS
@@ -92,18 +62,5 @@ describe('programStatusHookYieldEndsAt', () => {
       fallback
     )
     expect(lapsedOver(hookRow('pi', 'waiting', 10_000, [runningChild]))).toBe(fallback)
-    expect(
-      lapsedOver(hookRow('pi', 'working', 10_000, [runningChild]), {
-        ...piProgramDone,
-        agentType: 'claude'
-      })
-    ).toBe(fallback)
-    // Other hooks publish a held lead as mainAgent; their unheld rows keep the lost-Stop fallback.
-    expect(
-      lapsedOver(hookRow('dsh', 'working', 10_000, [runningChild]), {
-        ...piProgramDone,
-        agentType: 'dsh'
-      })
-    ).toBe(fallback)
   })
 })

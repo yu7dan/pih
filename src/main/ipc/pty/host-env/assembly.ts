@@ -24,7 +24,6 @@ import {
 } from './pi-agent'
 import { restoreOrStripOverlayEnv } from '../../../../shared/agent-launch/startup/agent-overlay-env'
 import { AGENT_HOOK_RUNTIME_ENV_KEYS } from './spawn-env-keys'
-import { applyManagedDataAccountEnvironment } from '../../../managed-data-accounts/launch-environment'
 import { applyRemoteViewerClipboardEnv } from './remote-viewer-clipboard-env'
 
 /** Mutate host-local PTY environment only for local execution; SSH cannot use these loopback endpoints or filesystem paths. */
@@ -37,7 +36,6 @@ export function buildPtyHostEnv(
   Object.assign(baseEnv, buildConfiguredProxyEnv(opts.networkProxySettings))
 
   const launchCommandHint = resolveSetupAgentSequenceLaunchCommand(baseEnv, opts.launchCommand)
-  applyManagedDataAccountEnvironment(baseEnv, { ...opts, launchCommand: launchCommandHint })
   const explicitPiAgentKind = isPiCompatibleAgentType(opts.launchAgent)
     ? opts.launchAgent
     : opts.launchAgent === undefined

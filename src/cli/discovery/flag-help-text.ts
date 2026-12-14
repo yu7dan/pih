@@ -1,6 +1,4 @@
 export const FLAG_HELP_TEXT: Record<string, string> = {
-  org: '--org <id|name>        Organization to use when your Orca account has more than one',
-  switch: '--switch               Replace the Orca account this host is already signed in to',
   'external-worktree-visibility':
     '--external-worktree-visibility show|hide|inherit  Override or inherit non-Orca worktree visibility',
   'browser-profile':

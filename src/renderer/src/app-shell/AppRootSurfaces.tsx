@@ -53,7 +53,6 @@ import {
   DictationController,
   FeatureTipsModal,
   FloatingTerminalPanel,
-  NativeChatAccountUsageDialog,
   NodeDistMirrorDialog,
   NonGitFolderDialog,
   OnboardingFlow,
@@ -163,11 +162,6 @@ export const AppRootSurfaces = memo(function AppRootSurfaces(props: {
         {activeModal === 'agent-session-history' ? (
           <ModalBoundary boundaryId="modal.agent-session-history" resetKey>
             <AiVaultSessionHistoryDialog />
-          </ModalBoundary>
-        ) : null}
-        {activeModal === 'chat-account-usage' ? (
-          <ModalBoundary boundaryId="modal.chat-account-usage" resetKey>
-            <NativeChatAccountUsageDialog />
           </ModalBoundary>
         ) : null}
         {/* Own store, not activeModal: another modal must never evict a running move. */}

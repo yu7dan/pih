@@ -20,7 +20,7 @@ const stale: AgentCliUpdate = {
   agent: 'pi',
   installedVersion: '1.0.0',
   latestVersion: '2.0.0',
-  command: 'claude update',
+  command: 'pi update',
   runnable: true
 }
 
@@ -173,12 +173,12 @@ describe('runAgentCliUpdate', () => {
     store.setState({ agentCliUpdates: new Map([['', listed]]) })
     const run = store.getState().runAgentCliUpdate(LOCAL, 'pi')
     await vi.advanceTimersByTimeAsync(0)
-    expect(store.getState().agentCliUpdates.get('')?.runs.claude?.phase).toBe('running')
+    expect(store.getState().agentCliUpdates.get('')?.runs.pi?.phase).toBe('running')
 
     await vi.advanceTimersByTimeAsync(12 * 60_000)
 
     expect(await run).toBe(false)
-    expect(store.getState().agentCliUpdates.get('')?.runs.claude?.phase).toBe('failed')
+    expect(store.getState().agentCliUpdates.get('')?.runs.pi?.phase).toBe('failed')
   })
 
   it('lets a host answer that comes after the deadline settle the row', async () => {
@@ -201,7 +201,7 @@ describe('runAgentCliUpdate', () => {
       expect(store.getState().agentCliUpdates.get('')).toEqual({
         updates: [],
         runs: {},
-        updated: { claude: true }
+        updated: { pi: true }
       })
     )
   })
@@ -213,7 +213,7 @@ describe('runAgentCliUpdate', () => {
       () => new Promise((resolve) => answers.push(() => resolve({ ok: true })))
     )
     const store = createTestStore()
-    const agents = ['pi', 'pi', 'grok', 'opencode'] as const
+    const agents = ['pi', 'pi-alt', 'pi-next', 'pi-queued'] as const
     store.setState({
       agentCliUpdates: new Map([
         ['', { updates: agents.map((agent) => ({ ...stale, agent })), runs: {} }]
@@ -246,7 +246,7 @@ describe('runAgentCliUpdate', () => {
       runtimeStatusByEnvironmentId: new Map([['settled', hostStatus()]])
     })
     await store.getState().runAgentCliUpdate(target, 'pi')
-    expect(store.getState().agentCliUpdates.get('settled')?.runs.claude?.phase).toBe('failed')
+    expect(store.getState().agentCliUpdates.get('settled')?.runs.pi?.phase).toBe('failed')
 
     // The user fixed the CLI in a terminal; the host now reads it at its latest release.
     callRuntimeRpc.mockResolvedValueOnce({ updates: [], current: ['pi'] })

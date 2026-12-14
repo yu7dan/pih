@@ -6,7 +6,7 @@ import { parseAiVaultSearchRequest } from '../../../shared/ai-vault/search/ai-va
 import { SessionScannerServiceSearch } from '../../ai-vault/scan-service/session-scanner-service-search'
 import {
   openSessionSearchIndexerHarness,
-  writeClaudeTranscript,
+  writePiTranscript,
   type SessionSearchIndexerHarness
 } from '../indexing/session-search-indexer-test-fixture'
 import {
@@ -30,8 +30,8 @@ describe('in-process session search writer and service invariants', () => {
       await openSessionSearchIndexerHarness('orca-direct-search')
     cleanups.push(() => harness.cleanup())
 
-    const transcriptPath = join(harness.claudeProjectDir, 'direct-session.jsonl')
-    await writeClaudeTranscript(
+    const transcriptPath = join(harness.piSessionsDir, 'direct-session.jsonl')
+    await writePiTranscript(
       transcriptPath,
       ['investigate quantum_zebra_token memory regression'],
       'direct-session'
@@ -95,8 +95,8 @@ describe('in-process session search writer and service invariants', () => {
       await openSessionSearchIndexerHarness('orca-cold-wake')
     cleanups.push(() => harness.cleanup())
 
-    const transcriptPath = join(harness.claudeProjectDir, 'cold-session.jsonl')
-    await writeClaudeTranscript(
+    const transcriptPath = join(harness.piSessionsDir, 'cold-session.jsonl')
+    await writePiTranscript(
       transcriptPath,
       ['find cold_wake_emerald_needle right after wake'],
       'cold-session'
@@ -143,8 +143,8 @@ describe('in-process session search writer and service invariants', () => {
 
     // Warm DB cold wake (recentBeforeInitialSweep): a file added while retired is found immediately.
     await search.close()
-    await writeClaudeTranscript(
-      join(harness.claudeProjectDir, 'warm-wake-session.jsonl'),
+    await writePiTranscript(
+      join(harness.piSessionsDir, 'warm-wake-session.jsonl'),
       ['find warm_wake_sapphire_needle written while retired'],
       'warm-wake-session'
     )
@@ -179,7 +179,7 @@ describe('in-process session search writer and service invariants', () => {
       freshness: 'indexed',
       limit: 500,
       filters: {
-        agents: ['claude'],
+        agents: ['pi'],
         since: '2026-01-01T00:00:00.1234Z',
         sort: 'relevance'
       },
@@ -203,7 +203,7 @@ describe('in-process session search writer and service invariants', () => {
       parseAiVaultSearchRequest({ query: 'x', limit: Number.POSITIVE_INFINITY })
     ).toThrow()
     // Sparse array holes must fail just like Zod string-array validation.
-    const sparseAgents: string[] = ['claude']
+    const sparseAgents: string[] = ['pi']
     sparseAgents.length = 2
     expect(() =>
       parseAiVaultSearchRequest({ query: 'x', filters: { agents: sparseAgents } })

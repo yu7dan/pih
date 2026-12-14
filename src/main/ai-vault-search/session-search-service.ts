@@ -1,3 +1,4 @@
+import { AI_VAULT_AGENTS } from '../../shared/ai-vault/contracts/ai-vault-types'
 import type {
   AiVaultSearchRequest,
   AiVaultSearchResponse,
@@ -6,6 +7,16 @@ import type {
 import type { SessionSearchEngine } from './query/session-search-engine'
 import type { SessionSearchIndexer } from './indexing/session-search-indexer'
 import { SessionSearchCursorError } from './query/session-search-page-cursor'
+
+type KnownAiVaultAgent = (typeof AI_VAULT_AGENTS)[number]
+
+function knownAiVaultAgent(agent: string): KnownAiVaultAgent {
+  const known = AI_VAULT_AGENTS.find((candidate) => candidate === agent)
+  if (!known) {
+    throw new Error('Unknown session search agent')
+  }
+  return known
+}
 
 /** Host scope bypasses the client path cap; absent scope leaves request filters unchanged. */
 export type SessionSearchHostScope =
@@ -58,6 +69,7 @@ export function createSessionSearchService({
               ...hit
             }) => ({
               ...hit,
+              agent: knownAiVaultAgent(hit.agent),
               source: { presence: source, filePath, ...(codexHome === null ? {} : { codexHome }) },
               evidence:
                 evidence === null
@@ -91,7 +103,7 @@ export function createSessionSearchService({
                 }
               }
             : {})
-        } as never
+        }
       } catch (error) {
         if (!(error instanceof SessionSearchCursorError)) {
           throw error

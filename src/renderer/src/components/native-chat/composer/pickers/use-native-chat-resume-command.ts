@@ -25,24 +25,15 @@ import type { NativeChatStructuredComposerTransport } from '@/components/native-
 const FORK_DRAFT = /^\/fork(?:\s+([\s\S]*))?$/i
 const MCP_DRAFT = /^\/mcp\s*$/i
 
-/** Orca’s /resume, /usage and /fork rows in this app’s words. */
+/** Orca’s /resume and /fork rows in this app’s words. */
 export function withNativeChatResumeCommand(
   commands: readonly SlashCommandSuggestion[],
-  accountUsage = false,
   fork = false,
   t: Translate = translate
 ): SlashCommandSuggestion[] {
   return withNativeChatOrcaCommands(commands, {
     resume: t('components.native-chat.resumeCommand.description', 'Open Agent Session History'),
     resumeArgumentHint: t('components.native-chat.resumeCommand.argumentHint', '[search]'),
-    ...(accountUsage
-      ? {
-          usage: t(
-            'components.native-chat.usage.description',
-            'Show usage for this chat’s Codex account'
-          )
-        }
-      : {}),
     ...(fork
       ? {
           fork: t(
@@ -77,10 +68,7 @@ export type NativeChatResumeCommand = {
  *  reaches the agent. */
 export function useNativeChatResumeCommand(args: {
   structuredTransport:
-    | Pick<
-        NativeChatStructuredComposerTransport,
-        'worktreeId' | 'accountUsage' | 'fork' | 'mcpPanel'
-      >
+    | Pick<NativeChatStructuredComposerTransport, 'worktreeId' | 'fork' | 'mcpPanel'>
     | undefined
   agent: AgentType
   terminalTabId: string
@@ -103,7 +91,6 @@ export function useNativeChatResumeCommand(args: {
   usePreloadAgentSessionHistoryDialog(structured)
   // A room's history spans its members' agents; with no chat agent, nothing replaces the room.
   const ownConversation = useContext(NativeChatSessionHistoryScopeContext) === 'conversation'
-  const usage = structuredTransport?.accountUsage
   const fork = structuredTransport?.fork
   const mcp = structuredTransport?.mcpPanel
   const openPanel = useCallback(
@@ -208,20 +195,17 @@ export function useNativeChatResumeCommand(args: {
       structured &&
       !isPickedSkill(draft) &&
       (parseNativeChatResumeDraft(draft) !== null ||
-        (usage !== undefined && /^\/usage\s*$/i.test(draft)) ||
         // Before goal mode too, so `/mcp` never becomes an objective.
         (mcp !== undefined && MCP_DRAFT.test(draft)) ||
         (fork !== undefined && FORK_DRAFT.test(draft.trim()))),
-    [fork, isPickedSkill, mcp, structured, usage]
+    [fork, isPickedSkill, mcp, structured]
   )
   const consume = useCallback(
     (draft: string): boolean => {
       if (!matchesDraft(draft)) {
         return false
       }
-      if (/^\/usage\s*$/i.test(draft)) {
-        openPanel(draft, usage)
-      } else if (MCP_DRAFT.test(draft)) {
+      if (MCP_DRAFT.test(draft)) {
         openPanel(draft, mcp)
       } else if (fork && FORK_DRAFT.test(draft.trim())) {
         runFork(draft)
@@ -230,7 +214,7 @@ export function useNativeChatResumeCommand(args: {
       }
       return true
     },
-    [fork, matchesDraft, mcp, open, openPanel, runFork, usage]
+    [fork, matchesDraft, mcp, open, openPanel, runFork]
   )
 
   const interceptPick = useCallback(
@@ -241,7 +225,6 @@ export function useNativeChatResumeCommand(args: {
         if (leading && item.kind === 'command' && item.orcaOwned) {
           if (
             item.name !== 'resume' &&
-            !(item.name === 'usage' && usage) &&
             !(item.name === 'mcp' && mcp) &&
             !(item.name === 'fork' && fork)
           ) {
@@ -249,8 +232,8 @@ export function useNativeChatResumeCommand(args: {
             return
           }
           clearSkillOrigin()
-          if (item.name === 'usage' || item.name === 'mcp') {
-            openPanel(textareaRef.current?.value ?? '', item.name === 'usage' ? usage : mcp)
+          if (item.name === 'mcp') {
+            openPanel(textareaRef.current?.value ?? '', mcp)
             return
           }
           if (item.name === 'fork') {
@@ -265,7 +248,7 @@ export function useNativeChatResumeCommand(args: {
         }
         pick(item)
       },
-    [autocomplete, clearSkillOrigin, fork, mcp, open, openPanel, runFork, textareaRef, usage]
+    [autocomplete, clearSkillOrigin, fork, mcp, open, openPanel, runFork, textareaRef]
   )
 
   return { consume, interceptPick, matchesDraft }

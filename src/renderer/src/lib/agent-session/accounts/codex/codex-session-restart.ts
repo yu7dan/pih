@@ -50,12 +50,8 @@ async function readRecordedCodexPaneLanes(
   if (localPtyIds.length === 0) {
     return {}
   }
-  const listRecordedPaneLanes = window.api.codexAccounts.listRecordedPaneLanes
-  // Older preloads lack this optional method; treat that as no records rather than scan failure.
-  if (typeof listRecordedPaneLanes !== 'function') {
-    return {}
-  }
-  return await listRecordedPaneLanes({ ptyIds: localPtyIds }).catch(() => ({}))
+  void localPtyIds
+  return {}
 }
 
 /** Fresh-scan shell readings only for Orca-launched Codex panes (#11064); cached shell flaps can lose the one-time notice. Only affirmative Codex evidence reverses ineligibility, not null or confirmed shell. */
@@ -163,50 +159,10 @@ export async function markLiveCodexSessionsForRestart(args: {
     return
   }
 
-  const recordedLiveScans = scans.filter((scan) => scan.eligible && scan.laneSource === 'recorded')
-  // Reauth can report null → A while the pane already launched on A; main’s per-PTY record decides staleness.
-  type StaleCodexPane = {
-    ptyId: string
-    launchAccountId: string | null
-    activeAccountId: string | null
-  }
-  const authoritativeStalePanes: readonly StaleCodexPane[] | null =
-    recordedLiveScans.length === 0
-      ? null
-      : ((await window.api.codexAccounts
-          .listStalePanes({ ptyIds: recordedLiveScans.map((scan) => scan.ptyId) })
-          .catch(() => null)) as readonly StaleCodexPane[] | null)
-  const authoritativeStaleByPtyId: ReadonlyMap<string, StaleCodexPane> | null =
-    authoritativeStalePanes
-      ? new Map(authoritativeStalePanes.map((pane) => [pane.ptyId, pane] as const))
-      : null
-  if (authoritativeStaleByPtyId) {
-    for (const scan of recordedLiveScans) {
-      if (!authoritativeStaleByPtyId.has(scan.ptyId)) {
-        useAppStore.getState().clearCodexRestartNotice(scan.ptyId)
-      }
-    }
-  }
-
   useAppStore.getState().markCodexRestartNotices(
     scans.flatMap((scan) => {
       if (!scan.eligible) {
         return []
-      }
-      if (authoritativeStaleByPtyId && scan.laneSource === 'recorded') {
-        const stalePane = authoritativeStaleByPtyId.get(scan.ptyId)
-        if (!stalePane) {
-          return []
-        }
-        return [
-          {
-            ptyId: scan.ptyId,
-            previousAccountLabel: args.previousAccountLabel,
-            nextAccountLabel: args.nextAccountLabel,
-            previousAccountId: stalePane.launchAccountId,
-            nextAccountId: stalePane.activeAccountId
-          }
-        ]
       }
       return [
         {
@@ -236,27 +192,8 @@ export async function markRestoredStaleCodexSessionsForRestart(args?: {
   if (liveCodexSessionPtyIds.length === 0) {
     return scans
   }
-  const stalePanes = await window.api.codexAccounts.listStalePanes({
-    ptyIds: liveCodexSessionPtyIds
-  })
-  if (stalePanes.length === 0) {
-    return scans
-  }
-
-  const resolveAccountLabel = await createCodexAccountLabelResolver()
-  const noticedPtyIds = useAppStore.getState().markCodexRestartNotices(
-    stalePanes.map((pane) => ({
-      ptyId: pane.ptyId,
-      previousAccountLabel: resolveAccountLabel(pane.launchAccountId),
-      nextAccountLabel: resolveAccountLabel(pane.activeAccountId),
-      // Main decides staleness by ID; colliding labels cannot answer the store’s identity checks.
-      previousAccountId: pane.launchAccountId,
-      nextAccountId: pane.activeAccountId
-    }))
-  )
-  // Claim notified only if the store retained the notice; bind sweeps suppress claimed panes for the rest of the session.
-  const notifiedPtyIds = new Set(noticedPtyIds)
-  return scans.map((scan) => (notifiedPtyIds.has(scan.ptyId) ? { ...scan, notified: true } : scan))
+  void liveCodexSessionPtyIds
+  return scans
 }
 
 // Same-email accounts need the same workspace or ID distinction as the switcher.
@@ -283,10 +220,4 @@ export function resolveCodexRestartPromptAccountLabel(
   return sharesEmail
     ? getCodexAccountDisplayLabel(account, accounts)
     : getManagedAccountInlineLabel(account)
-}
-
-async function createCodexAccountLabelResolver(): Promise<(accountId: string | null) => string> {
-  // Known account IDs still support prompts when roster/email lookup fails.
-  const accounts = await window.api.codexAccounts.list().catch(() => null)
-  return (accountId) => resolveCodexRestartPromptAccountLabel(accounts?.accounts ?? [], accountId)
 }

@@ -10,7 +10,7 @@ import {
   readAccountUsageDelta,
   readAccountsRosterRevision
 } from '../../../../../shared/agent-usage/rate-limits/rate-limit-usage-updates'
-import type { ProviderAccountsSnapshot } from '@/runtime/provider-accounts/observations/runtime-provider-accounts-client'
+type ProviderAccountsSnapshot = { rateLimits?: RateLimitState | null }
 import { callRuntimeResult } from '../../runtime/client/web-runtime-calls'
 import { RuntimeRpcCallError } from '../../../runtime/rpc/calls/runtime-rpc-result'
 import {

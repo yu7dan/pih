@@ -92,12 +92,18 @@ function parseFilters(raw: unknown): NonNullable<AiVaultSearchRequest['filters']
   }
   const filters: NonNullable<AiVaultSearchRequest['filters']> = {}
   if (raw.agents !== undefined) {
-    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: VALID_AGENTS checks membership in AI_VAULT_AGENTS.
-    filters.agents = copyCheckedStrings(
+    const agents = copyCheckedStrings(
       raw.agents,
       (agent) => VALID_AGENTS.has(agent),
       'Invalid search agents filter.'
-    ) as never
+    )
+    filters.agents = agents.map((agent) => {
+      const known = AI_VAULT_AGENTS.find((candidate) => candidate === agent)
+      if (!known) {
+        throw new Error('Invalid search agents filter.')
+      }
+      return known
+    })
   }
   if (raw.scopePaths !== undefined) {
     filters.scopePaths = copyCheckedStrings(

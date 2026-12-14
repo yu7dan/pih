@@ -21,9 +21,7 @@ import {
 } from './mobile-e2ee-auth-validation'
 import {
   mobileE2EEReplyMethod,
-  resolveMobileE2EEReplyMethod,
-  trackMobileE2EEOutboundBudgetClose,
-  type MobileE2EEOutboundBudgetClose
+  resolveMobileE2EEReplyMethod
 } from './mobile-e2ee-outbound-admission'
 import { parseRemoteRuntimeJsonText } from '../../../../../shared/remote-runtime/requests/remote-runtime-request-frames'
 import type { MobileE2EEOutboundMemoryBudget } from './mobile-e2ee-outbound-memory-budget'
@@ -96,7 +94,7 @@ export class E2EEChannel {
     this.outbound = new MobileE2EEDesktopOutboundOwner(
       ws,
       () => Boolean(this.sharedKey),
-      (close) => this.closeForOutboundBudget(close),
+      () => this.closeForOutboundBudget(),
       this.capabilitySource,
       options.outboundMemoryBudget
     )
@@ -169,7 +167,7 @@ export class E2EEChannel {
       outbound: this.outbound,
       request: plaintext,
       getSharedKey: () => this.sharedKey,
-      onOversize: (close) => this.closeForOutboundBudget(close)
+      onOversize: () => this.closeForOutboundBudget()
     })
     this.messageHandler?.(plaintext, reply.text, reply.binary)
   }
@@ -314,8 +312,7 @@ export class E2EEChannel {
   }
 
   // Both budget closes kill the remote session: size identifies an oversized producer, queue a backed-up link.
-  private closeForOutboundBudget(close: MobileE2EEOutboundBudgetClose): void {
-    trackMobileE2EEOutboundBudgetClose(close)
+  private closeForOutboundBudget(): void {
     this.onError(1013, 'Outbound reply buffer overflow')
   }
 

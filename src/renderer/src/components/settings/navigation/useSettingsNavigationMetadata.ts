@@ -47,7 +47,6 @@ import {
   getOptInOnlyExperimentVisibility,
   type OptInOnlyExperimentVisibility
 } from '../advanced/experimental-search'
-import { isOrcaAccountSelfDeleteAvailable } from '../../../../../shared/orca-profiles/account-deletion'
 import { isFloatingWorkspaceInSettings } from '../../../../../shared/settings/floating-workspace-cohort'
 import { isWorkspaceBoardAvailable } from '../../../../../shared/settings/workspace-board-availability'
 import { selectFloatingWorkspaceShortcutsActive } from '../../../store/slices/keybindings/floating-workspace-shortcuts-selector'
@@ -77,7 +76,6 @@ export function buildSettingsNavigationMetadata(
     isDev = import.meta.env.DEV,
     showAgentDashboardExperiment = false,
     isLinearConnected = false,
-    accountSelfDeleteAvailable = false,
     mcpServersAvailable = false,
     repos,
     bots = [],
@@ -123,7 +121,6 @@ export function buildSettingsNavigationMetadata(
       agentDashboard: showAgentDashboardExperiment
     },
     isLinearConnected,
-    accountSelfDeleteAvailable,
     mcpServersAvailable,
     repos,
     bots,
@@ -183,9 +180,6 @@ export function useSettingsNavigationMetadata(
   const isWindows = isWindowsUserAgent()
   const isWebClient = isWebClientLocation()
   const isLinearConnected = useLinearProviderConnected()
-  const accountSelfDeleteAvailable = useAppStore(
-    (state) => !isWebClient && isOrcaAccountSelfDeleteAvailable(state.orcaProfileAuthStatus)
-  )
   // Why: navigation is shared with the palette, which has no host picker.
   const runtimeTarget = defaultScopeHost(settings)
   const mcpServersAvailable = useMcpServersAvailable(
@@ -224,7 +218,6 @@ export function useSettingsNavigationMetadata(
               isDev: import.meta.env.DEV,
               showAgentDashboardExperiment: optInOnlyExperiments.agentDashboard,
               isLinearConnected,
-              accountSelfDeleteAvailable,
               mcpServersAvailable,
               repos,
               bots,
@@ -257,7 +250,6 @@ export function useSettingsNavigationMetadata(
       workspaceBoardAvailable,
       optInOnlyExperiments.agentDashboard,
       isLinearConnected,
-      accountSelfDeleteAvailable,
       mcpServersAvailable,
       repos,
       bots,

@@ -1,7 +1,6 @@
 import {
   AI_VAULT_AGENTS,
-  AI_VAULT_SCOPE_PATHS_MAX_COUNT,
-  type AiVaultAgent
+  AI_VAULT_SCOPE_PATHS_MAX_COUNT
 } from '../../shared/ai-vault/contracts/ai-vault-types'
 import { AiVaultSearchFiltersSchema } from '../../shared/ai-vault/search/ai-vault-search-contract'
 import type { AiVaultSearchRequest } from '../../shared/ai-vault/search/ai-vault-search-types'
@@ -49,13 +48,14 @@ function readEnum<TValue extends string>(
   return matched
 }
 
+type KnownAgent = (typeof AI_VAULT_AGENTS)[number]
 const KNOWN_AGENTS = new Set<string>(AI_VAULT_AGENTS)
 
-function isAiVaultAgent(value: string): value is AiVaultAgent {
+function isAiVaultAgent(value: string): value is KnownAgent {
   return KNOWN_AGENTS.has(value)
 }
 
-function readAgents(flags: Map<string, string | boolean>): AiVaultAgent[] | undefined {
+function readAgents(flags: Map<string, string | boolean>): KnownAgent[] | undefined {
   const agents = getRepeatedStringFlag(flags, 'agent')
   if (agents.length === 0) {
     return undefined
@@ -123,7 +123,7 @@ function readFilters(
     ...(since ? { since } : {}),
     ...(sort ? { sort } : {})
   }
-  return Object.keys(filters).length > 0 ? (filters as never) : undefined
+  return Object.keys(filters).length > 0 ? filters : undefined
 }
 
 export function parseSearchCommand(flags: Map<string, string | boolean>): SearchCommand {

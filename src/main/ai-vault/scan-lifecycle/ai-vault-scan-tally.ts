@@ -94,10 +94,10 @@ export class AiVaultScanTally {
       }
     }
     // Fixed provider order prevents rows jumping as discovery finishes.
-    agents.sort(
-      (a, b) =>
-        AI_VAULT_AGENTS.indexOf(a.agent as never) - AI_VAULT_AGENTS.indexOf(b.agent as never)
+    const agentOrder = new Map<string, number>(
+      AI_VAULT_AGENTS.map((agent, index) => [agent, index] as const)
     )
+    agents.sort((a, b) => (agentOrder.get(a.agent) ?? 0) - (agentOrder.get(b.agent) ?? 0))
     return {
       stage: this.stage,
       agents,

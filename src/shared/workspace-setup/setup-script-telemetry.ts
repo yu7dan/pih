@@ -1,13 +1,28 @@
-import type { EventProps } from '../telemetry/telemetry-event-classification'
 import type { SetupScriptImportCandidate } from './setup-script-imports'
+import type { SetupScriptImportProvider } from './setup-script-import-providers'
 
-type SetupScriptPromptTelemetry = Omit<EventProps<'setup_script_prompt_shown'>, 'nth_repo_added'>
-type SetupScriptPromptActionTelemetry = Omit<
-  EventProps<'setup_script_prompt_action'>,
-  'nth_repo_added'
->
+type SetupScriptCountBucket = '0' | '1' | '2-3' | '4+'
+type SetupScriptPromptTelemetry = {
+  mode: 'import_available' | 'configure_needed'
+  provider?: SetupScriptImportProvider
+  file_count_bucket: SetupScriptCountBucket
+  unsupported_field_count_bucket: SetupScriptCountBucket
+  has_shared_hooks: boolean
+}
 
-export type SetupScriptPromptAction = SetupScriptPromptActionTelemetry['action']
+export type SetupScriptPromptAction =
+  | 'import_completed'
+  | 'import_failed'
+  | 'configure_clicked'
+  | 'dismissed'
+  | 'save_detected_setup_clicked'
+  | 'save_detected_setup_completed'
+  | 'save_detected_setup_failed'
+
+type SetupScriptPromptActionTelemetry = SetupScriptPromptTelemetry & {
+  action: SetupScriptPromptAction
+  edited_before_save?: boolean
+}
 
 export function buildSetupScriptPromptTelemetry({
   candidate,

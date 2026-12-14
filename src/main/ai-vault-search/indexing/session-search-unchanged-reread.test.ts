@@ -7,7 +7,7 @@ import { SessionSearchStore } from '../storage/session-search-store'
 import { registerSessionSearchIndexConsumer } from './session-search-index-consumer'
 import {
   openSessionSearchIndexerHarness,
-  writeClaudeTranscript,
+  writePiTranscript,
   type SessionSearchIndexerHarness
 } from './session-search-indexer-test-fixture'
 import { runSessionSearchPass } from './session-search-pass'
@@ -54,8 +54,8 @@ function indexed(): { session: number; lastMessage: number; messages: number } {
 }
 
 it('keeps the indexed rows when a transcript is reread with only its mtime changed', async () => {
-  const transcript = join(harness.claudeProjectDir, 'touched.jsonl')
-  await writeClaudeTranscript(transcript, ['first question', 'second question'], 'touched')
+  const transcript = join(harness.piSessionsDir, 'touched.jsonl')
+  await writePiTranscript(transcript, ['first question', 'second question'], 'touched')
   await pass()
   const before = indexed()
   expect(before.messages).toBe(4)

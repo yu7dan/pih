@@ -24,12 +24,6 @@ import { createEditorSlice } from './slices/editor/create-editor-slice'
 import { createStatsSlice } from './slices/process-stats/stats'
 import { createMemorySlice } from './slices/process-stats/memory'
 import { createWorkspaceSpaceSlice } from './slices/workspace-cleanup/workspace-space'
-import {
-  createClaudeUsageSlice,
-  createCodexUsageSlice,
-  createMuseUsageSlice,
-  createOpenCodeUsageSlice
-} from './slices/usage/usage-provider-slices'
 import { createBrowserSlice } from './slices/browser/create-browser-slice'
 import { createRateLimitSlice } from './slices/usage/rate-limits'
 import { createSshSlice } from './slices/ssh/create-ssh-slice'
@@ -129,10 +123,6 @@ export const useAppStore = create<AppState>()(
               ...createStatsSlice(...a),
               ...createMemorySlice(...a),
               ...createWorkspaceSpaceSlice(...a),
-              ...createClaudeUsageSlice(...a),
-              ...createCodexUsageSlice(...a),
-              ...createOpenCodeUsageSlice(...a),
-              ...createMuseUsageSlice(...a),
               ...createBrowserSlice(...a),
               ...createRateLimitSlice(...a),
               ...createSshSlice(...a),

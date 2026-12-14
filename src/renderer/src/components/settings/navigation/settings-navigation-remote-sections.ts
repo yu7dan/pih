@@ -37,13 +37,7 @@ import {
 import type { SettingsNavigationBuildOptions } from './settings-navigation-build-options'
 
 export function buildRemoteSettingsSections(
-  {
-    isMac,
-    isWebClient,
-    isDev,
-    optInOnlyExperiments,
-    accountSelfDeleteAvailable = false
-  }: SettingsNavigationBuildOptions,
+  { isMac, isWebClient, isDev, optInOnlyExperiments }: SettingsNavigationBuildOptions,
   runtimeEnvironmentsSearchEntry: SettingsNavSection['searchEntries'][number],
   t: Translate = translate
 ): SettingsNavSection[] {
@@ -94,10 +88,10 @@ export function buildRemoteSettingsSections(
       : []),
     {
       id: 'privacy',
-      title: t('auto.hooks.useSettingsNavigationMetadata.3618579df6', 'Privacy & Telemetry'),
+      title: t('auto.hooks.useSettingsNavigationMetadata.3618579df6', 'Privacy & Diagnostics'),
       description: t(
         'auto.hooks.useSettingsNavigationMetadata.8400cfe1c1',
-        'Anonymous usage data and telemetry controls.'
+        'App diagnostics and support sharing controls.'
       ),
       icon: Lock,
       searchEntries: getPrivacyPaneSearchEntries(),
@@ -113,9 +107,7 @@ export function buildRemoteSettingsSections(
               'Low-level compatibility settings for troubleshooting.'
             ),
             icon: Wrench,
-            searchEntries: getAdvancedPaneSearchEntries({
-              includeDeleteAccount: accountSelfDeleteAvailable
-            }),
+            searchEntries: getAdvancedPaneSearchEntries(),
             group: 'advanced'
           }
         ]

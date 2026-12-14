@@ -100,24 +100,6 @@ export type PreloadApi = {
   linear: LinearApi
   diagnostics: DiagnosticsApi
   settings: SettingsApi
-  // Neutralized provider-account APIs kept as loose stubs for stripped non-Pi agents.
-  /* eslint-disable @typescript-eslint/no-explicit-any */
-  codexAccounts: any
-  claudeAccounts: any
-  antigravityAccounts?: any
-  codexConfigSync: any
-  claudeUsage: any
-  codexUsage: any
-  openCodeUsage: any
-  museUsage: any
-  opencodeGoCredentials: any
-  minimaxCredentials: any
-  zcodePlanCredentials: any
-  deepseekCredentials: any
-  grokAccounts: any
-  cursorAccounts: any
-  copilotAccounts: any
-  /* eslint-enable @typescript-eslint/no-explicit-any */
   agentAwake: AgentAwakeApi
   localhostWorktreeLabels: LocalhostWorktreeLabelsApi
   keybindings: KeybindingsApi

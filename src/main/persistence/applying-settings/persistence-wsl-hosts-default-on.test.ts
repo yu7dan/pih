@@ -20,8 +20,6 @@ vi.mock('electron', () => ({
   }
 }))
 
-vi.mock('../../telemetry/client', () => ({ track: vi.fn() }))
-
 // Every pre-rollout profile persisted the old default, so a saved false carries no choice.
 function writeProfileSettings(settings: Record<string, unknown>): void {
   const defaults = getDefaultPersistedState(testState.dir)

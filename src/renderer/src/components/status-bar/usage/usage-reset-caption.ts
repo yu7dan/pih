@@ -1,5 +1,7 @@
 import type { Translate } from '@/i18n/use-translate'
-import type { UsageSection } from './usage-headline-sections'
+import type { RateLimitWindow } from '../../../../../shared/agent-usage/rate-limits/rate-limit-types'
+
+type UsageSection = { label: string; window: RateLimitWindow }
 import { uiNumberFormat } from '@/i18n/ui-intl-formatters'
 import { formatUiNarrowDuration } from '@/i18n/relative-time-format'
 import {

@@ -10,11 +10,6 @@ import {
 } from '@/runtime/hosts/installation/use-managed-runtime-install'
 import type { ManagedRuntimeInstallState } from '../../../../../shared/agent-launch/installation/managed-runtime-install'
 import { NativeChatInstallStrip } from './NativeChatInstallStrip'
-import {
-  NativeChatSignInStrip,
-  useAntigravityChatSignInStrip,
-  type NativeChatSignInStripState
-} from './NativeChatSignInStrip'
 import type { NativeChatStructuredViewProps } from '../native-chat-view-types'
 
 export type NativeChatInstallSlotState =
@@ -41,23 +36,19 @@ export function useNativeChatInstallSlot(
   sessionActive = false
 ): {
   slot: NativeChatInstallSlotState
-  signIn: NativeChatSignInStripState | null
   sendBlockedReason: string | null
   unavailableHint: string | undefined
 } {
   const t = useTranslate()
   const observation = useManagedRuntimeInstall(props.target, props.agent, props.isVisible)
   const slot = nativeChatInstallSlotState(observation, layout)
-  void useAntigravityChatSignInStrip
   void sessionActive
-  const signIn: NativeChatSignInStripState | null = null
   const unavailableHint =
     slot.kind === 'install'
       ? managedRuntimeInstallCard(slot.state, agentLabel, slot.layout, undefined, t).title
       : undefined
   return {
     slot,
-    signIn,
     sendBlockedReason: unavailableHint ?? installSlotSendBlockedReason(slot, agentLabel, t),
     unavailableHint
   }
@@ -103,17 +94,16 @@ function installSlotSendBlockedReason(
 
 /** Setup stays reachable whenever the empty pane is not showing the hero. */
 export function NativeChatInstallSlot(props: {
-  install: { slot: NativeChatInstallSlotState; signIn: NativeChatSignInStripState | null }
+  install: { slot: NativeChatInstallSlotState }
   agentLabel: string
-  /** A new bot's setup card offers the install and the sign-in itself. */
+  /** A new bot's setup card offers the install itself. */
   inCard?: boolean
 }): React.JSX.Element | null {
-  const { slot, signIn } = props.install
-  const strip = props.inCard ? null : slot.kind === 'install' && slot.layout === 'strip' ? (
-    <NativeChatInstallStrip slot={slot} agentLabel={props.agentLabel} />
-  ) : signIn ? (
-    <NativeChatSignInStrip state={signIn} agentLabel={props.agentLabel} />
-  ) : null
+  const { slot } = props.install
+  const strip =
+    props.inCard || slot.kind !== 'install' || slot.layout !== 'strip' ? null : (
+      <NativeChatInstallStrip slot={slot} agentLabel={props.agentLabel} />
+    )
   if (!strip) {
     return null
   }

@@ -10,8 +10,6 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { AgentIconLabel } from '@/components/agent/agent-combobox-items'
-import { openAntigravitySignInSettings } from '@/components/provider-accounts/open-antigravity-sign-in-settings'
-import { getUsageProviderAccountsSectionId } from '@/components/status-bar/usage/usage-provider-settings-target'
 import { useTranslate } from '@/i18n/use-translate'
 import { getAgentLabel } from '@/lib/agent-catalog/agent-catalog'
 import { ownBotHost } from '@/lib/bot-hosts'
@@ -22,20 +20,14 @@ import type {
   AvatarImageAgentStatus
 } from '../../../../shared/avatar-generation/avatar-generation-contract'
 
-export function openAvatarAgentSignInSettings(agent: AvatarImageAgent): void {
+export function openAvatarAgentSignInSettings(_agent: AvatarImageAgent): void {
   const host = ownBotHost().target
-  if (agent === 'antigravity') {
-    openAntigravitySignInSettings(host)
-    return
-  }
-  const sectionId = getUsageProviderAccountsSectionId(agent as never)
   const { openSettingsTarget, openSettingsPage } = useAppStore.getState()
   openSettingsTarget({
     pane: 'accounts',
     repoId: null,
     hostScope: host,
-    intent: 'native-accounts',
-    ...(sectionId ? { sectionId } : {})
+    intent: 'native-accounts'
   })
   openSettingsPage()
 }

@@ -1,9 +1,7 @@
 import { useAppStore } from '@/store/index'
-import { ownWorkspaceEntries } from '@/lib/workspace/ownership/own-workspace-entries'
 import { collectLeafIds } from '../../../../../shared/workspace-layout/terminal-topology/terminal-pane-layout-tree'
 import { getRendererAppPlatform } from '@/app-shell/platform/renderer-app-platform'
 import { isForeignMachineCodexPtyId } from './codex-pane-selection-lane'
-import { resolveCodexRestartPromptAccountLabel } from './codex/codex-session-restart'
 import { toast } from 'sonner'
 import { translate } from '@/i18n/i18n'
 import type { ConnectPanePtySession } from '@/components/terminal-pane/pty-connection/connect-pane-pty-session'
@@ -35,46 +33,8 @@ type KeptCodexRestartSession = {
   }
 }
 
-function isPtyOpenInStore(ptyId: string): boolean {
-  const state = useAppStore.getState()
-  for (const [, tabs] of ownWorkspaceEntries(state.tabsByWorktree ?? {})) {
-    for (const tab of tabs) {
-      const leafPtyIds = state.terminalLayoutsByTabId?.[tab.id]?.ptyIdsByLeafId
-      if (
-        tab.ptyId === ptyId ||
-        (state.ptyIdsByTabId?.[tab.id] ?? []).includes(ptyId) ||
-        (leafPtyIds !== undefined && Object.values(leafPtyIds).includes(ptyId))
-      ) {
-        return true
-      }
-    }
-  }
+async function restoreStaleCodexRestartNotice(_ptyId: string): Promise<boolean> {
   return false
-}
-
-async function restoreStaleCodexRestartNotice(ptyId: string): Promise<boolean> {
-  const api = window.api.codexAccounts
-  const pane = (await api?.listStalePanes?.({ ptyIds: [ptyId] }).catch(() => null))?.find(
-    (candidate) => candidate.ptyId === ptyId
-  )
-  if (!pane) {
-    return false
-  }
-  const accounts = (await api?.list?.().catch(() => null))?.accounts ?? []
-  if (!isPtyOpenInStore(ptyId)) {
-    return false
-  }
-  const label = (id: string | null) => resolveCodexRestartPromptAccountLabel(accounts, id)
-  useAppStore.getState().markCodexRestartNotices([
-    {
-      ptyId: pane.ptyId,
-      previousAccountLabel: label(pane.launchAccountId),
-      nextAccountLabel: label(pane.activeAccountId),
-      previousAccountId: pane.launchAccountId,
-      nextAccountId: pane.activeAccountId
-    }
-  ])
-  return true
 }
 
 export async function notifyWindowsCodexRestartKeptOldAccount(

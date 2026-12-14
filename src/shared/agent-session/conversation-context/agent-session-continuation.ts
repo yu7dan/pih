@@ -2,7 +2,7 @@ import { buildBoundedSessionTranscript } from './agent-session-fork-context'
 import { normalizeAgentSessionConversationName } from '../conversation-naming/agent-session-conversation-name'
 import { defaultAgentChatLabel } from '../conversation-naming/agent-session-chat-label'
 import { conversationNameSeed } from '../../source-control/ai/generation/conversation-name-generation'
-import type { LaunchSource } from '../../telemetry/schemas/telemetry-property-schemas'
+import type { LaunchSource } from '../../agent-status/identity/agent-launch-source-types'
 import type { TuiAgent } from '../../agent-launch/catalog/tui-agent'
 
 export type AgentSessionContinuationContextMode = 'focused' | 'full'

@@ -6,7 +6,6 @@ import {
   nativeChatInstallSlotState,
   type NativeChatInstallSlotInstall
 } from '../native-chat/host-access/NativeChatInstallSlot'
-import type { NativeChatSignInStripState } from '../native-chat/host-access/NativeChatSignInStrip'
 
 const CHANGING_PHASES: ReadonlySet<string> = new Set([
   'downloading',
@@ -25,7 +24,7 @@ export function useBotSetupInstall(
   bot: Bot,
   shown: boolean,
   retry: () => void
-): { install: NativeChatInstallSlotInstall | null; signIn: NativeChatSignInStripState | null } {
+): { install: NativeChatInstallSlotInstall | null } {
   const target = botTarget(bot)
   const observation = useManagedRuntimeInstall(target, bot.agent, shown)
   const slot = nativeChatInstallSlotState(observation, 'strip')
@@ -37,7 +36,6 @@ export function useBotSetupInstall(
   const installed = state !== null && state.source !== null
   // An update isn't settled until it ends, so nothing is ready meanwhile.
   const changing = state?.operation ? CHANGING_PHASES.has(state.operation.phase) : false
-  const signIn: NativeChatSignInStripState | null = null
   const waiting = install !== null
   const ready = installed && !changing && !waiting
   const latestRetry = useRef(retry)
@@ -52,5 +50,5 @@ export function useBotSetupInstall(
       latestRetry.current()
     }
   }, [key, waiting, ready])
-  return { install, signIn }
+  return { install }
 }

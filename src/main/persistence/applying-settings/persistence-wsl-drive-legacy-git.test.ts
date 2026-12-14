@@ -36,8 +36,6 @@ vi.mock('electron', () => ({
   }
 }))
 
-vi.mock('../../telemetry/client', () => ({ track: vi.fn() }))
-
 // The test host can't read a `C:\` checkout; the new-project pin sees one with no worktrees.
 vi.mock('../../wsl/filesystem/wsl-drive-project-new-default', async (importOriginal) => {
   const actual = await importOriginal<typeof NewDefaultModule>()

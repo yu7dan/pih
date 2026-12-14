@@ -96,7 +96,8 @@ it('materializes sleepingAgentSessionsByPaneKey once per eviction frame across R
       agent: 'pi',
       providerSession: {
         key: 'session_id',
-        id: `00000000-0000-4000-8000-${String(index).padStart(12, '0')}`
+        id: `00000000-0000-4000-8000-${String(index).padStart(12, '0')}`,
+        transcriptPath: `/tmp/pi-session-${index}.jsonl`
       },
       prompt: 'done',
       state: 'done',
@@ -143,7 +144,8 @@ it('materializes sleepingAgentSessionsByPaneKey once per eviction frame across R
         {
           providerSession: {
             key: 'session_id',
-            id: '11111111-1111-4111-8111-111111111111'
+            id: '11111111-1111-4111-8111-111111111111',
+            transcriptPath: '/tmp/pi-incoming.jsonl'
           }
         }
       )

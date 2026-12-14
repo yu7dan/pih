@@ -5,7 +5,6 @@ import type {
   NativeChatTextBlock
 } from '../../../../../shared/native-chat/native-chat-types'
 import type { AgentSessionUsageLimitWindow } from '../../../../../shared/agent-session/failures/agent-session-usage-limit'
-import { ProviderAccountChatButton } from '@/components/status-bar/accounts/ProviderAccountChatButton'
 import {
   NativeChatOrcaStopContext,
   type NativeChatOrcaStopView
@@ -137,15 +136,7 @@ export function UsageLimitFixtureProviders({
   )
   const actions = useMemo<UsageLimitActions>(
     () => ({
-      account:
-        state.account === undefined ? null : (
-          <ProviderAccountChatButton
-            provider={state.agent === 'Antigravity' ? 'antigravity' : 'pi'}
-            target={{ kind: 'local' }}
-            disabled={state.account === 'loading'}
-            busy={state.account === 'loading'}
-          />
-        ),
+      account: null,
       disabled: state.handOff === 'preparing' || state.account === 'loading',
       preparing: state.handOff === 'preparing',
       ...(state.handOff === 'none' ? {} : { handOff: () => {} })

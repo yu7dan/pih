@@ -68,14 +68,6 @@ export async function runCliMain(
     await runAgentTeamsTmuxShim(argv.slice(1))
     return
   }
-  if (argv[0] === 'claude-teams') {
-    if (argv.length === 2 && (argv[1] === '--help' || argv[1] === '-h')) {
-      printHelp(COMMAND_SPECS, ['claude-teams'])
-      return
-    }
-    await runClaudeTeams(argv.slice(1), cwd)
-    return
-  }
   // Why: tools that use orca as BROWSER run it with the URL as the only argument (#21956).
   const commandArgv =
     argv.length === 1 && /^https?:\/\//i.test(argv[0]) ? ['open-url', '--url', argv[0]] : argv
@@ -238,7 +230,7 @@ export async function runCliMain(
 
 export function runCliExecutable(argv: string[], cwd: string): Promise<void> {
   return runCliMain(argv, cwd, (commandPath) => {
-    // Serve supervises a local host; claude-teams supervises its agent child and stays on the worker default.
+    // Serve supervises a local host and stays on the worker default.
     if (commandPath[0] !== 'serve') {
       useInlineEnvironmentStoreForCli()
     }
@@ -256,23 +248,6 @@ function runsOnCallersOrca(
     ON_CALLERS_ORCA_COMMANDS.has(commandPath[1] ?? '') &&
     flags.has('on')
   )
-}
-
-async function runClaudeTeams(argv: string[], cwd: string): Promise<void> {
-  try {
-    // Forward Claude Code arguments verbatim so new flags work without Orca changes.
-    const client = new (await loadRuntimeClientClass())(undefined, undefined, null, null)
-    await dispatch(['claude-teams'], {
-      flags: new Map(),
-      client,
-      cwd,
-      json: false,
-      rawArgs: argv
-    })
-  } catch (error) {
-    reportCliError(error, false, { commandPath: ['claude-teams'] })
-    process.exitCode = 1
-  }
 }
 
 async function runAgentTeamsTmuxShim(argv: string[]): Promise<void> {
