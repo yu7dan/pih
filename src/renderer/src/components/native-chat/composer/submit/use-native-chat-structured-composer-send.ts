@@ -30,6 +30,8 @@ import type { NativeChatComposerSendIntent } from './native-chat-composer-send-i
 import type { NativeChatStructuredComposerTransport } from './native-chat-structured-composer-transport'
 import type { NativeChatComposerImageAttachment } from '../../attachments/chips/native-chat-image-attachment'
 import { nativeChatAttachImagesAgainReason } from '../../attachments/chips/native-chat-image-reattach'
+import { formatAgentTypeLabel } from '../../../../../../shared/agent-status/presentation/agent-type-label'
+import { translate } from '@/i18n/i18n'
 import { useNativeChatShellControl } from '../controls/native-chat-shell-context'
 import { sendNativeChatStructuredShell } from './native-chat-shell-send'
 import { nativeChatStructuredSendErrorNotice } from './native-chat-structured-send-error'

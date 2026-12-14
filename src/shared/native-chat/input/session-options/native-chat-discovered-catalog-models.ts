@@ -61,7 +61,7 @@ export function catalogModelsFromModelDiscovery(
 
 /** Discovered models as the picker lists them, merged with the seed so its option menus stay. */
 export function mergeDiscoveredCatalogModels(
-  agent: AgentType,
+  _agent: AgentType,
   catalog: AgentSessionOptionCatalog,
   discovered: readonly CatalogModel[]
 ): CatalogModel[] {
