@@ -39,7 +39,7 @@ export function IntegrationsPane({
           title={t('auto.components.settings.IntegrationsPane.298c65ecac', 'Review providers')}
           description={t(
             'auto.components.settings.IntegrationsPane.1683acbac4',
-            'Connect the source hosts Orca can use for pull requests, merge requests, checks, and review status.'
+            'Connect the source hosts Orca can use for pull requests, checks, and review status.'
           )}
         >
           <ProviderRow id={INTEGRATION_SETTING_TARGET_IDS.github}>

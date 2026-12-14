@@ -1,5 +1,4 @@
 import { useAppStore } from '@/store'
-import { SharedLinksSettingsPane } from '../bots/SharedLinksSettingsPane'
 import { SessionHistorySettingsPane } from '../session-history/SessionHistorySettingsPane'
 import { ArtifactsSettingsPane } from '../artifacts/ArtifactsSettingsPane'
 import { AutomationsSettingsPane } from '../automations/AutomationsSettingsPane'
@@ -7,7 +6,6 @@ import { GeneralPane } from '../general/GeneralPane'
 import { IntegrationsPane } from '../integrations/IntegrationsPane'
 import { MobileSettingsPane } from '../mobile/MobileSettingsPane'
 import { SettingsSetupGuidePane } from '../setup-guide/SettingsSetupGuidePane'
-import { ShareSkillsSettingsPane } from '../skills/sharing/ShareSkillsSettingsPane'
 import { SettingsSection } from '../section-layout/SettingsSection'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
@@ -91,10 +89,7 @@ export function renderIntegrationsSettingsSection(
     <SettingsSection
       id="integrations"
       title={t('auto.components.settings.Settings.c9ca101a3b', 'Integrations')}
-      description={t(
-        'auto.components.settings.Settings.b07041697f',
-        'Connect GitHub, GitLab, Linear, and source-hosting services.'
-      )}
+      description={t('auto.components.settings.Settings.b07041697f', 'Connect GitHub and Linear.')}
       searchEntries={navigation.getSectionSearchEntries('integrations')}
     >
       {view.isSectionMounted('integrations') ? (
@@ -179,49 +174,6 @@ export function renderArtifactsSettingsSection(
           updateSettings={model.updateSettings}
         />
       ) : null}
-    </SettingsSection>
-  )
-}
-
-export function renderShareSkillsSettingsSection(
-  context: SettingsRenderContext,
-  t: Translate = translate
-): React.JSX.Element {
-  const { navigation, view } = context
-  return (
-    <SettingsSection
-      id="share-skills"
-      title={t('auto.components.settings.shareSkills.ca754fefa1', 'Share skills')}
-      badge="Beta"
-      description={t(
-        'auto.components.settings.shareSkills.description',
-        'Share your skills with an unlisted link. Anyone who has it can install them.'
-      )}
-      searchEntries={navigation.getSectionSearchEntries('share-skills')}
-    >
-      {view.isSectionMounted('share-skills') ? (
-        <ShareSkillsSettingsPane hostScope={context.model.settingsHostScope} />
-      ) : null}
-    </SettingsSection>
-  )
-}
-
-export function renderSharedLinksSettingsSection(
-  context: SettingsRenderContext,
-  t: Translate = translate
-): React.JSX.Element | null {
-  const { navigation, view } = context
-  if (!navigation.navSections.some((section) => section.id === 'shared-links')) {
-    return null
-  }
-  return (
-    <SettingsSection
-      id="shared-links"
-      title={t('settings.sharedLinks.title', 'Shared links')}
-      description={t('settings.sharedLinks.description', "Links you've published.")}
-      searchEntries={navigation.getSectionSearchEntries('shared-links')}
-    >
-      {view.isSectionMounted('shared-links') ? <SharedLinksSettingsPane /> : null}
     </SettingsSection>
   )
 }
