@@ -55,6 +55,19 @@ import {
 import { orcaYamlPath } from '../workspace-hooks/hooks'
 import { NATIVE_CHAT_SCRATCH_DIR_ENV } from '../native-chat/conversation-files/native-chat-visuals-delivery'
 import { dropInheritedOrcaIdentityEnv } from '../ipc/pty/host-env/inherited-orca-identity-env'
+import { exposePiManagedExtensionEnv } from '../ipc/pty/host-env/pi-agent'
+import { PIH_DAEMON_PROCESS_NAME } from '../daemon/daemon-process-name'
+import {
+  LEGACY_ORCA_AGENT_SESSION_ID_ENV,
+  PIH_AGENT_SESSION_ID_ENV,
+  readInjectedAgentSessionId
+} from '../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
+import {
+  ORCA_ORCHESTRATION_WAIT_COMMAND,
+  ORCA_ORCHESTRATION_WORKER_START_COMMAND,
+  orcaCliInvocations,
+  runsOrcaOrchestrationWait
+} from '../../shared/cli/orca-cli-invocations'
 
 function expectIsolatedFromOrca(value: string, label: string): void {
   expect(value.toLowerCase(), `${label} must not reference "orca"`).not.toContain('orca')
@@ -247,6 +260,53 @@ describe('Pih runtime isolation guard', () => {
     }
   })
 
+  it('names the Linux daemon comm pih-agents instead of orca-agents', () => {
+    expect(PIH_DAEMON_PROCESS_NAME).toBe('pih-agents')
+    expectIsolatedFromOrca(PIH_DAEMON_PROCESS_NAME, 'PIH_DAEMON_PROCESS_NAME')
+  })
+
+  it('recognizes pih and pih-dev CLI invocations, with legacy orca binaries as fallback', () => {
+    expect(orcaCliInvocations('pih orchestration check --wait')).toEqual([
+      ['orchestration', 'check', '--wait']
+    ])
+    expect(orcaCliInvocations('FOO=1 pih-dev orchestration worker-start --json')).toEqual([
+      ['orchestration', 'worker-start', '--json']
+    ])
+    expect(
+      orcaCliInvocations('"/Applications/Pih.app/Contents/Resources/bin/pih" bot list')
+    ).toEqual([['bot', 'list']])
+    expect(orcaCliInvocations('C:\\Pih\\pih.cmd terminal list')).toEqual([['terminal', 'list']])
+    expect(orcaCliInvocations('orca orchestration check --wait')).toEqual([
+      ['orchestration', 'check', '--wait']
+    ])
+    expect(orcaCliInvocations('pih-harness orchestration check --wait')).toEqual([])
+    expect(runsOrcaOrchestrationWait('pih orchestration check --wait')).toBe(true)
+    expect(runsOrcaOrchestrationWait('pih-dev orchestration check --wait')).toBe(true)
+    expect(ORCA_ORCHESTRATION_WAIT_COMMAND).toBe('pih orchestration check --wait')
+    expect(ORCA_ORCHESTRATION_WORKER_START_COMMAND).toBe('pih orchestration worker-start')
+  })
+
+  it('reads Pih agent-session identity first and tolerates the legacy Orca key', () => {
+    expect(PIH_AGENT_SESSION_ID_ENV).toBe('PIH_AGENT_SESSION_ID')
+    expect(readInjectedAgentSessionId({ PIH_AGENT_SESSION_ID: 'pih-session' })).toBe('pih-session')
+    expect(readInjectedAgentSessionId({ ORCA_AGENT_SESSION_ID: 'legacy-session' })).toBe(
+      'legacy-session'
+    )
+    expect(
+      readInjectedAgentSessionId({
+        PIH_AGENT_SESSION_ID: 'pih-session',
+        [LEGACY_ORCA_AGENT_SESSION_ID_ENV]: 'legacy-session'
+      })
+    ).toBe('pih-session')
+  })
+
+  it('mirrors the Pi source agent dir under Pih and legacy Orca env keys', () => {
+    const env: Record<string, string> = {}
+    exposePiManagedExtensionEnv(env, 'pi', { PIH_PI_SOURCE_AGENT_DIR: '/tmp/pih-agent' })
+    expect(env.PIH_PI_SOURCE_AGENT_DIR).toBe('/tmp/pih-agent')
+    expect(env.ORCA_PI_SOURCE_AGENT_DIR).toBe('/tmp/pih-agent')
+  })
+
   it('ignores and strips inherited ORCA_* env vars so host Orca cannot hijack Pih', () => {
     vi.stubEnv('ORCA_HOME', '/Users/alice/.orca')
     vi.stubEnv('ORCA_USER_DATA', '/Users/alice/.orca')
@@ -281,24 +341,50 @@ describe('Pih runtime isolation guard', () => {
     expect(devIdentity.devRepoRoot).toBeNull()
     expectIsolatedFromOrca(devIdentity.appName, 'devIdentity under ORCA_* env')
 
+    const strippedKeys = [
+      'ORCA_HOME',
+      'ORCA_USER_DATA_PATH',
+      'ORCA_CLI_COMMAND',
+      'ORCA_ENVIRONMENT',
+      'ORCA_PAIRING_CODE',
+      'ORCA_TERMINAL_HANDLE',
+      'ORCA_PI_CODING_AGENT_DIR',
+      'ORCA_PI_SOURCE_AGENT_DIR',
+      'ORCA_PI_FUTURE_HOST_KEY',
+      'ORCA_AGENT_SESSION_ID',
+      'ORCA_AGENT_SESSION_SPAWN_TOKEN',
+      'ORCA_AGENT_SESSION_TOOL_TOKEN',
+      'ORCA_AGENT_SESSION_FUTURE_HOST_KEY',
+      'ORCA_ORCHESTRATION_COMPATIBILITY_HOST_ID',
+      'ORCA_ORCHESTRATION_FUTURE_HOST_KEY',
+      'ORCA_PANE_KEY',
+      'ORCA_TAB_ID',
+      'ORCA_WORKTREE_ID'
+    ] as const
     const pollutedEnv: NodeJS.ProcessEnv = {
       PATH: '/usr/bin',
       PIH_HOME: '/Users/alice/.pih',
-      ORCA_HOME: '/Users/alice/.orca',
-      ORCA_USER_DATA_PATH: '/Users/alice/Library/Application Support/Orca',
-      ORCA_CLI_COMMAND: 'orca',
-      ORCA_ENVIRONMENT: 'prod',
-      ORCA_PAIRING_CODE: 'orca://pair?code=abc',
-      ORCA_TERMINAL_HANDLE: 'term-123'
+      ...Object.fromEntries(strippedKeys.map((key) => [key, 'host-orca']))
     }
     stripInheritedOrcaHostEnv(pollutedEnv)
     for (const key of INHERITED_ORCA_HOST_ENV_KEYS) {
       expect(pollutedEnv[key]).toBeUndefined()
     }
+    for (const key of strippedKeys) {
+      expect(pollutedEnv[key]).toBeUndefined()
+    }
     expect(pollutedEnv.PIH_HOME).toBe('/Users/alice/.pih')
 
-    dropInheritedOrcaIdentityEnv(pollutedEnv)
-    expect(pollutedEnv.ORCA_TERMINAL_HANDLE).toBeUndefined()
-    expect(pollutedEnv.PIH_HOME).toBe('/Users/alice/.pih')
+    const inheritedIdentityEnv: NodeJS.ProcessEnv = {
+      PATH: '/usr/bin',
+      PIH_HOME: '/Users/alice/.pih',
+      ...Object.fromEntries(strippedKeys.map((key) => [key, 'host-orca']))
+    }
+    dropInheritedOrcaIdentityEnv(inheritedIdentityEnv)
+    for (const key of strippedKeys) {
+      expect(inheritedIdentityEnv[key]).toBeUndefined()
+    }
+    expect(inheritedIdentityEnv.ORCA_TERMINAL_HANDLE).toBeUndefined()
+    expect(inheritedIdentityEnv.PIH_HOME).toBe('/Users/alice/.pih')
   })
 })
