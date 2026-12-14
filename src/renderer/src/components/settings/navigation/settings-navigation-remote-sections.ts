@@ -91,7 +91,7 @@ export function buildRemoteSettingsSections(
       title: t('auto.hooks.useSettingsNavigationMetadata.3618579df6', 'Privacy & Diagnostics'),
       description: t(
         'auto.hooks.useSettingsNavigationMetadata.8400cfe1c1',
-        'App diagnostics and support sharing controls.'
+        'Local app diagnostics and troubleshooting.'
       ),
       icon: Lock,
       searchEntries: getPrivacyPaneSearchEntries(),

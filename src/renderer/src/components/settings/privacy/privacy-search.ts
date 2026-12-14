@@ -12,8 +12,8 @@ export const getPrivacyPaneSearchEntries = createLocalizedCatalog(() => [
     targetSectionId: PRIVACY_SETTING_ANCHORS.overview,
     title: translate('auto.components.settings.privacy.search.a966af0840', 'Privacy & diagnostics'),
     description: translate(
-      'auto.components.settings.privacy.search.aa3b794c17',
-      'App diagnostics and support sharing controls.'
+      'auto.components.settings.privacy.search.localDescription',
+      'Local app diagnostics and troubleshooting.'
     ),
     keywords: [
       ...translateSearchKeyword('auto.components.settings.privacy.search.10124159f1', 'privacy'),
@@ -22,22 +22,23 @@ export const getPrivacyPaneSearchEntries = createLocalizedCatalog(() => [
         'auto.components.settings.privacy.search.c0494ff48a',
         'diagnostics'
       ),
-      ...translateSearchKeyword('auto.components.settings.privacy.search.1686c07fee', 'support')
+      ...translateSearchKeyword('auto.components.settings.privacy.search.local', 'local')
     ]
   },
   {
     targetSectionId: PRIVACY_SETTING_ANCHORS.diagnostics,
     title: translate('auto.components.settings.privacy.search.6d258d2ed6', 'Diagnostics'),
     description: translate(
-      'auto.components.settings.privacy.search.8b08f32366',
-      'App diagnostics and support sharing controls.'
+      'auto.components.settings.privacy.search.localDiagnosticsDescription',
+      'Create a local diagnostic file to review on this computer.'
     ),
     keywords: [
       ...translateSearchKeyword(
         'auto.components.settings.privacy.search.c0494ff48a',
         'diagnostics'
       ),
-      ...translateSearchKeyword('auto.components.settings.privacy.search.1686c07fee', 'support')
+      ...translateSearchKeyword('auto.components.settings.privacy.search.local', 'local'),
+      ...translateSearchKeyword('auto.components.settings.privacy.search.export', 'export')
     ]
   }
 ])

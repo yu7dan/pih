@@ -31,7 +31,7 @@ export const confirm = defineFixture({
   interact: async (frame) => {
     frame
       .querySelector<HTMLElement>(
-        '[role="switch"][aria-label="Delete Orca chats when a workspace is deleted"]'
+        '[role="switch"][aria-label="Delete Pih chats when a workspace is deleted"]'
       )
       ?.click()
   }
@@ -43,13 +43,6 @@ function mockHistorySizes(): void {
     runtime: {
       ...window.api.runtime,
       call: async ({ method }: { method: string }) => {
-        if (method === 'workspaceCleanup.codexHistoryDiskUsage') {
-          return {
-            id: 'fixture',
-            ok: true,
-            result: { bytes: 53_500_000_000, rollouts: 41_905, complete: true }
-          }
-        }
         if (method === 'workspaceCleanup.orcaChatHistoryDiskUsage') {
           return {
             id: 'fixture',
@@ -63,33 +56,9 @@ function mockHistorySizes(): void {
   })
 }
 
-export const withCodexHistorySize = defineFixture({
+export const withChatHistorySize = defineFixture({
   width: 640,
   store: { settings },
   setup: mockHistorySizes,
   render: () => <Setting />
-})
-
-export const codexHistorySizeTooltip = defineFixture({
-  width: 640,
-  store: { settings },
-  setup: mockHistorySizes,
-  render: () => <Setting />,
-  // A Tab keydown first: tooltips open on keyboard focus, not on script focus alone.
-  interact: async (frame) => {
-    frame.ownerDocument.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }))
-    const triggers = [...frame.querySelectorAll<HTMLElement>('[data-slot="tooltip-trigger"]')]
-    triggers.at(-1)?.focus()
-  }
-})
-
-export const orcaChatHistorySizeTooltip = defineFixture({
-  width: 640,
-  store: { settings },
-  setup: mockHistorySizes,
-  render: () => <Setting />,
-  interact: async (frame) => {
-    frame.ownerDocument.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }))
-    frame.querySelector<HTMLElement>('[data-slot="tooltip-trigger"]')?.focus()
-  }
 })
