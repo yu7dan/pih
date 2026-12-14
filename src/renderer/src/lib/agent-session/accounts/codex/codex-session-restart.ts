@@ -165,15 +165,21 @@ export async function markLiveCodexSessionsForRestart(args: {
 
   const recordedLiveScans = scans.filter((scan) => scan.eligible && scan.laneSource === 'recorded')
   // Reauth can report null → A while the pane already launched on A; main’s per-PTY record decides staleness.
-  const authoritativeStalePanes =
+  type StaleCodexPane = {
+    ptyId: string
+    launchAccountId: string | null
+    activeAccountId: string | null
+  }
+  const authoritativeStalePanes: readonly StaleCodexPane[] | null =
     recordedLiveScans.length === 0
       ? null
-      : await window.api.codexAccounts
+      : ((await window.api.codexAccounts
           .listStalePanes({ ptyIds: recordedLiveScans.map((scan) => scan.ptyId) })
-          .catch(() => null)
-  const authoritativeStaleByPtyId = authoritativeStalePanes
-    ? new Map(authoritativeStalePanes.map((pane) => [pane.ptyId, pane]))
-    : null
+          .catch(() => null)) as readonly StaleCodexPane[] | null)
+  const authoritativeStaleByPtyId: ReadonlyMap<string, StaleCodexPane> | null =
+    authoritativeStalePanes
+      ? new Map(authoritativeStalePanes.map((pane) => [pane.ptyId, pane] as const))
+      : null
   if (authoritativeStaleByPtyId) {
     for (const scan of recordedLiveScans) {
       if (!authoritativeStaleByPtyId.has(scan.ptyId)) {

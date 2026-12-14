@@ -101,26 +101,10 @@ const TEXT_TASK_OPENING_MATCH = `user_text: (${TEXT_TASK_PROMPT_OPENINGS.map(
   (opening) => `^${quoteFtsTerm(opening)}`
 ).join(' OR ')})`
 const FILES_REPAIR_SQL =
-  // Grok transcripts indexed before the synthetic-turn filter.
-  filesRepairSql('grok_files_version', 'grok') +
-  // Grok transcripts whose prompt was cut by an İ before <user_query>.
-  filesRepairSql('grok_query_unicode_files_version', 'grok') +
   // Pi transcripts indexed before session_info names became titles.
   filesRepairSql('pi_title_files_version', 'pi') +
-  // CodeBuddy transcripts indexed before first-prompt titles were normalized.
-  filesRepairSql('codebuddy_title_files_version', 'codebuddy') +
-  // Pi and OMP transcripts indexed before thinking block text was searchable.
+  // Pi transcripts indexed before thinking block text was searchable.
   filesRepairSql('pi_thinking_files_version', 'pi') +
-  filesRepairSql('omp_thinking_files_version', 'omp') +
-  // Legacy JSON message bodies were omitted before their separate part files were read.
-  filesRepairSql('opencode_json_parts_files_version', 'opencode', '*.json') +
-  // Copilot transcripts indexed before synthetic memory/autopilot turns were skipped.
-  filesRepairSql('copilot_synthetic_turn_files_version', 'copilot') +
-  // Cursor transcripts whose title retained injected <timestamp>/<user_query> wrappers.
-  sessionFilesRepairSql(
-    'cursor_metadata_title_files_version',
-    `sessions.agent = 'cursor' AND sessions.title LIKE '<%'`
-  ) +
   // Orca journal FTS captures before the messageCount fix saved message_count = 0.
   sessionFilesRepairSql(
     'orca_journal_message_count_files_version',

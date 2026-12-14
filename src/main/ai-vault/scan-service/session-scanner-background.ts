@@ -22,7 +22,6 @@ import type {
   AiVaultServiceScanOptions,
   AiVaultServiceSubagentRequest
 } from './session-scanner-service-protocol'
-import { isWslUncPath } from '../../../shared/file-access/wsl-paths'
 import type { LocalAiVaultScanProgressHandle } from '../scan-lifecycle/ai-vault-local-scan-progress'
 
 // Let forced refreshes retry after a local service circuit opens.
@@ -54,11 +53,6 @@ export function listAiVaultSubagentSessionsInBackground(
 export async function readAiVaultFirstUserPromptInBackground(
   request: ReadAiVaultFirstUserPromptArgs
 ): Promise<ReadAiVaultFirstUserPromptResult> {
-  if (process.platform === 'win32' && isWslUncPath(request.filePath)) {
-    const { localAiVaultScanRoots } = await import('../discovery/ai-vault-scan-roots')
-    const roots = await localAiVaultScanRoots()
-    request = { ...request, wslOpenCodeReaders: roots.wslOpenCodeReaders ?? [] }
-  }
   return readAiVaultFirstUserPromptInService(request)
 }
 

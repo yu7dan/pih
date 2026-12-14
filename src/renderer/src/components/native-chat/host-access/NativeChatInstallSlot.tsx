@@ -15,9 +15,7 @@ import {
   useAntigravityChatSignInStrip,
   type NativeChatSignInStripState
 } from './NativeChatSignInStrip'
-import { useStructuredAgentSessionOwnLogin } from '../session/status/structured-agent-session-status-hooks'
 import type { NativeChatStructuredViewProps } from '../native-chat-view-types'
-import type { NativeChatAntigravityAuthTarget } from '../antigravity-auth/native-chat-antigravity-auth'
 
 export type NativeChatInstallSlotState =
   | { kind: 'none' }
@@ -46,20 +44,13 @@ export function useNativeChatInstallSlot(
   signIn: NativeChatSignInStripState | null
   sendBlockedReason: string | null
   unavailableHint: string | undefined
-  /** How this Antigravity chat signs in on its host; null for every other chat. */
-  antigravityAuth: NativeChatAntigravityAuthTarget | null
 } {
   const t = useTranslate()
-  const ownLogin = useStructuredAgentSessionOwnLogin(props.sessionId, props.target)
   const observation = useManagedRuntimeInstall(props.target, props.agent, props.isVisible)
   const slot = nativeChatInstallSlotState(observation, layout)
-  const antigravity = props.agent === 'antigravity' && props.isVisible
-  // Advisory, as the host's other verdicts: a login agy gets elsewhere isn't seen at once.
-  const signIn = useAntigravityChatSignInStrip(
-    antigravity && slot.kind === 'none' ? props.target : null,
-    props.agent,
-    sessionActive
-  )
+  void useAntigravityChatSignInStrip
+  void sessionActive
+  const signIn: NativeChatSignInStripState | null = null
   const unavailableHint =
     slot.kind === 'install'
       ? managedRuntimeInstallCard(slot.state, agentLabel, slot.layout, undefined, t).title
@@ -68,8 +59,7 @@ export function useNativeChatInstallSlot(
     slot,
     signIn,
     sendBlockedReason: unavailableHint ?? installSlotSendBlockedReason(slot, agentLabel, t),
-    unavailableHint,
-    antigravityAuth: antigravity ? { host: props.target, ownLogin } : null
+    unavailableHint
   }
 }
 

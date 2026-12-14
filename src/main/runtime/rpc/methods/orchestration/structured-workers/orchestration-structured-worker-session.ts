@@ -21,7 +21,6 @@ import type {
 import type { StructuredAgentSessionHost } from '../../../../../native-chat/agent-session-wire/host/structured-agent-session-host'
 import { getStructuredAgentSessionHost } from '../../../../../native-chat/agent-session-wire/host/structured-agent-session-registry'
 import type { TuiAgent } from '../../../../../../shared/agent-launch/catalog/tui-agent'
-import { antigravityListedFamilySelection } from '../../../../../acp/acp-dialects/antigravity-dialect'
 import type { AgentSessionRecord } from '../../../../../../shared/agent-session/lifecycle/agent-session-record'
 import type { OrcaRuntimeService } from '../../../../orca-runtime'
 import { OrchestrationError } from '../../../../orchestration/orchestration-error'
@@ -92,30 +91,10 @@ export function rebindReusedStructuredWorker(handle: string, db: OrchestrationDb
 /** A chat lists a leveled id's family with a level picker, so seed that row while the chat is at
  *  rest (#46913); without a saved listing to prove the family, the id stays. */
 async function seedListedAntigravityFamily(
-  host: StructuredAgentSessionHost,
+  _host: StructuredAgentSessionHost,
   record: AgentSessionRecord
 ): Promise<Readonly<Record<string, string>> | undefined> {
-  const { sessionId, provider, lease, options: requested } = record
-  const listed =
-    provider === 'antigravity' ? host.deps.modelCatalog?.peek(sessionId)?.models : undefined
-  const options = requested && listed && antigravityListedFamilySelection(requested, listed)
-  if (!options) {
-    return requested
-  }
-  // agy accepts the level id too, so a refused rewrite keeps it rather than failing the start.
-  try {
-    const { options: seeded } = await host.deps.store.replaceSessionOptions({
-      sessionId,
-      fence: lease.runtimeFence,
-      options,
-      now: Date.now()
-    })
-    host.reads.publishStatus(sessionId)
-    return seeded
-  } catch (error) {
-    console.warn("[orchestration] kept a worker's Antigravity level id", sessionId, error)
-    return requested
-  }
+  return record.options
 }
 
 /** Whom a new worker chat acts for, stamped before it is founded, once its host can tell it is new. */

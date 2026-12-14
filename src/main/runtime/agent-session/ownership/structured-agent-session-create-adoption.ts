@@ -2,7 +2,6 @@ import {
   agentSessionRefusalError,
   isAgentSessionRefusalError
 } from '../../../../shared/agent-session/failures/agent-session-wire-refusals'
-import { prepareCodexAdoption } from '../../../native-chat/conversation-adoption/codex-adoption-preparation'
 import { isAiVaultTitleAgent } from '../../../../shared/ai-vault/contracts/ai-vault-session-title'
 import { resolveLocalAiVaultSessionTitles } from '../../../ai-vault/session-titles/session-title-resolver'
 import type { StructuredAgentSessionResumeSource } from '../../../../shared/agent-session/lifecycle/operations/structured-agent-session-create'
@@ -117,17 +116,10 @@ export async function resolveStructuredAgentSessionAdoptionForCreate(
   input: StructuredAgentSessionAdoptionInput
 ) {
   try {
-    const { adoption, candidates } = await findStructuredAgentSessionAdoptionTranscript(input)
+    const { adoption } = await findStructuredAgentSessionAdoptionTranscript(input)
     // Title from where History found the transcript: Codex preparation may copy it to another home.
     const [prepared, conversationName, folder] = await Promise.all([
-      input.agent === 'codex'
-        ? prepareCodexAdoption(
-            adoption,
-            input.providerSessionId,
-            input.prepareCodexResume,
-            candidates
-          )
-        : adoption,
+      adoption,
       input.conversationName ??
         resolveAdoptedConversationName({
           agent: input.agent,

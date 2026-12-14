@@ -3,7 +3,22 @@ import { mkdir, readFile, unlink, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { renameFileWithWindowsRetryAsync } from '../../shared/file-write/windows-retry-file-operations'
 import { getAppEnvironment } from '../../shared/app-lifecycle/app-environment'
-import type { CopiesTally } from '../codex/history/shared-store/codex-account-copies-tally'
+type CopiesTally = {
+  deleted: number
+  bytesReclaimed: number
+  restored: number
+  differs: number
+  open: number
+  linked: number
+  missing_original: number
+  changed: number
+  error: number
+  compressed: number
+  busy: number
+  deferred: number
+  stuckNetworkVolume: number
+  stuckVolumeType: number
+}
 import { isTelemetryEnabled, track } from './client'
 
 const cap = (value: number, max = 10_000_000): number =>

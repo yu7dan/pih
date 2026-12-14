@@ -55,7 +55,7 @@ it('startup and older inventories cannot erase an early chat before the current 
     worktreeId: WT,
     groupId: 'group',
     contentType: 'agent-session',
-    agentSessionAgent: 'codex',
+    agentSessionAgent: 'pi',
     label: 'Linked chat',
     customLabel: null,
     color: null,
@@ -139,7 +139,7 @@ it.each(['empty', 'populated', 'partial'])('keeps the split after an older %s fr
     worktreeId: WT,
     groupId: localGroupId,
     contentType: 'agent-session',
-    agentSessionAgent: 'codex',
+    agentSessionAgent: 'pi',
     label: 'Linked chat',
     customLabel: null,
     color: null,
@@ -179,7 +179,7 @@ it.each(['empty', 'populated', 'partial'])('keeps the split after an older %s fr
         id: hostTabId,
         sessionId,
         title: 'Linked chat',
-        agent: 'codex',
+        agent: 'pi',
         isActive: false
       },
       {
@@ -187,7 +187,7 @@ it.each(['empty', 'populated', 'partial'])('keeps the split after an older %s fr
         id: 'agent-session:neighbor',
         sessionId: 'neighbor',
         title: 'Neighbor',
-        agent: 'codex',
+        agent: 'pi',
         isActive: true
       }
     ],

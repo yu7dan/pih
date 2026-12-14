@@ -80,7 +80,7 @@ function setupRows(worktreeId: string, parents: readonly ParentRow[]) {
         paneKey,
         worktreeId,
         tabId: tab.id,
-        agentType: 'claude',
+        agentType: 'pi',
         state: 'working',
         updatedAt: now,
         stateStartedAt: now - 5 * HOUR,

@@ -1,4 +1,3 @@
-import { getLegacyOpenCodeEnvKeysToDelete } from '../../opencode/status-hooks/legacy-shared-config-dir'
 import { restoreManagedDataAccountEnvironment } from '../../../shared/agent-launch/environment/managed-data-account-environment'
 import { restoreOrStripOverlayEnv } from '../../../shared/agent-launch/startup/agent-overlay-env'
 import { delimiter } from 'node:path'
@@ -64,18 +63,6 @@ function deleteRequestedDaemonEnvKeys(
   env: Record<string, string>,
   keys: readonly string[] | undefined
 ): void {
-  const userDataPath = process.env.ORCA_USER_DATA_PATH
-  if (userDataPath) {
-    for (const key of getLegacyOpenCodeEnvKeysToDelete(env, userDataPath, {})) {
-      delete env[key]
-    }
-  }
-  // Persistent daemon state may differ from Electron; remove CODEX_HOME only if its Orca overlay owns it.
-  const deleteOrcaOwnedCodexHome =
-    keys?.includes('ORCA_CODEX_HOME') === true &&
-    env.ORCA_CODEX_HOME !== undefined &&
-    env.CODEX_HOME === env.ORCA_CODEX_HOME
-  // A merged caller config can supersede the daemon's recorded overlay source.
   if (
     keys?.includes('ORCA_OPENCODE_CONFIG_DIR') &&
     (env.OPENCODE_CONFIG_DIR === undefined ||
@@ -93,9 +80,6 @@ function deleteRequestedDaemonEnvKeys(
   }
   for (const key of keys ?? []) {
     delete env[key]
-  }
-  if (deleteOrcaOwnedCodexHome) {
-    delete env.CODEX_HOME
   }
 }
 

@@ -58,7 +58,7 @@ const makeBot = (chatSessionId: string = HOME): Bot => ({
   hostId: 'local',
   folder: 'finish-bot',
   folderWorkspaceId: HOME_FOLDER_ID,
-  agent: 'codex',
+  agent: 'pi',
   avatar: null,
   paused: false,
   permissionMode: 'ask',

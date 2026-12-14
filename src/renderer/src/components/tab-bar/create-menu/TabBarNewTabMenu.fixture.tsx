@@ -47,7 +47,7 @@ export const createMenuOpen = defineFixture({
       ...getDefaultSettings('/fixture'),
       nativeChatProviders: {}
     },
-    detectedAgentIds: ['claude', 'codex'],
+    detectedAgentIds: ['pi', 'pi'],
     isDetectingAgents: false
   },
   render: () => (

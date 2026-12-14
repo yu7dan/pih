@@ -56,7 +56,7 @@ function makeSession(overrides: Partial<AiVaultSession>): AiVaultSession {
   return {
     id: 'row-1',
     executionHostId: LOCAL_EXECUTION_HOST_ID,
-    agent: 'codex',
+    agent: 'pi',
     sessionId: '0199a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a51',
     title: 'Test session',
     cwd: '/repo',
@@ -92,7 +92,7 @@ describe('findAiVaultSessionOpenTabs', () => {
     resolveStructuredAgentSessionOwner.mockImplementation((_state: unknown, worktreeId: string) =>
       worktreeId === 'wt-remote' ? 'runtime:env-1' : LOCAL_EXECUTION_HOST_ID
     )
-    const session = makeSession({ agent: 'opencode2', sessionId: 'ses_1' })
+    const session = makeSession({ agent: 'pi', sessionId: 'ses_1' })
     const leaf1 = '11111111-1111-4111-8111-111111111111'
     const leaf2 = '22222222-2222-4222-8222-222222222222'
     const leaf3 = '33333333-3333-4333-8333-333333333333'
@@ -232,7 +232,7 @@ describe('findAiVaultSessionOpenTabs', () => {
   })
 
   it("never finds a viewed person's chat tab, so deleting a session leaves their tabs alone", () => {
-    const session = makeSession({ agent: 'opencode2', sessionId: 'ses_1' })
+    const session = makeSession({ agent: 'pi', sessionId: 'ses_1' })
     const chatTab = (id: string) => ({
       id,
       contentType: 'agent-session',
@@ -260,7 +260,7 @@ describe('findAiVaultSessionOpenTabs', () => {
 describe('closeAiVaultSessionTabs', () => {
   it('closes only the matching leaf of a mounted split tab and never closes the whole tab', () => {
     resolveStructuredAgentSessionOwner.mockReturnValue(LOCAL_EXECUTION_HOST_ID)
-    const session = makeSession({ agent: 'codex' })
+    const session = makeSession({ agent: 'pi' })
     const leafKeep = '44444444-4444-4444-8444-444444444444'
     const leafDelete = '55555555-5555-4555-8555-555555555555'
     const paneKeyDelete = makePaneKey('tab-split', leafDelete)
@@ -272,7 +272,7 @@ describe('closeAiVaultSessionTabs', () => {
             paneKey: paneKeyDelete,
             worktreeId: 'wt-local',
             tabId: 'tab-split',
-            agentType: 'codex',
+            agentType: 'pi',
             providerSession: { key: 'session_id', id: session.sessionId }
           }
         ]
@@ -311,7 +311,7 @@ describe('closeAiVaultSessionTabs', () => {
 
   it('closes only the matching leaf and PTY of an unmounted split tab while keeping its sibling intact', () => {
     resolveStructuredAgentSessionOwner.mockReturnValue(LOCAL_EXECUTION_HOST_ID)
-    const session = makeSession({ agent: 'codex' })
+    const session = makeSession({ agent: 'pi' })
     const leafKeep = '44444444-4444-4444-8444-444444444444'
     const leafDelete = '55555555-5555-4555-8555-555555555555'
     const paneKeyDelete = makePaneKey('tab-split', leafDelete)
@@ -344,7 +344,7 @@ describe('closeAiVaultSessionTabs', () => {
             paneKey: paneKeyDelete,
             worktreeId: 'wt-local',
             tabId: 'tab-split',
-            agentType: 'codex',
+            agentType: 'pi',
             providerSession: { key: 'session_id', id: session.sessionId }
           }
         ]
@@ -404,7 +404,7 @@ describe('closeAiVaultSessionTabs', () => {
   it('closes only the matching leaf and remote runtime terminal of an unmounted remote split tab', () => {
     resolveStructuredAgentSessionOwner.mockReturnValue('runtime:env-1')
     const session = makeSession({
-      agent: 'codex',
+      agent: 'pi',
       executionHostId: 'runtime:env-1'
     })
     const leafKeep = '44444444-4444-4444-8444-444444444444'
@@ -441,7 +441,7 @@ describe('closeAiVaultSessionTabs', () => {
             paneKey: paneKeyDelete,
             worktreeId: 'wt-remote',
             tabId: 'tab-remote-split',
-            agentType: 'codex',
+            agentType: 'pi',
             providerSession: { key: 'session_id', id: session.sessionId }
           }
         ]
@@ -501,7 +501,7 @@ describe('executeAiVaultSessionDeleteWithTabClose', () => {
   it('never closes open surfaces when delete fails or an older host rejects the agent', async () => {
     const closeTabs = vi.fn(() => 1)
     const waitForRelease = vi.fn(async () => {})
-    const session = makeSession({ agent: 'codex' })
+    const session = makeSession({ agent: 'pi' })
 
     expect(
       await executeAiVaultSessionDeleteWithTabClose({
@@ -510,13 +510,13 @@ describe('executeAiVaultSessionDeleteWithTabClose', () => {
         waitForRelease,
         requestDelete: async () => ({
           outcome: 'rejected',
-          agent: 'codex',
+          agent: 'pi',
           reason: 'unsupported-agent'
         })
       })
     ).toEqual({
       outcome: 'rejected',
-      agent: 'codex',
+      agent: 'pi',
       reason: 'unsupported-agent'
     })
 
@@ -527,13 +527,13 @@ describe('executeAiVaultSessionDeleteWithTabClose', () => {
         waitForRelease,
         requestDelete: async () => ({
           outcome: 'failed',
-          agent: 'codex',
+          agent: 'pi',
           error: 'CLI error'
         })
       })
     ).toEqual({
       outcome: 'failed',
-      agent: 'codex',
+      agent: 'pi',
       error: 'CLI error'
     })
 
@@ -543,7 +543,7 @@ describe('executeAiVaultSessionDeleteWithTabClose', () => {
 
   it('deletes first and closes open surfaces only after success', async () => {
     const events: string[] = []
-    const session = makeSession({ agent: 'claude' })
+    const session = makeSession({ agent: 'pi' })
 
     const result = await executeAiVaultSessionDeleteWithTabClose({
       session,
@@ -566,7 +566,7 @@ describe('executeAiVaultSessionDeleteWithTabClose', () => {
 
   it('closes matching surfaces only after session-in-use and retries until Codex releases the lock', async () => {
     const events: string[] = []
-    const session = makeSession({ agent: 'codex' })
+    const session = makeSession({ agent: 'pi' })
     let attempt = 0
 
     const result = await executeAiVaultSessionDeleteWithTabClose({
@@ -582,7 +582,7 @@ describe('executeAiVaultSessionDeleteWithTabClose', () => {
         attempt += 1
         events.push(`delete:${attempt}`)
         return attempt === 1
-          ? { outcome: 'rejected', agent: 'codex', reason: 'session-in-use' }
+          ? { outcome: 'rejected', agent: 'pi', reason: 'session-in-use' }
           : { outcome: 'deleted' }
       },
       maxRetries: 3
@@ -596,19 +596,19 @@ describe('executeAiVaultSessionDeleteWithTabClose', () => {
     const waitForRelease = vi.fn(async () => {})
     const requestDelete = vi.fn(async () => ({
       outcome: 'rejected' as const,
-      agent: 'codex' as const,
+      agent: 'pi' as const,
       reason: 'session-in-use' as const
     }))
 
     const result = await executeAiVaultSessionDeleteWithTabClose({
-      session: makeSession({ agent: 'codex' }),
+      session: makeSession({ agent: 'pi' }),
       closeTabs: () => 0,
       waitForRelease,
       requestDelete,
       maxRetries: 3
     })
 
-    expect(result).toEqual({ outcome: 'rejected', agent: 'codex', reason: 'session-in-use' })
+    expect(result).toEqual({ outcome: 'rejected', agent: 'pi', reason: 'session-in-use' })
     expect(requestDelete).toHaveBeenCalledTimes(1)
     expect(waitForRelease).not.toHaveBeenCalled()
   })

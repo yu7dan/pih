@@ -27,12 +27,8 @@ import {
   stopListedDedicatedProviderRelay
 } from '../../provider-relay/app-provider-relays'
 import { providerRelayPlacedRun } from '../../provider-relay/provider-relay-placed-records'
-import { codexPooledRunFromRecord } from '../../codex/app-server/shared-servers/codex-shared-server-kept-runs'
-import { sharedCodexServerPool } from '../../codex/app-server/shared-servers/codex-shared-server-pool'
 import { holdClosedStructuredAgentSessionSends } from '../agent-session-wire/delivery/structured-agent-session-queued-pause'
 import { unsettledQueuedMessages } from '../agent-session-wire/delivery/structured-agent-session-queued-stop'
-import { getProfileUserDataPath } from '../../orca-profiles/profile-storage-paths'
-import { deleteAntigravitySessionSlot } from '../../antigravity/antigravity-session-store'
 
 type ChatHost = NonNullable<ReturnType<typeof getStructuredAgentSessionHost>>
 
@@ -119,14 +115,6 @@ function commitChatDeletion(
   })
 }
 
-function codexRootThreadIds(record: AgentSessionRecord): string[] {
-  return [
-    ...new Set(
-      record.providerHandleChain.map((link) => link.handle.nativeId).filter((id) => id.length > 0)
-    )
-  ]
-}
-
 /** Purges queued follow-ups before stopping the provider so stopping a turn cannot dispatch them. */
 function dropQueuedFollowUpsForDelete(host: ChatHost, sessionId: string): Promise<void> {
   return host.serialize(sessionId, async () => {
@@ -165,12 +153,6 @@ async function stopChat(
       host.isSessionTabVisible(sessionId) ||
       runtime.chatTabPeople(sessionId).length > 1
     ) {
-      if (record.provider === 'codex') {
-        const rootThreadIds = codexRootThreadIds(host.deps.store.getRecord(sessionId) ?? record)
-        await host.serialize(sessionId, async () => {
-          await host.deps.adapter.prepareChatDelete?.(sessionId, rootThreadIds)
-        })
-      }
       const closed = await closeStructuredAgentSessionChild(sessionId, {
         runtime,
         chatGone: true,
@@ -181,25 +163,12 @@ async function stopChat(
         return false
       }
     }
-    if (record.provider === 'codex') {
-      const current = host.deps.store.getRecord(sessionId) ?? record
-      const pooledRun = codexPooledRunFromRecord(current)
-      if (pooledRun) {
-        const stopped = await sharedCodexServerPool().stopKeptChat({
-          sessionId,
-          run: pooledRun,
-          rootThreadIds: codexRootThreadIds(current)
-        })
-        if (!stopped) {
-          console.warn('[chat-delete] could not stop kept Codex chat on shared server', sessionId)
-          return false
-        }
-      } else if (providerRelayPlacedRun(current) || keptProviderRelay(sessionId)) {
-        const stopped = await stopListedDedicatedProviderRelay(sessionId)
-        if (!stopped) {
-          console.warn('[chat-delete] could not stop kept dedicated Codex chat', sessionId)
-          return false
-        }
+    const current = host.deps.store.getRecord(sessionId) ?? record
+    if (providerRelayPlacedRun(current) || keptProviderRelay(sessionId)) {
+      const stopped = await stopListedDedicatedProviderRelay(sessionId)
+      if (!stopped) {
+        console.warn('[chat-delete] could not stop kept dedicated chat', sessionId)
+        return false
       }
     }
   }
@@ -284,9 +253,6 @@ export async function deleteOrcaChat(
     dropListedProviderRelay(record.sessionId)
     // Drop hidden Git checkpoint refs and kept capture indexes owned by this chat.
     void host.deleteSessionCheckpoints(record.sessionId)
-    if (record.provider === 'antigravity') {
-      void deleteAntigravitySessionSlot(getProfileUserDataPath(), record.sessionId)
-    }
   }
   if (bot) {
     for (const record of chat.records) {

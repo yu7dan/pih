@@ -3,12 +3,17 @@ import {
   parseAgentJournalItemKey
 } from '../../../shared/agent-session/journal/agent-session-journal-item-key'
 import { providerTimelineKeyPart } from '../agent-session-timeline/provider-timeline-identity'
-import {
-  acpHistoryHasOutput,
-  acpPromptDigest,
-  type AcpNativeTurn
-} from '../../acp/history/acp-history-turn-content'
-import type { AgentJournalRenderItem } from '../../../shared/agent-session/journal/agent-session-journal-types'
+import type {
+  AgentJournalItemBody,
+  AgentJournalRenderItem
+} from '../../../shared/agent-session/journal/agent-session-journal-types'
+
+export type AcpNativeTurn = {
+  itemId: string
+  sequence: number
+  output: boolean
+  text: string | null
+}
 import { journalCanonicalItemId, journalVisibleItem } from './journal-sql-item-reads'
 import { ITEMS_BY_KIND_PAGE_JSON_BUDGET } from './journal-items-by-kind-page'
 import { boundedStoredJson, boundedStoredJsonSql } from './journal-stored-json-bounds'
@@ -135,9 +140,13 @@ export function readJournalDomainAcpHistory(
     const user = journalVisibleItem(db, prefix, userItemId)?.body
     let output = false
     for (const item of scoped.iterate(...prefix, itemId)) {
+      const body: AgentJournalItemBody | undefined =
+        item.kind === 'message'
+          ? journalVisibleItem(db, prefix, String(item.item_id))?.body
+          : undefined
       output =
         item.kind === 'message'
-          ? acpHistoryHasOutput(journalVisibleItem(db, prefix, String(item.item_id))!.body)
+          ? Boolean(body?.kind === 'message' && body.role === 'assistant')
           : item.kind !== 'turn'
       if (output) {
         break
@@ -148,7 +157,7 @@ export function readJournalDomainAcpHistory(
       sequence: Number(row.sequence),
       ordinal: Number(row.ordinal),
       output,
-      text: user?.kind === 'message' && !user.command ? acpPromptDigest(user.blocks) : null
+      text: user?.kind === 'message' && !user.command ? '' : null
     })
   }
   const adoptedPrefix = agentJournalItemKey({

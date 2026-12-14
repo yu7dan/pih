@@ -15,7 +15,7 @@ describe('BotPicturePicker on a retired mascot', () => {
     // A ready agent: Generate never takes the retired mascot's tile.
     Reflect.set(window, 'api', {
       avatarGeneration: {
-        capability: async () => ({ agents: [{ agent: 'codex', status: 'ready' }] })
+        capability: async () => ({ agents: [{ agent: 'pi', status: 'ready' }] })
       }
     })
     refreshAvatarCapability()

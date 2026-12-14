@@ -27,7 +27,7 @@ let uninstall: (() => void) | null = null
 // What the owner's computer answers the menu's reads with; every other host call never answers.
 const host = vi.hoisted((): { shells: string[]; agents: { agent: string }[] } => ({
   shells: [],
-  agents: [{ agent: 'codex' }]
+  agents: [{ agent: 'pi' }]
 }))
 vi.mock('@/runtime/rpc/calls/runtime-rpc-call', () => ({
   callRuntimeRpc: (_target: unknown, method: string) =>
@@ -118,7 +118,7 @@ async function openMenu(
     hostId: LOCAL_EXECUTION_HOST_ID,
     folder: 'ivy',
     folderWorkspaceId: 'fw-ivy',
-    agent: 'claude',
+    agent: 'pi',
     avatar: null,
     paused: false,
     notifications: { needsPermission: true, taskComplete: true, couldNotFinish: true },

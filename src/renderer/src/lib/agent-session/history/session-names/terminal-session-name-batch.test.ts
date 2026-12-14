@@ -14,7 +14,7 @@ function save(sessionId: string, title: string): void {
   saveTerminalSessionName({
     executionHostId: 'local',
     sessionId,
-    agent: 'claude',
+    agent: 'pi',
     tabId: `tab-${sessionId}`,
     title
   })
@@ -29,7 +29,7 @@ function writeFromOtherWindow(
   const stored = JSON.parse(localStorage.getItem(TERMINAL_SESSION_NAMES_STORAGE_KEY) ?? '{}')
   stored[terminalSessionNameKey('local', sessionId)] = {
     title,
-    agent: 'claude',
+    agent: 'pi',
     tabId: owner.tabId ?? 'tab-other-window',
     savedAt,
     ...(owner.usedAt === undefined ? {} : { usedAt: owner.usedAt })
@@ -51,21 +51,21 @@ describe('batched terminal session name writes', () => {
 
     batchTerminalSessionNameWrites(() => {
       save('unrelated', 'Other')
-      expect(getSavedTerminalSessionName('local', 'claude', 's')).toBe('Theirs')
+      expect(getSavedTerminalSessionName('local', 'pi', 's')).toBe('Theirs')
     })
 
-    expect(getSavedTerminalSessionName('local', 'claude', 's')).toBe('Theirs')
+    expect(getSavedTerminalSessionName('local', 'pi', 's')).toBe('Theirs')
   })
 
   it('keeps names saved earlier in a batch visible after a first subscriber joins', () => {
     batchTerminalSessionNameWrites(() => {
       save('a', 'Name a')
       const unsubscribe = subscribeTerminalSessionNames(() => {})
-      expect(getSavedTerminalSessionName('local', 'claude', 'a')).toBe('Name a')
+      expect(getSavedTerminalSessionName('local', 'pi', 'a')).toBe('Name a')
       unsubscribe()
     })
 
-    expect(getSavedTerminalSessionName('local', 'claude', 'a')).toBe('Name a')
+    expect(getSavedTerminalSessionName('local', 'pi', 'a')).toBe('Name a')
   })
 
   it('keeps a newer name another window saves while the batch is still open', () => {
@@ -78,7 +78,7 @@ describe('batched terminal session name writes', () => {
       writeFromOtherWindow('s', 'Theirs', 2_000)
     })
 
-    expect(getSavedTerminalSessionName('local', 'claude', 's')).toBe('Theirs')
+    expect(getSavedTerminalSessionName('local', 'pi', 's')).toBe('Theirs')
   })
 
   it('keeps a newer name another window saves while a held handoff of the older name waits', () => {
@@ -92,14 +92,14 @@ describe('batched terminal session name writes', () => {
       saveTerminalSessionName({
         executionHostId: 'local',
         sessionId: 's',
-        agent: 'claude',
+        agent: 'pi',
         tabId: 'tab-moved',
         title: 'Old'
       })
       writeFromOtherWindow('s', 'New', 200)
     })
 
-    expect(getSavedTerminalSessionName('local', 'claude', 's')).toBe('New')
+    expect(getSavedTerminalSessionName('local', 'pi', 's')).toBe('New')
   })
 
   it('keeps the naming time storage holds when a held handoff commits over the same name', () => {
@@ -112,7 +112,7 @@ describe('batched terminal session name writes', () => {
       saveTerminalSessionName({
         executionHostId: 'local',
         sessionId: 's',
-        agent: 'claude',
+        agent: 'pi',
         tabId: 'tab-moved',
         title: 'Old'
       })
@@ -140,7 +140,7 @@ describe('batched terminal session name writes', () => {
       saveTerminalSessionName({
         executionHostId: 'local',
         sessionId: 's',
-        agent: 'claude',
+        agent: 'pi',
         tabId: 'tab-b',
         title: 'Name'
       })
@@ -170,6 +170,6 @@ describe('batched terminal session name writes', () => {
     localStorage.setItem(TERMINAL_SESSION_NAMES_STORAGE_KEY, JSON.stringify(stored))
     save('v', 'Later')
 
-    expect(getSavedTerminalSessionName('local', 'claude', 's')).toBeNull()
+    expect(getSavedTerminalSessionName('local', 'pi', 's')).toBeNull()
   })
 })

@@ -71,18 +71,8 @@ export function applySessionSearchBatchRows(args: {
     }
     return -removed
   }
-  const captureWorkspace = (rowId: number | null): void => {
-    if (candidate.agent === 'antigravity' && rowId !== null && !state.preservedWorkspace?.cwd) {
-      state.preservedWorkspace = records.sessionWorkspace(rowId)
-    }
-  }
-  const preserveCwd = <T extends { sessionId: string; cwd: string | null }>(target: T): T =>
-    candidate.agent === 'antigravity' &&
-    !target.cwd &&
-    state.preservedWorkspace?.cwd &&
-    state.preservedWorkspace.sessionId === target.sessionId
-      ? { ...target, cwd: state.preservedWorkspace.cwd }
-      : target
+  const captureWorkspace = (_rowId: number | null): void => {}
+  const preserveCwd = <T extends { sessionId: string; cwd: string | null }>(target: T): T => target
   if (state.replaced) {
     if ((decoded && !decoded.cwd) || (named && !named.cwd)) {
       captureWorkspace(state.session)

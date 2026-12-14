@@ -174,7 +174,7 @@ export abstract class OrcaRuntimeWithRestartAgentPaneInPlace extends OrcaRuntime
       try {
         const stopResult = await stopAgentPaneWithOptionalCodexAccountPrep({
           ptyController: this.ptyController,
-          useCodexAccountPrep: Boolean(session.useSelectedAccount && session.agent === 'codex'),
+          useCodexAccountPrep: false,
           intentionalPtyStops: this.intentionalPtyStops,
           pty,
           tabId,
@@ -213,7 +213,7 @@ export abstract class OrcaRuntimeWithRestartAgentPaneInPlace extends OrcaRuntime
             command: resume.command,
             env: resume.env,
             startupCommandDelivery: resume.startupCommandDelivery,
-            ...(session.followupPrompt && !stopResult.keptOldAccount
+            ...(session.followupPrompt
               ? {
                   startupFollowup: {
                     agent: session.agent,
@@ -238,9 +238,7 @@ export abstract class OrcaRuntimeWithRestartAgentPaneInPlace extends OrcaRuntime
           }
         )
         if (created.tab.status === 'ready' && created.tab.ptyId) {
-          return stopResult.keptOldAccount
-            ? { ok: true, ptyId: created.tab.ptyId, keptOldAccount: true }
-            : { ok: true, ptyId: created.tab.ptyId }
+          return { ok: true, ptyId: created.tab.ptyId }
         }
         claim.settleFailure(dispatched)
         return await failedStart()

@@ -26,7 +26,7 @@ function makeRecord(id: string, name: string, overrides: Partial<Bot> = {}): Bot
     name,
     folder: name.toLowerCase(),
     folderWorkspaceId: `fw-${id}`,
-    agent: 'codex',
+    agent: 'pi',
     avatar: null,
     paused: false,
     notifications: { needsPermission: true, taskComplete: false, couldNotFinish: true },

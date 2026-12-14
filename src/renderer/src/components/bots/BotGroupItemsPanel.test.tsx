@@ -137,7 +137,7 @@ const remote = {
   joinedAfter: 0,
   name: 'Paired bot',
   avatar: null,
-  agent: 'claude' as const
+  agent: 'pi' as const
 }
 
 function pairedHost(state: 'live' | 'offline'): void {

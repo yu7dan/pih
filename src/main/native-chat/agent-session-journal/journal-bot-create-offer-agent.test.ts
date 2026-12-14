@@ -12,12 +12,11 @@ import {
 } from '../../../shared/bots/bot-create-offer-view'
 import { storedItemBody } from './durable-rows/journal-storage-schema'
 
-// The body as it comes back from the journal's storage, which keeps only the keys it declares.
 const stored = (body: AgentJournalItemBody): AgentJournalItemBody =>
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the storage schema parses exactly the journal body shape.
   storedItemBody.parse(JSON.parse(JSON.stringify(body))) as AgentJournalItemBody
 
-const offer = (agent?: 'claude' | 'grok') => ({
+const offer = (agent?: 'pi') => ({
   botId: 'proposer',
   offerId: 'offer-1',
   proposal: { name: 'Design critic', purpose: 'Reviews designs.', ...(agent ? { agent } : {}) },
@@ -25,51 +24,46 @@ const offer = (agent?: 'claude' | 'grok') => ({
 })
 const say = (id: keyof typeof BOT_CREATE_OFFER_COPY, values?: Record<string, unknown>) =>
   BOT_CREATE_OFFER_COPY[id].replace(/\{\{(\w+)\}\}/g, (_, key: string) => String(values?.[key]))
-const proposer = { name: 'Builder', agent: 'codex' }
+const proposer = { name: 'Builder', agent: 'pi' as const }
 const label = (agent: string) => agent.toUpperCase()
 
 describe('a card that names its agent', () => {
-  it('reaches Create as that agent, and builds that read only the old key show the line instead', () => {
-    const body = botCreateOfferBody(offer('claude'), 'Builder')
-    // A released build reads `botCreateOffer` only; it would drop the agent and make a Codex bot.
+  it('reaches Create as that agent', () => {
+    const body = botCreateOfferBody(offer('pi'), 'Builder')
     expect('botCreateOffer' in body).toBe(false)
-    expect(body.text).toBe(
-      'Builder suggests a new bot, Design critic: Reviews designs. It would run on Claude. Create it from New bot in Orca.'
-    )
     const read = botCreateOfferOf(stored(body))
-    expect(read?.proposal.agent).toBe('claude')
+    expect(read?.proposal.agent).toBe('pi')
     const runs = botCreateOfferAgent(read!.proposal, proposer, { kind: 'ready' }, label, say)
     expect(
       proposalCreateParams(read!.proposal, runs!.agent, { templatePackages: true }).agent
-    ).toBe('claude')
+    ).toBe('pi')
   })
 
   it('is never swapped for another agent when the computer can’t run it', () => {
     const runs = botCreateOfferAgent(
-      offer('grok').proposal,
+      offer('pi').proposal,
       proposer,
       { kind: 'unavailable', reason: 'Not installed' },
       label,
       say
     )
-    expect(runs).toMatchObject({ agent: 'grok', create: 'unavailable', label: 'Asks for GROK' })
-    expect(runs?.warning).toBe('Asks for GROK · Not installed. Edit to pick an agent.')
+    expect(runs).toMatchObject({ agent: 'pi', create: 'unavailable', label: 'Asks for PI' })
+    expect(runs?.warning).toBe('Asks for PI · Not installed. Edit to pick an agent.')
     expect(
-      botCreateOfferAgent(offer('grok').proposal, proposer, { kind: 'checking' }, label, say)
-        ?.create
+      botCreateOfferAgent(offer('pi').proposal, proposer, { kind: 'checking' }, label, say)?.create
     ).toBe('checking')
   })
 
   it('is refused by the host when it names no bot agent', () => {
     const request = { callerSessionId: 's', name: 'Design critic', purpose: 'Reviews designs.' }
-    expect(BotCreateOfferRequest.safeParse({ ...request, agent: 'claude' }).success).toBe(true)
+    expect(BotCreateOfferRequest.safeParse({ ...request, agent: 'pi' }).success).toBe(true)
     expect(BotCreateOfferRequest.safeParse({ ...request, agent: 'not-an-agent' }).success).toBe(
       false
     )
   })
 
   it('naming an agent this build can’t draw falls back to the line, never a card on another agent', () => {
-    const newer = Object.assign(botCreateOfferBody(offer('claude'), 'Builder'), {
+    const newer = Object.assign(botCreateOfferBody(offer('pi'), 'Builder'), {
       botCreateOfferWithAgent: { ...offer(), proposal: { ...offer().proposal, agent: 'future' } }
     })
     expect(botCreateOfferOf(newer)).toBeNull()
@@ -86,10 +80,10 @@ describe('a card that names no agent', () => {
     const read = botCreateOfferOf(stored(body))
     expect(botCreateOfferAgent(read!.proposal, proposer, { kind: 'checking' }, label, say)).toEqual(
       {
-        agent: 'codex',
+        agent: 'pi',
         requested: false,
         create: 'ready',
-        label: 'Runs on CODEX, like Builder',
+        label: 'Runs on PI, like Builder',
         warning: null
       }
     )

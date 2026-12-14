@@ -190,7 +190,7 @@ export function parseAiVaultListResult(value: unknown): AiVaultListResult {
   const invalidCount = malformedSessionCount + malformedIssueCount
   if (invalidCount > 0) {
     issues.push({
-      agent: 'codex',
+      agent: 'pi',
       path: 'aiVault.listSessions',
       ...aiVaultScanIssueText('invalidResultsSkipped', {
         params: { count: invalidCount }

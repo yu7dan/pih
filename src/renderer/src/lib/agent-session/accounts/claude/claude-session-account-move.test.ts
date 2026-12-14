@@ -4,10 +4,10 @@ import { findClaudeSwitchSessions } from './claude-session-account-move'
 
 vi.mock('@/runtime/hosted-terminals/inspection/runtime-terminal-process-inspection', () => ({
   inspectRuntimeTerminalProcess: async () => ({
-    foregroundProcess: 'claude',
+    foregroundProcess: 'pi',
     hasChildProcesses: true
   }),
-  confirmRuntimeTerminalForegroundProcess: async () => 'claude'
+  confirmRuntimeTerminalForegroundProcess: async () => 'pi'
 }))
 
 const LEAF = '11111111-1111-4111-8111-111111111111'
@@ -17,7 +17,7 @@ beforeEach(() => {
   useAppStore.setState({
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the scan reads only these tab fields.
     tabsByWorktree: {
-      'wt-1': [{ id: 'tab-1', worktreeId: 'wt-1', launchAgent: 'claude' }]
+      'wt-1': [{ id: 'tab-1', worktreeId: 'wt-1', launchAgent: 'pi' }]
     } as never,
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the scan reads only ptyIdsByLeafId.
     terminalLayoutsByTabId: { 'tab-1': { ptyIdsByLeafId: { [LEAF]: 'pty-1' } } } as never,
@@ -28,7 +28,7 @@ beforeEach(() => {
 it.each([
   ['hooks on', {}, 'no-session'],
   ['the global switch off', { agentStatusHooksEnabled: false }, 'hooks-off'],
-  ['Claude turned off', { disabledTuiAgents: ['claude'] }, 'hooks-off']
+  ['Claude turned off', { disabledTuiAgents: ['pi'] }, 'hooks-off']
 ])(
   'names why a running Claude pane without a session cannot move with %s',
   async (_, settings, reason) => {

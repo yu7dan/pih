@@ -101,7 +101,7 @@ export const composerMenu = defineFixture({
       <NativeChatPermissionModePicker
         current="ask"
         modes={['ask', 'accept-edits', 'auto', 'full-access']}
-        agent="claude"
+        agent="pi"
         onSelect={noop}
       />
     </div>
@@ -116,7 +116,7 @@ export const composerMenuTouch = defineFixture({
       <NativeChatPermissionModePicker
         current="ask"
         modes={['ask', 'accept-edits', 'auto', 'full-access']}
-        agent="claude"
+        agent="pi"
         onSelect={noop}
       />
     </div>

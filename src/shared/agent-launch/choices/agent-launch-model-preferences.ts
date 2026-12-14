@@ -51,18 +51,6 @@ export function checkAgentLaunchModelPreferences(args: {
   if (!args.model) {
     return { preferences: undefined }
   }
-  if (args.agent === 'opencode' && args.createsWorktree) {
-    return refuse(
-      'capability_unsupported',
-      'OpenCode model selection requires an existing worktree. Use --worktree current or an existing worktree selector, or omit --model.'
-    )
-  }
-  if (args.agent === 'opencode' && args.openCodeModelLaunchSupported !== true) {
-    return refuse(
-      'capability_unsupported',
-      'OpenCode cannot apply a model choice on this execution host. Use a fresh local terminal in an existing workspace, or omit --model.'
-    )
-  }
 
   const catalog = getAgentSessionOptionLaunchCatalog(args.agent)
   if (!catalog?.supportsWorkerLaunchPreferences) {

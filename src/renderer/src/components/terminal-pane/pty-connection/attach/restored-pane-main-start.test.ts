@@ -258,10 +258,10 @@ function makeSession(overrides: Partial<ConnectPanePtySession> = {}): ConnectPan
 function makeSleepStartup(): ColdRestoreAgentResumeStartup {
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: minimal workspace-sleep resume startup matching attachToMainResumedSleepPane inputs.
   return {
-    agent: 'codex',
+    agent: 'pi',
     command: 'codex resume s1',
     env: {},
-    launchConfig: { agentCommand: 'codex', agentArgs: '', agentEnv: {} },
+    launchConfig: { agentCommand: 'pi', agentArgs: '', agentEnv: {} },
     resumeProviderSession: { key: 'session_id', id: 's1' },
     resumeOrigin: 'saved',
     resumeSource: { cancelled: false },
@@ -273,7 +273,7 @@ function makeSleepStartup(): ColdRestoreAgentResumeStartup {
       record: {
         paneKey: PANE_KEY,
         worktreeId: WORKTREE_ID,
-        agent: 'codex',
+        agent: 'pi',
         providerSession: { key: 'session_id', id: 's1' },
         origin: 'worktree-sleep',
         state: 'working'

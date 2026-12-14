@@ -358,7 +358,7 @@ const SHARED_CHATS = [
     runningTotal: 2
   },
   draft,
-  chat('claude', 'Claude Chat', {
+  chat('pi', 'Claude Chat', {
     lastActiveAt: now - min,
     person: { accountId: 'acc-bo', name: 'bo@example.com' }
   }),

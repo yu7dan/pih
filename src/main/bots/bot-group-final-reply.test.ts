@@ -27,7 +27,7 @@ const TURN = {
   botId: 'bot-0',
   botName: 'Scout',
   avatar: null,
-  agent: 'claude',
+  agent: 'pi',
   sessionId: SESSION
 } as const
 
@@ -80,8 +80,8 @@ it('publishes final room prose while keeping legacy archived answers in context'
     bots: {
       assertEnabled: () => {},
       list: () => [
-        { id: 'bot-0', name: 'Scout', avatar: null, agent: 'claude' },
-        { id: 'bot-1', name: 'Bob', avatar: null, agent: 'claude' }
+        { id: 'bot-0', name: 'Scout', avatar: null, agent: 'pi' },
+        { id: 'bot-1', name: 'Bob', avatar: null, agent: 'pi' }
       ]
     },
     notifyBotGroupsChanged: () => {}

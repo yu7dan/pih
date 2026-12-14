@@ -53,8 +53,8 @@ describe('closeTab codex restart notice cleanup', () => {
         [keptPtyId]: { previousAccountLabel: 'B', nextAccountLabel: 'C' }
       },
       pendingPaneAccountRestarts: {
-        [closedPtyId]: 'codex',
-        [keptPtyId]: 'codex'
+        [closedPtyId]: 'pi',
+        [keptPtyId]: 'pi'
       }
     })
 
@@ -67,6 +67,6 @@ describe('closeTab codex restart notice cleanup', () => {
       nextAccountLabel: 'C'
     })
     expect(state.pendingPaneAccountRestarts[closedPtyId]).toBeUndefined()
-    expect(state.pendingPaneAccountRestarts[keptPtyId]).toBe('codex')
+    expect(state.pendingPaneAccountRestarts[keptPtyId]).toBe('pi')
   })
 })

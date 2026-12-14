@@ -14,7 +14,7 @@ export type SweptSession = Pick<
   'agent' | 'filePath' | 'cwd' | 'modifiedAt' | 'executionHostId'
 >
 
-const SWEPT_AGENTS: ReadonlySet<AiVaultAgent> = new Set(['claude', 'codex'])
+const SWEPT_AGENTS: ReadonlySet<AiVaultAgent> = new Set(['pi'])
 
 /** Whether the chat-history sweep may take a transcript, keeps it for its idle grace, or skips it. */
 export function classifySession(

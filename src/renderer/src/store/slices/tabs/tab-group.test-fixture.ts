@@ -24,7 +24,7 @@ export function makeStructuredChatTab(
   return makeUnifiedTab({
     groupId: 'g',
     contentType: 'agent-session',
-    agentSessionAgent: 'codex',
+    agentSessionAgent: 'pi',
     label: 'Chat',
     ...overrides
   })

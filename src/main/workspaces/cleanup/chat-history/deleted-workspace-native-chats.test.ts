@@ -58,7 +58,7 @@ it('drops a swept chat from the status readers, so its usage-limit stop goes too
   } as unknown as AgentSessionRecord
   const result = await forgetHostNativeChats([chat], async () => true)
   expect(result.deleted).toBe(1)
-  expect(host.mutations.removeStatus).toHaveBeenCalledWith([{ sessionId: 'swept', agent: 'codex' }])
+  expect(host.mutations.removeStatus).toHaveBeenCalledWith([{ sessionId: 'swept', agent: 'pi' }])
 })
 
 it('sweeps deleted-bot native chats and transcripts while keeping live bots, kept folders, recent chats, and user folders', async () => {
@@ -114,7 +114,7 @@ it('sweeps deleted-bot native chats and transcripts while keeping live bots, kep
     }
   const session = (filePath: string, cwd: string) =>
     ({
-      agent: 'claude',
+      agent: 'pi',
       filePath,
       cwd,
       modifiedAt,

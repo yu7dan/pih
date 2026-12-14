@@ -21,11 +21,7 @@ export function createUsageScanWorkerTransport(
     removeAllListeners: () => worker.removeAllListeners(),
     unref: () => worker.unref(),
     postMessage: (request: UsageScanWorkerRequest, transferList) => {
-      cachePaths.add(
-        request.operation === 'scan'
-          ? request.sourceCache.path
-          : usageSourceCachePath(request.cacheFile)
-      )
+      cachePaths.add(usageSourceCachePath(request.cacheFile))
       worker.postMessage(request, transferList)
     },
     terminate: async () => {

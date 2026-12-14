@@ -16,9 +16,6 @@ import {
 } from '../runtime/rpc/callers/rpc-caller-identity'
 import { BrowserExpectedUrlMismatch } from '../../shared/browser/client-hosting/browser-expected-url'
 import { BrowserClientPageCommandError } from '../browser/client-pages/execution/browser-client-page-command-failure'
-import { startCodexHooks } from '../codex/hooks/reconciliation/codex-hook-reconcile'
-import { hydrateAgentCliShellPath } from '../agent-hooks/installation/local-agent-cli-presence'
-import { isAgentStatusHooksEnabledForAgent } from '../../shared/agent-hook-listener/configuration/agent-status-hooks-setting'
 import { reconcileStartupManagedAgentHooks } from '../agent-hooks/installation/managed-agent-hook-startup'
 import { shouldInstallManagedHooks } from '../startup/configure-process'
 import { installFirstWorkRenameHookSubscription } from '../agent-hooks/first-work/first-work-rename-hook-subscription'
@@ -275,29 +272,8 @@ export async function composeDesktopCore(
   scheduleDeferredMaintenance(runtime, store, deps, () => releaseProviderMaintenance())
   native.startThemeAndSpeech(WORKTREE_TRASH_SWEEP_FALLBACK_MS)
   void providerMaintenanceReady.then(async () => {
-    const [{ startCodexStateDbBackfillRecoveryInBackground }, { getOrcaManagedCodexHomePath }] =
-      await Promise.all([
-        import('../codex/history/index/codex-state-db-backfill-recovery'),
-        import('../codex/configuration/homes/codex-home-paths')
-      ])
-    startCodexStateDbBackfillRecoveryInBackground(getOrcaManagedCodexHomePath())
-  })
-  // Grok's, Cursor's and Droid's own MCP files follow the host list.
-  void providerMaintenanceReady.then(async () => {
     const { startMcpAgentFileSync } = await import('../mcp-servers/agent-files/mcp-agent-file-sync')
     deps.registerCleanup(startMcpAgentFileSync())
-  })
-  // Register launch reconciliation now; defer background probes and scratch cleanup until first paint.
-  startCodexHooks({
-    startAfter: providerMaintenanceReady,
-    pathReady: paths.isPackaged ? hydrateAgentCliShellPath() : Promise.resolve(),
-    isEnabled: () => isAgentStatusHooksEnabledForAgent(store.getSettings(), 'codex'),
-    resolveLaunchHome: () => {
-      if (!core.codexRuntimeHome) {
-        throw new Error('Codex runtime home service is not initialized')
-      }
-      return core.codexRuntimeHome.resolveHostCodexHomePathForLaunchReadOnly()
-    }
   })
   if (shouldInstallManagedHooks(!paths.isPackaged)) {
     reconcileStartupManagedAgentHooks({

@@ -11,10 +11,8 @@ import {
   valueAtKeyPath,
   type AgentMcpConfigSource
 } from './agent-mcp-config-read'
-import { removeTomlMcpServers } from './toml-mcp-server-removal'
 import { removeJsonProperty } from './json-property-removal'
 import { readAgentConfigText, writeAgentConfigIfUnchanged } from './agent-config-file-write'
-import { withClaudeGlobalConfigLock } from '../../claude/configuration/claude-global-config-lock'
 
 export class AgentMcpConfigEditError extends Error {
   constructor(
@@ -62,8 +60,7 @@ function withoutRemoved(
 
 function editedText(body: string, sources: readonly AgentMcpConfigSource[]): string | null {
   if (sources[0]?.format === 'toml') {
-    const names = new Set(sources.map((source) => source.keyPath[1] ?? ''))
-    return removeTomlMcpServers(body, sources[0].keyPath[0] ?? '', names)
+    return null
   }
   return sources.reduce((text, source) => removeJsonProperty(text, source.keyPath), body)
 }
@@ -156,15 +153,7 @@ export async function removeAgentMcpServerEntries(
   }
   const changed: string[] = []
   for (const [path, fileSources] of byFile) {
-    const edit = (): Promise<boolean> =>
-      removeFromFile(path, fileSources, mergeKey, options.differing)
-    const outcome =
-      fileSources[0]!.agent === 'claude'
-        ? await withClaudeGlobalConfigLock(path, edit)
-        : await edit()
-    if (outcome === 'locked') {
-      throw new AgentMcpConfigEditError('locked', path)
-    }
+    const outcome = await removeFromFile(path, fileSources, mergeKey, options.differing)
     if (outcome) {
       changed.push(path)
     }

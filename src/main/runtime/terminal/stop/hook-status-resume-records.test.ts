@@ -25,7 +25,7 @@ const session = {
       paneKey,
       tabId: 'tab-a',
       worktreeId: 'wt-a',
-      agent: 'claude' as const,
+      agent: 'pi' as const,
       providerSession: { key: 'session_id' as const, id: 'session-a' },
       prompt: '',
       state: 'done' as const,

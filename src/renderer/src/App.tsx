@@ -12,7 +12,6 @@ import { SkillFreshnessNudge } from './components/skills/freshness/SkillFreshnes
 import PinnedTabCloseDialog from './components/terminal-pane/layout/close/PinnedTabCloseDialog'
 import RunningTerminalCloseDialog from './components/terminal-pane/layout/close/RunningTerminalCloseDialog'
 import WorktreeBaseFallbackDialog from './components/sidebar/workspace-creation/base-ref-update/WorktreeBaseFallbackDialog'
-import AccountSwitchDialog from './components/provider-accounts/account-switch/AccountSwitchDialog'
 import { UnreadDockBadgeSync } from './attention/unread/UnreadDockBadgeSync'
 import { isWebClientLocation } from './app-shell/platform/web-client-location'
 import { AppBackgroundServices } from './app-shell/AppBackgroundServices'
@@ -169,8 +168,6 @@ function App(): React.JSX.Element {
           <SkillFreshnessNudge />
           {/* One account-link confirm at a time, over whatever screen the owner is on. */}
           <WorktreeBaseFallbackDialog />
-          <AccountSwitchDialog agent="claude" />
-          <AccountSwitchDialog agent="antigravity" />
           <PinnedTabCloseDialog />
           <RunningTerminalCloseDialog />
           {/* Mount last: key owners run in registration order, and the global handler must follow them. */}

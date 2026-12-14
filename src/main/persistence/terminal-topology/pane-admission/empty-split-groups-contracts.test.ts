@@ -610,7 +610,7 @@ describe('workspace sleep/wake and workspace delete with a chooser held', () => 
             paneKey,
             tabId: 'tab-0',
             worktreeId: WS,
-            agent: 'claude',
+            agent: 'pi',
             providerSession: { key: 'session_id', id: 'agent-session-1', cwd: '/workspace' },
             prompt: 'hello',
             state: 'waiting',

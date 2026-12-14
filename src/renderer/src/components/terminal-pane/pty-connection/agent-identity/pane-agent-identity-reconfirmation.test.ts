@@ -91,7 +91,7 @@ describe('installPaneAgentIdentity Windows ConPTY reconfirmation and WSL classif
       settings: makeWindowsShellSettings('pwsh.exe'),
       paneForegroundAgentByPaneKey: {
         [paneKey]: {
-          agent: 'claude',
+          agent: 'pi',
           agentEvidence: 'process-read',
           shellForeground: false,
           routingTrusted: true
@@ -128,7 +128,7 @@ describe('installPaneAgentIdentity Windows ConPTY reconfirmation and WSL classif
     useAppStore.setState({
       paneForegroundAgentByPaneKey: {
         [paneKey]: {
-          agent: 'claude',
+          agent: 'pi',
           agentEvidence: 'process-read',
           shellForeground: false,
           routingTrusted: true
@@ -145,7 +145,7 @@ describe('installPaneAgentIdentity Windows ConPTY reconfirmation and WSL classif
     useAppStore.setState({
       paneForegroundAgentByPaneKey: {
         [paneKey]: {
-          agent: 'claude',
+          agent: 'pi',
           agentEvidence: 'process-read',
           shellForeground: false,
           routingTrusted: true
@@ -170,7 +170,7 @@ describe('installPaneAgentIdentity Windows ConPTY reconfirmation and WSL classif
     useAppStore.setState({
       paneForegroundAgentByPaneKey: {
         [paneKey]: {
-          agent: 'claude',
+          agent: 'pi',
           agentEvidence: 'process-read',
           shellForeground: false,
           routingTrusted: true

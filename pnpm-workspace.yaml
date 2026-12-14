@@ -27,18 +27,6 @@ shamefullyHoist: true
 # allowlisted entries.
 pnpmfile: config/pnpmfile.cjs
 
-# Orca resolves the user’s Claude CLI via pathToClaudeCodeExecutable; exclude SDK’s ~95 MB/platform
-# bundled CLIs so that override stays mandatory.
-ignoredOptionalDependencies:
-  - '@anthropic-ai/claude-agent-sdk-darwin-arm64'
-  - '@anthropic-ai/claude-agent-sdk-darwin-x64'
-  - '@anthropic-ai/claude-agent-sdk-linux-arm64'
-  - '@anthropic-ai/claude-agent-sdk-linux-arm64-musl'
-  - '@anthropic-ai/claude-agent-sdk-linux-x64'
-  - '@anthropic-ai/claude-agent-sdk-linux-x64-musl'
-  - '@anthropic-ai/claude-agent-sdk-win32-arm64'
-  - '@anthropic-ai/claude-agent-sdk-win32-x64'
-
 # Development and test jobs need only their host. Cross-target packaging opts in
 # with pnpm install:release (or explicit pnpm install --os / --cpu targets).
 supportedArchitectures:

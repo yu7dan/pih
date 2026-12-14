@@ -29,7 +29,7 @@ it('keeps same-ID workspace activity separate by host, including terminal-only a
     .getState()
     .setAgentStatus(
       'twin:1',
-      { state: 'blocked', prompt: 'Confirm', agentType: 'claude' },
+      { state: 'blocked', prompt: 'Confirm', agentType: 'pi' },
       undefined,
       undefined,
       { tabId: 'twin', worktreeId: id }
@@ -51,7 +51,7 @@ it('keeps same-ID workspace activity separate by host, including terminal-only a
     .getState()
     .setAgentStatus(
       'twin:1',
-      { state: 'working', prompt: 'Continue', agentType: 'claude' },
+      { state: 'working', prompt: 'Continue', agentType: 'pi' },
       undefined,
       undefined,
       { tabId: 'twin', worktreeId: id }

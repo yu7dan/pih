@@ -23,7 +23,7 @@ const pairedAgent: Bot = stampBotHost('runtime:build-box', {
   hostId: 'local',
   folder: 'release',
   folderWorkspaceId: 'fw-release',
-  agent: 'claude',
+  agent: 'pi',
   avatar: null,
   paused: false,
   notifications: { needsPermission: true, taskComplete: true, couldNotFinish: true },

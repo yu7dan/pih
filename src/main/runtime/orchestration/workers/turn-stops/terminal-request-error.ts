@@ -5,11 +5,8 @@ import {
   providerDiagnostic
 } from '../../../../../shared/agent-session/failures/agent-session-failure'
 import { agentSessionFailureWords } from '../../../../../shared/agent-session/failures/agent-session-failure-words'
-import { claudeStopFailureFact } from '../../../../claude/structured/journal/claude-usage-limits'
-import type {
-  AutomaticSwitchProvider,
-  AutomaticSwitchTerminalLimit
-} from '../../../../providers/accounts/automatic-switch-adapter'
+type AutomaticSwitchProvider = string
+type AutomaticSwitchTerminalLimit = { resetsAt?: number; group?: string }
 import { failureRequestError } from './chat-worker-error-words'
 import { redactFailure } from './worker-turn-stop-wording'
 import type { WorkerRequestError } from './worker-turn-stop-report'
@@ -34,9 +31,7 @@ export function terminalRequestError(
         }),
         detail: providerDiagnostic(row.mainAgent?.failure?.message ?? '', 'person')
       })
-    : row.agentType === 'claude'
-      ? claudeStopFailureFact(row.mainAgent?.failure, row.mainAgent?.stateStartedAt ?? Date.now())
-      : null
+    : null
   if (!fact) {
     return null
   }

@@ -137,19 +137,6 @@ export function editAgentPickerSpeed(
     : agentPermissionArgs(entry.agent, entry.terminal.permissionMode ?? 'own')
   const source =
     permission && !permission.opaque ? permission.remainingArguments : (textOf(entry, draft) ?? '')
-  if (entry.agent === 'claude' && key === 'fastMode') {
-    const projected = projectAgentLaunchProfile(entry.agent, undefined, {
-      target: 'terminal',
-      userArgs: source,
-      choices: { permissionMode: 'own', options: { [key]: value } }
-    })
-    return {
-      ...draft,
-      choices: { ...draft.choices, options: { ...draft.choices.options, [key]: value } },
-      arguments: [permissionPrefix, projected.args].filter(Boolean).join(' ') || null,
-      ...(entry.ownerKey ? { argumentsOwner: entry.ownerKey } : {})
-    }
-  }
   const analysis = analyzeAgentChoiceArgs(entry.agent, source)
   const selected = analysis.occurrences.filter((item) => item.key === key)
   let remaining = analysis.cut(selected) ?? source

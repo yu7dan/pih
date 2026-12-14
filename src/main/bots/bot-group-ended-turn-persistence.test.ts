@@ -30,7 +30,7 @@ const TURN = {
   botId: 'bot-0',
   botName: 'Scout',
   avatar: null,
-  agent: 'claude',
+  agent: 'pi',
   sessionId: SESSION
 } as const
 
@@ -100,7 +100,7 @@ function openRuntime() {
     getOrchestrationDb: () => db,
     bots: {
       assertEnabled: () => {},
-      list: () => [{ id: 'bot-0', name: 'Scout', avatar: null, agent: 'claude' }]
+      list: () => [{ id: 'bot-0', name: 'Scout', avatar: null, agent: 'pi' }]
     },
     notifyBotGroupsChanged: changed
   }

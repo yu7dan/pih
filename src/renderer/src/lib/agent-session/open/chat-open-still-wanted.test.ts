@@ -156,7 +156,7 @@ describe('a thread-chat open still waiting on its host', () => {
       ok: true,
       sessionId: THREAD_CHAT.sessionId,
       workspaceId: BOT_PAGE,
-      agent: 'codex'
+      agent: 'pi'
     })
 
     await expect(opening).resolves.toBe(false)

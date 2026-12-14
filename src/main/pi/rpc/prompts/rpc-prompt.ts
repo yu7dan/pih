@@ -16,10 +16,7 @@ import {
   type SubmissionRejectionFact
 } from '../../../../shared/agent-session/failures/agent-session-failure'
 import type { AgentSessionAttachmentProblem } from '../../../../shared/agent-session/failures/agent-session-failure-details'
-import {
-  ClaudeDispatchContentError,
-  readClaudeImage
-} from '../../../claude/structured/dispatch/claude-structured-dispatch-content'
+import { PiInlineImageError, readPiInlineImage } from './pi-inline-image'
 
 type ImageLimits = { image: number; total: number }
 const SHRUNK_IMAGE_LIMITS: ImageLimits = {
@@ -85,9 +82,9 @@ async function readImage(
   }
   let bytes: Buffer
   try {
-    bytes = await readClaudeImage(block.path, maxBytes)
+    bytes = await readPiInlineImage(block.path, maxBytes)
   } catch (error) {
-    if (error instanceof ClaudeDispatchContentError) {
+    if (error instanceof PiInlineImageError) {
       throw new PiRpcPromptError('Pi image could not be read', error.failure)
     }
     throw new PiRpcPromptError(

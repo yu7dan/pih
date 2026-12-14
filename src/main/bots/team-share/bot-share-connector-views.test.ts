@@ -137,7 +137,7 @@ describe('a teammate’s view of the shared bot’s connectors', () => {
   it('reads tools by name and sign-in state, and Composio by whether it works', () => {
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: carries unknown fields on purpose.
     const tools = {
-      agent: 'claude',
+      agent: 'pi',
       own: [
         {
           name: 'db',

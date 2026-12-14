@@ -11,7 +11,7 @@ const chatTab = makeStructuredChatTab({
   id: 'chat-tab',
   entityId: 'session-1',
   worktreeId: 'wt-1',
-  agentSessionAgent: 'claude',
+  agentSessionAgent: 'pi',
   label: 'Claude'
 })
 if (!isStructuredTab(chatTab)) {
@@ -25,7 +25,7 @@ function summary(overrides: Partial<AgentSessionStatusSummary> = {}): AgentSessi
   return {
     sessionId: tab.entityId,
     workspaceId: tab.worktreeId,
-    agent: 'claude',
+    agent: 'pi',
     status: null,
     latestPrompt: '',
     updatedAt: openedAt,
@@ -96,11 +96,11 @@ it('keeps the opened time when the host republishes a chat that has no request y
 
 it('accepts an authoritative harness switch on reconnect within 30 minutes without terminal child suppression', () => {
   project(
-    summary({ agent: 'claude', status: 'working', latestPrompt: 'hello', updatedAt: openedAt + 1 })
+    summary({ agent: 'pi', status: 'working', latestPrompt: 'hello', updatedAt: openedAt + 1 })
   )
   const switched = project(
-    summary({ agent: 'codex', status: 'idle', latestPrompt: 'hello', updatedAt: openedAt + 5_000 })
+    summary({ agent: 'pi', status: 'idle', latestPrompt: 'hello', updatedAt: openedAt + 5_000 })
   )
-  expect(switched.get(paneKey)?.agentType).toBe('codex')
-  expect(switched.projection.tabBar().tabAgentTypesByTabId[tab.id]).toBe('codex')
+  expect(switched.get(paneKey)?.agentType).toBe('pi')
+  expect(switched.projection.tabBar().tabAgentTypesByTabId[tab.id]).toBe('pi')
 })

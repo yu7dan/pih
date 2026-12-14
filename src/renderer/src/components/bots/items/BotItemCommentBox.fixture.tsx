@@ -163,7 +163,7 @@ const PICKER_SKILLS = ['release-notes', 'triage'].map((name) => ({
   id: name,
   name,
   description: name === 'triage' ? 'Sort new reports by impact' : 'Write the release notes',
-  providers: ['claude'],
+  providers: ['pi'],
   sourceKind: 'repo',
   sourceLabel: 'Repository',
   rootPath: '/home/me/.orca/bots/cos/.claude/skills',
@@ -178,8 +178,8 @@ const PICKER_SKILL_SOURCE = {
   label: 'Repository',
   path: '/home/me/.orca/bots/cos/.claude/skills',
   sourceKind: 'repo',
-  providers: ['claude'],
-  owner: 'claude'
+  providers: ['pi'],
+  owner: 'pi'
 }
 
 /** The owner's other bots and the bot folder's skills, answered without a runtime. */

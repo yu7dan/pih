@@ -242,7 +242,7 @@ describe('shared-host teammate view isolation in renderer', () => {
             agentStatus: {
               state: agentState,
               prompt: 'fix build',
-              agentType: 'claude',
+              agentType: 'pi',
               paneKey: `owner-tab-1:${ownerLeafId}`,
               worktreeId: OWNER_VIEW_KEY,
               terminalHandle: 'term_owner-1',

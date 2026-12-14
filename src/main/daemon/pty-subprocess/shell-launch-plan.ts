@@ -31,10 +31,6 @@ import {
   type RecognizedAgentProcess
 } from '../../../shared/agent-status/process/agent-process-recognition'
 import { ORCA_HERMES_STARTUP_QUERY_ENV } from '../../../shared/agent-launch/startup/hermes-startup-query'
-import {
-  CLAUDE_INJECTED_CONFIG_DIR_ENV,
-  CLAUDE_PROFILE_POINTER_ENV
-} from '../../../shared/agent-accounts/claude/claude-profile-routing'
 import { isWindowsGitBashShell } from '../../../shared/shell/launch/windows-terminal-shell'
 import { getShellLaunchConfig, resolvePtyShellPath } from '../shell-readiness/shell-ready'
 import { resolveWslSessionContext } from './wsl-session-context'
@@ -154,12 +150,6 @@ export function createPtyShellLaunchPlan(
         delete env.ORCA_CODEX_HOME
       } else if (env.CODEX_HOME) {
         addWslEnvKeys(env, ['CODEX_HOME', 'ORCA_CODEX_HOME'])
-      }
-      if (env.CLAUDE_CONFIG_DIR) {
-        addWslEnvKeys(env, ['CLAUDE_CONFIG_DIR'])
-      }
-      if (env[CLAUDE_PROFILE_POINTER_ENV]) {
-        addWslEnvKeys(env, [CLAUDE_PROFILE_POINTER_ENV, CLAUDE_INJECTED_CONFIG_DIR_ENV])
       }
       if (env[ORCA_HERMES_STARTUP_QUERY_ENV] !== undefined) {
         addWslEnvKeys(env, [ORCA_HERMES_STARTUP_QUERY_ENV])

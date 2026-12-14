@@ -22,7 +22,7 @@ vi.mock('@/runtime/source-control/git/runtime-git-generation-client', () => ({
 }))
 
 const GENERATED = 'Fix login redirect'
-const AI_PARAMS: ResolvedSourceControlAiGenerationParams = { agentId: 'claude', model: 'sonnet' }
+const AI_PARAMS: ResolvedSourceControlAiGenerationParams = { agentId: 'pi', model: 'sonnet' }
 let worktreeId = ''
 let worktreeSeq = 0
 

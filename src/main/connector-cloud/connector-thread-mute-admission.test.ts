@@ -132,7 +132,7 @@ async function botHome(muted: { first?: true; second?: true }) {
     writeLink(store, workspace, {
       ...key,
       sessionId: `session-${botId}`,
-      agent: 'claude',
+      agent: 'pi',
       paneKey: pane,
       bot: { kind: 'bot', botId },
       createdAt: 1,

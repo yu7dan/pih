@@ -1,14 +1,14 @@
 import {
-  claudeChildClosePolicy,
-  claudeChildCloseProven
-} from '../../claude/child-process/claude-child-exit-proof-ladder'
+  providerChildClosePolicy,
+  providerChildCloseProven
+} from '../../provider-process/provider-child-exit-proof-ladder'
 
 /** Windows accepts a voluntary stdin-end exit without reaping its process tree. */
 export function providerRelayProcessOptions(platform: NodeJS.Platform) {
   if (platform === 'win32') {
     return {
-      policy: (supervised: boolean) => claudeChildClosePolicy(supervised, platform),
-      acceptClose: claudeChildCloseProven
+      policy: (supervised: boolean) => providerChildClosePolicy(supervised, platform),
+      acceptClose: providerChildCloseProven
     }
   }
   return {

@@ -62,7 +62,7 @@ it("ranks groups in Agent Activity by their home's unread and their room's turns
       .getState()
       .setAgentStatus(
         chatPaneKey('room-room'),
-        { state: 'working', prompt: 'ship it', agentType: 'claude' },
+        { state: 'working', prompt: 'ship it', agentType: 'pi' },
         'Claude'
       )
   })

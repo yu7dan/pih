@@ -3,7 +3,7 @@ import { agentLaunchSetupCatalogState } from './agent-launch-setup-option-rows'
 import type { AgentPickerEntry } from '../../../../shared/agent-launch/picker/agent-launch-picker'
 
 const REFUSED: AgentPickerEntry = {
-  agent: 'codex',
+  agent: 'pi',
   label: 'Codex',
   rows: [],
   surfaces: ['chat', 'terminal'],

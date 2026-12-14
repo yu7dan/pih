@@ -1,5 +1,4 @@
 import { createContext, useCallback, useContext, useMemo, useState } from 'react'
-import { useManagedAccountSignIn } from './native-chat-managed-account-sign-in'
 import { toast } from 'sonner'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
@@ -28,7 +27,6 @@ import {
 import type { AgentCliUpdateView } from '@/components/agent-cli-update/use-agent-cli-update'
 import { useNativeChatCliUpdate } from './native-chat-cli-update'
 import { openAgentSettingsAction } from '@/components/settings/navigation/open-agent-settings'
-import { useNativeChatAgySignIn } from './native-chat-agy-sign-in'
 import { useNativeChatUnresolvedFailureRows } from './use-native-chat-unresolved-failure-rows'
 import { isTuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent-config'
 import { didLatestAutomaticSwitchMoveTo } from '../../../../../shared/agent-session/journal/automatic-switch-note'
@@ -165,16 +163,11 @@ function useNativeChatSignIn(
   terminal: NativeChatHostCommandTerminal | null,
   accountId: string | null
 ): NativeChatSignIn | null {
-  const managedProvider = input.agent === 'codex' ? 'codex' : 'claude'
   const signInFailureRows = input.startFailures.filter((fact) =>
     isNativeChatSignInFailureKind(fact.kind)
   ).length
-  const managed = useManagedAccountSignIn(
-    managedProvider,
-    accountId,
-    input.failure,
-    signInFailureRows
-  )
+  void accountId
+  void signInFailureRows
   const shell = useAppStoreWithHostStatuses((s, statuses) => {
     const status =
       input.target.kind === 'environment'
@@ -197,14 +190,6 @@ function useNativeChatSignIn(
       }) ?? (platform === 'win32' ? null : 'posix')
     )
   })
-  // agy signs in from Orca, so its terminal command (`system`) never runs from here.
-  const antigravity = useNativeChatAgySignIn(
-    input.agent,
-    input.account,
-    input.target,
-    input.failure,
-    signInFailureRows
-  )
   // Why local only: a remote host's Command setting lives in that host's settings.
   const commandOverride = useAppStore((s) =>
     input.target.kind === 'local' && isTuiAgent(input.agent)
@@ -221,8 +206,7 @@ function useNativeChatSignIn(
   const command = agentSessionSignInCommand(input.agent, signInOptions)
   const displayCommand = agentSessionSignInDisplayCommand(input.agent, signInOptions)
   const viaTerminal = useNativeChatTerminalSignIn(input, terminal, command, displayCommand)
-  // A managed account owns sign-in: a terminal login after it succeeds would sign in another account.
-  return accountId ? managed : (antigravity ?? viaTerminal)
+  return viaTerminal
 }
 
 function useNativeChatInstall(

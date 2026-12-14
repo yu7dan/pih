@@ -23,7 +23,7 @@ const triage: Bot = {
   hostId: 'local',
   folder: 'triage',
   folderWorkspaceId: 'fw-triage',
-  agent: 'claude',
+  agent: 'pi',
   avatar: null,
   paused: false,
   notifications: { needsPermission: true, taskComplete: true, couldNotFinish: true },
@@ -429,13 +429,13 @@ export const slackSetupInstalledLongName = slackSetupDone(longSlackBot)
 export const slackRowOpenSetup = defineFixture({
   width: 720,
   setup: () => {
-    publishBots([{ ...slackBot, permissionMode: 'full-access', agent: 'codex' }])
+    publishBots([{ ...slackBot, permissionMode: 'full-access', agent: 'pi' }])
     Reflect.set(window.api, 'botSlack', { state: async () => slackState(), members: notAnswered })
   },
   render: () => (
     <ConfirmationDialogProvider>
       <BotSlackCard
-        bot={{ ...slackBot, permissionMode: 'full-access', agent: 'codex' }}
+        bot={{ ...slackBot, permissionMode: 'full-access', agent: 'pi' }}
         defaultOpen
       />
     </ConfirmationDialogProvider>

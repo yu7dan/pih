@@ -38,7 +38,7 @@ function report(worktreeId: string, state: 'working' | 'done', prompt: string): 
   const tabId = `tab-${worktreeId}`
   useAppStore
     .getState()
-    .setAgentStatus(`${tabId}:1`, { state, prompt, agentType: 'claude' }, 'Claude', undefined, {
+    .setAgentStatus(`${tabId}:1`, { state, prompt, agentType: 'pi' }, 'Claude', undefined, {
       tabId,
       worktreeId
     })

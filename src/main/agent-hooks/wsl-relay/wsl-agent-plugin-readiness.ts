@@ -1,8 +1,4 @@
-import { getAgentLaunchExecutableName } from '../../../shared/agent-launch/startup/agent-command-line-intent'
-import {
-  isAgentStatusHooksEnabledForAgent,
-  type AgentStatusHooksSettings
-} from '../../../shared/agent-hook-listener/configuration/agent-status-hooks-setting'
+import type { AgentStatusHooksSettings } from '../../../shared/agent-hook-listener/configuration/agent-status-hooks-setting'
 import type { ClaudeAgentViewSettings } from '../../../shared/agent-hook-listener/providers/claude/view/claude-agent-view'
 import {
   detectExplicitPiAgentKindFromCommand,
@@ -33,12 +29,7 @@ export async function awaitExplicitAgentPluginGuestReadiness(args: {
   const kind: PiAgentKind | null = isPiCompatibleAgentType(args.launchAgent)
     ? args.launchAgent
     : detectExplicitPiAgentKindFromCommand(args.launchCommand)
-  const claude =
-    args.settings?.claudeSubagentNavigationEnabled !== false &&
-    isAgentStatusHooksEnabledForAgent(args.settings, 'claude') &&
-    (args.launchAgent === 'claude' ||
-      (!args.launchAgent && getAgentLaunchExecutableName(args.launchCommand) === 'claude'))
-  if (kind !== 'pi' && kind !== 'omp' && !claude) {
+  if (kind !== 'pi') {
     return true
   }
   const distro = args.distro ?? null
@@ -51,18 +42,9 @@ export async function awaitExplicitAgentPluginGuestReadiness(args: {
   try {
     return await Promise.race([
       manager
-        .ensureForDistro(
-          distro,
-          args.codexHomePath,
-          kind === 'pi' || kind === 'omp' ? kind : undefined
-        )
+        .ensureForDistro(distro, args.codexHomePath, kind)
         .then(() =>
-          Boolean(
-            manager.getGuestEndpointFilePath(distro) &&
-            (claude
-              ? manager.getClaudeAgentView?.(distro)
-              : (kind === 'pi' || kind === 'omp') && manager.getGuestAgentPath(distro, kind))
-          )
+          Boolean(manager.getGuestEndpointFilePath(distro) && manager.getGuestAgentPath(distro, kind))
         ),
       new Promise<boolean>((resolve) => {
         timer = setTimeout(() => resolve(false), args.timeoutMs ?? 10_000)

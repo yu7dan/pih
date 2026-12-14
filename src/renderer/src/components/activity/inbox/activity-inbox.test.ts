@@ -16,9 +16,9 @@ function entry(overrides: Partial<AgentStatusEntry> = {}): AgentStatusEntry {
     prompt: '',
     updatedAt: NOW,
     stateStartedAt: NOW - 1000,
-    agentType: 'claude',
+    agentType: 'pi',
     paneKey: 'tab-1:leaf-1',
-    terminalTitle: 'claude',
+    terminalTitle: 'pi',
     stateHistory: [],
     ...overrides
   }

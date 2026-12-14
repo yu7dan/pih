@@ -28,7 +28,7 @@ export function openAvatarAgentSignInSettings(agent: AvatarImageAgent): void {
     openAntigravitySignInSettings(host)
     return
   }
-  const sectionId = getUsageProviderAccountsSectionId(agent)
+  const sectionId = getUsageProviderAccountsSectionId(agent as never)
   const { openSettingsTarget, openSettingsPage } = useAppStore.getState()
   openSettingsTarget({
     pane: 'accounts',

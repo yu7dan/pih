@@ -29,7 +29,7 @@ export type QueuedRigProviderOptions = TestAgentSessionRecordStoreOptions & {
   accountKey?: () => string
   /** What a running child should match, when not `accountKey` (null: hold it where it is). */
   launchAccountKey?: () => string | null
-  agent?: 'claude'
+  agent?: 'pi'
   rewind?: NonNullable<StructuredAgentSessionAdapter['rewind']>
   recoverRewind?: NonNullable<StructuredAgentSessionAdapter['recoverRewind']>
   /** Resume the saved thread on later children after close/death. */

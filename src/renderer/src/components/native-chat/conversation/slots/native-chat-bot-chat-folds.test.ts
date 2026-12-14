@@ -208,7 +208,7 @@ it("ends a fold at the owner's words, the bot's answer, a Needs you card and a f
     taskId: 't',
     runId: 'r',
     title: 'Sync job',
-    agent: 'claude',
+    agent: 'pi',
     state: 'failed',
     liveness: 'exited',
     host: 'local',

@@ -10,7 +10,7 @@ import { ManagedRuntimeInstallRow } from './ManagedRuntimeInstallRow'
 const NARROWEST_SETTINGS = 256
 
 const base: ManagedRuntimeInstallState = {
-  agent: 'opencode',
+  agent: 'pi',
   revision: 1,
   available: true,
   version: '1.5.0',

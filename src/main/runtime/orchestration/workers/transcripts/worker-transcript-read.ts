@@ -7,7 +7,6 @@ import {
   nativeChatLineDecoderForAgent,
   type NativeChatLineDecoder
 } from '../../../../native-chat/transcript-tail-reader'
-import { decodeClaudeTranscriptLine } from '../../../../native-chat/transcript-decoding/transcript-line-decoders-claude'
 import {
   boundWorkerTranscriptMessages,
   boundWorkerTranscriptNewest,
@@ -68,11 +67,7 @@ export async function readWorkerTranscript(args: {
   if (!transcriptAgent) {
     return { ok: false, reason: 'provider_unsupported', warnings: [] }
   }
-  // Workers read text; the chat's wordless turn markers have none to give.
-  const decode =
-    transcriptAgent === 'claude'
-      ? decodeClaudeTranscriptLine
-      : nativeChatLineDecoderForAgent(args.agent)
+  const decode = nativeChatLineDecoderForAgent(args.agent)
   if (!decode) {
     return { ok: false, reason: 'provider_unsupported', warnings: [] }
   }

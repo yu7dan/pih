@@ -65,17 +65,17 @@ it('retires launch config after an earlier update in the same batch', () => {
   const paneKey = 'tab-batched-retire:leaf-0'
   const launchConfig = { agentArgs: '', agentEnv: {} }
 
-  useAppStore.getState().registerAgentLaunchConfig(paneKey, launchConfig, { agentType: 'claude' })
+  useAppStore.getState().registerAgentLaunchConfig(paneKey, launchConfig, { agentType: 'pi' })
   useAppStore.getState().transactAgentStatuses((tx) => {
     tx.apply({
       paneKey,
-      payload: { state: 'working', prompt: 'start', agentType: 'claude' },
+      payload: { state: 'working', prompt: 'start', agentType: 'pi' },
       timing: { updatedAt: FIXED_TIME },
       metadata: { launchConfig }
     })
     tx.apply({
       paneKey,
-      payload: { state: 'working', prompt: 'retired', agentType: 'claude' },
+      payload: { state: 'working', prompt: 'retired', agentType: 'pi' },
       timing: { updatedAt: FIXED_TIME + 1 },
       metadata: { launchConfig: null }
     })
@@ -93,7 +93,7 @@ it('materializes sleepingAgentSessionsByPaneKey once per eviction frame across R
     const makeRecovery = (paneKey: string, index: number): SleepingAgentSessionRecord => ({
       paneKey,
       worktreeId: `wt-${index}`,
-      agent: 'claude',
+      agent: 'pi',
       providerSession: {
         key: 'session_id',
         id: `00000000-0000-4000-8000-${String(index).padStart(12, '0')}`
@@ -136,7 +136,7 @@ it('materializes sleepingAgentSessionsByPaneKey once per eviction frame across R
     try {
       useAppStore.getState().setAgentStatus(
         incomingKey,
-        { state: 'working', prompt: 'working', agentType: 'claude' },
+        { state: 'working', prompt: 'working', agentType: 'pi' },
         undefined,
         { updatedAt: FIXED_TIME + 10_000 },
         { worktreeId: 'wt-incoming' },
@@ -172,7 +172,7 @@ function makeChatTab(id: string, entityId: string, worktreeId: string): Tab {
     color: null,
     sortOrder: 0,
     createdAt: FIXED_TIME,
-    agentSessionAgent: 'claude'
+    agentSessionAgent: 'pi'
   }
 }
 
@@ -205,7 +205,7 @@ it('bounds open background done chat tabs across N and 10N while preserving acti
     const store = useAppStore.getState()
     store.setAgentStatus(
       activeDoneKey,
-      { state: 'done', prompt: 'done', agentType: 'claude' },
+      { state: 'done', prompt: 'done', agentType: 'pi' },
       undefined,
       { updatedAt: FIXED_TIME },
       { tabId: activeDoneTab.id, worktreeId: activeWt },
@@ -213,7 +213,7 @@ it('bounds open background done chat tabs across N and 10N while preserving acti
     )
     store.setAgentStatus(
       bgWorkingKey,
-      { state: 'working', prompt: 'working', agentType: 'claude' },
+      { state: 'working', prompt: 'working', agentType: 'pi' },
       undefined,
       { updatedAt: FIXED_TIME },
       { tabId: bgWorkingTab.id, worktreeId: 'wt-bg-working' },
@@ -221,7 +221,7 @@ it('bounds open background done chat tabs across N and 10N while preserving acti
     )
     store.setAgentStatus(
       bgWaitingKey,
-      { state: 'waiting', prompt: 'waiting', agentType: 'claude' },
+      { state: 'waiting', prompt: 'waiting', agentType: 'pi' },
       undefined,
       { updatedAt: FIXED_TIME },
       { tabId: bgWaitingTab.id, worktreeId: 'wt-bg-waiting' },
@@ -234,7 +234,7 @@ it('bounds open background done chat tabs across N and 10N while preserving acti
         .getState()
         .setAgentStatus(
           key,
-          { state: 'done', prompt: 'done', agentType: 'claude' },
+          { state: 'done', prompt: 'done', agentType: 'pi' },
           undefined,
           { updatedAt: FIXED_TIME + i + 1 },
           { tabId: `tab-bg-${i}`, worktreeId: `wt-bg-${i}` },
@@ -276,7 +276,7 @@ it('bounds open background done chat tabs across N and 10N while preserving acti
     .getState()
     .setAgentStatus(
       evictedKey,
-      { state: 'working', prompt: 'resumed', agentType: 'claude' },
+      { state: 'working', prompt: 'resumed', agentType: 'pi' },
       undefined,
       { updatedAt: FIXED_TIME + 100_000 },
       { tabId: 'tab-bg-0', worktreeId: 'wt-bg-0' },
@@ -333,7 +333,7 @@ it('preserves placed sleeping panes and their resume records when live overflow 
   const makeRecovery = (paneKey: string): SleepingAgentSessionRecord => ({
     paneKey,
     worktreeId: 'wt-sleep',
-    agent: 'claude',
+    agent: 'pi',
     providerSession: { key: 'session_id', id: '00000000-0000-4000-8000-000000000001' },
     prompt: 'done',
     state: 'done',
@@ -353,7 +353,7 @@ it('preserves placed sleeping panes and their resume records when live overflow 
       .getState()
       .setAgentStatus(
         chatPaneKey(`session-live-${i}`),
-        { state: 'done', prompt: 'done', agentType: 'claude' },
+        { state: 'done', prompt: 'done', agentType: 'pi' },
         undefined,
         { updatedAt: FIXED_TIME + 10 + i },
         { tabId: `tab-live-${i}`, worktreeId: `wt-live-${i}` },
@@ -425,7 +425,7 @@ it('evicts in tier order: dead -> fresh unprovable -> live-stale (incl. unconfir
     // 1. Active workspace done (oldest timestamp, protected until last fallback)
     store.setAgentStatus(
       activeDoneKey,
-      { state: 'done', prompt: 'done', agentType: 'claude' },
+      { state: 'done', prompt: 'done', agentType: 'pi' },
       undefined,
       { updatedAt: baseTime },
       { tabId: activeDoneTab.id, worktreeId: activeWt },
@@ -434,7 +434,7 @@ it('evicts in tier order: dead -> fresh unprovable -> live-stale (incl. unconfir
     // 2. Non-host-owned live done that starts fresh at baseTime and expires via takeDue at afterStale
     store.setAgentStatus(
       expiringDoneKey,
-      { state: 'done', prompt: 'done', agentType: 'claude' },
+      { state: 'done', prompt: 'done', agentType: 'pi' },
       undefined,
       { updatedAt: baseTime + 2 },
       { tabId: expiringDoneTab.id, worktreeId: 'wt-expiring' }
@@ -442,7 +442,7 @@ it('evicts in tier order: dead -> fresh unprovable -> live-stale (incl. unconfir
     // 3. Restored unconfirmed live working row (expiresAt = -Infinity -> immediate liveStale)
     store.setAgentStatus(
       unconfirmedKey,
-      { state: 'working', prompt: 'restored', agentType: 'claude', restoredUnconfirmed: true },
+      { state: 'working', prompt: 'restored', agentType: 'pi', restoredUnconfirmed: true },
       undefined,
       { updatedAt: baseTime + 1 },
       { tabId: unconfirmedTab.id, worktreeId: 'wt-unconfirmed' }
@@ -455,7 +455,7 @@ it('evicts in tier order: dead -> fresh unprovable -> live-stale (incl. unconfir
     // 4. Fresh host-owned background done
     store.setAgentStatus(
       freshDoneKey,
-      { state: 'done', prompt: 'done', agentType: 'claude' },
+      { state: 'done', prompt: 'done', agentType: 'pi' },
       undefined,
       { updatedAt: afterStale - 100 },
       { tabId: freshDoneTab.id, worktreeId: 'wt-fresh-done' },
@@ -476,7 +476,7 @@ it('evicts in tier order: dead -> fresh unprovable -> live-stale (incl. unconfir
         .getState()
         .setAgentStatus(
           chatPaneKey(`session-fill-${i}`),
-          { state: 'working', prompt: 'working', agentType: 'claude' },
+          { state: 'working', prompt: 'working', agentType: 'pi' },
           undefined,
           { updatedAt: afterStale },
           { tabId: `tab-fill-${i}`, worktreeId: `wt-fill-${i}` },
@@ -491,7 +491,7 @@ it('evicts in tier order: dead -> fresh unprovable -> live-stale (incl. unconfir
         .getState()
         .setAgentStatus(
           chatPaneKey(`session-ov-${i}`),
-          { state: 'working', prompt: 'working', agentType: 'claude' },
+          { state: 'working', prompt: 'working', agentType: 'pi' },
           undefined,
           { updatedAt: afterStale + i + 1 },
           { tabId: `tab-ov-${i}`, worktreeId: `wt-ov-${i}` },

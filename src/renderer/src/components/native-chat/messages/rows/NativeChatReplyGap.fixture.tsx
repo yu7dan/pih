@@ -27,7 +27,7 @@ function message(id: string, role: NativeChatMessage['role'], text: string): Nat
 
 function ReplyGap({ visual }: { visual: boolean }): React.JSX.Element {
   const session: NativeChatLiveSession = {
-    agent: 'codex',
+    agent: 'pi',
     sessionId: 'reply-gap',
     status: 'ready',
     readPhase: 'ready',

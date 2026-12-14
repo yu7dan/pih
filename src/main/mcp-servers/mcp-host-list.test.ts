@@ -76,8 +76,8 @@ describe("a host's MCP server list", () => {
       { nameGiven: true },
       folder
     )
-    await setMcpServerAgentEnabled(added.id, 'grok', false, folder)
-    await setMcpAgentFileAllowed('cursor', true, folder)
+    await setMcpServerAgentEnabled(added.id, 'pi', false, folder)
+    await setMcpAgentFileAllowed('pi', true, folder)
     const { version } = await mcpServerDetails(added.id, folder)
     // A switch flipped while the editor is open doesn't make its save stale.
     const workspaces = { later: false, on: ['repo-1', 'folder:notes'], off: ['repo-2'] }

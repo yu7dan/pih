@@ -46,12 +46,12 @@ vi.mock('@/store/slices/runtime-status/views/use-runtime-status-view', () => ({
 const args = {
   sessionId: 'session',
   target: { kind: 'local' as const },
-  activeAgent: 'claude',
+  activeAgent: 'pi',
   fence: 1,
   transportEnabled: true
 }
 const scope = structuredAgentSessionDraftScopeKey(args.sessionId)
-const CODEX = { agent: 'codex', options: { model: 'gpt-6.2-sol' } }
+const CODEX = { agent: 'pi', options: { model: 'gpt-6.2-sol' } }
 let disk: ReturnType<typeof createMemoryNativeChatComposerDraftStorage>
 
 beforeEach(async () => {
@@ -80,7 +80,7 @@ afterEach(() => {
 async function pickCodex() {
   const hook = renderHook(() => useNativeChatHarnessSwitch(args))
   await act(async () => {
-    await hook.result.current?.switchTo('codex', CODEX.options, 'GPT-6.2 Sol')
+    await hook.result.current?.switchTo('pi', CODEX.options, 'GPT-6.2 Sol')
   })
   return hook
 }
@@ -129,7 +129,7 @@ it('refuses a pick before saved drafts load, so the saved text survives', async 
   const hook = testing.renderHook(() => fresh.useNativeChatHarnessSwitch(args))
   let accepted: boolean | undefined
   await testing.act(async () => {
-    accepted = await hook.result.current?.switchTo('codex', CODEX.options)
+    accepted = await hook.result.current?.switchTo('pi', CODEX.options)
   })
   expect(accepted).toBe(false)
   const load = await import('../../../drafts/native-chat-composer-draft-load')
@@ -153,7 +153,7 @@ it('refuses a pick after every draft load failed, so the saved text survives', a
     const hook = renderHook(() => useNativeChatHarnessSwitch(args))
     let accepted: boolean | undefined
     await act(async () => {
-      accepted = await hook.result.current?.switchTo('codex', CODEX.options)
+      accepted = await hook.result.current?.switchTo('pi', CODEX.options)
     })
     expect(accepted).toBe(false)
     expect(disk.drafts.get(scope)?.text).toBe('Review the migration')
@@ -173,36 +173,36 @@ it('keeps the pick after a send clears the text', async () => {
 
 it('sends the chat agent explicitly, before any pick and after a pick back', async () => {
   const idle = renderHook(() => useNativeChatHarnessSwitch(args))
-  expect(idle.result.current?.targetSelection).toEqual({ agent: 'claude' })
+  expect(idle.result.current?.targetSelection).toEqual({ agent: 'pi' })
   idle.unmount()
   const hook = await pickCodex()
   await act(async () => {
-    await hook.result.current?.switchTo('claude', { model: 'opus' })
+    await hook.result.current?.switchTo('pi', { model: 'opus' })
   })
   // Picking back to the running agent clears the stored pick; sends still carry the active agent by default.
-  expect(hook.result.current?.targetSelection).toEqual({ agent: 'claude' })
+  expect(hook.result.current?.targetSelection).toEqual({ agent: 'pi' })
   expect(hook.result.current?.pickedTargetSelection).toBeUndefined()
   expect(readNativeChatComposerDraft(scope).targetSelection).toBeUndefined()
 })
 
 it('invalidates a stamped pick once the chat moves to another agent, even if it later returns', async () => {
-  let activeAgent = 'claude'
+  let activeAgent = 'pi'
   const hook = renderHook(() => useNativeChatHarnessSwitch({ ...args, activeAgent }))
   await act(async () => {
-    await hook.result.current?.switchTo('codex', CODEX.options, 'GPT-6.2 Sol')
+    await hook.result.current?.switchTo('pi', CODEX.options, 'GPT-6.2 Sol')
   })
-  expect(hook.result.current?.pendingSwitch?.agent).toBe('codex')
+  expect(hook.result.current?.pendingSwitch?.agent).toBe('pi')
 
   activeAgent = 'antigravity'
   hook.rerender()
   expect(hook.result.current?.pendingSwitch).toBeNull()
-  expect(hook.result.current?.targetSelection).toEqual({ agent: 'antigravity' })
+  expect(hook.result.current?.targetSelection).toEqual({ agent: 'pi' })
   expect(readNativeChatComposerDraft(scope).targetSelection).toBeUndefined()
 
-  activeAgent = 'claude'
+  activeAgent = 'pi'
   hook.rerender()
   expect(hook.result.current?.pendingSwitch).toBeNull()
-  expect(hook.result.current?.targetSelection).toEqual({ agent: 'claude' })
+  expect(hook.result.current?.targetSelection).toEqual({ agent: 'pi' })
   expect(readNativeChatComposerDraft(scope).targetSelection).toBeUndefined()
 })
 
@@ -210,7 +210,7 @@ it('keeps switching unavailable when the gate is off', async () => {
   released.mockReturnValue(false)
   const hook = renderHook(() => useNativeChatHarnessSwitch(args))
   await act(async () => {
-    expect(await hook.result.current?.switchTo('codex')).toBe(false)
+    expect(await hook.result.current?.switchTo('pi')).toBe(false)
   })
   expect(hook.result.current?.targetSelection).toBeUndefined()
 })
@@ -255,13 +255,13 @@ it('marks an unsupported remote host as host-unsupported with 0 extra host-statu
   })
   expect(hostStatusSelector).not.toHaveBeenCalled()
   expect(clientVersion).not.toHaveBeenCalled()
-  expect(control?.selectedAgent).toBe('claude')
+  expect(control?.selectedAgent).toBe('pi')
   expect(control?.pendingSwitch).toBeNull()
   expect(control?.targetSelection).toBeUndefined()
   expect(control?.pickedTargetSelection).toBeUndefined()
   await act(async () => {
-    expect(await control?.switchTo('codex', CODEX.options, 'GPT-6.2 Sol')).toBe(false)
-    expect(await control?.switchTo('claude', { model: 'opus' })).toBe(true)
+    expect(await control?.switchTo('pi', CODEX.options, 'GPT-6.2 Sol')).toBe(false)
+    expect(await control?.switchTo('pi', { model: 'opus' })).toBe(true)
   })
   await nativeChatComposerDraftWritesSettled()
   expect(readNativeChatComposerDraft(scope).targetSelection).toBeUndefined()

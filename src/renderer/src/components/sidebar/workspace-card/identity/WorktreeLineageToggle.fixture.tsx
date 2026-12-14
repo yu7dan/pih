@@ -48,7 +48,7 @@ const tabs: Tab[] = children.slice(0, 3).map((child, index) => ({
   id: `chat-${child.id}`,
   entityId: `11111111-1111-4111-8111-11111111111${index}`,
   contentType: 'agent-session',
-  agentSessionAgent: 'codex',
+  agentSessionAgent: 'pi',
   worktreeId: child.id,
   groupId: 'preview',
   executionHostId: 'local',
@@ -61,7 +61,7 @@ const tabs: Tab[] = children.slice(0, 3).map((child, index) => ({
 const entries: AgentStatusEntry[] = tabs.map((tab, index) => ({
   paneKey: chatPaneKey(tab.entityId),
   worktreeId: tab.worktreeId,
-  agentType: 'codex',
+  agentType: 'pi',
   prompt: '',
   state: index === 0 ? 'working' : index === 1 ? 'waiting' : 'done',
   updatedAt: Date.now(),

@@ -16,7 +16,7 @@ function answered(text: string): string {
     joinedAfter: 0,
     name: 'Nightly builds',
     avatar: mascotAvatar('F1'),
-    agent: 'claude',
+    agent: 'pi',
     requestId: 'msg_000000000001',
     state: 'sent',
     reply: { kind: 'answer', text }

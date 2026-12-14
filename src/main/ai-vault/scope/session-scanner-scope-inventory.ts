@@ -9,7 +9,6 @@ import { createAiVaultScopeCwdMatcher } from '../../../shared/ai-vault/scanning/
 import type { CwdBucketLayout } from './session-cwd-bucket-layouts'
 import type { FileWithMtime } from '../session-scanner-types'
 import {
-  cachedProjectDirCwd,
   cwdBucketScopePrefixes,
   listProjectDirs,
   collectBucketFiles,
@@ -73,7 +72,6 @@ export async function inventoryCwdBucketFiles(
     }
   }
   const prefixes = cwdBucketScopePrefixes(layout, args.scopePaths)
-  const inScope = createAiVaultScopeCwdMatcher(args.scopePaths)
   let index = 0
   for (const rootDir of args.rootDirs.flatMap(layout.bucketDirs ?? ((dir) => [dir]))) {
     throwIfAiVaultScanCancelled(args.signal)
@@ -91,17 +89,7 @@ export async function inventoryCwdBucketFiles(
       )
       for (const directory of directories) {
         await yieldScanInventory(index++, args.signal)
-        let unverified = false
-        if (layout.agent === 'claude') {
-          const cwd = await cachedProjectDirCwd(directory, record, layout.agent, args.signal)
-          // No cwd found, or a folder sharing the lossy name: without a recency pass, the parse decides.
-          if (!inScope(cwd, directory)) {
-            if (!args.scopeOnly) {
-              continue
-            }
-            unverified = true
-          }
-        }
+        const unverified = false
         const paths: string[] = []
         try {
           const entries = await wslGatedReaddir(directory, 'scan', args.signal)
@@ -151,7 +139,7 @@ export async function selectCwdBucketFiles(
     await collectBucketFiles({
       paths: directory.paths,
       agent: layout.agent,
-      inScope: layout.agent !== 'claude' ? inScope : undefined,
+      inScope,
       issues: record,
       collected: directory.unverified ? unverified : collected,
       ...(inventory.scopeOnly ? { unknown: unverified } : {}),

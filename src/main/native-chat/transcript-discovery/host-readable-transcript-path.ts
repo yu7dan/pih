@@ -302,7 +302,7 @@ export async function wslAgentSessionsDirs(
   if (platform !== 'win32') {
     return []
   }
-  const additionalHomes = agent === 'codex' ? (getAdditionalCodexHomePaths?.() ?? []) : []
+  const additionalHomes: readonly string[] = []
   const [homeDirs, runningAdditionalHomes] = await Promise.all([
     deps.wslSnapshot
       ? snapshotHomeDirs(deps.wslSnapshot)

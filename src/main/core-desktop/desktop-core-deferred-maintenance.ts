@@ -99,14 +99,6 @@ export function scheduleDeferredMaintenance(
       })
     worktreeRemovalLifetime.resume(() => runtime.finishInterruptedWorktreeRemovals())
   })
-  // Defer noncritical plugin-file refresh past first paint.
-  afterFirstWindow(() => {
-    void import('../opencode/status-hooks/opencode-status-plugin-startup-refresh')
-      .then(({ refreshInstalledOpenCodeStatusPlugins }) =>
-        refreshInstalledOpenCodeStatusPlugins(store.getSettings())
-      )
-      .catch((error) => console.warn('[opencode] Failed to refresh status plugins:', error))
-  })
   if (process.platform === 'win32') {
     afterFirstWindow(() => {
       void import('../telemetry/wsl-usage-reporter')

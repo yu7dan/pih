@@ -120,9 +120,6 @@ const SESSION_SCANNER_CLOSURE_BUDGETS: Readonly<
   // Carries the shared packed-worker-zodfree bucket, which grew ~15 KB with the GitHub cache writer
   // (#60825: 2.86 s of sync SQLite off main); splitting that bucket per consumer is the real lever.
   'profile-state-writer-worker-entry': 1040 * 1024,
-  'codex-project-trust-worker-entry': 1024 * 1024,
-  'codex-history-disk-usage-worker-entry': 1024 * 1024,
-  'codex-rollout-history-references-worker-entry': 1024 * 1024,
   'computer-sidecar': 1024 * 1024,
   'github-cache-writer-worker-entry': 1024 * 1024,
   'parcel-watcher-process-entry': 1024 * 1024,
@@ -148,10 +145,7 @@ const ZOD_ISOLATED_CLOSURE_BUDGETS: Readonly<
 
 const PACKED_WORKER_CLOSURE_BUDGETS: Readonly<Record<string, number>> = {
   'backend-entry': 3.5 * 1024 * 1024,
-  'usage-scan-worker-entry': 5 * 1024 * 1024,
-  'codex-account-copies-worker-entry': 5 * 1024 * 1024,
-  'claude-conversation-fork-worker-entry': 5 * 1024 * 1024,
-  'claude-profile-setup-worker-entry': 5 * 1024 * 1024
+  'usage-scan-worker-entry': 5 * 1024 * 1024
 }
 
 /**

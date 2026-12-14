@@ -102,10 +102,9 @@ async function discoverInstalledSkill(input: {
     const wslDistro = input.wslDistro
     const providerRootOverrides = input.providerRootOverrides
       ? Object.fromEntries(
-          Object.entries(input.providerRootOverrides).map(([provider, root]) => [
-            provider,
-            toWslDiscoveryPath(root, wslDistro)
-          ])
+          Object.entries(input.providerRootOverrides).flatMap(([provider, root]) =>
+            typeof root === 'string' ? [[provider, toWslDiscoveryPath(root, wslDistro)]] : []
+          )
         )
       : undefined
     return discoverSkillsInWsl({

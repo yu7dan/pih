@@ -45,7 +45,7 @@ function remoteChat(sessionId: string) {
     id: structuredAgentSessionTabId(sessionId),
     entityId: sessionId,
     worktreeId: 'wt-wsl',
-    agentSessionAgent: 'claude',
+    agentSessionAgent: 'pi',
     executionHostId: HOST
   })
 }
@@ -277,7 +277,7 @@ describe('this computer’s rows while a remote host has lineage', () => {
       id: structuredAgentSessionTabId('local-worker'),
       entityId: 'local-worker',
       worktreeId: 'wt-local',
-      agentSessionAgent: 'claude',
+      agentSessionAgent: 'pi',
       executionHostId: 'local'
     })
     useAppStore.setState({

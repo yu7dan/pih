@@ -79,7 +79,7 @@ function listedChat(sessionId: string) {
         id: `agent-session:${sessionId}`,
         sessionId,
         title: 'Restored chat',
-        agent: 'codex',
+        agent: 'pi',
         isActive: true
       }
     ],
@@ -107,7 +107,7 @@ it('opens a revealed paired chat from the list before any subscription frame arr
     }
     if (method === 'agentSession.reveal') {
       revealed = true
-      return { ok: true, sessionId: CHAT, workspaceId: WT, agent: 'codex' }
+      return { ok: true, sessionId: CHAT, workspaceId: WT, agent: 'pi' }
     }
     return revealed ? listedChat(CHAT) : makeSnapshot([])
   })
@@ -149,7 +149,7 @@ it('keeps the newer workspace selection after a pending paired reveal completes'
     executionHostId: 'runtime:web-env-1',
     activate: false
   })
-  reveal.resolve({ ok: true, sessionId: CHAT, workspaceId: WT, agent: 'codex' })
+  reveal.resolve({ ok: true, sessionId: CHAT, workspaceId: WT, agent: 'pi' })
   const accepted = await opening
   expect(useAppStore.getState().activeWorktreeId).toBe('repo::/new-selection')
   expect(accepted).toBe(false)
@@ -198,7 +198,7 @@ it('keeps the latest chat open when the older reveal finishes first', async () =
       executionHostId: 'runtime:web-env-1',
       activate: false
     })
-    calls[index].reveal.resolve({ ok: true, sessionId, workspaceId: worktreeId, agent: 'codex' })
+    calls[index].reveal.resolve({ ok: true, sessionId, workspaceId: worktreeId, agent: 'pi' })
     await (index === 0 ? first : second)
   }
   expect(await duplicate).toEqual(await second)
@@ -332,7 +332,7 @@ it('never falls through to the raw member chat on a miss and retries cleanly', a
   rpc.mockResolvedValueOnce({ groups: [room] })
 
   const opened = await activateAiVaultStructuredSession(
-    { structuredSession: { sessionId: missingMember, workspaceId: WT }, agent: 'codex' },
+    { structuredSession: { sessionId: missingMember, workspaceId: WT }, agent: 'pi' },
     {
       deps: {
         activate: vi.fn(),
@@ -345,7 +345,7 @@ it('never falls through to the raw member chat on a miss and retries cleanly', a
       },
       retry: () =>
         activateAiVaultStructuredSession(
-          { structuredSession: { sessionId: missingMember, workspaceId: WT }, agent: 'codex' },
+          { structuredSession: { sessionId: missingMember, workspaceId: WT }, agent: 'pi' },
           undefined,
           { kind: 'local' }
         )
@@ -356,7 +356,7 @@ it('never falls through to the raw member chat on a miss and retries cleanly', a
   expect(opened).toBe(false)
   expect(rpc.mock.calls).toEqual([['bots.groups.list']])
   expect(unavailable).toHaveBeenCalledWith(
-    'codex',
+    'pi',
     expect.objectContaining({ detail: 'Group room not found.', retry: expect.any(Function) })
   )
 
@@ -445,14 +445,14 @@ it('routes /resume picks of a group member session through room opening even whe
   const currentTab = useAppStore.getState().createUnifiedTab(WT, 'agent-session', {
     entityId: 'bot-home-chat',
     label: 'Home',
-    agentSessionAgent: 'codex'
+    agentSessionAgent: 'pi'
   })
 
   const resumed = resumeAiVaultSessionHere({
     session: {
       id: 'row-1',
       executionHostId: 'local',
-      agent: 'codex',
+      agent: 'pi',
       sessionId: GROUP_MEMBER,
       title: 'Research',
       cwd: '/tmp/home',
@@ -475,7 +475,7 @@ it('routes /resume picks of a group member session through room opening even whe
     here: {
       tabId: currentTab.id,
       workspaceId: WT,
-      agent: 'codex',
+      agent: 'pi',
       dismiss,
       confirm: vi.fn(async () => true)
     },

@@ -52,7 +52,7 @@ const ProblemsRequestId = lazyZodSchema(() => z.string().regex(/^[A-Za-z0-9_-]{1
 
 export const McpServerProblems = lazyZodSchema(() =>
   z.object({
-    agent: z.enum(['claude', 'codex']).optional(),
+    agent: z.enum(['pi']).optional(),
     scope: z.enum(['all', 'remote']).optional(),
     /** Check only these servers (a chat's own); all of the list's when absent. */
     ids: z.array(ServerId).max(256).optional(),

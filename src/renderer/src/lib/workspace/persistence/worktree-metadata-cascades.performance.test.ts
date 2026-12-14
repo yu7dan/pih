@@ -125,7 +125,7 @@ describe('renderer activity Set reuse and worktreesByRepo cascade contracts', ()
           groupId: 'g-1',
           worktreeId: 'repo::/a',
           contentType: 'agent-session',
-          agentSessionAgent: 'codex',
+          agentSessionAgent: 'pi',
           label: 'Chat 1',
           customLabel: null,
           color: null,

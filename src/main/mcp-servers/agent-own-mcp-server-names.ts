@@ -16,10 +16,8 @@ import { mcpHostServerNameOfEntry } from './agent-files/mcp-agent-file-entry'
 import { MCP_CONFIG_AGENTS, type McpConfigAgent } from './agent-configs/agent-mcp-config-locations'
 
 /** A chat agent whose config is another agent's files. */
-const CONFIG_AGENT_OF: Readonly<Record<string, McpConfigAgent>> = { opencode2: 'opencode' }
-
 const configAgentOf = (agent: string): McpConfigAgent | null =>
-  CONFIG_AGENT_OF[agent] ?? MCP_CONFIG_AGENTS.find((known) => known === agent) ?? null
+  MCP_CONFIG_AGENTS.find((known) => known === agent) ?? null
 
 export type AgentOwnMcpConfig = {
   /** Names the agent's files hold here, readable entries or not; a name may repeat. */

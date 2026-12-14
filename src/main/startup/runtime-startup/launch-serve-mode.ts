@@ -58,7 +58,7 @@ export async function launchServeMode(
     runtime,
     prepareCodexRuntimeHomeForLaunch,
     () => state.store!.getSettings(),
-    (target) => state.core.claudeRuntimeAuth!.prepareForClaudeLaunch(target),
+    async () => null,
     state.store!,
     prepareCodexSessionResumeForLaunch,
     { onCodexHomePtySpawned: handleCodexHomePtySpawned, onPtyExit: handlePtyExit }
@@ -109,7 +109,7 @@ export async function launchServeMode(
   const store = state.store!
   setupHeadlessServeAutoUpdater(state.nativeSettings!, runtime, {
     onBeforeUpdateQuit: () =>
-      preserveStateBeforeUpdateRestart({ codexRuntimeHome: state.core.codexRuntimeHome, store }),
+      preserveStateBeforeUpdateRestart({ store }),
     onBeforeUpdateQuitFailure: 'abort',
     isServeMode: true
   })

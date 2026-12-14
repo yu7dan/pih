@@ -15,7 +15,7 @@ const thread: AgentPaneThread = {
   worktree,
   repo: null,
   tab: makeTab({ id: 'terminal', worktreeId: worktree.id, title: 'Activity tab' }),
-  agentType: 'codex',
+  agentType: 'pi',
   currentAgentState: null,
   currentAgentEntry: null,
   responsePreview: '',

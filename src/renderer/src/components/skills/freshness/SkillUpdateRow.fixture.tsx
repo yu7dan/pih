@@ -141,7 +141,7 @@ export const linkCopy = rowFixture([
     { kind: 'link', target: '/opt/skills/orca-cli' },
     {
       role: 'agent',
-      agents: ['claude'],
+      agents: ['pi'],
       reason: 'other'
     }
   )
@@ -153,7 +153,7 @@ export const fileCopy = rowFixture([
 
 /** A copy under a former skill name stays visible and is never offered for Replace. */
 export const formerNameCopy = rowFixture([
-  leave(FORMER, WITH_EXTRAS, { role: 'agent', agents: ['codex'], replaceable: false })
+  leave(FORMER, WITH_EXTRAS, { role: 'agent', agents: ['pi'], replaceable: false })
 ])
 
 // Long locales at the dialog's narrow width: the backup lines must wrap, not clip.

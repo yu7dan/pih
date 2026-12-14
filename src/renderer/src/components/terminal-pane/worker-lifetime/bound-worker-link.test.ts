@@ -4,7 +4,7 @@ import { boundWorkerLink, findBoundWorkerTab } from './bound-worker-link'
 
 const worktreeId = 'repo::/wt/child'
 const workerPane = 'tab-worker:11111111-1111-4111-8111-111111111111'
-const boundTo = { paneKey: workerPane, worktreeId, name: 'Fix the parser', agent: 'claude' }
+const boundTo = { paneKey: workerPane, worktreeId, name: 'Fix the parser', agent: 'pi' }
 
 function tab(id: string, title: string): TerminalTab {
   return {

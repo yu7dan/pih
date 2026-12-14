@@ -25,7 +25,6 @@ import {
   type PluginHookRemoval
 } from '../agent-hooks/installation/opencode-pi-plugin-hook-files'
 import type { OrcaInstallIdentity } from './orca-install-identity'
-import { forgetClaudeAgentViewMarkers } from '../claude/agent-view/agent-view-uninstall'
 import { collapseHomePath } from '../../shared/skills/bundled/bundled-skill-locations'
 import { describeOrcaUninstallPath } from './orca-uninstall-path-display'
 import {
@@ -58,7 +57,7 @@ export type OrcaUninstallHost = {
   stopTerminalDaemon: () => Promise<void>
 }
 
-const PLUGIN_AGENTS: ReadonlySet<string> = new Set(['opencode', 'pi', 'omp', 'prime-agent'])
+const PLUGIN_AGENTS: ReadonlySet<string> = new Set(['pi'])
 
 function isOrcaOwnedCli(status: CliInstallStatus | null): status is CliInstallStatus {
   return status !== null && (status.state === 'installed' || status.state === 'stale')
@@ -172,10 +171,6 @@ async function runAgentHooks(
           })
         ).map((status) => [status.agent, status])
   )
-  const claude = statuses.get('claude')
-  if (claude && registryOutcome(claude).state === 'removed') {
-    await forgetClaudeAgentViewMarkers().catch(() => {})
-  }
   return update((entry) => {
     const plugin = pluginRemovals.get(entry.agent)
     if (plugin) {

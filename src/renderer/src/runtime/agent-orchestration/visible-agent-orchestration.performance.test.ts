@@ -21,7 +21,7 @@ function chatTab(worktreeId: string, sessionId: string, title = 'chat'): Tab {
     entityId: sessionId,
     groupId: `group-${worktreeId}`,
     worktreeId,
-    agentSessionAgent: 'claude',
+    agentSessionAgent: 'pi',
     executionHostId: 'local',
     label: title,
     createdAt: 0

@@ -13,7 +13,7 @@ it('detects only chats still pending in the active resume run', () => {
   const chat: ResumeCandidate = {
     sessionId: 'chat-a',
     workspaceId: 'example-workspace',
-    agent: 'codex',
+    agent: 'pi',
     trigger: 'quit',
     latestPrompt: 'Example prompt',
     recordedAt: 1
@@ -41,7 +41,7 @@ it('detects only chats still pending in the active resume run', () => {
 const candidate = (sessionId: string): ResumeCandidate => ({
   sessionId,
   workspaceId: 'example-workspace',
-  agent: 'claude',
+  agent: 'pi',
   trigger: 'update',
   latestPrompt: 'Example prompt',
   recordedAt: 1

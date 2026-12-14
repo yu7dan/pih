@@ -8,7 +8,7 @@ export const DAY = 24 * HOUR
 const NOW = Date.now()
 
 export type AdoptionAgent = {
-  agent?: 'claude' | 'codex'
+  agent?: 'pi' | 'pi'
   state: 'working' | 'done' | 'waiting' | 'blocked'
   asked: string
   said: string
@@ -103,7 +103,7 @@ export function adoptionRow(
       address: agent.handle,
       parentPaneKey: null,
       state: agent.state,
-      agentType: agent.agent ?? 'claude',
+      agentType: agent.agent ?? 'pi',
       prompt: agent.asked,
       taskTitle: null,
       displayName: null,

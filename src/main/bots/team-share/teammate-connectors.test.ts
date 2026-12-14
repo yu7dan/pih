@@ -49,7 +49,7 @@ vi.mock('../../composio/composio-setup-homes', async (importOriginal) => {
 vi.mock('../bot-tools-host', async (importOriginal) => ({
   ...(await importOriginal<typeof BotToolsHost>()),
   listBotTools: vi.fn(async (): Promise<BotTools> => ({
-    agent: 'claude',
+    agent: 'pi',
     own: [
       {
         name: 'vercel',
@@ -69,7 +69,7 @@ vi.mock('../bot-tools-file', async (importOriginal) => ({
 
 const AGENT: Bot = makeTestBot({
   id: 'bot-shared',
-  agent: 'claude',
+  agent: 'pi',
   folderWorkspaceId: 'home-shared',
   members: [{ id: 'U1', name: 'Sam', source: 'slack', workspaceId: 'T1' }],
   slack: { appId: 'A1', teamId: 'T1', ownerUserId: 'owner-user' },

@@ -129,7 +129,7 @@ export function usePersistedAiVaultViewOptions(localAgents?: readonly AiVaultAge
       ),
     []
   )
-  const [localDisabledAgents, setLocalDisabledAgents] = useState(() =>
+  const [localDisabledAgents, setLocalDisabledAgents] = useState<AiVaultAgent[] | null>(() =>
     localAgents ? AI_VAULT_AGENTS.filter((agent) => !localAgents.includes(agent)) : null
   )
   const local = localDisabledAgents !== null

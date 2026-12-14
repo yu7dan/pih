@@ -17,7 +17,7 @@ const noop = (): void => {}
 const chats: ResumeCandidate[] = Array.from({ length: 25 }, (_, index) => ({
   sessionId: `hover-chat-${index}`,
   workspaceId: 'demo-workspace',
-  agent: 'claude',
+  agent: 'pi',
   trigger: 'quit',
   latestPrompt: `Demo task ${index}`,
   recordedAt: NOW - 60_000

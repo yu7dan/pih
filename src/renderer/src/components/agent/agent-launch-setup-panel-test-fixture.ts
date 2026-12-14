@@ -5,9 +5,9 @@ import { clearNativeChatComposerDraftsForTests } from '../native-chat/drafts/nat
 import type { AgentPickerEntry } from '../../../../shared/agent-launch/picker/agent-launch-picker'
 
 export const entry: AgentPickerEntry = {
-  agent: 'claude',
+  agent: 'pi',
   label: 'Claude',
-  rows: [{ agent: 'claude', kind: 'terminal' }],
+  rows: [{ agent: 'pi', kind: 'terminal' }],
   surfaces: ['chat', 'terminal'],
   defaultSurface: 'terminal',
   terminal: { permissionMode: 'ask' },

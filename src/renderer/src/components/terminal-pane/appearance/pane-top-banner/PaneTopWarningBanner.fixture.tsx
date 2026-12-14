@@ -20,7 +20,7 @@ const BOUND_FINISHED: WorkerAutoCloseState = {
     paneKey: 'tab-1:leaf-1',
     worktreeId: null,
     name: 'Refactor the settings migration and verify every platform',
-    agent: 'claude'
+    agent: 'pi'
   }
 }
 

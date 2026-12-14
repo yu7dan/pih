@@ -33,7 +33,7 @@ const host = (
 const ids = (prefix: string, count: number) =>
   Array.from({ length: count }, (_, i) => `${prefix}${i}`)
 
-const update = (agent: 'claude' | 'codex', installed: string, latest: string, hostKey = '') => ({
+const update = (agent: 'pi' | 'pi', installed: string, latest: string, hostKey = '') => ({
   hostKey,
   agent,
   update: {
@@ -46,13 +46,13 @@ const update = (agent: 'claude' | 'codex', installed: string, latest: string, ho
   run: null
 })
 const CLI_GROUPS: AgentCliUpdateGroup[] = [
-  { hostKey: '', label: null, rows: [update('claude', '2.1.250', '2.1.327')] }
+  { hostKey: '', label: null, rows: [update('pi', '2.1.250', '2.1.327')] }
 ]
 const TWO_CLI_GROUPS: AgentCliUpdateGroup[] = [
   {
     hostKey: '',
     label: null,
-    rows: [update('claude', '2.1.250', '2.1.327'), update('codex', '0.140.0', '0.170.0')]
+    rows: [update('pi', '2.1.250', '2.1.327'), update('pi', '0.140.0', '0.170.0')]
   }
 ]
 const FAILED_RUN = {
@@ -66,7 +66,7 @@ const FAILED_CLI_GROUPS: AgentCliUpdateGroup[] = [
   {
     hostKey: '',
     label: null,
-    rows: [{ ...update('claude', '2.1.250', '2.1.327'), run: FAILED_RUN }]
+    rows: [{ ...update('pi', '2.1.250', '2.1.327'), run: FAILED_RUN }]
   }
 ]
 // Two computers: a failed run with verbose output, a CLI that can only be updated by hand, and the
@@ -76,21 +76,21 @@ const MULTI_HOST_CLI_GROUPS: AgentCliUpdateGroup[] = [
     hostKey: '',
     // The real hook names this computer once another host is listed.
     label: 'This computer',
-    rows: [{ ...update('claude', '2.1.250', '2.1.327'), run: FAILED_RUN }]
+    rows: [{ ...update('pi', '2.1.250', '2.1.327'), run: FAILED_RUN }]
   },
   {
     hostKey: 'env-build',
     label: 'build-box-upstairs-office-render-node-2-with-a-very-long-unbroken-name',
     rows: [
       {
-        ...update('codex', '0.140.0', '0.170.0', 'env-build'),
+        ...update('pi', '0.140.0', '0.170.0', 'env-build'),
         update: {
-          ...update('codex', '0.140.0', '0.170.0').update,
+          ...update('pi', '0.140.0', '0.170.0').update,
           runnable: false
         }
       },
       // The same CLI as on this computer, so each Update must name its computer.
-      update('claude', '2.1.250', '2.1.327', 'env-build')
+      update('pi', '2.1.250', '2.1.327', 'env-build')
     ]
   }
 ]

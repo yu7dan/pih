@@ -345,7 +345,7 @@ describe('bot-group missing-operation gating, rejected ops, and room-order legac
       const hiddenBox: { current: BotGroupSession | null } = { current: null }
       const hiddenTurn = {
         sessionId: hiddenSessionId,
-        agent: 'codex' as const,
+        agent: 'pi' as const,
         operationIds: journal100.operationIds
       }
       const hiddenView = render(
@@ -401,7 +401,7 @@ describe('bot-group missing-operation gating, rejected ops, and room-order legac
       render(
         <BotGroupSessionReader
           target={TARGET}
-          turn={{ sessionId: smallSessionId, agent: 'codex', operationIds: journal50.operationIds }}
+          turn={{ sessionId: smallSessionId, agent: 'pi', operationIds: journal50.operationIds }}
           visible
           report={(_id, session) => {
             smallBox.current = session
@@ -451,7 +451,7 @@ describe('bot-group missing-operation gating, rejected ops, and room-order legac
     render(
       <BotGroupSessionReader
         target={TARGET}
-        turn={{ sessionId, agent: 'codex', operationIds: journal.operationIds }}
+        turn={{ sessionId, agent: 'pi', operationIds: journal.operationIds }}
         visible
         report={(_id, session) => {
           box.current = session
@@ -483,7 +483,7 @@ describe('bot-group missing-operation gating, rejected ops, and room-order legac
     render(
       <BotGroupSessionReader
         target={TARGET}
-        turn={{ sessionId, agent: 'codex', operationIds: journal.operationIds }}
+        turn={{ sessionId, agent: 'pi', operationIds: journal.operationIds }}
         visible
         report={(_id, session) => {
           box.current = session
@@ -514,7 +514,7 @@ describe('bot-group missing-operation gating, rejected ops, and room-order legac
     render(
       <BotGroupSessionReader
         target={TARGET}
-        turn={{ sessionId, agent: 'codex', operationIds }}
+        turn={{ sessionId, agent: 'pi', operationIds }}
         visible
         report={(_id, session) => {
           box.current = session
@@ -569,7 +569,7 @@ describe('bot-group missing-operation gating, rejected ops, and room-order legac
     render(
       <BotGroupSessionReader
         target={TARGET}
-        turn={{ sessionId, agent: 'codex', operationIds: journal.operationIds }}
+        turn={{ sessionId, agent: 'pi', operationIds: journal.operationIds }}
         visible
         report={(_id, session) => {
           box.current = session

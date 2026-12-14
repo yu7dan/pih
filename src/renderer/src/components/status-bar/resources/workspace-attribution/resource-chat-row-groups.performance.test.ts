@@ -19,7 +19,7 @@ function sample(path: string, memory: number, terminal = false): WorktreeMemory 
     sessions: terminal ? [{ sessionId: `pty-${path}`, paneKey: null, pid: 7, cpu: 1, memory }] : [],
     chats: terminal
       ? undefined
-      : [{ agentSessionId: `chat-${path}`, agent: 'claude', name: 'Chat', cpu: 1, memory }]
+      : [{ agentSessionId: `chat-${path}`, agent: 'pi', name: 'Chat', cpu: 1, memory }]
   }
 }
 
@@ -101,7 +101,7 @@ describe('Resource Manager chat row reuse', () => {
       const row = sample('/m', 10, true)
       const chat = (id: string, memory: number) => ({
         agentSessionId: id,
-        agent: 'claude',
+        agent: 'pi',
         name: 'Chat',
         cpu: 1,
         memory

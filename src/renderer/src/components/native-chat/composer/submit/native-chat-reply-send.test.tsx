@@ -47,7 +47,7 @@ function fixture(accept: boolean | (() => Promise<boolean>)) {
     send: vi.fn(() => (typeof accept === 'function' ? accept() : accept)),
     dispatchCommand: (text) =>
       dispatchStructuredAgentSessionComposerCommand(text, {
-        agent: 'codex',
+        agent: 'pi',
         snapshot: [],
         invokeAction: async () => true,
         setOption: async () => true
@@ -67,7 +67,7 @@ function fixture(accept: boolean | (() => Promise<boolean>)) {
   const hook = renderHook(() => {
     const draft = useNativeChatDraft(scope, () => false)
     return useNativeChatStructuredComposerSend({
-      agent: 'codex',
+      agent: 'pi',
       draftScopeKey: scope,
       imageAttachments: [],
       structuredTransport: transport,
@@ -329,7 +329,7 @@ describe('replying to a message from a terminal chat', () => {
   ) {
     const hook = renderHook(() =>
       useNativeChatPtyComposerSend({
-        agent: 'codex',
+        agent: 'pi',
         draft,
         draftScopeKey: ptyScope,
         imageAttachments: imagePaths.map((path) => ({ path })),
@@ -392,7 +392,7 @@ describe('replying to a message from a terminal chat', () => {
       send()
     })
     expect(runtimeSend.sendWithImages).toHaveBeenCalledWith(
-      'codex',
+      'pi',
       'pty-1',
       '> Replying to the earlier message from Codex:\n> Updated the three cards.\n> The Continue button is blue now.\n\n/Users/me/shot.png looks off',
       ['/tmp/shot.png'],
@@ -441,7 +441,7 @@ describe('replying to a message from a terminal chat', () => {
       commandWithImage()
     })
     expect(runtimeSend.sendWithImages).toHaveBeenCalledWith(
-      'codex',
+      'pi',
       'pty-1',
       '/review',
       ['/tmp/shot.png'],
@@ -488,7 +488,7 @@ describe('sent replies keep no record of the message they answered', () => {
     })
     const { result } = renderHook(() =>
       useNativeChatPtyComposerSend({
-        agent: 'codex',
+        agent: 'pi',
         draft: 'Why blue?',
         draftScopeKey: 'pane:unsent',
         imageAttachments: [],

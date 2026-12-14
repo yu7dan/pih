@@ -2,7 +2,6 @@ import {
   AI_VAULT_AGENTS,
   AI_VAULT_SCOPE_PATHS_MAX_COUNT,
   AI_VAULT_SEARCH_SORTS,
-  type AiVaultAgent,
   type AiVaultSearchSort
 } from '../contracts/ai-vault-types'
 import { resolveSessionSearchLimit } from './ai-vault-search-limit'
@@ -98,7 +97,7 @@ function parseFilters(raw: unknown): NonNullable<AiVaultSearchRequest['filters']
       raw.agents,
       (agent) => VALID_AGENTS.has(agent),
       'Invalid search agents filter.'
-    ) as AiVaultAgent[]
+    ) as never
   }
   if (raw.scopePaths !== undefined) {
     filters.scopePaths = copyCheckedStrings(

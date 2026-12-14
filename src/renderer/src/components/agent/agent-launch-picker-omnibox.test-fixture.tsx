@@ -32,8 +32,8 @@ function mountOmniboxEntries(root: Root, launch: (...args: unknown[]) => void) {
       nativeChatProviders: {},
       agentPermissionDefault: 'own'
     },
-    localDetectedAgentIdsByContext: { host: ['codex'] },
-    ensureDetectedAgents: async () => ['codex']
+    localDetectedAgentIdsByContext: { host: ['pi'] },
+    ensureDetectedAgents: async () => ['pi']
   })
   function Entries({ search }: { search: boolean }) {
     const model = useNewTabAgentMenuRows(worktree.id, true, { kind: 'local', contextKey: 'host' })

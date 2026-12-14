@@ -58,7 +58,7 @@ it('keeps rename identity across createdAt and agent updates while superseding o
   const first = captureStructuredChatRename(store.get, remoteChat)
   const second = captureStructuredChatRename(store.get, remoteChat)
 
-  store.show([{ ...remoteChat, createdAt: 2, agentSessionAgent: 'claude' }])
+  store.show([{ ...remoteChat, createdAt: 2, agentSessionAgent: 'pi' }])
 
   expect(first.current()).toBe(false)
   expect(first.stopped()).toBe('superseded')

@@ -30,7 +30,7 @@ function worker(
     name,
     title,
     model: 'gpt-6.1-sol',
-    agent: 'codex',
+    agent: 'pi',
     state,
     changedAt: minutes(startedMinutesAgo),
     startedAt: minutes(startedMinutesAgo),

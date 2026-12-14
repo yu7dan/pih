@@ -216,7 +216,7 @@ it.each([
           groupId,
           worktreeId,
           contentType: chatVisible ? 'agent-session' : 'terminal',
-          agentSessionAgent: chatVisible ? 'codex' : undefined,
+          agentSessionAgent: chatVisible ? 'pi' : undefined,
           label: 'Viewed tab',
           customLabel: null,
           color: null,

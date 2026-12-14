@@ -25,7 +25,7 @@ function bot(id: string, name: string, fields: Partial<Bot> = {}): Bot {
     hostId: 'local',
     folder: id,
     folderWorkspaceId: `fw-${id}`,
-    agent: 'claude',
+    agent: 'pi',
     avatar: null,
     paused: false,
     notifications: {
@@ -64,7 +64,7 @@ function session(
   return {
     paneKey: chatPaneKey(sessionId),
     worktreeId: folderWorkspaceKey(owner.folderWorkspaceId),
-    agentType: 'claude',
+    agentType: 'pi',
     prompt: '',
     stateStartedAt: fields.updatedAt,
     stateHistory: [],
@@ -83,7 +83,7 @@ function thread(
     source,
     externalId: `T1:${sessionId}`,
     sessionId,
-    agent: 'claude',
+    agent: 'pi',
     paneKey: chatPaneKey(sessionId),
     title,
     place,
@@ -178,15 +178,15 @@ function worker(id: string, displayName: string): Worktree {
 
 // The agents working in each worker line, as the line's logos and hover card read them.
 const workerAgentRows: [string, string, string, AgentStatusEntry['state']][] = [
-  ['flaky', 'flaky', 'claude', 'working'],
-  ['docs', 'docs', 'codex', 'working'],
-  ['sweep', 'sweep-1', 'claude', 'working'],
-  ['sweep', 'sweep-2', 'claude', 'working'],
-  ['sweep', 'sweep-3', 'codex', 'working'],
+  ['flaky', 'flaky', 'pi', 'working'],
+  ['docs', 'docs', 'pi', 'working'],
+  ['sweep', 'sweep-1', 'pi', 'working'],
+  ['sweep', 'sweep-2', 'pi', 'working'],
+  ['sweep', 'sweep-3', 'pi', 'working'],
   ['sweep', 'sweep-4', 'gemini', 'blocked'],
   ['sweep', 'sweep-5', 'grok', 'working'],
-  ['pair', 'pair-1', 'claude', 'working'],
-  ['pair', 'pair-2', 'codex', 'working']
+  ['pair', 'pair-1', 'pi', 'working'],
+  ['pair', 'pair-2', 'pi', 'working']
 ]
 const workerAgents: AgentStatusEntry[] = workerAgentRows.map(
   ([worktreeId, pane, agentType, state]) => ({

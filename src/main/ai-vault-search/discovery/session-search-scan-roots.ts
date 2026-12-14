@@ -123,22 +123,11 @@ export function sameSessionSearchRoots(
 }
 
 function comparableRootFields(roots: SessionSearchScanRoots): string[] {
-  const { wslOpenCodeReaders, folderWorkspacePathsById: _folderPaths, ...pathRoots } = roots
+  const { folderWorkspacePathsById: _folderPaths, ...pathRoots } = roots
   return Object.entries(pathRoots)
     .filter(([, value]) => value !== undefined)
     .map(
       ([key, value]) => `${key}=${JSON.stringify(Array.isArray(value) ? [...value].sort() : value)}`
-    )
-    .concat(
-      (wslOpenCodeReaders ?? []).map(
-        (reader) =>
-          `wslOpenCodeReaders=${JSON.stringify([
-            reader.distro.toLowerCase(),
-            reader.executable,
-            reader.readerPath,
-            reader.error
-          ])}`
-      )
     )
     .sort()
 }

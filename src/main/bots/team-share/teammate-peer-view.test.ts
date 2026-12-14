@@ -163,7 +163,7 @@ it('lands a teammate’s acts in the workspace they view, as theirs, the owner�
     structuredAgentSessionCreateParams({
       sessionId,
       worktree: view.worktree,
-      agent: 'codex',
+      agent: 'pi',
       randomUuid: randomUUID
     })
   )
@@ -253,7 +253,7 @@ it('keeps a chat a teammate started in another’s list there after the starter 
     structuredAgentSessionCreateParams({
       sessionId,
       worktree: view.worktree,
-      agent: 'codex',
+      agent: 'pi',
       randomUuid: randomUUID
     })
   )
@@ -399,7 +399,7 @@ it('lands a teammate’s acts in the owner’s own workspace in his list, as the
       structuredAgentSessionCreateParams({
         sessionId,
         worktree: view.worktree,
-        agent: 'codex',
+        agent: 'pi',
         randomUuid: randomUUID
       })
     )
@@ -442,7 +442,7 @@ it('acts in the owner’s Home on his view as his window does: his Home Chat, hi
         source: 'slack',
         externalId: 'C1:1',
         sessionId: O,
-        agent: 'codex',
+        agent: 'pi',
         paneKey: O,
         createdAt: 1,
         seenAt: null
@@ -496,7 +496,7 @@ it('keeps a chat a teammate started in the owner’s list his after they are rem
     structuredAgentSessionCreateParams({
       sessionId,
       worktree: view.worktree,
-      agent: 'codex',
+      agent: 'pi',
       randomUuid: randomUUID
     })
   )
@@ -519,7 +519,7 @@ it('records a chat a teammate starts in a worker workspace from their view of th
     structuredAgentSessionCreateParams({
       sessionId,
       worktree: `id:${r.workspace}`,
-      agent: 'codex',
+      agent: 'pi',
       randomUuid: randomUUID
     })
   )

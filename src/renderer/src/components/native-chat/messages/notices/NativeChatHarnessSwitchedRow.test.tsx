@@ -17,16 +17,16 @@ describe('harness-switched inline notice', () => {
       presentation: AGENT_SESSION_HARNESS_SWITCHED_PRESENTATION,
       text: 'Switched from Claude to Codex',
       harnessSwitch: {
-        fromAgent: 'claude',
-        toAgent: 'codex',
+        fromAgent: 'pi',
+        toAgent: 'pi',
         toModel: 'gpt-6.2-sol'
       }
     })
 
     expect(nativeChatNoticeLook(block)).toEqual({
       kind: 'harness-switched',
-      fromAgent: 'claude',
-      toAgent: 'codex',
+      fromAgent: 'pi',
+      toAgent: 'pi',
       toModel: 'gpt-6.2-sol'
     })
 

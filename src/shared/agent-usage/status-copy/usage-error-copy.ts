@@ -5,16 +5,15 @@ import {
   formatRateLimitUserFacingError,
   getKnownRateLimitErrorKey
 } from './rate-limit-user-facing-error'
-import {
-  isCodexUsageSignInRequired,
-  isCodexUsageUnavailable
-} from '../../agent-accounts/codex/codex-auth-errors'
 import type { UsageCopyTranslate } from './usage-copy-translate'
 import {
   isClaudeUsageWaitingForClaude,
   isCodexUsageWaitingForCodex,
   isUsageWaitingForCli
 } from './usage-waiting-for-cli'
+
+const isCodexUsageSignInRequired = (_p: UsageStatusCopySource): boolean => false
+const isCodexUsageUnavailable = (_p: UsageStatusCopySource): boolean => false
 
 /** The fields the copy reads; strings stay open so a phone can pass a newer host's kind, which gets the generic copy. */
 export type UsageStatusCopySource = {

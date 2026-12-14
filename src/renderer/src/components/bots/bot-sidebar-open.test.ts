@@ -34,7 +34,7 @@ const BOT: Bot = {
   hostId: 'local',
   folder: 'alpha',
   folderWorkspaceId: HOME_ID,
-  agent: 'claude',
+  agent: 'pi',
   avatar: null,
   paused: false,
   createdAt: 1,

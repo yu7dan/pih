@@ -24,8 +24,7 @@ import {
   AgentConversationCopyStartError,
   agentConversationCopyRefusal
 } from '../../conversation-adoption/agent-conversation-copy-error'
-import { acpAgentName } from '../../../acp/session/acp-structured-agent-definitions'
-import { readAcpForkSupport } from '../../../acp/capabilities/acp-fork-support'
+import { defaultAgentChatLabel } from '../../../../shared/agent-session/conversation-naming/agent-session-chat-label'
 import { structuredAgentRuntimeMetadata } from '../../../runtime/agent-session/installation/structured-agent-runtime-metadata'
 import type { StructuredAgentSessionHost } from '../host/structured-agent-session-host'
 import type { AgentSessionAttachParams } from './structured-agent-session-attach'
@@ -61,7 +60,7 @@ async function resolveForkSource(input: StructuredAgentSessionForkInput) {
   const { host } = input
   let original = false
   for (;;) {
-    const name = acpAgentName(input.agent)
+    const name = defaultAgentChatLabel(input.agent)
     if (host.deps.store.selectWritableRecord(input.sessionId).kind === 'missing') {
       throw agentConversationCopyRefusal(
         'agent_session_identity_required',
@@ -154,14 +153,7 @@ async function resolveForkSource(input: StructuredAgentSessionForkInput) {
     let selected = boundary(capability)
     // The agent's own copy reaches only its latest reply and needs its saved conversation and an
     // agent build that copies; Orca copies the rest.
-    if (
-      capability === 'tip' &&
-      declared?.portableFork &&
-      (!selected.latest ||
-        !head ||
-        pendingClear ||
-        readAcpForkSupport(input.agent) === 'unsupported')
-    ) {
+    if (capability === 'tip' && declared?.portableFork && (!selected.latest || !head || pendingClear)) {
       capability = 'portable'
       selected = boundary(capability)
     }

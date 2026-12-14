@@ -12,7 +12,7 @@ export function structuredLaunchIntent(worktreeId: string, sessionId = 'codex-se
         payloadFingerprint: 'f'.repeat(64)
       },
       worktree: `id:${worktreeId}`,
-      agent: 'codex' as const
+      agent: 'pi' as const
     }
   }
 }

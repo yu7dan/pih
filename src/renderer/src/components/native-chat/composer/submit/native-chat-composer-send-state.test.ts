@@ -5,7 +5,7 @@ import type { NativeChatStructuredComposerTransport } from './native-chat-struct
 
 function baseInput(overrides: Partial<Parameters<typeof nativeChatComposerSendState>[0]> = {}) {
   return {
-    agent: 'codex' as const,
+    agent: 'pi' as const,
     draft: 'hello',
     messageDelivery: true,
     imageAttachments: [],

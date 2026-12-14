@@ -77,7 +77,7 @@ describe('a Home Chat for each person', () => {
   async function setup(aliceHomeName: string | null = null, loaded = true) {
     let bot: Bot = makeTestBot({
       id: 'bot-1',
-      agent: 'codex',
+      agent: 'pi',
       chatSessionId: HOST_TEST_SESSION,
       folderWorkspaceId: 'home',
       shares: [share(ALICE.accountId, 'Alice', ALICE_HOME), share(BO.accountId, 'Bo', BO_HOME)]

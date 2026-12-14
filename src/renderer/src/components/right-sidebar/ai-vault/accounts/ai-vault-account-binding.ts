@@ -43,7 +43,7 @@ export function sessionAccountBinding(session: SessionAccountSource): SessionAcc
     (session.agent === 'codex' && home.variable === 'CODEX_HOME')
   ) {
     const binding: NativeAccountBinding = {
-      kind: session.agent,
+      kind: session.agent as 'claude' | 'codex',
       scope: accountRuntimeScope(
         session.accountWslDistro ? 'wsl' : 'host',
         session.accountWslDistro

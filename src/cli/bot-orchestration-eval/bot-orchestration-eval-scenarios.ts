@@ -169,7 +169,7 @@ export const ORCHESTRATION_SCENARIOS: OrchestrationScenario[] = [
     id: 'agent-choice',
     turns: [{ message: 'have codex fix the lint errors in api' }],
     state: EMPTY_WORLD,
-    checks: [[startsIn([CLOUD_REPO], 'codex'), handsOffFirst]]
+    checks: [[startsIn([CLOUD_REPO], 'pi'), handsOffFirst]]
   },
   {
     id: 'no-project-named',

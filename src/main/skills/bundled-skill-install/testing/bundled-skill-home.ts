@@ -113,7 +113,7 @@ export function serviceInput(
           workspaceDirectory: options.workspaceDirectory
         }
       : { scope: 'global', homeDirectory: home.home },
-    agents: options.agents ?? ['claude'],
+    agents: options.agents ?? ['pi'],
     stateDirectory: home.state,
     sources: [NEW_SOURCE],
     lockTimeoutMs: 200,

@@ -22,7 +22,7 @@ export type AutomaticAgentResumeClaim = {
 }
 
 /** Agents whose panes restart in place onto a newly selected account. */
-export type AccountRestartAgent = 'codex' | 'claude' | 'antigravity'
+export type AccountRestartAgent = 'codex' | 'claude' | 'antigravity' | 'pi' | (string & {})
 
 export type CodexRestartNotice = {
   previousAccountLabel: string

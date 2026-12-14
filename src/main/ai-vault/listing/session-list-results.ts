@@ -24,7 +24,7 @@ export function aiVaultScanIssueResult({
     issues: [
       {
         ...(executionHostId ? { executionHostId } : {}),
-        agent: 'codex',
+        agent: 'pi',
         kind: 'host',
         path,
         ...text

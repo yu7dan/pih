@@ -77,7 +77,7 @@ const TURN_1_KEY = agentJournalItemKey(TURN_1_IDENTITY)
 
 async function startRunningClaudeChat(options?: { initialPermission?: AgentChatPermissionChoice }) {
   const current = await createQueuedMessageTestRig({
-    agent: 'claude',
+    agent: 'pi',
     restartable: true
   })
   rig = current
@@ -111,7 +111,7 @@ describe('deferred permission-mode notice during a running reply', () => {
           tone: 'notice',
           presentation: AGENT_SESSION_TURN_NOTICE_PRESENTATION,
           turnScope: { kind: 'turn', turnItemId: TURN_1_KEY },
-          notice: { mode: 'full-access', agent: 'claude' }
+          notice: { mode: 'full-access', agent: 'pi' }
         })
       ])
     })
@@ -123,7 +123,7 @@ describe('deferred permission-mode notice during a running reply', () => {
         expect.objectContaining({
           itemId: first!.itemId,
           turnScope: { kind: 'turn', turnItemId: TURN_1_KEY },
-          notice: { mode: 'accept-edits', agent: 'claude' }
+          notice: { mode: 'accept-edits', agent: 'pi' }
         })
       ])
     })
@@ -177,7 +177,7 @@ describe('deferred permission-mode notice during a running reply', () => {
       expect(await permissionNotices(current)).toEqual([
         expect.objectContaining({
           turnScope: { kind: 'turn', turnItemId: TURN_1_KEY },
-          notice: { mode: 'full-access', agent: 'claude' }
+          notice: { mode: 'full-access', agent: 'pi' }
         })
       ])
     })
@@ -209,11 +209,11 @@ describe('deferred permission-mode notice during a running reply', () => {
       expect(await permissionNotices(current)).toEqual([
         expect.objectContaining({
           turnScope: { kind: 'turn', turnItemId: TURN_1_KEY },
-          notice: { mode: 'full-access', agent: 'claude' }
+          notice: { mode: 'full-access', agent: 'pi' }
         }),
         expect.objectContaining({
           turnScope: { kind: 'turn', turnItemId: turn2Key },
-          notice: { mode: 'accept-edits', agent: 'claude' }
+          notice: { mode: 'accept-edits', agent: 'pi' }
         })
       ])
     })
@@ -316,7 +316,7 @@ describe('deferred permission-mode notice during a running reply', () => {
       expect(await permissionNotices(current)).toEqual([
         expect.objectContaining({
           turnScope: { kind: 'turn', turnItemId: TURN_1_KEY },
-          notice: { mode: 'accept-edits', agent: 'claude' }
+          notice: { mode: 'accept-edits', agent: 'pi' }
         })
       ])
     })

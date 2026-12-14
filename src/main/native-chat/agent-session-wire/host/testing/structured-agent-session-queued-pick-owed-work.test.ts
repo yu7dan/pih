@@ -39,13 +39,13 @@ it('claims nothing when the chat closes while its owed work is being read', asyn
     path: '/private-fixture/codex'
   }))
   rig = await createQueuedMessageTestRig({
-    agent: 'claude',
+    agent: 'pi',
     restartable: true,
     hostDeps: { isProviderSwitchReleased: () => true, resolveSwitchAccountHome }
   })
   const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
   const running = await rig.workingSend()
-  const picked = rig.send('On Codex', 'queue-if-active', { targetSelection: { agent: 'codex' } })
+  const picked = rig.send('On Codex', 'queue-if-active', { targetSelection: { agent: 'pi' } })
   expect(await picked.result).toMatchObject({ ok: true, value: { queued: {} } })
   await rig.settleAccepted(running, 'running')
   await eventually(() => expect(owes.asked).toBeGreaterThan(0))

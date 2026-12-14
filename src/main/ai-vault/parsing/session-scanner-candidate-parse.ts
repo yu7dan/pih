@@ -7,7 +7,6 @@ import {
 } from '../session-scanner-types'
 import { yieldToEventLoop } from '../../../shared/concurrency/event-loop-yield'
 import { isTextTaskRequestSession } from './text-task-request-sessions'
-import { candidateFileTime } from '../scanners/antigravity/antigravity-transcript-candidates'
 import {
   aiVaultAgentLabel,
   isAiVaultSessionResumableContent,
@@ -18,7 +17,6 @@ import {
 import { aiVaultScanIssueText } from '../../../shared/ai-vault/scanning/ai-vault-scan-issue-copy'
 import type { ExecutionHostId } from '../../../shared/execution-host/execution-host'
 import { ScannedSessionCollection } from './session-root-dedup'
-import type { AntigravityWorkspaceResolver } from '../scanners/antigravity/session-scanner-antigravity-history'
 import {
   parseAgentSessionFileCached,
   parseListedSessionFile,
@@ -33,8 +31,10 @@ import {
 import { canStopParsingSessions } from './session-scan-cutoff'
 import { throwIfAiVaultScanCancelled } from '../scan-lifecycle/ai-vault-scan-cancellation'
 import { noteAiVaultScanWorkChanged } from '../scan-lifecycle/ai-vault-scan-progress'
-import { readCursorDesktopProjectCwd } from '../scanners/cursor/session-scanner-cursor-chat-meta'
-import { mergeCursorChatMeta } from '../parse-cache/session-scanner-sidecar-enrichment'
+
+function candidateFileTime(file: { mtimeMs: number } | undefined): number {
+  return file?.mtimeMs ?? Number.NEGATIVE_INFINITY
+}
 
 const SESSION_PARSE_CONCURRENCY = 8
 
@@ -46,7 +46,6 @@ export async function parseSessionCandidates(args: {
   issues: AiVaultScanIssue[]
   parseStats: SessionParseStats
   signal?: AbortSignal
-  antigravityWorkspaceResolver?: AntigravityWorkspaceResolver
   selectCandidate?: (candidate: SessionFileCandidate) => Promise<boolean>
   admitSession?: (session: AiVaultSession) => boolean
   listed?: boolean
@@ -111,7 +110,6 @@ export async function parseSessionCandidates(args: {
             platform: args.platform,
             executionHostId: args.executionHostId,
             parseStats: args.parseStats,
-            antigravityWorkspaceResolver: args.antigravityWorkspaceResolver,
             listed: args.listed ?? true,
             signal: args.signal
           })
@@ -184,31 +182,16 @@ export async function parseSessionCandidate(
     platform: NodeJS.Platform
     executionHostId: ExecutionHostId
     parseStats: SessionParseStats
-    antigravityWorkspaceResolver?: AntigravityWorkspaceResolver
     // Unlisted parses remain count-bounded in the hot cache.
     listed: boolean
     signal?: AbortSignal
   }
 ): Promise<SessionParseResult> {
-  const { platform, executionHostId, parseStats, antigravityWorkspaceResolver, signal } = context
+  const { platform, executionHostId, parseStats, signal } = context
   try {
-    let session = context.listed
+    const session = context.listed
       ? await parseListedSessionFile(candidate, platform, parseStats, signal)
       : await parseAgentSessionFileCached(candidate, platform, parseStats, undefined, signal)
-    if (session && candidate.antigravityHistoryPath && antigravityWorkspaceResolver) {
-      session = await antigravityWorkspaceResolver.enrich(session, candidate.antigravityHistoryPath)
-    }
-    // Keep workspace-derived locations out of the transcript cache so rescans can correct them.
-    if (session?.agent === 'cursor' && session.cwd === null) {
-      const cwd = await readCursorDesktopProjectCwd(session.filePath, signal)
-      if (cwd) {
-        session = mergeCursorChatMeta(
-          session,
-          { cwd, title: null, createdAt: null, updatedAt: null },
-          platform
-        )
-      }
-    }
     return {
       session: session ? withSessionExecutionHost(session, executionHostId) : null,
       issue: unreadableTranscriptIssue(candidate, session, executionHostId)

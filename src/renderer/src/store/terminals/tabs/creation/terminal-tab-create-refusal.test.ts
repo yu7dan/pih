@@ -75,9 +75,9 @@ describe('refused createTerminalTab starts no terminal anywhere', () => {
     const closedTabs: { tabId: string; options: unknown }[] = []
     const pendingStartupByTabId: Record<string, unknown> = {
       [TAB_ID]: {
-        command: 'codex',
-        launchAgent: 'codex',
-        launchConfig: { agentCommand: 'codex', agentArgs: '', agentEnv: {} },
+        command: 'pi',
+        launchAgent: 'pi',
+        launchConfig: { agentCommand: 'pi', agentArgs: '', agentEnv: {} },
         draftPrompt: 'DO_NOT_PASTE'
       }
     }
@@ -94,7 +94,7 @@ describe('refused createTerminalTab starts no terminal anywhere', () => {
       id: TAB_ID,
       worktreeId: 'wt-1',
       title: 'Codex',
-      launchAgent: 'codex',
+      launchAgent: 'pi',
       createdAt: 1,
       sortOrder: 0,
       customTitle: null,
@@ -111,7 +111,7 @@ describe('refused createTerminalTab starts no terminal anywhere', () => {
         tabId: TAB_ID,
         leafId: LEAF_ID,
         createdAt: 1,
-        creation: { defaultTitle: 'Codex', launchAgent: 'codex' }
+        creation: { defaultTitle: 'Codex', launchAgent: 'pi' }
       },
       {
         // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: minimal tab and store fixture for main-start dispatch.

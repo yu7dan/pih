@@ -24,13 +24,13 @@ const pairedTwin = repo({
   executionHostId: 'runtime:env-1',
   sourceControlAi: {
     customAgentCommand: 'twin-namer {prompt}',
-    actionOverrides: { branchName: { agentId: 'codex' } }
+    actionOverrides: { branchName: { agentId: 'pi' } }
   }
 })
 
 type NamingSettings = ReturnType<typeof agent>
 
-function agent(agentId: 'claude' | 'codex' | 'custom', customAgentCommand = '') {
+function agent(agentId: 'pi' | 'pi' | 'custom', customAgentCommand = '') {
   return {
     sourceControlAi: {
       ...normalizeSourceControlAiSettings(undefined, undefined),
@@ -128,26 +128,26 @@ describe('branchNamingSettingsTarget agrees with branch-name generation', () => 
     },
     {
       name: 'repo command, claude agent',
-      settings: agent('claude'),
+      settings: agent('pi'),
       repo: repoCommand,
       expected: globalTarget
     },
     {
       name: 'repo model pick, same agent',
-      settings: agent('claude'),
+      settings: agent('pi'),
       repo: repoModelPick,
       expected: repoBranchTarget
     },
     {
       name: 'repo model pick, other agent',
-      settings: agent('codex'),
+      settings: agent('pi'),
       repo: repoModelPick,
       expected: globalTarget
     },
     {
       name: 'repo agent override',
-      settings: agent('claude'),
-      repo: repo({ sourceControlAi: { actionOverrides: { branchName: { agentId: 'codex' } } } }),
+      settings: agent('pi'),
+      repo: repo({ sourceControlAi: { actionOverrides: { branchName: { agentId: 'pi' } } } }),
       expected: repoBranchTarget
     },
     {
@@ -168,7 +168,7 @@ describe('branchNamingSettingsTarget agrees with branch-name generation', () => 
       repo: repoCommand,
       expected: globalTarget
     },
-    { name: 'no repo settings', settings: agent('claude'), repo: repo(), expected: globalTarget }
+    { name: 'no repo settings', settings: agent('pi'), repo: repo(), expected: globalTarget }
   ]
   const orders = [
     { order: 'paired twin first', list: (local: TargetRepo) => [pairedTwin, local] },
@@ -205,7 +205,7 @@ describe('branchNamingSettingsTarget agrees with branch-name generation', () => 
 
   // Both runs fail alike here, so the with/without-repo comparison can't tell the owner apart;
   // instead, editing the linked row must let the run through and editing the other row must not.
-  const blankGlobal = withGlobalTemplate(agent('claude'), '')
+  const blankGlobal = withGlobalTemplate(agent('pi'), '')
   const blankTemplateCases = [
     {
       name: 'blank repo template over a blank global one',
@@ -234,7 +234,7 @@ describe('branchNamingSettingsTarget agrees with branch-name generation', () => 
       const runs = (settings: NamingSettings, runRepo: TargetRepo): boolean =>
         'params' in generationReads(settings, runRepo)
       const repoEdited = runs(blankGlobal, withRepoTemplate(localRepo, '{basePrompt}'))
-      const globalEdited = runs(withGlobalTemplate(agent('claude'), '{basePrompt}'), localRepo)
+      const globalEdited = runs(withGlobalTemplate(agent('pi'), '{basePrompt}'), localRepo)
       expect(runs(blankGlobal, localRepo)).toBe(false)
       if (landed.pane === 'repo') {
         expect([repoEdited, globalEdited]).toEqual([true, false])

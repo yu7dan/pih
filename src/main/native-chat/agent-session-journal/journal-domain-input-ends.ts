@@ -7,7 +7,6 @@ import type {
 } from '../../../shared/agent-session/journal/agent-session-journal-types'
 import { agentJournalSubmissionKey } from '../../../shared/agent-session/journal/agent-session-journal-item-key'
 import { readAgentJournalTurn } from '../../../shared/agent-session/lifecycle/records/agent-session-turn-record'
-import { readCodexErrorWillRetry } from '../../codex/app-server/codex-structured-thread-facts'
 import type { JournalInputEnd } from './input-order/journal-input-obligations'
 import type { JournalDomainSubmissionStoredFacts } from './journal-domain-submission-records'
 import type { JournalItemRow, JournalStopEvent } from './durable-rows/journal-row-schema'
@@ -73,19 +72,8 @@ function ended(db: Database.Database, target: Target, messageId: string) {
   }
 }
 
-function providerAttemptEnded(frame: AgentJournalStatusItem['providerFrame']) {
-  if (
-    frame?.provider !== 'codex' ||
-    frame.kind !== 'notification:error' ||
-    frame.payload.truncated
-  ) {
-    return false
-  }
-  try {
-    return !readCodexErrorWillRetry(JSON.parse(frame.payload.head))
-  } catch {
-    return false
-  }
+function providerAttemptEnded(_frame: AgentJournalStatusItem['providerFrame']) {
+  return false
 }
 
 /** Observe only admitted source items, never a placement change or a derived display rewrite. */

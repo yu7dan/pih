@@ -21,7 +21,7 @@ import { makeAutomation, makeRun, makeRunUsage } from '../automations-page-fixtu
 const NOW = Date.UTC(2026, 10, 20, 19, 0)
 const HOUR = 60 * 60 * 1000
 
-const automation = makeAutomation({ name: 'Nightly triage', agentId: 'codex' })
+const automation = makeAutomation({ name: 'Nightly triage', agentId: 'pi' })
 
 // Newest first, as the page receives them.
 const runs = [24, 23, 22].map((runNumber, index) => {

@@ -149,13 +149,13 @@ describe('teammate view host status, chat materialization, and device-scoped cha
       id: 'agent-session:new-chat-1',
       sessionId: 'new-chat-1',
       title: 'Home',
-      agent: 'claude',
+      agent: 'pi',
       isActive: true,
       status: 'idle'
     }
     setupApi((method) => {
       if (method === 'agentSession.reveal') {
-        return { ok: true, sessionId: 'new-chat-1', workspaceId: K, agent: 'claude' }
+        return { ok: true, sessionId: 'new-chat-1', workspaceId: K, agent: 'pi' }
       }
       if (method === 'session.tabs.list') {
         return {
@@ -230,7 +230,7 @@ describe('teammate view host status, chat materialization, and device-scoped cha
     ownerOnHome()
     const target = { kind: 'environment' as const, environmentId: VIEW }
 
-    await expect(readStructuredChatHostPermissionVerdict(target, 'claude')).resolves.toEqual({
+    await expect(readStructuredChatHostPermissionVerdict(target, 'pi')).resolves.toEqual({
       kind: 'allowed'
     })
     expect(api.sent.map((call) => call.method)).not.toContain('settings.get')
@@ -278,7 +278,7 @@ describe('teammate view host status, chat materialization, and device-scoped cha
     await expect(
       readStructuredChatHostPermissionVerdict(
         { kind: 'environment', environmentId: 'paired-host' },
-        'claude'
+        'pi'
       )
     ).resolves.toEqual({ kind })
   })
@@ -304,7 +304,7 @@ describe('teammate view host status, chat materialization, and device-scoped cha
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
     try {
       const pane = renderHook(() =>
-        useStructuredChatHostPermissionVerdict({ kind: 'environment', environmentId }, 'claude')
+        useStructuredChatHostPermissionVerdict({ kind: 'environment', environmentId }, 'pi')
       )
       await act(async () => {})
       expect(pane.result.current.kind).toBe('checking')

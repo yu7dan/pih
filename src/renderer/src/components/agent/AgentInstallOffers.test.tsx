@@ -82,7 +82,7 @@ it('offers one-click managed install for Claude and Codex without closing the me
       <DropdownMenuTrigger>Open</DropdownMenuTrigger>
       <DropdownMenuContent>
         <AgentInstallOffers
-          disabledAgents={['codex']}
+          disabledAgents={['pi']}
           leadingChoices={[{ id: 'blank', label: 'Blank Terminal', onSelect: vi.fn() }]}
           onOpenAgentSettings={onOpenSettings}
         />
@@ -113,7 +113,7 @@ it('falls back to chat setup rows when managed runtime is inactive and omits dea
         <AgentInstallOffers
           model={{
             state: 'settled',
-            rows: [{ kind: 'chat', agent: 'claude', setup: true }],
+            rows: [{ kind: 'chat', agent: 'pi', setup: true }],
             detection: {
               detectedIds: [],
               isLoading: false,
@@ -163,7 +163,7 @@ it('falls back to chat setup rows when managed runtime is inactive and omits dea
 
 it('hides uninstalled rail tabs, falls back initial pane to first ready agent, and omits extra Agent settings', async () => {
   const makeEntry = (
-    agent: 'claude' | 'codex' | 'cline',
+    agent: 'pi' | 'pi' | 'cline',
     label: string,
     row: AgentPickerEntry['rows'][number]
   ): AgentPickerEntry => ({
@@ -178,13 +178,13 @@ it('hides uninstalled rail tabs, falls back initial pane to first ready agent, a
     catalogRead: 'settled'
   })
   const entries = [
-    makeEntry('claude', 'Claude', {
+    makeEntry('pi', 'Claude', {
       kind: 'chat-unavailable',
-      agent: 'claude',
+      agent: 'pi',
       reason: 'not-installed'
     }),
-    makeEntry('codex', 'Codex', { kind: 'chat', agent: 'codex' }),
-    makeEntry('cline', 'Cline', { kind: 'chat', agent: 'cline', setup: true })
+    makeEntry('pi', 'Codex', { kind: 'chat', agent: 'pi' }),
+    makeEntry('cline', 'Cline', { kind: 'chat', agent: 'pi', setup: true })
   ]
   const { rerender } = render(
     <TooltipProvider>
@@ -193,7 +193,7 @@ it('hides uninstalled rail tabs, falls back initial pane to first ready agent, a
         <DropdownMenuContent>
           <AgentLaunchPickerDropdown
             entries={entries}
-            agent="claude"
+            agent="pi"
             draftScope={{}}
             onPaneChange={vi.fn()}
             onPick={vi.fn()}
@@ -217,10 +217,10 @@ it('hides uninstalled rail tabs, falls back initial pane to first ready agent, a
         <DropdownMenuContent>
           <AgentLaunchPickerDropdown
             entries={[
-              makeEntry('claude', 'Claude', { kind: 'chat', agent: 'claude' }),
+              makeEntry('pi', 'Claude', { kind: 'chat', agent: 'pi' }),
               ...entries.slice(1)
             ]}
-            agent="claude"
+            agent="pi"
             draftScope={{}}
             onPaneChange={vi.fn()}
             onPick={vi.fn()}
@@ -249,7 +249,7 @@ it('keeps New Home Chat and shows AgentInstallOffers in bot + menu when 0 offere
     hostId: 'local',
     folder: 'helper',
     folderWorkspaceId: 'fw-helper',
-    agent: 'claude',
+    agent: 'pi',
     avatar: null,
     paused: false,
     notifications: { needsPermission: true, taskComplete: true, couldNotFinish: true },
@@ -268,14 +268,14 @@ it('keeps New Home Chat and shows AgentInstallOffers in bot + menu when 0 offere
         <BotNewChatMenuItems
           bot={bot}
           offers={{
-            agents: [{ agent: 'claude' }],
+            agents: [{ agent: 'pi' }],
             workspaceTabs: 'all'
           }}
           model={{
             state: 'settled',
             rows: [
-              { kind: 'chat', agent: 'claude', setup: true },
-              { kind: 'chat', agent: 'codex', setup: true }
+              { kind: 'chat', agent: 'pi', setup: true },
+              { kind: 'chat', agent: 'pi', setup: true }
             ],
             detection: {
               detectedIds: [],
@@ -399,7 +399,7 @@ it('omits misleading chat setup Install rows in AgentLaunchPicker when managed r
       <AgentLaunchPicker
         model={{
           state: 'settled',
-          rows: [{ kind: 'chat', agent: 'claude', setup: true }],
+          rows: [{ kind: 'chat', agent: 'pi', setup: true }],
           detection: {
             detectedIds: [],
             isLoading: false,
@@ -434,7 +434,7 @@ it('omits install offers for teammate shared bots even when model has a chat set
     hostId: 'local',
     folder: 'shared',
     folderWorkspaceId: 'fw-shared',
-    agent: 'claude',
+    agent: 'pi',
     avatar: null,
     paused: false,
     notifications: { needsPermission: true, taskComplete: true, couldNotFinish: true },
@@ -458,7 +458,7 @@ it('omits install offers for teammate shared bots even when model has a chat set
           }}
           model={{
             state: 'settled',
-            rows: [{ kind: 'chat', agent: 'claude', setup: true }],
+            rows: [{ kind: 'chat', agent: 'pi', setup: true }],
             detection: {
               detectedIds: [],
               isLoading: false,

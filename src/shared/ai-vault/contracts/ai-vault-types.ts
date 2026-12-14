@@ -3,34 +3,7 @@ import type { TuiAgent } from '../../agent-launch/catalog/tui-agent'
 import type { AgentSessionAccountHome } from '../../agent-session/lifecycle/accounts/agent-session-account-home'
 import type { ExecutionHostId, ExecutionHostScope } from '../../execution-host/execution-host'
 
-export const AI_VAULT_AGENTS = [
-  'claude',
-  'codebuddy',
-  'qoder',
-  'codex',
-  'hermes',
-  'pi',
-  'omp',
-  'prime-agent',
-  'cursor',
-  'gemini',
-  'antigravity',
-  'rovo',
-  'copilot',
-  'opencode',
-  'opencode2',
-  'zcode',
-  'grok',
-  'openclaw',
-  'devin',
-  'droid',
-  'cline',
-  'kimi',
-  'muse',
-  'jcode',
-  'kiro',
-  'dsh'
-] as const satisfies readonly TuiAgent[]
+export const AI_VAULT_AGENTS = ['pi'] as const satisfies readonly TuiAgent[]
 
 // RPC clamps scopePaths to this bound because paths only widen discovery; matching producer-side caps are optional.
 export const AI_VAULT_SCOPE_PATHS_MAX_COUNT = 64
@@ -48,7 +21,7 @@ export function isAiVaultScanCancelledError(error: unknown): boolean {
   )
 }
 
-export type AiVaultAgent = (typeof AI_VAULT_AGENTS)[number]
+export type AiVaultAgent = (typeof AI_VAULT_AGENTS)[number] | (string & {})
 
 export function isAiVaultAgent(value: unknown): value is AiVaultAgent {
   return AI_VAULT_AGENTS.some((agent) => agent === value)
@@ -56,8 +29,7 @@ export function isAiVaultAgent(value: unknown): value is AiVaultAgent {
 
 /** The agents Session History may list `agent`'s sessions under. */
 export function aiVaultHistoryAgents(agent: AiVaultAgent): AiVaultAgent[] {
-  // One OpenCode store holds both versions' sessions, and the scanner labels current ones `opencode2`.
-  return agent === 'opencode' || agent === 'opencode2' ? ['opencode', 'opencode2'] : [agent]
+  return [agent]
 }
 
 export type AiVaultScope = 'workspace' | 'project' | 'all'
@@ -68,32 +40,7 @@ export type AiVaultSearchSort = (typeof AI_VAULT_SEARCH_SORTS)[number]
 export type AiVaultGroup = 'project' | 'folder' | 'agent'
 
 export const AI_VAULT_AGENT_LABELS = {
-  claude: 'Claude',
-  codebuddy: 'CodeBuddy',
-  qoder: 'Qoder',
-  codex: 'Codex',
-  hermes: 'Hermes',
-  pi: 'Pi',
-  omp: 'OMP',
-  'prime-agent': 'Prime Agent',
-  cursor: 'Cursor',
-  gemini: 'Gemini',
-  antigravity: 'Antigravity',
-  rovo: 'Rovo Dev',
-  copilot: 'GitHub Copilot',
-  opencode: 'OpenCode',
-  opencode2: 'OpenCode 2',
-  zcode: 'ZCode',
-  grok: 'Grok',
-  openclaw: 'OpenClaw',
-  devin: 'Devin',
-  droid: 'Droid',
-  cline: 'Cline',
-  kimi: 'Kimi',
-  muse: 'Muse',
-  jcode: 'Jcode',
-  kiro: 'Kiro',
-  dsh: 'DeepSeek Harness'
+  pi: 'Pi'
 } as const satisfies Record<AiVaultAgent, string>
 
 export type AiVaultSessionPreviewMessage = {

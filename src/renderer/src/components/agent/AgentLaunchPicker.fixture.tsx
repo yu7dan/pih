@@ -85,9 +85,9 @@ const codexModels = [
 )
 
 const ENTRIES: AgentPickerEntry[] = [
-  entry('claude', 'Claude', ['chat', 'terminal'], claudeModels),
+  entry('pi', 'Claude', ['chat', 'terminal'], claudeModels),
   entry('claude-agent-teams', 'Claude agent teams', ['terminal'], claudeModels),
-  entry('codex', 'Codex', ['chat', 'terminal'], codexModels),
+  entry('pi', 'Codex', ['chat', 'terminal'], codexModels),
   entry('grok', 'Grok', ['terminal']),
   entry('opencode', 'OpenCode', []),
   entry('gemini', 'Gemini', ['terminal'])
@@ -122,9 +122,9 @@ const FAILED_ENTRIES: AgentPickerEntry[] = [
 
 function HandOffField({ entries = ENTRIES }: { entries?: AgentPickerEntry[] }): React.JSX.Element {
   const [pick, setPick] = useState<{ agent: TuiAgent; draft?: AgentPickerDraft }>({
-    agent: 'claude',
+    agent: 'pi',
     draft: {
-      agent: 'claude',
+      agent: 'pi',
       surface: 'terminal',
       choices: { model: 'claude-opus-5-5', options: { effort: 'medium' } }
     }
@@ -250,8 +250,8 @@ export const dropdownChatInSubfolder = defineFixture({
   render: () => (
     <HandOffField
       entries={[
-        chatInSubfolder('claude', 'Claude', claudeModels),
-        chatInSubfolder('codex', 'Codex', codexModels)
+        chatInSubfolder('pi', 'Claude', claudeModels),
+        chatInSubfolder('pi', 'Codex', codexModels)
       ]}
     />
   ),
@@ -283,7 +283,7 @@ export const dropdownWithBlankTerminal = defineFixture({
         <AgentLaunchPicker
           model={MODEL}
           entries={ENTRIES}
-          agent="codex"
+          agent="pi"
           emptyLabel="Blank Terminal"
           onSelectBlankTerminal={() => {}}
           onPick={() => {}}
@@ -386,7 +386,7 @@ export const newTabSetupChat = defineFixture({
       entries={[
         {
           ...entry('antigravity', 'Antigravity', ['chat']),
-          rows: [{ kind: 'chat', agent: 'antigravity', setup: true }],
+          rows: [{ kind: 'chat', agent: 'pi', setup: true }],
           defaultSurface: 'chat'
         }
       ]}
@@ -397,9 +397,9 @@ export const newTabSetupChat = defineFixture({
 // Codex's widest effort row: every level it can advertise, then Fast.
 const CODEX_ALL_EFFORTS = [level('minimal', 'Minimal'), ...CLAUDE_EFFORTS, level('ultra', 'Ultra')]
 const WIDEST_ENTRIES = ENTRIES.map((row) =>
-  row.agent === 'codex'
+  row.agent === 'pi'
     ? entry(
-        'codex',
+        'pi',
         'Codex',
         ['chat', 'terminal'],
         [
@@ -421,9 +421,9 @@ export const dropdownSettingsRecipeCodex = defineFixture({
         <AgentLaunchPicker
           model={MODEL}
           entries={WIDEST_ENTRIES}
-          agent="codex"
+          agent="pi"
           value={{
-            agent: 'codex',
+            agent: 'pi',
             surface: 'terminal',
             choices: { model: 'gpt-6.1-sol', options: { effort: 'xhigh' } }
           }}

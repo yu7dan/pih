@@ -93,9 +93,9 @@ export function makeStatusEntry(
     prompt: `prompt for ${paneKey}`,
     updatedAt: BASE_NOW - 1_000,
     stateStartedAt: BASE_NOW - 2_000,
-    agentType: 'claude',
+    agentType: 'pi',
     paneKey,
-    terminalTitle: 'claude',
+    terminalTitle: 'pi',
     stateHistory: [],
     ...overrides
   }

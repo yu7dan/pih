@@ -173,7 +173,7 @@ export function useFolderSubmitOrchestration(input: FolderSubmitOrchestrationInp
           legacyLaunchInputs: options?.legacyLaunchInputs,
           autoRenameBranchFromWork: settings?.autoRenameBranchFromWork,
           settings: settings ?? undefined,
-          agentCmdOverrides: settings?.agentCmdOverrides,
+          agentCmdOverrides: settings?.agentCmdOverrides as Record<string, string> | undefined,
           terminalWindowsShell: settings?.terminalWindowsShell,
           isRemote: folderTargetIsRemote,
           launchSource: telemetrySource === 'onboarding' ? 'onboarding' : 'new_workspace_composer',

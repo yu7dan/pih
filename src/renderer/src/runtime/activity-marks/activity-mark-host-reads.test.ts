@@ -29,7 +29,7 @@ function setUpHost(host: string): string {
     connectionId: host,
     state: 'working',
     prompt: 'working',
-    agentType: 'claude',
+    agentType: 'pi',
     paneKey: pane,
     worktreeId: 'workspace',
     updatedAt: 1,

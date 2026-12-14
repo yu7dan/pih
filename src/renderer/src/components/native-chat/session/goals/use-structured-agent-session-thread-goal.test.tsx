@@ -28,7 +28,7 @@ it('resolves goalsDisabled only for the goals-off refusal', async () => {
         write,
         capturePresentation: () => () => true,
         send: () => true,
-        agent: 'codex'
+        agent: 'pi'
       })
     )
     await act(async () => {

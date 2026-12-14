@@ -14,7 +14,7 @@ vi.mock('@/lib/bot-catalog', () => ({
   useHostBots: () => []
 }))
 vi.mock('./use-bot-agent-choices', () => ({
-  useNewBotAgentMenu: () => ({ model: { state: 'loading' }, choices: ['codex'] })
+  useNewBotAgentMenu: () => ({ model: { state: 'loading' }, choices: ['pi'] })
 }))
 
 afterEach(() => {
@@ -52,7 +52,7 @@ it.each(['Close', 'Create'])(
   async (action) => {
     vi.stubGlobal('api', {
       avatarGeneration: {
-        capability: async () => ({ agents: [{ agent: 'codex', status: 'ready' }] })
+        capability: async () => ({ agents: [{ agent: 'pi', status: 'ready' }] })
       }
     })
     refreshAvatarCapability()

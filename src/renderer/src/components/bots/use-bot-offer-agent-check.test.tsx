@@ -37,14 +37,14 @@ describe('useBotOfferAgentCheck retry invalidation', () => {
     'keeps %i rapid retries on one replacement host request and preserves a newer answer',
     async (retries) => {
       const hostId: ExecutionHostId = `ssh:retry-${retries}`
-      const cardA = renderHook(() => useBotOfferAgentCheck(hostId, 'claude'))
-      const cardB = renderHook(() => useBotOfferAgentCheck(hostId, 'claude'))
+      const cardA = renderHook(() => useBotOfferAgentCheck(hostId, 'pi'))
+      const cardB = renderHook(() => useBotOfferAgentCheck(hostId, 'pi'))
       expect(callRuntimeRpcMock).toHaveBeenCalledTimes(1)
 
       // Initial answer: claude check-failed on this computer.
       await act(async () => {
         pendingReplies.shift()?.({
-          agents: ['codex'],
+          agents: ['pi'],
           unavailable: { claude: 'check-failed' }
         })
       })
@@ -70,7 +70,7 @@ describe('useBotOfferAgentCheck retry invalidation', () => {
       // Newer successful answer settles; cardA becomes ready.
       await act(async () => {
         pendingReplies.shift()?.({
-          agents: ['claude', 'codex'],
+          agents: ['pi', 'pi'],
           unavailable: {}
         })
       })

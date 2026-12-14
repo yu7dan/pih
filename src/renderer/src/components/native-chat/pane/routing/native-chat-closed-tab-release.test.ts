@@ -36,7 +36,7 @@ function chatTab(id: string, worktreeId: string, entityId = id): Tab {
     worktreeId,
     entityId,
     contentType: 'agent-session',
-    agentSessionAgent: 'codex',
+    agentSessionAgent: 'pi',
     groupId: `group-${worktreeId}`,
     label: id,
     customLabel: null,

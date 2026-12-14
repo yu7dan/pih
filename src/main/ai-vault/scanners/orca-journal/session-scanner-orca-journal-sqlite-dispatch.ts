@@ -7,12 +7,12 @@ import {
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../shared/execution-host/execution-host'
 import { extractString } from '../../../../shared/text/trimmed-string'
 import { JOURNAL_READ_SNAPSHOT_SLOW_MS } from '../../../native-chat/agent-session-journal/journal-read-snapshot-span'
-import { tableExists } from '../../../opencode-usage/schema-helpers'
-import { asRecord } from '../../parsing/session-record-fields'
 import {
-  openCodeDatabaseScanIssue,
-  readOpenCodeDatabase
-} from '../opencode/sqlite/session-scanner-opencode-sqlite-open'
+  orcaJournalDatabaseScanIssue,
+  readOrcaJournalDatabase,
+  tableExists
+} from './orca-journal-sqlite-helpers'
+import { asRecord } from '../../parsing/session-record-fields'
 import {
   resolveOrcaJournalRecordCwd,
   type OrcaJournalDiscoveryRow,
@@ -40,7 +40,7 @@ export function readOrcaJournalDiscoveryRows(args: {
   const pageSize = Math.max(1, Math.floor(args.pageSize ?? ORCA_JOURNAL_DISCOVERY_PAGE_SIZE))
   const issues: AiVaultScanIssue[] = []
   try {
-    const rows = readOpenCodeDatabase({
+    const rows = readOrcaJournalDatabase({
       dbPath: args.dbPath,
       read: (db) => {
         if (
@@ -162,7 +162,7 @@ export function readOrcaJournalDiscoveryRows(args: {
     })
     return { rows, issues }
   } catch (error) {
-    issues.push(openCodeDatabaseScanIssue(args.dbPath, error, 'devin'))
+    issues.push(orcaJournalDatabaseScanIssue(args.dbPath, error))
     return { rows: [], issues }
   }
 }

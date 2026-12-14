@@ -31,6 +31,6 @@ export const on = defineFixture({
 })
 export const apiKey = defineFixture({
   width: 390,
-  store: withSettings({ antigravityChatAuth: { method: 'gemini-api-key' } }),
+  store: withSettings({}),
   render: () => <ChatNamingPreview />
 })

@@ -19,7 +19,7 @@ const metrics: BotOwnTool = {
 function setup(): void {
   installFixtureTeammates([kept, cleared], {
     'bots.tools.list': (params) => ({
-      agent: 'claude',
+      agent: 'pi',
       own: fixtureParam(params, 'botId') === kept.id ? [metrics] : [],
       inherited: []
     }),

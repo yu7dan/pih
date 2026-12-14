@@ -1,10 +1,10 @@
 import type { AgentPickerEntry } from '../../../../../shared/agent-launch/picker/agent-launch-picker'
 
 export const entry: AgentPickerEntry = {
-  agent: 'claude',
+  agent: 'pi',
   label: 'Claude',
   ownerKey: 'recipe-test',
-  rows: [{ agent: 'claude', kind: 'chat' }],
+  rows: [{ agent: 'pi', kind: 'chat' }],
   surfaces: ['chat', 'terminal'],
   defaultSurface: 'chat',
   terminal: { permissionMode: 'own' },

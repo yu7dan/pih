@@ -33,7 +33,7 @@ function seededPlan(folder: string, replaceable: boolean): BundledSkillPlan {
             kind: 'leave',
             path: `${HOME}/.codex/skills/${folder}`,
             role: 'agent',
-            agents: ['codex'],
+            agents: ['pi'],
             observed: {
               kind: 'folder',
               entries: ['SKILL.md:file', 'agents:directory'],

@@ -41,7 +41,7 @@ import {
 import { piTitlebarExtensionService } from '../../managed-extensions/titlebar-extension-service'
 import type { StructuredAgentSessionLogger } from '../../../native-chat/agent-session-wire/host/structured-agent-session-logger'
 import { linkedSkillsSection } from '../../../native-chat/native-chat-skill-roots'
-import { writeAcpInstructionsFile } from '../../../acp/launch/acp-instructions'
+import { writePiInstructionsFile } from './pi-instructions-file'
 import { deliverHostMcpServersBesideConfig } from '../../../mcp-servers/session-host-mcp-delivery'
 import { withSessionMcpToolsEnv } from '../../../mcp-servers/session-mcp-tools'
 import {
@@ -214,7 +214,7 @@ export function piRpcLaunchPart(
       linkedSkillsSection(linked.projects, linkedRoot ? [] : linked.projects)
     )
     const instructionsFile = instructions
-      ? await writeAcpInstructionsFile(deps.dataDirectory, identity.sessionId, instructions)
+      ? await writePiInstructionsFile(deps.dataDirectory, identity.sessionId, instructions)
       : undefined
     const tools = piToolLimit(basis.readOnly, launchVersion)
     // Pi registers each server beside its own; a host-list server named like one of them stays out.

@@ -85,9 +85,9 @@ const GROK_MODELS = [
 ]
 
 const GROK_ENTRY: AgentPickerEntry = {
-  agent: 'grok',
+  agent: 'pi',
   label: 'Grok',
-  rows: [{ kind: 'cli', agent: 'grok', chat: true }],
+  rows: [{ kind: 'cli', agent: 'pi', chat: true }],
   surfaces: ['chat', 'terminal'],
   defaultSurface: 'chat',
   terminal: {},
@@ -103,7 +103,7 @@ const GROK_ENTRY: AgentPickerEntry = {
 
 function GrokLaunchField(): React.JSX.Element {
   const [draft, setDraft] = useState<AgentPickerDraft>({
-    agent: 'grok',
+    agent: 'pi',
     surface: 'chat',
     choices: { model: 'grok-4.7', options: { effort: 'high' } }
   })

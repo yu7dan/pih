@@ -13,8 +13,11 @@ import {
   stripManagedTomlRegions,
   type ManagedTomlMarkers
 } from '../../agent-hooks/installation/configuration/managed-toml-ownership'
-import { escapeTomlBasicString } from '../../codex/configuration/toml/config-toml-syntax'
 import { parseAgentMcpConfigText, valueAtKeyPath } from '../agent-configs/agent-mcp-config-read'
+
+function escapeTomlBasicString(value: string): string {
+  return value.replaceAll('\\', '\\\\').replaceAll('"', '\\"').replaceAll('\n', '\\n').replaceAll('\r', '\\r')
+}
 import { insertJsonProperties } from '../agent-configs/json-property-insertion'
 import {
   removeEmptyJsonObjectProperty,
@@ -26,10 +29,7 @@ export type McpAgentFileFormat = 'toml' | 'json'
 
 /** The servers' table in each agent's file. */
 const SERVERS_KEY: Record<McpFileAgent, string> = {
-  grok: 'mcp_servers',
-  cursor: 'mcpServers',
-  droid: 'mcpServers',
-  antigravity: 'mcpServers'
+  pi: 'mcpServers'
 }
 
 export type McpAgentFileEdit = {
@@ -40,10 +40,10 @@ export type McpAgentFileEdit = {
 
 /** How the entry is spelled in the agent's file: Droid wants its transport named. */
 export function mcpAgentFileValue(
-  agent: McpFileAgent,
+  _agent: McpFileAgent,
   entry: McpAgentFileEntry
 ): Record<string, unknown> {
-  return agent === 'droid' ? { type: 'stdio', ...entry } : { ...entry }
+  return { ...entry }
 }
 
 /** The file's server names; null when the text doesn't parse as its format. */

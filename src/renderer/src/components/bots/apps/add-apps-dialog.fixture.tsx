@@ -34,7 +34,7 @@ const emptyBot: Bot = {
   updatedAt: 1
 }
 
-const connectedBot: Bot = { ...emptyBot, id: 'field-notes-connected', agent: 'claude', github: {} }
+const connectedBot: Bot = { ...emptyBot, id: 'field-notes-connected', agent: 'pi', github: {} }
 const expandedBot: Bot = {
   ...connectedBot,
   id: 'field-notes-expanded',

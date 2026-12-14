@@ -42,7 +42,7 @@ it.each([100, 1_000])(
     writeLink(store, workspace, {
       ...thread,
       sessionId: 'bot-chat',
-      agent: 'claude',
+      agent: 'pi',
       paneKey: 'own-working',
       bot: { kind: 'bot', botId: 'bot1' },
       muted: true,
@@ -102,7 +102,7 @@ it.each([100, 1_000])(
           kind: 'start',
           deliveryId: 'mention-1',
           expiresAt: Date.now() + 30_000,
-          agent: 'claude',
+          agent: 'pi',
           placeId: 'bot-home',
           prompt: 'come back',
           mentioned: true

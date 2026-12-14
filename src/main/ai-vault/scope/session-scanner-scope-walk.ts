@@ -13,7 +13,6 @@ import {
   clearSessionScopeCwdKnowledge,
   pruneSessionScopeCwds
 } from '../parse-cache/session-parse-cache-store'
-import type { AntigravityWorkspaceResolver } from '../scanners/antigravity/session-scanner-antigravity-history'
 import { parseSessionCandidates } from '../parsing/session-scanner-candidate-parse'
 import { sessionSortTime } from '../parsing/session-scanner-accumulator'
 import { ScannedSessionCollection } from '../parsing/session-root-dedup'
@@ -49,10 +48,10 @@ import {
   mayBeInScope,
   SCOPE_LOOKUP_BATCH
 } from './session-scanner-scope-cwd-check'
-import {
-  candidateFileTime,
-  prioritizeAntigravityTranscriptCandidates
-} from '../scanners/antigravity/antigravity-transcript-candidates'
+
+function candidateFileTime(file: FileWithMtime | undefined): number {
+  return file?.mtimeMs ?? Number.NEGATIVE_INFINITY
+}
 
 export type PreparedScopeScan = {
   buckets: CwdBucketInventory[]
@@ -70,7 +69,6 @@ type ScopeScanArgs = {
   executionHostId: ExecutionHostId
   issues: AiVaultScanIssue[]
   parseStats: SessionParseStats
-  antigravityWorkspaceResolver: AntigravityWorkspaceResolver
   onSessionFound?: (session: AiVaultSession) => void
 }
 
@@ -171,7 +169,6 @@ async function walkInScopeSessions(
       executionHostId: args.executionHostId,
       issues: args.issues,
       parseStats: args.parseStats,
-      antigravityWorkspaceResolver: args.antigravityWorkspaceResolver,
       signal,
       listed: false,
       settled: (candidate, parsed) => workload?.settle(candidate, 'walk', parsed),
@@ -237,10 +234,7 @@ async function walkCandidates(args: ScopeScanArgs): Promise<SessionFileCandidate
       remaining.push(candidate)
     }
   }
-  return prioritizeAntigravityTranscriptCandidates(
-    remaining,
-    (candidate) => candidate.agent === 'antigravity'
-  )
+  return remaining
 }
 
 export async function prepareScopeScan(

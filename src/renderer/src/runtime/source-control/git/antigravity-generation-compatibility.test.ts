@@ -77,7 +77,7 @@ describe('Antigravity remote generation compatibility', () => {
         target: REMOTE,
         worktreeId: 'repo::/w',
         worktreePath: '/w',
-        prefs: { sourceControlAi: { ...getDefaultSourceControlAiSettings(), agentId: 'claude' } }
+        prefs: { sourceControlAi: { ...getDefaultSourceControlAiSettings(), agentId: 'pi' } }
       },
       {
         sourceControlAiResolvedParams: {
@@ -112,7 +112,7 @@ describe('Antigravity remote generation compatibility', () => {
         target: REMOTE,
         worktreeId: 'repo::/w',
         worktreePath: '/w',
-        prefs: { sourceControlAi: { ...getDefaultSourceControlAiSettings(), agentId: 'claude' } },
+        prefs: { sourceControlAi: { ...getDefaultSourceControlAiSettings(), agentId: 'pi' } },
         repo: {
           sourceControlAi: {
             actionOverrides: {
@@ -184,7 +184,7 @@ describe('Antigravity remote generation compatibility', () => {
       target: REMOTE,
       worktreeId: 'repo::/w',
       worktreePath: '/w',
-      prefs: { sourceControlAi: { ...getDefaultSourceControlAiSettings(), agentId: 'claude' } }
+      prefs: { sourceControlAi: { ...getDefaultSourceControlAiSettings(), agentId: 'pi' } }
     })
 
     expect(result).toEqual({ success: true, message: 'feat: test' })

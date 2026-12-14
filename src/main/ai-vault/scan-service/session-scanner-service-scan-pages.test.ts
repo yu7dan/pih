@@ -9,7 +9,7 @@ import {
 const session = (filePath: string): AiVaultSession => ({
   id: filePath,
   executionHostId: 'local',
-  agent: 'claude',
+  agent: 'pi',
   sessionId: filePath,
   title: filePath,
   cwd: null,

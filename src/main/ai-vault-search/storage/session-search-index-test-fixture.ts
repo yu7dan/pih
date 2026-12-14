@@ -20,7 +20,7 @@ export function syntheticCandidate(
 ): SessionFileCandidate {
   const at = new Date(1740000000000)
   return {
-    agent: 'claude',
+    agent: 'pi',
     codexHome: null,
     file: {
       path: SYNTHETIC_TRANSCRIPT,
@@ -37,7 +37,7 @@ export function syntheticSession(overrides: Partial<AiVaultSession> = {}): AiVau
   return {
     id: 'fixture',
     executionHostId: 'local',
-    agent: 'claude',
+    agent: 'pi',
     sessionId: 'fixture',
     title: 'fixture session',
     cwd: '/fixture',

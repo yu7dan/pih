@@ -44,7 +44,7 @@ function makeEntry(
 
 const sampleEntries: AgentPickerEntry[] = [
   makeEntry(
-    'claude',
+    'pi',
     'Claude',
     [
       { id: 'claude-sonnet-4-6', name: 'Sonnet 4.6' },
@@ -54,7 +54,7 @@ const sampleEntries: AgentPickerEntry[] = [
     'claude-sonnet-4-6'
   ),
   makeEntry(
-    'codex',
+    'pi',
     'Codex',
     [
       { id: 'gpt-6.2-sol', name: 'GPT-6.2-Sol' },
@@ -152,9 +152,9 @@ export const open = defineFixture({
   render: () => (
     <SwitcherFrame
       harnessSwitch={{
-        activeAgent: 'claude',
+        activeAgent: 'pi',
         pendingSwitch: null,
-        selectedAgent: 'claude',
+        selectedAgent: 'pi',
         switching: false,
         entries: sampleEntries,
         switchTo: noopSwitch
@@ -168,13 +168,13 @@ export const pendingNextTurn = defineFixture({
   render: () => (
     <SwitcherFrame
       harnessSwitch={{
-        activeAgent: 'claude',
-        pendingSwitch: { agent: 'codex', model: 'gpt-6.2-sol', effort: 'high' },
+        activeAgent: 'pi',
+        pendingSwitch: { agent: 'pi', model: 'gpt-6.2-sol', effort: 'high' },
         pickedTargetSelection: {
-          agent: 'codex',
+          agent: 'pi',
           options: { model: 'gpt-6.2-sol', effort: 'high' }
         },
-        selectedAgent: 'codex',
+        selectedAgent: 'pi',
         switching: false,
         entries: sampleEntries,
         switchTo: noopSwitch

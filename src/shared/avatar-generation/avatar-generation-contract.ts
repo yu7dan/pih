@@ -2,7 +2,7 @@
 
 /** Agents whose CLI can save a generated image without a prompt, in preference order. */
 export const AVATAR_IMAGE_AGENTS = ['codex', 'grok', 'antigravity'] as const
-export type AvatarImageAgent = (typeof AVATAR_IMAGE_AGENTS)[number]
+export type AvatarImageAgent = (typeof AVATAR_IMAGE_AGENTS)[number] | (string & {})
 
 export type AvatarImageAgentStatus = { agent: AvatarImageAgent; status: 'ready' | 'signed-out' }
 

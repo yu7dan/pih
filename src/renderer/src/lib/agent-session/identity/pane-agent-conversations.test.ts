@@ -33,7 +33,7 @@ function makeLive(
   tabId: string,
   leafId: string,
   sessionId: string | null,
-  agentType: 'claude' | 'codex' = 'claude'
+  agentType: 'pi' | 'pi' = 'pi'
 ): AgentStatusEntry {
   return {
     state: 'working',
@@ -91,7 +91,7 @@ describe('pane agent conversation index invariants', () => {
       ]),
       agentConversationsByPaneKey: {
         [paneB]: {
-          agent: 'codex',
+          agent: 'pi',
           executionHostId: 'local',
           connectionId: null,
           paneKey: paneB,
@@ -162,7 +162,7 @@ describe('pane agent conversation index invariants', () => {
       },
       agentConversationsByPaneKey: {
         [pane]: {
-          agent: 'claude',
+          agent: 'pi',
           executionHostId: 'runtime:env-1',
           connectionId: null,
           paneKey: pane,
@@ -273,7 +273,7 @@ describe('pane agent conversation index invariants', () => {
       ]),
       agentConversationsByPaneKey: {
         [paneA]: {
-          agent: 'claude',
+          agent: 'pi',
           executionHostId: 'local',
           connectionId: null,
           paneKey: paneA,

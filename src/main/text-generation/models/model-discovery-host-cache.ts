@@ -13,10 +13,7 @@ import type { DiscoverCommitMessageModelsResult } from '../source-control-text-g
 // Pickers list these on open; Codex's listing starts an app-server. Each maps to the config-dir var
 // that picks its login (mirrors prepareShellConfigDirEnv).
 const ACCOUNT_DIR_VAR: Partial<Record<TuiAgent, string>> = {
-  omp: PRIMARY_AGENT_DIR_ENV_BY_KIND.omp,
-  grok: 'GROK_HOME',
-  codex: 'CODEX_HOME',
-  cursor: 'CURSOR_CONFIG_DIR'
+  pi: PRIMARY_AGENT_DIR_ENV_BY_KIND.pi
 }
 const TTL_MS = 10 * 60_000
 const MAX_ENTRIES = 32

@@ -19,7 +19,7 @@ it('shares the live badge and spoken state across the dock, Workers tray and bot
     taskId: 'review-task',
     runId: 'run_review',
     title: 'Tray worker',
-    agent: 'codex',
+    agent: 'pi',
     state: 'working',
     liveness: 'live',
     host: 'local',

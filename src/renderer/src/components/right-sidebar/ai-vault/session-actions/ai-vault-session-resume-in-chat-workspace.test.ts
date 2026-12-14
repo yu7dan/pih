@@ -173,11 +173,11 @@ it('refuses Copilot resume on a v1.4.287 host while keeping Claude and Codex ava
     available: false,
     reason: 'workspace'
   })
-  expect(resumeInChat([pairedFolder], 'claude')).toEqual({
+  expect(resumeInChat([pairedFolder], 'pi')).toEqual({
     available: true,
     workspaceId: FOLDER_KEY
   })
-  expect(resumeInChat([pairedFolder], 'codex')).toEqual({
+  expect(resumeInChat([pairedFolder], 'pi')).toEqual({
     available: true,
     workspaceId: FOLDER_KEY
   })

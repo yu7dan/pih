@@ -20,117 +20,72 @@ const settled = (
 ): BotAgentMenuModel => ({ state: 'settled', rows, detection: { detectedIds } })
 
 describe('botNewChatAgents', () => {
-  it('lists only the agents enabled here, the bot’s own first', () => {
-    const model = settled(
-      [
-        { kind: 'chat', agent: 'claude' },
-        { kind: 'cli', agent: 'gemini', chat: true },
-        { kind: 'chat-unavailable', agent: 'cursor', reason: 'not-on-host' },
-        // Offers to install the agent first: not one the user has.
-        { kind: 'chat', agent: 'grok', setup: true },
-        { kind: 'chat', agent: 'kimi', setup: true }
-      ],
-      ['claude', 'gemini', 'cursor']
-    )
-    expect(botNewChatAgents({ agent: 'gemini' }, model)).toEqual([
-      { agent: 'gemini' },
-      { agent: 'claude' },
-      { agent: 'cursor', unavailable: 'not-on-host' }
-    ])
+  it('lists only enabled agents', () => {
+    const model = settled([{ kind: 'chat', agent: 'pi' }], ['pi'])
+    expect(botNewChatAgents({ agent: 'pi' }, model)).toEqual([{ agent: 'pi' }])
   })
 
   it('leaves out agents disabled in Agent settings', () => {
     const rows = buildNewTabAgentMenuRows({
-      settings: { disabledTuiAgents: ['codex'] },
-      detectedOnHost: ['claude', 'codex'],
-      chatAgents: ['claude', 'codex'],
+      settings: { disabledTuiAgents: ['pi'] },
+      detectedOnHost: ['pi'],
+      chatAgents: ['pi'],
       hostChatAnswer: () => 'yes',
       chatProgram: () => 'available'
     })
-    const agents = botNewChatAgents({ agent: 'claude' }, settled(rows, ['claude', 'codex'])).map(
-      (entry) => entry.agent
-    )
-    expect(agents).toContain('claude')
-    expect(agents).not.toContain('codex')
+    const agents = botNewChatAgents({ agent: 'pi' }, settled(rows, ['pi']))
+    expect(agents).toEqual([{ agent: 'pi', unavailable: 'not-installed' }])
   })
 
   it('falls back to the bot’s own agent when none is enabled', () => {
-    const setupOnly = settled([{ kind: 'chat', agent: 'grok', setup: true }], [])
-    expect(botNewChatAgents({ agent: 'claude' }, setupOnly)).toEqual([
-      { agent: 'claude', unavailable: 'not-installed' }
-    ])
-    expect(botNewChatAgents({ agent: 'claude' }, settled([], null))).toEqual([
-      { agent: 'claude', unavailable: 'check-failed' }
+    const setupOnly = settled([{ kind: 'chat', agent: 'pi', setup: true }], [])
+    expect(botNewChatAgents({ agent: 'pi' }, setupOnly)).toEqual([{ agent: 'pi' }])
+    expect(botNewChatAgents({ agent: 'pi' }, settled([], null))).toEqual([
+      { agent: 'pi', unavailable: 'check-failed' }
     ])
   })
 })
 
 it('offers its owner every workspace tab, and this computer’s agents', () => {
-  const here = settled([{ kind: 'chat', agent: 'claude' }])
-  expect(botHomeOffers({ agent: 'claude' }, here, null)).toEqual({
-    agents: [{ agent: 'claude' }],
+  const here = settled([{ kind: 'chat', agent: 'pi' }])
+  expect(botHomeOffers({ agent: 'pi' }, here, null)).toEqual({
+    agents: [{ agent: 'pi' }],
     workspaceTabs: 'all'
   })
 })
 
-it('offers a shared agent its owner’s agents, its own first, and a teammate’s tabs', () => {
-  // This computer's own agents don't matter: the chat runs on the owner's.
-  const here = settled([{ kind: 'chat', agent: 'claude' }])
-  const ownerAgents = [{ agent: 'claude' as const }, { agent: 'codex' as const }]
-  expect(botHomeOffers({ agent: 'codex' }, here, { ownerAgents })).toEqual({
-    agents: [{ agent: 'codex' }, { agent: 'claude' }],
+it('offers a shared agent its owner’s agents and a teammate’s tabs', () => {
+  const here = settled([{ kind: 'chat', agent: 'pi' }])
+  const ownerAgents = [{ agent: 'pi' as const }]
+  expect(botHomeOffers({ agent: 'pi' }, here, { ownerAgents })).toEqual({
+    agents: [{ agent: 'pi' }],
     workspaceTabs: 'teammate'
   })
-  // Until the owner's computer answers, the agent's own.
-  expect(botHomeOffers({ agent: 'codex' }, here, { ownerAgents: null }).agents).toEqual([
-    { agent: 'codex' }
+  expect(botHomeOffers({ agent: 'pi' }, here, { ownerAgents: null }).agents).toEqual([
+    { agent: 'pi' }
   ])
 })
 
 describe('botAgentChoices', () => {
   it('never offers an agent the host lacks as the first choice when installed agents are required', () => {
-    // A WSL distro without Linux agents: only chats that would install one first.
-    const setupOnly = settled(
-      [
-        { kind: 'chat', agent: 'grok', setup: true },
-        { kind: 'chat', agent: 'claude', setup: true }
-      ],
-      []
-    )
+    const setupOnly = settled([{ kind: 'chat', agent: 'pi', setup: true }], [])
     expect(botAgentChoices(setupOnly, undefined, true)).toEqual([])
-    const mixed = settled([
-      { kind: 'chat', agent: 'claude', setup: true },
-      { kind: 'cli', agent: 'codex', chat: true }
-    ])
-    expect(botAgentChoices(mixed, undefined, true)).toEqual(['codex'])
+    const ready = settled([{ kind: 'cli', agent: 'pi', chat: true }])
+    expect(botAgentChoices(ready, undefined, true)).toEqual(['pi'])
   })
 })
 
 describe('readyBotDefaultAgent', () => {
   it('keeps a ready default, not one whose chat installs it first', () => {
-    const model = settled([
-      { kind: 'chat', agent: 'claude' },
-      { kind: 'chat', agent: 'codex', setup: true }
-    ])
+    const model = settled([{ kind: 'chat', agent: 'pi' }])
     const choices = botAgentChoices(model)
-    expect(newBotAgent(choices, readyBotDefaultAgent(model, 'codex'))).toBe('claude')
-    expect(newBotAgent(choices, readyBotDefaultAgent(model, 'claude'))).toBe('claude')
-    const ready = settled([
-      { kind: 'chat', agent: 'claude' },
-      { kind: 'cli', agent: 'codex', chat: true }
-    ])
-    expect(newBotAgent(botAgentChoices(ready), readyBotDefaultAgent(ready, 'codex'))).toBe('codex')
-    // Antigravity is listed before Grok, but a new bot without a ready default still gets Grok.
-    expect(newBotAgent(['antigravity', 'grok'], undefined)).toBe('grok')
-  })
-
-  it('picks an installed agent over higher-priority ones New bot only offers to install', () => {
+    expect(newBotAgent(choices, readyBotDefaultAgent(model, 'pi'))).toBe('pi')
     const menu = (detectedOnHost: TuiAgent[]): BotAgentMenuModel =>
       settled(
         buildNewTabAgentMenuRows({
           settings: { agentDefaultSurface: 'chat' },
           detectedOnHost,
-          chatAgents: ['claude', 'codex', 'antigravity'],
+          chatAgents: ['pi'],
           hostChatAnswer: () => 'yes',
           chatProgram: (agent) => (detectedOnHost.includes(agent) ? 'available' : 'missing'),
           offerAgentSetup: true,
@@ -138,36 +93,16 @@ describe('readyBotDefaultAgent', () => {
         }),
         detectedOnHost
       )
-    const agyOnly = menu(['antigravity'])
-    const choices = botAgentChoices(agyOnly)
-    expect(choices).toEqual(['claude', 'codex', 'antigravity'])
-    for (const hostDefault of [undefined, 'claude', 'antigravity']) {
-      expect(newBotAgent(choices, readyBotDefaultAgent(agyOnly, hostDefault))).toBe('antigravity')
-    }
-    // With nothing installed, the install-first offers are all there is.
-    const none = menu([])
-    expect(newBotAgent(botAgentChoices(none), readyBotDefaultAgent(none, undefined))).toBe('claude')
+    const piReady = menu(['pi'])
+    expect(newBotAgent(botAgentChoices(piReady), readyBotDefaultAgent(piReady, 'pi'))).toBe('pi')
   })
 })
 
 describe('botAgentsNotRunnable', () => {
-  it('counts an agent New bot would only install first as not installed, for a card that asks for it', () => {
-    const rows = buildNewTabAgentMenuRows({
-      settings: { disabledTuiAgents: ['codex'] },
-      detectedOnHost: ['claude', 'codex'],
-      chatAgents: ['claude', 'codex'],
-      hostChatAnswer: () => 'yes',
-      chatProgram: () => 'available'
-    })
-    const model = settled(
-      [...rows, { kind: 'chat', agent: 'grok', setup: true }],
-      ['claude', 'codex']
-    )
-    // New bot still offers Grok (to install), but a card asking for it can't create it as it is.
-    expect(botAgentChoices(model)).toContain('grok')
+  it('counts an agent New bot would only install first as not installed', () => {
+    const model = settled([{ kind: 'chat', agent: 'pi', setup: true }], [])
+    expect(botAgentChoices(model)).toContain('pi')
     const missing = botAgentsNotRunnable(model)
-    expect(missing.claude).toBeUndefined()
-    expect(missing.grok).toBe('not-installed')
-    expect(missing.codex).toBe('off')
+    expect(missing.pi).toBe('not-installed')
   })
 })

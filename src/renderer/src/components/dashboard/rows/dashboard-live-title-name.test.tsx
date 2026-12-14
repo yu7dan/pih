@@ -57,14 +57,14 @@ describe('dashboard live terminal title naming', () => {
     const row: DashboardAgentRow = {
       paneKey: `${tabId}:leaf-1`,
       tab,
-      agentType: 'claude',
+      agentType: 'pi',
       state: 'done',
       startedAt: 100,
       rowSource: 'live',
       runtimePaneId: 1,
       entry: {
         paneKey: `${tabId}:leaf-1`,
-        agentType: 'claude',
+        agentType: 'pi',
         state: 'done',
         prompt: '',
         stateStartedAt: 100,

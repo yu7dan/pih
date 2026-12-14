@@ -27,7 +27,7 @@ function workspace() {
     {
       type: 'createTerminalTab',
       workspace: WS,
-      creation: { launchAgent: 'claude', startupCwd: '/Users/dev/orca' }
+      creation: { launchAgent: 'pi', startupCwd: '/Users/dev/orca' }
     },
     {
       type: 'openEditorTab',
@@ -213,11 +213,11 @@ describe('projectSessionTabs', () => {
           {
             type: 'terminal',
             id: `${agent!.tabId!}::${agent!.leafId!}`,
-            title: 'Claude Code',
+            title: 'Pi',
             customTitle: null,
             parentTabId: agent!.tabId!,
             leafId: agent!.leafId!,
-            launchAgent: 'claude',
+            launchAgent: 'pi',
             startupCwd: '/Users/dev/orca',
             parentLayout: {
               root: { type: 'leaf', leafId: agent!.leafId! },

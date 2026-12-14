@@ -51,8 +51,8 @@ function seed(sharedList: 'host' | 'wsl'): void {
   expect(wslKey).not.toBe(contextKeyFor(HOST_WORKTREE.id))
   useAppStore.setState({
     // The shared list holds whichever local context detected last.
-    detectedAgentIds: sharedList === 'host' ? ['claude'] : ['codex'],
-    localDetectedAgentIdsByContext: { host: ['claude'], [wslKey]: ['codex'] }
+    detectedAgentIds: sharedList === 'host' ? ['pi'] : ['pi'],
+    localDetectedAgentIdsByContext: { host: ['pi'], [wslKey]: ['pi'] }
   })
 }
 
@@ -68,23 +68,23 @@ describe('local agent detection by runtime context', () => {
 
   it('a WSL-runtime workspace reads its own list after a Windows probe wrote the shared one', () => {
     seed('host')
-    expect(readThroughHook(WSL_WORKTREE.id)).toEqual(['codex'])
+    expect(readThroughHook(WSL_WORKTREE.id)).toEqual(['pi'])
     expect(readDetectedAgentsForWorktree(useAppStore.getState(), WSL_WORKTREE.id)).toEqual([
-      'codex'
+      'pi'
     ])
   })
 
   it('a Windows-host workspace reads its own list after a WSL probe wrote the shared one', () => {
     seed('wsl')
-    expect(readThroughHook(HOST_WORKTREE.id)).toEqual(['claude'])
+    expect(readThroughHook(HOST_WORKTREE.id)).toEqual(['pi'])
     expect(readDetectedAgentsForWorktree(useAppStore.getState(), HOST_WORKTREE.id)).toEqual([
-      'claude'
+      'pi'
     ])
   })
 
   it('keeps the bare local target when every local probe ran on the native host', () => {
     seed('host')
-    useAppStore.setState({ localDetectedAgentIdsByContext: { host: ['claude'] } })
+    useAppStore.setState({ localDetectedAgentIdsByContext: { host: ['pi'] } })
     expect(
       renderHook(() => useAgentDetectionTargetForWorktree(HOST_WORKTREE.id)).result.current
     ).toEqual({ kind: 'local' })
@@ -98,10 +98,10 @@ describe('local agent detection by runtime context', () => {
 it('keeps a Windows-host workspace launch identity when the first WSL context appears', () => {
   platform.value = 'win32'
   seed('host')
-  useAppStore.setState({ localDetectedAgentIdsByContext: { host: ['claude'] } })
+  useAppStore.setState({ localDetectedAgentIdsByContext: { host: ['pi'] } })
   const before = getDetectionTargetIdentityForWorktree(useAppStore.getState(), HOST_WORKTREE.id)
   useAppStore.setState({
-    localDetectedAgentIdsByContext: { host: ['claude'], [contextKeyFor(WSL_WORKTREE.id)]: null }
+    localDetectedAgentIdsByContext: { host: ['pi'], [contextKeyFor(WSL_WORKTREE.id)]: null }
   })
   expect(getDetectionTargetIdentityForWorktree(useAppStore.getState(), HOST_WORKTREE.id)).toBe(
     before

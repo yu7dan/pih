@@ -28,9 +28,9 @@ function makeAgentEntry(
     prompt: 'Check build logs',
     updatedAt: 1_000,
     stateStartedAt: 900,
-    agentType: 'claude' as const,
+    agentType: 'pi' as const,
     paneKey: 'tab-1:leaf-1',
-    terminalTitle: 'claude',
+    terminalTitle: 'pi',
     stateHistory: [],
     ...(overrides.outcome
       ? {
@@ -55,7 +55,7 @@ function makeAgentEntry(
     },
     repo: null,
     tab: { id: 'tab-1', title: overrides.paneTitle ?? 'PR 55196 stable QA lead' },
-    agentType: 'claude' as const,
+    agentType: 'pi' as const,
     currentAgentState: state === 'done' ? null : state,
     currentAgentEntry: state === 'done' ? null : paneEntry,
     paneEntry,

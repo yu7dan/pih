@@ -158,8 +158,8 @@ const startedWorker = (
 const startedItem = {
   ...item,
   links: [
-    startedWorker('ctx_notes', 'Draft the release notes', 1, 'claude'),
-    startedWorker('ctx_checks', 'Check the release build', 2, 'codex'),
+    startedWorker('ctx_notes', 'Draft the release notes', 1, 'pi'),
+    startedWorker('ctx_checks', 'Check the release build', 2, 'pi'),
     startedWorker('ctx_review', 'Review the upgrade steps', 3)
   ]
 }

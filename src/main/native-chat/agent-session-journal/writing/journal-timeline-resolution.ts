@@ -36,13 +36,6 @@ import {
   refineAgentJournalQuotaTurnEnd,
   type AgentJournalFailureVoice
 } from '../../agent-session-timeline/agent-journal-turn-failure-revision'
-import { resolveClaudeBackgroundTaskIdentity } from '../../../claude/background-tasks/claude-background-task-identity'
-import { isBackgroundTaskBlock } from '../../../../shared/native-chat/native-chat-types'
-import { backgroundTaskJournalBody } from '../../../../shared/native-chat/input/task-lists/native-chat-background-task-row'
-import {
-  resolveCodexGoalIdentity,
-  type CodexGoalRowChoice
-} from '../../../codex/structured/journal/codex-goal-journal-identity'
 
 type TimelineItemResolution =
   | {
@@ -92,7 +85,7 @@ type TimelineItemResolution =
   /** A background-task row whose generation follows the task's saved incarnations. */
   | { kind: 'background-task'; taskId: string; toolUseId?: string; body: AgentJournalItemBody }
   /** A provider goal row whose identity follows the thread's newest saved goal row. */
-  | { kind: 'thread-goal'; choice: CodexGoalRowChoice }
+  | { kind: 'thread-goal'; choice: { body: AgentJournalItemBody } }
   | {
       kind: 'quota-turn-end'
       identity: AgentJournalItemIdentity
@@ -204,32 +197,9 @@ function resolveTimelineItem(
           })
         : nothing
     }
-    case 'background-task': {
-      const identity = resolveClaudeBackgroundTaskIdentity(
-        view.withKeyPrefix,
-        resolution.taskId,
-        resolution.toolUseId
-      )
-      const saved = view.itemBody(agentJournalItemKey(identity))
-      const savedBlock =
-        saved?.kind === 'message' ? saved.blocks.find(isBackgroundTaskBlock) : undefined
-      const block =
-        resolution.body.kind === 'message'
-          ? resolution.body.blocks.find(isBackgroundTaskBlock)
-          : undefined
-      const alias = block?.parentToolUseId ?? savedBlock?.parentToolUseId
-      return resolved({
-        identity,
-        body:
-          block && alias && block.parentToolUseId === undefined
-            ? backgroundTaskJournalBody({ ...block, parentToolUseId: alias })
-            : resolution.body
-      })
-    }
-    case 'thread-goal': {
-      const identity = resolveCodexGoalIdentity(view.newestWithKeyPrefix, resolution.choice)
-      return identity ? resolved({ identity, body: resolution.choice.body }) : nothing
-    }
+    case 'background-task':
+    case 'thread-goal':
+      return nothing
     case 'turn-failure':
       return resolved(mergeAgentJournalTurnFailure(view, resolution, resolution.voice))
     case 'quota-turn-end':

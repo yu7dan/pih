@@ -13,7 +13,7 @@ const ivy = {
   id: 'ivy',
   name: 'Ivy',
   hostId: 'runtime:env-shared',
-  agent: 'claude'
+  agent: 'pi'
 } as unknown as Bot
 
 it('reads the owner’s agents each time the menu opens, and a failed read is never kept', async () => {
@@ -27,15 +27,15 @@ it('reads the owner’s agents each time the menu opens, and a failed read is ne
   await waitFor(() => expect(mocks.call).toHaveBeenCalledTimes(1))
   expect(result.current).toBeNull()
 
-  mocks.call.mockResolvedValueOnce({ newChatAgents: [{ agent: 'claude' }, { agent: 'codex' }] })
+  mocks.call.mockResolvedValueOnce({ newChatAgents: [{ agent: 'pi' }, { agent: 'pi' }] })
   rerender({ open: false })
   rerender({ open: true })
-  await waitFor(() => expect(result.current).toEqual([{ agent: 'claude' }, { agent: 'codex' }]))
+  await waitFor(() => expect(result.current).toEqual([{ agent: 'pi' }, { agent: 'pi' }]))
 
   // The owner turned Codex off since: the next open shows that.
-  mocks.call.mockResolvedValueOnce({ newChatAgents: [{ agent: 'claude' }] })
+  mocks.call.mockResolvedValueOnce({ newChatAgents: [{ agent: 'pi' }] })
   rerender({ open: false })
   rerender({ open: true })
-  await waitFor(() => expect(result.current).toEqual([{ agent: 'claude' }]))
+  await waitFor(() => expect(result.current).toEqual([{ agent: 'pi' }]))
   expect(mocks.call).toHaveBeenCalledTimes(3)
 })

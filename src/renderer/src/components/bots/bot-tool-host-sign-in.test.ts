@@ -164,18 +164,18 @@ it('opens agent-CLI sign-in URLs through openConnectorPageIn with the chosen bro
 
 it('omits browser choices on Windows only for local Claude agent-CLI tools', () => {
   expect(
-    botToolSignInBrowserChoices('local', { owned: false, agent: 'claude', windowsDesktop: true })
+    botToolSignInBrowserChoices('local', { owned: false, agent: 'pi', windowsDesktop: true })
   ).toBeUndefined()
   expect(
     botToolSignInBrowserChoices('local', { owned: false, agent: undefined, windowsDesktop: true })
   ).toBeUndefined()
   expect(
-    botToolSignInBrowserChoices('local', { owned: true, agent: 'claude', windowsDesktop: true })
+    botToolSignInBrowserChoices('local', { owned: true, agent: 'pi', windowsDesktop: true })
   ).toEqual(['regular', 'local'])
   expect(
-    botToolSignInBrowserChoices('local', { owned: false, agent: 'codex', windowsDesktop: true })
+    botToolSignInBrowserChoices('local', { owned: false, agent: 'pi', windowsDesktop: true })
   ).toEqual(['regular', 'local'])
   expect(
-    botToolSignInBrowserChoices('local', { owned: false, agent: 'claude', windowsDesktop: false })
+    botToolSignInBrowserChoices('local', { owned: false, agent: 'pi', windowsDesktop: false })
   ).toEqual(['regular', 'local'])
 })

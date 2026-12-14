@@ -17,7 +17,7 @@ const REPO: Repo = {
 const DRAFT: AutomationDraft = {
   name: 'Weekday repo audit',
   prompt: 'Run the weekly dependency audit and summarize risky changes.',
-  agentId: 'claude',
+  agentId: 'pi',
   surface: 'terminal',
   extraAgentArgs: '',
   projectId: REPO.id,

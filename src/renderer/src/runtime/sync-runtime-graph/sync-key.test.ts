@@ -116,7 +116,7 @@ describe('runtime mobile session sync key on main-derived terminal titles', () =
     store.getState().setAiVaultTabTitle('tab-1', {
       title: 'Fix login race',
       sessionId: 'sess-1',
-      agent: 'claude'
+      agent: 'pi'
     })
     nextState = store.getState()
     nextKey = getRuntimeMobileSessionSyncKey(nextState, prevState, prevKey, false)

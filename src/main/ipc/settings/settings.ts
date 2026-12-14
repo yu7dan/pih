@@ -14,10 +14,6 @@ import { applyAutomaticUpdatesSetting } from '../../updater/updater-service-slot
 import { readSettingsWithRuntimeEnvironmentPreference } from '../runtime-environments/catalog/runtime-environment-preference'
 import { getRuntimeEnvironmentRegistryRoot } from '../runtime-environments/catalog/runtime-environment-registry-root'
 import { keepMainRecordedPREntries } from '../../github/pull-requests/refresh/main-recorded-pr-entries'
-import {
-  sharedCodexServersEnabled,
-  withEffectiveSharedCodexServersSetting
-} from '../../codex/app-server/shared-servers/codex-shared-server-rollout'
 
 const registryRoot = getRuntimeEnvironmentRegistryRoot
 
@@ -38,28 +34,21 @@ export function registerSettingsHandlers(
     }
   })
 
-  store.onSettingsChanged((updates, settings, originWebContentsId) => {
+  store.onSettingsChanged((updates, _settings, originWebContentsId) => {
     if ('automaticUpdateMode' in updates || 'automaticUpdates' in updates) {
       applyAutomaticUpdatesSetting()
     }
-    const rendererUpdates =
-      'experimentalSharedCodexServers' in updates ||
-      'experimentalSharedCodexServersUserSet' in updates
-        ? { ...updates, experimentalSharedCodexServers: sharedCodexServersEnabled(settings) }
-        : updates
     for (const window of BrowserWindow.getAllWindows()) {
       const isOrigin =
         originWebContentsId !== undefined && window.webContents.id === originWebContentsId
       if (!window.isDestroyed() && !isOrigin) {
-        window.webContents.send('settings:changed', rendererUpdates)
+        window.webContents.send('settings:changed', updates)
       }
     }
   })
 
   const readSettings = async (): Promise<GlobalSettings> =>
-    withEffectiveSharedCodexServersSetting(
-      await readSettingsWithRuntimeEnvironmentPreference(store, registryRoot())
-    )
+    readSettingsWithRuntimeEnvironmentPreference(store, registryRoot())
   ipcMain.handle('settings:get', readSettings)
 
   ipcMain.handle(
@@ -90,7 +79,7 @@ export function registerSettingsHandlers(
         { prBotAuthorOverrides: next },
         { notifyListeners: true, originWebContentsId: event.sender.id }
       )
-      return withEffectiveSharedCodexServersSetting(store.getSettings())
+      return store.getSettings()
     }
   )
 
@@ -116,7 +105,7 @@ export function registerSettingsHandlers(
         await import('../../ai-vault-search/session-search-enablement')
       applySessionSearchSettingsChange(before, result)
     }
-    return withEffectiveSharedCodexServersSetting(store.getSettings())
+    return store.getSettings()
   })
 
   ipcMain.handle(
@@ -133,11 +122,9 @@ export function registerSettingsHandlers(
           await import('../../../shared/remote-runtime/host-store/runtime-environment-store')
         environmentId = (await resolveEnvironment(registryRoot(), requestedId)).id
       }
-      return withEffectiveSharedCodexServersSetting(
-        store.updateSettings(
-          { activeRuntimeEnvironmentId: environmentId },
-          { notifyListeners: true, originWebContentsId: event.sender.id }
-        )
+      return store.updateSettings(
+        { activeRuntimeEnvironmentId: environmentId },
+        { notifyListeners: true, originWebContentsId: event.sender.id }
       )
     }
   )

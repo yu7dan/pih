@@ -13,7 +13,6 @@ import type {
   AgentJournalStatusItem
 } from '../../../../shared/agent-session/journal/agent-session-journal-types'
 import { readAgentJournalTurn } from '../../../../shared/agent-session/lifecycle/records/agent-session-turn-record'
-import { readCodexErrorWillRetry } from '../../../codex/app-server/codex-structured-thread-facts'
 import type { JournalInputSource } from './journal-input-source-schema'
 import {
   journalInputSourceBody,
@@ -213,19 +212,8 @@ export function foldJournalInputObligations(
   }
 }
 
-function providerAttemptEnded(frame: AgentJournalStatusItem['providerFrame']): boolean {
-  if (
-    frame?.provider !== 'codex' ||
-    frame.kind !== 'notification:error' ||
-    frame.payload.truncated
-  ) {
-    return false
-  }
-  try {
-    return !readCodexErrorWillRetry(JSON.parse(frame.payload.head))
-  } catch {
-    return false
-  }
+function providerAttemptEnded(_frame: AgentJournalStatusItem['providerFrame']): boolean {
+  return false
 }
 
 /** End of this execution attempt is an observation, never evidence of delivery. */

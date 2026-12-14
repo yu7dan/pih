@@ -60,7 +60,7 @@ function saved(state: EvalHostState, params: Record<string, unknown>, id: string
     name: '',
     prompt: '',
     precheck: null,
-    agentId: 'claude',
+    agentId: 'pi',
     projectId: '',
     executionTargetType: 'local',
     executionTargetId: 'local',

@@ -19,7 +19,7 @@ function reportLegacyClaude(paneKey: string, tabId: string, worktreeId: string):
     .getState()
     .setAgentStatus(
       paneKey,
-      { state: 'working', prompt: 'fix it', agentType: 'claude' },
+      { state: 'working', prompt: 'fix it', agentType: 'pi' },
       '✳ Claude Code',
       undefined,
       { tabId, worktreeId }
@@ -84,7 +84,7 @@ it('keeps a legacy status pane working title as live cleanup evidence', () => {
         prompt: 'fix it',
         updatedAt: now,
         stateStartedAt: now,
-        agentType: 'claude',
+        agentType: 'pi',
         terminalTitle: '✳ Claude Code',
         stateHistory: []
       }

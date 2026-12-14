@@ -34,7 +34,7 @@ describe('assembleNativeChatSession', () => {
     const session = assembleNativeChatSession({
       sources: { transcript: [transcript], hook: [hook] },
       sessionId: 's1',
-      agent: 'claude'
+      agent: 'pi'
     })
 
     expect(session.messages).toHaveLength(1)
@@ -62,7 +62,7 @@ describe('assembleNativeChatSession', () => {
     const session = assembleNativeChatSession({
       sources: { transcript: [transcript], scrape: [scrape] },
       sessionId: 's1',
-      agent: 'claude'
+      agent: 'pi'
     })
 
     expect(session.messages).toHaveLength(1)
@@ -100,7 +100,7 @@ describe('assembleNativeChatSession', () => {
         transcript: [firstPrompt, firstCompanion, secondPrompt, secondCompanion]
       },
       sessionId: 's1',
-      agent: 'claude'
+      agent: 'pi'
     })
 
     expect(session.messages).toEqual([
@@ -143,7 +143,7 @@ describe('assembleNativeChatSession', () => {
     const session = assembleNativeChatSession({
       sources: { transcript: [prompt, unrelated, companion] },
       sessionId: 's1',
-      agent: 'claude'
+      agent: 'pi'
     })
 
     expect(session.messages.map((message) => message.id)).toEqual([
@@ -172,7 +172,7 @@ describe('assembleNativeChatSession', () => {
     const session = assembleNativeChatSession({
       sources: { transcript: [first, second] },
       sessionId: 's1',
-      agent: 'claude'
+      agent: 'pi'
     })
 
     // Same source, so the source-gate keeps both even though text+timestamp match.

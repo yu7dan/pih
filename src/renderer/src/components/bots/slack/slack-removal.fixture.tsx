@@ -12,7 +12,7 @@ const bot: Bot = {
   hostId: 'local',
   folder: 'scout',
   folderWorkspaceId: 'fw-scout',
-  agent: 'codex',
+  agent: 'pi',
   avatar: null,
   paused: false,
   notifications: { needsPermission: true, taskComplete: true, couldNotFinish: true },

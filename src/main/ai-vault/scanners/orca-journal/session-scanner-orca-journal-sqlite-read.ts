@@ -7,7 +7,6 @@ import { buildOrcaJournalSessionPath } from '../../../../shared/ai-vault/session
 import { extractString } from '../../../../shared/text/trimmed-string'
 import { timedSqliteStatement } from '../../../native-chat/agent-session-journal/journal-read-snapshot-span'
 import type SyncDatabase from '../../../sqlite/sync-database'
-import { tableExists } from '../../../opencode-usage/schema-helpers'
 import { asRecord } from '../../parsing/session-record-fields'
 import {
   createAccumulator,
@@ -20,9 +19,10 @@ import { normalizeTitleText } from '../../parsing/session-scanner-text-normaliza
 import { extractFullFirstUserPromptText } from '../../prompts/session-scanner-first-user-prompt'
 import {
   captureWithTextBudget,
-  OPENCODE_CAPTURE_RECORD_LIMIT
-} from '../opencode/sqlite/opencode-transcript-capture-limits'
-import { readOpenCodeDatabase } from '../opencode/sqlite/session-scanner-opencode-sqlite-open'
+  ORCA_JOURNAL_CAPTURE_RECORD_LIMIT,
+  readOrcaJournalDatabase,
+  tableExists
+} from './orca-journal-sqlite-helpers'
 import type {
   DecodedSessionBlock,
   DecodedSessionMessage
@@ -124,7 +124,7 @@ function readOrcaJournalSessionSync(
   if (!existsSync(args.dbPath)) {
     return null
   }
-  return readOpenCodeDatabase({
+  return readOrcaJournalDatabase({
     dbPath: args.dbPath,
     read: (db) => {
       if (
@@ -229,11 +229,11 @@ function readOrcaJournalSessionSync(
               `SELECT payload_json FROM journal_items WHERE ${VISIBLE_MESSAGE_WHERE}${floorClause}
                ORDER BY sequence ASC, sequence_index ASC, ordinal ASC LIMIT ?`
             )
-            .all(args.orcaSessionId, epoch, ...floorParams, OPENCODE_CAPTURE_RECORD_LIMIT + 1)
+            .all(args.orcaSessionId, epoch, ...floorParams, ORCA_JOURNAL_CAPTURE_RECORD_LIMIT + 1)
         )
-        if (rows.length > OPENCODE_CAPTURE_RECORD_LIMIT) {
+        if (rows.length > ORCA_JOURNAL_CAPTURE_RECORD_LIMIT) {
           throw new Error(
-            `Orca journal capture exceeded ${OPENCODE_CAPTURE_RECORD_LIMIT} messages; no partial read was published.`
+            `Orca journal capture exceeded ${ORCA_JOURNAL_CAPTURE_RECORD_LIMIT} messages; no partial read was published.`
           )
         }
         for (const row of rows) {

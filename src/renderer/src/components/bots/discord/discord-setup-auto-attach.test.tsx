@@ -40,7 +40,7 @@ function makeBot(id: string, name: string, overrides: Partial<Bot> = {}): Bot {
       hostId: LOCAL_EXECUTION_HOST_ID,
       folder: id,
       folderWorkspaceId: `fw-${id}`,
-      agent: 'claude',
+      agent: 'pi',
       avatar: null,
       paused: false,
       notifications: { needsPermission: true, taskComplete: false, couldNotFinish: true },

@@ -25,7 +25,7 @@ function ChatTab({
     <div className="flex h-8" style={width ? { width } : undefined}>
       <SortableTab
         tab={{ id, worktreeId: 'fixture', title, customTitle: null, color: null }}
-        agent="claude"
+        agent="pi"
         unifiedTabId={id}
         groupId="fixture-group"
         tabCount={3}

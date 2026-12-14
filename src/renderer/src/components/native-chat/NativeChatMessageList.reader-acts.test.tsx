@@ -43,7 +43,7 @@ const reply: NativeChatMessage = {
 function renderList(): HTMLElement {
   const session: NativeChatLiveSession = {
     messages: [reply],
-    agent: 'claude',
+    agent: 'pi',
     sessionId: 's1',
     status: 'ready',
     readPhase: 'ready',

@@ -122,7 +122,7 @@ function session(state: State): NativeChatLiveSession {
   ]
   return {
     messages,
-    agent: 'codex',
+    agent: 'pi',
     sessionId: 'subagent-sheet-fixture',
     status: 'ready',
     readPhase: 'ready',

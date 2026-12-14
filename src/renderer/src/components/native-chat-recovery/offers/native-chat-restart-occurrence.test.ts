@@ -58,7 +58,7 @@ vi.mock('./native-chat-launch-resume-decision', () => ({
 const chat = (sessionId: string): ResumeCandidate => ({
   sessionId,
   workspaceId: 'example-workspace',
-  agent: 'claude',
+  agent: 'pi',
   trigger: 'update',
   latestPrompt: 'Example prompt',
   recordedAt: 1

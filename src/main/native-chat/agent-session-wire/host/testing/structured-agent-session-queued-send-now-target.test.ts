@@ -27,7 +27,7 @@ async function queueCodexPick(
   resolveSwitchAccountHome: () => Promise<typeof codexHome>
 ): Promise<{ current: QueuedMessageTestRig; running: string; messageId: string }> {
   const current = await createQueuedMessageTestRig({
-    agent: 'claude',
+    agent: 'pi',
     restartable: true,
     hostDeps: { isProviderSwitchReleased: () => gate.released, resolveSwitchAccountHome }
   })
@@ -36,7 +36,7 @@ async function queueCodexPick(
   // The card also carries the outgoing Claude model, which must never reach Codex.
   const queued = await current.send('Run this on Codex', 'queue-if-active', {
     carried: { model: 'claude-opus-4-8' },
-    targetSelection: { agent: 'codex', options: { model: 'gpt-6.2-sol' } }
+    targetSelection: { agent: 'pi', options: { model: 'gpt-6.2-sol' } }
   }).result
   if (!queued.ok || !('queued' in queued.value)) {
     throw new Error('expected the pick to queue')
@@ -114,15 +114,15 @@ it('splits Send all where the target agent changes', () => {
     ...(targetSelection ? { targetSelection } : {})
   })
   const r1 = row()
-  const r2 = row({ agent: 'claude' })
-  const r3 = row({ agent: 'codex' })
+  const r2 = row({ agent: 'pi' })
+  const r3 = row({ agent: 'pi' })
   expect(queueBatchCompatibility([r1, r2], 'claude', true)).toMatchObject({
     runs: [{ cards: [r1, r2], options: null }]
   })
   expect(queueBatchCompatibility([r1, r3], 'claude', true)).toMatchObject({
     runs: [
       { cards: [r1], options: null },
-      { cards: [r3], options: null, targetSelection: { agent: 'codex' } }
+      { cards: [r3], options: null, targetSelection: { agent: 'pi' } }
     ]
   })
   // Unreleased, picks are ignored, so Send all batches into one run exactly as before.

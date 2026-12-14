@@ -71,7 +71,7 @@ describe('in-process session search writer and service invariants', () => {
     const fixedMtimeMs = 1_740_000_000_000
     const write = createdStore!.beginWrite(
       {
-        agent: 'claude',
+        agent: 'pi',
         codexHome: null,
         file: {
           path: transcriptPath,
@@ -244,7 +244,7 @@ describe('in-process session search writer and service invariants', () => {
 
     const fixedMtimeMs = 1_740_000_000_000
     const makeCandidate = (name: string) => ({
-      agent: 'claude' as const,
+      agent: 'pi' as const,
       codexHome: null,
       file: {
         path: join(harness.claudeProjectDir, name),
@@ -283,7 +283,7 @@ describe('in-process session search writer and service invariants', () => {
         session: {
           id: 'claude:anon-large',
           executionHostId: 'local',
-          agent: 'claude',
+          agent: 'pi',
           sessionId: 'anon-large',
           filePath: candA.file.path,
           codexHome: null,

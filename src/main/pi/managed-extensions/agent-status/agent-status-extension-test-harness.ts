@@ -100,7 +100,7 @@ function transpileExtensionSource(source: string): string {
 }
 
 export function createAgentStatusExtensionHarness(args: {
-  kind: 'pi' | 'omp' | 'prime-agent'
+  kind: 'pi'
   killImpl?: (pid: number, signal: number) => void
   env?: Record<string, string | undefined>
   pid?: number
@@ -188,7 +188,6 @@ export function createAgentStatusExtensionHarness(args: {
     kill: killMock,
     env: {
       ...BASE_ENV,
-      ...(args.kind === 'prime-agent' ? { PRIME_AGENT_INTERNAL_DAEMON_WORKER: '1' } : {}),
       ...args.env
     },
     pid: args.pid ?? AGENT_STATUS_EXTENSION_SELF_PID,

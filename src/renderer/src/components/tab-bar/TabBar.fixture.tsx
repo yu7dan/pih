@@ -44,7 +44,7 @@ function TabWidthFixture({
     color: null,
     sortOrder: index,
     createdAt: 0,
-    launchAgent: agentTabs ? 'codex' : undefined
+    launchAgent: agentTabs ? 'pi' : undefined
   }))
 
   return (

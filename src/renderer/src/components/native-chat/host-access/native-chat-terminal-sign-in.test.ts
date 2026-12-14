@@ -53,7 +53,7 @@ async function pressSignIn(
   }
   const { result } = renderHook(() =>
     useNativeChatTerminalSignIn(
-      { agent: 'antigravity', sessionId: 'session-1', target, worktreeId: 'w' },
+      { agent: 'pi', sessionId: 'session-1', target, worktreeId: 'w' },
       terminal,
       'agy login',
       null

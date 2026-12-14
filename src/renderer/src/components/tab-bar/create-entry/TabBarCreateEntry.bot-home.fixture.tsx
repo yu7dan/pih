@@ -14,7 +14,7 @@ const bot: Bot = {
   hostId: 'local',
   folder: 'release-helper',
   folderWorkspaceId: 'fw-release-helper',
-  agent: 'claude',
+  agent: 'pi',
   avatar: null,
   paused: false,
   notifications: {
@@ -33,7 +33,7 @@ const bot: Bot = {
 const WORKSPACE_ID = folderWorkspaceKey(bot.folderWorkspaceId)
 const GROUP_ID = 'bot-home-group'
 
-const AGENTS = ['claude', 'codex'] as const
+const AGENTS = ['pi', 'pi'] as const
 
 const noop = (): void => {}
 const settle = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 250))
@@ -162,14 +162,14 @@ export const noQuery = searchCase('', () => {
   )
 })
 
-/** "codex": the Codex side chat leads, ahead of file and web rows, no other chat shows, and Enter
+/** "pi": the Codex side chat leads, ahead of file and web rows, no other chat shows, and Enter
  *  starts that side chat with the bot. */
-export const codex = searchCase('codex', async () => {
+export const codex = searchCase('pi', async () => {
   const labels = resultLabels()
   expect(labels[0] === 'New Codex Chat', 'The Codex side chat ranks first')
   expect(
     !labels.some((label) => label === 'New Home Chat' || label === 'New Claude Code Chat'),
-    'No other chat matches "codex"'
+    'No other chat matches "pi"'
   )
   expect(
     ![...document.querySelectorAll('[role="menuitem"]')].some((item) =>
@@ -188,7 +188,7 @@ export const codex = searchCase('codex', async () => {
     'botId' in params &&
     'agent' in params &&
     params.botId === bot.id &&
-    params.agent === 'codex'
+    params.agent === 'pi'
   expect(
     starts.length === 1 && startedCodex,
     `Enter starts one Codex side chat with ${bot.id} (sent ${JSON.stringify(sentRpcs.slice(before))})`

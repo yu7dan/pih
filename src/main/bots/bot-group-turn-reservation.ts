@@ -48,7 +48,7 @@ export async function reserveGroupTurns(
         avatar,
         ...(avatarColor ? { avatarColor } : {}),
         ...(avatarOutfit ? { avatarOutfit } : {}),
-        agent,
+        agent: agent as never,
         sessionId: member.sessionId
       }
     ]

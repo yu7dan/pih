@@ -37,7 +37,7 @@ export function makeState(args: {
   path: string
   worktreeId: string
 }) {
-  const agent = args.agent ?? 'codex'
+  const agent = args.agent ?? 'pi'
   const tab = terminalTab(args.worktreeId, args.aiVaultTitle)
   const listeners = new Set<(state: AppState, previous: AppState) => void>()
   const providerSession = {

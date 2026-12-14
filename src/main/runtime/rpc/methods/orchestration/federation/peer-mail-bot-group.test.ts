@@ -135,7 +135,7 @@ describe('cross-machine peer replies for bot group members', () => {
           botId: sender.bot.id,
           botName: sender.bot.name,
           avatar: null,
-          agent: 'codex',
+          agent: 'pi',
           sessionId: groupSessionId
         }
       ]

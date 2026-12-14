@@ -178,7 +178,7 @@ function Pane({
             terminalTabId="queue-fixture-tab"
             paneKey="queue-fixture-pane"
             targetPtyId={null}
-            agent="claude"
+            agent="pi"
           />
         )}
       </NativeChatDock>
@@ -323,7 +323,7 @@ function RealComposerPane({ question }: { question: boolean }) {
           terminalTabId="queue-fixture-tab"
           paneKey="queue-fixture-pane"
           targetPtyId={null}
-          agent="claude"
+          agent="pi"
         />
       </NativeChatDock>
     </div>

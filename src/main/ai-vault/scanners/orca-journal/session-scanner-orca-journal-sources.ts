@@ -5,7 +5,6 @@ import type {
   AiVaultScanIssue
 } from '../../../../shared/ai-vault/contracts/ai-vault-types'
 import { createAiVaultScopeCwdMatcher } from '../../../../shared/ai-vault/scanning/ai-vault-scope-cwd-match'
-import { isCursorAcpSessionStorePath } from '../../../../shared/ai-vault/session-display/cursor-acp-session-path'
 import { buildOrcaJournalSessionPath } from '../../../../shared/ai-vault/session-display/orca-journal-session-path'
 import type {
   AiVaultScanOptions,
@@ -19,8 +18,7 @@ import { throwIfAiVaultScanCancelled } from '../../scan-lifecycle/ai-vault-scan-
 import type { OrcaJournalDiscoveryRow } from './orca-journal-sqlite-protocol'
 import { discoverOrcaJournalRowsViaWorker } from './session-scanner-orca-journal-worker'
 
-// Embedded ACP sessions for these providers do not write searchable external transcript files.
-const JOURNAL_PRIMARY_AGENTS = new Set<AiVaultAgent>(['devin', 'cursor'])
+const JOURNAL_PRIMARY_AGENTS = new Set<AiVaultAgent>(['pi'])
 
 type NativePathIndex = {
   hashIds: Set<string>
@@ -45,10 +43,6 @@ function nativeSearchableCoverage(
       basenames: []
     }
     for (const file of [...discovery.files, ...(discovery.scopeFiles ?? [])]) {
-      // Cursor ACP store.db rows have no searchable text; Orca's journal supplies it.
-      if (discovery.agent === 'cursor' && isCursorAcpSessionStorePath(file.path)) {
-        continue
-      }
       const hashAt = file.path.lastIndexOf('#')
       if (hashAt !== -1 && hashAt < file.path.length - 1) {
         index.hashIds.add(file.path.slice(hashAt + 1))
@@ -107,12 +101,12 @@ export async function orcaJournalDiscoveries(
     throwIfAiVaultScanCancelled(options.signal)
     if (!isMissingTranscriptPathError(error)) {
       recordSessionScanIssue(issues, {
-        agent: 'devin',
+        agent: 'pi',
         kind: 'scope',
         path: dbPath,
         ...scanIssueTextFromError(error)
       })
-      return [{ agent: 'devin', rootDir, orcaJournal: true, sqliteContainer, files: [] }]
+      return [{ agent: 'pi', rootDir, orcaJournal: true, sqliteContainer, files: [] }]
     }
     return []
   }
@@ -182,7 +176,7 @@ export async function orcaJournalDiscoveries(
     })
   }
   if (discoveries.length === 0) {
-    discoveries.push({ agent: 'devin', rootDir, orcaJournal: true, sqliteContainer, files: [] })
+    discoveries.push({ agent: 'pi', rootDir, orcaJournal: true, sqliteContainer, files: [] })
   }
   return discoveries
 }

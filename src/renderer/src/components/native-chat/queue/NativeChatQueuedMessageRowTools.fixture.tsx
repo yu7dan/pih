@@ -55,7 +55,7 @@ function Queue({ cards, fontSize }: { cards: QueuedMessageCard[]; fontSize?: num
           terminalTabId="row-tools-fixture-tab"
           paneKey="row-tools-fixture-pane"
           targetPtyId={null}
-          agent="claude"
+          agent="pi"
         />
       </NativeChatDock>
     </div>

@@ -38,9 +38,6 @@ let installing: Promise<InstalledRuntime> | null = null
 let installingAttempt: { stage: string } | null = null
 let stopping: Promise<void> | null = null
 
-export const CLAUDE_STRUCTURED_AUTH_POLICY_REQUIRED =
-  'structured agent-session host requires a Claude auth policy resolver'
-
 export const STRUCTURED_AGENT_LAUNCH_ARGS_REQUIRED =
   'structured agent-session host requires a launch arguments resolver'
 
@@ -255,10 +252,6 @@ async function install(
   deps: StructuredAgentSessionRuntimeDeps,
   attempt: { abandoned: boolean; stage: string }
 ): Promise<InstalledRuntime> {
-  // A default policy could attribute sign-in failures to the wrong account.
-  if (typeof deps.resolveClaudeAuthPolicy !== 'function') {
-    throw new Error(CLAUDE_STRUCTURED_AUTH_POLICY_REQUIRED)
-  }
   if (typeof deps.resolveLaunchArgs !== 'function') {
     throw new Error(STRUCTURED_AGENT_LAUNCH_ARGS_REQUIRED)
   }

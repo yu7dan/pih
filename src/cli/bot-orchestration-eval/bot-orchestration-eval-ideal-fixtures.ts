@@ -146,7 +146,7 @@ const SITE_WORKSPACE = workspace({
 export const NO_GITHUB_WORLD: World = {
   ...EMPTY_WORLD,
   repos: [...PROJECTS, { id: ACME_SITE_REPO, displayName: 'site', path: 'projects/site' }],
-  bots: [{ ...EVAL_BOT, agent: 'claude', github: null }],
+  bots: [{ ...EVAL_BOT, agent: 'pi', github: null }],
   worktrees: [SITE_WORKSPACE],
   workers: [
     runningWorker(SITE_WORKSPACE.worktreeId, 'Fix the broken footer links on the pricing page.')

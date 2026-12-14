@@ -150,7 +150,7 @@ describe('Orca journal FTS preservation on skipped or non-ENOENT discovery failu
         [],
         [
           {
-            agent: 'devin',
+            agent: 'pi',
             rootDir: root,
             orcaJournal: true,
             sqliteContainer: { path: roots.orcaJournalDbPath, fullyEnumerated: false },

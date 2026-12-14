@@ -31,7 +31,7 @@ afterEach(async () => {
   rig = undefined
 })
 
-const bot = makeTestBot({ agent: 'codex' })
+const bot = makeTestBot({ agent: 'pi' })
 
 /** The real chat host and automatic naming; the model call, the agent and the workspace lookup are stood in. */
 async function bots() {
@@ -68,7 +68,7 @@ async function bots() {
       envelope,
       location: HOST_TEST_LOCATION,
       provider: 'codex',
-      agent: 'codex',
+      agent: 'pi',
       accountHome: { variable: 'CODEX_HOME', path: '/home/dev/.codex' },
       runtimeKind: 'native'
     })

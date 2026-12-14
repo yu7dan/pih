@@ -42,7 +42,7 @@ export function useBotNewChatLaunch(bot: Bot, workspaceId?: string): BotNewChatL
     startSideChat: (agent) => {
       const resolved = resolveWorkspaceAction(bot, workspaceId)
       opened(
-        () => startWorkspaceAgentSession(resolved.agent, { agent }, resolved.workspaceId),
+        () => startWorkspaceAgentSession(resolved.agent, { agent: agent as never }, resolved.workspaceId),
         resolved
       )
     },

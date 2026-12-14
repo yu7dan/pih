@@ -173,14 +173,14 @@ describe('Windows ConPTY routing policy and visible foreground sampler', () => {
     ).toBe(false)
 
     const fromPendingRevoked = demoteInheritedForegroundEntry({
-      agent: 'claude',
+      agent: 'pi',
       agentEvidence: 'process-read',
       routingRevoked: true,
       routingConfirmationPending: true,
       shellForeground: false
     })
     expect(fromPendingRevoked).toEqual({
-      agent: 'claude',
+      agent: 'pi',
       agentEvidence: 'process-read',
       routingRevoked: true,
       shellForeground: false
@@ -190,7 +190,7 @@ describe('Windows ConPTY routing policy and visible foreground sampler', () => {
   it('demotes inherited trust on reattach, cools down inconclusive hook rescans, and ignores stale-binding cooldowns', async () => {
     let bindingKey: string | null = 'pty-1\0inc-1'
     let foreground: PaneForegroundAgentEntry | undefined = {
-      agent: 'claude',
+      agent: 'pi',
       agentEvidence: 'process-read',
       shellForeground: false,
       routingTrusted: true
@@ -198,7 +198,7 @@ describe('Windows ConPTY routing policy and visible foreground sampler', () => {
     let pending = false
     let settled = false
     let nowMs = 1_000
-    let confirmResult: string | null = 'claude'
+    let confirmResult: string | null = 'pi'
     const confirmForegroundProcess = vi.fn(async () => confirmResult)
 
     const sampler = createVisibleForegroundSampler({
@@ -217,7 +217,7 @@ describe('Windows ConPTY routing policy and visible foreground sampler', () => {
         foreground = entry
       },
       hasLiveHookAgentIcon: () => true,
-      getHookAgent: () => 'claude',
+      getHookAgent: () => 'pi',
       isLocalWindowsConpty: () => true,
       expectsLaunchAgent: () => false,
       onVisiblePtyBound: (expectsAgent) => tracker.onVisiblePtyBound(expectsAgent),
@@ -263,7 +263,7 @@ describe('Windows ConPTY routing policy and visible foreground sampler', () => {
     // Stale inconclusive settle after a rebind must not put the new binding into cooldown.
     bindingKey = 'pty-2\0inc-1'
     sampler.onSettled('inconclusive')
-    confirmResult = 'claude'
+    confirmResult = 'pi'
     sampler.sample()
     await vi.advanceTimersByTimeAsync(VISIBLE_PTY_SETTLE_MS)
     expect(foreground?.routingTrusted).toBe(true)
@@ -274,7 +274,7 @@ describe('Windows ConPTY routing policy and visible foreground sampler', () => {
       shouldSkipVisibleForegroundSamplingForLiveHook({
         forceRoutingConfirmation: false,
         hasLiveHookAgentIcon: true,
-        hookAgent: 'claude',
+        hookAgent: 'pi',
         isLocalWindowsConpty: true
       })
     ).toBe(false)
@@ -282,7 +282,7 @@ describe('Windows ConPTY routing policy and visible foreground sampler', () => {
       shouldSkipVisibleForegroundSamplingForLiveHook({
         forceRoutingConfirmation: false,
         hasLiveHookAgentIcon: true,
-        hookAgent: 'claude',
+        hookAgent: 'pi',
         isLocalWindowsConpty: false
       })
     ).toBe(true)
@@ -290,7 +290,7 @@ describe('Windows ConPTY routing policy and visible foreground sampler', () => {
       shouldSkipVisibleForegroundSamplingForLiveHook({
         forceRoutingConfirmation: false,
         hasLiveHookAgentIcon: true,
-        hookAgent: 'codex',
+        hookAgent: 'pi',
         isLocalWindowsConpty: true
       })
     ).toBe(true)

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { createAgentStatusExtensionHarness } from './agent-status-extension-test-harness'
 
-async function postedInput(input: unknown, eventName = 'tool_call', kind: 'omp' | 'pi' = 'omp') {
+async function postedInput(input: unknown, eventName = 'tool_call', kind: 'pi' = 'pi') {
   const harness = createAgentStatusExtensionHarness({ kind })
   await harness.callHook('agent_start')
   await harness.callHook(eventName, { toolName: 'custom', input, args: input })

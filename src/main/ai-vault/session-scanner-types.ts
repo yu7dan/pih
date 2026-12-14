@@ -11,7 +11,6 @@ import type {
   TranscriptSessionIdentity
 } from './transcripts/session-transcript-consumers'
 import type { SessionSidecarObservation } from './parse-cache/session-sidecar-stat'
-import type { OpenCodeWslRuntime } from './scanners/opencode/reader-transport/session-scanner-opencode-wsl-runtime'
 import type { SessionDiscoveryStatCache } from './discovery/session-discovery-stat-cache'
 
 export type AiVaultScanOptions = {
@@ -25,7 +24,6 @@ export type AiVaultScanOptions = {
   // Override the default Codex home to test unprefixed resume commands without reading user data.
   defaultCodexHomeDir?: string
   wslHomeDirs?: readonly string[]
-  wslOpenCodeReaders?: readonly OpenCodeWslRuntime[]
   geminiSessionsDir?: string
   antigravityBrainDir?: string
   antigravityAppHome?: string

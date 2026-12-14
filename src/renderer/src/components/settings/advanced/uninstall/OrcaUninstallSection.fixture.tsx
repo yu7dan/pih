@@ -16,8 +16,8 @@ const CODEX_ACCOUNT_HOOKS: OrcaUninstallPath = {
 }
 
 const AGENTS: [string, string[]][] = [
-  ['claude', ['~/.claude/settings.json']],
-  ['codex', []],
+  ['pi', ['~/.claude/settings.json']],
+  ['pi', []],
   ['gemini', ['~/.gemini/settings.json']],
   ['antigravity', ['~/.gemini/config/hooks.json']],
   ['cursor', ['~/.cursor/hooks.json']],
@@ -61,7 +61,7 @@ function makePlan(
     agents: AGENTS.map(([agent, paths]) => ({
       agent,
       paths:
-        agent === 'codex' ? [CODEX_ACCOUNT_HOOKS] : paths.map((path) => ({ path, orcaData: null })),
+        agent === 'pi' ? [CODEX_ACCOUNT_HOOKS] : paths.map((path) => ({ path, orcaData: null })),
       state: state(`agent:${agent}`),
       detail: state(`agent:${agent}`) === 'error' ? 'Permission denied' : null
     })),

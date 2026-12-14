@@ -1,6 +1,5 @@
 import { isKnownHarnessInjectedUserTurnText } from '../../../shared/agent-session/journal/harness-injected-user-turns'
 import { getFirstUserPromptCaptureMode } from './session-scanner-first-user-prompt-capture'
-import { stripGrokUserQueryEnvelope } from '../scanners/grok/session-scanner-grok-user-text'
 // Import directly to avoid a cycle through the session-scanner-values re-export.
 import { sliceAtCodeUnitLimit } from '../../../shared/text/surrogate-safe-text-slice'
 
@@ -47,8 +46,7 @@ export function normalizeFullFirstUserPromptText(value: string): string | null {
 }
 
 function finalizeFullFirstUserPrompt(value: string): string | null {
-  const unwrapped = stripGrokUserQueryEnvelope(value.replace(/^\uFEFF/, ''))
-  const trimmed = unwrapped.trim()
+  const trimmed = value.replace(/^\uFEFF/, '').trim()
   if (!trimmed) {
     return null
   }

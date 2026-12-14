@@ -1,5 +1,4 @@
 import type { AiVaultAgent, AiVaultSession } from '../contracts/ai-vault-types'
-import { LOCAL_EXECUTION_HOST_ID } from '../../execution-host/execution-host'
 
 export type AiVaultConversationCopy = {
   sessionId: string
@@ -77,19 +76,9 @@ export function isPerAccountManagedCodexHome(codexHome: string | null): boolean 
 }
 
 export function aiVaultSessionNeedsResumePreparation(
-  session: Pick<AiVaultSession, 'agent' | 'codexHome' | 'executionHostId'>
+  _session: Pick<AiVaultSession, 'agent' | 'codexHome' | 'executionHostId'>
 ): boolean {
-  if (session.agent !== 'codex') {
-    return false
-  }
-  if (isLegacySharedCodexHome(session.codexHome)) {
-    return true
-  }
-  // Only local sessions may repin from this client’s account selection; remote sessions retain their recorded home.
-  return (
-    isPerAccountManagedCodexHome(session.codexHome) &&
-    (!session.executionHostId || session.executionHostId === LOCAL_EXECUTION_HOST_ID)
-  )
+  return false
 }
 
 /** What a terminal resume asks the host to prepare: a Codex home only where the session needs one

@@ -15,7 +15,7 @@ const sweep: Automation = {
   name: 'Hourly sweep',
   prompt: 'Sweep the inbox',
   precheck: null,
-  agentId: 'claude',
+  agentId: 'pi',
   projectId: 'repo-1',
   executionTargetType: 'local',
   executionTargetId: 'local',
@@ -91,7 +91,7 @@ function threadLink(
     source,
     externalId: 'C1:1.0',
     sessionId,
-    agent: 'claude',
+    agent: 'pi',
     paneKey: `${sessionId}-pane`,
     title: 'Deploy question',
     createdAt: 5

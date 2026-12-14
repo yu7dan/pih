@@ -67,8 +67,8 @@ function activity(): string | null {
 }
 
 it.each([
-  ['claude', 'Claude'],
-  ['codex', 'Codex']
+  ['pi', 'Claude'],
+  ['pi', 'Codex']
 ] as const)('sends to %s, then waits on it until its first output', (agent, name) => {
   // The first frame after Send: the host has not heard of the turn yet.
   const view = render(list(agent, [sent], false, sending))
@@ -98,7 +98,7 @@ function userRow(deliveryNotice: NativeChatDeliveryNotice): React.JSX.Element {
 }
 
 it('shows a failed send its error and no spinner, and a send in flight no Sending…', () => {
-  render(list('claude', [sent], false, new Map([[sent.id, { text: "Couldn't send" }]])))
+  render(list('pi', [sent], false, new Map([[sent.id, { text: "Couldn't send" }]])))
   expect(activity()).toBeNull()
   cleanup()
 
@@ -114,42 +114,42 @@ it('shows a failed send its error and no spinner, and a send in flight no Sendin
 it('waits on the agent for a queued message only once it is dispatched', () => {
   const working = [sent, row('reply', 'assistant', 'Looking.')]
   // Queued messages are cards outside the transcript; the running turn keeps its Working.
-  const view = render(list('claude', working, true))
+  const view = render(list('pi', working, true))
   expect(activity()).toBe('Working…')
 
   const queued = row('next', 'user', 'Then the docs.')
   view.rerender(
-    list('claude', [...working, queued], false, new Map([[queued.id, { sending: true }]]))
+    list('pi', [...working, queued], false, new Map([[queued.id, { sending: true }]]))
   )
   expect(activity()).toBe('Sending to Claude…')
 })
 
 it('keeps waiting through system notes, and yields to live activity', () => {
   const note = row('note', 'system', 'Retrying after a rate limit.')
-  const view = render(list('claude', [sent, note], true))
+  const view = render(list('pi', [sent, note], true))
   expect(activity()).toBe('Waiting for Claude…')
 
-  view.rerender(list('claude', [sent], true, undefined, 'Reading parser.ts'))
+  view.rerender(list('pi', [sent], true, undefined, 'Reading parser.ts'))
   expect(activity()).toBe('Reading parser.ts')
 })
 
 it('keeps a running turn Working when a later message failed or waits behind it', () => {
   const working = [sent, row('reply', 'assistant', 'Looking.')]
-  const view = render(list('claude', working, true))
+  const view = render(list('pi', working, true))
   expect(activity()).toBe('Working…')
 
   const unsent: NativeChatMessage = { ...row('lost', 'user', 'Then the docs.'), unsent: true }
-  view.rerender(list('claude', [...working, unsent], true))
+  view.rerender(list('pi', [...working, unsent], true))
   expect(activity()).toBe('Working…')
 
   const echo: NativeChatMessage = { ...row('pending:1', 'user', 'Then.'), pendingSend: 'queued' }
-  view.rerender(list('codex', [...working, echo], true))
+  view.rerender(list('pi', [...working, echo], true))
   expect(activity()).toBe('Working…')
 })
 
 it('waits on the agent for an opening send the host holds until dispatch', () => {
   const held: NativeChatMessage = { ...row('opening', 'user', 'Fix the parser.'), queued: true }
-  render(list('codex', [row('old', 'user', 'Hi.'), row('hi', 'assistant', 'Hi.'), held], true))
+  render(list('pi', [row('old', 'user', 'Hi.'), row('hi', 'assistant', 'Hi.'), held], true))
   expect(activity()).toBe('Waiting for Codex…')
 })
 
@@ -159,11 +159,11 @@ it('never waits on a terminal echo whose write went unconfirmed', () => {
     ...row('pending:1', 'user', 'First try.'),
     pendingSend: 'active'
   }
-  const view = render(list('claude', [...answered, lost], true))
+  const view = render(list('pi', [...answered, lost], true))
   expect(activity()).toBe('Working…')
 
   // The same echo while its send is in flight is what the line waits on.
-  view.rerender(list('claude', [...answered, lost], false, new Map([[lost.id, { sending: true }]])))
+  view.rerender(list('pi', [...answered, lost], false, new Map([[lost.id, { sending: true }]])))
   expect(activity()).toBe('Sending to Claude…')
 })
 
@@ -189,7 +189,7 @@ it('keeps the line once the host has the write and before the agent takes it', (
     startFailures: []
   })
   // The host recorded the send and has not reported a run yet.
-  render(list('claude', [recorded], false, notices))
+  render(list('pi', [recorded], false, notices))
   expect(activity()).toBe('Sending to Claude…')
 })
 
@@ -203,11 +203,11 @@ it('drops Waiting and keeps the failure on the message when the send is refused'
   })
   const notice = notices.get(recorded.id)
   expect(notice?.text).toBeTruthy()
-  const view = render(list('claude', [recorded], false, notices))
+  const view = render(list('pi', [recorded], false, notices))
   expect(activity()).toBeNull()
   // Still refused while another turn works: that turn keeps its own label.
   const earlier = [row('first', 'user', 'Hi.'), row('hi', 'assistant', 'Hi.')]
-  view.rerender(list('claude', [...earlier, recorded], true, notices))
+  view.rerender(list('pi', [...earlier, recorded], true, notices))
   expect(activity()).toBe('Working…')
   cleanup()
   render(userRow(notice!))
@@ -228,7 +228,7 @@ it('names the target agent while sending and waiting during a cross-agent switch
         },
         previewUris: [],
         queuedAt: 1,
-        targetSelection: { agent: 'codex' },
+        targetSelection: { agent: 'pi' },
         phase: 'sending',
         issued: true
       }
@@ -237,13 +237,13 @@ it('names the target agent while sending and waiting during a cross-agent switch
     agentName: 'Claude',
     startFailures: []
   })
-  const view = render(list('claude', [switchRow], false, pendingNotices))
+  const view = render(list('pi', [switchRow], false, pendingNotices))
   expect(activity()).toBe('Sending to Codex…')
 
   const pendingSubmission: AgentJournalSubmission = {
     ...submission('pending', null),
     clientMessageId: 'c-switch',
-    targetSelection: { agent: 'codex' }
+    targetSelection: { agent: 'pi' }
   }
   const hostPendingNotices = structuredAgentSessionDeliveryNotices({
     pending: [],
@@ -252,7 +252,7 @@ it('names the target agent while sending and waiting during a cross-agent switch
     startFailures: []
   })
   view.rerender(
-    list('claude', [switchRow], false, hostPendingNotices, undefined, [pendingSubmission])
+    list('pi', [switchRow], false, hostPendingNotices, undefined, [pendingSubmission])
   )
   expect(activity()).toBe('Sending to Codex…')
 
@@ -261,12 +261,12 @@ it('names the target agent while sending and waiting during a cross-agent switch
     dispatchState: 'accepted',
     resolvedAt: 2
   }
-  view.rerender(list('claude', [switchRow], true, new Map(), undefined, [acceptedSubmission]))
+  view.rerender(list('pi', [switchRow], true, new Map(), undefined, [acceptedSubmission]))
   expect(activity()).toBe('Waiting for Codex…')
 
   view.rerender(
     list(
-      'claude',
+      'pi',
       [switchRow, row('reply-codex', 'assistant', 'On it.')],
       true,
       new Map(),

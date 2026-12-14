@@ -9,7 +9,6 @@ import { commitPtySpawn } from '../spawn/spawn-commit-assembly'
 import type { PtySpawnPaneBinding } from '../spawn/spawn-commit-binding'
 import { spawnCommitBindingOrigin } from '../../../persistence/loading-store/terminal-bindings/pty-binding-span'
 import { parseTerminalPanePlacement } from '../../../../shared/workspace-layout/terminal-topology/terminal-pane-placement'
-import { commitPtyWithOpenCodePromptIntent } from '../../../opencode/startup-prompts/opencode-startup-prompt-owner'
 import { resumeSpawnRefusal, savedResumeResult } from '../host-env/saved-resume-admission'
 import {
   getPtyEffectiveShell,
@@ -17,8 +16,7 @@ import {
 } from '../../../runtime/terminal/output/terminal-model-query-authority'
 
 export async function commitPtyIpcSpawn(ctx: PtyIpcSpawnState): Promise<PtySpawnOutcome> {
-  return commitPtyWithOpenCodePromptIntent(ctx, () => {
-    const args = ctx.args
+  const args = ctx.args
     // IPC workspace identity is untrusted; the actual provider result supplies memory identity.
     const worktreeId =
       typeof args.worktreeId === 'string' &&
@@ -67,10 +65,9 @@ export async function commitPtyIpcSpawn(ctx: PtyIpcSpawnState): Promise<PtySpawn
       },
       resumeArgvDropped: ctx.codexResumeLaunch.droppedResumeArgv,
       codexLaunchEnv: ctx.baseEnv,
-      initiallyHidden: ctx.initiallyHidden,
-      hiddenDelivery: 'renderer-scoped',
-      response
-    })
+    initiallyHidden: ctx.initiallyHidden,
+    hiddenDelivery: 'renderer-scoped',
+    response
   })
 }
 

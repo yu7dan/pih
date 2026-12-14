@@ -4,7 +4,7 @@ import { rankSessionHits, type SessionRow } from './session-search-hit-ranking'
 function session(id: number, messageCount: number, hash: string, hashCount: number): SessionRow {
   return {
     id,
-    agent: 'claude',
+    agent: 'pi',
     session_id: String(id),
     file_path: `/sessions/${id}.jsonl`,
     codex_home: null,

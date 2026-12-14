@@ -71,7 +71,7 @@ function nextRun(): (outcome: AvatarGenerationResult) => Promise<void> {
   }
 }
 
-const made: AvatarGenerationResult = { ok: true, agent: 'codex', image: IMAGE }
+const made: AvatarGenerationResult = { ok: true, agent: 'pi', image: IMAGE }
 
 function host() {
   return {
@@ -82,7 +82,7 @@ function host() {
 }
 
 function startFor(owner: Parameters<typeof startAvatarRequest>[0]['owner'], at = host()) {
-  const id = startAvatarRequest({ description: 'a fox', agent: 'codex', owner, host: at })
+  const id = startAvatarRequest({ description: 'a fox', agent: 'pi', owner, host: at })
   if (!id) {
     throw new Error('not started')
   }
@@ -223,7 +223,7 @@ describe('avatar generation requests', () => {
     const fail = nextRun()
     const second = startFor({ kind: 'bot', bot: bot() })
     releaseAvatarRequest(second.id)
-    await fail({ ok: false, error: 'timed-out', agent: 'codex' })
+    await fail({ ok: false, error: 'timed-out', agent: 'pi' })
     await flush()
     expect(mocks.toastError).toHaveBeenCalledWith("Couldn't generate a picture for Scout.")
   })

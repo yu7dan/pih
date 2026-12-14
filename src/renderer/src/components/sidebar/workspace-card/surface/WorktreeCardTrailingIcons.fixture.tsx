@@ -50,7 +50,7 @@ const SEEDS: WorkspaceSeed[] = [
   {
     id: 'ti-needs',
     name: 'needs-an-answer',
-    agents: [{ agentType: 'codex', state: 'blocked', minutesAgo: 2, prompt: 'Pick a plan' }],
+    agents: [{ agentType: 'pi', state: 'blocked', minutesAgo: 2, prompt: 'Pick a plan' }],
     lastActivityMinutesAgo: 2
   },
   {
@@ -58,7 +58,7 @@ const SEEDS: WorkspaceSeed[] = [
     name: 'failed-run',
     agents: [
       {
-        agentType: 'claude',
+        agentType: 'pi',
         state: 'done',
         minutesAgo: 5,
         failed: true,

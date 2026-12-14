@@ -1,12 +1,9 @@
 import { stat } from 'node:fs/promises'
-import { isAbsolute, join } from 'node:path'
-import { getSystemCodexHomePath } from '../../codex/configuration/homes/codex-home-paths'
-import { codexDatedRolloutRelativePath } from '../../codex/history/resume/codex-session-resume-home'
+import { isAbsolute } from 'node:path'
 import {
   agentForksConversations,
   agentForksThroughChat
 } from '../../../shared/agent-launch/startup/agent-resume-argv'
-import { isLegacyAgentSessionAccountHome } from '../../../shared/agent-session/lifecycle/accounts/agent-session-account-home'
 import { agentSessionProviderHandleChainHead } from '../../../shared/agent-session/lifecycle/provider-handles/agent-session-provider-handle'
 import { pendingAgentSessionRewindFork } from '../../../shared/agent-session/lifecycle/rewind/agent-session-rewind'
 import type {
@@ -67,8 +64,6 @@ export async function prepareStructuredChatCliFork(
     record.location.workspaceId !== args.sourceChat.workspaceId ||
     record.location.executionHostId !== LOCAL_EXECUTION_HOST_ID ||
     record.location.wslDistro !== null ||
-    // A typed locator has no CODEX_HOME path; forking would silently use the default account.
-    (record.provider === 'codex' && !isLegacyAgentSessionAccountHome(record.accountHome)) ||
     !isAiVaultAgent(record.provider) ||
     !agentForksConversations(record.provider)
   ) {
@@ -110,7 +105,7 @@ export async function prepareStructuredChatCliFork(
     requireCurrent()
     const result = await copyStructuredChatRecordConversation(record, providerSessionId)
     const copy = result.forkedSession
-    if (!copy || (agent === 'omp' && !copy.filePath)) {
+    if (!copy) {
       throw new Error('The agent did not return a saved conversation copy.')
     }
     return {
@@ -155,32 +150,15 @@ export async function prepareStructuredChatCliFork(
   if (!saved.isFile() || saved.size === 0) {
     throw new Error('This chat has no saved conversation to copy.')
   }
-  const codexHome =
-    agent === 'codex' && isLegacyAgentSessionAccountHome(record.accountHome)
-      ? record.accountHome.path
-      : null
   requireCurrent()
   const result = await prepare({
     agent,
     sessionId: providerSessionId,
     filePath,
-    codexHome,
+    codexHome: null,
     executionHostId: LOCAL_EXECUTION_HOST_ID,
     fork: true
   })
-  const preparedHome = result.useRealCodexHome ? null : (result.substituteCodexHome ?? codexHome)
-  if (codexHome && (result.useRealCodexHome || result.substituteCodexHome)) {
-    // Codex canonicalizes CODEX_HOME, so Windows transcripts can carry a \\?\ prefix (#27200).
-    const relativePath = codexDatedRolloutRelativePath(join(codexHome, 'sessions'), filePath)
-    if (!relativePath) {
-      throw new Error('The prepared conversation is unavailable in the selected account.')
-    }
-    filePath = join(preparedHome ?? getSystemCodexHomePath(), 'sessions', relativePath)
-    const preparedFile = await stat(filePath)
-    if (!preparedFile.isFile() || preparedFile.size === 0) {
-      throw new Error('The prepared conversation is unavailable in the selected account.')
-    }
-  }
   return {
     ...result,
     cliForkSource: {
@@ -189,7 +167,7 @@ export async function prepareStructuredChatCliFork(
       sessionId: providerSessionId,
       filePath,
       cwd,
-      codexHome: preparedHome,
+      codexHome: null,
       executionHostPlatform: process.platform
     }
   }

@@ -174,8 +174,8 @@ export function idOf(fixture: AdoptionFixture): string {
 
 /** Atlas owns the bots work; Shipper owns releases. */
 export const OTHER_BOTS: StandInBot[] = [
-  { id: 'bot-atlas', name: 'Atlas', agent: 'claude', slack: null, github: null, linear: null },
-  { id: 'bot-shipper', name: 'Shipper', agent: 'claude', slack: null, github: null, linear: null }
+  { id: 'bot-atlas', name: 'Atlas', agent: 'pi', slack: null, github: null, linear: null },
+  { id: 'bot-shipper', name: 'Shipper', agent: 'pi', slack: null, github: null, linear: null }
 ]
 
 export const OTHER_BOT_SOULS: Record<string, string> = {

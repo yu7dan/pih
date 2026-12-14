@@ -83,14 +83,14 @@ describe('bot own skills managed copy performance contracts (PR #56296)', () => 
     vi.spyOn(Date, 'now').mockReturnValue(settledNow)
 
     // Initial materialization of K skills: 1 batched manifest write and 0 post-copy full digests.
-    await linkBotOwnSkills(home, { agent: 'antigravity', platform: 'win32' })
+    await linkBotOwnSkills(home, { agent: 'pi', platform: 'win32' })
     expect(counts.durableWrites).toBe(1)
     expect(counts.fullDigests).toBe(0)
 
     // Unchanged launch, Settings view, and Share read hit stat fast paths: 0 digests, 0 writes.
     counts.durableWrites = 0
     counts.fullDigests = 0
-    await linkBotOwnSkills(home, { agent: 'antigravity', platform: 'win32' })
+    await linkBotOwnSkills(home, { agent: 'pi', platform: 'win32' })
     expect(counts.durableWrites).toBe(0)
     expect(counts.fullDigests).toBe(0)
 
@@ -99,7 +99,7 @@ describe('bot own skills managed copy performance contracts (PR #56296)', () => 
     expect(view.agentOnly).toEqual([])
     expect(counts.fullDigests).toBe(0)
 
-    const bot = makeTestBot({ id: 'bot-agy', name: 'Agy Bot', agent: 'antigravity' })
+    const bot = makeTestBot({ id: 'bot-agy', name: 'Agy Bot', agent: 'pi' })
     const shareable = await readBotShareable({ bot, home, automations: [] })
     expect(shareable.skills).toHaveLength(skillCount)
     expect(counts.fullDigests).toBe(0)
@@ -112,7 +112,7 @@ describe('bot own skills managed copy performance contracts (PR #56296)', () => 
     }
     counts.durableWrites = 0
     counts.fullDigests = 0
-    await linkBotOwnSkills(home, { agent: 'antigravity', platform: 'win32' })
+    await linkBotOwnSkills(home, { agent: 'pi', platform: 'win32' })
     expect(counts.durableWrites).toBe(2)
     expect(counts.fullDigests).toBe(3 * skillCount)
     expect(await readFile(join(home, '.agents/skills/skill-0/SKILL.md'), 'utf8')).toContain(
@@ -129,7 +129,7 @@ describe('bot own skills managed copy performance contracts (PR #56296)', () => 
     const now = Date.now()
     vi.spyOn(Date, 'now').mockReturnValue(now)
 
-    await linkBotOwnSkills(home, { agent: 'antigravity', platform: 'win32' })
+    await linkBotOwnSkills(home, { agent: 'pi', platform: 'win32' })
     counts.fingerprints = 0
     counts.fullDigests = 0
 

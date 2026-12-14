@@ -12,7 +12,7 @@ import {
 import { WorkerThreadRequestQueue } from '../../../worker-threads/worker-thread-request-queue'
 import { spawnWorkerThread } from '../../../worker-threads/worker-thread-spawn'
 import type { WorkerThreadFactory } from '../../../worker-threads/worker-thread-transport'
-import { parseOpenCodeSqliteCaptureValue } from '../opencode/reader-transport/session-scanner-opencode-sqlite-worker-response'
+import { parseOrcaJournalCaptureValue } from './orca-journal-sqlite-helpers'
 import type {
   OrcaJournalCaptureValue,
   OrcaJournalDiscoveryRow,
@@ -89,7 +89,7 @@ export class OrcaJournalSqliteWorkerClient {
         throw err
       }
       args.issues.push({
-        agent: 'devin',
+        agent: 'pi',
         kind: 'scope',
         path: args.dbPath,
         ...(err instanceof OrcaJournalWorkerUnavailableError
@@ -153,7 +153,7 @@ export class OrcaJournalSqliteWorkerClient {
     if (response.kind !== 'orcaJournalCapture') {
       throw new Error('Unexpected Orca journal capture response.')
     }
-    return parseOpenCodeSqliteCaptureValue(response.value)
+    return parseOrcaJournalCaptureValue(response.value)
   }
 
   dispose(): void {

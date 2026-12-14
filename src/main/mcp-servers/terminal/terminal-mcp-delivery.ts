@@ -1,6 +1,5 @@
 // What the terminal adapters share: the launch they shape servers for, how a CLI's config names the
 // relay token, the per-launch config file, and the checks a CLI must pass before its route is used.
-import { homedir } from 'node:os'
 import { isAbsolute, resolve } from 'node:path'
 import type { BotToolServer } from '../../../shared/bot-tools'
 import {
@@ -14,13 +13,6 @@ import {
   type AgentStartupShell
 } from '../../../shared/agent-launch/startup/tui-agent-startup-shell'
 import { overlayEnvironmentVariables } from '../../../shared/shell/launch/environment-overlay'
-import { cmdShimmedCommand } from '../../bots/bot-tools-claude'
-import {
-  CLAUDE_CACHED_FLAG_CHECK_BUDGET_MS,
-  CLAUDE_MCP_CONFIG_FLAG,
-  claudeCliFlagSupport
-} from '../../claude/cli-capabilities/claude-cli-flag-support'
-import { resolveCommandOnLocalPath } from '../../ipc/command-path/command-path-resolver'
 import { RELAY_AUTHORIZATION } from './codex-terminal-mcp-args'
 import {
   terminalMcpCliSupports,
@@ -29,6 +21,23 @@ import {
 } from './terminal-mcp-cli-support'
 import { writeTerminalMcpLaunchFile, wslGuestDrivePath } from './terminal-mcp-launch-files'
 import { resolveWslDistroName } from './terminal-mcp-wsl-servers'
+
+const WINDOWS_CMD_SHIMS = new Set(['npx', 'npm', 'pnpm', 'pnpx', 'yarn'])
+const CMD_SPECIAL = /[&|<>^()%]/g
+
+function cmdShimArgument(arg: string): string {
+  return arg === '' || /[\s"]/.test(arg) ? arg : arg.replace(CMD_SPECIAL, '^^^$&')
+}
+
+export function cmdShimmedCommand(
+  server: { command: string; args: readonly string[] },
+  platform: NodeJS.Platform = process.platform
+): { command: string; args: string[] } {
+  const shim = platform === 'win32' && WINDOWS_CMD_SHIMS.has(server.command.toLowerCase())
+  return shim
+    ? { command: 'cmd', args: ['/c', server.command, ...server.args.map(cmdShimArgument)] }
+    : { command: server.command, args: [...server.args] }
+}
 
 /** One terminal launch, with the servers it gets already shaped for a terminal. */
 export type TerminalMcpLaunch = {
@@ -223,31 +232,6 @@ export async function cliRefusal(
     : fact === 'unsupported'
       ? skip(tooOld, true)
       : skip('its CLI’s options couldn’t be checked in time')
-}
-
-/** Whether Claude's organization settings, as a chat or a terminal last learned them, refuse it. */
-export async function claudeRefusesMcpConfig(
-  launch: TerminalMcpLaunch,
-  executable: string
-): Promise<boolean> {
-  if (launch.wsl) {
-    return false
-  }
-  const env = effectiveLaunchEnv(launch)
-  const command = await resolveCommandOnLocalPath(executable, {
-    env,
-    ...(launch.cwd ? { cwd: launch.cwd } : {})
-  }).catch(() => null)
-  if (!command) {
-    return false
-  }
-  const fact = await claudeCliFlagSupport.check(
-    CLAUDE_MCP_CONFIG_FLAG,
-    { command, cwd: launch.cwd ?? homedir(), env },
-    CLAUDE_CACHED_FLAG_CHECK_BUDGET_MS,
-    false
-  )
-  return fact === 'unsupported'
 }
 
 /** Resolves the effective cwd after any setup `cd` prefixes; `{ ok: false }` when unresolvable. */

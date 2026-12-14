@@ -1,20 +1,8 @@
 import type { PreloadApi } from '../../../preload/api-types'
 import type { StatsSummary } from '../../../shared/diagnostics/process-stats-types'
 import { createWebE2EApi } from './preload-api/app/web-e2e-api'
-import {
-  createClaudeAccountsApi,
-  createCodexAccountsApi,
-  createCopilotAccountsApi,
-  createCursorAccountsApi,
-  createDeepSeekCredentialsApi,
-  createGrokAccountsApi,
-  createZcodePlanCredentialsApi,
-  createOpenCodeGoCredentialsApi,
-  createMiniMaxCredentialsApi
-} from './preload-api/agents/web-agent-accounts-api'
 import { createWebAgentStatusApi } from './preload-api/agents/web-agent-status-api'
 import { createWebAiVaultApi } from './preload-api/agents/web-ai-vault-api'
-import { createRuntimeUsageProviderApi } from '../runtime/usage-analytics/runtime-usage-provider-api'
 import { createWebAppApi } from './preload-api/app/web-app-api'
 import { createBrowserApi, createEmulatorApi } from './preload-api/browser/web-browser-api'
 import { createCliApi } from './preload-api/host-capabilities/web-cli-api'
@@ -127,22 +115,9 @@ function createWebPreloadApi(): Omit<Partial<PreloadApi>, 'settings' | 'plugins'
       onResourceWindowVisibility: () => () => {}
     },
     aiVault: createWebAiVaultApi(),
-    claudeUsage: createRuntimeUsageProviderApi(callRuntimeResult, 'claudeUsage'),
-    codexUsage: createRuntimeUsageProviderApi(callRuntimeResult, 'codexUsage'),
-    openCodeUsage: createRuntimeUsageProviderApi(callRuntimeResult, 'openCodeUsage'),
-    museUsage: createRuntimeUsageProviderApi(callRuntimeResult, 'museUsage'),
     preflight: createPreflightApi(),
     notifications: createNotificationsApi(),
     rateLimits: createRateLimitsApi(),
-    opencodeGoCredentials: createOpenCodeGoCredentialsApi(),
-    minimaxCredentials: createMiniMaxCredentialsApi(),
-    zcodePlanCredentials: createZcodePlanCredentialsApi(),
-    deepseekCredentials: createDeepSeekCredentialsApi(),
-    grokAccounts: createGrokAccountsApi(),
-    cursorAccounts: createCursorAccountsApi(),
-    copilotAccounts: createCopilotAccountsApi(),
-    codexAccounts: createCodexAccountsApi(),
-    claudeAccounts: createClaudeAccountsApi(),
     cli: createCliApi(),
     macosTccPrompts: createMacosTccPromptsApi(),
     codexConfigSync: {

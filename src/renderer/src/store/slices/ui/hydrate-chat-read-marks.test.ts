@@ -45,7 +45,7 @@ it('retains a live chat read and cleared-at mark across hydration even after 500
             groupId: 'group-1',
             worktreeId: 'wt-1',
             contentType: 'agent-session',
-            agentSessionAgent: 'claude',
+            agentSessionAgent: 'pi',
             label: 'Chat',
             customLabel: null,
             color: null,

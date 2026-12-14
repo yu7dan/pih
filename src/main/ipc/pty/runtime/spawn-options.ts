@@ -11,7 +11,6 @@ import { makePaneSpawnReservationKey } from '../pane/spawn-reservation'
 import { assemblePtySpawnLaunchOptions, seedPtySpawnSize } from '../spawn/spawn-options-assembly'
 import { assemblePtySpawnEnvDeletions } from '../spawn/spawn-env-deletions'
 import { isRuntimeWslBackgroundStart, type RuntimePtySpawnState } from './spawn-state'
-import { prepareAntigravityAccountForSpawnOptions } from '../../../antigravity/native-account-launch'
 
 export async function buildRuntimePtySpawnOptions(
   ctx: RuntimePtySpawnState
@@ -87,22 +86,7 @@ export async function buildRuntimePtySpawnOptions(
   }
   ctx.launchCommand = launch.launchCommand
   ctx.terminalMcp = launch.terminalMcp
-  ctx.antigravityAccountNotice = ctx.preAdoptedStablePane
-    ? undefined
-    : await prepareAntigravityAccountForSpawnOptions({
-        launchAgent: args.launchAgent,
-        command:
-          launch.spawnOptions.command ??
-          args.command ??
-          launch.launchCommand ??
-          args.launchConfig?.agentCommand,
-        connectionId: args.connectionId,
-        isWsl: ctx.codexSelectionTarget.runtime === 'wsl',
-        env: launch.env,
-        envToDelete: deletions.envToDelete,
-        isDaemonHostSpawn: ctx.isDaemonHostSpawn,
-        spawnOptions: launch.spawnOptions
-      })
+  ctx.antigravityAccountNotice = undefined
   ctx.provisionalPtySize = seedPtySpawnSize({
     sessionId: ctx.sessionId,
     sessionAppId: ctx.effectiveSessionAppId,

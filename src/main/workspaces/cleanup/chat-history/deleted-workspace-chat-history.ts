@@ -3,6 +3,7 @@ import {
   AI_VAULT_SCOPE_PATHS_MAX_COUNT,
   type AiVaultSession
 } from '../../../../shared/ai-vault/contracts/ai-vault-types'
+import { listAiVaultSessions } from '../../../ai-vault/listing/cached-session-list'
 import { classifySession, type SweptSession } from './swept-transcript-eligibility'
 import { deleteHostAiVaultSessionsPermanently } from '../../../ai-vault/deletion/host-session-delete'
 import type { AgentSessionRecord } from '../../../../shared/agent-session/lifecycle/agent-session-record'
@@ -18,25 +19,12 @@ import {
   nativeChatWorkspaceFolder
 } from './deleted-workspace-native-chats'
 import { isChatStillIdleInGoneFolder } from './transcript-last-cwd'
-import { checkCodexRolloutStillIdleInGoneFolder } from './codex-rollout-last-cwd'
-import {
-  createCodexRolloutDeleteKeptCounts,
-  deleteCodexRolloutsPermanently,
-  type CodexRolloutDeleteKeptCounts
-} from '../../../codex/history/cleanup/codex-rollout-permanent-delete'
-import { listHostCodexRolloutHomes } from '../../../codex/history/cleanup/codex-host-rollout-homes'
-import { createCodexRolloutHistoryReferencesClient } from '../../../codex/history/cleanup/codex-rollout-history-references-client'
-import {
-  createCodexWriterLockSession,
-  prepareCodexRolloutWriterLocks
-} from '../../../codex/history/cleanup/codex-rollout-writer-lock'
-import { createCodexRolloutStateReconciler } from '../../../codex/history/cleanup/codex-rollout-state-reconciliation'
-import { createHostChatHistorySessionLister } from '../../../codex/history/cleanup/codex-archived-rollout-discovery'
 import {
   buildChatHistorySweepSummary,
   logChatHistorySweepSummary,
   type ChatHistorySweepKeptCounts,
-  type ChatHistorySweepSummary
+  type ChatHistorySweepSummary,
+  type CodexRolloutDeleteKeptCounts
 } from './chat-history-sweep-summary'
 
 export type { ChatHistorySweepKeptCounts, ChatHistorySweepResult, ChatHistorySweepSummary }
@@ -112,7 +100,6 @@ export async function sweepDeletedWorkspaceChatHistory(
     return { transcripts: result, orcaChats: result }
   }
   const foldersMs = performance.now() - foldersStarted
-  // Run Orca chats first so a long transcript pass cannot starve them.
   const { listNativeChats, forgetNativeChats, isOrcaChatsEnabled } = deps
   const nativeChats =
     listNativeChats && forgetNativeChats && isOrcaChatsEnabled?.()
@@ -165,27 +152,8 @@ export async function sweepDeletedWorkspaceChatHistory(
     (key, targets, stillGone) =>
       deps.deleteSessions(
         targets,
-        async (target) => {
-          if (target.agent === 'codex') {
-            const verdict = await checkCodexRolloutStillIdleInGoneFolder(
-              target.filePath,
-              key,
-              Date.now()
-            )
-            if (verdict !== 'eligible') {
-              kept[verdict] += 1
-              return false
-            }
-            if (!(await stillGone())) {
-              groupKept.stillAllowedFalse += 1
-              return false
-            }
-            return true
-          }
-          return (
-            (await isChatStillIdleInGoneFolder(target.filePath, key, Date.now())) && stillGone()
-          )
-        },
+        async (target) =>
+          (await isChatStillIdleInGoneFolder(target.filePath, key, Date.now())) && stillGone(),
         stillGone
       ),
     deps.prepareTargets ? (groups) => deps.prepareTargets?.(groups.flat()) : undefined
@@ -215,50 +183,22 @@ export function deleteChatHistoryOfDeletedWorkspaces(
   onlyOrcaChats?: ReadonlySet<string>,
   options?: ChatHistorySweepOptions
 ): Promise<ChatHistorySweepParts> {
-  const references = createCodexRolloutHistoryReferencesClient(signal)
-  const writerLocks = createCodexWriterLockSession()
-  const reconciler = createCodexRolloutStateReconciler()
-  const codexKept = createCodexRolloutDeleteKeptCounts()
-  const listCodexHomes = () => listHostCodexRolloutHomes(store.getSettings())
   const now = Date.now()
   return sweepDeletedWorkspaceChatHistory({
     store,
     now,
     signal,
     ...options,
-    codexKept,
-    prepareTargets: (targets) =>
-      prepareCodexRolloutWriterLocks(writerLocks, targets, listCodexHomes, signal),
-    listSessions: createHostChatHistorySessionLister(listCodexHomes, now),
-    deleteSessions: async (targets, shouldDelete, stillGone) => {
-      const isCodex = (target: ChatHistoryTarget): boolean => target.agent === 'codex'
-      const others = targets.filter((target) => !isCodex(target))
-      const codex = targets.filter(isCodex)
-      const empty: ChatHistorySweepResult = { deleted: 0, failed: 0, freedBytes: 0 }
-      const swept =
-        others.length > 0
-          ? await deleteHostAiVaultSessionsPermanently(others, shouldDelete, signal)
-          : empty
-      const rollouts =
-        codex.length > 0
-          ? await deleteCodexRolloutsPermanently(
-              codex,
-              shouldDelete,
-              listCodexHomes,
-              references,
-              stillGone,
-              { referenceScope: 'backfill', writerLocks, reconciler, kept: codexKept, signal }
-            )
-          : empty
-      return {
-        deleted: swept.deleted + rollouts.deleted,
-        failed: swept.failed + rollouts.failed,
-        freedBytes: swept.freedBytes + rollouts.freedBytes,
-        ...(rollouts.codexReconciliation
-          ? { codexReconciliation: rollouts.codexReconciliation }
-          : {})
-      }
+    listSessions: async (scopePaths, _listSignal) => {
+      const listed = await listAiVaultSessions({
+        scopePaths,
+      })
+      return listed.sessions
     },
+    deleteSessions: async (targets, shouldDelete) =>
+      targets.length > 0
+        ? deleteHostAiVaultSessionsPermanently(targets, shouldDelete, signal)
+        : { deleted: 0, failed: 0, freedBytes: 0 },
     listNativeChats: onlyOrcaChats
       ? () => listHostNativeChats().filter((chat) => onlyOrcaChats.has(chat.sessionId))
       : listHostNativeChats,
@@ -266,11 +206,5 @@ export function deleteChatHistoryOfDeletedWorkspaces(
     isEnabled: () =>
       !onlyOrcaChats && store.getSettings().deleteAgentTranscriptsWithWorkspace === true,
     isOrcaChatsEnabled: () => store.getSettings().deleteOrcaChatsWithWorkspace === true
-  }).finally(async () => {
-    try {
-      await references.save()
-    } finally {
-      await references.close()
-    }
   })
 }

@@ -17,7 +17,7 @@ const remote = stampBotHost(HOST, {
   hostId: 'local',
   folder: 'helper',
   folderWorkspaceId: 'access-example-home',
-  agent: 'claude',
+  agent: 'pi',
   avatar: null,
   paused: false,
   permissionMode: 'ask',

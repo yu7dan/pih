@@ -136,14 +136,14 @@ function makeSession() {
       replacedPtyId = session.pendingReplacedPtyId = null
       return id
     },
-    paneStartup: { command: 'codex', launchAgent: 'codex' },
-    pendingStartupCommand: { command: 'codex' },
+    paneStartup: { command: 'pi', launchAgent: 'pi' },
+    pendingStartupCommand: { command: 'pi' },
     transportOptions: {
       worktreeId: WORKTREE_ID,
       tabId: TAB_ID,
       leafId: LEAF_ID,
-      command: 'codex',
-      launchAgent: 'codex' as const,
+      command: 'pi',
+      launchAgent: 'pi' as const,
       startupCommandDelivery: 'shell-ready' as const
     },
     waitTeardowns,

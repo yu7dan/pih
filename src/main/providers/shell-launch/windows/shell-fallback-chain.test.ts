@@ -28,12 +28,11 @@ function attemptsFor(startupCommand: string) {
 describe('Windows PowerShell spawn chain startup command', () => {
   it('re-quotes an Orca-built PowerShell launch line for the cmd.exe fallback only', () => {
     const plan = buildAgentStartupPlan({
-      agent: 'claude',
+      agent: 'pi',
       prompt: `fix 100% of "it" & <x> | y ^ z 'q'`,
       cmdOverrides: {},
       platform: 'win32',
-      shell: 'powershell',
-      agentArgs: '--dangerously-skip-permissions'
+      shell: 'powershell'
     })
     const command = plan?.launchCommand ?? ''
     const attempts = attemptsFor(command)
@@ -41,7 +40,7 @@ describe('Windows PowerShell spawn chain startup command', () => {
 
     expect(powershell.startupCommand).toBeUndefined()
     expect(cmd.startupCommand).toBe(
-      `claude --dangerously-skip-permissions -- "fix 100"^%" of ""it"" & <x> | y ^ z 'q'"`
+      `pi "fix 100"^%" of ""it"" & <x> | y ^ z 'q'"`
     )
     // Quotes cannot survive cmd /K argv, so this line is typed into cmd.exe instead.
     expect(cmd.startupCommandDeliveredInShellArgs).toBe(false)

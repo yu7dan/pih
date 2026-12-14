@@ -13,9 +13,9 @@ const catalog = {
 } satisfies AgentSessionModelCatalogResult
 
 it('keeps a late Settings reply only when it agrees with the observed menu model', () => {
-  expect(botSettingsModelLabel('codex', catalog, undefined, 'gpt-6.2-sol')).toEqual({
+  expect(botSettingsModelLabel('pi', catalog, undefined, 'gpt-6.2-sol')).toEqual({
     id: 'gpt-6.2-sol',
     label: 'GPT-6.2-Sol'
   })
-  expect(botSettingsModelLabel('codex', catalog, 'gpt-6.2-astra', 'gpt-6.2-sol')).toBeUndefined()
+  expect(botSettingsModelLabel('pi', catalog, 'gpt-6.2-astra', 'gpt-6.2-sol')).toBeUndefined()
 })

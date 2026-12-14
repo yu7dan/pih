@@ -28,7 +28,7 @@ const RELEASE = named(FIXTURES.RELEASE)
 const SLACK_THREADS = named(FIXTURES.SLACK_THREADS)
 const AUTOMATIONS = AUTOMATION_FIXTURES.map(named)
 
-const SELF = { ...EVAL_BOT, agent: 'claude' as const }
+const SELF = { ...EVAL_BOT, agent: 'pi' as const }
 
 const AUTOMATION_DOCS = named(FIXTURES.AUTOMATION_DOCS)
 

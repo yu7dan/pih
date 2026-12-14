@@ -7,12 +7,12 @@ describe('agentSessionWriteFailureText pickUnavailable', () => {
   it('interpolates target and current agent display names when refusal details carry them', () => {
     const details = readAgentSessionRefusalDetails('agent_session_operation_invalid', {
       reason: 'pickUnavailable',
-      agent: 'claude',
+      agent: 'pi',
       targetAgent: 'antigravity'
     })
     expect(details).toEqual({
       reason: 'pickUnavailable',
-      agent: 'claude',
+      agent: 'pi',
       targetAgent: 'antigravity'
     })
     const failure = agentSessionRefusalFailure({

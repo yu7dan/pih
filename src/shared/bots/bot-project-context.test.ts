@@ -72,7 +72,7 @@ describe('Bot optional Project binding', () => {
       id: 'bot_1',
       slug: 'helper',
       name: 'Helper',
-      agent: 'claude',
+      agent: 'pi',
       hostId: 'local',
       folder: 'helper',
       folderWorkspaceId: 'fw_1',

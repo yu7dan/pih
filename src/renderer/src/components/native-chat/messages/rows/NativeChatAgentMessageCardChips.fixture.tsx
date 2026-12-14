@@ -16,9 +16,9 @@ const runtimeContext = {
   target: { kind: 'local' as const }
 }
 const terminals = [
-  ['sender', 'codex', 'working'],
-  ['long', 'claude', 'done'],
-  ['done', 'codex', 'done']
+  ['sender', 'pi', 'working'],
+  ['long', 'pi', 'done'],
+  ['done', 'pi', 'done']
 ] as const
 const store = {
   activeWorktreeId: workspace,
@@ -58,7 +58,7 @@ function sessionWorker(
     taskId: 't',
     runId: 'r',
     title,
-    agent: 'claude',
+    agent: 'pi',
     state,
     liveness: state === 'working' ? 'live' : 'exited',
     host: 'local',
@@ -121,7 +121,7 @@ const chipStarted = projectStructuredAgentStartItem({
     worker: {
       party: { address: 'term_sender', terminalHandle: 'term_sender', orcaSessionId: null },
       name: 'Parser worker',
-      agent: 'codex'
+      agent: 'pi'
     }
   }
 })!
@@ -139,7 +139,7 @@ const longStarted = {
       worker: {
         party: { address: 'term_long', terminalHandle: 'term_long', orcaSessionId: null },
         name: longName,
-        agent: 'claude'
+        agent: 'pi'
       }
     }
   })!,
@@ -170,7 +170,7 @@ const chipMessages = [
   ])
 ]
 const chipWorkers = [
-  { ...sessionWorker('chip-running', 'working', 'term_sender', 'Parser worker'), agent: 'codex' },
+  { ...sessionWorker('chip-running', 'working', 'term_sender', 'Parser worker'), agent: 'pi' },
   sessionWorker('chip-failed', 'failed', 'term_long', longName),
   sessionWorker('chip-done', 'completed', 'term_done', 'Docs worker')
 ]

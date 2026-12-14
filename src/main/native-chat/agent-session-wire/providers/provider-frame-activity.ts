@@ -4,13 +4,7 @@ import {
   NATIVE_CHAT_COMPACTING_ACTIVITY,
   formatNativeChatDuration
 } from '../../../../shared/native-chat/transcript/turns/native-chat-turn-status'
-import {
-  readCodexErrorAdditionalDetails,
-  readCodexErrorInfo,
-  readCodexErrorMessage,
-  readCodexErrorWillRetry
-} from '../../../codex/app-server/codex-structured-thread-facts'
-import { mapProviderRetryTurnActivity, parseRetryAttemptRatio } from './provider-retry-activity'
+import { mapProviderRetryTurnActivity } from './provider-retry-activity'
 
 export const MAX_PROVIDER_ACTIVITY_LENGTH = 160
 
@@ -102,27 +96,11 @@ export function codexProviderFrameActivity(
   method: string,
   payload: unknown,
   reasoningText?: string | null,
-  observedAt?: number
+  _observedAt?: number
 ): ProviderFrameActivityUpdate {
   const source = record(payload)
   if (method === 'error') {
-    if (!readCodexErrorWillRetry(payload)) {
-      return null
-    }
-    const message = readCodexErrorMessage(payload)
-    const additionalDetails = readCodexErrorAdditionalDetails(payload)
-    const info = readCodexErrorInfo(payload)
-    const hasStatus =
-      typeof info?.status === 'number' && Number.isInteger(info.status) && info.status > 0
-    const attempts = parseRetryAttemptRatio(message)
-    return mapProviderRetryTurnActivity({
-      status: info?.status,
-      error: info?.error,
-      attempt: attempts?.attempt,
-      maxAttempts: attempts?.maxAttempts,
-      observedAt,
-      rawMessage: additionalDetails ?? (hasStatus ? undefined : message)
-    })
+    return null
   }
   if (method === 'item/mcpToolCall/progress') {
     return textActivity(providerActivityText(stringField(source, 'message')))

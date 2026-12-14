@@ -52,18 +52,7 @@ export type McpServerWorkspaces = z.infer<typeof McpServerWorkspacesSchema>
 export const ALL_MCP_SERVER_WORKSPACES: McpServerWorkspaces = { later: true, on: [], off: [] }
 
 /** The agents Orca delivers MCP servers to, in the order Settings lists them. */
-export const MCP_SERVER_AGENTS = [
-  'claude',
-  'codex',
-  'opencode',
-  'copilot',
-  'pi',
-  'amp',
-  'grok',
-  'cursor',
-  'droid',
-  'antigravity'
-] as const
+export const MCP_SERVER_AGENTS = ['pi'] as const
 export type McpServerAgent = (typeof MCP_SERVER_AGENTS)[number]
 
 /** Maps versioned agent ids to the canonical agent id stored in `agentsOff`. */
@@ -72,19 +61,14 @@ export function normalizeMcpAgentId(agent: string): string {
 }
 
 /** The agents whose terminal CLI reads only its own MCP file, so Orca keeps its servers there. */
-export const MCP_FILE_AGENTS = ['grok', 'cursor', 'droid', 'antigravity'] as const
+export const MCP_FILE_AGENTS = ['pi'] as const
 export type McpFileAgent = (typeof MCP_FILE_AGENTS)[number]
 /** Per agent, whether the user let Orca keep its servers in that agent's file. */
 export type McpAgentFiles = Record<McpFileAgent, boolean>
 
 /** Every file agent's answer from `allowed`. */
 export function mcpAgentFilesFrom(allowed: (agent: McpFileAgent) => boolean): McpAgentFiles {
-  return {
-    grok: allowed('grok'),
-    cursor: allowed('cursor'),
-    droid: allowed('droid'),
-    antigravity: allowed('antigravity')
-  }
+  return { pi: allowed('pi') }
 }
 
 /** Why no server from Orca reaches an agent's sessions, whichever server it is. */

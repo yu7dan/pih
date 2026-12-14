@@ -4,8 +4,8 @@ import { AgentSurfaceStep } from './AgentSurfaceStep'
 import { AgentStep } from './AgentStep'
 import { ChatModeTerminalTip } from './AgentStepSurfaceSections'
 
-const detected = new Set<TuiAgent>(['claude', 'codex', 'aider', 'gemini'])
-const chatAgents: TuiAgent[] = ['claude', 'codex', 'pi', 'grok', 'opencode', 'antigravity']
+const detected = new Set<TuiAgent>(['pi', 'pi', 'aider', 'gemini'])
+const chatAgents: TuiAgent[] = ['pi', 'pi', 'pi', 'grok', 'opencode', 'antigravity']
 
 export const chooseChat = defineFixture({
   width: 1000,
@@ -28,7 +28,7 @@ export const chatAgentsPage = defineFixture({
         detectedSet={detected}
         isDetecting={false}
         chatAgents={chatAgents}
-        chatDetected={['claude', 'codex']}
+        chatDetected={['pi', 'pi']}
       />
     </div>
   )
@@ -40,12 +40,12 @@ export const terminalAgentsPage = defineFixture({
     <div className="flex h-[640px] flex-col">
       <AgentStep
         agentSurface="terminal"
-        selectedAgent="claude"
+        selectedAgent="pi"
         onSelect={() => {}}
         detectedSet={detected}
         isDetecting={false}
         chatAgents={chatAgents}
-        chatDetected={['claude', 'codex']}
+        chatDetected={['pi', 'pi']}
       />
     </div>
   )
@@ -59,12 +59,12 @@ export const setupGuideAgentsPage = defineFixture({
         agentSurface="chat"
         onAgentSurfaceChange={() => {}}
         agentSurfaceSwitchable
-        selectedAgent="claude"
+        selectedAgent="pi"
         onSelect={() => {}}
         detectedSet={detected}
         isDetecting={false}
         chatAgents={chatAgents}
-        chatDetected={['claude', 'codex']}
+        chatDetected={['pi', 'pi']}
       />
     </div>
   )

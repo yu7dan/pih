@@ -23,8 +23,8 @@ export const blockedForClaude = defineFixture({
         <McpServerAgentsGroup
           target={{ kind: 'local' }}
           server={server}
-          agents={['claude', 'codex', 'opencode', 'copilot', 'pi']}
-          agentFiles={{ grok: false, cursor: false, droid: false, antigravity: false }}
+          agents={['pi', 'pi', 'opencode', 'copilot', 'pi']}
+          agentFiles={{ pi: false }}
           agentProblems={{
             claude: { kind: 'blocked', detail: 'Blocked by your organization’s Claude settings' }
           }}

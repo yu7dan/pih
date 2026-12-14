@@ -26,7 +26,7 @@ function chatSnapshot(
         type: 'agent-session',
         id: `agent-session:${sessionId}`,
         sessionId,
-        agent: 'antigravity',
+        agent: 'pi',
         title: 'Antigravity',
         isActive: false
       }
@@ -47,7 +47,7 @@ function hostChat(sessionId: string, appendToGroup?: true) {
     type: 'agent-session' as const,
     id: `agent-session:${sessionId}`,
     sessionId,
-    agent: 'claude' as const,
+    agent: 'pi' as const,
     title: sessionId,
     isActive: false,
     ...(appendToGroup ? { appendToGroup } : {})

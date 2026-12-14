@@ -20,9 +20,9 @@ afterEach(cleanup)
 
 // A wide catalog: projecting it is the per-render cost typing must not repeat.
 const ENTRY: AgentPickerEntry = {
-  agent: 'opencode',
+  agent: 'pi',
   label: 'OpenCode',
-  rows: [{ kind: 'cli', agent: 'opencode', chat: true }],
+  rows: [{ kind: 'cli', agent: 'pi', chat: true }],
   surfaces: ['chat', 'terminal'],
   defaultSurface: 'chat',
   terminal: {},
@@ -39,7 +39,7 @@ const ENTRY: AgentPickerEntry = {
   },
   catalogRead: 'settled'
 }
-const DRAFT: AgentPickerDraft = { agent: 'opencode', surface: 'chat', choices: {} }
+const DRAFT: AgentPickerDraft = { agent: 'pi', surface: 'chat', choices: {} }
 
 it('projects the catalog once while the user types a search, not once per keystroke', () => {
   render(

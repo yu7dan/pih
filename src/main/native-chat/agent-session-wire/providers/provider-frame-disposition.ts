@@ -1,5 +1,3 @@
-import type { CodexAppServerNotificationMethod } from '../../../codex/app-server/codex-app-server-notification-schema'
-import { CODEX_SUBAGENT_ITEM_TYPE } from '../../../codex/structured/background-work/codex-subagent-activity'
 import { isProviderRecord } from '../../../provider-process/provider-json-record'
 import { readCodexAutoReviewDenial } from '../../../../shared/agent-session/requests/approvals/codex-auto-review-denial'
 import type { ClaudeStreamJsonFrameKind } from './claude-stream-json-frame-schema'
@@ -12,7 +10,7 @@ export type ProviderFrameClassification =
   | 'error-surface'
 
 type ProviderFrameClassificationTable = {
-  codex: Record<CodexAppServerNotificationMethod, ProviderFrameClassification>
+  codex: Record<string, ProviderFrameClassification>
   claude: Record<ClaudeStreamJsonFrameKind, ProviderFrameClassification>
 }
 
@@ -168,12 +166,8 @@ export const PROVIDER_FRAME_CLASSIFICATIONS = {
 
 /** Item-type keys bypass the method catalog, so classify them separately. */
 const CODEX_ITEM_CLASSIFICATIONS: Record<string, ProviderFrameClassification> = {
-  // Coalesce canonical and legacy compaction completions.
   contextCompaction: 'timeline-substantive',
-  // Restore replays lifecycle items here; the roster already renders them. Keep collabAgentToolCall
-  // visible because some Codex sessions report fan-out only through those calls.
-  [CODEX_SUBAGENT_ITEM_TYPE]: 'status-chrome',
-  // Sleep contains only ID/duration; no transcript content.
+  subAgentActivity: 'status-chrome',
   sleep: 'status-chrome'
 }
 

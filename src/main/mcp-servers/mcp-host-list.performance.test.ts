@@ -127,7 +127,7 @@ const home = (folder: string) => ({
   folder,
   signInFolder: folder,
   otherBotFolders: [],
-  agent: 'opencode' as const
+  agent: 'pi' as const
 })
 
 it("opens each credential once per bot's tools list", async () => {

@@ -163,7 +163,7 @@ export function webAiVaultUnavailableResult(executionHostId: ExecutionHostId): A
     issues: [
       {
         executionHostId,
-        agent: 'codex',
+        agent: 'pi',
         path: executionHostId,
         message: translate(
           'auto.web.webPreloadApi.aiVaultUnavailableForHost',

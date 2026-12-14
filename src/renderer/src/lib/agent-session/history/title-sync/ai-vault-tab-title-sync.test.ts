@@ -22,13 +22,13 @@ describe('AI Vault tab title sync', () => {
   // Older hosts named /clear's transcript with its command caveat, and tabs saved it.
   it('drops a saved harness-markup title even when an older host still returns it', async () => {
     const caveatTitle = {
-      agent: 'claude' as const,
+      agent: 'pi' as const,
       sessionId: 'claude-session',
       title: '<local-command-caveat>The command below was run directly in Claude Code...',
       kind: 'fallback' as const
     }
     const store = makeState({
-      agent: 'claude',
+      agent: 'pi',
       aiVaultTitle: caveatTitle,
       executionHostId: 'local',
       path: '/repo',
@@ -53,7 +53,7 @@ describe('AI Vault tab title sync', () => {
 
   it('re-resolves only the changed session when a live pane switches provider sessions', async () => {
     const store = makeState({
-      agent: 'codex',
+      agent: 'pi',
       executionHostId: 'local',
       path: '/repo',
       worktreeId: 'wt-1'
@@ -92,7 +92,7 @@ describe('AI Vault tab title sync', () => {
 
   it('resolves Antigravity tab titles locally and gates remote hosts on capability', async () => {
     const localStore = makeState({
-      agent: 'antigravity',
+      agent: 'pi',
       executionHostId: 'local',
       path: '/repo',
       worktreeId: 'wt-1'
@@ -115,7 +115,7 @@ describe('AI Vault tab title sync', () => {
     try {
       await vi.waitFor(() =>
         expect(localStore.getState().tabsByWorktree['wt-1'][0].aiVaultTitle).toEqual({
-          agent: 'antigravity',
+          agent: 'pi',
           sessionId: 'antigravity-session',
           title: 'Antigravity Session Title',
           kind: 'named'
@@ -126,7 +126,7 @@ describe('AI Vault tab title sync', () => {
     }
 
     const remoteStore = makeState({
-      agent: 'antigravity',
+      agent: 'pi',
       executionHostId: 'runtime:server-1',
       path: '/repo',
       worktreeId: 'wt-1'

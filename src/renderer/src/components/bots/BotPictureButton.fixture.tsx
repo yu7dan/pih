@@ -13,7 +13,7 @@ const bot: Bot = {
   hostId: 'local',
   folder: 'perf',
   folderWorkspaceId: 'fw-perf',
-  agent: 'claude',
+  agent: 'pi',
   avatar: 'mascot:D1',
   paused: false,
   notifications: { needsPermission: true, taskComplete: true, couldNotFinish: true },

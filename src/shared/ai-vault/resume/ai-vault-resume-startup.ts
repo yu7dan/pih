@@ -1,19 +1,15 @@
 // Share desktop/mobile saved-conversation startups using host platform, actual shell and launch settings.
-
-import { isAntigravityReferenceSession } from '../../agent-session/lifecycle/provider-handles/antigravity-session-origin'
 import type { AiVaultSession } from '../contracts/ai-vault-types'
 import {
   buildAiVaultResumeCommand,
-  buildAiVaultResumeShellCommand,
-  realHomeCodexResumeEnvDeletion
+  buildAiVaultResumeShellCommand
 } from './ai-vault-resume-command'
 import {
   isResumableTuiAgent,
   type AgentProviderSessionMetadata,
   type SleepingAgentLaunchConfig
 } from '../../agent-session/lifecycle/agent-session-resume'
-import { kiroHomeFromSessionFilePath, normalizeAiVaultResumeFilePath } from './ai-vault-resume-path'
-import { dshHomeFromSessionFilePath } from '../../dsh-session-log'
+import { normalizeAiVaultResumeFilePath } from './ai-vault-resume-path'
 import {
   resolveTuiAgentLaunchRawArgs,
   resolveTuiAgentLaunchEnv,
@@ -22,18 +18,10 @@ import {
 import { buildAgentResumeStartupPlan } from '../../agent-launch/startup/tui-agent-resume-startup'
 import {
   resolveStartupShell,
-  tokenizeStartupCommand,
   type AgentStartupShell
 } from '../../agent-launch/startup/tui-agent-startup-shell'
-import {
-  getTuiAgentLaunchCommand,
-  TUI_AGENT_CONFIG
-} from '../../agent-launch/catalog/tui-agent-config'
-import { assertOpenCodeCopyUsesLocalStore } from '../../agent-launch/startup/opencode-launch-command'
-import { CLI_CONVERSATION_ADOPTING_AGENTS } from '../../agent-session/view/structured-agent-cli-conversation-adoption'
 import type { GlobalSettings } from '../../settings/global-settings-types'
 import { managedDataAccountResumeEnv } from '../../agent-launch/environment/managed-data-account-resume'
-import { buildAntigravityReferenceStartup } from './ai-vault-antigravity-reference-startup'
 
 export type AiVaultResumeCommandSession = Pick<
   AiVaultSession,
@@ -56,10 +44,8 @@ export type AiVaultResumeStartup = {
 export type AiVaultResumeLaunchSettings = Partial<Pick<GlobalSettings, 'agentCmdOverrides'>> &
   AgentLaunchProfileSettings
 
-/** The platform and live shell a resume line is written for, and the Codex home it pins. */
 export type AiVaultResumeHostShell = {
   platform: NodeJS.Platform
-  /** OS that runs the agent when `platform` is only a quoting guess; null when unreported, absent when `platform`. */
   agentHostPlatform?: NodeJS.Platform | null
   codexHome: string | null
   liveShell: AgentStartupShell | undefined
@@ -78,22 +64,9 @@ export function getAiVaultAgentProviderSession(
   if (!isResumableTuiAgent(session.agent)) {
     return null
   }
-  if (isAntigravityReferenceSession(session)) {
-    return null
-  }
-  if (session.agent === 'antigravity' || session.agent === 'cursor') {
-    return { key: 'conversation_id', id: session.sessionId }
-  }
-  if (session.agent === 'pi' || session.agent === 'prime-agent') {
-    return session.filePath
-      ? { key: 'session_id', id: session.sessionId, transcriptPath: session.filePath }
-      : null
-  }
-  // A Hermes row's `<store>#<id>` names the profile every resume, restore and host rebuild must pin.
-  if (session.agent === 'hermes' && session.filePath?.includes('#')) {
-    return { key: 'session_id', id: session.sessionId, transcriptPath: session.filePath }
-  }
-  return { key: 'session_id', id: session.sessionId }
+  return session.filePath
+    ? { key: 'session_id', id: session.sessionId, transcriptPath: session.filePath }
+    : null
 }
 
 function resumeCommandOverrides(
@@ -105,41 +78,22 @@ function resumeCommandOverrides(
   }
 }
 
-/** A resume run on the host itself: no prebuilt remote command. */
 export function buildAiVaultLocalResumeStartup(
   args: AiVaultResumeStartupArgs & {
     agentArgs?: string
     embedCwd: boolean
-    /** Copy-path only: names the pasted line must strip off the agent itself.
-     *  Spawned startups drop them through `envToDelete` instead. */
     clearEnvNames?: readonly string[]
   }
 ): AiVaultResumeStartup {
   const { session, settings, embedCwd, clearEnvNames } = args
   const { platform, codexHome, liveShell } = args.host
   const resumeFilePath = normalizeAiVaultResumeFilePath(session.filePath, platform)
-  const kiroHome = session.agent === 'kiro' ? kiroHomeFromSessionFilePath(resumeFilePath) : null
-  const dshHome = session.agent === 'dsh' ? dshHomeFromSessionFilePath(resumeFilePath) : null
-  // Why: Pi resumes by transcript path, spelled for the shell it runs in (#24408).
   const localProviderSession = getAiVaultAgentProviderSession({
     ...session,
     filePath: resumeFilePath
   })
   const cwd = embedCwd ? session.cwd : null
   const startupCwd = !embedCwd && session.cwd ? { cwd: session.cwd } : {}
-  if (isAntigravityReferenceSession(session)) {
-    const reference = buildAntigravityReferenceStartup({
-      session: { sessionId: session.sessionId, filePath: resumeFilePath },
-      cwd,
-      platform,
-      shell: liveShell,
-      commandOverride: args.commandOverride,
-      settings
-    })
-    if (reference) {
-      return { ...reference, ...startupCwd }
-    }
-  }
   if (localProviderSession && isResumableTuiAgent(session.agent)) {
     const startupPlan = buildAgentResumeStartupPlan({
       agent: session.agent,
@@ -158,40 +112,21 @@ export function buildAiVaultLocalResumeStartup(
         ),
       agentEnv: {
         ...resolveTuiAgentLaunchEnv(session.agent, settings, platform),
-        ...managedDataAccountResumeEnv(session),
-        ...(kiroHome ? { KIRO_HOME: kiroHome } : {}),
-        ...(dshHome ? { DSH_HOME: dshHome } : {})
+        ...managedDataAccountResumeEnv(session)
       },
-      resumeInLaunchCwd: true,
-      ...(session.agent === 'omp' && resumeFilePath ? { ompResumeFilePath: resumeFilePath } : {})
+      resumeInLaunchCwd: true
     })
     if (startupPlan) {
       return {
-        command:
-          session.agent === 'omp'
-            ? buildAiVaultResumeCommand({
-                agent: session.agent,
-                sessionId: session.sessionId,
-                resumeFilePath,
-                cwd,
-                platform,
-                commandOverride: startupPlan.launchConfig.agentCommand,
-                codexHome,
-                shell: liveShell,
-                clearEnvNames
-              })
-            : buildAiVaultResumeShellCommand({
-                resumeCommand: startupPlan.launchCommand,
-                cwd,
-                platform,
-                codexHome,
-                kiroHome,
-                dshHome,
-                shell: liveShell,
-                clearEnvNames
-              }),
+        command: buildAiVaultResumeShellCommand({
+          resumeCommand: startupPlan.launchCommand,
+          cwd,
+          platform,
+          codexHome,
+          shell: liveShell,
+          clearEnvNames
+        }),
         ...(startupPlan.env ? { env: startupPlan.env } : {}),
-        ...realHomeCodexResumeEnvDeletion(session),
         ...startupCwd,
         launchConfig: startupPlan.launchConfig,
         providerSession: localProviderSession
@@ -203,22 +138,18 @@ export function buildAiVaultLocalResumeStartup(
     command: buildAiVaultResumeCommand({
       agent: session.agent,
       sessionId: session.sessionId,
-      // Forward OMP transcript paths during local rebuilds so custom/WSL stores cannot fall back to default-store ID lookup.
       resumeFilePath,
       cwd,
       platform,
       commandOverride: args.commandOverride,
       codexHome,
-      // Fallbacks also handle non-resumable agents; quote for the live Windows shell like startup plans.
       shell: liveShell,
       clearEnvNames
     }),
-    ...startupCwd,
-    ...realHomeCodexResumeEnvDeletion(session)
+    ...startupCwd
   }
 }
 
-/** Return null without fork support: plain resume would create a second writer on the chat's conversation. Omit providerSession because the copy owns a new ID and cold restore must not resume the source. */
 export function buildAiVaultForkStartup(
   args: AiVaultResumeStartupArgs
 ): AiVaultResumeStartup | null {
@@ -260,31 +191,9 @@ export function buildAiVaultForkStartup(
       shell: liveShell
     }),
     ...(plan.env ? { env: plan.env } : {}),
-    ...realHomeCodexResumeEnvDeletion(session),
     ...(session.cwd ? { cwd: session.cwd } : {}),
     launchConfig: plan.launchConfig
   }
 }
 
-/** Check every possible chat-owning CLI before copying: OpenCode copies live in the local store and launch args must not redirect them. */
-export function assertAiVaultCopiedSessionStoreAllowed(args: AiVaultResumeStartupArgs): void {
-  const row = args.session.agent
-  if (row !== 'opencode' && row !== 'opencode2') {
-    return
-  }
-  const { platform, liveShell } = args.host
-  for (const agent of CLI_CONVERSATION_ADOPTING_AGENTS[row]) {
-    const command =
-      (agent === row ? args.commandOverride?.trim() : undefined) ||
-      args.settings?.agentCmdOverrides?.[agent] ||
-      getTuiAgentLaunchCommand(TUI_AGENT_CONFIG[agent], platform)
-    const parsed = tokenizeStartupCommand(
-      `${command} ${resolveTuiAgentLaunchRawArgs(agent, args.settings, undefined, resolveStartupShell(platform, liveShell))}`,
-      resolveStartupShell(platform, liveShell)
-    )
-    if (!parsed.ok) {
-      throw new Error('This session cannot be opened in the CLI.')
-    }
-    assertOpenCodeCopyUsesLocalStore(parsed.tokens.slice(1))
-  }
-}
+export function assertAiVaultCopiedSessionStoreAllowed(_args: AiVaultResumeStartupArgs): void {}

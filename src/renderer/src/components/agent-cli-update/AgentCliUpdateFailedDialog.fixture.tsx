@@ -28,7 +28,7 @@ function failedOn(hostKey: string, command?: string) {
   const host: AgentCliUpdateHost = {
     updates: [
       {
-        agent: 'codex',
+        agent: 'pi',
         installedVersion: '0.140.0',
         latestVersion: '0.170.0',
         command: 'codex update',
@@ -50,7 +50,7 @@ function failedOn(hostKey: string, command?: string) {
       runtimeEnvironments: [buildServer],
       agentCliUpdates: new Map([[hostKey, host]]),
       activeModal: 'agent-cli-update-failed',
-      modalData: { hostKey, agent: 'codex', tryAgain: () => {} }
+      modalData: { hostKey, agent: 'pi', tryAgain: () => {} }
     },
     render: () => <AgentCliUpdateFailedDialog />
   })

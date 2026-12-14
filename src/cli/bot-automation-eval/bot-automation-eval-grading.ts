@@ -232,7 +232,7 @@ export function existing(
     name,
     prompt: fields.prompt,
     precheck: null,
-    agentId: 'claude',
+    agentId: 'pi',
     bot: { botId: EVAL_BOT.id, runsIn: 'new', resultsTo: 'chat' },
     ...(fields.on ? { on: fields.on.map(parseAutomationEventTrigger) } : {}),
     projectId: '',

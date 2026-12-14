@@ -29,7 +29,7 @@ const bot: Bot = {
   hostId: 'local',
   folder: 'fixture-bot',
   folderWorkspaceId: 'fixture-bot-home',
-  agent: 'opencode',
+  agent: 'pi',
   avatar: null,
   paused: false,
   notifications: { needsPermission: true, taskComplete: true, couldNotFinish: true },

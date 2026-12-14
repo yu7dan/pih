@@ -4,7 +4,13 @@ import { z } from 'zod'
 import { lazyZodSchema } from '../../shared/schema/lazy-zod-schema'
 import { parse } from 'smol-toml'
 import SyncDatabase from '../sqlite/sync-database'
-import { tableExists } from '../opencode-usage/schema-helpers'
+function tableExists(database: SyncDatabase, table: string): boolean {
+  return (
+    database
+      .prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ? LIMIT 1")
+      .get(table) !== undefined
+  )
+}
 import { writeSecureFile } from '../../shared/secure-storage/secure-file'
 import type { ManagedDataAccountProvider } from '../../shared/agent-accounts/managed-account-types'
 

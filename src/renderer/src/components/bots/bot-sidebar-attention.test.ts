@@ -15,7 +15,7 @@ import { createWatchedAttentionReader, workspaceHasAttention } from './bot-sideb
 function report(paneKey: string, tabId: string, worktreeId: string, state: 'working' | 'done') {
   useAppStore
     .getState()
-    .setAgentStatus(paneKey, { state, prompt: 'go', agentType: 'claude' }, 'Claude', undefined, {
+    .setAgentStatus(paneKey, { state, prompt: 'go', agentType: 'pi' }, 'Claude', undefined, {
       tabId,
       worktreeId
     })

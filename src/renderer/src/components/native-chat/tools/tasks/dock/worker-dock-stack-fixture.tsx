@@ -18,7 +18,7 @@ export const running: WorkerDockRowView[] = titles.map((title, index) => ({
   id: `stack:${index}`,
   dispatchId: `ctx_stack_${index}`,
   source: SOURCE,
-  name: 'claude',
+  name: 'pi',
   title,
   model: ['gpt-6.1-terra', 'claude-opus-5-5', 'gpt-6-astra'][index],
   state: 'running',

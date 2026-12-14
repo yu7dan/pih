@@ -31,7 +31,7 @@ function bot(id: string, name: string, mascot: BotMascotId, order: number, pause
     hostId: 'local',
     folder: id,
     folderWorkspaceId: `fw-${id}`,
-    agent: 'claude',
+    agent: 'pi',
     avatar: mascotAvatar(mascot),
     paused,
     notifications: { needsPermission: true, taskComplete: true, couldNotFinish: true },
@@ -267,7 +267,7 @@ function stubFirstBotChats(): void {
             result: {
               chats:
                 request.params?.botId === MANY_BOTS[0].id
-                  ? [chat('home', 'Home Chat', 'home'), chat('codex', 'Codex Chat', 'side')]
+                  ? [chat('home', 'Home Chat', 'home'), chat('pi', 'Codex Chat', 'side')]
                   : [],
               workspaceChats: {}
             }

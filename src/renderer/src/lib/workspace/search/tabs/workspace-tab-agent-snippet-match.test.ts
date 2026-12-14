@@ -47,7 +47,7 @@ describe('matchWorkspaceTabAgentSnippet', () => {
       {
         paneKey: 'pane-1',
         snippetCandidates: [prompt, title],
-        textParts: [prompt, title, 'claude', 'idle'],
+        textParts: [prompt, title, 'pi', 'idle'],
         lastActivityAt: 0
       }
     ]

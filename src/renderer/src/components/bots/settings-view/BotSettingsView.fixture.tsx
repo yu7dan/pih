@@ -31,7 +31,7 @@ const builder: Bot = {
   hostId: 'local',
   folder: 'bot-builder',
   folderWorkspaceId: 'fw-builder',
-  agent: 'claude',
+  agent: 'pi',
   avatar: null,
   paused: false,
   notifications: { needsPermission: true, taskComplete: false, couldNotFinish: true },
@@ -100,7 +100,7 @@ function stub(bot: Bot = builder): void {
       }
     }),
     'bots.tools.list': () => ({
-      agent: 'claude',
+      agent: 'pi',
       own: [
         { name: 'sentry', detail: 'npx @sentry/mcp-server', remote: false },
         { name: 'playwright', detail: 'npx @playwright/mcp', remote: false }
@@ -125,7 +125,7 @@ function stub(bot: Bot = builder): void {
                   name: 'release-notes-style',
                   description: 'House style for release notes',
                   folder: '/Users/owner/.orca/bots/release-notes/skills/release-notes-style',
-                  loadedBy: ['claude', 'agents']
+                  loadedBy: ['pi', 'agents']
                 }
               ],
               agentOnly: []

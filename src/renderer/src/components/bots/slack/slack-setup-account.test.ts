@@ -18,7 +18,7 @@ const localBot: Bot = {
   hostId: 'local',
   folder: 'release',
   folderWorkspaceId: 'fw-release',
-  agent: 'claude',
+  agent: 'pi',
   avatar: null,
   paused: false,
   notifications: { needsPermission: true, taskComplete: true, couldNotFinish: true },

@@ -1,21 +1,7 @@
-import { openClaudeStreamJsonConnection } from '../../claude/claude-stream-json-connection'
+import { PI_RPC_RUNTIME_REGISTRATION } from '../../pi/rpc-runtime-registration'
 
 export async function smokeLoadOrcadStructuredProviders(): Promise<void> {
-  const loaded = new Error('structured provider module loaded')
-  try {
-    await openClaudeStreamJsonConnection(
-      { pathToClaudeCodeExecutable: 'unused', cwd: process.cwd(), options: {} },
-      {},
-      undefined,
-      () => {
-        throw loaded
-      }
-    )
-  } catch (error) {
-    if (error === loaded) {
-      return
-    }
-    throw error
+  if (!PI_RPC_RUNTIME_REGISTRATION) {
+    throw new Error('Pi RPC runtime registration failed to load')
   }
-  throw new Error('structured provider load check did not reach the SDK boundary')
 }

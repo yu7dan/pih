@@ -156,7 +156,7 @@ function Chat({
     <div data-native-chat-root="true">
       {transcript ? <Transcript messages={messages} undrawn={undrawn} /> : null}
       <div data-native-chat-composer-scope="scope">
-        <NativeChatReplyStrip scopeKey="scope" agent="claude" onDone={() => {}} />
+        <NativeChatReplyStrip scopeKey="scope" agent="pi" onDone={() => {}} />
         <Input pickerOpen={pickerOpen} />
       </div>
     </div>

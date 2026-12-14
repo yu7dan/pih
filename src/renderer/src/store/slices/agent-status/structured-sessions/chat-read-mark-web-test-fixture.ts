@@ -14,7 +14,7 @@ export const TAB: RuntimeMobileSessionAgentTab = {
   id: 'agent-chat-tab-v1-abc',
   sessionId: 'session-2',
   title: 'Chat',
-  agent: 'codex',
+  agent: 'pi',
   isActive: true
 }
 

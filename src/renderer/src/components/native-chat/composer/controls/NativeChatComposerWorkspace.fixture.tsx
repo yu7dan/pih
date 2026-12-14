@@ -72,7 +72,7 @@ function workspaceFixture({
             id: 'composer-preview-tab',
             entityId: 'composer-preview-session',
             contentType: 'agent-session',
-            agentSessionAgent: 'codex',
+            agentSessionAgent: 'pi',
             worktreeId: workspace.id,
             groupId: 'preview',
             executionHostId: hostId,

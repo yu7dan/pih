@@ -100,7 +100,7 @@ it('lists a teammate’s agent to plugins in the Home, and the owner’s rows as
     expect((await preToolUse(r, hooks, owners.id, 'owner-session')).status).toBe(204)
     expect(ownersRun).toEqual([
       {
-        agent: 'claude',
+        agent: 'pi',
         workspaceId: r.workspace,
         tool: 'Bash',
         input: { command: 'ls' }
@@ -123,7 +123,7 @@ it('runs agent.launch.before on a teammate’s agent as a launch in the Home, it
   })
 
   await applyAgentLaunchPluginHook(
-    { launchAgent: 'claude', command: 'claude', worktreeId: K },
+    { launchAgent: 'pi', command: 'claude', worktreeId: K },
     undefined
   )
 

@@ -48,7 +48,7 @@ function entry(overrides: Partial<AgentStatusEntry> = {}): AgentStatusEntry {
     paneKey,
     tabId: 'tab-1',
     worktreeId: 'wt-bg',
-    agentType: 'claude',
+    agentType: 'pi',
     providerSession: { key: 'session_id', id: 'session-1' },
     stateHistory: [],
     ...overrides
@@ -300,7 +300,7 @@ describe('agent sleep planner', () => {
       }
     },
     {
-      agent: 'omp' as const,
+      agent: 'pi' as const,
       providerSession: { key: 'session_id' as const, id: 'omp-session-1' }
     }
   ])(

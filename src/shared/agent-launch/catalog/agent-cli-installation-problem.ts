@@ -34,14 +34,11 @@ export function readAgentCliInstallationProblem(
   }
 }
 
-/** Include legacy Codex fields for clients predating agentInstallation. */
 export function agentCliInstallationFacts(problem: AgentCliInstallationProblem): {
   agentInstallation: AgentCliInstallationProblem
   codexInstallation?: CodexInstallationProblem
 } {
-  const { agent, installedVersion, minimumVersion } = problem
   return {
-    agentInstallation: problem,
-    ...(agent === 'codex' ? { codexInstallation: { installedVersion, minimumVersion } } : {})
+    agentInstallation: problem
   }
 }

@@ -185,7 +185,7 @@ describe('a shared agent’s chats in this window', () => {
           result:
             request.method === 'orchestration.partyLocation'
               ? { location: { kind: 'chat', sessionId: 'chat-1', worktreeId: 'home' } }
-              : { ok: true, sessionId: 'chat-1', workspaceId: 'home', agent: 'claude' },
+              : { ok: true, sessionId: 'chat-1', workspaceId: 'home', agent: 'pi' },
           _meta: { runtimeId: 'r' }
         }
     )

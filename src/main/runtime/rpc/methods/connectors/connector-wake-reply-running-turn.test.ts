@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 vi.mock('../../../../bots/bot-session-tabs', () => ({
   botOfSession: (_bots: unknown, sessionId: string) =>
-    sessionId === CHAT ? { id: BOT, agent: 'claude' } : null
+    sessionId === CHAT ? { id: BOT, agent: 'pi' } : null
 }))
 
 import type { AgentStatusIpcPayload } from '../../../../../shared/agent-status/contracts/agent-status-ipc-payload'
@@ -65,14 +65,14 @@ const wakeReplyPlaceHandler = CONNECTOR_METHODS.find(
 
 /** A bot chat linked to `externalId` on a real host and journal, watched as the connector does. */
 async function linkedBotChat(externalId: string, channel: string) {
-  rig = await createQueuedMessageTestRig({ agent: 'claude' })
+  rig = await createQueuedMessageTestRig({ agent: 'pi' })
   const current = rig
   setStructuredAgentSessionHost(current.host)
   const link: ExternalConversationLink = {
     source: 'slack',
     externalId,
     sessionId: CHAT,
-    agent: 'claude',
+    agent: 'pi',
     paneKey: PANE,
     bot: { kind: 'bot', botId: BOT },
     createdAt: 0

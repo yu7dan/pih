@@ -6,11 +6,7 @@ import {
   claudeToolRunsOnScreen,
   claudeTurnDoneOnScreen
 } from '../wait/claude-model-wait-screen'
-import { readClaudeToolReturnWithoutRequest } from '../../../claude/transcripts/claude-tool-return-without-request'
-import {
-  reportWorkerModelWait,
-  WORKER_MODEL_WAIT_MS
-} from '../../orchestration/workers/turn-stops/worker-model-wait-report'
+import { reportWorkerModelWait } from '../../orchestration/workers/turn-stops/worker-model-wait-report'
 import {
   clearWorkerModelWaitStall,
   readWorkerModelWaitStall
@@ -178,11 +174,7 @@ async function toolReturnWithoutRequest(
   if (!wait.transcriptPath || claudeCompactingOnScreen(screen) || !wait.firstTranscriptLook()) {
     return null
   }
-  return readClaudeToolReturnWithoutRequest({
-    transcriptPath: wait.transcriptPath,
-    quietMs: WORKER_MODEL_WAIT_MS,
-    stillWanted: wait.stillWaiting
-  })
+  return null
 }
 
 function normalizedReplyContent(lines: readonly string[]): string {

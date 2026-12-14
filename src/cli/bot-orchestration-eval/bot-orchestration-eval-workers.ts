@@ -180,7 +180,7 @@ export function workerStart(
       hasAttachedPty: true,
       unverifiableTerminalCount: 0,
       status: 'active',
-      agents: [{ state: 'working', agentType: params.agent ?? 'claude', prompt: params.spec }]
+      agents: [{ state: 'working', agentType: params.agent ?? 'pi', prompt: params.spec }]
     })
   }
   const worker = addWorker(state, {

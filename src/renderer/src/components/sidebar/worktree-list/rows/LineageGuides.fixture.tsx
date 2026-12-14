@@ -21,7 +21,7 @@ const TREE: { seed: WorkspaceSeed; depth: number }[] = [
       name: 'new-worktree-flow',
       agents: [
         {
-          agentType: 'claude',
+          agentType: 'pi',
           state: 'working',
           minutesAgo: 1,
           toolName: 'Read'
@@ -34,7 +34,7 @@ const TREE: { seed: WorkspaceSeed; depth: number }[] = [
     seed: {
       id: 'wt-a',
       name: 'add-experiment-flag',
-      agents: [{ agentType: 'codex', state: 'done', minutesAgo: 12, message: 'Done' }]
+      agents: [{ agentType: 'pi', state: 'done', minutesAgo: 12, message: 'Done' }]
     }
   },
   { depth: 3, seed: { id: 'wt-a1', name: 'flag-telemetry', agents: [] } },

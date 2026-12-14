@@ -15,18 +15,18 @@ const seeds: WorkspaceSeed[] = [
   {
     id: 'disclosure-single',
     name: 'single-agent',
-    agents: [{ agentType: 'claude', state: 'done', minutesAgo: 6, message: 'Finished the review' }]
+    agents: [{ agentType: 'pi', state: 'done', minutesAgo: 6, message: 'Finished the review' }]
   },
   {
     id: 'disclosure-many',
     name: 'six-agents',
     agents: [
-      { agentType: 'claude', state: 'done', minutesAgo: 4, message: 'Finished the design' },
-      { agentType: 'codex', state: 'working', minutesAgo: 2, prompt: 'Run the checks' },
-      { agentType: 'claude', state: 'blocked', minutesAgo: 1, prompt: 'Choose the layout' },
-      { agentType: 'codex', state: 'waiting', minutesAgo: 3, prompt: 'Review the result' },
-      { agentType: 'claude', state: 'done', minutesAgo: 8, message: 'Updated the docs' },
-      { agentType: 'codex', state: 'done', minutesAgo: 9, message: 'Checked the types' }
+      { agentType: 'pi', state: 'done', minutesAgo: 4, message: 'Finished the design' },
+      { agentType: 'pi', state: 'working', minutesAgo: 2, prompt: 'Run the checks' },
+      { agentType: 'pi', state: 'blocked', minutesAgo: 1, prompt: 'Choose the layout' },
+      { agentType: 'pi', state: 'waiting', minutesAgo: 3, prompt: 'Review the result' },
+      { agentType: 'pi', state: 'done', minutesAgo: 8, message: 'Updated the docs' },
+      { agentType: 'pi', state: 'done', minutesAgo: 9, message: 'Checked the types' }
     ]
   },
   { id: 'disclosure-quiet', name: 'no-agents', agents: [] }

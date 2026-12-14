@@ -13,7 +13,7 @@ const bot: Bot = {
   hostId: 'local',
   folder: 'bot-builder',
   folderWorkspaceId: 'w1',
-  agent: 'codex',
+  agent: 'pi',
   avatar: null,
   paused: false,
   permissionMode: 'ask',

@@ -1,9 +1,9 @@
 // Per-run ownership proof and realpath containment for headless Antigravity avatar runs.
 import { constants } from 'node:fs'
 import { lstat, open, readdir, realpath, stat } from 'node:fs/promises'
+import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { normalizeRuntimePathForComparison } from '../../shared/file-access/cross-platform-path'
-import { antigravityUserHome } from '../antigravity/antigravity-chat-user-skills'
 import { createdAtOrAfterSnapshot, isDirectChildInRoot } from './avatar-image-file-read'
 import {
   antigravityConversationIds,
@@ -175,7 +175,7 @@ export async function snapshotAntigravityPreRun(
   env: NodeJS.ProcessEnv | undefined
 ): Promise<AntigravityPreRunSnapshot> {
   const startedAtMs = Date.now()
-  const userHome = antigravityUserHome(env ?? process.env)
+  const userHome = (env ?? process.env).HOME || (env ?? process.env).USERPROFILE || homedir()
   const geminiDir = join(userHome, '.gemini')
   const preExistingIds = new Set<string>()
   const base = { startedAtMs, userHome, geminiDir, preExistingIds }
