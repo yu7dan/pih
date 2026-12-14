@@ -128,3 +128,130 @@ describe('Pi v3 AI Vault scanner', () => {
     })
   })
 })
+
+describe('Pi v1/v2 scanner compatibility', () => {
+  it('reads v1 linear entries and resolves firstKeptEntryIndex', async () => {
+    const records = [
+      {
+        type: 'session',
+        version: 1,
+        id: 'v1-session',
+        cwd: '/repo',
+        timestamp: '2026-01-01T00:00:00.000Z'
+      },
+      {
+        type: 'message',
+        timestamp: '2026-01-01T00:00:01.000Z',
+        message: { role: 'user', content: 'v1 question' }
+      },
+      {
+        type: 'compaction',
+        timestamp: '2026-01-01T00:00:02.000Z',
+        summary: 'old summary',
+        firstKeptEntryIndex: 1,
+        tokensBefore: 10
+      },
+      {
+        type: 'message',
+        timestamp: '2026-01-01T00:00:03.000Z',
+        message: {
+          role: 'assistant',
+          content: [{ type: 'text', text: 'v1 answer' }],
+          model: 'm1',
+          usage: { input: 10, output: 5, totalTokens: 15 }
+        }
+      }
+    ]
+    const session = await parseMessageGraphSessionContent(
+      'pi',
+      await fixtureFile(),
+      records.map((record) => JSON.stringify(record)).join('\n')
+    )
+    expect(session).toMatchObject({
+      sessionId: 'v1-session',
+      cwd: '/repo',
+      title: 'v1 question',
+      model: 'm1',
+      messageCount: 2,
+      totalTokens: 15
+    })
+    expect(session?.previewMessages.map((message) => message.text)).toEqual([
+      'v1 question',
+      'v1 answer'
+    ])
+    expect(session?.piTree).toMatchObject({
+      version: 1,
+      leafId: '#3',
+      entryCount: 3,
+      activeEntryCount: 3,
+      branchCount: 1,
+      activeCompactionBoundaryId: '#1',
+      activeTokens: 15
+    })
+  })
+
+  it('keeps orphaned v2 roots readable and counts only the active leaf branch', async () => {
+    const records = [
+      { type: 'session', version: 2, id: 'v2-session', cwd: '/repo', timestamp: 't0' },
+      {
+        type: 'message',
+        id: 'a',
+        parentId: null,
+        timestamp: 't1',
+        message: { role: 'user', content: 'root branch' }
+      },
+      {
+        type: 'message',
+        id: 'b',
+        parentId: 'a',
+        timestamp: 't2',
+        message: {
+          role: 'assistant',
+          content: [{ type: 'text', text: 'old answer' }],
+          usage: { input: 80, output: 20, totalTokens: 100 }
+        }
+      },
+      {
+        type: 'message',
+        id: 'c',
+        parentId: 'missing-parent',
+        timestamp: 't3',
+        message: { role: 'user', content: 'orphan branch question' }
+      },
+      {
+        type: 'message',
+        id: 'd',
+        parentId: 'c',
+        timestamp: 't4',
+        message: {
+          role: 'assistant',
+          content: [{ type: 'text', text: 'orphan answer' }],
+          usage: { input: 15, output: 5, totalTokens: 20 }
+        }
+      }
+    ]
+    const session = await parseMessageGraphSessionContent(
+      'pi',
+      await fixtureFile(),
+      records.map((record) => JSON.stringify(record)).join('\n')
+    )
+    expect(session?.messageCount).toBe(2)
+    expect(session?.totalTokens).toBe(120)
+    expect(session?.title).toBe('orphan branch question')
+    expect(session?.previewMessages.map((message) => message.text)).toEqual([
+      'orphan branch question',
+      'orphan answer'
+    ])
+    expect(session?.piTree).toMatchObject({
+      version: 2,
+      leafId: 'd',
+      rootCount: 2,
+      branchCount: 2,
+      orphanedEntryCount: 1,
+      rawMessageCount: 4,
+      activeMessageCount: 2,
+      rawTokens: 120,
+      activeTokens: 20
+    })
+  })
+})
