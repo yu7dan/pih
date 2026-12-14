@@ -1,5 +1,5 @@
-// Bridges parent/child MCP stdio streams while normalizing `tools/list` array `items` schemas for
-// Antigravity. Uses an O(n) doubling-slab line framer, one drain listener per direction, bounded
+// Bridges parent/child MCP stdio streams while normalizing `tools/list` array `items` schemas.
+// Uses an O(n) doubling-slab line framer, one drain listener per direction, bounded
 // client inspection, and zero-copy raw passthrough whenever no `tools/list` request is in flight.
 import type { Readable, Writable } from 'node:stream'
 import {

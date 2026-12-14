@@ -1,5 +1,5 @@
-// Lightweight entrypoint for `orca mcp stdio-bridge`: avoids importing RuntimeClient or the HTTP/MCP
-// SDK so wrapped Antigravity stdio MCP servers pay minimal startup cost.
+// Lightweight entrypoint for `pih mcp stdio-bridge`: avoids importing RuntimeClient or the HTTP/MCP
+// SDK so wrapped stdio MCP servers pay minimal startup cost.
 import { runMcpCommandBridge, type McpCommandLaunchInput } from './mcp-command-launch'
 
 export const MCP_STDIO_TARGET_ENV = 'ORCA_MCP_STDIO_TARGET'

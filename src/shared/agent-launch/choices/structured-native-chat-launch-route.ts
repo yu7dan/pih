@@ -50,7 +50,7 @@ export type StructuredNativeChatSupportInput = {
   startsOutsideWorkspaceRoot?: boolean
   /** An existing PTY agent keeps its execution transport. */
   reusesTerminal?: boolean
-  /** Without host inventory, offer only Claude/Codex, which every structured host supports. */
+  /** Without host inventory, offer only built-in Pi, which every structured host supports. */
   hostStructuredAgents?: readonly string[]
 }
 
@@ -100,7 +100,7 @@ export function resolveStructuredNativeChatSupport(
   }
   if (
     !input.hostCapabilities.includes(STRUCTURED_AGENT_SESSION_RUNTIME_CAPABILITY) ||
-    // A host that does not advertise its registered agents accepts only Claude and Codex.
+    // A host that does not advertise its registered agents accepts only built-in Pi.
     (!builtInAgent &&
       !input.hostCapabilities.includes(
         STRUCTURED_AGENT_SESSION_REGISTERED_AGENTS_RUNTIME_CAPABILITY

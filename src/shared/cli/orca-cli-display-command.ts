@@ -2,7 +2,7 @@ import { isCommandToolName } from '../native-chat/tools/native-chat-tool-activit
 import { escapeRegex } from '../text/regex-escaping'
 
 /** How bot prompts launch this session's Orca CLI on POSIX shells; a login shell's PATH can name another install. */
-export const ORCA_CLI_SHELL_LAUNCHER = '"${ORCA_CLI_COMMAND:-orca}"'
+export const ORCA_CLI_SHELL_LAUNCHER = '"${PIH_CLI_COMMAND:-${ORCA_CLI_COMMAND:-pih}}"'
 
 // A run position: input start or a command separator, then any reserved word, env assignment or
 // `timeout N` before the command. Quoted strings and escaped characters are consumed whole (quotes to the
@@ -14,7 +14,7 @@ const LAUNCHER_AT_RUN_POSITION = new RegExp(
 )
 
 function plainLauncher(match: string, runPrefix: string | undefined): string {
-  return runPrefix === undefined ? match : `${runPrefix}orca`
+  return runPrefix === undefined ? match : `${runPrefix}pih`
 }
 
 /** A shell tool's command as the owner reads it: the launcher reads `orca` where it runs, and a search for it stays as written. Display only. */

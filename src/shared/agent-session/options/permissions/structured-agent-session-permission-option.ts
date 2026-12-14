@@ -11,7 +11,7 @@ const MODE_COPY: Readonly<Record<AgentChatPermissionMode, { label: string; descr
   {
     ask: {
       label: 'Ask for approval',
-      description: "Asks before edits and commands your settings don't allow"
+      description: "Asks before edits or commands it isn't already allowed to make"
     },
     'accept-edits': {
       label: 'Accept edits',
@@ -24,40 +24,12 @@ const MODE_COPY: Readonly<Record<AgentChatPermissionMode, { label: string; descr
     }
   }
 
-// Claude's copy names the person's own settings; other agents decide what they already allow.
-const OTHER_AGENT_DESCRIPTIONS: Partial<Record<AgentChatPermissionMode, string>> = {
-  ask: "Asks before edits or commands it isn't already allowed to make"
-}
-
-const CODEX_DESCRIPTIONS: Partial<Record<AgentChatPermissionMode, string>> = {
-  ...OTHER_AGENT_DESCRIPTIONS,
-  'full-access': 'Never asks; can edit any file and use the network'
-}
-
-const ANTIGRAVITY_DESCRIPTIONS: Partial<Record<AgentChatPermissionMode, string>> = {
-  ...OTHER_AGENT_DESCRIPTIONS,
-  'accept-edits': 'Approves file edits; asks for the rest'
-}
-
-const AGENT_DESCRIPTIONS = new Map<string, Partial<Record<AgentChatPermissionMode, string>>>([
-  ['codex', CODEX_DESCRIPTIONS],
-  ['claude', {}],
-  ['antigravity', ANTIGRAVITY_DESCRIPTIONS]
-])
-
-function agentDescriptions(agent: string): Partial<Record<AgentChatPermissionMode, string>> {
-  return AGENT_DESCRIPTIONS.get(agent) ?? OTHER_AGENT_DESCRIPTIONS
-}
-
 /** A mode's name and what it does on `agent`, for surfaces that list the modes themselves. */
 export function agentChatPermissionModeCopy(
-  agent: string,
+  _agent: string,
   mode: AgentChatPermissionMode
 ): { label: string; description: string } {
-  return {
-    label: MODE_COPY[mode].label,
-    description: agentDescriptions(agent)[mode] ?? MODE_COPY[mode].description
-  }
+  return { ...MODE_COPY[mode] }
 }
 
 export function structuredAgentSessionPermissionDescriptor(state: {
@@ -89,11 +61,8 @@ export function structuredAgentSessionPermissionDescriptor(state: {
           : shown === 'read-only'
             ? 'Read only'
             : (shown ?? 'Permissions')
-  // A pick the running child has not applied yet takes effect with the next message. Hosts
-  // without a running report only prove Claude's, which applies a pick by restarting.
-  const running =
-    state.runningPermissionMode ??
-    (state.record.agent === 'claude' ? state.launchPermissionMode : undefined)
+  // A pick the running child has not applied yet takes effect with the next message.
+  const running = state.runningPermissionMode
   const activeValue = running !== undefined && running !== current ? running : undefined
   return {
     description: label,

@@ -1,10 +1,4 @@
-import { translate } from '../../i18n/i18n'
 import type { Translate } from '../../i18n/use-translate'
-import {
-  OPENCODE_MODEL_CONFIG_REFUSAL,
-  OPENCODE_MODEL_TRANSPORT_REFUSAL,
-  OPENCODE_MODEL_VERSION_REFUSAL
-} from '../../../../shared/agent-launch/choices/agent-launch-model-preferences'
 
 // Unanchored so caller-owned context around an Electron wrapper survives.
 const IPC_INVOKE_PREFIX = /Error invoking remote method '[^']*':\s*(?:Error:\s*)?/
@@ -18,28 +12,16 @@ export function isIpcInvokeRejection(message: string): boolean {
   return IPC_INVOKE_REJECTION.test(message)
 }
 
-export function unwrapIpcErrorMessage(
-  message: string,
-  t: Translate = translate
-): string | undefined {
+export function unwrapIpcErrorMessage(message: string, _t?: Translate): string | undefined {
   const wrapped = IPC_INVOKE_PREFIX.test(message) || IPC_HANDLER_PREFIX.test(message)
   const detail = message.replace(IPC_INVOKE_PREFIX, '').replace(IPC_HANDLER_PREFIX, '').trim()
   // Strip class names only from unwrapped main errors; preserve local TypeError identity.
   const unwrapped = wrapped ? detail.replace(ERROR_CLASS_PREFIX, '').trim() : detail
-  switch (unwrapped) {
-    case OPENCODE_MODEL_VERSION_REFUSAL:
-      return t('agentLaunch.opencode.updateRequired', OPENCODE_MODEL_VERSION_REFUSAL)
-    case OPENCODE_MODEL_CONFIG_REFUSAL:
-      return t('agentLaunch.opencode.invalidConfig', OPENCODE_MODEL_CONFIG_REFUSAL)
-    case OPENCODE_MODEL_TRANSPORT_REFUSAL:
-      return t('agentLaunch.opencode.unsupportedLaunch', OPENCODE_MODEL_TRANSPORT_REFUSAL)
-    default:
-      return unwrapped || undefined
-  }
+  return unwrapped || undefined
 }
 
-export function compactIpcErrorMessage(message: string, t?: Translate): string | undefined {
-  return unwrapIpcErrorMessage(message, t)?.split('\n')[0]?.trim() || undefined
+export function compactIpcErrorMessage(message: string, _t?: Translate): string | undefined {
+  return unwrapIpcErrorMessage(message)?.split('\n')[0]?.trim() || undefined
 }
 export function readIpcErrorDetail(error: unknown): string | undefined {
   return error instanceof Error ? unwrapIpcErrorMessage(error.message) : undefined
@@ -54,8 +36,8 @@ export function extractIpcErrorMessage(err: unknown, fallback: string): string {
   return (err instanceof Error ? displayIpcErrorMessage(err.message) : undefined) ?? fallback
 }
 
-export function displayIpcErrorMessage(message: string, t?: Translate): string | undefined {
-  const detail = unwrapIpcErrorMessage(message, t)
+export function displayIpcErrorMessage(message: string, _t?: Translate): string | undefined {
+  const detail = unwrapIpcErrorMessage(message)
   if (!detail) {
     return undefined
   }

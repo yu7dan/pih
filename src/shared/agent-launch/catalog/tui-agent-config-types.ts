@@ -3,23 +3,15 @@ export type AgentPromptInjectionMode =
   | 'flag-prompt'
   | 'flag-prompt-interactive'
   | 'flag-interactive'
-  | 'hermes-query'
   | 'stdin-after-start'
 
 /** Signals a single marker settles; draft paste and the serializer read only these. */
 export type DraftPasteMarkerSignal =
   | 'render-quiet-after-bracketed-paste'
-  | 'codex-composer-prompt'
   | 'render-cursor-after-bracketed-paste'
-  | 'grok-composer-prompt'
-  | 'dsh-composer-prompt'
-  | 'claude-composer-prompt'
-  | 'zcode-composer-prompt'
-  | 'antigravity-composer-prompt'
-  | 'copilot-composer-prompt'
 
 /** Submit signals may also ask for a grace (`readyAfterMs`); only the paste waiters honour it. */
-export type DraftPasteReadySignal = DraftPasteMarkerSignal | 'opencode-agent-row'
+export type DraftPasteReadySignal = DraftPasteMarkerSignal
 
 export type TuiAgentDetectionRuntime = NodeJS.Platform | 'wsl'
 
@@ -40,7 +32,7 @@ export type TuiAgentConfig = {
   argvPromptSeparator?: '--'
   /** Whole prompts the CLI would dispatch as subcommands even after the separator; a trailing space keeps them prompts. */
   argvReservedPrompts?: readonly string[]
-  /** Native CLI flag that seeds the input without submitting (e.g. Claude's `--prefill <text>`); preferred over the paste-after-ready path. */
+  /** Native CLI flag that seeds the input without submitting; preferred over the paste-after-ready path. */
   draftPromptFlag?: string
   /** Startup env var that seeds the input without submitting, for agents with no `--prefill`-style flag (e.g. pi); avoids the paste-after-ready race. */
   draftPromptEnvVar?: string
@@ -68,11 +60,11 @@ export type TuiAgentConfig = {
   draftPasteReadyTimeoutMs?: number
   /** Captured boots proving the composer marker used for fresh worker dispatch (the submit signal where set). */
   composerReadyCaptures?: readonly string[]
-  /** Delay before one extra blind submit Enter, for agents that render their composer before Enter is live (codex); a no-op if the first Enter landed. */
+  /** Delay before one extra blind submit Enter, for agents that render their composer before Enter is live; a no-op if the first Enter landed. */
   submitRetryDelayMs?: number
-  /** How long an agent-prompt send keeps re-pressing Enter at `submitRetryDelayMs` (else each second) while its composer holds the prompt, for TUIs that drop an early Enter (dsh, OpenCode, Copilot, Pi). */
+  /** How long an agent-prompt send keeps re-pressing Enter at `submitRetryDelayMs` (else each second) while its composer holds the prompt, for Pi's early Enter drop. */
   submitRetryBudgetMs?: number
-  /** Extra ms per logical prompt line before Enter, for TUIs that expand multiline paste slowly (antigravity). */
+  /** Extra ms per logical prompt line before Enter, for TUIs that expand multiline paste slowly. */
   submitLineSettleMsPerLine?: number
   /** Windows Shift+Enter encoding override; omitted agents keep the legacy Esc+CR path. */
   windowsShiftEnterEncoding?: 'csi-u'

@@ -69,7 +69,7 @@ export function printAutomationResult<
   printResult({ ...response, result: shown }, true, () => '')
 }
 
-/** "agent: codex · gpt-6.1-terra · effort high (own)", or the bot's when it has none. */
+/** "agent: pi · provider/id · effort high (own)", or the bot's when it has none. */
 function formatBotAgent(target: NonNullable<Automation['bot']>): string {
   if (target.runsIn !== 'new') {
     return "agent: the chat's (a run continues the chat on its agent)"

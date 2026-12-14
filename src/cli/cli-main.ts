@@ -25,10 +25,7 @@ import type { RuntimeClient } from './runtime/client'
 import { COMMAND_SPECS } from './specs'
 import { resolveOrchestrationCliExecutable } from './orchestration/recovery/orchestration-recovery-command'
 import { refuseConflictingSessionCallerFlags } from './orchestration/identity/session-caller-flags'
-import {
-  adoptSessionToolCaller,
-  tradeSessionToolToken
-} from './runtime/session-tool-caller'
+import { adoptSessionToolCaller, tradeSessionToolToken } from './runtime/session-tool-caller'
 import { ignoresRemoteSelection } from './dispatch/remote-selection-scope'
 import {
   isLocalEnvironmentSelector,
@@ -131,7 +128,7 @@ export async function runCliMain(
     const ignoreRemoteSelection = onCallersOrca || ignoresRemoteSelection(parsed.commandPath)
     const pairingCode = ignoreRemoteSelection ? null : parsed.flags.get('pairing-code')
     const environmentSelector = ignoreRemoteSelection ? null : parsed.flags.get('environment')
-    // An explicit local route suppresses ambient ORCA_ENVIRONMENT and pairing codes.
+    // An explicit local route suppresses ambient PIH_ENVIRONMENT and pairing codes.
     const explicitLocal = isLocalEnvironmentSelector(environmentSelector)
     if (explicitLocal && typeof pairingCode === 'string') {
       throw new RuntimeClientError(
@@ -162,8 +159,14 @@ export async function runCliMain(
           environmentSelector:
             typeof environmentSelector === 'string'
               ? { value: environmentSelector, label: '--environment' }
-              : process.env.ORCA_ENVIRONMENT
-                ? { value: process.env.ORCA_ENVIRONMENT, label: 'ORCA_ENVIRONMENT' }
+              : (process.env.PIH_ENVIRONMENT ?? process.env.ORCA_ENVIRONMENT)
+                ? {
+                    value: (process.env.PIH_ENVIRONMENT ?? process.env.ORCA_ENVIRONMENT)!,
+                    label:
+                      process.env.PIH_ENVIRONMENT !== undefined
+                        ? 'PIH_ENVIRONMENT'
+                        : 'ORCA_ENVIRONMENT'
+                  }
                 : null
         })
     // Stored host identities use ids, so canonicalize names before any downstream comparison.
@@ -208,7 +211,10 @@ export async function runCliMain(
         (parsed.flags.has('environment') ||
           parsed.flags.has('pairing-code') ||
           (typeof hostFlag === 'string' && hostFlag.startsWith('runtime:')) ||
-          Boolean(process.env.ORCA_ENVIRONMENT?.trim() || process.env.ORCA_PAIRING_CODE?.trim())),
+          Boolean(
+            (process.env.PIH_ENVIRONMENT ?? process.env.ORCA_ENVIRONMENT)?.trim() ||
+            (process.env.PIH_PAIRING_CODE ?? process.env.ORCA_PAIRING_CODE)?.trim()
+          )),
       remoteServer: describeRemoteServerSelection(parsed.flags),
       conciseOrchestration: parsed.commandPath[0] === 'orchestration' && !parsed.flags.has('full')
     })

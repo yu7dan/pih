@@ -2,47 +2,7 @@ import { findOptionOccurrence } from '../../../cli/command-option-occurrence'
 import type { AgentType } from '../../../agent-status/contracts/agent-status-types'
 
 // Required values consume dash-leading text; boolean and optional-valued options are excluded.
-// Codex (clap) and OpenCode (yargs) never take a dash-leading value, so they have no entry.
 const AGENT_REQUIRED_VALUE_OPTIONS: Partial<Record<AgentType, readonly string[]>> = {
-  claude: [
-    '--add-dir',
-    '--agent',
-    '--agents',
-    '--allowedTools',
-    '--allowed-tools',
-    '--append-system-prompt',
-    '--append-system-prompt-file',
-    '--autocompact',
-    '--betas',
-    '--debug-file',
-    '--disallowedTools',
-    '--disallowed-tools',
-    '--effort',
-    '--environment',
-    '--fallback-model',
-    '--file',
-    '--input-format',
-    '--json-schema',
-    '--max-budget-usd',
-    '--mcp-config',
-    '--model',
-    '-n',
-    '--name',
-    '--output-format',
-    '--permission-mode',
-    '--permission-prompts',
-    '--permission-prompt-tool',
-    '--plugin-dir',
-    '--plugin-url',
-    '--remote-control-session-name-prefix',
-    '--session-id',
-    '--setting-sources',
-    '--settings',
-    '--system-prompt',
-    '--system-prompt-file',
-    '--system-prompt-snapshot',
-    '--tools'
-  ],
   // Pi 1.5.0 parseArgs (dist/cli/args.js); --mode, --use-theme, --tui-mode refuse dash-leading values.
   pi: [
     '--provider',
@@ -68,64 +28,6 @@ const AGENT_REQUIRED_VALUE_OPTIONS: Partial<Record<AgentType, readonly string[]>
     '--skill',
     '--prompt-template',
     '--theme'
-  ],
-  cursor: [
-    '--api-key',
-    '-H',
-    '--header',
-    '-e',
-    '--endpoint',
-    '--output-format',
-    '--mode',
-    '--model',
-    '--sandbox',
-    '--workspace',
-    '--add-dir',
-    '--plugin-dir',
-    '--worktree-base'
-  ],
-  // Go flags accept single- and double-dash spellings and always consume the next token for non-bool flags.
-  antigravity: [
-    '-add-dir',
-    '--add-dir',
-    '-agent',
-    '--agent',
-    '-conversation',
-    '--conversation',
-    '-effort',
-    '--effort',
-    '-i',
-    '--i',
-    '-input-format',
-    '--input-format',
-    '-json-schema',
-    '--json-schema',
-    '-log-file',
-    '--log-file',
-    '-mode',
-    '--mode',
-    '-model',
-    '--model',
-    '-output-format',
-    '--output-format',
-    '-p',
-    '--p',
-    '-print',
-    '--print',
-    '-print-timeout',
-    '--print-timeout',
-    '-project',
-    '--project',
-    '-prompt',
-    '--prompt',
-    '-prompt-interactive',
-    '--prompt-interactive',
-    '-r',
-    '--r',
-    '-resume',
-    '--resume',
-    '-settings',
-    '--settings'
   ]
 }
 
@@ -168,12 +70,9 @@ export function removeAgentArgOption(
   return kept
 }
 
-/** Shared required-operand facts for terminal parsing, including CLI-sharing teams. */
+/** Shared required-operand facts for terminal parsing. */
 export function agentRequiredValueOptions(agent: string): readonly string[] {
-  const value: unknown = Object.getOwnPropertyDescriptor(
-    AGENT_REQUIRED_VALUE_OPTIONS,
-    agent === 'claude-agent-teams' ? 'claude' : agent
-  )?.value
+  const value: unknown = Object.getOwnPropertyDescriptor(AGENT_REQUIRED_VALUE_OPTIONS, agent)?.value
   return Array.isArray(value) && value.every((item): item is string => typeof item === 'string')
     ? value
     : []

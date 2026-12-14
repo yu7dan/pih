@@ -205,10 +205,7 @@ function resolveModelOptionLaunch(
   }
   for (const option of modelOptions) {
     const value = modelValues[option.id]
-    if (
-      value === undefined ||
-      (agent === 'claude' && option.id === 'effort' && value === 'ultracode')
-    ) {
+    if (value === undefined) {
       continue
     }
     if (option.apply.composedIntoModel) {
