@@ -5,21 +5,14 @@ import {
   parsePiSessionJsonLine,
   type PiSessionHeader,
   type PiSessionTreeEntry,
+  type PiSessionTreeStats,
   type PiSessionVersion
 } from './pi-session-tree-parser'
+export type { PiSessionTreeStats } from './pi-session-tree-parser'
 
 export type PiSessionTreeNode = {
   entry: PiSessionTreeEntry
   children: PiSessionTreeNode[]
-}
-
-export type PiSessionTreeStats = {
-  entryCount: number
-  activeEntryCount: number
-  rootCount: number
-  branchCount: number
-  branchingEntryCount: number
-  orphanedEntryCount: number
 }
 
 export type PiSessionTreeDocument = {

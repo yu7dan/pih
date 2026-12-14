@@ -23,6 +23,15 @@ export type PiSessionTreeEntry = {
   record: Record<string, unknown>
 }
 
+export type PiSessionTreeStats = {
+  entryCount: number
+  activeEntryCount: number
+  rootCount: number
+  branchCount: number
+  branchingEntryCount: number
+  orphanedEntryCount: number
+}
+
 export type PiSessionTreeEntryRef = Pick<
   PiSessionTreeEntry,
   'id' | 'parentId' | 'type' | 'timestamp'

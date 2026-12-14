@@ -31,6 +31,8 @@ function assistantMessage(id: string, parentId: string | null, text: string): Pi
 }
 
 const noSaved = { savedItemIds: async () => [] }
+const recordIdOf = (identity: { provider: string; recordId?: string }) =>
+  identity.provider === 'legacy' ? (identity.recordId ?? null) : null
 const savedKey = (recordId: string) =>
   agentJournalItemKey(piHistoryEntryIdentity('/pi/session.jsonl', recordId))
 
@@ -137,7 +139,7 @@ describe('Pi history catch-up import plan', () => {
     })
     expect(plan).not.toBeNull()
     const imported = plan!.mutations.map((mutation) => ({
-      recordId: 'identity' in mutation ? mutation.identity.recordId : null,
+      recordId: 'identity' in mutation ? recordIdOf(mutation.identity) : null,
       body: mutation.kind === 'item' ? mutation.body : null
     }))
     const status = imported[0]
@@ -180,7 +182,9 @@ describe('Pi history catch-up import plan', () => {
       check: () => {}
     })
     expect(
-      saved?.mutations.map((mutation) => 'identity' in mutation && mutation.identity.recordId)
+      saved?.mutations.map((mutation) =>
+        'identity' in mutation ? recordIdOf(mutation.identity) : null
+      )
     ).toEqual(['a1'])
     const empty = await createPiHistoryImportPlan({
       sessionFile: '/pi/session.jsonl',
