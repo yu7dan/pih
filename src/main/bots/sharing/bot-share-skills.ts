@@ -64,7 +64,7 @@ async function homeSources(
   signal?: AbortSignal
 ): Promise<Source[]> {
   const own = await readBotOwnSkills(home.path, signal)
-  const agentFirst: BotAgentSkillsFolder[] = ['agents', 'claude']
+  const agentFirst: BotAgentSkillsFolder[] = ['agents']
   const folders: { folder: string; skills: ScannedSkill[] }[] = [
     { folder: BOT_OWN_SKILLS_FOLDER, skills: own.skills },
     ...agentFirst.map((found) => ({

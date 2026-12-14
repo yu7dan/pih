@@ -294,7 +294,7 @@ export function GenerateField({
       <DescriptionField face={face} onClose={onClose} onSignIn={signIn} />
       {face.agents.length === 0 ? (
         <p className="mt-1.5 text-xs text-muted-foreground">
-          {t('bots.avatar.generate.needsAgent', 'Needs Codex or Grok signed in.')}
+          {t('bots.avatar.generate.needsAgent', 'Needs Pi signed in.')}
         </p>
       ) : null}
       <BotPictureRowFold open={note !== null}>

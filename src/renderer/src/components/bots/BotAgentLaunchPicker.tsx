@@ -184,7 +184,7 @@ function useBotAgentPickerEntries(
 /** A "Same as <bot>" row under the card: the choice that follows the bot rather than naming an agent. */
 export type BotAgentLaunchInherit = {
   label: string
-  /** What it runs now, under the label: "Claude Code · Opus 5.5". */
+  /** What it runs now, under the label: "Pi · provider/model". */
   detail?: string
   /** The agent whose icon the field shows while it is chosen; none when it can't say. */
   agent?: BotAgent

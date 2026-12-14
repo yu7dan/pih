@@ -382,7 +382,7 @@ export function BotGroupChat({
             paneKey={`bot-group:${roomId}`}
             draftScopeKey={`bot-group:${roomId}`}
             targetPtyId={null}
-            agent={readers.find((reader) => reader.sessionId === chosenId)?.agent ?? 'claude'}
+            agent={readers.find((reader) => reader.sessionId === chosenId)?.agent ?? 'pi'}
             structuredTransport={transport}
             room={room}
             isWorking={working}

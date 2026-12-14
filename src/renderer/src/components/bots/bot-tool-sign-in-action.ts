@@ -93,7 +93,7 @@ export function botToolSignInBrowserChoices(
     windowsDesktop = isWindowsDesktopClient()
   }: { owned: boolean; agent?: BotAgent; windowsDesktop?: boolean }
 ): ConnectorBrowser[] | undefined {
-  // On Windows, `claude mcp login` opens the system browser directly and returns no URL.
+  // On Windows this desktop flow opens the system browser directly and returns no URL.
   if (!owned && hostId === LOCAL_EXECUTION_HOST_ID && windowsDesktop && agent !== 'codex') {
     return undefined
   }

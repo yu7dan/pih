@@ -21,8 +21,8 @@ import { getProfileUserDataPath } from '../orca-profiles/profile-storage-paths'
 import { retireAtRestCommandContext } from '../native-chat/agent-session-wire/options/at-rest-command-context'
 import { folderWorkspaceKey } from '../../shared/workspace/identity/workspace-scope'
 
-/** Where a project keeps skills for every agent, then Claude's own folder. */
-const SKILL_FOLDERS = ['.agents', '.claude'] as const
+/** Where a project keeps skills for Pi. */
+const SKILL_FOLDERS = ['.agents'] as const
 const MAX_SKILL_FILE_BYTES = 256 * 1024
 
 /** An admitted skill, with the real folder its link in Orca's folder points to. */
@@ -84,7 +84,7 @@ export async function scanSkillsFolder(
   return [...byFolder.values()].sort((a, b) => a.name.localeCompare(b.name))
 }
 
-/** The project's skills from .agents/skills, else .claude/skills; null when it has none. */
+/** The project's skills from .agents/skills; null when it has none. */
 export async function scanSkillProject(
   repoPath: string,
   signal?: AbortSignal
@@ -219,10 +219,9 @@ export async function linkedSkillListing(
 
 /**
  * The bot's linked projects on this host that have skills, with its folder brought up to date: a
- * link per admitted skill under skills/ (plugin-folder agents, Codex, OpenCode) and .claude/skills/
- * (Claude, as an added directory), and none of the projects' settings, plugins, commands or
- * instructions. Kept in place, so a running Claude or Codex loads a linked project's skills, and
- * drops an unlinked one's, without a restart.
+ * link per admitted skill under skills/, and none of the projects' settings, plugins, commands or
+ * instructions. Kept in place, so a running Pi chat loads a linked project's skills, and drops an
+ * unlinked one's, without a restart.
  */
 export async function linkedSkillProjects(
   bot: Pick<Bot, 'skillProjects'>,
@@ -235,7 +234,6 @@ export async function linkedSkillProjects(
     const projects = await scanLinkedProjects(bot.skillProjects ?? [], repos, disabledSkills)
     const links = skillLinks(projects.flatMap((project) => project.skills))
     await syncLinks(join(folder, 'skills'), links)
-    await syncLinks(join(folder, '.claude', 'skills'), links)
     return projects
   })
   return {

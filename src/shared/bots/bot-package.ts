@@ -206,7 +206,7 @@ export function botPackageResults(
 /** A bot's own skills, in its home, for every agent: Orca links each into the agents' skills folders. */
 export const BOT_OWN_SKILLS_FOLDER = 'skills'
 
-/** Where each agent loads skills from in a bot's home: Claude, then the folder every other agent reads. */
+/** Where Pi loads skills from in a bot's home; `claude` stays only for legacy settings labels until removed. */
 export const BOT_AGENT_SKILLS_FOLDERS = {
   claude: '.claude/skills',
   agents: '.agents/skills'

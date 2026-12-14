@@ -22,18 +22,16 @@ import { useAppStore } from '@/store'
 import type { AgentSessionRefusalReference } from '../../../../shared/agent-session/failures/agent-session-wire-refusals'
 import { BOT_MEMORY_NO_FACT } from '../../../../shared/bot-memory-quick-add'
 
-/** Bots name their agent as the product does ("Claude Code"); the shared catalog's "Claude" stays app-wide. */
+/** A bot names its agent as the shared catalog does. */
 export function botAgentLabel(agent: TerminalAgent): string {
-  return agent === 'claude'
-    ? translate('bots.new.agentClaude', 'Claude Code')
-    : getAgentLabel(agent)
+  return getAgentLabel(agent)
 }
 
 const IS_WINDOWS = navigator.userAgent.includes('Windows')
 
 /** A bot's home, shown from the user's home rather than as a full path. */
 export function botFolderDisplay(folder: string, windows = IS_WINDOWS): string {
-  return windows ? `%USERPROFILE%\\.orca\\bots\\${folder}` : `~/.orca/bots/${folder}`
+  return windows ? `%USERPROFILE%\\.pih\\bots\\${folder}` : `~/.pih/bots/${folder}`
 }
 
 /** A bot chat its agent refused, as native chat words it. Its host calls itself this computer, so

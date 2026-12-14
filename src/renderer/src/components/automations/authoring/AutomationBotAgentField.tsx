@@ -10,7 +10,7 @@ import { botAutomationSetup } from '../../../../../shared/bots/bot-agent-setup'
 import { folderWorkspaceKey } from '../../../../../shared/workspace/identity/workspace-scope'
 import { AUTOMATION_EDITOR_SECTION_LABEL_CLASS, Field } from '../automation-page-parts'
 
-/** "Claude Code · Opus 5.5": what the bot's own setup runs. */
+/** "Pi · provider/model": what the bot's own setup runs. */
 function botSetupDetail(bot: Pick<Bot, 'agent' | 'launch'>): string {
   const model = launchModelLabel(bot.agent, bot.launch?.model)
   return [botAgentLabel(bot.agent), model].filter(Boolean).join(' · ')

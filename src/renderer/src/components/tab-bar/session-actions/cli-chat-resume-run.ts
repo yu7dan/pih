@@ -19,7 +19,6 @@ import { waitForPromiseWithSignal } from '../../../../../shared/concurrency/abor
 import { CLI_CONVERSATION_ADOPTING_AGENTS } from '../../../../../shared/agent-session/view/structured-agent-cli-conversation-adoption'
 import { toHostSessionPaneKey } from '../../../../../shared/workspace-layout/terminal-surface-id'
 import {
-  isCliChatResumePaneSettling,
   isCliChatResumeSourceCurrent,
   settleCliChatResumeSource,
   type CliChatResumeSource
@@ -49,7 +48,7 @@ const subscribe = (listener: () => void) => {
 export function useCliChatResumePending(source: CliChatResumeSource | null): boolean {
   return useSyncExternalStore(
     subscribe,
-    () => !!source && (pending.has(keyFor(source)) || isCliChatResumePaneSettling(source)),
+    () => !!source && pending.has(keyFor(source)),
     () => false
   )
 }
@@ -59,11 +58,11 @@ export async function runCliChatResume(
   openOwner = false
 ): Promise<void> {
   let key = keyFor(source)
-  if (pending.has(key) || isCliChatResumePaneSettling(source) || source.hostUpdateRequired) {
+  if (pending.has(key) || source.hostUpdateRequired) {
     return
   }
   const surfaceAddress = captureStructuredLaunchSurfaceAddress(source.workspaceId)
-  const settled = await settleCliChatResumeSource(source, changed)
+  const settled = await settleCliChatResumeSource(source)
   if (!settled) {
     changed()
     return

@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { z } from 'zod'
 import { lazyZodSchema } from '../../shared/schema/lazy-zod-schema'
 
+/** Bot-local tools file. `.orca` is the legacy Orca-compatible folder bots already keep it in. */
 export const botToolsPath = (folder: string): string => join(folder, '.orca', 'bot-tools.json')
 
 const ToolsFile = lazyZodSchema(() =>

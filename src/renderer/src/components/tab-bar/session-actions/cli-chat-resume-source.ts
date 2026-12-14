@@ -28,17 +28,11 @@ export type CliChatResumeSource = {
   hostUpdateRequired?: true
 }
 
-const ANTIGRAVITY_CALLBACK_SETTLE_MS = 450
-const settlingPanes = new Set<string>()
-const settlingPaneKey = (s: CliChatResumeSource) => `${s.executionHostId}\0${s.paneKey}`
 const readCurrentSource = (s: CliChatResumeSource) =>
   resolveCliChatResumeSource(useAppStore.getState(), readRuntimeStatuses(), {
     tab: { id: s.tabId, worktreeId: s.workspaceId },
     paneKey: s.paneKey
   })
-
-export const isCliChatResumePaneSettling = (source: CliChatResumeSource): boolean =>
-  settlingPanes.has(settlingPaneKey(source))
 
 export function isCliChatResumeSourceCurrent(source: CliChatResumeSource): boolean {
   const current = readCurrentSource(source)
@@ -51,44 +45,11 @@ export function isCliChatResumeSourceCurrent(source: CliChatResumeSource): boole
   )
 }
 
-/** Wait briefly for a throttled agy title/statusLine callback after /resume; resolves early on switch. */
+/** Pi reports its session synchronously; no callback settling delay is needed. */
 export async function settleCliChatResumeSource(
-  source: CliChatResumeSource,
-  onSettlingChanged: () => void,
-  maxWaitMs = ANTIGRAVITY_CALLBACK_SETTLE_MS
+  source: CliChatResumeSource
 ): Promise<CliChatResumeSource | null> {
-  if (source.agent !== 'antigravity') {
-    return source
-  }
-  const paneLock = settlingPaneKey(source)
-  settlingPanes.add(paneLock)
-  onSettlingChanged()
-  try {
-    const readMatched = () => {
-      const c = readCurrentSource(source)
-      return c?.agent === source.agent && c.executionHostId === source.executionHostId ? c : null
-    }
-    const immediate = readMatched()
-    if (!immediate || immediate.providerSessionId !== source.providerSessionId) {
-      return immediate
-    }
-    return await new Promise<CliChatResumeSource | null>((resolve) => {
-      const finish = (value: CliChatResumeSource | null) => {
-        clearTimeout(timer)
-        stop()
-        resolve(value)
-      }
-      const stop = useAppStore.subscribe(() => {
-        const next = readMatched()
-        if (!next || next.providerSessionId !== source.providerSessionId) {
-          finish(next)
-        }
-      })
-      const timer = setTimeout(() => finish(readMatched()), maxWaitMs)
-    })
-  } finally {
-    settlingPanes.delete(paneLock)
-  }
+  return source
 }
 
 export function resolveCliChatResumeSource(

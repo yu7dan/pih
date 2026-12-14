@@ -73,10 +73,10 @@ async function writeHome(home: string): Promise<void> {
   const files: [string, string][] = [
     ['SOUL.md', '# Release notes\n\nDrafts release notes from merged pull requests.\n'],
     [
-      '.claude/skills/changelog-style/SKILL.md',
+      '.agents/skills/changelog-style/SKILL.md',
       '---\nname: changelog-style\ndescription: How release notes read\n---\nShort lines.\n'
     ],
-    ['.claude/skills/changelog-style/scripts/collect.sh', '#!/bin/sh\necho merged\n'],
+    ['.agents/skills/changelog-style/scripts/collect.sh', '#!/bin/sh\necho merged\n'],
     ['memory/area-owners.md', 'Web: Dara\n'],
     ['memory/imported-hermes.md', 'From Hermes\n'],
     [
@@ -97,7 +97,7 @@ async function writeHome(home: string): Promise<void> {
     await mkdir(join(home, path, '..'), { recursive: true })
     await writeFile(join(home, path), text)
   }
-  await chmod(join(home, '.claude/skills/changelog-style/scripts/collect.sh'), 0o755)
+  await chmod(join(home, '.agents/skills/changelog-style/scripts/collect.sh'), 0o755)
 }
 
 describe('bot package export and archive', () => {
@@ -318,14 +318,14 @@ describe('what a bot export may read', () => {
       kind: 'skill',
       name: 'changelog-style',
       why: 'duplicate',
-      from: '.claude/skills/changelog-style'
+      from: '.agents/skills/changelog-style'
     })
   })
 
   it('shares a skill Claude reaches only through a link to the other agent folder', async () => {
     const home = join(root, 'home')
     await writeHome(home)
-    await rm(join(home, '.claude/skills/changelog-style'), { recursive: true })
+    await rm(join(home, '.agents/skills/changelog-style'), { recursive: true })
     await mkdir(join(home, '.agents/skills/triage'), { recursive: true })
     await writeFile(
       join(home, '.agents/skills/triage/SKILL.md'),
@@ -333,7 +333,7 @@ describe('what a bot export may read', () => {
     )
     await symlink(
       join(home, '.agents/skills/triage'),
-      join(home, '.claude/skills/triage'),
+      join(home, '.agents/skills/triage'),
       'junction'
     )
     for (const agent of ['pi'] as const) {
@@ -357,14 +357,14 @@ describe('what a bot export may read', () => {
       join(outside, 'secret-skill', 'SKILL.md'),
       "---\nname: secret-skill\ndescription: Not the bot's\n---\n"
     )
-    await rm(join(home, '.claude', 'skills'), { recursive: true })
+    await rm(join(home, '.agents', 'skills'), { recursive: true })
     // A junction needs no Windows symlink privilege; POSIX ignores the type.
-    await symlink(outside, join(home, '.claude', 'skills'), 'junction')
+    await symlink(outside, join(home, '.agents', 'skills'), 'junction')
     const shareable = await readBotShareable({ bot, home, automations: [] })
     expect(shareable.skills).toEqual([])
     expect(shareable.leftOut).toContainEqual({
       kind: 'skill',
-      name: '.claude/skills',
+      name: '.agents/skills',
       why: 'linked'
     })
   })
@@ -431,7 +431,7 @@ describe('what a bot export may read', () => {
   it('never packs a skill nested inside another one, which is its own part', async () => {
     const home = join(root, 'home')
     await writeHome(home)
-    const nested = join(home, '.claude/skills/changelog-style/archive/triage')
+    const nested = join(home, '.agents/skills/changelog-style/archive/triage')
     await mkdir(nested, { recursive: true })
     await writeFile(join(nested, 'SKILL.md'), '---\nname: triage\ndescription: Old copy\n---\n')
     await writeFile(join(nested, 'notes.md'), 'Old triage notes\n')
@@ -445,7 +445,7 @@ describe('what a bot export may read', () => {
       kind: 'skill',
       name: 'triage',
       why: 'duplicate',
-      from: '.claude/skills/changelog-style/archive/triage'
+      from: '.agents/skills/changelog-style/archive/triage'
     })
     const candidate = await new BotShareCandidates(join(root, 'candidates')).prepare({
       bot,
@@ -462,7 +462,7 @@ describe('what a bot export may read', () => {
   it("keeps a SKILL.md that declares no skill as one of its parent skill's documents", async () => {
     const home = join(root, 'home')
     await writeHome(home)
-    const references = join(home, '.claude/skills/changelog-style/references')
+    const references = join(home, '.agents/skills/changelog-style/references')
     await mkdir(references, { recursive: true })
     await writeFile(join(references, 'SKILL.md'), 'Plain notes on writing skills.\n')
     await writeFile(join(references, 'checklist.md'), 'Check the dates.\n')
@@ -480,7 +480,7 @@ describe('what a bot export may read', () => {
   it('shares a skill whose nested skill holds a file over the size limit', async () => {
     const home = join(root, 'home')
     await writeHome(home)
-    const nested = join(home, '.claude/skills/changelog-style/archive/bulky')
+    const nested = join(home, '.agents/skills/changelog-style/archive/bulky')
     await mkdir(nested, { recursive: true })
     await writeFile(join(nested, 'SKILL.md'), '---\nname: bulky\ndescription: Big\n---\n')
     await writeFile(join(nested, 'data.bin'), Buffer.alloc(5 * 1024 * 1024))
@@ -499,7 +499,7 @@ describe('what a bot export may read', () => {
     const home = join(root, 'home')
     await writeHome(home)
     await writeFile(
-      join(home, '.claude/skills/changelog-style/blob.bin'),
+      join(home, '.agents/skills/changelog-style/blob.bin'),
       Buffer.from('xoxb-1234567890-abcdef\n\0')
     )
     const candidate = await new BotShareCandidates(join(root, 'candidates')).prepare({

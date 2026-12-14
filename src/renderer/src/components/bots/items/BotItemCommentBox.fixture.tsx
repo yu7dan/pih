@@ -45,7 +45,7 @@ export const pastedImage = defineFixture({
     folderWorkspaces: [
       makeFolderWorkspace({
         id: fixtureCos.folderWorkspaceId,
-        folderPath: '/home/me/.orca/bots/cos'
+        folderPath: '/home/me/.pih/bots/cos'
       })
     ]
   },
@@ -166,9 +166,9 @@ const PICKER_SKILLS = ['release-notes', 'triage'].map((name) => ({
   providers: ['pi'],
   sourceKind: 'repo',
   sourceLabel: 'Repository',
-  rootPath: '/home/me/.orca/bots/cos/.claude/skills',
-  directoryPath: `/home/me/.orca/bots/cos/.claude/skills/${name}`,
-  skillFilePath: `/home/me/.orca/bots/cos/.claude/skills/${name}/SKILL.md`,
+  rootPath: '/home/me/.pih/bots/cos/.agents/skills',
+  directoryPath: `/home/me/.pih/bots/cos/.agents/skills/${name}`,
+  skillFilePath: `/home/me/.pih/bots/cos/.agents/skills/${name}/SKILL.md`,
   installed: true,
   updatedAt: null
 }))
@@ -176,7 +176,7 @@ const PICKER_SKILLS = ['release-notes', 'triage'].map((name) => ({
 const PICKER_SKILL_SOURCE = {
   id: 'repo-claude',
   label: 'Repository',
-  path: '/home/me/.orca/bots/cos/.claude/skills',
+  path: '/home/me/.pih/bots/cos/.agents/skills',
   sourceKind: 'repo',
   providers: ['pi'],
   owner: 'pi'

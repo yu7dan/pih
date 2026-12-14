@@ -24,26 +24,18 @@ const bot: Bot = {
 
 const options = buildBotNewChatSearchOptions(bot, [
   { agent: 'pi' },
-  { agent: 'pi' },
-  { agent: 'pi', unavailable: 'not-on-host' },
-  { agent: 'pi' }
+  { agent: 'pi', unavailable: 'not-on-host' }
 ])
 
 const search = (query: string): string[] =>
   findMatchingTabAgentLaunchOptions(query, options).map((option) => option.label)
 
 describe('buildBotNewChatSearchOptions', () => {
-  it('finds only the side chat on the agent typed', () => {
-    expect(search('pi')).toEqual(['New Codex Chat'])
-    expect(search('Codex')).toEqual(['New Codex Chat'])
-    // A shared prefix lists every chat it starts a word of, in the list's order.
-    expect(search('cod')).toEqual(['New Claude Code Chat', 'New Codex Chat'])
-    expect(search('grok')).toEqual(['New Grok Chat'])
-  })
-
-  it('finds the side chat by any of the agent’s names', () => {
-    expect(search('pi')).toEqual(['New Claude Code Chat'])
-    expect(search('claude code')).toEqual(['New Claude Code Chat'])
+  it('finds the Pi side chats on the agent typed', () => {
+    expect(search('pi')).toEqual(['New Pi Chat', 'New Pi Chat'])
+    expect(search('new pi')).toEqual(['New Pi Chat', 'New Pi Chat'])
+    // One keystroke is too little to pick an agent, as in any other workspace.
+    expect(search('p')).toEqual([])
   })
 
   it('never matches the Home Chat on the bot’s own agent', () => {
@@ -55,27 +47,15 @@ describe('buildBotNewChatSearchOptions', () => {
     expect(search('new home chat')).toEqual(['New Home Chat'])
   })
 
-  it('lists every chat for a word they share, an unavailable one last', () => {
-    expect(search('chat')).toEqual([
-      'New Home Chat',
-      'New Claude Code Chat',
-      'New Codex Chat',
-      'New Grok Chat',
-      'New Cursor Chat'
-    ])
-  })
-
   it('finds nothing for a word no chat has', () => {
     expect(search('readme')).toEqual([])
-    // One keystroke is too little to pick an agent, as in any other workspace.
-    expect(search('c')).toEqual([])
   })
 
   it('launches through the bot and says why a chat cannot start', () => {
-    const [home, claude, , cursor] = options
+    const [home, side, unavailable] = options
     expect(home?.botChat).toEqual({ bot, agent: 'pi', home: true })
-    expect(claude?.botChat).toEqual({ bot, agent: 'pi', home: false })
-    expect(cursor).toMatchObject({ disabled: true, botChat: { agent: 'pi', home: false } })
-    expect(cursor?.reason).toBeTruthy()
+    expect(side?.botChat).toEqual({ bot, agent: 'pi', home: false })
+    expect(unavailable).toMatchObject({ disabled: true, botChat: { agent: 'pi', home: false } })
+    expect(unavailable?.reason).toBeTruthy()
   })
 })

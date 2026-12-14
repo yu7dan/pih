@@ -11,7 +11,7 @@ export const getOrchestrationUsageExamples = createLocalizedCatalog((): SkillUsa
       'Move ownership to another agent with enough context to continue.'
     ),
     prompt:
-      'Use /orchestration to hand this billing settings task to the idle Claude agent. Include the goal, current context, and what they should finish next.'
+      'Use /orchestration to hand this billing settings task to the idle Pi agent. Include the goal, current context, and what they should finish next.'
   },
   {
     id: 'worktree-handoff',

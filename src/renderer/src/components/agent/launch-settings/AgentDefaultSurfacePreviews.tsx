@@ -51,7 +51,7 @@ function MiniWindow({
           )}
         >
           <span className="mr-1.5 flex shrink-0">
-            <AgentIcon agent="claude" size={12} />
+            <AgentIcon agent="pi" size={12} />
           </span>
           <span className="mr-1.5 min-w-0 truncate">{title}</span>
           <X className="size-2.5 shrink-0 text-muted-foreground" />
@@ -134,28 +134,7 @@ export function ChatSurfacePreview(): JSX.Element {
   )
 }
 
-// Claude Code's pixel mascot, drawn in its own orange like the CLI does.
-const MASCOT = ['.XXXXXXX.', '.X.XXX.X.', 'XXXXXXXXX', '.XXXXXXX.', '.X.X.X.X.']
-
-function Mascot(): JSX.Element {
-  return (
-    <svg
-      viewBox="0 0 9 5"
-      width={27}
-      height={15}
-      shapeRendering="crispEdges"
-      className="shrink-0 fill-[#d97757]"
-    >
-      {MASCOT.flatMap((row, y) =>
-        Array.from(row).map((cell, x) =>
-          cell === 'X' ? <rect key={`${x}-${y}`} x={x} y={y} width={1} height={1} /> : null
-        )
-      )}
-    </svg>
-  )
-}
-
-/** Claude Code's own interface, in the user's terminal theme and font. */
+/** Pi's terminal interface, in the user's terminal theme and font. */
 export function TerminalSurfacePreview({ settings }: { settings: GlobalSettings }): JSX.Element {
   const t = useTranslate()
   const intlLocale = useIntlLocale()
@@ -202,7 +181,7 @@ export function TerminalSurfacePreview({ settings }: { settings: GlobalSettings 
   const dim = { color: theme?.brightBlack ?? '#8b9099' }
   const reply = copy.reply.map((token) => token.text).join('')
   return (
-    <MiniWindow title="Claude">
+    <MiniWindow title="Pi">
       <div
         className="flex min-h-0 flex-1 flex-col gap-2.5 px-3 pt-2.5 pb-3 text-[10px] leading-[15px] whitespace-nowrap"
         style={{
@@ -212,9 +191,8 @@ export function TerminalSurfacePreview({ settings }: { settings: GlobalSettings 
         }}
       >
         <div className="flex items-center gap-2.5">
-          <Mascot />
           <div className="min-w-0">
-            <div className="truncate font-bold">Claude Code</div>
+            <div className="truncate font-bold">Pi</div>
             <div className="truncate" style={dim}>
               {CHAT_DEMO_MODEL} · ~/projects/acme-web
             </div>

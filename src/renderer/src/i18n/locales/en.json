@@ -29669,7 +29669,7 @@
         "failed": "{{agent}} couldn't make an image. Try again.",
         "face": "Generate a picture",
         "agent": "Generate with {{agent}}",
-        "needsAgent": "Needs Codex or Grok signed in."
+        "needsAgent": "Needs Pi signed in."
       }
     },
     "linear": {
@@ -31408,7 +31408,7 @@
         "origin": "From {{who}}'s link",
         "originAnonymous": "From a shared link",
         "back": "Back",
-        "linkPlaceholder": "https://app.orca.dev/bots/share/…"
+        "linkPlaceholder": "pih://bots/share/…"
       },
       "review": {
         "reviewAgain": "Review again",
@@ -31732,7 +31732,7 @@
       "wontStart": "Won’t start",
       "finishInBrowser": "Finish in browser",
       "cantReach": "Can’t reach",
-      "signInOrca": "Works with Claude and Codex",
+      "signInOrca": "Works with Pi",
       "finishing": "Finishing sign-in…",
       "updateHost": "Update Orca on {{host}} to sign in to apps",
       "updateServer": "Update Orca on the server to sign in to apps",
@@ -32340,23 +32340,23 @@
       "toolSourceManaged": "Orca manages this tool. Change it where you set it up.",
       "toolValuesUnmoved": "A tool still holds its saved values. Reopen the bot’s tools to move them.",
       "googleAccountsChanged": "Its Google accounts changed since you opened them. Check them and save again.",
-      "toolCodexCheckFailed": "Codex could not check or connect the tools. Check its setup and try again.",
-      "toolCodexNoThread": "Codex started no thread to check the tools in.",
+      "toolCodexCheckFailed": "The tools could not be checked or connected. Check the setup and try again.",
+      "toolCodexNoThread": "No thread started to check the tools in.",
       "toolSignInFolderFailed": "Couldn't prepare the sign-in folder: {{detail}}",
-      "toolClaudePrepareFailed": "Couldn't prepare {{name}} in Claude Code. Check its tool configuration.",
+      "toolClaudePrepareFailed": "Couldn't prepare {{name}}. Check its tool configuration.",
       "toolNameTaken": "This bot already has a tool named {{name}}.",
       "toolNameTakenByAgent": "Your {{agent}} already has a tool named {{name}}, which this bot gets too. Pick another name with --name.",
-      "toolNameTakenByCodexStdio": "Codex already has a tool named {{name}}. Rename this bot's {{name}} tool.",
+      "toolNameTakenByCodexStdio": "Your agent already has a tool named {{name}}. Rename this bot's {{name}} tool.",
       "toolNotUpdated": "The tool was not updated.",
       "toolSignInAddressIncomplete": "Paste the whole address the sign-in page ended on.",
       "toolSignInAddressWrong": "That isn't the address this sign-in ends on. Start it again with Connect, sign in, then paste the address your browser shows.",
       "toolSignInEnded": "The sign-in had already ended or timed out. Start it again with Connect.",
       "toolNotFound": "This bot has no tool named {{name}}.",
       "toolNeedsNoSignIn": "{{name}} uses its saved values and needs no sign-in.",
-      "toolSignInAgentUnsupported": "Orca signs {{name}} in only for Claude Code and Codex. Add it with its sign-in values instead.",
-      "toolCodexNoSignInPage": "Codex gave no sign-in page for {{name}}.",
-      "toolClaudeSignInFailed": "Claude couldn't start signing in to {{name}}.",
-      "toolClaudeNoSignInPage": "Claude didn't open a sign-in page for {{name}}.",
+      "toolSignInAgentUnsupported": "Pih can’t sign {{name}} in. Add it with its sign-in values instead.",
+      "toolCodexNoSignInPage": "The agent gave no sign-in page for {{name}}.",
+      "toolClaudeSignInFailed": "Couldn't start signing in to {{name}}.",
+      "toolClaudeNoSignInPage": "The agent didn't open a sign-in page for {{name}}.",
       "groupMessageIdReused": "Message identity was already used.",
       "groupChangedBeforeSend": "The group changed. Review the current members before sending.",
       "groupEmptyBeforeSend": "Every bot has left this group. Add a bot before sending.",

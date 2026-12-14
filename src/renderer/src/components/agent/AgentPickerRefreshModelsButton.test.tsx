@@ -14,7 +14,7 @@ afterEach(cleanup)
 const model = (id: string) => ({ id, label: id, isDefault: false, efforts: [] })
 const ENTRY: AgentPickerEntry = {
   agent: 'pi',
-  label: 'Antigravity',
+  label: 'Pi',
   rows: [{ kind: 'cli', agent: 'pi', chat: true }],
   surfaces: ['chat', 'terminal'],
   defaultSurface: 'chat',

@@ -296,7 +296,7 @@ function BotAccessAdvice({
     },
     'ask-for-approval': {
       title: copy(t, 'fixAsk'),
-      detail: copy(t, bot.agent === 'codex' ? 'fixAskDetailCodex' : 'fixAskDetail', {
+      detail: copy(t, 'fixAskDetail', {
         name: bot.name
       }),
       action: copy(t, 'fixAskAction'),

@@ -103,7 +103,7 @@ export function useSourceControlActionAgentChoice(args: {
   const canSaveSurface = useAppStateValueWithHostStatuses(
     (state, statuses) =>
       buildRouteInputForStatuses(state, statuses, {
-        agent: selectedAgent ?? 'claude',
+        agent: selectedAgent ?? 'pi',
         workspace: args.worktreeId
           ? { worktreeId: args.worktreeId, kind: workspaceKindForWorktreeId(args.worktreeId) }
           : typeof rows.target === 'string'

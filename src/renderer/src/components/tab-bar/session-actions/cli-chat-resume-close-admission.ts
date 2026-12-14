@@ -144,7 +144,7 @@ export async function admitCliChatResumeClose(
         providerSessionId: source.providerSessionId,
         closingPaneKeys: cliChatResumeClosingPaneKeys(state, source)
       },
-      agent === 'antigravity' ? { signal, localWaitMs: 15_000 } : { signal }
+      { signal }
     ),
     signal
   )

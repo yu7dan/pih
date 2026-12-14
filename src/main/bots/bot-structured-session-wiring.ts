@@ -45,8 +45,8 @@ import {
   getBotMcpWorkspaceKey
 } from './bot-project-session-context'
 
-/** The agents that reload a watched skills folder mid-chat (checked on Claude 2.1.319, Codex 0.163). */
-const LIVE_SKILLS_PROVIDERS = new Set(['claude', 'codex'])
+/** The agents that reload a watched skills folder mid-chat: Pi rereads its skills folder per turn. */
+const LIVE_SKILLS_PROVIDERS = new Set(['pi'])
 
 /** A bot as the session host's wiring sees it. */
 export type WiredBot = Bot
