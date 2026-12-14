@@ -1,18 +1,15 @@
-import { homedir } from 'node:os'
-import { join } from 'node:path'
 import { sessionIdFromFileName } from '../../ai-vault/parsing/session-scanner-accumulator'
 import { walkSessionFiles } from '../../ai-vault/discovery/session-scanner-discovery'
-import { piSessionHistorySessionsDir } from '../../ai-vault/discovery/session-scanner-agent-sources'
+import { piSessionsDir } from '../../ai-vault/discovery/agent-session-directories'
 import { directoryTranscriptImport } from '../../native-chat/conversation-adoption/structured-agent-cli-conversations'
-import { readPiSessionHeader } from '../rpc/launch/rpc-launch-resolution'
+import { readPiSessionHeader, samePiDirectory } from '../rpc/launch/pi-session-header'
 
 export const PI_TRANSCRIPT_IMPORT = directoryTranscriptImport({
-  conversationStore: () => piSessionHistorySessionsDir(),
-  // Session History's host source is authoritative, including when the chat chose another home.
-  accountHomeCandidates: () => [
-    process.env.PI_CODING_AGENT_DIR?.trim() || join(homedir(), '.pi', 'agent')
-  ],
-  findTranscript: async ({ providerSessionId, store, strictErrors }) => {
+  conversationStore: ({ accountHomePath, launchEnv }) =>
+    piSessionsDir({ env: launchEnv, accountHomePath }),
+  // The selected account home is authoritative; process env belongs to whatever launched Orca.
+  accountHomeCandidates: ({ selectedAccountHomePath }) => [selectedAccountHomePath],
+  findTranscript: async ({ providerSessionId, store, workspaceCwd, strictErrors }) => {
     const files = await walkSessionFiles(store, 'pi', [], {
       extensions: new Set(['.jsonl']),
       strictErrors,
@@ -26,7 +23,10 @@ export const PI_TRANSCRIPT_IMPORT = directoryTranscriptImport({
       return null
     }
     const header = await readPiSessionHeader(file)
-    if (header?.id !== providerSessionId) {
+    if (
+      header?.id !== providerSessionId ||
+      (workspaceCwd && !(await samePiDirectory(header.cwd, workspaceCwd)))
+    ) {
       return null
     }
     return file
