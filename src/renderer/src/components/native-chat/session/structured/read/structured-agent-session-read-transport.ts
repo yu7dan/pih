@@ -13,6 +13,7 @@ import {
 import type { RuntimeClientTarget } from '../../../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import { callStructuredAgentSession } from '@/runtime/native-chat/requests/structured-agent-session-call'
 import { subscribeStructuredAgentSession } from '@/runtime/native-chat/requests/structured-agent-session-subscriptions'
+import { applyNativeChatExtensionUiTransportEvent } from '@/runtime/native-chat/extension-ui/native-chat-extension-ui-store'
 import { runtimeEnvironmentSupportsCapabilities } from '@/runtime/rpc/compatibility/runtime-capability-proof'
 import { documentLiveTextViewer, documentViewerVisibility } from './document-viewer-visibility'
 
@@ -84,6 +85,15 @@ export function startStructuredAgentSessionReadTransport(
     readCurrentRequests: (request) =>
       callStructuredAgentSession(target, 'agentSession.currentRequests', request),
     subscribe: (params, onEvent, onError, onClose) =>
-      subscribeStructuredAgentSession(target, params, onEvent, onError, onClose)
+      subscribeStructuredAgentSession(
+        target,
+        params,
+        (event, runtimeId) => {
+          applyNativeChatExtensionUiTransportEvent(read.sessionId, event)
+          onEvent(event, runtimeId)
+        },
+        onError,
+        onClose
+      )
   })
 }

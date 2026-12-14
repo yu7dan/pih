@@ -6,6 +6,9 @@ import type { NativeChatComposerHandle } from '../../composer/native-chat-compos
 import { NativeChatInstallSlot } from '../../host-access/NativeChatInstallSlot'
 import type { NativeChatStructuredViewProps } from '../../native-chat-view-types'
 import { NativeChatDockStandaloneJoinedCardSlot } from './native-chat-dock-joined-card'
+import { NativeChatExtensionUiStatusRail } from '../../extension-ui/NativeChatExtensionUiStatusRail'
+import { NativeChatExtensionUiWidgetStrip } from '../../extension-ui/NativeChatExtensionUiWidgetStrip'
+import { useNativeChatExtensionUi } from '../../extension-ui/use-native-chat-extension-ui'
 
 type ComposerProps = Parameters<typeof NativeChatComposer>[0]
 
@@ -44,6 +47,11 @@ export function NativeChatStructuredDockFooter({
   notices: ComposerProps['notices']
   messages: NonNullable<ComposerProps['recallSource']>['messages']
 }): React.JSX.Element {
+  const extensionUi = useNativeChatExtensionUi({
+    sessionId: pane.sessionId,
+    composerRef,
+    composerReady: composerShown && install.slot.kind !== 'install'
+  })
   return (
     <>
       <NativeChatDockStandaloneJoinedCardSlot />
@@ -57,6 +65,7 @@ export function NativeChatStructuredDockFooter({
           inCard={setupFailedInCard}
         />
       )}
+      <NativeChatExtensionUiWidgetStrip widgets={extensionUi.widgets} placement="aboveEditor" />
       {composerShown ? (
         <NativeChatComposer
           ref={composerRef}
@@ -73,6 +82,8 @@ export function NativeChatStructuredDockFooter({
           recallSource={{ messages, withoutImageMarkers: true }}
         />
       ) : null}
+      <NativeChatExtensionUiWidgetStrip widgets={extensionUi.widgets} placement="belowEditor" />
+      <NativeChatExtensionUiStatusRail statusSlots={extensionUi.statusSlots} />
     </>
   )
 }
