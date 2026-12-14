@@ -22,13 +22,13 @@ it('threads Pi --model and --effort into the terminal launch argv', () => {
     agent: 'pi',
     cmdOverrides: {},
     platform: 'darwin',
-    shell: 'bash',
+    shell: 'posix',
     sessionOptions: launch.preferences
   })
   if (!resolved.ok) {
     throw new Error(resolved.error)
   }
-  const tokens = tokenizeStartupCommand(resolved.command, 'bash')
+  const tokens = tokenizeStartupCommand(resolved.command, 'posix')
   expect(tokens.ok && tokens.tokens).toEqual([
     'pi',
     '--model',

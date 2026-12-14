@@ -40,7 +40,7 @@ export const WORKTREE_ID = 'repo-mailbox::/tmp/mailbox'
 export const LAUNCH_TOKEN = 'mailbox-consistency-launch'
 export const temporaryDirectories: string[] = []
 
-function fixtureAgentTitle(agent: string | undefined): string {
+function fixtureAgentTitle(agent: string | null | undefined): string {
   return agent === 'codex' ? 'Codex' : agent === 'claude' ? 'Claude Code' : 'Pi'
 }
 
@@ -258,7 +258,7 @@ export async function registerSecondPane(
             {
               tabId: TAB_ID,
               worktreeId: WORKTREE_ID,
-              title: fixtureAgentTitle(options.launchAgent),
+              title: 'Pi',
               activeLeafId: LEAF_ID,
               layout: null
             }
