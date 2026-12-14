@@ -7,7 +7,7 @@ export type PiRpcRequestOptions = {
   timeoutMs?: number
 }
 
-export type PiRpcTreeErrorReason = 'unsupported' | 'invalid' | 'unavailable'
+export type PiRpcTreeErrorReason = 'unsupported' | 'invalid' | 'unavailable' | 'not-live'
 
 export type PiRpcTreeResult<T> =
   | { ok: true; value: T }

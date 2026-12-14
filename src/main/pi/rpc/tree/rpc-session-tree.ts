@@ -19,6 +19,7 @@ import type { PiRpcConnection } from '../rpc-session-contracts'
 
 export * from './rpc-session-tree-capabilities'
 export * from './rpc-session-tree-schema'
+export * from './rpc-session-tree-summary'
 
 type PiRpcTreeConnection = Pick<PiRpcConnection, 'request'>
 

@@ -13,6 +13,8 @@ import {
   setPiRpcSessionName,
   switchPiRpcSession
 } from './rpc-session-tree'
+import { summarizePiRpcTreeAnswer } from './rpc-session-tree-summary'
+import { createPiRpcSessionTreeApi as createTreeApi } from './rpc-session-tree-api'
 
 type Call = { command: string; params: Record<string, unknown> }
 
@@ -228,5 +230,46 @@ describe('Pi RPC session tree helpers', () => {
     const parsed = parsePiRpcTreeAnswer({ tree: [node], leafId: 'leaf' })
     expect(parsed?.tree).toHaveLength(1)
     expect(parsed?.leafId).toBe('leaf')
+  })
+})
+
+describe('Pi RPC session tree state', () => {
+  it('projects the leaf path and branch counts from get_tree', async () => {
+    const connection = fakeConnection(() => ({
+      tree: [
+        {
+          entry: { type: 'message', id: 'a', parentId: null },
+          children: [
+            { entry: { type: 'message', id: 'b', parentId: 'a' }, children: [] },
+            {
+              entry: { type: 'message', id: 'c', parentId: 'a' },
+              children: [{ entry: { type: 'message', id: 'd', parentId: 'c' }, children: [] }]
+            }
+          ]
+        }
+      ],
+      leafId: 'd'
+    }))
+    const state = await createTreeApi(connection, { version: '1.7.0' }).readState()
+    expect(state.ok).toBe(true)
+    if (!state.ok) {
+      return
+    }
+    expect(state.value.summary).toMatchObject({
+      leafId: 'd',
+      activeBranch: [
+        { id: 'a', parentId: null },
+        { id: 'c', parentId: 'a' },
+        { id: 'd', parentId: 'c' }
+      ],
+      stats: {
+        entryCount: 4,
+        activeEntryCount: 3,
+        rootCount: 1,
+        branchCount: 2,
+        branchingNodeCount: 1
+      }
+    })
+    expect(summarizePiRpcTreeAnswer({ tree: [], leafId: null }).activeBranch).toEqual([])
   })
 })

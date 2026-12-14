@@ -28,12 +28,7 @@ import {
 import type { StructuredAgentLaunchPartResolver } from '../../../runtime/agent-session/launch/structured-agent-launch-composition'
 import { isWindowsProcessStartTimeAvailable } from '../../../windows/windows-process-table'
 import { sessionIdFromFileName } from '../../../ai-vault/parsing/session-scanner-accumulator'
-import {
-  withPiVisualsEnv,
-  piToolLimit,
-  withoutPiCallerEnv,
-  type PiRpcLaunchOptions
-} from './rpc-launch'
+import { withPiVisualsEnv, piToolLimit, withoutPiCallerEnv } from './rpc-launch'
 import {
   ensurePiBackgroundWorkBridge,
   type PiBackgroundWorkLaunch
@@ -51,15 +46,9 @@ import {
 } from '../../../bots/bot-tools-pi'
 import { writePiExtensionFile } from './pi-extension-file'
 import { PI_RPC_MINIMUM_VERSIONS } from './pi-rpc-versions'
+import type { PiRpcResolvedLaunch } from './pi-rpc-resolved-launch'
 
-export type PiRpcResolvedLaunch = PiRpcLaunchOptions & {
-  previous: AgentSessionProviderHandleLink | null
-  replacement?: 'unsaved' | 'restore-failed'
-  /** Conversation files, newest first; empty for a new conversation. */
-  lineage?: readonly string[]
-  /** Pi shrinks every image it is sent, including ones queued mid-turn. */
-  shrinksImages?: true
-}
+export type { PiRpcResolvedLaunch } from './pi-rpc-resolved-launch'
 export type PiRpcLaunchPartDeps = {
   resolveCommand?: typeof resolveCliCommand
   probeVersion?: AgentCliVersionReader
@@ -261,9 +250,13 @@ export function piRpcLaunchPart(
               }
             }
           : {}),
-        ...(launchVersion.status === 'ready' &&
-        hasReachedAppVersion(launchVersion.version, PI_SHRINKS_EVERY_IMAGE_VERSION)
-          ? { shrinksImages: true as const }
+        ...(launchVersion.status === 'ready'
+          ? {
+              launchVersion: launchVersion.version,
+              ...(hasReachedAppVersion(launchVersion.version, PI_SHRINKS_EVERY_IMAGE_VERSION)
+                ? { shrinksImages: true as const }
+                : {})
+            }
           : {})
       },
       ...withPiVisualsEnv(withSessionMcpToolsEnv(withoutPiCallerEnv(env), botTools), visuals)
