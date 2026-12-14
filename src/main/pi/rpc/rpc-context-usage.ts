@@ -1,11 +1,28 @@
 import { z } from 'zod'
 import { lazyZodSchema } from '../../../shared/schema/lazy-zod-schema'
 import type { ProviderTimelineEvent } from '../../native-chat/agent-session-timeline/provider-timeline-event'
-import { piRpcUsageSchema } from './rpc-protocol'
+import { piRpcUsageSchema, type PiRpcUsage } from './rpc-protocol'
 import type { PiRpcModel } from './options/rpc-model-schema'
 
-const statsSchema = lazyZodSchema(() =>
-  z.object({
+export const piRpcSessionStatsSchema = lazyZodSchema(() =>
+  z.looseObject({
+    sessionFile: z.string().optional(),
+    sessionId: z.string().optional(),
+    userMessages: z.number().int().nonnegative().optional(),
+    assistantMessages: z.number().int().nonnegative().optional(),
+    toolCalls: z.number().int().nonnegative().optional(),
+    toolResults: z.number().int().nonnegative().optional(),
+    totalMessages: z.number().int().nonnegative().optional(),
+    tokens: z
+      .object({
+        input: z.number().nonnegative(),
+        output: z.number().nonnegative(),
+        cacheRead: z.number().nonnegative(),
+        cacheWrite: z.number().nonnegative(),
+        total: z.number().nonnegative()
+      })
+      .optional(),
+    cost: z.number().nonnegative().optional(),
     contextUsage: z
       .object({
         tokens: z.number().nonnegative().nullable().optional(),
@@ -15,10 +32,29 @@ const statsSchema = lazyZodSchema(() =>
       .optional()
   })
 )
+export type PiRpcSessionStats = z.infer<typeof piRpcSessionStatsSchema>
+
+export const piRpcCompactionResultSchema = lazyZodSchema(() =>
+  z.looseObject({
+    tokensBefore: z.number().nonnegative().optional(),
+    estimatedTokensAfter: z.number().nonnegative().optional(),
+    usage: piRpcUsageSchema.optional()
+  })
+)
 
 export class PiRpcContextUsage {
   private model?: PiRpcModel
   private compactedTokens?: number
+  private sessionStatsSnapshot?: PiRpcSessionStats
+  private compactionUsageSnapshot?: PiRpcUsage
+
+  get sessionStats(): PiRpcSessionStats | undefined {
+    return this.sessionStatsSnapshot
+  }
+
+  get compactionUsage(): PiRpcUsage | undefined {
+    return this.compactionUsageSnapshot
+  }
 
   compacting(): ProviderTimelineEvent[] {
     this.compactedTokens = undefined
@@ -26,8 +62,12 @@ export class PiRpcContextUsage {
   }
 
   compacted(result: unknown): void {
-    const parsed = z.object({ estimatedTokensAfter: z.number().nonnegative() }).safeParse(result)
+    const parsed = piRpcCompactionResultSchema.safeParse(result)
     this.compactedTokens = parsed.success ? parsed.data.estimatedTokensAfter : undefined
+    const usage = parsed.success ? piRpcUsageSchema.safeParse(parsed.data.usage) : null
+    if (usage?.success) {
+      this.compactionUsageSnapshot = usage.data
+    }
   }
 
   setModel(model: PiRpcModel | undefined, at: number): ProviderTimelineEvent[] {
@@ -48,7 +88,12 @@ export class PiRpcContextUsage {
 
   live(value: unknown, at: number): ProviderTimelineEvent[] {
     const usage = piRpcUsageSchema.safeParse(value)
-    if (!usage.success || Object.values(usage.data).every((tokens) => tokens === 0)) {
+    if (
+      !usage.success ||
+      [usage.data.input, usage.data.output, usage.data.cacheRead, usage.data.cacheWrite].every(
+        (tokens) => tokens === 0
+      )
+    ) {
       return []
     }
     this.compactedTokens = undefined
@@ -72,8 +117,12 @@ export class PiRpcContextUsage {
   }
 
   stats(value: unknown, at: number): ProviderTimelineEvent[] {
-    const parsed = statsSchema.safeParse(value)
-    const context = parsed.success ? parsed.data.contextUsage : undefined
+    const parsed = piRpcSessionStatsSchema.safeParse(value)
+    if (!parsed.success) {
+      return []
+    }
+    this.sessionStatsSnapshot = parsed.data
+    const context = parsed.data.contextUsage
     if (!context) {
       return []
     }

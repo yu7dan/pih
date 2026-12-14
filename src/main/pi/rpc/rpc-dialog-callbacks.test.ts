@@ -8,8 +8,12 @@ import {
   PI_RPC_MAX_PENDING_DIALOGS,
   PiRpcDialogCallbacks
 } from './rpc-dialog-callbacks'
+import type { PiRpcExtensionUiEvent } from './rpc-extension-dialogs'
 
-function harness(send?: (frame: JsonlRpcRecord) => Promise<void>) {
+function harness(
+  send?: (frame: JsonlRpcRecord) => Promise<void>,
+  events: PiRpcExtensionUiEvent[] = []
+) {
   const transitions: unknown[] = []
   const sent: JsonlRpcRecord[] = []
   const lane = new JsonlRpcTimelineLane({
@@ -38,9 +42,10 @@ function harness(send?: (frame: JsonlRpcRecord) => Promise<void>) {
     },
     () => {},
     null,
-    () => {}
+    () => {},
+    (event) => events.push(event)
   )
-  return { transitions, sent, dialogs }
+  return { transitions, sent, dialogs, events }
 }
 
 describe('PiRpcDialogCallbacks size and count budget', () => {
@@ -82,7 +87,7 @@ describe('PiRpcDialogCallbacks size and count budget', () => {
     expect(JSON.stringify(replay.transitions[0])).not.toContain('"kind":"approval"')
   })
 
-  it('cancels dialogs past the 32-dialog or 512 KiB total app budget and ignores set_editor_text', () => {
+  it('keeps fire-and-forget frames out of the dialog budget', () => {
     const h = harness()
     h.dialogs.receive({
       type: 'extension_ui_request',
@@ -92,6 +97,7 @@ describe('PiRpcDialogCallbacks size and count budget', () => {
     })
     expect(h.sent).toEqual([])
     expect(h.transitions).toEqual([])
+    expect(h.dialogs.editorPrefill).toBe('hello')
 
     for (let i = 0; i < PI_RPC_MAX_PENDING_DIALOGS; i += 1) {
       h.dialogs.receive({
@@ -201,5 +207,106 @@ describe('PiRpcDialogCallbacks size and count budget', () => {
       message: chunk
     })
     expect(h.sent.at(-1)).toEqual({ type: 'extension_ui_response', id: 'd-2', cancelled: true })
+  })
+})
+
+describe('PiRpcDialogCallbacks non-modal extension UI', () => {
+  it('forwards notify, status, widget, title and prefill frames without extension_ui_response', () => {
+    const h = harness()
+    h.dialogs.receive({
+      type: 'extension_ui_request',
+      id: 'n-1',
+      method: 'notify',
+      message: 'build finished',
+      notifyType: 'warning'
+    })
+    h.dialogs.receive({
+      type: 'extension_ui_request',
+      id: 's-1',
+      method: 'setStatus',
+      statusKey: 'my-ext',
+      statusText: 'working'
+    })
+    h.dialogs.receive({
+      type: 'extension_ui_request',
+      id: 'w-1',
+      method: 'setWidget',
+      widgetKey: 'my-ext',
+      widgetLines: ['line 1', 'line 2'],
+      widgetPlacement: 'belowEditor'
+    })
+    h.dialogs.receive({
+      type: 'extension_ui_request',
+      id: 't-1',
+      method: 'setTitle',
+      title: 'Pi — project'
+    })
+    h.dialogs.receive({
+      type: 'extension_ui_request',
+      id: 'e-1',
+      method: 'setEditorText',
+      text: 'prefilled'
+    })
+    h.dialogs.receive({
+      type: 'extension_ui_request',
+      id: 's-2',
+      method: 'setStatus',
+      statusKey: 'my-ext'
+    })
+    h.dialogs.receive({
+      type: 'extension_ui_request',
+      id: 'w-2',
+      method: 'setWidget',
+      widgetKey: 'my-ext'
+    })
+
+    expect(h.sent).toEqual([])
+    expect(h.events).toEqual([
+      { type: 'notify', id: 'n-1', message: 'build finished', notifyType: 'warning' },
+      { type: 'status', id: 's-1', key: 'my-ext', text: 'working' },
+      {
+        type: 'widget',
+        id: 'w-1',
+        key: 'my-ext',
+        lines: ['line 1', 'line 2'],
+        placement: 'belowEditor'
+      },
+      { type: 'title', id: 't-1', title: 'Pi — project' },
+      { type: 'prefill', id: 'e-1', text: 'prefilled' },
+      { type: 'status', id: 's-2', key: 'my-ext', text: null },
+      { type: 'widget', id: 'w-2', key: 'my-ext', lines: null, placement: 'aboveEditor' }
+    ])
+    expect(h.dialogs.statusSlots.size).toBe(0)
+    expect(h.dialogs.widgetSlots.size).toBe(0)
+    expect(h.dialogs.tabTitle).toBe('Pi — project')
+    expect(h.dialogs.editorPrefill).toBe('prefilled')
+    expect(JSON.stringify(h.transitions)).toContain('"kind":"status"')
+    expect(JSON.stringify(h.transitions)).toContain('"tone":"warning"')
+  })
+
+  it('lets managed setStatus rosters consume their keys before non-modal status slots', () => {
+    const h = harness()
+    h.dialogs.receive({
+      type: 'extension_ui_request',
+      method: 'setStatus',
+      statusKey: 'orca-background-work',
+      statusText: 'ready:instance'
+    })
+    h.dialogs.receive({
+      type: 'extension_ui_request',
+      method: 'setStatus',
+      statusKey: 'orca-subagents',
+      statusText: undefined
+    })
+    expect(h.events).toEqual([])
+    expect(h.dialogs.statusSlots.size).toBe(0)
+    h.dialogs.receive({
+      type: 'extension_ui_request',
+      method: 'setStatus',
+      statusKey: 'other-ext',
+      statusText: 'visible'
+    })
+    expect(h.events).toEqual([{ type: 'status', key: 'other-ext', text: 'visible' }])
+    expect(h.dialogs.statusSlots.get('other-ext')).toBe('visible')
   })
 })

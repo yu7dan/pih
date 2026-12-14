@@ -1,17 +1,43 @@
 import { z } from 'zod'
-import { lazyZodSchema } from '../../../shared/schema/lazy-zod-schema'
 import type { JsonlRpcRecord } from '../../jsonl-rpc/peer'
+import { JsonlRpcResponseError } from '../../jsonl-rpc/peer-reply'
+import { lazyZodSchema } from '../../../shared/schema/lazy-zod-schema'
+import { PI_THINKING_LEVELS } from '../../../shared/agent-session/options/reconciliation/structured-agent-session-effective-effort'
 
 import { piRpcModelSchema } from './options/rpc-model-schema'
+
+export const PI_RPC_THINKING_LEVELS = PI_THINKING_LEVELS
+export type PiRpcThinkingLevel = (typeof PI_RPC_THINKING_LEVELS)[number]
+
+export function normalizePiRpcThinkingLevel(value: unknown): PiRpcThinkingLevel | undefined {
+  if (typeof value !== 'string') {
+    return undefined
+  }
+  const normalized = value === 'none' ? 'off' : value
+  return PI_RPC_THINKING_LEVELS.find((level) => level === normalized)
+}
+
+export const piRpcThinkingLevelSchema = lazyZodSchema(() =>
+  z.preprocess((value) => (value === 'none' ? 'off' : value), z.enum(PI_RPC_THINKING_LEVELS))
+)
+
+export const PI_RPC_QUEUE_MODES = ['all', 'one-at-a-time'] as const
+export type PiRpcQueueMode = (typeof PI_RPC_QUEUE_MODES)[number]
+export const piRpcQueueModeSchema = lazyZodSchema(() => z.enum(PI_RPC_QUEUE_MODES))
 
 export const piRpcStateSchema = lazyZodSchema(() =>
   z.looseObject({
     model: piRpcModelSchema.nullish(),
-    thinkingLevel: z.string().optional(),
+    thinkingLevel: piRpcThinkingLevelSchema.optional(),
     sessionFile: z.string().min(1),
     sessionId: z.string().optional(),
+    sessionName: z.string().nullish(),
     isStreaming: z.boolean(),
     isCompacting: z.boolean(),
+    steeringMode: piRpcQueueModeSchema.optional(),
+    followUpMode: piRpcQueueModeSchema.optional(),
+    autoCompactionEnabled: z.boolean().optional(),
+    messageCount: z.number().int().nonnegative().optional(),
     pendingMessageCount: z.number().int().nonnegative().optional()
   })
 )
@@ -28,14 +54,27 @@ export const piRpcContentSchema = lazyZodSchema(() =>
     thinking: z.string().optional()
   })
 )
+export const piRpcUsageCostSchema = lazyZodSchema(() =>
+  z.object({
+    input: z.number().nonnegative(),
+    output: z.number().nonnegative(),
+    cacheRead: z.number().nonnegative(),
+    cacheWrite: z.number().nonnegative(),
+    total: z.number().nonnegative()
+  })
+)
 export const piRpcUsageSchema = lazyZodSchema(() =>
   z.object({
     input: z.number().nonnegative(),
     output: z.number().nonnegative(),
     cacheRead: z.number().nonnegative(),
-    cacheWrite: z.number().nonnegative()
+    cacheWrite: z.number().nonnegative(),
+    totalTokens: z.number().nonnegative().optional(),
+    cost: piRpcUsageCostSchema.optional()
   })
 )
+export type PiRpcUsage = z.infer<typeof piRpcUsageSchema>
+
 export const piRpcMessageSchema = lazyZodSchema(() =>
   z.looseObject({
     role: z.string(),
@@ -130,29 +169,89 @@ export const piRpcPromptReplySchema = lazyZodSchema(() =>
   })
 )
 
-export const piRpcDialogSchema = lazyZodSchema(() =>
-  z.discriminatedUnion('method', [
-    z.object({
-      id: z.union([z.string(), z.number()]),
-      method: z.literal('confirm'),
-      title: z.string(),
-      message: z.string().optional()
-    }),
-    z.object({
-      id: z.union([z.string(), z.number()]),
-      method: z.literal('select'),
-      title: z.string(),
-      message: z.string().optional(),
-      options: z.array(z.string()).min(1).max(64)
-    }),
-    z.object({
-      id: z.union([z.string(), z.number()]),
-      method: z.enum(['input', 'editor']),
-      title: z.string(),
-      message: z.string().optional(),
-      placeholder: z.string().optional(),
-      prefill: z.string().optional()
-    })
-  ])
+export const piRpcPromptDispositionSchema = lazyZodSchema(() =>
+  z.object({
+    disposition: z.enum(['started', 'queued', 'handled']).optional(),
+    agentInvoked: z.boolean().optional()
+  })
 )
-export type PiRpcDialog = z.infer<typeof piRpcDialogSchema>
+export type PiRpcPromptDisposition = z.infer<typeof piRpcPromptDispositionSchema>
+export type PiRpcDeliveryIntent = 'steer' | 'followUp'
+
+export const piRpcQueueCommandReplySchema = lazyZodSchema(() =>
+  z.object({
+    type: z.literal('response'),
+    command: z.enum(['prompt', 'steer', 'follow_up']),
+    success: z.literal(true),
+    data: piRpcPromptDispositionSchema.optional()
+  })
+)
+
+export const piRpcQueueUpdateSchema = lazyZodSchema(() =>
+  z.object({
+    type: z.literal('queue_update'),
+    steering: z.array(z.string()),
+    followUp: z.array(z.string())
+  })
+)
+export type PiRpcQueueSnapshot = { steering: readonly string[]; followUp: readonly string[] }
+
+export const piRpcClearQueueResultSchema = lazyZodSchema(() =>
+  z.object({
+    steering: z.array(z.string()).default([]),
+    followUp: z.array(z.string()).default([])
+  })
+)
+export type PiRpcClearQueueResult = z.infer<typeof piRpcClearQueueResultSchema>
+
+export type PiRpcRequester = {
+  request(
+    command: string,
+    params?: Record<string, unknown>,
+    options?: { timeoutMs?: number | null }
+  ): Promise<unknown>
+}
+export type PiRpcRequestOptions = { timeoutMs?: number | null }
+export type PiRpcPromptImage = { type: 'image'; data: string; mimeType: string }
+
+export function isPiRpcUnknownCommandError(error: unknown, command: string): boolean {
+  return (
+    error instanceof JsonlRpcResponseError &&
+    error.command === command &&
+    /\bunknown command\b/i.test(error.message)
+  )
+}
+
+export const piRpcAvailableThinkingLevelsSchema = lazyZodSchema(() =>
+  z.object({ levels: z.array(z.string()) })
+)
+
+export const piRpcCycleThinkingLevelResultSchema = lazyZodSchema(() =>
+  z
+    .object({
+      level: piRpcThinkingLevelSchema
+    })
+    .nullish()
+)
+export type PiRpcCycleThinkingLevelResult = z.infer<typeof piRpcCycleThinkingLevelResultSchema>
+
+export const piRpcCycleModelResultSchema = lazyZodSchema(() =>
+  z
+    .object({
+      model: piRpcModelSchema,
+      thinkingLevel: piRpcThinkingLevelSchema.optional(),
+      isScoped: z.boolean().optional()
+    })
+    .nullish()
+)
+export type PiRpcCycleModelResult = z.infer<typeof piRpcCycleModelResultSchema>
+
+export {
+  piRpcDialogSchema,
+  piRpcExtensionUiRequestSchema,
+  piRpcFireAndForgetUiSchema,
+  piRpcModalDialogSchema,
+  type PiRpcDialog,
+  type PiRpcFireAndForgetUi,
+  type PiRpcModalDialog
+} from './rpc-extension-dialogs'

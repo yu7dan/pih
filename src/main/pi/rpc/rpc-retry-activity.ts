@@ -25,9 +25,20 @@ export function piRpcRetryActivity(frame: JsonlRpcRecord): ProviderTimelineEvent
   }
 }
 
-/** The failure Pi's auto_retry_end leaves on the turn; none once a retry succeeded. */
+/** Pi ends a retry it was asked to abort, or ended by an abort, as a cancellation rather than a failure. */
+export function piRpcRetryAborted(frame: JsonlRpcRecord): boolean {
+  return (
+    frame.aborted === true ||
+    (frame.type === 'auto_retry_end' &&
+      frame.success === false &&
+      typeof frame.finalError === 'string' &&
+      /^retry cancelled$/i.test(frame.finalError.trim()))
+  )
+}
+
+/** The failure Pi's auto_retry_end leaves on the turn; none once a retry succeeded or was cancelled. */
 export function piRpcRetryFailure(frame: JsonlRpcRecord) {
-  return frame.success === true
+  return frame.success === true || piRpcRetryAborted(frame)
     ? undefined
     : piRpcFailureFact(
         (typeof frame.finalError === 'string' && frame.finalError) || 'Pi auto-retry failed',

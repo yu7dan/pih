@@ -30,8 +30,15 @@ import { AgentModelCatalogUnavailableError } from '../../../native-chat/agent-mo
 import type { ProviderProcessLaunch } from '../../../provider-process/provider-process-launch'
 import { buildPiRpcLaunch, piRpcSessionlessEnvironment } from '../launch/rpc-launch'
 import { checkPiRpcVersion, resolvePiRpcInvocation } from '../launch/rpc-launch-resolution'
-import { piModelOptionId, readPiRpcModelOptions, type PiRpcRequester } from './rpc-model-options'
+import {
+  piModelOptionId,
+  projectPiRpcModelCurrent,
+  readPiRpcModelOptions,
+  readPiRpcThinkingLevels,
+  type PiRpcRequester
+} from './rpc-model-options'
 import { piRpcModelSchema } from './rpc-model-schema'
+import { normalizePiRpcThinkingLevel } from '../rpc-protocol'
 
 export type PiSessionlessProbeConnection = PiRpcRequester & { close(): Promise<unknown> }
 
@@ -158,6 +165,7 @@ export function createPiModelCatalogProbe(deps: PiModelCatalogProbeDeps): AgentM
             }),
           async (connection): Promise<AgentModelCatalogSuccess> => {
             let configured: AgentModelCatalogSuccess['configured']
+            let currentModel: { provider: string; id: string } | null = null
             let unknownProvider = false
             let stateKnown = false
             let models: AgentModelCatalogSuccess['models'] | undefined
@@ -179,11 +187,14 @@ export function createPiModelCatalogProbe(deps: PiModelCatalogProbeDeps): AgentM
                 stateKnown = parsed.success
                 unknownProvider = parsed.success && parsed.data.model?.provider === 'unknown'
                 if (parsed.success && parsed.data.model && !unknownProvider) {
+                  currentModel = {
+                    provider: parsed.data.model.provider,
+                    id: parsed.data.model.id
+                  }
+                  const effort = normalizePiRpcThinkingLevel(parsed.data.thinkingLevel)
                   configured = {
                     model: piModelOptionId(parsed.data.model.provider, parsed.data.model.id),
-                    ...(typeof parsed.data.thinkingLevel === 'string' && parsed.data.thinkingLevel
-                      ? { effort: parsed.data.thinkingLevel }
-                      : {})
+                    ...(effort ? { effort } : {})
                   }
                 }
                 progress()
@@ -201,6 +212,12 @@ export function createPiModelCatalogProbe(deps: PiModelCatalogProbeDeps): AgentM
             progress()
             await state
             assertStructuredAgentResolutionCurrent(operation)
+            if (currentModel && models) {
+              const thinkingLevels = await readPiRpcThinkingLevels(connection, { timeoutMs: null })
+              assertStructuredAgentResolutionCurrent(operation)
+              models = projectPiRpcModelCurrent(models, currentModel, thinkingLevels)
+              progress()
+            }
             options.signal?.throwIfAborted()
             if (unknownProvider && models.length === 0) {
               throw new AgentModelCatalogUnavailableError({ reason: 'notSignedIn' })

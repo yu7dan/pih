@@ -6,7 +6,13 @@ import {
 } from '../../native-chat/agent-session-wire/providers/structured-agent-session-adapter-errors'
 import type { JsonlRpcTimelineLane } from '../../jsonl-rpc/timeline-lane'
 import type { JsonlRpcRecord } from '../../jsonl-rpc/peer'
-import { piRpcDialogPresentation, type PiRpcDialogPresentation } from './rpc-extension-dialogs'
+import {
+  PI_RPC_FIRE_AND_FORGET_METHODS,
+  piRpcDialogPresentation,
+  piRpcExtensionUiEvent,
+  type PiRpcDialogPresentation,
+  type PiRpcExtensionUiEvent
+} from './rpc-extension-dialogs'
 import { PiRpcBackgroundWork } from './background-work/rpc-background-work'
 import {
   PI_RPC_BACKGROUND_COMMANDS_CHANNEL,
@@ -16,14 +22,10 @@ import {
 import type { AgentChildWorkEvidence } from '../../../shared/agent-status/child-work/agent-status-child-work-evidence'
 
 type Callback = { presentation: PiRpcDialogPresentation; claimed: boolean; bytes: number }
-const DECORATION = new Set([
-  'notify',
-  'setStatus',
-  'setWidget',
-  'setTitle',
-  'setEditorText',
-  'set_editor_text'
-])
+export type PiRpcExtensionWidgetState = {
+  lines: readonly string[]
+  placement: 'aboveEditor' | 'belowEditor'
+}
 /** App dialog caps stay at half the daemon's (64 dialogs / 4 MiB) so an open dialog is never evicted behind the UI. */
 export const PI_RPC_MAX_DIALOG_BYTES = 512 * 1024
 export const PI_RPC_MAX_PENDING_DIALOGS = 32
@@ -33,6 +35,12 @@ export class PiRpcDialogCallbacks {
   private readonly pending = new Map<string, Callback>()
   private pendingBytes = 0
   private refusedNoticeScope: string | null = null
+  private noticeSequence = 0
+  /** Non-managed extension status slots; managed rosters above consume their keys first. */
+  readonly statusSlots = new Map<string, string>()
+  readonly widgetSlots = new Map<string, PiRpcExtensionWidgetState>()
+  tabTitle: string | null = null
+  editorPrefill: string | null = null
   /** Its frames never reach presentation, the pending cap, or cancelAll at turn end. */
   readonly backgroundWork: PiRpcBackgroundWork
   private readonly childWork: PiRpcChildWorkRoster[]
@@ -41,7 +49,8 @@ export class PiRpcDialogCallbacks {
     private readonly send: (frame: JsonlRpcRecord) => Promise<void>,
     private readonly onFailed: (error: Error) => void,
     backgroundWorkDirectory: string | null,
-    private readonly onChildWork: (evidence: AgentChildWorkEvidence[]) => void
+    private readonly onChildWork: (evidence: AgentChildWorkEvidence[]) => void,
+    private readonly onExtensionUi?: (event: PiRpcExtensionUiEvent) => void
   ) {
     this.backgroundWork = new PiRpcBackgroundWork(backgroundWorkDirectory)
     this.childWork = [PI_RPC_SUBAGENTS_CHANNEL, PI_RPC_BACKGROUND_COMMANDS_CHANNEL].map(
@@ -64,6 +73,10 @@ export class PiRpcDialogCallbacks {
   /** The child exited: its dialogs and any probe awaiting an answer can never be answered. */
   close(): void {
     this.cancelAll()
+    this.statusSlots.clear()
+    this.widgetSlots.clear()
+    this.tabTitle = null
+    this.editorPrefill = null
     this.backgroundWork.end()
     let hadLive = false
     for (const roster of this.childWork) {
@@ -81,7 +94,11 @@ export class PiRpcDialogCallbacks {
     ) {
       return
     }
-    if (typeof frame.method === 'string' && DECORATION.has(frame.method)) {
+    if (typeof frame.method === 'string' && PI_RPC_FIRE_AND_FORGET_METHODS.has(frame.method)) {
+      const event = piRpcExtensionUiEvent(frame)
+      if (event) {
+        this.applyExtensionUi(event)
+      }
       return
     }
     const id = typeof frame.id === 'string' || typeof frame.id === 'number' ? frame.id : null
@@ -126,6 +143,50 @@ export class PiRpcDialogCallbacks {
     this.pending.set(key, { presentation, claimed: false, bytes })
     this.pendingBytes += bytes
     this.lane.apply([{ type: 'request.open', request: key, body: presentation.body }])
+  }
+
+  private applyExtensionUi(event: PiRpcExtensionUiEvent): void {
+    switch (event.type) {
+      case 'notify':
+        this.lane.apply([
+          {
+            type: 'item.close',
+            item: `extension-notice:${
+              event.id !== undefined ? String(event.id) : String(++this.noticeSequence)
+            }`,
+            body: {
+              kind: 'status',
+              ...(event.notifyType === 'info' ? {} : { tone: event.notifyType }),
+              text: event.message
+            }
+          }
+        ])
+        break
+      case 'status':
+        if (event.text === null) {
+          this.statusSlots.delete(event.key)
+        } else {
+          this.statusSlots.set(event.key, event.text)
+        }
+        break
+      case 'widget':
+        if (event.lines === null) {
+          this.widgetSlots.delete(event.key)
+        } else {
+          this.widgetSlots.set(event.key, {
+            lines: [...event.lines],
+            placement: event.placement
+          })
+        }
+        break
+      case 'title':
+        this.tabTitle = event.title
+        break
+      case 'prefill':
+        this.editorPrefill = event.text
+        break
+    }
+    this.onExtensionUi?.(event)
   }
 
   private refuseDialog(id: string | number): void {
