@@ -49,10 +49,15 @@ export function piBranchInTree(
   claim: string | null
 ): { path: PiSessionEntry[]; rewound: boolean } | 'unknown-claim' | null {
   const byId = new Map(answer.entries.map((entry) => [entry.id, entry]))
+  if (claim !== null && !byId.has(claim)) {
+    return 'unknown-claim'
+  }
   const accounted = new Set<string>()
   for (let id = claim; id !== null && !accounted.has(id); id = byId.get(id)?.parentId ?? null) {
-    if (!byId.has(id)) {
-      return 'unknown-claim'
+    const entry = byId.get(id)
+    // A broken ancestor chain is an orphaned root, not an unknown claim.
+    if (!entry) {
+      break
     }
     accounted.add(id)
   }
@@ -60,7 +65,7 @@ export function piBranchInTree(
   if (!walked) {
     return null
   }
-  return { path: walked.path, rewound: walked.stop !== claim }
+  return { path: walked.path, rewound: claim !== null && walked.stop !== claim }
 }
 
 function walkFromLeaf(
@@ -69,14 +74,18 @@ function walkFromLeaf(
 ): { path: PiSessionEntry[]; stop: string | null } | null {
   const byId = new Map(answer.entries.map((entry) => [entry.id, entry]))
   const path: PiSessionEntry[] = []
+  const seen = new Set<string>()
   let current = answer.leafId
   while (current !== null && !stopsAt(current)) {
-    const entry = byId.get(current)
-    if (!entry) {
+    if (seen.has(current)) {
       return null
     }
-    // Deleting visited IDs bounds cycles as incomplete history.
-    byId.delete(current)
+    seen.add(current)
+    const entry = byId.get(current)
+    if (!entry) {
+      // A missing leaf is incomplete history; a missing parent is an orphaned root boundary.
+      return path.length === 0 ? null : { path: path.toReversed(), stop: current }
+    }
     path.push(entry)
     current = entry.parentId
   }
