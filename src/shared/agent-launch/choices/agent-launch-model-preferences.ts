@@ -11,13 +11,6 @@ import { resolveAgentSessionOptionLaunch } from '../../agent-session/options/lau
 import type { AgentLaunchSurface } from '../contracts/agent-launch-surface'
 import type { TuiAgent } from '../catalog/tui-agent'
 
-export const OPENCODE_MODEL_VERSION_REFUSAL =
-  'OpenCode cannot safely start with a chosen model on this version. Update OpenCode to a supported release, or omit the model choice.'
-export const OPENCODE_MODEL_TRANSPORT_REFUSAL =
-  'OpenCode cannot apply this model choice to this launch. Start a fresh local terminal with supported launch arguments, or omit the model choice.'
-export const OPENCODE_MODEL_CONFIG_REFUSAL =
-  'OpenCode could not apply this model choice to the launch configuration. Check the OpenCode launch configuration and try again, or omit the model choice.'
-
 export type AgentLaunchModelPreferenceRefusal = {
   code: 'invalid_argument' | 'capability_unsupported'
   message: string
@@ -38,8 +31,6 @@ export function structuredOnlyModelLaunchRefusal(agent: TuiAgent): string {
 
 export function checkAgentLaunchModelPreferences(args: {
   agent: TuiAgent
-  /** OpenCode model choices need a fresh terminal on a supported execution host. */
-  openCodeModelLaunchSupported?: boolean
   createsWorktree?: boolean
   surface?: AgentLaunchSurface
   model?: string

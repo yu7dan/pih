@@ -25,7 +25,7 @@ const HOME = '/fixture-home'
 const PROFILE = `${HOME}/orca-profile`
 const NAME = 'orca-computer-use'
 const SHARED = `${HOME}/.agents/skills/${NAME}`
-const CLAUDE = `${HOME}/.claude/skills/${NAME}`
+const PI = `${HOME}/.pi/skills/${NAME}`
 const BACKUP = `${HOME}/.agents/.orca-skill-backups/${NAME}-backup`
 const FORMER = `${HOME}/.agents/skills/computer-use`
 const RELEASED_FOLDER = {
@@ -50,9 +50,9 @@ const sharedWrite: BundledSkillOp = {
 }
 const agentLink: BundledSkillOp = {
   kind: 'link',
-  path: CLAUDE,
+  path: PI,
   role: 'agent',
-  agents: ['claude'],
+  agents: ['pi'],
   observed: { kind: 'absent' },
   content: 'link',
   linkTarget: SHARED,
@@ -100,17 +100,13 @@ async function run(
   vi.mocked(localBundledSkillInput).mockImplementation(async ({ selection }) => ({
     destination: { scope: 'global', homeDirectory: HOME },
     stateDirectory: `${PROFILE}/skill-installs`,
-    agents: ['claude'],
+    agents: ['pi'],
     ...selection
   }))
   vi.mocked(previewBundledSkillInstall).mockResolvedValue(plan)
   vi.mocked(installBundledSkills).mockResolvedValue(result)
   const stdout = vi.spyOn(process.stdout, 'write').mockReturnValue(true)
-  const flags = new Map<string, string | boolean>([
-    ['skill', NAME],
-    ['agent', 'claude'],
-    ...extraFlags
-  ])
+  const flags = new Map<string, string | boolean>([['skill', NAME], ['agent', 'pi'], ...extraFlags])
 
   await dispatch(['skills', verb], {
     flags,
@@ -132,11 +128,11 @@ describe('bundled skill CLI partial publication', () => {
     const result = resultFor(
       { path: SHARED, kind: 'replace', status: 'done', backupPath: BACKUP, backupPaths: [BACKUP] },
       {
-        path: CLAUDE,
+        path: PI,
         kind: 'replace',
         status: 'failed',
         error: 'EXDEV',
-        backupRefusal: { path: CLAUDE, source: 'in-place' }
+        backupRefusal: { path: PI, source: 'in-place' }
       }
     )
     const output = await run('update', plan, result, [['force', true]])
@@ -158,7 +154,7 @@ describe('bundled skill CLI partial publication', () => {
     )
     const result = resultFor(
       { path: SHARED, kind: 'write', status: 'done', backupPath: BACKUP, backupPaths: [BACKUP] },
-      { path: CLAUDE, kind: 'link', status: 'failed', error: 'EACCES' }
+      { path: PI, kind: 'link', status: 'failed', error: 'EACCES' }
     )
     const output = await run('install', plan, result)
 

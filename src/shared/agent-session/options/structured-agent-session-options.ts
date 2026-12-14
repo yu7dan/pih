@@ -75,7 +75,7 @@ export type StructuredAgentSessionOptionState = AgentSessionChildPermissionField
 
 /** Seed definitions supply geometry; only accepted input or host inventory can name a model. */
 export function createStructuredAgentSessionOptionState(
-  agent = 'codex',
+  agent = 'pi',
   seedCatalog?: AgentSessionOptionCatalog | null
 ): StructuredAgentSessionOptionState {
   return {
@@ -202,8 +202,7 @@ export function applyStructuredAgentSessionOptions(
           ? 'reported'
           : id === 'serviceTier' && current.defaulted !== undefined
             ? 'applied'
-            : 'dispatched',
-    state.record.agent === 'codex' && current.defaulted !== undefined
+            : 'dispatched'
   )
   return {
     ...state,

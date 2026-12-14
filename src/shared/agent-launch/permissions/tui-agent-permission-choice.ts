@@ -47,7 +47,7 @@ export function agentPermissionArgs(agent: TuiAgent, choice: AgentPermissionChoi
   return choice === 'own' ? '' : (ARGS_BY_CHOICE[choice][agent] ?? '')
 }
 
-/** The environment Orca adds for this choice (Goose's bypass is an env var). */
+/** The environment Orca adds for this choice. */
 export function agentPermissionEnv(
   agent: TuiAgent,
   choice: AgentPermissionChoice

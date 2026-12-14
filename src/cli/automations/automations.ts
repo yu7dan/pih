@@ -278,10 +278,11 @@ export const AUTOMATION_HANDLERS: Record<string, CommandHandler> = {
       id,
       ...(expectedOwner ? { expectedOwner } : {})
     })
-    const environment = getOptionalStringFlag(flags, 'environment') ?? process.env.ORCA_ENVIRONMENT
-    const preserveConnectionSettings = Boolean(
-      (client.isRemote && !environment) || process.env.ORCA_USER_DATA_PATH
-    )
+    const env = process.env
+    const flagEnv = getOptionalStringFlag(flags, 'environment')
+    const environment = flagEnv ?? env.PIH_ENVIRONMENT ?? env.ORCA_ENVIRONMENT
+    const dataPath = env.PIH_USER_DATA_PATH || env.ORCA_USER_DATA_PATH
+    const preserveConnectionSettings = Boolean((client.isRemote && !environment) || dataPath)
     printResult(
       { ...result, result: { ...result.result, runId: result.result.run.id } },
       json,

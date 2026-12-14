@@ -119,9 +119,7 @@ export const WORKTREE_HANDLERS: Record<string, CommandHandler> = {
     const startupAgent = getOptionalStartupAgent(flags)
     const retryRequestId = readWorktreeCreateRetryRequestFlag(flags, startupAgent !== undefined)
     // Read before any request, so a bad prompt, model or effort creates nothing.
-    const agentLaunch = startupAgent
-      ? readCliAgentLaunch(flags, startupAgent, { createsWorktree: true })
-      : undefined
+    const agentLaunch = startupAgent ? readCliAgentLaunch(flags, startupAgent) : undefined
     const setupDecision = getOptionalSetupDecision(flags)
     const noParent = flags.get('no-parent') === true
     const inferParent = !explicitParentWorktree && !explicitParentWorkspace && !noParent

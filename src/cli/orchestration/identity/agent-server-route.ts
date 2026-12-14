@@ -20,8 +20,15 @@ function serverSelector(
   if (typeof explicit === 'string') {
     return { name: explicit, route: `--environment ${explicit}` }
   }
-  const inherited = process.env.ORCA_ENVIRONMENT?.trim()
-  return inherited ? { name: inherited, route: `ORCA_ENVIRONMENT=${inherited}` } : undefined
+  const inherited = (process.env.PIH_ENVIRONMENT ?? process.env.ORCA_ENVIRONMENT)?.trim()
+  return inherited
+    ? {
+        name: inherited,
+        route: `${
+          process.env.PIH_ENVIRONMENT !== undefined ? 'PIH_ENVIRONMENT' : 'ORCA_ENVIRONMENT'
+        }=${inherited}`
+      }
+    : undefined
 }
 
 /** Only an agent its own Orca verifies counts; a person's shell keeps --environment = run it there. */

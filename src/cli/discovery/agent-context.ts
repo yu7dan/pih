@@ -1,5 +1,13 @@
 import type { CommandSpec } from './command-spec'
 import { effectiveAllowedFlags } from '../arguments/args'
+import { resolveInvokedCliCommand } from '../orchestration/recovery/runtime-compatibility'
+
+const CLI_COMMAND_WORD = /(^|[\s`(])(?:orca|pih)(?=\s|$)/gm
+
+function withInvokedCliCommand(text: string): string {
+  const command = resolveInvokedCliCommand()
+  return text.replace(CLI_COMMAND_WORD, (_match, prefix: string) => `${prefix}${command}`)
+}
 
 const SCHEMA_VERSION = 1
 
@@ -33,15 +41,15 @@ export function buildAgentContext(specs: CommandSpec[]): AgentContextSchema {
       path: spec.path,
       aliases: spec.aliases ?? [],
       argumentMode: spec.argumentMode ?? 'parsed',
-      summary: spec.summary,
-      usage: spec.usage,
+      summary: withInvokedCliCommand(spec.summary),
+      usage: withInvokedCliCommand(spec.usage),
       // Include globals and conditional flags so discovery matches validation.
       flags: effectiveAllowedFlags(spec),
       positionalArgs: spec.positionalArgs ?? [],
       ...(spec.variadicPositional ? { variadicPositional: true } : {}),
       ...(spec.repeatableFlags ? { repeatableFlags: spec.repeatableFlags } : {}),
-      examples: spec.examples ?? [],
-      notes: spec.notes ?? []
+      examples: (spec.examples ?? []).map(withInvokedCliCommand),
+      notes: (spec.notes ?? []).map(withInvokedCliCommand)
     }))
     .sort((a, b) => a.command.localeCompare(b.command))
   return {
@@ -54,6 +62,6 @@ export function buildAgentContext(specs: CommandSpec[]): AgentContextSchema {
 export function formatAgentContextSummary(schema: AgentContextSchema): string {
   return [
     `${schema.commandCount} commands (schema v${schema.schemaVersion}).`,
-    'Run `orca agent-context --json` for the full machine-readable command schema.'
+    'Run `pih agent-context --json` for the full machine-readable command schema.'
   ].join('\n')
 }

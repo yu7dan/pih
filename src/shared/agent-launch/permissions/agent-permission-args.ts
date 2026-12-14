@@ -6,8 +6,6 @@ import { agentPermissionArgs, agentPermissionChoices } from './tui-agent-permiss
 import { tokenizeStartupCommand, type AgentStartupShell } from '../startup/tui-agent-startup-shell'
 import type { TuiAgent } from '../catalog/tui-agent'
 
-export const CODEX_PERMISSION_CONFIG_ROOTS = [] as const
-export const CLAUDE_VARIADIC: readonly string[] = []
 export const PERMISSION_LAUNCH_GRAMMARS: readonly AgentStartupShell[] = [
   'posix',
   'powershell',

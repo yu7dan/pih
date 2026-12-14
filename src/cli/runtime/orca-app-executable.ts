@@ -10,7 +10,11 @@ import {
 import { RuntimeClientError } from './connection/types'
 
 export function getExecutableAppArgs(executable: string): string[] {
-  const args = process.env.ORCA_APP_EXECUTABLE_NEEDS_APP_ROOT === '1' ? [resolveAppRoot()] : []
+  const args =
+    (process.env.PIH_APP_EXECUTABLE_NEEDS_APP_ROOT ??
+      process.env.ORCA_APP_EXECUTABLE_NEEDS_APP_ROOT) === '1'
+      ? [resolveAppRoot()]
+      : []
   if (needsElectronNoSandbox(executable)) {
     args.push('--no-sandbox')
   }
@@ -39,7 +43,7 @@ export function resolveAppChildCwd(userDataPath: string): string {
 }
 
 export function resolveForegroundOrcaExecutable(): string {
-  const overrideExecutable = process.env.ORCA_APP_EXECUTABLE
+  const overrideExecutable = process.env.PIH_APP_EXECUTABLE ?? process.env.ORCA_APP_EXECUTABLE
   if (typeof overrideExecutable === 'string' && overrideExecutable.trim().length > 0) {
     return overrideExecutable
   }
@@ -63,7 +67,9 @@ export function stripElectronRunAsNode(env: NodeJS.ProcessEnv): NodeJS.ProcessEn
 /** The WSL CLI bridge sets these for one call; app terminals that inherit them misread their caller. */
 export function appLaunchEnv(): NodeJS.ProcessEnv {
   const env = stripElectronRunAsNode(process.env)
+  delete env.PIH_CLI_CWD
   delete env.ORCA_CLI_CWD
+  delete env.PIH_CLI_WSL_DISTRO
   delete env.ORCA_CLI_WSL_DISTRO
   return env
 }

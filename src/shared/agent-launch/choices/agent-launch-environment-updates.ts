@@ -32,7 +32,7 @@ function hasEnvPermission(agent: TuiAgent): boolean {
   return Object.keys(agentPermissionEnv(agent, 'full-access')).length > 0
 }
 
-/** A whole env record as its terminal gets it; for Goose, the bypass entry is the choice. */
+/** A whole env record as its terminal gets it; an env-carried permission choice is read from it. */
 export function legacyEnvUpdates(
   settings: AgentLaunchSettingsSource,
   agent: TuiAgent,
@@ -78,7 +78,7 @@ export function agentEnvironmentMutationUpdates(
   >,
   platform: NodeJS.Platform
 ): AgentLaunchSettingsSource {
-  // Edits the env the terminal gets, so removing Goose's published bypass entry means own.
+  // Edits the env the terminal gets, so removing a published permission entry means own.
   const env = { ...resolveTuiAgentLaunchEnv(mutation.agent, settings, platform) }
   // Windows environment names are case insensitive on the execution host.
   for (const name of Object.keys(env)) {

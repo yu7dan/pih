@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest'
 import {
-  describeAutomationEventTrigger,
   formatAutomationEventTrigger,
   offeredEvents,
   parseAutomationEventTrigger
@@ -35,15 +34,6 @@ describe('--on trigger specs', () => {
       'linear.issue_created in="Core Platform,Mobile Apps"'
     )
     expect(parseAutomationEventTrigger(formatAutomationEventTrigger(spaced))).toEqual(spaced)
-  })
-
-  it('says "1 minute" for a calendar rule one minute before an event', () => {
-    const describeBefore = (before: number) =>
-      describeAutomationEventTrigger(
-        parseAutomationEventTrigger(`calendar.starting_soon before=${before}`)
-      )
-    expect(describeBefore(1)).toBe('1 minute before an event on the primary calendar starts')
-    expect(describeBefore(15)).toBe('15 minutes before an event on the primary calendar starts')
   })
 
   it('parses and formats webhook filters for a new hook', () => {
@@ -98,8 +88,6 @@ describe('--on trigger specs', () => {
     ['slack.mentioned in=C1 in=C2', 'needs one value for in='],
     ['slack.mentioned contains=', 'needs one value for contains='],
     ['slack.message subject="   "', 'needs one value for subject='],
-    ['gmail.new_email from=,', 'needs from= to list addresses or domains'],
-    ['gmail.new_email to=,', 'needs to= to list addresses'],
     ['webhook.call in=C0123', 'Unknown filter "in="'],
     ['webhook.call where="body.action ~ x"', 'where= takes "<path> <op> <value>"'],
     ['webhook.call where="body.draft exists false"', 'where="body.draft exists" takes no value'],

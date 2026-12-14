@@ -155,7 +155,7 @@ export async function relocateServeSupervisor(
     return 'already-relocated'
   }
   // Dev and overridden executables are not swapped by app updates.
-  const override = deps.env.ORCA_APP_EXECUTABLE
+  const override = deps.env.PIH_APP_EXECUTABLE ?? deps.env.ORCA_APP_EXECUTABLE
   if (
     deps.env.ELECTRON_RUN_AS_NODE !== '1' ||
     (typeof override === 'string' && override.trim().length > 0) ||

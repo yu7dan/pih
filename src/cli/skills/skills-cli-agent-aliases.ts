@@ -3,11 +3,6 @@ import {
   type SkillInstallProviderId
 } from '../../shared/skills/installation/skill-install-providers'
 
-const CANONICAL_PROVIDER_BY_SKILLS_CLI_KEY = new Map<string, SkillInstallProviderId>([
-  ['claude-code', 'claude'],
-  ['opencode', 'opencode']
-])
-
 export function skillsCliAgentAliases(
   agentKeys: Readonly<Record<string, string | null>>
 ): ReadonlyMap<string, SkillInstallProviderId> {
@@ -23,12 +18,10 @@ export function skillsCliAgentAliases(
 
   const aliases = new Map<string, SkillInstallProviderId>()
   for (const [key, providers] of providersByKey) {
-    const canonical =
-      providers.length === 1 ? providers[0] : CANONICAL_PROVIDER_BY_SKILLS_CLI_KEY.get(key)
-    if (!canonical || !providers.includes(canonical)) {
+    if (providers.length !== 1) {
       throw new Error(`Skills CLI agent key "${key}" needs an explicit canonical provider.`)
     }
-    aliases.set(key, canonical)
+    aliases.set(key, providers[0])
   }
   return aliases
 }

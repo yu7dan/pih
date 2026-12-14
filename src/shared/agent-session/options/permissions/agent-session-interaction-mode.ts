@@ -39,12 +39,12 @@ export function structuredAgentSessionInteractionDescriptor(
 
 /** Exact commands only; skill picks and unsupported hosts are classified by the caller. */
 export function agentSessionInteractionCommand(
-  agent: string,
+  _agent: string,
   draft: string
 ): AgentSessionInteractionMode | null {
   draft = draft.trimEnd()
   if (draft === '/plan') {
     return 'plan'
   }
-  return draft === '/default' && agent === 'codex' ? 'default' : null
+  return null
 }
