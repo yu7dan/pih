@@ -80,6 +80,6 @@ it('names the paired server when it refuses a follow-up for an agent it lacks', 
   ).catch((error: unknown) => error)
   expect(refused).toMatchObject({
     code: 'worker_agent_unavailable',
-    message: expect.stringContaining("Codex isn't installed on g16")
+    message: expect.stringContaining("Pi isn't installed on g16")
   })
 })
