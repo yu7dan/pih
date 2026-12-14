@@ -5,25 +5,7 @@ import { resolveExplicitTerminalTitleAgentType } from '../../../../../../shared/
 import type { PaneForegroundAgentEntry } from '@/store/slices/agent-status/pane-authority/pane-foreground-agent'
 
 export const TITLE_AGENT_LABEL_TO_TYPE: Record<string, AgentType> = {
-  'Claude Code': 'claude',
-  OpenClaude: 'openclaude',
-  Codex: 'codex',
-  'Gemini CLI': 'gemini',
-  'GitHub Copilot': 'copilot',
-  Grok: 'grok',
-  Devin: 'devin',
-  Jcode: 'jcode',
-  Antigravity: 'antigravity',
-  OpenCode: 'opencode',
-  'MiniMax Code': 'minimax-code',
-  Aider: 'aider',
-  Cursor: 'cursor',
-  Droid: 'droid',
-  Hermes: 'hermes',
-  'DeepSeek Build': 'dsb',
-  'DeepSeek Harness': 'dsh',
-  Pi: 'pi',
-  OMP: 'omp'
+  Pi: 'pi'
 }
 
 export function resolveTitleDerivedAgentType(
@@ -31,11 +13,7 @@ export function resolveTitleDerivedAgentType(
   _label: string,
   _ownerAgentType?: AgentType | null
 ): AgentType | null {
-  const admittedAgent = resolveExplicitTerminalTitleAgentType(title)
-  return admittedAgent
-    ? (Object.values(TITLE_AGENT_LABEL_TO_TYPE).find((agent) => agent === admittedAgent) ??
-        'unknown')
-    : null
+  return resolveExplicitTerminalTitleAgentType(title) === 'pi' ? 'pi' : null
 }
 
 /** The pane's foreground-process read as the tracker publishes it; routing fields are omitted. */

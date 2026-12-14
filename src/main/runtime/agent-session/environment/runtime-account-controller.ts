@@ -56,11 +56,6 @@ export class RuntimeAccountController {
   private commitMessageAgentEnvironment: CommitMessageAgentEnvironmentResolvers | null = null
   private readonly hostAccounts = new HostAccountLaunchEnvState(() => this.services !== null)
 
-  constructor(
-    private readonly onClaudeAccountSelected: (change: unknown) => Promise<unknown> = async () =>
-      undefined
-  ) {}
-
   setServices(services: RuntimeAccountServices): void {
     this.services = services
   }
@@ -82,7 +77,9 @@ export class RuntimeAccountController {
     persist: (launchEnv: HostAccountLaunchEnv) => void,
     options: { expectDesktopPush?: boolean; refreshClaudeProfile?: HostClaudeProfileRefresh } = {}
   ): void {
-    this.hostAccounts.restoreHostLaunchEnv(saved, persist, options)
+    this.hostAccounts.restoreHostLaunchEnv(saved, persist, {
+      expectDesktopPush: options.expectDesktopPush
+    })
   }
 
   prepareHostAgentLaunch(agent: string | null | undefined): Promise<void> {
@@ -168,7 +165,6 @@ export class RuntimeAccountController {
       answersAskId?: string
     } = {}
   ): Promise<ClaudeAccountSelectResult> {
-    void this.onClaudeAccountSelected
     return emptyClaudeAccounts()
   }
 
@@ -224,15 +220,14 @@ export class RuntimeAccountController {
     return emptyCodexAccounts()
   }
 
-  async renameAccount(
-    _provider: string,
-    _id: string,
-    _name: string | null
-  ): Promise<unknown> {
+  async renameAccount(_provider: string, _id: string, _name: string | null): Promise<unknown> {
     return undefined
   }
 
-  async addCodexFromHome(_sourceHome: string, _target?: unknown): Promise<CodexRateLimitAccountsState> {
+  async addCodexFromHome(
+    _sourceHome: string,
+    _target?: unknown
+  ): Promise<CodexRateLimitAccountsState> {
     return emptyCodexAccounts()
   }
 
