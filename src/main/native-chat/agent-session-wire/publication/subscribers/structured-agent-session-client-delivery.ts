@@ -38,6 +38,7 @@ import {
   StructuredAgentSessionTurnCompletionFeed,
   type StructuredAgentSessionTurnCompletionSubscriber as TurnCompletionSubscriber
 } from '../../observations/structured-agent-session-turn-completion-feed'
+import { extensionUiWiring } from '../../extension-ui/structured-agent-session-extension-ui'
 
 export class StructuredAgentSessionClientDelivery {
   readonly subscribers: AgentSessionSubscribers
@@ -46,6 +47,7 @@ export class StructuredAgentSessionClientDelivery {
   private readonly savedStatus
   private readonly statusFeed
   private readonly turnCompletionFeed
+  private readonly extensionUi = extensionUiWiring((id) => this.subscribers.extensionUiChanged(id))
   readonly requestFailures
   private readonly sendSettlement
   private readonly commandReads = createStructuredAgentSessionCommandReads(() => this.deps())
@@ -106,6 +108,7 @@ export class StructuredAgentSessionClientDelivery {
     )
     this.waitForSendSettlement = this.sendSettlement.wait
     this.subscribers = new AgentSessionSubscribers({
+      ...this.extensionUi.hooks,
       ...(readLiveText ? { readLiveText } : {}),
       readForkJournal: (id) => this.sessions.get(id)?.journal,
       readSessionJournal: (id) => this.sessions.get(id)?.journal,
@@ -266,11 +269,11 @@ export class StructuredAgentSessionClientDelivery {
 
   readStatusSummary = (id: string) => this.statusFeed.readPublished(id)
   readPublishedWork = (id: string) => this.statusFeed.readPublishedWork(id)
-  subscribeTurnCompletions = (sub: TurnCompletionSubscriber) =>
-    this.turnCompletionFeed.subscribe(sub)
+  subscribeTurnCompletions = (s: TurnCompletionSubscriber) => this.turnCompletionFeed.subscribe(s)
 
   /** Closing handles retains session-list rows; agent-status retains them only while tabs need them. */
   closeSession(sessionId: string, options: { listed: boolean }): void {
+    this.extensionUi.clear(sessionId)
     this.subscribers.contextUsage.publish(sessionId, null)
     this.publications?.publish(sessionId, 'detach')
     this.requestFailures.forget(sessionId)

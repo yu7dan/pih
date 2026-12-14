@@ -164,6 +164,30 @@ export class AgentSessionSubscribers {
     }
   }
 
+  /** Ingest one non-modal extension UI event through the host-owned session store. */
+  publishExtensionUi(
+    sessionId: string,
+    event: Parameters<NonNullable<AgentSessionSubscribersHooks['publishExtensionUi']>>[1]
+  ): void {
+    this.hooks.publishExtensionUi?.(sessionId, event)
+  }
+
+  /** Deliver a changed extension UI publication without waiting for journal activity. */
+  extensionUiChanged(sessionId: string): void {
+    const hostNow = this.now()
+    for (const subscriber of this.subscribers(sessionId)) {
+      this.enqueue(subscriber, () =>
+        this.frames.emit(subscriber, {
+          type: 'batch',
+          sessionId,
+          batch: emptyAgentSessionBatch(subscriber.cursor),
+          fence: subscriber.fence,
+          hostNow
+        })
+      )
+    }
+  }
+
   publish(
     sessionId: string,
     journal: AgentSessionJournal,

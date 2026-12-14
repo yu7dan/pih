@@ -22,6 +22,7 @@ import { useBotHomeRuleApplies } from '@/lib/bot-host-status'
 import { NativeChatSettingsButton } from '../../appearance/NativeChatSettingsButton'
 import type { NativeChatStructuredViewProps } from '../../native-chat-view-types'
 import type { NativeChatHandOff } from './use-native-chat-hand-off'
+import { useNativeChatExtensionUiTitle } from '../../extension-ui/use-native-chat-extension-ui'
 
 const HEADER_STYLE: React.CSSProperties & Record<'--orca-pane-title-bg', string> = {
   '--orca-pane-title-bg': 'var(--chat-canvas)'
@@ -53,6 +54,7 @@ export function NativeChatPaneHeader({
       state.unifiedTabsByWorktree[worktreeId]?.find((entry) => entry.id === tabId)?.executionHostId
   )
   const bot = useBotForChatTab(worktreeId, tabHostId)
+  const extensionTitle = useNativeChatExtensionUiTitle(nativeChat.sessionId)
   // A bot's chats stay native chats.
   const onBotPage = bot !== null
   const homeRule = useBotHomeRuleApplies(bot)
@@ -96,6 +98,15 @@ export function NativeChatPaneHeader({
     >
       {homeOf !== null && bot ? (
         <BotHomeBanner bot={bot} note={homeNote} opensPage={sharedHost === null} />
+      ) : null}
+      {extensionTitle ? (
+        <span
+          data-native-chat-extension-title=""
+          title={extensionTitle}
+          className="mr-2 min-w-0 flex-1 truncate text-xs font-medium text-chat-foreground"
+        >
+          {extensionTitle}
+        </span>
       ) : null}
       <div className="pane-title-actions ml-auto flex shrink-0 items-center gap-0">
         {handOff && focused ? (

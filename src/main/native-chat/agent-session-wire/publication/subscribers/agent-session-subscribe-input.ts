@@ -12,6 +12,10 @@ import type { ForkMarker } from '../history/agent-session-fork-marker'
 import type { HistoryReader } from '../history/agent-session-history-page-bounds'
 import type { AgentJournalCursor } from '../../../../../shared/agent-session/journal/agent-session-journal-identity'
 import type { AgentSessionSubscribeEvent } from '../../../../../shared/agent-session/agent-session-wire'
+import type {
+  NativeChatExtensionUiEvent,
+  NativeChatExtensionUiPublication
+} from '../../../../../shared/native-chat/extension-ui'
 import type { SubscriberHostWork, SubscriberLiveRow } from './agent-session-subscriber-live-text'
 
 export type AgentSessionSubscribeInput = {
@@ -80,6 +84,8 @@ export type Subscriber = {
   SubscriberFieldState
 
 export type AgentSessionSubscribersHooks = SubscriberFieldHooks & {
+  readExtensionUi?: (sessionId: string) => NativeChatExtensionUiPublication | null
+  publishExtensionUi?: (sessionId: string, event: NativeChatExtensionUiEvent) => void
   readLiveText?: (sessionId: string, readers?: LiveTextReaders) => readonly AgentJournalRenderItem[]
   readForkMarker?: (sessionId: string) => ForkMarker | undefined
   readForkJournal?: (sessionId: string) => AgentSessionJournal | undefined

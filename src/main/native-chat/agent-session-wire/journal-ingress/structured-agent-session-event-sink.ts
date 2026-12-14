@@ -12,6 +12,7 @@ import type {
   AgentSessionTurnActivity
 } from '../../../../shared/agent-session/agent-session-wire'
 import type { AgentSessionContextUsage } from '../../../../shared/agent-session/conversation-context/agent-session-context-usage'
+import type { NativeChatExtensionUiEvent } from '../../../../shared/native-chat/extension-ui'
 import type { StructuredAgentSessionPublishOptions } from './structured-agent-session-dispatch'
 export type { StructuredAgentSessionPublishOptions } from './structured-agent-session-dispatch'
 import type { SqlAgentSessionJournal } from '../../agent-session-journal/journal-sql-store'
@@ -180,6 +181,7 @@ export type StructuredAgentSessionEventTarget = {
   publish: (activity?: AgentSessionTurnActivity | null) => void
   publishPromptSuggestion?: (suggestion: AgentSessionPromptSuggestion | null) => void
   publishContextUsage?: (contextUsage: AgentSessionContextUsage | null) => void
+  publishExtensionUi?: (event: NativeChatExtensionUiEvent) => void
   /** Who is subscribed; `read` runs only when one of them can take what it reads. Null for nobody. */
   liveTextReaders?: () => LiveTextReaders | null
   publishLiveText?: (read: LiveTextRead) => void
@@ -266,9 +268,7 @@ export function createDeferredStructuredAgentSessionEventSink(deps: {
     })
   }
 
-  const publish = (
-    options: StructuredAgentSessionPublishOptions = {}
-  ): StructuredAgentSessionSinkAdmission =>
+  const publish = (options: StructuredAgentSessionPublishOptions = {}) =>
     queue.submit({
       bytes: 1,
       publicationKey: options.coalescingKey ?? 'publish',
@@ -277,9 +277,7 @@ export function createDeferredStructuredAgentSessionEventSink(deps: {
 
   const appendItem = createStructuredAgentSessionItemAppend(queue)
 
-  const appendTombstone = (
-    identity: AgentJournalItemIdentity
-  ): StructuredAgentSessionSinkAdmission =>
+  const appendTombstone = (identity: AgentJournalItemIdentity) =>
     queue.submit({
       bytes: Buffer.byteLength(agentJournalItemKey(identity), 'utf8') + 256,
       run: (bound) => bound.journal.appendTombstone(identity, { fence: bound.fence })
