@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Progress } from '@/components/ui/progress'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { useNativeChatCompactControl } from '../composer/controls/native-chat-compact-context'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import {
@@ -110,6 +113,29 @@ export function NativeChatContextUsageRing({
     : t('components.native-chat.contextUsage.percentLabel', 'Context {{percent}}% used', {
         percent
       })
+  const compactControl = useNativeChatCompactControl()
+  const [instructions, setInstructions] = useState('')
+  const [compacting, setCompacting] = useState(false)
+  const [compactFailed, setCompactFailed] = useState(false)
+  const runCompact = (): void => {
+    if (!compactControl.compact || compacting) {
+      return
+    }
+    setCompacting(true)
+    setCompactFailed(false)
+    void compactControl
+      .compact(instructions.trim() || undefined)
+      .then((accepted) => {
+        if (accepted) {
+          setInstructions('')
+          setOpen(false)
+        } else {
+          setCompactFailed(true)
+        }
+      })
+      .catch(() => setCompactFailed(true))
+      .finally(() => setCompacting(false))
+  }
   const { open, setOpen, setOpenAfterHover } = useContextCardOpen()
   const rows = keyContextUsageRows(usage.rows)
   const counted = rows.filter(({ row }) => !row.deferred)
@@ -219,6 +245,48 @@ export function NativeChatContextUsageRing({
                   'Estimated from the last response.'
                 )}
               </p>
+            ) : null}
+            {compactControl.compact ? (
+              <div className="mt-3 border-t border-border pt-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-medium text-foreground">
+                    {t('components.native-chat.contextUsage.compactTitle', 'Compact context')}
+                  </span>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="xs"
+                    disabled={compacting}
+                    onClick={runCompact}
+                  >
+                    {compacting
+                      ? t('components.native-chat.contextUsage.compacting', 'Compacting…')
+                      : t('components.native-chat.contextUsage.compact', 'Compact')}
+                  </Button>
+                </div>
+                <Input
+                  value={instructions}
+                  disabled={compacting}
+                  onChange={(event) => setInstructions(event.target.value)}
+                  placeholder={t(
+                    'components.native-chat.contextUsage.compactInstructions',
+                    'Optional focus for the summary'
+                  )}
+                  aria-label={t(
+                    'components.native-chat.contextUsage.compactInstructions',
+                    'Optional focus for the summary'
+                  )}
+                  className="mt-2 h-7 text-xs"
+                />
+                {compactFailed ? (
+                  <p role="alert" className="mt-1.5 text-2xs text-destructive">
+                    {t(
+                      'components.native-chat.contextUsage.compactFailed',
+                      'Compaction was not accepted. Try again.'
+                    )}
+                  </p>
+                ) : null}
+              </div>
             ) : null}
           </div>
         </PopoverContent>

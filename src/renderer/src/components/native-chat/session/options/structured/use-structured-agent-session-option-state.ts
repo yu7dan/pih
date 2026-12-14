@@ -26,6 +26,7 @@ import {
 } from '@/runtime/native-chat/host-capabilities/structured-agent-session-host-capability'
 import { callStructuredAgentSession } from '@/runtime/native-chat/requests/structured-agent-session-call'
 import { recomputeOn } from '@/lib/recompute-on'
+import { readPiAutoCompactionEnabled } from '../controls/native-chat-auto-compaction-option'
 import { createStructuredAgentSessionOptionsReadOwner } from '../../../../../../../shared/agent-session/options/reconciliation/structured-agent-session-options-read-owner'
 
 import { firstFrameOptionState } from './structured-agent-session-option-first-frame'
@@ -100,6 +101,7 @@ export function useStructuredAgentSessionOptionState(args: {
             contextUsage: acceptedSupport.result.contextUsage,
             acceptsImages: acceptedSupport.result.acceptsImages,
             steering: acceptedSupport.result.steering,
+            autoCompactionEnabled: readPiAutoCompactionEnabled(acceptedSupport.result),
             canSwitchAccount: acceptedSupport.result.canSwitchAccount === true,
             rewind: acceptedSupport.result.rewind ?? {
               supported: false as const,

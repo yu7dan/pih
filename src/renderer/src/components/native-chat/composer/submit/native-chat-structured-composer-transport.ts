@@ -68,6 +68,8 @@ export type NativeChatStructuredComposerTransport = {
   }
   /** `/btw`; absent where Orca can't fork this chat, so the command stays the agent's. */
   sideChat?: NativeChatSideChat
+  /** Pi `/compact` with optional instructions; absent where the host can't compact this chat. */
+  compact?: (instructions?: string) => Promise<boolean>
   /** Present only where the host manages this agent's MCP servers; `/mcp` opens Orca's MCP tray. */
   mcpPanel?: NativeChatMcpTrayState & { agent: string; agentLabel: string }
   /** Present only where this chat can fork; `run` answers with a notice when it didn't fork. */

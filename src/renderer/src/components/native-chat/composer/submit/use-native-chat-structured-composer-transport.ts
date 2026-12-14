@@ -154,8 +154,17 @@ export function useNativeChatStructuredComposerTransport(args: {
             ? threadGoal.change(change)
             : Promise.resolve('refused')
       : null
+    const compact =
+      controller.conversationCommands?.includes('compact') === true &&
+      controller.runConversationCommand
+        ? async (instructions?: string): Promise<boolean> => {
+            const outcome = await controller.runConversationCommand?.('compact', instructions)
+            return outcome?.accepted === true
+          }
+        : undefined
     return {
       mcpPanel,
+      ...(compact ? { compact } : {}),
       fork: nativeChatForkCommand({ fork, sideChat }, controller.isWorking, props.agent),
       capturePresentation: controller.capturePresentation,
       ...(sideChat ? { sideChat } : {}),
