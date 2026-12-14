@@ -6,10 +6,11 @@ import { translate } from '@/i18n/i18n'
 import { sessionTreeUnsupportedActionHint } from './session-tree-copy'
 import { buildSessionTreeGraph } from './session-tree-graph'
 import {
-  SESSION_TREE_RPC_METHODS,
+  SESSION_TREE_RPC_METHOD,
   normalizeSessionTreeActionOutcome,
   normalizeSessionTreeReadResult,
   resolveSessionTreeActions,
+  sessionTreeActionErrorReason,
   sessionTreeActionParams,
   sessionTreeErrorReason,
   sessionTreeErrorMessage,
@@ -69,6 +70,7 @@ export function usePiSessionTreeSource(input: {
   const [snapshot, setSnapshot] = useState<Snapshot>(IDLE)
   const [refreshing, setRefreshing] = useState(false)
   const [pendingAction, setPendingAction] = useState<PendingAction | null>(null)
+  const [blockedActions, setBlockedActions] = useState<Set<SessionTreeActionKind>>(() => new Set())
   const [revision, setRevision] = useState(0)
   const targetRef = useRef(target)
   targetRef.current = target
@@ -81,6 +83,7 @@ export function usePiSessionTreeSource(input: {
       requestRef.current += 1
       scopeRef.current = null
       setRefreshing(false)
+      setBlockedActions(new Set())
       setSnapshot(IDLE)
       return
     }
@@ -99,6 +102,7 @@ export function usePiSessionTreeSource(input: {
     const scopeChanged = scopeRef.current !== scopeKey
     if (scopeChanged) {
       scopeRef.current = scopeKey
+      setBlockedActions(new Set())
       setSnapshot({ status: 'loading', state: null, error: null, unavailableReason: null })
     }
     const seq = ++requestRef.current
@@ -109,7 +113,7 @@ export function usePiSessionTreeSource(input: {
       try {
         const raw = await callStructuredAgentSession<unknown>(
           targetRef.current,
-          SESSION_TREE_RPC_METHODS.read,
+          SESSION_TREE_RPC_METHOD,
           sessionTreeReadParams(sessionId)
         )
         if (seq !== requestRef.current) {
@@ -188,13 +192,24 @@ export function usePiSessionTreeSource(input: {
     () => (snapshot.state ? buildSessionTreeGraph(snapshot.state) : null),
     [snapshot.state]
   )
-  const actions = useMemo<SessionTreeActions>(
-    () =>
-      snapshot.status === 'ready'
-        ? resolveSessionTreeActions(snapshot.state?.capabilities, snapshot.state?.actions)
-        : DISABLED_ACTIONS,
-    [snapshot.state, snapshot.status]
-  )
+  const actions = useMemo<SessionTreeActions>(() => {
+    if (snapshot.status !== 'ready') {
+      return DISABLED_ACTIONS
+    }
+    const resolved = resolveSessionTreeActions(
+      snapshot.state?.capabilities,
+      snapshot.state?.actions
+    )
+    if (blockedActions.size === 0) {
+      return resolved
+    }
+    return {
+      selectLeaf: resolved.selectLeaf && !blockedActions.has('selectLeaf'),
+      fork: resolved.fork && !blockedActions.has('fork'),
+      rewind: resolved.rewind && !blockedActions.has('rewind'),
+      setLabel: resolved.setLabel && !blockedActions.has('setLabel')
+    }
+  }, [blockedActions, snapshot.state, snapshot.status])
   const actionsRef = useRef(actions)
   actionsRef.current = actions
 
@@ -223,16 +238,19 @@ export function usePiSessionTreeSource(input: {
       try {
         const raw = await callStructuredAgentSession<unknown>(
           targetRef.current,
-          SESSION_TREE_RPC_METHODS[kind],
+          SESSION_TREE_RPC_METHOD,
           sessionTreeActionParams(kind, sessionId, entryId, label)
         )
         const outcome = normalizeSessionTreeActionOutcome(kind, raw)
-        if (outcome.ok && !outcome.cancelled) {
+        if (!outcome.ok && outcome.reason === 'unsupported') {
+          setBlockedActions((previous) => new Set(previous).add(kind))
+        } else if (outcome.ok && !outcome.cancelled) {
           setRevision((value) => value + 1)
         }
         return outcome
       } catch (error) {
-        if (sessionTreeErrorReason(error) === 'unsupported') {
+        if (sessionTreeActionErrorReason(kind, error) === 'unsupported') {
+          setBlockedActions((previous) => new Set(previous).add(kind))
           return {
             ok: false,
             reason: 'unsupported',

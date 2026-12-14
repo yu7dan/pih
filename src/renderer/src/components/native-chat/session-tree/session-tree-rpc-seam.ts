@@ -11,24 +11,26 @@ import type {
 } from './session-tree-types'
 
 /**
- * Main-process RPC seam owned by Engine B (Packet B router/IPC/preload wiring).
- * Method names and params are the single place to align once Engine B lands:
- *   agentSession.sessionTree        { sessionId } -> PiRpcTreeResult<PiRpcSessionTreeState>
- *   agentSession.sessionTreeSelectLeaf { sessionId, entryId } -> PiRpcTreeResult<PiRpcCancelledAnswer>
- *   agentSession.sessionTreeFork    { sessionId, entryId } -> PiRpcTreeResult<PiRpcForkAnswer>
- *   agentSession.sessionTreeRewind  { sessionId, entryId } -> PiRpcTreeResult<PiRpcCancelledAnswer>
- *   agentSession.sessionTreeLabel   { sessionId, entryId, label: string | null } -> PiRpcTreeResult<unknown>
+ * Engine B wire seam: one RPC (`agentSession.sessionTree`) with a discriminated `action` payload,
+ * matching `StructuredAgentSessionTreeParams` (src/shared/rpc-contract/structured-agent-session).
+ * Landed actions on yu7dan/pih-wave3-packet-b: state, entries, forkMessages, fork, clone,
+ * switchSession, newSession, exportHtml, setSessionName.
+ * Renderer-only extension actions still needed from Engine B so branch switch, rewind and labels
+ * work end to end: `selectLeaf` (Pi set leaf), `rewind`, `setLabel` (Pi set_label). Until the
+ * union accepts them the hook disables those actions after the host refuses them.
  */
-export const SESSION_TREE_RPC_METHODS = {
-  read: 'agentSession.sessionTree',
-  selectLeaf: 'agentSession.sessionTreeSelectLeaf',
-  fork: 'agentSession.sessionTreeFork',
-  rewind: 'agentSession.sessionTreeRewind',
-  setLabel: 'agentSession.sessionTreeLabel'
+export const SESSION_TREE_RPC_METHOD = 'agentSession.sessionTree'
+
+export const SESSION_TREE_RPC_ACTIONS = {
+  read: 'state',
+  selectLeaf: 'selectLeaf',
+  fork: 'fork',
+  rewind: 'rewind',
+  setLabel: 'setLabel'
 } as const
 
 export function sessionTreeReadParams(sessionId: string): Record<string, unknown> {
-  return { sessionId }
+  return { action: SESSION_TREE_RPC_ACTIONS.read, sessionId }
 }
 
 export function sessionTreeActionParams(
@@ -37,7 +39,8 @@ export function sessionTreeActionParams(
   entryId: string,
   label?: string | null
 ): Record<string, unknown> {
-  return kind === 'setLabel' ? { sessionId, entryId, label: label ?? null } : { sessionId, entryId }
+  const base = { action: SESSION_TREE_RPC_ACTIONS[kind], sessionId, entryId }
+  return kind === 'setLabel' ? { ...base, label: label ?? null } : base
 }
 
 const MAX_TREE_NODES = 200_000
@@ -258,8 +261,23 @@ export function normalizeSessionTreeActionOutcome(
   }
   const message = stringField(record, 'message') ?? undefined
   const cancelled = record.cancelled === true
-  if (kind === 'fork' && typeof record.text === 'string' && record.text.trim().length > 0) {
-    return { ok: true, message: record.text.trim(), ...(cancelled ? { cancelled: true } : {}) }
-  }
+  // A fork answer's `text` is the forked prompt, not status copy; the panel words the success itself.
   return { ok: true, ...(message ? { message } : {}), ...(cancelled ? { cancelled: true } : {}) }
+}
+
+/** Optional tree actions (not yet in every host union) fail as invalid_argument; treat as unsupported. */
+export function sessionTreeActionErrorReason(
+  kind: SessionTreeActionKind,
+  error: unknown
+): 'unsupported' | 'failed' {
+  if (sessionTreeErrorReason(error) === 'unsupported') {
+    return 'unsupported'
+  }
+  if (kind !== 'fork') {
+    const code = asRecord(error)?.code
+    if (code === 'invalid_argument' || code === 'bad_request' || code === 'method_not_found') {
+      return 'unsupported'
+    }
+  }
+  return 'failed'
 }

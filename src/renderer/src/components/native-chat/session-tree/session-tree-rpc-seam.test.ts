@@ -4,6 +4,7 @@ import {
   normalizeSessionTreeActionOutcome,
   normalizeSessionTreeReadResult,
   resolveSessionTreeActions,
+  sessionTreeActionErrorReason,
   sessionTreeActionParams,
   sessionTreeErrorReason,
   sessionTreeReadParams
@@ -178,8 +179,7 @@ describe('session tree RPC seam', () => {
     expect(
       normalizeSessionTreeActionOutcome('fork', { cancelled: false, text: 'First prompt' })
     ).toEqual({
-      ok: true,
-      message: 'First prompt'
+      ok: true
     })
     expect(normalizeSessionTreeActionOutcome('selectLeaf', undefined)).toEqual({ ok: true })
 
@@ -190,21 +190,61 @@ describe('session tree RPC seam', () => {
     expect(sessionTreeErrorReason(new Error('Agent did not answer in time'))).toBe('failed')
   })
 
-  it('builds read and action params from the session and entry ids', () => {
-    expect(sessionTreeReadParams('s1')).toEqual({ sessionId: 's1' })
+  it('builds Engine B action payloads for the one sessionTree RPC', () => {
+    expect(sessionTreeReadParams('s1')).toEqual({ action: 'state', sessionId: 's1' })
     expect(sessionTreeActionParams('selectLeaf', 's1', 'e1')).toEqual({
+      action: 'selectLeaf',
+      sessionId: 's1',
+      entryId: 'e1'
+    })
+    expect(sessionTreeActionParams('fork', 's1', 'e1')).toEqual({
+      action: 'fork',
       sessionId: 's1',
       entryId: 'e1'
     })
     expect(sessionTreeActionParams('setLabel', 's1', 'e1', 'Bookmark')).toEqual({
+      action: 'setLabel',
       sessionId: 's1',
       entryId: 'e1',
       label: 'Bookmark'
     })
     expect(sessionTreeActionParams('setLabel', 's1', 'e1', null)).toEqual({
+      action: 'setLabel',
       sessionId: 's1',
       entryId: 'e1',
       label: null
+    })
+  })
+
+  it('treats a refused extension action as unsupported while fork stays a real failure', () => {
+    const invalidArgument = Object.assign(new Error('Invalid input: expected ...'), {
+      code: 'invalid_argument'
+    })
+    expect(sessionTreeActionErrorReason('setLabel', invalidArgument)).toBe('unsupported')
+    expect(sessionTreeActionErrorReason('selectLeaf', invalidArgument)).toBe('unsupported')
+    expect(sessionTreeActionErrorReason('rewind', invalidArgument)).toBe('unsupported')
+    expect(sessionTreeActionErrorReason('fork', invalidArgument)).toBe('failed')
+    expect(sessionTreeActionErrorReason('setLabel', new Error('Agent timed out'))).toBe('failed')
+  })
+
+  it('normalizes Engine B action envelopes with the action discriminator', () => {
+    expect(
+      normalizeSessionTreeActionOutcome('fork', {
+        ok: true,
+        action: 'fork',
+        value: { cancelled: false, text: 'First prompt' }
+      })
+    ).toEqual({ ok: true })
+    expect(
+      normalizeSessionTreeActionOutcome('selectLeaf', {
+        ok: true,
+        action: 'setSessionName',
+        value: { name: 'x' }
+      })
+    ).toEqual({ ok: true })
+    expect(normalizeSessionTreeReadResult({ ok: false, reason: 'not-live' })).toEqual({
+      kind: 'unavailable',
+      message: expect.any(String)
     })
   })
 })
