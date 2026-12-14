@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { vi } from 'vitest'
 import type { AgentStatusIpcPayload } from '../../../../../shared/agent-status/contracts/agent-status-ipc-payload'
 import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
+import type { TerminalAgent } from '../../../../../shared/agent-status/identity/terminal-agent'
 import type Database from '../../../../sqlite/sync-database'
 import { OrcaRuntimeService } from '../../../orca-runtime'
 import type { RuntimeWorktreeScanResult } from '../../../workspaces/catalog/repo-worktree-resolution-scan'
@@ -38,6 +39,10 @@ export const SECOND_LAUNCH_TOKEN = 'mailbox-consistency-second-launch'
 export const WORKTREE_ID = 'repo-mailbox::/tmp/mailbox'
 export const LAUNCH_TOKEN = 'mailbox-consistency-launch'
 export const temporaryDirectories: string[] = []
+
+function fixtureAgentTitle(agent: string | undefined): string {
+  return agent === 'codex' ? 'Codex' : agent === 'claude' ? 'Claude Code' : 'Pi'
+}
 
 export function createDatabase(prefix: string): OrchestrationDb {
   const directory = mkdtempSync(join(tmpdir(), prefix))
@@ -216,7 +221,7 @@ export async function createRuntime(
       {
         tabId: TAB_ID,
         worktreeId: WORKTREE_ID,
-        title: 'Pi',
+        title: fixtureAgentTitle(options.launchAgent),
         activeLeafId: LEAF_ID,
         layout: null
       }
@@ -253,7 +258,7 @@ export async function registerSecondPane(
             {
               tabId: TAB_ID,
               worktreeId: WORKTREE_ID,
-              title: 'Pi',
+              title: fixtureAgentTitle(options.launchAgent),
               activeLeafId: LEAF_ID,
               layout: null
             }
@@ -290,9 +295,12 @@ export async function registerSecondPane(
   })
 }
 
-export async function driveToLiveIdle(runtime: OrcaRuntimeService): Promise<void> {
+export async function driveToLiveIdle(
+  runtime: OrcaRuntimeService,
+  agent: TerminalAgent = 'pi'
+): Promise<void> {
   await runtime.listTerminals()
-  runtime.onPtyData(PTY_ID, '\x1b]0;Pi done\x07', 1)
+  runtime.onPtyData(PTY_ID, `\x1b]0;${fixtureAgentTitle(agent)} done\x07`, 1)
   // Await the model's write chain so the chunk is parsed.
   await runtime.serializeMainTerminalBuffer(PTY_ID)
 }

@@ -81,7 +81,7 @@ function importReport(payload: Record<string, unknown>): string {
 
 it("names the paired server a worker's agent needs signing in on", () => {
   expect(importReport({ agent: 'pi', failureKind: 'notSignedIn' })).toBe(
-    "Claude on g16 isn't signed in: run `claude auth login` there.\nError: Claude is not signed in."
+    "Pi on g16 isn't signed in: run `pi` there.\nError: Claude is not signed in."
   )
 })
 
