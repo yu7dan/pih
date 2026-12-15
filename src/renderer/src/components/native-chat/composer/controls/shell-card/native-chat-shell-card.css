@@ -5,19 +5,19 @@
  * Source: style.css (smoked panel and light-edge recipes).
  */
 
-.nc-shell-card {
+.native-chat-shell-card {
   background-image: var(--pih-smoked-sheen, none);
 }
 
-.nc-shell-card[data-shell-status='running'] .nc-shell-card-log {
+.native-chat-shell-card[data-shell-status='running'] .native-chat-shell-card-log {
   position: relative;
 }
 
-.nc-shell-card[data-shell-status='running'] .nc-shell-card-live-dot {
-  animation: nc-shell-card-pulse 1.1s ease-in-out infinite;
+.native-chat-shell-card[data-shell-status='running'] .native-chat-shell-card-live-dot {
+  animation: native-chat-shell-card-pulse 1.1s ease-in-out infinite;
 }
 
-@keyframes nc-shell-card-pulse {
+@keyframes native-chat-shell-card-pulse {
   0%,
   100% {
     opacity: 0.35;
@@ -28,17 +28,17 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nc-shell-card[data-shell-status='running'] .nc-shell-card-live-dot {
+  .native-chat-shell-card[data-shell-status='running'] .native-chat-shell-card-live-dot {
     animation: none;
   }
 }
 
-:root[data-motion-tier='off'] .nc-shell-card .nc-shell-card-live-dot {
+:root[data-motion-tier='off'] .native-chat-shell-card .native-chat-shell-card-live-dot {
   animation: none;
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .nc-shell-card {
+  .native-chat-shell-card {
     background-image: none;
   }
 }

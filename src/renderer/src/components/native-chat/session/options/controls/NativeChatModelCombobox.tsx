@@ -115,7 +115,7 @@ export function NativeChatModelCombobox({
     )
   }
   return (
-    <div className="nc-model-picker relative" data-native-chat-model-picker="smoked">
+    <div className="native-chat-model-picker relative" data-native-chat-model-picker="smoked">
       <Command
         surface="inline"
         density="model"

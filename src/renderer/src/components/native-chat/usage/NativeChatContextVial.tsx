@@ -72,14 +72,17 @@ export function NativeChatContextVial({
     critical: false,
     tokens: null
   }
-  fractionRef.current = result.fraction
+
+  useEffect(() => {
+    fractionRef.current = result.fraction
+  }, [result.fraction])
 
   useEffect(() => {
     if (fallback) {
       return
     }
     const wave = waveRef.current
-    const surfaceY = liquidSurfaceY(fractionRef.current)
+    const surfaceY = liquidSurfaceY(result.fraction)
     if (!wave) {
       return
     }
@@ -104,7 +107,7 @@ export function NativeChatContextVial({
     }
     frame = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame)
-  }, [fallback, motionActive])
+  }, [fallback, motionActive, result.fraction])
 
   const surfaceY = liquidSurfaceY(result.fraction)
   const liquidHeight = Math.max(0, VIAL_INNER_BOTTOM + 2 - surfaceY)
@@ -160,7 +163,7 @@ export function NativeChatContextVial({
       data-context-vial-fill={result.fraction.toFixed(3)}
       aria-label={label}
       role="img"
-      className={cn('nc-vial', result.critical && 'nc-vial-critical', className)}
+      className={cn('native-chat-vial', result.critical && 'native-chat-vial-critical', className)}
       data-motion-active={motionActive ? 'true' : 'false'}
     >
       <svg
@@ -174,19 +177,19 @@ export function NativeChatContextVial({
             <path d={VIAL_TUBE_PATH} />
           </clipPath>
         </defs>
-        <path className="nc-vial-glass" d={VIAL_TUBE_PATH} />
+        <path className="native-chat-vial-glass" d={VIAL_TUBE_PATH} />
         <g clipPath={`url(#${clipId})`}>
           <rect
-            className="nc-vial-liquid"
+            className="native-chat-vial-liquid"
             x="0"
             y={surfaceY}
             width={VIAL_WIDTH}
             height={liquidHeight}
           />
-          <path ref={waveRef} className="nc-vial-wave" d={staticWavePath(surfaceY)} />
+          <path ref={waveRef} className="native-chat-vial-wave" d={staticWavePath(surfaceY)} />
         </g>
-        <path className="nc-vial-highlight" d="M2.7 4.2v10.4" />
-        <path className="nc-vial-rim" d="M5.6 1.4h4.8" />
+        <path className="native-chat-vial-highlight" d="M2.7 4.2v10.4" />
+        <path className="native-chat-vial-rim" d="M5.6 1.4h4.8" />
       </svg>
     </span>
   )

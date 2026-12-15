@@ -124,7 +124,7 @@ export function NativeChatEffortSlider({
 
   return (
     <div
-      className={cn('nc-effort-slider flex min-w-0 flex-1 items-center gap-2', className)}
+      className={cn('native-chat-effort-slider flex min-w-0 flex-1 items-center gap-2', className)}
       data-effort-energy={energy.toFixed(2)}
       data-effort-max={atMax ? 'true' : undefined}
       data-effort-motion={opticalMotion ? 'active' : 'still'}
@@ -275,7 +275,7 @@ export function NativeChatEffortSlider({
           aria-hidden
           className={cn(
             'absolute inset-x-0 top-1.5 h-4 overflow-hidden rounded-full bg-primary/20 transition-colors duration-[var(--motion-duration-fast)] ease-[var(--motion-ease-out)] motion-reduce:transition-none',
-            'nc-effort-track-facet',
+            'native-chat-effort-track-facet',
             !off && 'group-hover/effort:bg-primary/28',
             // With no thumb to carry the focus ring, the track carries the same one.
             unplaced &&
@@ -288,11 +288,11 @@ export function NativeChatEffortSlider({
             <span className="absolute inset-y-0 right-[calc(100%-11px)] w-[1000%] rounded-full bg-primary" />
           </span>
         </span>
-        <span aria-hidden className="nc-effort-starfield">
+        <span aria-hidden className="native-chat-effort-starfield">
           {EFFORT_STARFIELD.map((star) => (
             <span
               key={star.id}
-              className="nc-effort-star"
+              className="native-chat-effort-star"
               data-effort-star={star.id}
               style={{
                 left: `${(star.phase * 100).toFixed(2)}%`,
@@ -325,7 +325,7 @@ export function NativeChatEffortSlider({
           >
             <span
               aria-hidden
-              className="nc-effort-thumb-facet pointer-events-none absolute inset-0 rounded-full"
+              className="native-chat-effort-thumb-facet pointer-events-none absolute inset-0 rounded-full"
             />
           </span>
         </span>

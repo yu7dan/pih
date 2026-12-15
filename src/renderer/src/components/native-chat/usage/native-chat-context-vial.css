@@ -6,40 +6,40 @@
  * Source: vial-core.js (2D glass vial paint) and style.css (glass/light-edge recipe).
  */
 
-.nc-vial {
+.native-chat-vial {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--foreground) 18%, transparent));
 }
 
-.nc-vial-glass {
+.native-chat-vial-glass {
   fill: color-mix(in srgb, var(--primary) 7%, transparent);
   stroke: currentColor;
   stroke-width: 1.1;
 }
 
-.nc-vial-liquid {
+.native-chat-vial-liquid {
   fill: color-mix(in srgb, var(--primary) 78%, transparent);
 }
 
-.nc-vial-wave {
+.native-chat-vial-wave {
   fill: color-mix(in srgb, var(--primary) 58%, transparent);
 }
 
-.nc-vial-critical .nc-vial-glass {
+.native-chat-vial-critical .native-chat-vial-glass {
   stroke: var(--destructive);
 }
 
-.nc-vial-critical .nc-vial-liquid {
+.native-chat-vial-critical .native-chat-vial-liquid {
   fill: color-mix(in srgb, var(--destructive) 76%, transparent);
 }
 
-.nc-vial-critical .nc-vial-wave {
+.native-chat-vial-critical .native-chat-vial-wave {
   fill: color-mix(in srgb, var(--destructive) 56%, transparent);
 }
 
-.nc-vial-highlight {
+.native-chat-vial-highlight {
   fill: none;
   stroke: color-mix(in srgb, var(--foreground) 45%, transparent);
   stroke-width: 1;
@@ -47,35 +47,35 @@
   opacity: 0.55;
 }
 
-.nc-vial-rim {
+.native-chat-vial-rim {
   fill: none;
   stroke: var(--pih-light-edge-soft, transparent);
   stroke-width: 0.8;
   opacity: 0.9;
 }
 
-[data-pih-theme]:not([data-pih-theme='monochrome']) .nc-vial {
+[data-pih-theme]:not([data-pih-theme='monochrome']) .native-chat-vial {
   filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--pih-cut-glow) 34%, transparent));
 }
 
 /* The wave is driven by the component's solver only while motion is allowed and visible; */
 /* the CSS still state below keeps reduced-motion captures on the final frame. */
 @media (prefers-reduced-motion: reduce) {
-  .nc-vial .nc-vial-wave {
+  .native-chat-vial .native-chat-vial-wave {
     transition: none;
   }
 }
 
-:root[data-motion-tier='off'] .nc-vial .nc-vial-wave {
+:root[data-motion-tier='off'] .native-chat-vial .native-chat-vial-wave {
   transition: none;
 }
 
 @media (forced-colors: active) {
-  .nc-vial-glass {
+  .native-chat-vial-glass {
     stroke: CanvasText;
   }
-  .nc-vial-liquid,
-  .nc-vial-wave {
+  .native-chat-vial-liquid,
+  .native-chat-vial-wave {
     fill: Highlight;
   }
 }

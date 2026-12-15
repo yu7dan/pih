@@ -7,20 +7,20 @@
  * normalization idea only).
  */
 
-.nc-model-picker {
+.native-chat-model-picker {
   background-image: var(--pih-smoked-sheen, none);
 }
 
-.nc-model-picker [cmdk-group] {
+.native-chat-model-picker [cmdk-group] {
   background-image: var(--pih-inner-light-image, none);
 }
 
-.nc-model-picker [data-model-provider] .nc-model-provider {
+.native-chat-model-picker [data-model-provider] .native-chat-model-provider {
   letter-spacing: 0.02em;
 }
 
 [data-pih-theme]:not([data-pih-theme='monochrome'])
-  .nc-model-picker
+  .native-chat-model-picker
   [cmdk-item][data-current='true'] {
   box-shadow:
     inset 0 1px 0 var(--pih-light-edge-soft, transparent),
@@ -28,8 +28,8 @@
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .nc-model-picker,
-  .nc-model-picker [cmdk-group] {
+  .native-chat-model-picker,
+  .native-chat-model-picker [cmdk-group] {
     background-image: none;
   }
 }

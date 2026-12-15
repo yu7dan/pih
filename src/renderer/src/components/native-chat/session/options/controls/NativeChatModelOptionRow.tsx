@@ -43,11 +43,11 @@ export function NativeChatModelOptionRow({
         title={detail ? `${label} ${detail}` : label}
       >
         {provider ? (
-          <span className="nc-model-provider shrink-0 truncate text-2xs font-medium text-muted-foreground">
+          <span className="native-chat-model-provider shrink-0 truncate text-2xs font-medium text-muted-foreground">
             {provider}
           </span>
         ) : null}
-        <span className="nc-model-name min-w-0 truncate">{model}</span>
+        <span className="native-chat-model-name min-w-0 truncate">{model}</span>
         {/* The name gives way first, so long shared names keep their providers apart. */}
         {detail ? (
           <span className="min-w-0 shrink-[0.2] truncate text-xs text-muted-foreground">

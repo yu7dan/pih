@@ -7,22 +7,22 @@
  * (starfield ticks) and style.css (cut-crystal recipe via P1 --pih-cut-* tokens).
  */
 
-.nc-effort-slider {
-  --nc-effort-glow: var(--pih-cut-glow, transparent);
+.native-chat-effort-slider {
+  --native-chat-effort-glow: var(--pih-cut-glow, transparent);
 }
 
-.nc-effort-track-facet {
+.native-chat-effort-track-facet {
   background-image:
     linear-gradient(135deg, var(--pih-cut-facet-1), transparent 46%),
     linear-gradient(180deg, transparent 44%, var(--pih-cut-facet-3) 100%);
   opacity: 0.55;
 }
 
-.nc-effort-slider[data-effort-max='true'] .nc-effort-track-facet {
-  box-shadow: 0 0 12px color-mix(in srgb, var(--nc-effort-glow) 55%, transparent);
+.native-chat-effort-slider[data-effort-max='true'] .native-chat-effort-track-facet {
+  box-shadow: 0 0 12px color-mix(in srgb, var(--native-chat-effort-glow) 55%, transparent);
 }
 
-.nc-effort-starfield {
+.native-chat-effort-starfield {
   position: absolute;
   inset: 6px 0;
   overflow: hidden;
@@ -30,7 +30,7 @@
   pointer-events: none;
 }
 
-.nc-effort-star {
+.native-chat-effort-star {
   position: absolute;
   width: 2px;
   height: 2px;
@@ -40,15 +40,15 @@
   box-shadow: 0 0 4px color-mix(in srgb, var(--foreground) 55%, transparent);
 }
 
-.nc-effort-slider[data-effort-motion='active'] .nc-effort-star {
-  animation: nc-effort-star-drift 3.2s ease-in-out infinite alternate;
+.native-chat-effort-slider[data-effort-motion='active'] .native-chat-effort-star {
+  animation: native-chat-effort-star-drift 3.2s ease-in-out infinite alternate;
 }
 
-.nc-effort-slider[data-effort-motion='still'] .nc-effort-star {
+.native-chat-effort-slider[data-effort-motion='still'] .native-chat-effort-star {
   animation: none;
 }
 
-@keyframes nc-effort-star-drift {
+@keyframes native-chat-effort-star-drift {
   0% {
     transform: translateX(-2px);
   }
@@ -57,7 +57,7 @@
   }
 }
 
-.nc-effort-thumb-facet {
+.native-chat-effort-thumb-facet {
   background-image:
     linear-gradient(135deg, var(--pih-cut-facet-1), transparent 44%),
     linear-gradient(315deg, var(--pih-cut-facet-2), transparent 50%);
@@ -66,11 +66,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nc-effort-star {
+  .native-chat-effort-star {
     animation: none;
   }
 }
 
-:root[data-motion-tier='off'] .nc-effort-star {
+:root[data-motion-tier='off'] .native-chat-effort-star {
   animation: none;
 }

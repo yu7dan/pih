@@ -283,7 +283,7 @@ export function NativeChatComposerField({
             className={cn(
               // Use a constant container border so focus changes cannot flash it.
               'group/composer relative border p-1.5 shadow-xs',
-              !launch && 'nc-composer-card pih-rim pih-light-edge',
+              !launch && 'native-chat-composer-card pih-rim pih-light-edge',
               // Inside the queue card, no rounder than the card around it.
               editSession ? 'rounded-lg' : 'rounded-xl',
               // A joined card above makes the two one shape.

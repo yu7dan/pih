@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { RotateCw } from 'lucide-react'
 import { cn } from '@/lib/class-names'
 import { translate } from '@/i18n/i18n'
+import { useTranslate } from '@/i18n/use-translate'
 import { Button } from '@/components/ui/button'
 import {
   isReadOnlySessionOptionValue,
@@ -63,6 +64,7 @@ export function NativeChatEffortControl({
   part: 'slider' | 'cycle'
   onSet: (value: string) => void
 }): React.JSX.Element | null {
+  const t = useTranslate()
   const choices = descriptor.kind.type === 'select' ? descriptor.kind.choices : []
   const current =
     descriptor.kind.type === 'select' && !gone ? descriptor.kind.currentValue : undefined
@@ -136,11 +138,8 @@ export function NativeChatEffortControl({
           type="button"
           variant="ghost"
           size="icon-xs"
-          aria-label={translate(
-            'components.native-chat.composer.cycleThinking',
-            'Cycle thinking level'
-          )}
-          title={translate('components.native-chat.composer.cycleThinking', 'Cycle thinking level')}
+          aria-label={t('components.native-chat.composer.cycleThinking', 'Cycle thinking level')}
+          title={t('components.native-chat.composer.cycleThinking', 'Cycle thinking level')}
           disabled={off || busy}
           onClick={cycle}
         >

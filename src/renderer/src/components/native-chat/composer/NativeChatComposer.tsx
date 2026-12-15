@@ -1,4 +1,5 @@
 import { NativeChatTextAttachmentScope } from '../media/text/NativeChatTextAttachments'
+import { installWindowVisibilityInterval } from '@/lib/window-activity/window-visibility-interval'
 import { forwardRef, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { NativeChatComposerPane } from './NativeChatComposerPane'
 import { NativeChatCompactContext } from './controls/native-chat-compact-context'
@@ -48,10 +49,13 @@ export const NativeChatComposer = forwardRef<NativeChatComposerHandle, NativeCha
           /* live output is best-effort; the final result still lands below */
         }
       }
-      const timer = setInterval(() => void poll(), 350)
+      const stopPolling = installWindowVisibilityInterval({
+        run: () => void poll(),
+        intervalMs: 350
+      })
       return () => {
         disposed = true
-        clearInterval(timer)
+        stopPolling()
       }
     }, [shellRunning, shellStatus])
     const runShellCommand = useCallback(
@@ -72,6 +76,7 @@ export const NativeChatComposer = forwardRef<NativeChatComposerHandle, NativeCha
           }
           setShellResult({ ...result, command: result.command || command })
           setShellFinishedAt(Date.now())
+          setShellRunning(false)
           return result.ok
         } catch (error) {
           if (seq !== shellRunSeq.current) {
@@ -85,11 +90,8 @@ export const NativeChatComposer = forwardRef<NativeChatComposerHandle, NativeCha
             error: error instanceof Error ? error.message : String(error)
           })
           setShellFinishedAt(Date.now())
+          setShellRunning(false)
           return false
-        } finally {
-          if (seq === shellRunSeq.current) {
-            setShellRunning(false)
-          }
         }
       },
       [runShell]

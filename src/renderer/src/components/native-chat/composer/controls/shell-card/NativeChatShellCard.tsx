@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
+import { useNow } from '@/lib/window-activity/use-now'
 import {
   Check,
   ChevronDown,
@@ -66,17 +67,8 @@ export function NativeChatShellCard({
   const [copied, setCopied] = useState<NativeChatShellCardCopyTarget | null>(null)
   const resetTimer = useRef<number | null>(null)
   const logId = useId()
-  const [now, setNow] = useState(() => Date.now())
+  const now = useNow(500, running && Boolean(startedAt))
   const state = resolveNativeChatShellCardState({ running, cancelled, ok, exitCode })
-
-  useEffect(() => {
-    if (!running || !startedAt) {
-      return
-    }
-    setNow(Date.now())
-    const timer = setInterval(() => setNow(Date.now()), 500)
-    return () => clearInterval(timer)
-  }, [running, startedAt])
 
   useEffect(() => {
     return () => {
@@ -150,7 +142,7 @@ export function NativeChatShellCard({
       data-shell-ok={state.failed ? 'false' : 'true'}
       aria-label={t('components.native-chat.composer.shellCardLabel', 'Shell command')}
       className={cn(
-        'nc-shell-card pih-rim pih-light-edge relative mb-1.5 overflow-hidden rounded-lg border border-border bg-card text-card-foreground shadow-xs',
+        'native-chat-shell-card pih-rim pih-light-edge relative mb-1.5 overflow-hidden rounded-lg border border-border bg-card text-card-foreground shadow-xs',
         className
       )}
     >
@@ -170,7 +162,7 @@ export function NativeChatShellCard({
           )}
         >
           {state.running ? (
-            <Loader2 aria-hidden className="nc-shell-card-live-dot size-2.5" />
+            <Loader2 aria-hidden className="native-chat-shell-card-live-dot size-2.5" />
           ) : null}
           {statusLabel}
         </span>
@@ -184,7 +176,7 @@ export function NativeChatShellCard({
         ) : null}
       </div>
       {expanded ? (
-        <div id={logId} className="nc-shell-card-log bg-background/40">
+        <div id={logId} className="native-chat-shell-card-log bg-background/40">
           {output ? (
             <pre className="scrollbar-sleek max-h-48 overflow-auto whitespace-pre-wrap break-words px-2.5 py-2 font-mono text-xs text-foreground">
               {output}
