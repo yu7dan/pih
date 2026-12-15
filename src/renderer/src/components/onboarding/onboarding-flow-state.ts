@@ -1,15 +1,10 @@
-import { toast } from 'sonner'
 import type { AppState } from '@/store/types'
-import { translate } from '@/i18n/i18n'
 import {
   ONBOARDING_FINAL_STEP,
   ONBOARDING_FLOW_VERSION
 } from '../../../../shared/onboarding/onboarding-defaults'
-import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 import type { OnboardingState } from '../../../../shared/onboarding/onboarding-state-types'
-import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
-import { STEPS, type AgentSurface } from './use-onboarding-flow-types'
-import type { ThemeLookSettings } from './onboarding-theme-look-settings'
+import { STEPS } from './use-onboarding-flow-types'
 
 type TaskSourcesGithubStatus =
   | 'connected'
@@ -19,14 +14,6 @@ type TaskSourcesGithubStatus =
   | 'unknown'
 type TaskSourcesLinearStatus = 'connected' | 'not_connected' | 'checking' | 'unknown'
 export type TaskSourcesExitAction = 'continue' | 'skip_to_project_setup'
-
-export function shouldSkipIntegrationsStep(status: AppState['preflightStatus']): boolean {
-  return status?.gh.installed === true
-}
-
-export function shouldSkipWindowsTerminalStep(isWindows: boolean): boolean {
-  return !isWindows
-}
 
 export type OnboardingStepSkipOptions = {
   skipIntegrations: boolean
@@ -81,8 +68,6 @@ export function getLinearTaskSourceStatus(
   return checked ? 'not_connected' : 'checking'
 }
 
-type OnboardingStepId = (typeof STEPS)[number]['id']
-
 type OnboardingProgressSnapshot = Pick<
   OnboardingState,
   'flowVersion' | 'lastCompletedStep' | 'outcome'
@@ -123,74 +108,4 @@ export function remapOpenOnboardingLastCompletedStep({
     return 3
   }
   return lastCompletedStep
-}
-
-/** Chat turns on the experimental Chat UI; Terminal turns it off. Unchanged choices write nothing. */
-export function agentSurfaceSettingsUpdate(
-  settings: Pick<GlobalSettings, 'agentDefaultSurface'> | null | undefined,
-  surface: AgentSurface
-): Partial<Pick<GlobalSettings, 'agentDefaultSurface'>> {
-  const chat = surface === 'chat'
-  return (settings?.agentDefaultSurface === 'chat') === chat ? {} : { agentDefaultSurface: surface }
-}
-
-type SkippedOnboardingPreferenceOptions = {
-  currentStepId: OnboardingStepId
-  /** Look settings as the theme step found them; null before it was reached. */
-  lookBeforePreview: ThemeLookSettings | null
-  settingsTheme: GlobalSettings['theme'] | undefined
-  selectedAgent: TuiAgent | null
-  agentSurface: AgentSurface
-  settings: Pick<GlobalSettings, 'agentDefaultSurface'> | null
-  setTheme: (theme: GlobalSettings['theme']) => void
-  applyTheme: (theme: GlobalSettings['theme']) => void
-  updateSettings: (updates: Partial<GlobalSettings>) => Promise<void> | void
-  setError: (message: string | null) => void
-}
-
-export async function prepareSkippedOnboardingPreferences({
-  currentStepId,
-  lookBeforePreview,
-  settingsTheme,
-  selectedAgent,
-  agentSurface,
-  settings,
-  setTheme,
-  applyTheme,
-  updateSettings,
-  setError
-}: SkippedOnboardingPreferenceOptions): Promise<boolean> {
-  try {
-    // Why: theme tiles save immediately for a stable preview, but skip must not keep this step's choice.
-    if (currentStepId === 'theme') {
-      const themeToRestore = lookBeforePreview?.theme ?? settingsTheme
-      if (themeToRestore) {
-        setTheme(themeToRestore)
-        applyTheme(themeToRestore)
-        await updateSettings({ ...lookBeforePreview, theme: themeToRestore })
-      }
-    }
-    // Later confirms the visible page without replacing an unvisited agent choice.
-    if (currentStepId === 'agent_surface' || currentStepId === 'agent') {
-      const updates: Partial<GlobalSettings> = {
-        ...agentSurfaceSettingsUpdate(settings, agentSurface),
-        ...(currentStepId === 'agent' ? { defaultTuiAgent: selectedAgent ?? 'blank' } : {})
-      }
-      if (Object.keys(updates).length > 0) {
-        await updateSettings(updates)
-      }
-    }
-    return true
-  } catch (err) {
-    const message = err instanceof Error ? err.message : String(err)
-    setError(message)
-    toast.error(
-      translate(
-        'auto.components.onboarding.use.onboarding.flow.52acfbef51',
-        'Could not save progress'
-      ),
-      { description: message }
-    )
-    return false
-  }
 }

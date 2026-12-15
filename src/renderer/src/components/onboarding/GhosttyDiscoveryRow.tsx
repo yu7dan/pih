@@ -2,7 +2,12 @@ import { Check } from 'lucide-react'
 import type { TerminalConfigImportPreview } from '../../../../shared/terminal/appearance/terminal-config-import-preview'
 import ghosttyIcon from '../../../../../resources/ghostty.svg'
 import { useTranslate } from '@/i18n/use-translate'
-import type { DiscoveryState } from './ThemeStep'
+export type DiscoveryState =
+  | { status: 'idle' }
+  | { status: 'detecting' }
+  | { status: 'found'; preview: TerminalConfigImportPreview; fields: string[] }
+  | { status: 'imported'; fields: string[] }
+  | { status: 'absent' }
 
 export function GhosttyDiscoveryRow({
   discovery,

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { defineFixture } from '../../component-fixtures/component-fixture'
+import { applyPihTheme } from '@/app-shell/appearance/pih-theme'
 import { getDefaultSettings } from '../../../../shared/orca-profiles/constants'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 import { ThemeStep } from './ThemeStep'
@@ -53,5 +54,23 @@ export const pickedPluginLight = defineFixture({
   width: 1036,
   setup: seedPluginThemes,
   interact: pickLook('plugin:stablyai.orca-github-vscode-theme/github-light-default'),
+  render: () => <ThemeStepHarness initialTheme="light" />
+})
+
+export const prismObsidian = defineFixture({
+  width: 1036,
+  setup: () => {
+    seedPluginThemes()
+    applyPihTheme('obsidian-dark', { dark: true })
+  },
+  render: () => <ThemeStepHarness initialTheme="dark" />
+})
+
+export const prismDaylight = defineFixture({
+  width: 1036,
+  setup: () => {
+    seedPluginThemes()
+    applyPihTheme('daylight-crystal', { dark: false })
+  },
   render: () => <ThemeStepHarness initialTheme="light" />
 })

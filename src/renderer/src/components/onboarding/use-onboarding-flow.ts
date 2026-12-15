@@ -1,91 +1,58 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { getAgentCatalog } from '@/lib/agent-catalog/agent-catalog'
 import { useAppStore } from '@/store/index'
-import { selectOnboardingWorkspaceId } from './onboarding-workspace-selection'
+import {
+  selectOnboardingWorkspaceId,
+  selectOnboardingWorkspaceName
+} from './onboarding-workspace-selection'
 import { applyDocumentTheme } from '@/app-shell/appearance/document-theme'
 import { resolvePaintedTheme } from '@/app-shell/appearance/terminal-app-theme'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 import type { OnboardingState } from '../../../../shared/onboarding/onboarding-state-types'
-import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
 import { STEPS, stepIndexAfterCompletedStep } from './use-onboarding-flow-types'
-import { useOnboardingAgentSurface } from './use-onboarding-agent-surface'
 import { useCloseWith, usePersistCurrentStep } from './use-onboarding-flow-persistence'
-import {
-  resolveOnboardingSettingsHydration,
-  useOnboardingSettingsGate
-} from './onboarding-settings-hydration'
-import { useOnboardingYoloPermissions } from './use-onboarding-yolo-permissions'
-import { isWindowsUserAgent } from '@/app-shell/platform/user-agent-platform'
-import {
-  isSkippedStepIndex,
-  remapOpenOnboardingLastCompletedStep,
-  resolveStepIndex,
-  shouldSkipIntegrationsStep,
-  shouldSkipWindowsTerminalStep
-} from './onboarding-flow-state'
-import { useOnboardingIntegrationsAutoAdvance } from './use-onboarding-integrations-auto-advance'
+import { resolveOnboardingSettingsHydration } from './onboarding-settings-hydration'
+import { remapOpenOnboardingLastCompletedStep, resolveStepIndex } from './onboarding-flow-state'
 import { useOnboardingFlowActions } from './use-onboarding-flow-actions'
+
+const NO_SKIPPED_STEPS = { skipIntegrations: false, skipWindowsTerminal: false }
+const canNavigate = (): boolean => true
 
 export function useOnboardingFlow(
   onboarding: OnboardingState,
   onOnboardingChange: (state: OnboardingState) => void
 ) {
   const settings = useAppStore((s) => s.settings)
-  const { isTreatment, waitingForSettings, canNavigate } = useOnboardingSettingsGate(settings)
   const updateSettingsOrThrow = useAppStore((s) => s.updateSettingsOrThrow)
-  const detectedAgentIds = useAppStore((s) => s.detectedAgentIds)
-  const isDetectingAgents = useAppStore((s) => s.isDetectingAgents || s.isRefreshingAgents)
   const openModal = useAppStore((s) => s.openModal)
   const selectedWorkspaceId = useAppStore(selectOnboardingWorkspaceId)
-  const preflightStatus = useAppStore((s) => s.preflightStatus)
-  const preflightStatusChecked = useAppStore((s) => s.preflightStatusChecked)
-  const refreshPreflightStatus = useAppStore((s) => s.refreshPreflightStatus)
-  // Why: renderToStaticMarkup uses Zustand's initial snapshot; the sync read keeps tests and the first client render aligned.
-  const effectivePreflightStatus = preflightStatus ?? useAppStore.getState().preflightStatus
+  const selectedWorkspaceName = useAppStore(selectOnboardingWorkspaceName)
 
-  const skipIntegrations = shouldSkipIntegrationsStep(effectivePreflightStatus)
-  const skipWindowsTerminal = shouldSkipWindowsTerminalStep(isWindowsUserAgent())
-  const skipOptions = useMemo(
-    () => ({ skipIntegrations, skipWindowsTerminal }),
-    [skipIntegrations, skipWindowsTerminal]
-  )
   const remappedLastCompletedStep = remapOpenOnboardingLastCompletedStep(onboarding)
   const initialStep = resolveStepIndex(
     stepIndexAfterCompletedStep(remappedLastCompletedStep),
-    skipOptions,
+    NO_SKIPPED_STEPS,
     'forward'
   )
   const [stepIndex, setStepIndex] = useState(initialStep)
-  const [selectedAgent, setSelectedAgent] = useState<TuiAgent | null>(
-    settings?.defaultTuiAgent && settings.defaultTuiAgent !== 'blank'
-      ? settings.defaultTuiAgent
-      : null
-  )
-  const { yoloPermissions, yoloPermissionsChosen, setYoloPermissionsInteractive } =
-    useOnboardingYoloPermissions(settings)
   const [theme, setTheme] = useState<GlobalSettings['theme']>(settings?.theme ?? 'dark')
   const [busyLabel, setBusyLabel] = useState<string | null>(null)
   const [, setError] = useState<string | null>(null)
 
   // Settings arrive after lazy initialization; sync before commit unless the user already edited.
   const themeInteractedRef = useRef(false)
-  const agentInteractedRef = useRef(false)
   const [settingsHydrated, setSettingsHydrated] = useState(settings != null)
   const settingsHydration = resolveOnboardingSettingsHydration({
     settings,
     settingsHydrated,
     themeInteracted: themeInteractedRef.current,
-    agentInteracted: agentInteractedRef.current,
+    agentInteracted: true,
     currentTheme: theme,
-    currentAgent: selectedAgent
+    currentAgent: null
   })
   if (settingsHydration) {
     setSettingsHydrated(settingsHydration.settingsHydrated)
     if (settingsHydration.theme !== undefined) {
       setTheme(settingsHydration.theme)
-    }
-    if (settingsHydration.selectedAgent !== undefined) {
-      setSelectedAgent(settingsHydration.selectedAgent)
     }
   }
 
@@ -93,47 +60,17 @@ export function useOnboardingFlow(
     themeInteractedRef.current = true
     setTheme(value)
   }, [])
-  const selectedAgentRef = useRef(selectedAgent)
-  selectedAgentRef.current = selectedAgent
-  const setSelectedAgentInteractive = useCallback(
-    (value: TuiAgent | null, _fromCollapsedSection = false) => {
-      agentInteractedRef.current = true
-      setSelectedAgent(value)
-    },
-    []
-  )
 
-  const { agentSurface, setAgentSurface, chatAgents, chatDetected, refreshDetectedAgents } =
-    useOnboardingAgentSurface({
-      settings,
-      // Step 1 saves the surface, so only a flow that finished it has a choice to reflect.
-      surfaceChosen: remappedLastCompletedStep >= 1,
-      selectedAgent,
-      agentInteractedRef,
-      setSelectedAgent
-    })
-
-  const detectedSet = useMemo(() => new Set(detectedAgentIds ?? []), [detectedAgentIds])
   const currentStep = STEPS[stepIndex]
-  // Omit skipped steps so the stepper shows only reachable pages.
-  const progressSteps = useMemo(
-    () =>
-      STEPS.map((step, index) => ({ step, index })).filter(
-        ({ index }) => !isSkippedStepIndex(index, skipOptions)
-      ),
-    [skipOptions]
-  )
-  // Resolve skipped resume targets forward before calculating visible progress.
-  const displayedStepIndex = resolveStepIndex(stepIndex, skipOptions, 'forward')
+  const progressSteps = useMemo(() => STEPS.map((step, index) => ({ step, index })), [])
   const progressStepIndex = Math.max(
     0,
-    progressSteps.findIndex(({ index }) => index === displayedStepIndex)
+    progressSteps.findIndex(({ index }) => index === stepIndex)
   )
   const [initialStartTime] = useState(() => Date.now())
   const startTimeRef = useRef<number>(initialStartTime)
 
-  // Unmount-only restoration needs the latest painted theme without rerunning on settings changes;
-  // painted, because Match Terminal can paint the mode the setting doesn't ask for.
+  // Unmount-only restoration needs the latest painted theme without rerunning on settings changes.
   const paintedTheme = resolvePaintedTheme(settings, settings?.theme ?? 'dark')
   const paintedThemeRef = useRef<GlobalSettings['theme']>(paintedTheme)
   useEffect(() => {
@@ -154,53 +91,19 @@ export function useOnboardingFlow(
   }, [previewTheme])
 
   useEffect(() => {
-    void refreshPreflightStatus()
-  }, [refreshPreflightStatus])
-
-  const getNextStepIndex = useCallback(
-    (idx: number): number => resolveStepIndex(idx + 1, skipOptions, 'forward'),
-    [skipOptions]
-  )
-
-  useOnboardingIntegrationsAutoAdvance({
-    canNavigate,
-    waitingForSettings,
-    currentStep,
-    getNextStepIndex,
-    onOnboardingChange,
-    preflightStatusChecked,
-    skipIntegrations,
-    stepIndex,
-    setStepIndex
-  })
-
-  useEffect(() => {
     return () => {
       applyDocumentTheme(paintedThemeRef.current)
     }
   }, [])
+
+  const getNextStepIndex = useCallback(
+    (idx: number): number => resolveStepIndex(idx + 1, NO_SKIPPED_STEPS, 'forward'),
+    []
+  )
   const consumeStepDurationMs = useCallback(() => 0, [])
   const setLifecycleRootRef = useCallback((_node: HTMLElement | null) => {}, [])
   const trackTaskSourcesSnapshot = useCallback(() => {}, [])
   const trackCurrentStepCompleted = useCallback(() => {}, [])
-
-  // Why: auto-pick only on first mount; otherwise re-running would clobber/race the user's own agent selection.
-  const didAutoSelectRef = useRef(false)
-  useEffect(() => {
-    if (didAutoSelectRef.current) {
-      return
-    }
-    didAutoSelectRef.current = true
-    // Refresh PATH on mount; pre-hydration session-cache entries can falsely report no agents.
-    // First-run setup is a user act: it may start the default WSL distro to find its agents.
-    void refreshDetectedAgents(undefined, { wakeWslDistro: true }).then((ids) => {
-      if (selectedAgentRef.current !== null) {
-        return
-      }
-      const preferred = getAgentCatalog().find((agent) => ids.includes(agent.id))?.id ?? null
-      setSelectedAgent(preferred)
-    })
-  }, [refreshDetectedAgents])
 
   const closeWith = useCloseWith({
     onOnboardingChange,
@@ -210,11 +113,6 @@ export function useOnboardingFlow(
 
   const persistCurrentStep = usePersistCurrentStep({
     currentStepId: currentStep.id,
-    agentSurface,
-    selectedAgent,
-    agentInteractedRef,
-    yoloPermissions,
-    yoloPermissionsChosen,
     theme,
     settings,
     updateSettings: updateSettingsOrThrow,
@@ -241,40 +139,29 @@ export function useOnboardingFlow(
     onOnboardingChange,
     stepIndex,
     setStepIndex,
-    selectedAgent,
-    agentSurface,
     themeLookBaseline,
     setTheme,
     updateSettings: updateSettingsOrThrow,
-    skipOptions
+    skipOptions: NO_SKIPPED_STEPS
   })
 
   return {
     settings,
-    isTreatment,
-    waitingForSettings,
+    waitingForSettings: false,
+    busyLabel,
     canNavigate,
     updateSettings: useAppStore((s) => s.updateSettings),
     stepIndex,
     progressSteps,
     progressStepIndex,
     currentStep,
-    agentSurface,
-    setAgentSurface,
-    chatAgents,
-    chatDetected,
-    selectedAgent,
-    setSelectedAgent: setSelectedAgentInteractive,
-    yoloPermissions,
-    setYoloPermissions: setYoloPermissionsInteractive,
     theme,
     setTheme: setThemeInteractive,
     themeLookBaseline,
     setThemeLookBaseline,
-    busyLabel,
     hasSelectedWorkspace: selectedWorkspaceId !== null,
-    detectedSet,
-    isDetectingAgents,
+    workspaceName: selectedWorkspaceName,
+    openAddProject: () => openModal('add-repo'),
     next,
     setUpLater,
     dismissOnboarding,

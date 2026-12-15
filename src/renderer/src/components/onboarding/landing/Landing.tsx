@@ -10,9 +10,10 @@ import {
 } from './landing-preflight-dismissal'
 import { useShortcutKeyDetails } from '@/lib/keyboard/useShortcutLabel'
 import { useTranslate } from '@/i18n/use-translate'
-import { type PreflightIssue } from './landing-preflight-issues'
+import type { PreflightIssue } from './landing-preflight-issues'
 import { useLandingPreflightRuntime } from './landing-preflight-runtime'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
+import { AppAmbientBackdrop } from '@/app-shell/root-surfaces/AppAmbientBackdrop'
 import {
   LANDING_ACTION_BUTTON_CLASS,
   LandingBrand,
@@ -130,10 +131,14 @@ export default function Landing(): React.JSX.Element {
   ])
 
   return (
-    <div className="absolute inset-0 flex items-center justify-center bg-background">
+    <div className="absolute inset-0 isolate flex items-center justify-center bg-background">
+      <AppAmbientBackdrop />
       <div className="w-full max-w-lg px-6">
         <div className="flex flex-col items-center gap-4 py-8">
           <LandingBrand />
+          <p className="text-center text-sm text-muted-foreground">
+            {t('components.onboarding.tagline', "Pi's native desktop")}
+          </p>
 
           {preflightIssues.length > 0 && <PreflightBanner issues={preflightIssues} repos={repos} />}
 
