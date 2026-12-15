@@ -173,6 +173,22 @@ const promptTurn = () => {
     },
     isError: false
   })
+  write({
+    type: 'tool_execution_start',
+    toolCallId: 'tool-design-qa-shell-1',
+    toolName: 'bash',
+    args: { command: "printf 'Pih shell card\\n'" }
+  })
+  write({
+    type: 'tool_execution_end',
+    toolCallId: 'tool-design-qa-shell-1',
+    toolName: 'bash',
+    result: {
+      content: [{ type: 'text', text: 'Pih shell card\n' }],
+      exitCode: 0
+    },
+    isError: false
+  })
   const text = [
     'Pih shell surfaces look good in this pass.',
     '',
@@ -191,6 +207,7 @@ const promptTurn = () => {
     type: 'message_end',
     message: assistantMessage(text, thinking)
   })
+  write({ type: 'turn_end', message: assistantMessage(text, thinking) })
   write({ type: 'agent_end' })
   write({ type: 'agent_settled' })
   isStreaming = false
@@ -231,7 +248,8 @@ readline.createInterface({ input: process.stdin, crlfDelay: Infinity }).on('line
   } else if (request.type === 'get_session_stats') {
     reply(request, {
       tokens: { input: 1200, output: 480, cacheRead: 0, cacheWrite: 0, total: 1680 },
-      cost: { total: 0.012 }
+      cost: 0.012,
+      contextUsage: { tokens: 68000, contextWindow: 200000, percent: 34 }
     })
   } else if (request.type === 'get_tree') {
     reply(request, { tree, leafId: 'entry-4' })
@@ -239,6 +257,17 @@ readline.createInterface({ input: process.stdin, crlfDelay: Infinity }).on('line
     append({ event: 'prompt', message: request.message ?? '' })
     reply(request, {})
     promptTurn()
+  } else if (request.type === 'bash') {
+    const command = typeof request.command === 'string' ? request.command : ''
+    append({ event: 'bash', command })
+    reply(request, {
+      output: 'Pih shell card\n',
+      exitCode: 0,
+      cancelled: false,
+      truncated: false
+    })
+  } else if (request.type === 'abort_bash') {
+    reply(request, {})
   } else {
     reply(request, {})
     if (request.type === 'abort' && isStreaming) {

@@ -4,7 +4,7 @@
 // and every screenshot is captured from the hidden renderer over CDP.
 //
 // Usage:
-//   node config/scripts/design-qa/cdp-hidden-screenshots.mjs [--out dir] [--theme both|light|dark]
+//   node config/scripts/design-qa/cdp-hidden-screenshots.mjs [--out dir] [--theme both|light|dark|matrix|<name,...>]
 //        [--only id,id] [--cdp-url url] [--reuse] [--timeout sec] [--strict] [--json]
 //        [--keep-profile]
 //
@@ -29,7 +29,7 @@ import path from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 import { killGroup, killListenersOnPort, killProcessesMatching } from './cdp-process.mjs'
 import { createSurfaceRunner } from './cdp-surfaces.mjs'
-import { designQaDir, parseFlags, repoRoot, defaultOutDir } from './lib.mjs'
+import { designQaDir, parseFlags, repoRoot, defaultOutDir, resolveCdpThemes } from './lib.mjs'
 
 const require = createRequire(import.meta.url)
 const { chromium } = require('playwright-core')
@@ -52,8 +52,7 @@ const { values } = parseFlags(process.argv.slice(2), {
   'keep-profile': 'boolean'
 })
 
-const themes =
-  values.theme === 'light' ? ['light'] : values.theme === 'dark' ? ['dark'] : ['light', 'dark']
+const themes = resolveCdpThemes(values.theme)
 const onlyIds = values.only
   ? new Set(
       values.only
@@ -555,21 +554,30 @@ async function main() {
     })
 
     // Home/landing before any workspace seed.
+    const homeOnlyIds = new Set([
+      'home-shell',
+      'landing',
+      'onboarding-welcome',
+      'onboarding-theme',
+      'reduced-motion'
+    ])
     for (const theme of themes) {
-      const homeOnly =
-        onlyIds && ![...onlyIds].some((id) => id !== 'home-shell' && id !== 'reduced-motion')
-      if (!onlyIds || onlyIds.has('home-shell') || homeOnly) {
+      const homeOnly = onlyIds && ![...onlyIds].some((id) => !homeOnlyIds.has(id))
+      if (!onlyIds || onlyIds.has('home-shell') || onlyIds.has('landing') || homeOnly) {
         await surfaces.captureHome(theme, manifest)
       }
     }
 
-    if (!onlyIds || [...onlyIds].some((id) => id !== 'home-shell')) {
+    if (!onlyIds || [...onlyIds].some((id) => !homeOnlyIds.has(id))) {
       try {
         await surfaces.seedWorkspaceAndPiChat()
         manifest.seeded = true
         await surfaces.openPiChat()
         if (!onlyIds || onlyIds.has('pi-chat')) {
           await surfaces.sendPiPrompt()
+        }
+        if (!onlyIds || onlyIds.has('pi-chat') || onlyIds.has('pi-chat-shell')) {
+          await surfaces.sendShellCommand()
         }
       } catch (error) {
         const message =

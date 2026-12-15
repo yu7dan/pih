@@ -131,3 +131,25 @@ export function fileSize(file) {
     return 0
   }
 }
+
+const CDP_THEME_MATRIX = [
+  'monochrome-light',
+  'monochrome-dark',
+  'obsidian-dark',
+  'warm-charcoal',
+  'daylight-crystal',
+  'warm-alabaster'
+]
+
+export function resolveCdpThemes(requested = 'both') {
+  if (requested === 'matrix') {
+    return CDP_THEME_MATRIX
+  }
+  if (requested === 'both') {
+    return ['light', 'dark']
+  }
+  return requested
+    .split(',')
+    .map((part) => part.trim())
+    .filter(Boolean)
+}
