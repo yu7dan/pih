@@ -1,4 +1,14 @@
 import React from 'react'
-import { StatusBarSurface } from './StatusBarSurface'
+import { StatusBarSurface, type StatusBarProps } from './StatusBarSurface'
+import { CompanionsCorner } from '../companions/CompanionOverlay'
 
-export const StatusBar = React.memo(StatusBarSurface)
+function StatusBarWithCompanions(props: StatusBarProps): React.JSX.Element {
+  return (
+    <>
+      <StatusBarSurface {...props} />
+      <CompanionsCorner />
+    </>
+  )
+}
+
+export const StatusBar = React.memo(StatusBarWithCompanions)

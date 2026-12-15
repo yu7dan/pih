@@ -133,7 +133,7 @@ function BotSetupSteps({
     {
       id: 'create',
       step: { state: 'done' as const },
-      label: t('bots.firstScreen.stepCreate', 'Create bot')
+      label: t('bots.firstScreen.stepCreate', 'Create assistant')
     },
     {
       id: 'start',
@@ -162,7 +162,7 @@ function BotSetupSteps({
         )
       : null
   return (
-    <div className="mt-6 w-96 max-w-full rounded-lg border border-border bg-card px-3 py-2 text-sm text-foreground">
+    <div className="pih-card pih-light-edge relative mt-6 w-96 max-w-full rounded-lg border border-border bg-card px-3 py-2 text-sm text-foreground">
       <ol className="flex flex-col">
         {steps.map(({ id, step, label }) => (
           <li key={id} className="flex flex-col gap-0.5 py-1">

@@ -223,7 +223,7 @@ export function SettingsSidebar({
   return (
     <aside
       data-settings-sidebar=""
-      className="flex w-[280px] shrink-0 flex-col border-r border-worktree-sidebar-border bg-worktree-sidebar"
+      className="pih-inner-light flex w-[280px] shrink-0 flex-col border-r border-worktree-sidebar-border bg-worktree-sidebar"
       style={leftSidebarStyle}
     >
       {/* Match SettingsHeader's 48px height so Back to app aligns across the sidebar edge. */}

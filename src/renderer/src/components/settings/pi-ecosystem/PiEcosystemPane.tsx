@@ -63,7 +63,7 @@ export function PiEcosystemPane(): React.JSX.Element {
   if (loading && !catalog) {
     return (
       <div
-        className="flex items-center gap-2 px-1 py-4 text-sm text-muted-foreground"
+        className="pih-inner-light flex items-center gap-2 px-1 py-4 text-sm text-muted-foreground"
         role="status"
       >
         <Loader2 className="size-4 animate-spin" />
@@ -101,10 +101,10 @@ export function PiEcosystemPane(): React.JSX.Element {
   return (
     <div className="space-y-8">
       <SettingsGroup
-        title={t('settings.piEcosystem.overview.title', 'Pi agent home')}
+        title={t('settings.piEcosystem.overview.title', 'Pi home')}
         description={t(
           'settings.piEcosystem.overview.description',
-          'Pi reads user resources from its agent directory and project resources from the workspace .pi folder.'
+          'Pi reads user resources from its directory and project resources from the workspace .pi folder.'
         )}
         action={
           <div className="flex shrink-0 flex-wrap items-center gap-2">
@@ -140,7 +140,7 @@ export function PiEcosystemPane(): React.JSX.Element {
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0 flex-1 space-y-0.5">
               <p className="text-xs font-medium">
-                {t('settings.piEcosystem.agentDir', 'Agent directory')}
+                {t('settings.piEcosystem.agentDir', 'Pi directory')}
                 {catalog.agentDirSource === 'PI_CODING_AGENT_DIR' ? (
                   <span className="ml-2 font-mono text-2xs text-muted-foreground">
                     PI_CODING_AGENT_DIR

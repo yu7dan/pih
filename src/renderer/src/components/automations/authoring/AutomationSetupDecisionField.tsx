@@ -1,6 +1,7 @@
 import React from 'react'
 import { Check, ChevronDown } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { SpringCollapse } from '@/components/ui/motion'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { getVisibleAutomationSetupDecision } from './automation-setup-decision'
@@ -54,24 +55,16 @@ export function AutomationSetupDecisionField({
         className="-ml-2 text-xs"
       >
         {t('auto.components.automations.AutomationSetupDecisionField.18f000ad4e', 'Advanced')}
-        <ChevronDown className={cn('size-4 transition-transform', advancedOpen && 'rotate-180')} />
+        <ChevronDown
+          className={cn(
+            'size-4 transition-transform motion-reduce:transition-none',
+            advancedOpen && 'rotate-180'
+          )}
+        />
       </Button>
-      <div
-        className={cn(
-          'grid overflow-hidden transition-[grid-template-rows] duration-200 ease-out',
-          advancedOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
-        )}
-        aria-hidden={!advancedOpen}
-      >
-        <div className="min-h-0">
-          <div
-            className={cn(
-              'space-y-1 px-1 pt-2 transition-[opacity,transform] duration-150 ease-out',
-              advancedOpen
-                ? 'translate-y-0 opacity-100 delay-200'
-                : '-translate-y-1 opacity-0 delay-0'
-            )}
-          >
+      <SpringCollapse open={advancedOpen} keepMounted>
+        <div>
+          <div className="space-y-1 px-1 pt-2">
             <label className="group flex items-center gap-2 text-xs text-foreground">
               <span
                 className={cn(
@@ -107,7 +100,7 @@ export function AutomationSetupDecisionField({
             </p>
           </div>
         </div>
-      </div>
+      </SpringCollapse>
     </div>
   )
 }

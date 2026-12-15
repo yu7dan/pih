@@ -45,7 +45,7 @@ export function RightSidebarPanelContent({
   )
   return (
     <div
-      className="flex min-h-0 flex-1 flex-col overflow-hidden"
+      className="pih-inner-light flex min-h-0 flex-1 flex-col overflow-hidden"
       // Bot panel rows open their hover cards outside this rect's left edge, covering nothing in it.
       data-right-sidebar-panel=""
     >

@@ -3,6 +3,7 @@ import { stubBots } from '../../../component-fixtures/fixture-bots'
 import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { useAppStore } from '@/store'
+import { i18n } from '../../../i18n/i18n'
 import { ConfirmationDialogProvider } from '../../dismiss/confirmation/confirmation-dialog'
 import { LOCAL_SETTINGS_HOST_SCOPE } from '../host-scope/settings-host-scope'
 import { SettingsSection } from '../section-layout/SettingsSection'
@@ -20,8 +21,8 @@ function Pane(): React.JSX.Element | null {
     <div className="settings-view-shell px-4">
       <SettingsSection
         id="bots"
-        title="Bots"
-        description="Your AI teammate with a name, memory and automations."
+        title="Assistants"
+        description="Pi assistants with a name, memory and automations."
         forceVisible
       >
         <BotsSettingsPane
@@ -46,7 +47,8 @@ export const withWorkspaceCleanup = defineFixture({
         'pairedServerAsks.list': { cards: [] }
       }
     }),
-  interact: (frame) => {
+  interact: async (frame) => {
+    await i18n.changeLanguage('en')
     for (const group of frame.querySelectorAll<HTMLButtonElement>(
       '[data-slot="collapsible-trigger"][aria-expanded="true"]'
     )) {
@@ -59,3 +61,36 @@ export const withWorkspaceCleanup = defineFixture({
     </ConfirmationDialogProvider>
   )
 })
+
+function themedFixture(theme: 'obsidian-dark' | 'daylight-crystal', dark: boolean) {
+  return defineFixture({
+    width: 784,
+    store: { settings: getDefaultSettings('/Users/test') },
+    setup: () =>
+      stubBots([], undefined, {
+        results: {
+          'workspaceCleanup.preview': { evaluatedAt: 0, rows: [] },
+          'pairedServerAsks.servers': { servers: [] },
+          'pairedServerAsks.list': { cards: [] }
+        }
+      }),
+    interact: async () => {
+      await i18n.changeLanguage('en')
+    },
+    render: () => (
+      <div
+        data-pih-theme-scope
+        data-pih-theme={theme}
+        className={`bg-background p-4 text-foreground ${dark ? 'dark' : 'light'}`}
+      >
+        <ConfirmationDialogProvider>
+          <Pane />
+        </ConfirmationDialogProvider>
+      </div>
+    )
+  })
+}
+
+export const obsidianDark = themedFixture('obsidian-dark', true)
+
+export const daylightCrystal = themedFixture('daylight-crystal', false)

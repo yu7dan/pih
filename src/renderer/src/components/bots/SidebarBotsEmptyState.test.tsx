@@ -68,19 +68,19 @@ function renderEnableBots(): HTMLElement {
       />
     </TooltipProvider>
   )
-  return screen.getByRole('switch', { name: 'Enable bots' })
+  return screen.getByRole('switch', { name: 'Enable assistants' })
 }
 
 async function skipFromCard(how: 'skip' | 'hide'): Promise<void> {
   renderSidebarBots()
   // The card shows once the list read has answered with no bot.
-  await screen.findByText('Your AI teammate')
+  await screen.findByText('Your Pi assistant')
   if (how === 'skip') {
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Skip' }))
     })
   } else {
-    fireEvent.contextMenu(screen.getByText('Your AI teammate'))
+    fireEvent.contextMenu(screen.getByText('Your Pi assistant'))
     await act(async () => {
       fireEvent.click(screen.getByRole('menuitem', { name: 'Hide from sidebar' }))
     })
@@ -89,7 +89,7 @@ async function skipFromCard(how: 'skip' | 'hide'): Promise<void> {
 }
 
 it.each(['skip', 'hide'] as const)(
-  '%s on the first-bot card turns Enable bots off, and turning it on brings the card back',
+  '%s on the first-bot card turns Enable assistants off, and turning it on brings the card back',
   async (how) => {
     await skipFromCard(how)
     expect(settings.botsEnabled).toBe(false)
@@ -105,7 +105,7 @@ it.each(['skip', 'hide'] as const)(
     cleanup()
 
     renderSidebarBots()
-    expect(await screen.findByText('Your AI teammate')).toBeTruthy()
+    expect(await screen.findByText('Your Pi assistant')).toBeTruthy()
   }
 )
 
@@ -113,9 +113,9 @@ it('offers no Skip or Hide on a web client, which has no Bots settings page to t
   vi.stubGlobal('__ORCA_WEB_CLIENT__', true)
   try {
     renderSidebarBots()
-    await screen.findByText('Your AI teammate')
+    await screen.findByText('Your Pi assistant')
     expect(screen.queryByRole('button', { name: 'Skip' })).toBeNull()
-    fireEvent.contextMenu(screen.getByText('Your AI teammate'))
+    fireEvent.contextMenu(screen.getByText('Your Pi assistant'))
     expect(screen.queryByRole('menuitem', { name: 'Hide from sidebar' })).toBeNull()
     expect(settings.botsEnabled).not.toBe(false)
   } finally {
@@ -123,7 +123,7 @@ it('offers no Skip or Hide on a web client, which has no Bots settings page to t
   }
 })
 
-it('turning Enable bots off still hides the Bots section', async () => {
+it('turning Enable assistants off still hides the Bots section', async () => {
   const enable = renderEnableBots()
   expect(enable.getAttribute('aria-checked')).toBe('true')
   await act(async () => {

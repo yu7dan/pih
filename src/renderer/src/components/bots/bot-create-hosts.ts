@@ -127,7 +127,7 @@ export function botCreateHostBlockedHint(
   if (host.blocked === 'no-bots') {
     return updatable
       ? t('bots.new.hostUpdate', 'Update Pih on {{host}}', { host: host.label })
-      : t('bots.new.hostNoBots', 'Pih on {{host}} can’t run bots yet', { host: host.label })
+      : t('bots.new.hostNoBots', 'Pih on {{host}} can’t run assistants yet', { host: host.label })
   }
   if (host.blocked === 'needs-server') {
     return t(

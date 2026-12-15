@@ -131,7 +131,7 @@ function connectorSummary(
   if (id === 'discord') {
     return bots.some((bot) => botDiscordServers(bot).length > 0)
       ? translate('settings.bots.slackConnected', 'Connected')
-      : translate('settings.bots.noDiscordBots', 'No bots on Discord yet')
+      : translate('settings.bots.noDiscordBots', 'No assistants on Discord yet')
   }
   const connected =
     id === 'linear'
@@ -145,9 +145,9 @@ function connectorSummary(
     return translate('settings.bots.slackConnected', 'Connected')
   }
   return id === 'linear'
-    ? translate('settings.bots.noLinearBots', 'No bots on Linear yet')
+    ? translate('settings.bots.noLinearBots', 'No assistants on Linear yet')
     : id === 'github'
-      ? translate('settings.bots.noGitHubBots', 'No bots on GitHub yet')
+      ? translate('settings.bots.noGitHubBots', 'No assistants on GitHub yet')
       : id === 'google'
         ? translate('settings.bots.googleNotConnected', 'Not connected yet')
         : translate('settings.bots.noSlackWorkspaces', 'No Slack workspaces yet')
@@ -203,7 +203,7 @@ function ComputerBots({ computer }: { computer: BotSettingsComputer }): React.JS
     return null
   }
   return (
-    <SettingsInsetGroup title={t('settings.bots.title', 'Bots')}>
+    <SettingsInsetGroup title={t('settings.bots.title', 'Assistants')}>
       {bots.map((bot) => (
         <SettingsInsetRow
           key={bot.id}
@@ -233,13 +233,13 @@ function ServerEnableRow({
   const { enabled, blocked, set } = useServerBotsEnabled(hostId, host)
   return (
     <SettingsSwitchRow
-      label={t('settings.bots.enableOnHost', 'Enable bots on {{host}}', { host })}
+      label={t('settings.bots.enableOnHost', 'Enable assistants on {{host}}', { host })}
       description={
         blocked
-          ? t('settings.bots.teamDisabled', 'Bots are turned off by your team.')
+          ? t('settings.bots.teamDisabled', 'Assistants are turned off by your team.')
           : t(
               'settings.bots.enableOnHostDescription',
-              'Lets {{host}}’s bots take messages and run automations, for every device paired to it. Turning this off hides them everywhere; their folders, memory and chats stay on {{host}}.',
+              'Lets {{host}}’s Pi assistants take messages and run automations, for every device paired to it. Turning this off hides them everywhere; their folders, memory and chats stay on {{host}}.',
               { host }
             )
       }

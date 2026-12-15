@@ -8,10 +8,10 @@ export const getOrchestrationUsageExamples = createLocalizedCatalog((): SkillUsa
     title: translate('auto.lib.orchestration.usage.examples.5e0d489fe1', 'Hand off an active task'),
     summary: translate(
       'auto.lib.orchestration.usage.examples.handoffSummary',
-      'Move ownership to another agent with enough context to continue.'
+      'Move ownership to another Pi session with enough context to continue.'
     ),
     prompt:
-      'Use /orchestration to hand this billing settings task to the idle Pi agent. Include the goal, current context, and what they should finish next.'
+      'Use /orchestration to hand this billing settings task to the idle Pi session. Include the goal, current context, and what they should finish next.'
   },
   {
     id: 'worktree-handoff',
@@ -21,20 +21,20 @@ export const getOrchestrationUsageExamples = createLocalizedCatalog((): SkillUsa
     ),
     summary: translate(
       'auto.lib.orchestration.usage.examples.worktreeHandoffSummary',
-      'Move work to an agent that is already running in a different branch.'
+      'Move work to a Pi session that is already running in a different branch.'
     ),
     prompt:
-      'Use /orchestration to hand this settings cleanup to the agent in the settings-polish worktree. Send the goal, relevant files, and expected result.'
+      'Use /orchestration to hand this settings cleanup to the Pi session in the settings-polish worktree. Send the goal, relevant files, and expected result.'
   },
   {
     id: 'child-sequence',
     title: translate('auto.lib.orchestration.usage.examples.bddc4c09b8', 'Run a phased workflow'),
     summary: translate(
       'auto.lib.orchestration.usage.examples.childSequenceSummary',
-      'Use child agents one after another when each phase depends on the last.'
+      'Use Pi subtasks one after another when each phase depends on the last.'
     ),
     prompt:
-      'Use /orchestration to run this auth refactor in phases: plan, backend, UI, then tests. Start each child agent after the previous phase is done.'
+      'Use /orchestration to run this auth refactor in phases: plan, backend, UI, then tests. Start each Pi subtask after the previous phase is done.'
   },
   {
     id: 'child-parallel',
@@ -44,10 +44,10 @@ export const getOrchestrationUsageExamples = createLocalizedCatalog((): SkillUsa
     ),
     summary: translate(
       'auto.lib.orchestration.usage.examples.childParallelSummary',
-      'Split non-overlapping investigation or implementation tasks across child agents.'
+      'Split non-overlapping investigation or implementation tasks across Pi subtasks.'
     ),
     prompt:
-      'Use /orchestration to split this auth refactor across parallel child agents: API contract, backend call sites, UI flow, and test gaps.'
+      'Use /orchestration to split this auth refactor across parallel Pi subtasks: API contract, backend call sites, UI flow, and test gaps.'
   },
   {
     id: 'child-worktrees',
@@ -57,9 +57,9 @@ export const getOrchestrationUsageExamples = createLocalizedCatalog((): SkillUsa
     ),
     summary: translate(
       'auto.lib.orchestration.usage.examples.prSplitSummary',
-      'Give each child agent its own worktree so parallel implementation stays reviewable.'
+      'Give each Pi subtask its own worktree so parallel implementation stays reviewable.'
     ),
     prompt:
-      'Use /orchestration to split this onboarding update into smaller PRs, each in its own child worktree: setup state, settings UI, copy, and tests.'
+      'Use /orchestration to split this onboarding update into smaller PRs, each in its own subtask worktree: setup state, settings UI, copy, and tests.'
   }
 ])

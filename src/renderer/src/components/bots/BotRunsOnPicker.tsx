@@ -32,7 +32,7 @@ function computerErrorLabel(blocked: BotCreateHostBlock, updatable: boolean, t: 
     case 'no-bots':
       return updatable
         ? t('bots.new.validation.updateOrca', 'Update Pih')
-        : t('bots.new.validation.botsUnavailable', 'Bots unavailable')
+        : t('bots.new.validation.botsUnavailable', 'Assistants unavailable')
     case 'needs-server':
       return t('bots.new.hostNeedsServer', 'Needs Pih server')
   }

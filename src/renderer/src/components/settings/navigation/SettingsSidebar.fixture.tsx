@@ -29,7 +29,7 @@ const MOCK_GROUPS = [
       { id: 'skills', title: 'Skills', icon: Wrench },
       { id: 'mcp-servers', title: 'MCP Servers', icon: Plug },
       { id: 'automations', title: 'Automations', icon: Cpu },
-      { id: 'bots', title: 'Bots', icon: Bot }
+      { id: 'bots', title: 'Assistants', icon: Bot }
     ]
   },
   {

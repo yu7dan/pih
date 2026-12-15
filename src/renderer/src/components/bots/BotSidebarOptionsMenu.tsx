@@ -42,7 +42,7 @@ const SORT_DESCRIPTIONS: Partial<Record<BotSidebarSortBy, (t: Translate) => stri
   manual: (t) =>
     t('bots.options.sortManualDescription', 'Drag bots to arrange them. New bots go on top.'),
   smart: (t) =>
-    t('bots.options.sortSmartDescription', 'Bots that need you, then most recent activity.')
+    t('bots.options.sortSmartDescription', 'Assistants that need you, then most recent activity.')
 }
 
 function BotHostsOptionItem({
@@ -131,7 +131,7 @@ export function BotSidebarOptionsMenu({
       <SectionHeading section="filters" />
       <FilterToggleRow
         icon={<Moon className="size-3.5" />}
-        label={t('bots.options.hideSleepingBots', 'Hide sleeping bots')}
+        label={t('bots.options.hideSleepingBots', 'Hide sleeping assistants')}
         ariaLabel={t(
           'bots.options.hideSleepingBotsAria',
           'Hide bots with nothing running, waiting on you, or unread'

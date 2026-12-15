@@ -39,6 +39,7 @@ const SETTINGS_NAV_TARGETS = [
   'dev',
   'voice',
   'shortcuts',
+  'companions',
   'ssh',
   'experimental',
   'plugins',

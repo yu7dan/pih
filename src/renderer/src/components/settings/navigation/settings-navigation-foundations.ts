@@ -51,7 +51,7 @@ export const SETTINGS_NAV_GROUPS = [
     titleDefault: 'Experimental'
   },
   // Last, so it sits directly above Projects, as bots sit above the projects in the sidebar.
-  { id: 'bots', titleKey: 'settings.bots.title', titleDefault: 'Bots' },
+  { id: 'bots', titleKey: 'settings.bots.title', titleDefault: 'Assistants' },
   { id: 'about', titleKey: 'settings.aboutPih.group', titleDefault: 'About' }
 ] as const
 

@@ -1,4 +1,5 @@
 import { AppearancePane } from '../appearance/AppearancePane'
+import { CompanionsSettingsPane } from '../companions/CompanionsSettingsPane'
 import { ChatSettingsSection } from '../chat/ChatSettingsSection'
 import { InputPane } from '../input/InputPane'
 import { NotificationsPane } from '../notifications/NotificationsPane'
@@ -136,6 +137,26 @@ export function renderNotificationsSettingsSection(
       )}
     </SettingsSection>
   ) : null
+}
+
+export function renderCompanionsSettingsSection(
+  context: SettingsRenderContext,
+  t: Translate = translate
+): React.JSX.Element {
+  const { navigation, view } = context
+  return (
+    <SettingsSection
+      id="companions"
+      title={t('settings.companions.title', 'Companions')}
+      description={t(
+        'settings.companions.description',
+        'Optional pixel companions in the corner. Off by default.'
+      )}
+      searchEntries={navigation.getSectionSearchEntries('companions')}
+    >
+      {view.isSectionMounted('companions') ? <CompanionsSettingsPane /> : null}
+    </SettingsSection>
+  )
 }
 
 export function renderShortcutsSettingsSection(

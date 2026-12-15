@@ -96,10 +96,10 @@ export function OrchestrationPane({
 
   return (
     <SearchableSetting
-      title={t('auto.components.settings.OrchestrationPane.8a94078d05', 'Agent orchestration')}
+      title={t('auto.components.settings.OrchestrationPane.8a94078d05', 'Multi-task collaboration')}
       description={t(
         'auto.components.settings.OrchestrationPane.2aacdb0517',
-        'Coordinate coding agents across handoffs, worktree handovers, and child-agent work.'
+        'Split work across Pi subtasks and workers — handoffs, worktree handovers, and child runs.'
       )}
       keywords={searchEntries[0].keywords}
       forceVisible
@@ -111,11 +111,11 @@ export function OrchestrationPane({
             variant="inline"
             title={t(
               'auto.components.settings.OrchestrationPane.07641b9768',
-              'Orchestration skill'
+              'Multi-task collaboration skill'
             )}
             description={t(
               'auto.components.settings.OrchestrationPane.9bedd2a6e5',
-              'Enables agents to hand off context and coordinate work through Pih.'
+              'Enables Pi to hand off context and coordinate subtasks through Pih.'
             )}
             skillNames={[ORCHESTRATION_SKILL_NAME]}
             installed={orchestrationSkillDetected}
@@ -172,7 +172,7 @@ export function OrchestrationPane({
         heading={t('auto.components.settings.OrchestrationPane.ae79504732', 'How to use it')}
         description={t(
           'auto.components.settings.OrchestrationPane.52e0634e2c',
-          'Ask a coordinator agent to use orchestration for handoffs, worktree handovers, and sequential or parallel child agents.'
+          'Ask Pi to use multi-task collaboration for handoffs, worktree handovers, and sequential or parallel Pi subtasks.'
         )}
         examples={getOrchestrationUsageExamples()}
         resolveIcon={resolveOrchestrationExampleIcon}

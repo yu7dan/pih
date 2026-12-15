@@ -35,8 +35,8 @@ export function BotSidebarNewMenu({
   onNewGroup: () => void
 }): React.JSX.Element {
   const t = useTranslate()
-  const newBotLabel = t('bots.section.newBot', 'New bot')
-  const newLabel = t('bots.section.new', 'New bot or group')
+  const newBotLabel = t('bots.section.newBot', 'New assistant')
+  const newLabel = t('bots.section.new', 'New assistant or group')
   return (
     <DropdownMenu open={open} onOpenChange={onOpenChange}>
       <Tooltip>

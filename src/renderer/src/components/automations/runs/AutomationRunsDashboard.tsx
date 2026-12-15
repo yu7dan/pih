@@ -43,7 +43,7 @@ const STATUS_LABELS: Record<AutomationRunsStatusFilter, { key: string; fallback:
 
 function SummaryCard({ label, value }: { label: string; value: number }): React.JSX.Element {
   return (
-    <div className="rounded-lg border border-border/60 bg-card px-3 py-2.5 text-card-foreground">
+    <div className="pih-card pih-light-edge relative rounded-lg border border-border/60 bg-card px-3 py-2.5 text-card-foreground">
       <div className="text-xs text-muted-foreground">{label}</div>
       <div className="mt-1 text-lg font-medium tabular-nums">{value}</div>
     </div>

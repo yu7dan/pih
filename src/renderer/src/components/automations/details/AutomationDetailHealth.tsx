@@ -142,7 +142,7 @@ export function AutomationDetailHealth({
       : null
 
   return (
-    <div className="@container overflow-hidden rounded-lg border border-border/60">
+    <div className="@container pih-inner-light pih-light-edge relative overflow-hidden rounded-lg border border-border/60">
       <div className="grid grid-cols-1 gap-px bg-border/60 @[30rem]:grid-cols-3">
         <HealthCell
           label={t('auto.components.automations.AutomationDetail.a7c312430d', 'Last run')}

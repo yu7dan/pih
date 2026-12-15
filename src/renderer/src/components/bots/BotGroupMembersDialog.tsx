@@ -215,7 +215,7 @@ export function BotGroupMembersDialog({
           </DialogTitle>
           {group ? (
             <DialogDescription>
-              {t('bots.groups.dialogDescription', 'Bots in a group share one room.')}
+              {t('bots.groups.dialogDescription', 'Assistants in a group share one room.')}
             </DialogDescription>
           ) : null}
         </DialogHeader>
@@ -307,7 +307,10 @@ export function BotGroupMembersDialog({
                     'bots.groups.pairedComputersOnly',
                     'Groups can add bots only from paired computers.'
                   )
-                : t('bots.groups.sameComputer', 'Bots in a group must be on the same computer.')}
+                : t(
+                    'bots.groups.sameComputer',
+                    'Assistants in a group must be on the same computer.'
+                  )}
             </p>
           ) : null}
         </div>

@@ -80,7 +80,7 @@ export function ActivityThreadListToolbar({
                 onChange={(event) => onQueryChange(event.target.value)}
                 placeholder={t(
                   'auto.components.activity.ActivityPrototypePage.795cbf26e2',
-                  'Filter...'
+                  'Filter Pi activity…'
                 )}
                 className={cn(
                   'h-7 w-full pl-6 text-[11px] shadow-none focus-visible:ring-0',
@@ -117,7 +117,7 @@ export function ActivityThreadListToolbar({
                 className="h-7 w-[116px] shrink-0 px-2 text-[11px]"
                 aria-label={t(
                   'auto.components.activity.ActivityPrototypePage.groupAgentActivityBy',
-                  'Group agent activity by'
+                  'Group Pi activity by'
                 )}
               >
                 <SelectValue />
@@ -136,7 +136,7 @@ export function ActivityThreadListToolbar({
                   {t('auto.components.activity.ActivityPrototypePage.b29191b3e0', 'Worktree')}
                 </SelectItem>
                 <SelectItem value="agent">
-                  {t('auto.components.activity.ActivityPrototypePage.f6396e1f85', 'Agent')}
+                  {t('auto.components.activity.ActivityPrototypePage.f6396e1f85', 'Pi')}
                 </SelectItem>
               </SelectContent>
             </Select>

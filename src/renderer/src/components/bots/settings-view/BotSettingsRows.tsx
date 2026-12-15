@@ -11,7 +11,7 @@ export const SettingsControlsOffContext = createContext(false)
 // Direct children mark themselves with `data-inset-row` (set by SettingsInsetRow) instead of
 // using universal `> * + *`, which triggers Blink full-BODY subtree restyles on body insertions.
 const INSET_GROUP = cn(
-  'overflow-hidden rounded-[10px] bg-foreground/[0.035]',
+  'pih-inner-light pih-light-edge relative overflow-hidden rounded-[10px] bg-foreground/[0.035]',
   '[&>[data-inset-row]+[data-inset-row]]:relative [&>[data-inset-row]+[data-inset-row]]:before:pointer-events-none [&>[data-inset-row]+[data-inset-row]]:before:absolute [&>[data-inset-row]+[data-inset-row]]:before:top-0',
   "[&>[data-inset-row]+[data-inset-row]]:before:right-0 [&>[data-inset-row]+[data-inset-row]]:before:left-3 [&>[data-inset-row]+[data-inset-row]]:before:border-t [&>[data-inset-row]+[data-inset-row]]:before:border-border [&>[data-inset-row]+[data-inset-row]]:before:content-['']",
   '[&>[data-inset-row][data-row-icon]+[data-inset-row][data-row-icon]]:before:left-[38px]'

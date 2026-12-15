@@ -10,10 +10,11 @@ import { getChatPermissionSearchEntry } from '@/components/settings/chat/chat-pe
 import { getInputPaneSearchEntries } from '@/components/settings/input/input-search'
 import { getNotificationsPaneSearchEntries } from '@/components/settings/notifications/notifications-search'
 import { getShortcutsPaneSearchEntries } from '@/components/settings/shortcuts/shortcuts-search'
+import { getCompanionsSettingsSearchEntries } from '@/components/settings/companions/companions-search'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import type { SettingsNavSection } from '@/components/settings/navigation/settings-navigation-types'
-import { Bell, Keyboard, MessageSquare, Palette, TextCursorInput } from 'lucide-react'
+import { Bell, Keyboard, MessageSquare, Palette, Sparkles, TextCursorInput } from 'lucide-react'
 import type { SettingsNavigationBuildOptions } from './settings-navigation-build-options'
 
 export function buildInterfaceSettingsSections(
@@ -99,6 +100,17 @@ export function buildInterfaceSettingsSections(
           }
         ]
       : []),
+    {
+      id: 'companions',
+      title: t('settings.companions.title', 'Companions'),
+      description: t(
+        'settings.companions.description',
+        'Optional pixel companions in the corner. Off by default.'
+      ),
+      icon: Sparkles,
+      searchEntries: getCompanionsSettingsSearchEntries(),
+      group: 'interface'
+    },
     {
       id: 'shortcuts',
       title: t('auto.hooks.useSettingsNavigationMetadata.94295ebfb3', 'Shortcuts'),

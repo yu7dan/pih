@@ -65,7 +65,7 @@ function renderSection(): void {
 }
 
 function expectNoCard(): void {
-  expect(screen.queryByText('Your AI teammate')).toBeNull()
+  expect(screen.queryByText('Your Pi assistant')).toBeNull()
   expect(screen.queryByRole('button', { name: 'Skip' })).toBeNull()
 }
 
