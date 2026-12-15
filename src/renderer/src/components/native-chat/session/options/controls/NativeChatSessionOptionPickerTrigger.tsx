@@ -6,6 +6,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import { AgentVariantIcon } from '@/components/agent/icons/AgentVariantIcon'
 import { isTuiAgent } from '../../../../../../../shared/agent-launch/catalog/tui-agent-config'
 import { pressableClasses } from '@/components/ui/motion'
+import './native-chat-model-picker.css'
 
 export function NativeChatSessionOptionPickerTrigger({
   triggerRef,
@@ -38,7 +39,7 @@ export function NativeChatSessionOptionPickerTrigger({
             aria-label={props.accessibleName}
             aria-description={props.ariaDescription || undefined}
             aria-disabled={props.disabled || undefined}
-            className={`${props.agentIcon ? 'max-w-72' : 'max-w-64'} ${pressableClasses}`}
+            className={`nc-model-picker-trigger ${props.agentIcon ? 'max-w-72' : 'max-w-64'} ${pressableClasses}`}
             onClick={(event) => {
               if (props.disabled) {
                 event.preventDefault()

@@ -1,3 +1,8 @@
+// Ported from Obsidian Prism (https://github.com/RMvdesi/obsidian-prism)
+// Copyright (C) 2026 RMvdesi — GPL-3.0-only.
+// Modified for Pih on 2026-12-15: frosted/smoked model picker material with a provider/model
+// row hierarchy; Pi catalog filtering, legacy toggle and CLI update rows stay unchanged.
+
 import { useMemo, useRef, useState } from 'react'
 import {
   Command,
@@ -20,10 +25,11 @@ import {
 } from '../../../../../../../shared/native-chat/input/session-options/native-chat-model-search'
 import { sayNativeChatSessionOptionTranslated as say } from './native-chat-session-option-labels-text'
 import { NativeChatSessionOptionWriteGroup } from './NativeChatSessionOptionWriteGroup'
-import { AgentPickerModelRow } from '../../../../agent/AgentPickerModelRow'
+import { NativeChatModelOptionRow } from './NativeChatModelOptionRow'
 import { AgentPickerLegacyModelsToggle } from '../../../../agent/AgentPickerLegacyModelsToggle'
 import { useLegacyModelsExpanded } from '../../../../agent/use-legacy-models-expanded'
 import { NativeChatModelNeedsCliUpdateRow } from './NativeChatModelNeedsCliUpdateRow'
+import './native-chat-model-picker.css'
 
 type NativeChatModelComboboxProps = {
   choices: readonly SessionOptionSelectChoice[]
@@ -93,7 +99,7 @@ export function NativeChatModelCombobox({
     const label = nativeChatSessionChoiceLabel(choice, say)
     const current = choice.value === currentValue
     return (
-      <AgentPickerModelRow
+      <NativeChatModelOptionRow
         key={choice.value}
         value={choice.value}
         label={label}
@@ -112,6 +118,8 @@ export function NativeChatModelCombobox({
     <Command
       surface="inline"
       density="model"
+      className="nc-model-picker relative"
+      data-native-chat-model-picker="smoked"
       // The agent picker's flat surface, so this list matches every other agent's.
       data-agent-launch-setup=""
       label={searchLabel}

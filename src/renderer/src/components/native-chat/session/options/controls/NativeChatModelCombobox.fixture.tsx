@@ -4,6 +4,10 @@ import type {
   SessionOptionSelectChoice
 } from '../../../../../../../shared/native-chat/input/native-chat-session-options'
 import { NativeChatModelCombobox } from './NativeChatModelCombobox'
+import {
+  OpticalFixtureFrame,
+  type OpticalFixtureTheme
+} from '../../../composer/optical/native-chat-optical-fixture-frame'
 
 const providerChoices: SessionOptionSelectChoice[] = [
   { value: 'openai/gpt-5.5', label: 'OpenAI · GPT-5.5' },
@@ -90,3 +94,30 @@ export const piReasoningTooOldTooltip = picker(
   reasoningUpdate('idle'),
   hoverModelName
 )
+
+function modelThemeFixture(theme: OpticalFixtureTheme) {
+  return defineFixture({
+    width: 360,
+    render: () => (
+      <OpticalFixtureFrame theme={theme}>
+        <div className="w-[320px] rounded-lg border border-border bg-popover p-1 text-popover-foreground">
+          <NativeChatModelCombobox
+            choices={providerChoices}
+            currentValue={providerChoices[0].value}
+            readOnly={false}
+            readOnlyReason={null}
+            busy={false}
+            onSelect={noop}
+          />
+        </div>
+      </OpticalFixtureFrame>
+    )
+  })
+}
+
+export const monochromeDark = modelThemeFixture('monochrome-dark')
+export const monochromeLight = modelThemeFixture('monochrome-light')
+export const obsidianDark = modelThemeFixture('obsidian-dark')
+export const warmCharcoal = modelThemeFixture('warm-charcoal')
+export const daylightCrystal = modelThemeFixture('daylight-crystal')
+export const warmAlabaster = modelThemeFixture('warm-alabaster')

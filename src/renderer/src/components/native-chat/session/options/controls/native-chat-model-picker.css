@@ -1,0 +1,39 @@
+/*
+ * Ported from Obsidian Prism (https://github.com/RMvdesi/obsidian-prism)
+ * Copyright (C) 2026 RMvdesi — GPL-3.0-only.
+ * Modified for Pih on 2026-12-15: model chooser frosted/smoked material and provider/model
+ * row hierarchy using Pih's P1 optical tokens; host menu selectors dropped.
+ * Source: style.css (smoked/faceted list rows, glass sheen) and model-glyph-crystal.js (label
+ * normalization idea only).
+ */
+
+.nc-model-picker {
+  background-image: var(--pih-smoked-sheen, none);
+}
+
+.nc-model-picker [cmdk-group] {
+  background-image: var(--pih-inner-light-image, none);
+}
+
+.nc-model-picker [data-model-provider] .nc-model-provider {
+  letter-spacing: 0.02em;
+}
+
+[data-pih-theme]:not([data-pih-theme='monochrome'])
+  .nc-model-picker
+  [cmdk-item][data-current='true'] {
+  box-shadow:
+    inset 0 1px 0 var(--pih-light-edge-soft, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--pih-cut-glow) 26%, transparent);
+}
+
+.nc-model-picker-trigger .nc-model-trigger-glyph {
+  color: color-mix(in srgb, var(--pih-cut-glow) 55%, currentColor);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .nc-model-picker,
+  .nc-model-picker [cmdk-group] {
+    background-image: none;
+  }
+}
