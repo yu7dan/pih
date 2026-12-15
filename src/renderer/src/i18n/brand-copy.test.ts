@@ -31,14 +31,18 @@ function findOrcaMentions(value: string): string[] {
   return hits
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null
+}
+
 function collectStringValues(value: unknown, path: string[] = [], out: [string, string][] = []) {
   if (typeof value === 'string') {
     out.push([path.join('.'), value])
   } else if (Array.isArray(value)) {
     value.forEach((item, index) => collectStringValues(item, [...path, String(index)], out))
-  } else if (value && typeof value === 'object') {
+  } else if (isRecord(value)) {
     for (const key of Object.keys(value)) {
-      collectStringValues((value as Record<string, unknown>)[key], [...path, key], out)
+      collectStringValues(value[key], [...path, key], out)
     }
   }
   return out
@@ -61,7 +65,7 @@ describe('Pih brand copy', () => {
 
     const violations: string[] = []
     for (const file of files) {
-      const catalog = JSON.parse(readFileSync(file, 'utf8')) as unknown
+      const catalog: unknown = JSON.parse(readFileSync(file, 'utf8'))
       for (const [keyPath, value] of collectStringValues(catalog)) {
         for (const hit of findOrcaMentions(value)) {
           violations.push(`${file}:${keyPath} → ${hit}`)
