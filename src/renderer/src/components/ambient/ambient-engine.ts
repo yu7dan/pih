@@ -92,7 +92,7 @@ function noopEngine(): AmbientEngine {
 
 export function createAmbientEngine(options: AmbientEngineOptions): AmbientEngine {
   const canvas = options.canvas
-  const context = canvas.getContext?.('2d') as CanvasRenderingContext2D | null
+  const context = canvas.getContext?.('2d') ?? null
   if (!context) {
     return noopEngine()
   }

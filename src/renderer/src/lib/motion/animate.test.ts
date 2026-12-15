@@ -5,19 +5,22 @@ import { describe, expect, it } from 'vitest'
 import { animateSpring, commitFinalSpringStyles, staggerSpring } from './animate'
 import { glideIndicator } from './glide'
 
-type AnimateCall = { keyframes: Keyframe[]; options: KeyframeAnimationOptions }
+type AnimateCall = {
+  keyframes: Record<string, unknown>[]
+  options: KeyframeAnimationOptions
+}
 
 function installAnimateSpy(element: HTMLElement): AnimateCall[] {
   const calls: AnimateCall[] = []
   Object.defineProperty(element, 'animate', {
     configurable: true,
-    value: (keyframes: Keyframe[], options: KeyframeAnimationOptions) => {
+    value: (keyframes: Record<string, unknown>[], options: KeyframeAnimationOptions) => {
       calls.push({ keyframes, options })
       return {
         finished: Promise.resolve(),
         cancel() {},
         commitStyles() {}
-      } as unknown as Animation
+      }
     }
   })
   return calls
@@ -55,7 +58,7 @@ describe('animateSpring', () => {
     expect(subtle.durationMs).toBe(120)
     expect(subtle.easing).toBe('ease-out')
     expect(subtleCalls[0].keyframes).toHaveLength(2)
-    expect((subtleCalls[0].options as { duration: number }).duration).toBe(120)
+    expect(subtleCalls[0].options.duration).toBe(120)
 
     const standardEl = document.createElement('div')
     const standardCalls = installAnimateSpy(standardEl)
@@ -65,7 +68,7 @@ describe('animateSpring', () => {
     })
     expect(standard.durationMs).toBeGreaterThan(80)
     expect(standard.easing.startsWith('linear(')).toBe(true)
-    expect((standardCalls[0].options as { easing: string }).easing).toBe(standard.easing)
+    expect(standardCalls[0].options.easing).toBe(standard.easing)
   })
 
   it('commits final styles for forwards fills when WAAPI is unavailable', () => {
@@ -91,8 +94,8 @@ describe('staggerSpring and glideIndicator', () => {
       delayStep: 80,
       maxDelay: 400
     })
-    expect((calls[0][0].options as { delay: number }).delay).toBe(0)
-    expect((calls[1][0].options as { delay: number }).delay).toBeLessThanOrEqual(96)
+    expect(calls[0][0].options.delay).toBe(0)
+    expect(Number(calls[1][0].options.delay)).toBeLessThanOrEqual(96)
 
     const skipped = staggerSpring(
       [document.createElement('div')],
@@ -123,8 +126,8 @@ describe('staggerSpring and glideIndicator', () => {
       { tier: 'standard' }
     )
     expect(calls).toHaveLength(1)
-    const firstFrame = calls[0].keyframes[0] as { transform: string }
-    expect(firstFrame.transform).toContain('translate3d(-60.00px, -10.00px, 0)')
-    expect(firstFrame.transform).toContain('scale(0.6667, 1.0000)')
+    const firstFrame = calls[0].keyframes[0]
+    expect(String(firstFrame.transform)).toContain('translate3d(-60.00px, -10.00px, 0)')
+    expect(String(firstFrame.transform)).toContain('scale(0.6667, 1.0000)')
   })
 })

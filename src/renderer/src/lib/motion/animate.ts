@@ -50,31 +50,35 @@ export type StaggerGroup = {
 }
 
 const FALLBACK_BEZIER = 'cubic-bezier(0.22, 1.25, 0.36, 1)'
-const SLOT_ANIMS = new WeakMap<Element, Map<string, SpringHandle>>()
+const SLOT_ANIMS = new WeakMap<HTMLElement, Map<string, SpringHandle>>()
 
 export function noopSpringHandle(durationMs = 0, easing = 'linear'): SpringHandle {
   return { animation: null, durationMs, easing, finished: Promise.resolve(), cancel: () => {} }
 }
 
 /** Writes the final keyframe to `element.style` without waiting for animation (reduced/off path). */
-export function commitFinalSpringStyles(element: Element | null, keyframes: SpringKeyframes): void {
-  const style = (element as HTMLElement | null)?.style
+export function commitFinalSpringStyles(
+  element: HTMLElement | null,
+  keyframes: SpringKeyframes
+): void {
+  const style = element?.style
   if (!style || !keyframes) {
     return
   }
-  let last: Record<string, unknown> | null = null
+  const entries: [string, unknown][] = []
   if (Array.isArray(keyframes)) {
-    last = (keyframes.at(-1) as Record<string, unknown> | undefined) ?? null
+    const last = keyframes.at(-1)
+    if (last) {
+      for (const [property, value] of Object.entries(last)) {
+        entries.push([property, value])
+      }
+    }
   } else if (typeof keyframes === 'object') {
-    last = {}
     for (const [property, value] of Object.entries(keyframes)) {
-      last[property] = Array.isArray(value) ? value.at(-1) : value
+      entries.push([property, Array.isArray(value) ? value.at(-1) : value])
     }
   }
-  if (!last) {
-    return
-  }
-  for (const [property, value] of Object.entries(last)) {
+  for (const [property, value] of entries) {
     if (
       property === 'offset' ||
       property === 'easing' ||
@@ -84,14 +88,14 @@ export function commitFinalSpringStyles(element: Element | null, keyframes: Spri
       continue
     }
     try {
-      ;(style as unknown as Record<string, string>)[property] = String(value)
+      Reflect.set(style, property, String(value))
     } catch {
       // Unsupported CSS property on a synthetic style object.
     }
   }
 }
 
-function slotMap(element: Element): Map<string, SpringHandle> {
+function slotMap(element: HTMLElement): Map<string, SpringHandle> {
   let slots = SLOT_ANIMS.get(element)
   if (!slots) {
     slots = new Map<string, SpringHandle>()
@@ -116,7 +120,7 @@ export function resolveAnimateTier(options: SpringAnimateOptions): MotionTier {
  * use the sampled `linear()` spring easing when supported.
  */
 export function animateSpring(
-  element: Element | null,
+  element: HTMLElement | null,
   keyframes: SpringKeyframes,
   options: SpringAnimateOptions = {}
 ): SpringHandle {
@@ -138,7 +142,7 @@ export function animateSpring(
     }
     slots.delete(slot)
   }
-  const style = (element as HTMLElement).style
+  const style = element.style
   if (options.transformBox && style) {
     style.transformBox = options.transformBox
   }
@@ -173,13 +177,12 @@ export function animateSpring(
   const easing = subtle ? 'ease-out' : supportsLinearCss() ? solved!.easing : FALLBACK_BEZIER
   const firstKeyframe = Array.isArray(keyframes) ? keyframes[0] : undefined
   const lastKeyframe = Array.isArray(keyframes) ? keyframes.at(-1) : undefined
-  const useKeyframes =
+  const useKeyframes: SpringKeyframes =
     subtle && Array.isArray(keyframes) && keyframes.length > 2 && firstKeyframe && lastKeyframe
       ? [firstKeyframe, lastKeyframe]
       : keyframes
   const delay = Math.max(0, Number(options.delay) || 0)
-  const animate = (element as HTMLElement).animate
-  if (typeof animate !== 'function') {
+  if (typeof element.animate !== 'function') {
     if (fill === 'forwards' || fill === 'both') {
       commitFinalSpringStyles(element, useKeyframes)
     }
@@ -188,7 +191,7 @@ export function animateSpring(
 
   let animation: Animation | null = null
   try {
-    animation = animate.call(element, useKeyframes as Keyframe[], {
+    animation = element.animate(useKeyframes, {
       duration: durationMs,
       delay,
       easing,
@@ -196,7 +199,7 @@ export function animateSpring(
     })
   } catch {
     try {
-      animation = animate.call(element, useKeyframes as Keyframe[], {
+      animation = element.animate(useKeyframes, {
         duration: Math.min(durationMs, 360),
         delay,
         easing: subtle ? 'ease-out' : FALLBACK_BEZIER,
@@ -245,22 +248,33 @@ export function animateSpring(
   return handle
 }
 
-function isElementLike(value: unknown): value is Element {
+function isElementLike(value: unknown): value is HTMLElement {
   return (
-    typeof value === 'object' && value !== null && (value as { nodeType?: unknown }).nodeType === 1
+    typeof value === 'object' &&
+    value !== null &&
+    Reflect.get(value, 'nodeType') === 1 &&
+    typeof Reflect.get(value, 'style') === 'object'
+  )
+}
+
+function isIterable(value: unknown): value is Iterable<unknown> {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    typeof Reflect.get(value, Symbol.iterator) === 'function'
   )
 }
 
 function normalizeElements(
-  elements: string | Element | Iterable<Element> | null | undefined,
+  elements: string | HTMLElement | Iterable<HTMLElement> | null | undefined,
   root?: ParentNode
-): Element[] {
+): HTMLElement[] {
   if (typeof elements === 'string') {
     const scope = root ?? (typeof document !== 'undefined' ? document : null)
-    if (!scope || typeof (scope as Document).querySelectorAll !== 'function') {
+    if (!scope) {
       return []
     }
-    return Array.from(scope.querySelectorAll(elements))
+    return Array.from(scope.querySelectorAll<HTMLElement>(elements))
   }
   if (!elements) {
     return []
@@ -268,18 +282,18 @@ function normalizeElements(
   if (isElementLike(elements)) {
     return [elements]
   }
-  if (typeof (elements as Iterable<Element>)[Symbol.iterator] === 'function') {
-    return Array.from(elements).filter((item): item is Element => item != null)
+  if (isIterable(elements)) {
+    return Array.from(elements).filter(isElementLike)
   }
   return []
 }
 
 /** Staggers spring animations; `subtle` caps step/delay so short lists stay calm. */
 export function staggerSpring(
-  elements: string | Element | Iterable<Element> | null | undefined,
+  elements: string | HTMLElement | Iterable<HTMLElement> | null | undefined,
   keyframes:
     | SpringKeyframes
-    | ((element: Element, index: number, count: number) => SpringKeyframes),
+    | ((element: HTMLElement, index: number, count: number) => SpringKeyframes),
   options: StaggerOptions = {}
 ): StaggerGroup {
   const list = normalizeElements(elements, options.root)

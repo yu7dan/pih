@@ -41,6 +41,7 @@ export function startListReorderTransition(
     transitionType = 'list-reorder'
   }: StartListReorderOptions = {}
 ): void {
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: container is an HTMLElement and the optional startViewTransition method is feature-detected below.
   const viewport = container as ViewTransitionContainer | null | undefined
   if (
     !viewport?.startViewTransition ||

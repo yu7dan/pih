@@ -23,7 +23,7 @@ function createCanvas(): HTMLCanvasElement {
   const canvas = document.createElement('canvas')
   const gradient = { addColorStop: () => {} }
   const context = {
-    fillStyle: '' as string | object,
+    fillStyle: '',
     font: '',
     textBaseline: '',
     setTransform: () => {},
@@ -329,10 +329,11 @@ describe('ambient controller lifecycle', () => {
     const canvas = createCanvas()
     const scheduler = createScheduler()
     const originalObserver = globalThis.IntersectionObserver
-    const observerState: { callback: IntersectionObserverCallback | null } = { callback: null }
+    type TestObserverCallback = (entries: { isIntersecting: boolean }[]) => void
+    const observerState: { callback: TestObserverCallback | null } = { callback: null }
     let disconnected = false
     class FakeObserver {
-      constructor(cb: IntersectionObserverCallback) {
+      constructor(cb: TestObserverCallback) {
         observerState.callback = cb
       }
       observe(): void {}
@@ -340,12 +341,9 @@ describe('ambient controller lifecycle', () => {
         disconnected = true
       }
       unobserve(): void {}
-      takeRecords(): IntersectionObserverEntry[] {
+      takeRecords(): unknown[] {
         return []
       }
-      root = null
-      rootMargin = ''
-      thresholds = []
     }
     Object.defineProperty(globalThis, 'IntersectionObserver', {
       configurable: true,
@@ -363,17 +361,11 @@ describe('ambient controller lifecycle', () => {
       controller.resize(200, 100, 1)
       controller.refresh()
       expect(controller.getStats().state).toBe('running')
-      observerState.callback?.(
-        [{ isIntersecting: false } as IntersectionObserverEntry],
-        {} as IntersectionObserver
-      )
+      observerState.callback?.([{ isIntersecting: false }])
       expect(controller.getStats().state).toBe('sleeping')
       expect(controller.getStats().sleepReason).toBe('offscreen')
       expect(controller.getEngine().isReleased()).toBe(true)
-      observerState.callback?.(
-        [{ isIntersecting: true } as IntersectionObserverEntry],
-        {} as IntersectionObserver
-      )
+      observerState.callback?.([{ isIntersecting: true }])
       expect(controller.getStats().state).toBe('running')
       controller.dispose()
       expect(disconnected).toBe(true)

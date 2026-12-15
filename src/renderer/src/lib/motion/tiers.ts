@@ -6,6 +6,7 @@ export type MotionTier = (typeof MOTION_TIERS)[number]
 
 export const AMBIENT_TIERS = MOTION_TIERS
 export type AmbientTier = MotionTier
+const MOTION_TIER_SET = new Set<string>(MOTION_TIERS)
 
 export const DEFAULT_MOTION_TIER: MotionTier = 'standard'
 /** Owner decision: ambient default is `standard`, rendered as a subtle field; ripple/companions stay opt-in. */
@@ -72,7 +73,7 @@ export const AMBIENT_PROFILES: Readonly<Record<AmbientTier, Readonly<AmbientProf
   })
 
 export function isMotionTier(value: unknown): value is MotionTier {
-  return typeof value === 'string' && (MOTION_TIERS as readonly string[]).includes(value)
+  return typeof value === 'string' && MOTION_TIER_SET.has(value)
 }
 
 export function isAmbientTier(value: unknown): value is AmbientTier {

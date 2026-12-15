@@ -26,14 +26,26 @@ export type StreamFadeController = {
   isAnimating: () => boolean
 }
 
+type HighlightRegistryLike = Pick<StreamHighlightBackend, 'get' | 'set'>
+
+function isHighlightRegistry(value: unknown): value is HighlightRegistryLike {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    typeof Reflect.get(value, 'get') === 'function' &&
+    typeof Reflect.get(value, 'set') === 'function'
+  )
+}
+
+function isHighlightConstructor(value: unknown): value is new () => StreamHighlightBucket {
+  return typeof value === 'function'
+}
+
 function defaultBackend(): StreamHighlightBackend | null {
-  const scope = globalThis as unknown as {
-    CSS?: { highlights?: StreamHighlightBackend }
-    Highlight?: new () => StreamHighlightBucket
-  }
-  const registry = scope.CSS?.highlights
-  const HighlightCtor = scope.Highlight
-  if (!registry || typeof HighlightCtor !== 'function') {
+  const css: unknown = Reflect.get(globalThis, 'CSS')
+  const registry = typeof css === 'object' && css !== null ? Reflect.get(css, 'highlights') : null
+  const HighlightCtor: unknown = Reflect.get(globalThis, 'Highlight')
+  if (!isHighlightRegistry(registry) || !isHighlightConstructor(HighlightCtor)) {
     return null
   }
   return {
@@ -77,7 +89,9 @@ export function createStreamFadeController(options: StreamFadeOptions = {}): Str
       }
     })
   const scheduleTimeout =
-    options.setTimeout ?? ((callback, ms) => setTimeout(callback, ms) as unknown as number)
+    options.setTimeout ??
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: browser timers return numeric ids; Node typings return a compatible Timeout handle.
+    ((callback, ms) => setTimeout(callback, ms) as unknown as number)
   const cancelTimeout = options.clearTimeout ?? ((id: number) => clearTimeout(id))
   const isEnabled = (): boolean => !disposed && (options.isEnabled ? options.isEnabled() : true)
   const resolveBackend = (): StreamHighlightBackend | null =>

@@ -11,16 +11,13 @@ import {
 import { SPRING_PRESETS } from './spring'
 
 export type RectLike = Pick<DOMRect, 'left' | 'top' | 'width' | 'height'>
-export type RectInput = Element | RectLike | null | undefined
+export type RectInput = HTMLElement | RectLike | null | undefined
 
 function toRect(input: RectInput): RectLike | null {
   if (!input) {
     return null
   }
-  const rect =
-    typeof (input as Element).getBoundingClientRect === 'function'
-      ? (input as Element).getBoundingClientRect()
-      : (input as RectLike)
+  const rect = 'left' in input ? input : input.getBoundingClientRect()
   if (!Number.isFinite(rect.left) || !Number.isFinite(rect.top)) {
     return null
   }
@@ -29,7 +26,7 @@ function toRect(input: RectInput): RectLike | null {
 
 /** Glides a floating indicator from its previous rect to the next active rect. */
 export function glideIndicator(
-  element: Element | null,
+  element: HTMLElement | null,
   prevRect: RectInput,
   nextRect: RectInput,
   options: SpringAnimateOptions & { scaleAxis?: boolean } = {}

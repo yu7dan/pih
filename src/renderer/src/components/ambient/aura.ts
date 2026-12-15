@@ -1,6 +1,14 @@
 // Ported from Obsidian Prism (commit 41c40706, v1.1.0-beta.5, GPL-3.0-only, RMvdesi) — Modified for Pih on 2026-12-15
 // Upstream: conv-aura.js (computeConvAuraOptics, conv aura phase machine)
 
+import {
+  auraEaseOut,
+  auraProgress,
+  emptyAuraOptics,
+  fillAuraOptics,
+  scaleAuraReach
+} from './aura-optics-math'
+
 export const AURA_HEIGHT_RATIO = 0.32
 export const AURA_START_MS = 1150
 export const AURA_COMPLETE_MS = 1400
@@ -63,30 +71,6 @@ const STYLE_DARK = {
   subtle: [0.34, 0.44, 0.58, 0.76, 0.84, 0.195, 0.222]
 } as const
 
-function scaleReach(reach: number): number {
-  return Math.max(0.08, Math.min(0.98, Number(reach.toFixed(4))))
-}
-
-function fillOptics(
-  out: AuraOptics,
-  strength: number,
-  reach: number,
-  prism: number,
-  surge: number,
-  speed: number,
-  semantic: AuraOptics['semantic'],
-  frameMs: number
-): AuraOptics {
-  out.strength = strength
-  out.reach = scaleReach(reach)
-  out.prism = prism
-  out.surge = surge
-  out.speed = speed
-  out.semantic = semantic
-  out.frameMs = frameMs
-  return out
-}
-
 export function computeAuraOptics(
   phase: AuraPhase,
   phaseAt: number,
@@ -96,7 +80,7 @@ export function computeAuraOptics(
   style: AuraStyle = 'subtle',
   out?: AuraOptics
 ): AuraOptics {
-  const result = out ?? ({} as AuraOptics)
+  const result = out ?? emptyAuraOptics()
   const table = dark ? (STYLE_DARK[style] ?? STYLE_DARK.subtle) : null
   const idleStrength = table ? table[0] : 0.52
   const runBase = table ? table[1] : 0.64
@@ -105,11 +89,9 @@ export function computeAuraOptics(
   const runPrism = table ? table[4] : 0.7
   const idleReach = table ? table[5] : 0.16
   const runReach = table ? table[6] : 0.22
-  const prog = (durationMs: number): number => {
-    const value = (now - phaseAt) / durationMs
-    return Math.min(1, Math.max(0, value))
-  }
-  const easeOut = (durationMs: number, power: number): number => 1 - (1 - prog(durationMs)) ** power
+  const prog = (durationMs: number): number => auraProgress(now, phaseAt, durationMs)
+  const easeOut = (durationMs: number, power: number): number =>
+    auraEaseOut(now, phaseAt, durationMs, power)
   const emit = (
     strength: number,
     reach: number,
@@ -119,10 +101,10 @@ export function computeAuraOptics(
     semantic: AuraOptics['semantic'],
     frameMs: number
   ): AuraOptics =>
-    fillOptics(
+    fillAuraOptics(
       result,
       strength,
-      scaleReach(reach / AURA_HEIGHT_RATIO),
+      scaleAuraReach(reach / AURA_HEIGHT_RATIO),
       prism,
       surge,
       speed,

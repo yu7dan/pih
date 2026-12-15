@@ -20,15 +20,16 @@ type TrackedBucket = StreamHighlightBucket & { ranges: Set<Range> }
 
 function createTrackedBackend(): {
   backend: StreamHighlightBackend
-  byName: Map<string, TrackedBucket>
+  bucketSize: (name: string) => number
   active: Set<Range>
 } {
-  const byName = new Map<string, TrackedBucket>()
+  const byName = new Map<string, StreamHighlightBucket>()
+  const created: TrackedBucket[] = []
   const active = new Set<Range>()
   const backend: StreamHighlightBackend = {
     create: () => {
       const ranges = new Set<Range>()
-      return {
+      const bucket: TrackedBucket = {
         ranges,
         add: (range) => {
           ranges.add(range)
@@ -36,18 +37,24 @@ function createTrackedBackend(): {
         },
         delete: (range) => {
           ranges.delete(range)
-          if (![...byName.values()].some((bucket) => bucket.ranges.has(range))) {
+          if (!created.some((candidate) => candidate.ranges.has(range))) {
             active.delete(range)
           }
         }
       }
+      created.push(bucket)
+      return bucket
     },
     get: (name) => byName.get(name),
     set: (name, bucket) => {
-      byName.set(name, bucket as TrackedBucket)
+      byName.set(name, bucket)
     }
   }
-  return { backend, byName, active }
+  const bucketSize = (name: string): number => {
+    const bucket = created.find((candidate) => byName.get(name) === candidate)
+    return bucket?.ranges.size ?? 0
+  }
+  return { backend, bucketSize, active }
 }
 
 describe('stream fade helpers', () => {
@@ -84,7 +91,7 @@ describe('stream fade helpers', () => {
 
 describe('createStreamFadeController', () => {
   it('steps ranges through the five highlight buckets and removes them at 300ms', () => {
-    const { backend, byName, active } = createTrackedBackend()
+    const { backend, bucketSize, active } = createTrackedBackend()
     const node = document.createTextNode('streamed answer')
     document.body.appendChild(node)
     const frames: ((ts: number) => void)[] = []
@@ -101,17 +108,17 @@ describe('createStreamFadeController', () => {
     })
     expect(controller.enqueue(node, 0, 8, 0)).toBe(true)
     expect(controller.activeCount()).toBe(1)
-    expect(byName.get('pih-stream-f0')?.ranges.size).toBe(1)
+    expect(bucketSize('pih-stream-f0')).toBe(1)
     expect(active.size).toBe(1)
     expect(frames.length).toBe(1)
 
     controller.step(70)
-    expect(byName.get('pih-stream-f0')?.ranges.size).toBe(0)
-    expect(byName.get('pih-stream-f1')?.ranges.size).toBe(1)
+    expect(bucketSize('pih-stream-f0')).toBe(0)
+    expect(bucketSize('pih-stream-f1')).toBe(1)
     controller.step(130)
-    expect(byName.get('pih-stream-f2')?.ranges.size).toBe(1)
+    expect(bucketSize('pih-stream-f2')).toBe(1)
     controller.step(250)
-    expect(byName.get('pih-stream-f4')?.ranges.size).toBe(1)
+    expect(bucketSize('pih-stream-f4')).toBe(1)
     controller.step(STREAM_FADE_MS)
     expect(controller.activeCount()).toBe(0)
     expect(active.size).toBe(0)

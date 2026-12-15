@@ -49,7 +49,8 @@ function readCaretMetrics(element: HTMLElement): CaretMetrics {
 function editorIsEmpty(editor: HTMLElement): boolean {
   const tag = editor.tagName
   if (tag === 'TEXTAREA' || tag === 'INPUT') {
-    return (editor as HTMLTextAreaElement).value.length === 0
+    const value: unknown = Reflect.get(editor, 'value')
+    return typeof value === 'string' && value.length === 0
   }
   return !(editor.textContent ?? '').replace(/[\u200b\ufeff]/g, '')
 }
@@ -221,12 +222,13 @@ export function createCaretDomAdapter(options: CaretDomAdapterOptions): CaretDom
       if (duration > 0) {
         caret.setAttribute(SMOOTH_CARET_TYPING_ATTRIBUTE, '1')
         clearTypingTimer()
-        typingTimer = setTimeout(() => {
-          typingTimer = 0
-          if (caret.isConnected) {
-            caret.removeAttribute(SMOOTH_CARET_TYPING_ATTRIBUTE)
-          }
-        }, duration) as unknown as number
+        typingTimer =
+          currentDoc.defaultView?.setTimeout(() => {
+            typingTimer = 0
+            if (caret.isConnected) {
+              caret.removeAttribute(SMOOTH_CARET_TYPING_ATTRIBUTE)
+            }
+          }, duration) ?? 0
       }
     }
   }
