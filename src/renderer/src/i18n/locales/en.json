@@ -3005,13 +3005,13 @@
     },
     "companions": {
       "enable": "Show companions",
-      "enableDescription": "Adds a small pixel companion in the corner above the status bar. On by default; turn it off to hide it. It is click-through, pauses offscreen, and respects reduced motion.",
+      "enableDescription": "A small pixel companion perches on the composer while you work with Pi. It is click-through, pauses offscreen, and respects reduced motion.",
       "speciesTitle": "Companion",
       "speciesDescription": "Pick the pixel species that appears with companions.",
       "speciesLabel": "Companion species",
       "attribution": "Pixel companion art adapted from Obsidian Prism (GPL-3.0-only, RMvdesi).",
       "title": "Companions",
-      "description": "Pixel companions in the corner. On by default; hide them any time.",
+      "description": "A pixel companion that sits on the chat composer. On by default; hide it any time.",
       "keywordCompanions": "companions",
       "keywordMascot": "mascot",
       "keywordPixel": "pixel art",
@@ -21743,7 +21743,7 @@
         },
         "welcome": {
           "title": "Pi's native desktop",
-          "subtitle": "Pih starts with one main Pi conversation. Your workspace, artifacts, and shell commands stay beside it — no agent picker, no Chat-vs-Terminal fork."
+          "subtitle": "Work with Pi in one calm conversation. Its edits, commands, and results land right beside it."
         },
         "notifications": {
           "subtitle": "Pih will notify you when Pi is done or needs your input."
@@ -21848,13 +21848,17 @@
       },
       "tagline": "Pi's native desktop",
       "welcome": {
-        "engineTitle": "One conversation with Pi",
-        "engineBody": "Pi is the default engine. Your workspace, artifacts, and shell command cards live beside one main Pi conversation. A real terminal stays available on demand.",
+        "engineTitle": "Talk to Pi",
+        "engineBody": "Ask, steer mid-run, or queue a follow-up. Pi reads and edits your workspace.",
         "workspaceTitle": "Workspace",
         "workspaceReady": "Pi will open in {{workspace}} when you finish.",
         "workspaceReadyGeneric": "Pi will open in your selected workspace when you finish.",
         "addProject": "Add your first project",
-        "addProjectHint": "You can add more projects later from the sidebar."
+        "addProjectHint": "You can add more projects later from the sidebar.",
+        "reviewTitle": "Review every change",
+        "reviewBody": "Diffs, files, and the session tree sit beside the chat. Fork or rewind any turn.",
+        "shellTitle": "Commands as cards",
+        "shellBody": "Shell runs show output and exit codes inline. A real terminal is one shortcut away."
       }
     },
     "jiraIssueAssigneeField": {

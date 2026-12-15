@@ -17,7 +17,7 @@ function Pane({ theme }: { theme?: { id: PihThemeId; dark: boolean } }): React.J
       <SettingsSection
         id="companions"
         title="Companions"
-        description="Pixel companions in the corner. On by default; hide them any time."
+        description="A pixel companion that sits on the chat composer. On by default; hide it any time."
         forceVisible
       >
         {ready ? <CompanionsSettingsPane /> : null}

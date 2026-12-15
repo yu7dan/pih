@@ -1,5 +1,6 @@
 // Ported from Obsidian Prism (https://github.com/RMvdesi/obsidian-prism) — Copyright (C) 2026 RMvdesi — GPL-3.0-only.
 // Modified for Pih on 2026-12-15: frosted composer card, light-edge rim and quiet focus glow.
+import { CompanionPerchAnchor } from '@/components/companions/CompanionOverlay'
 import { NativeChatPromptEditor } from './NativeChatPromptEditor'
 import { notifyNativeChatComposerState } from '../focus/native-chat-composer-mount'
 import type { NativeChatComposerInput } from './native-chat-composer-input'
@@ -261,6 +262,7 @@ export function NativeChatComposerField({
             onChooseMention={onChooseMentionFile}
             onHoverMention={onHoverMentionOption}
           />
+          {docked ? <CompanionPerchAnchor /> : null}
           <NativeChatComposerNotices
             notices={notices.map((notice) =>
               // A dismissed row takes its focused × with it; the message box gets focus back.
@@ -281,19 +283,17 @@ export function NativeChatComposerField({
             ref={card}
             data-native-chat-dock-pinned={launch ? undefined : ''}
             className={cn(
-              // Use a constant container border so focus changes cannot flash it.
-              'group/composer relative border p-1.5 shadow-xs',
+              // Constant container border so focus changes cannot flash it. Contain caret-blink
+              // repaint to the composer; overhanging attachment buttons keep slack, menus use portals.
+              'group/composer relative border p-1.5 shadow-xs [contain:paint]',
               !launch && 'native-chat-composer-card pih-rim pih-light-edge',
               // Inside the queue card, no rounder than the card around it.
               editSession ? 'rounded-lg' : 'rounded-xl',
               // A joined card above makes the two one shape.
               joinedCard !== null && 'rounded-t-none',
-              !launch && 'native-chat-composer-card',
               launch
                 ? 'border-foreground/10 bg-background dark:bg-foreground/[0.04]'
                 : 'border-chat-composer-border bg-chat-composer-surface',
-              // Contain caret-blink repaint to the composer; keep 4px slack around overhanging attachment buttons, while menus use portals.
-              '[contain:paint]',
               glowing && 'native-chat-composer-glow'
             )}
           >

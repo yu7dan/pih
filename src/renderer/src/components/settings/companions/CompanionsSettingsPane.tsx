@@ -24,7 +24,7 @@ export function CompanionsSettingsPane(): React.JSX.Element {
           label={t('settings.companions.enable', 'Show companions')}
           description={t(
             'settings.companions.enableDescription',
-            'Adds a small pixel companion in the corner above the status bar. On by default; turn it off to hide it. It is click-through, pauses offscreen, and respects reduced motion.'
+            'A small pixel companion perches on the composer while you work with Pi. It is click-through, pauses offscreen, and respects reduced motion.'
           )}
           checked={enabled}
           onChange={() => setCompanionsEnabled(!enabled)}

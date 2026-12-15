@@ -105,7 +105,7 @@ export function buildInterfaceSettingsSections(
       title: t('settings.companions.title', 'Companions'),
       description: t(
         'settings.companions.description',
-        'Pixel companions in the corner. On by default; hide them any time.'
+        'A pixel companion that sits on the chat composer. On by default; hide it any time.'
       ),
       icon: Sparkles,
       searchEntries: getCompanionsSettingsSearchEntries(),

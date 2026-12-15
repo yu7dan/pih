@@ -171,11 +171,19 @@ function drawLeafLayers(
 }
 
 /** Draws one deterministic companion frame into a canvas sized to COMPANION_FRAME. */
+export function companionFrameSize(pixelSize: number = COMPANION_FRAME.px): {
+  width: number
+  height: number
+} {
+  return { width: COMPANION_FRAME.cols * pixelSize, height: COMPANION_FRAME.rows * pixelSize }
+}
+
 export function drawCompanionFrame(
   canvas: HTMLCanvasElement,
   species: CompanionSpecies,
   tick: number,
-  reducedMotion: boolean
+  reducedMotion: boolean,
+  pixelSize: number = COMPANION_FRAME.px
 ): boolean {
   const context = canvas.getContext('2d')
   if (!context) {
@@ -183,21 +191,22 @@ export function drawCompanionFrame(
   }
   const dpr =
     typeof window !== 'undefined' && window.devicePixelRatio > 0 ? window.devicePixelRatio : 1
-  const width = Math.round(COMPANION_FRAME.width * dpr)
-  const height = Math.round(COMPANION_FRAME.height * dpr)
+  const frame = companionFrameSize(pixelSize)
+  const width = Math.round(frame.width * dpr)
+  const height = Math.round(frame.height * dpr)
   if (canvas.width !== width || canvas.height !== height) {
     canvas.width = width
     canvas.height = height
   }
   context.setTransform(dpr, 0, 0, dpr, 0, 0)
-  context.clearRect(0, 0, COMPANION_FRAME.width, COMPANION_FRAME.height)
+  context.clearRect(0, 0, frame.width, frame.height)
   context.imageSmoothingEnabled = false
   const layers = buildCompanionLayers(species, tick, reducedMotion)
   drawLeafLayers(
     context,
     COMPANION_FRAME.ox,
     COMPANION_FRAME.oy,
-    COMPANION_FRAME.px,
+    pixelSize,
     PALETTES[species],
     layers
   )

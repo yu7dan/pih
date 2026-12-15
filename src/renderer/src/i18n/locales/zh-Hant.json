@@ -2272,9 +2272,9 @@
     },
     "companions": {
       "attribution": "像素夥伴素材改編自 Obsidian Prism（GPL-3.0-only，RMvdesi）。",
-      "description": "角落裡的像素夥伴。預設開啟，可隨時隱藏。",
+      "description": "坐在聊天輸入框上的像素夥伴。預設開啟，可隨時隱藏。",
       "enable": "顯示夥伴",
-      "enableDescription": "在狀態列上方的角落新增一個小像素夥伴。預設開啟，可關閉隱藏。它可穿透點擊、在螢幕外暫停，並遵循減少動態效果設定。",
+      "enableDescription": "你和 Pi 協作時，一個小像素夥伴會停在輸入框上。它可穿透點擊、在螢幕外暫停，並遵循減少動態效果設定。",
       "keywordCompanions": "夥伴",
       "keywordEasterEgg": "彩蛋",
       "keywordMascot": "吉祥物",
@@ -20417,7 +20417,7 @@
           "subtitle": "當 Pi 完成或需要你輸入時，Pih 會通知你。"
         },
         "welcome": {
-          "subtitle": "Pih 從一個主要 Pi 對話開始。你的工作區、成品和 Shell 命令都在它旁邊——沒有代理程式選擇器，也不分聊天和終端機。",
+          "subtitle": "在一個安靜的對話裡與 Pi 協作，它的修改、命令和結果都在對話旁邊。",
           "title": "Pi 的原生桌面端"
         }
       },
@@ -20522,11 +20522,15 @@
       "welcome": {
         "addProject": "新增第一個專案",
         "addProjectHint": "之後可以在側邊欄新增更多專案。",
-        "engineBody": "Pi 是預設引擎。你的工作區、成品和 Shell 命令卡片都在一個主要 Pi 對話旁邊。真正的終端機仍可依需求開啟。",
-        "engineTitle": "與 Pi 的一個對話",
+        "engineBody": "提問、執行中隨時修正方向，或排入下一條指令。Pi 會讀取並修改你的工作區。",
+        "engineTitle": "與 Pi 對話",
         "workspaceReady": "完成後 Pi 將在 {{workspace}} 中開啟。",
         "workspaceReadyGeneric": "完成後 Pi 將在你選擇的工作區中開啟。",
-        "workspaceTitle": "工作區"
+        "workspaceTitle": "工作區",
+        "reviewTitle": "審閱每一處修改",
+        "reviewBody": "Diff、檔案和工作階段樹就在聊天旁邊，任一輪都可以分岔或倒回。",
+        "shellTitle": "命令即卡片",
+        "shellBody": "Shell 命令的輸出和結束碼直接顯示在卡片裡，需要時一鍵開啟真實終端機。"
       }
     },
     "jiraIssueAssigneeField": {

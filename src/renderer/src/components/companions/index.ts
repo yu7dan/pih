@@ -5,7 +5,12 @@ export {
   resetCompanionCanvas,
   type CompanionSpecies
 } from './companion-art'
-export { CompanionOverlay, CompanionsCorner } from './CompanionOverlay'
+export {
+  CompanionOverlay,
+  CompanionPerch,
+  CompanionPerchAnchor,
+  CompanionsCorner
+} from './CompanionOverlay'
 export { CompanionSprite } from './CompanionSprite'
 export {
   COMPANION_SPECIES_STORAGE_KEY,
