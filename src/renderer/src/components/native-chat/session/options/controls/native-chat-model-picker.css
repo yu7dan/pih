@@ -9,43 +9,13 @@
  * normalization idea only).
  */
 
-.native-chat-model-picker {
-  background-image:
-    var(--pih-edge-line-image), var(--pih-smoked-sheen), var(--pih-inner-light-image);
-  background-repeat: no-repeat;
-}
-
-.native-chat-model-picker [cmdk-group] {
-  background-image: var(--pih-inner-light-image);
-  background-repeat: no-repeat;
-}
-
 .native-chat-model-picker [data-model-provider] .native-chat-model-provider {
   letter-spacing: 0.02em;
 }
 
+/* Current model: the row catches the light — a top edge and a faint accent ring. */
 .native-chat-model-picker [cmdk-item][data-current='true'] {
-  background-image:
-    var(--pih-edge-line-image),
-    linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--pih-cut-facet-1) 32%, transparent),
-      transparent 54%
-    );
-  background-repeat: no-repeat;
   box-shadow:
     inset 0 1px 0 var(--pih-light-edge-soft, transparent),
-    inset 0 0 0 1px color-mix(in srgb, var(--pih-cut-glow) 30%, transparent);
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .native-chat-model-picker,
-  .native-chat-model-picker [cmdk-group] {
-    background-image: var(--pih-edge-line-image);
-  }
-}
-
-:root[data-reduce-effects] .native-chat-model-picker,
-:root[data-reduce-effects] .native-chat-model-picker [cmdk-group] {
-  background-image: none;
+    inset 0 0 0 1px color-mix(in srgb, var(--pih-cut-glow) 40%, transparent);
 }

@@ -8,20 +8,9 @@
  */
 
 .native-chat-shell-card {
+  /* An instrument readout tucked onto the composer: flat inset fill, hairline, top light edge. */
   border-color: var(--pih-smoked-border);
-  background-image:
-    var(--pih-edge-line-image), var(--pih-smoked-sheen),
-    linear-gradient(
-      315deg,
-      color-mix(in srgb, var(--pih-cut-facet-2) 22%, transparent),
-      transparent 46%
-    ),
-    var(--pih-inner-light-image);
-  background-repeat: no-repeat;
-  box-shadow:
-    inset 0 1px 0 var(--pih-light-edge-soft),
-    0 8px 26px -22px color-mix(in srgb, var(--foreground) 60%, transparent),
-    0 0 20px -14px var(--pih-cut-glow);
+  box-shadow: inset 0 1px 0 var(--pih-light-edge-soft);
 }
 
 .native-chat-shell-card[data-shell-status='running'] .native-chat-shell-card-log {
@@ -52,13 +41,6 @@
   animation: none;
 }
 
-@media (prefers-reduced-transparency: reduce) {
-  .native-chat-shell-card {
-    background-image: var(--pih-edge-line-image);
-  }
-}
-
 :root[data-reduce-effects] .native-chat-shell-card {
-  background-image: none;
   box-shadow: none;
 }

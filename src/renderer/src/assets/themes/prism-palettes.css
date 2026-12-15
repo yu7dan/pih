@@ -84,9 +84,15 @@
     rgb(138 180 248 / 0.08),
     transparent 70%
   );
-  --pih-rim-gradient: linear-gradient(90deg, #8ab4f8, #5b9cf8, #3b82f6);
-  --pih-rim-opacity: 0.5;
-  --pih-rim-glow: 0 0 18px rgb(91 156 248 / 0.32);
+  --pih-rim-gradient: linear-gradient(
+    90deg,
+    transparent,
+    rgb(138 180 248 / 0.45) 30%,
+    rgb(138 180 248 / 0.45) 70%,
+    transparent
+  );
+  --pih-rim-opacity: 1;
+  --pih-rim-glow: 0 0 0 1px rgb(138 180 248 / 0.22), 0 8px 24px -14px rgb(0 0 0 / 0.7);
   --pih-smoked-surface: rgb(20 21 26 / 0.97);
   --pih-smoked-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.05), transparent 40%);
   --pih-smoked-border: rgb(218 228 255 / 0.1);
@@ -172,8 +178,14 @@
     rgb(224 138 88 / 0.09),
     transparent 70%
   );
-  --pih-rim-gradient: linear-gradient(90deg, #f0a37e, #e08a58, #c96a3a);
-  --pih-rim-opacity: 0.46;
+  --pih-rim-gradient: linear-gradient(
+    90deg,
+    transparent,
+    rgb(240 163 126 / 0.42) 30%,
+    rgb(240 163 126 / 0.42) 70%,
+    transparent
+  );
+  --pih-rim-opacity: 1;
   --pih-rim-glow: 0 0 18px rgb(224 138 88 / 0.3);
   --pih-smoked-surface: rgb(28 27 25 / 0.97);
   --pih-smoked-sheen: linear-gradient(180deg, rgb(240 180 140 / 0.06), transparent 42%);
@@ -260,8 +272,14 @@
     rgb(37 99 235 / 0.06),
     transparent 70%
   );
-  --pih-rim-gradient: linear-gradient(90deg, #60a5fa, #3b82f6, #2563eb);
-  --pih-rim-opacity: 0.46;
+  --pih-rim-gradient: linear-gradient(
+    90deg,
+    transparent,
+    rgb(96 165 250 / 0.45) 30%,
+    rgb(96 165 250 / 0.45) 70%,
+    transparent
+  );
+  --pih-rim-opacity: 1;
   --pih-rim-glow: 0 0 14px rgb(37 99 235 / 0.22);
   --pih-smoked-surface: rgb(255 255 255 / 0.95);
   --pih-smoked-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.7), transparent 42%);
@@ -348,8 +366,14 @@
     rgb(192 89 52 / 0.06),
     transparent 70%
   );
-  --pih-rim-gradient: linear-gradient(90deg, #e07a56, #c25934, #9a3412);
-  --pih-rim-opacity: 0.42;
+  --pih-rim-gradient: linear-gradient(
+    90deg,
+    transparent,
+    rgb(224 122 86 / 0.4) 30%,
+    rgb(224 122 86 / 0.4) 70%,
+    transparent
+  );
+  --pih-rim-opacity: 1;
   --pih-rim-glow: 0 0 14px rgb(192 89 52 / 0.24);
   --pih-smoked-surface: rgb(255 253 249 / 0.96);
   --pih-smoked-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.8), transparent 42%);

@@ -7,7 +7,6 @@ import { SettingsContentScrollElementProvider } from './settings-content-scroll-
 import { SettingsSidebar } from '../navigation/SettingsSidebar'
 import { cn } from '@/lib/class-names'
 import { translate } from '@/i18n/i18n'
-import { AppAmbientBackdrop } from '@/app-shell/root-surfaces/AppAmbientBackdrop'
 import type { Translate } from '@/i18n/use-translate'
 import type { SettingsInteractionController } from './use-settings-interaction-controller'
 import { getSettingsHostServerName, type SettingsRenderContext } from './settings-render-context'
@@ -31,7 +30,6 @@ export function renderSettingsLoading(
       ref={interactions.setSettingsRootNode}
       className="settings-view-shell relative isolate flex min-h-0 flex-1 overflow-hidden bg-background"
     >
-      <AppAmbientBackdrop />
       <div className="flex flex-1 items-center justify-center text-muted-foreground">
         {t('auto.components.settings.Settings.c7ad095d96', 'Loading settings...')}
       </div>
@@ -49,7 +47,6 @@ export function renderSettingsPage(
       ref={interactions.setSettingsRootNode}
       className="settings-view-shell relative isolate flex min-h-0 flex-1 overflow-hidden bg-background"
     >
-      <AppAmbientBackdrop />
       <SettingsSidebar
         settings={model.settings}
         activeSectionId={model.activeSectionId}
@@ -68,10 +65,7 @@ export function renderSettingsPage(
         onOpenSearchResult={(result) => void actions.openSettingsSearchResult(result)}
       />
 
-      <div
-        data-settings-card=""
-        className="pih-inner-light pih-rim pih-light-edge relative flex min-h-0 min-w-0 flex-1 flex-col"
-      >
+      <div data-settings-card="" className="relative flex min-h-0 min-w-0 flex-1 flex-col">
         <SettingsHeader
           groupTitle={
             model.activeSectionId.startsWith('repo-') || model.activeSectionId.startsWith('group-')

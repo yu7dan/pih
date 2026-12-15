@@ -22,7 +22,6 @@ import { AppShellLeftColumn } from './chrome/AppShellLeftColumn'
 import { useRailPageFocusRecovery } from './chrome/use-rail-page-focus-recovery'
 import { RightSidebarToggle } from './chrome/RightSidebarToggle'
 import { TitlebarMainStrip } from './chrome/TitlebarMainStrip'
-import { AppAmbientBackdrop } from './root-surfaces/AppAmbientBackdrop'
 import type { AppChromeLayout } from './chrome/use-app-chrome-layout'
 import type { FloatingWorkspacePanelState } from '../components/floating-terminal/workspace/use-floating-workspace-panel'
 
@@ -298,7 +297,6 @@ export function AppWorkspaceShell(props: {
                   // Isolate non-workspace pages so sticky headers stay below the rail, sidebar handles, and floating panels.
                   className="relative isolate flex flex-1 min-w-0 min-h-0 flex-col"
                 >
-                  <AppAmbientBackdrop />
                   {layout.shouldMountTerminalWorkbench ? (
                     <TerminalWorkbenchContainer isVisible={layout.terminalWorkbenchVisible}>
                       <Suspense fallback={null}>

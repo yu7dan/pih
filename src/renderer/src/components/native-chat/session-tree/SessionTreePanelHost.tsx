@@ -3,7 +3,8 @@ import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/h
 import { SessionTreePanel } from './SessionTreePanel'
 import { usePiSessionTreeSource } from './session-tree-source'
 
-/** Floating session-tree drawer for a native chat pane, opened from its header. */
+/** Floating glass session-tree panel for a native chat pane, opened from its header.
+ *  It floats above the transcript with elevation instead of slicing through the composer. */
 export function SessionTreePanelHost({
   open,
   onClose,
@@ -26,7 +27,7 @@ export function SessionTreePanelHost({
     <aside
       aria-label={t('components.native-chat.sessionTree.title', 'Session tree')}
       data-session-tree-host=""
-      className="absolute top-[var(--orca-pane-title-height,calc(var(--spacing)*6))] right-0 bottom-0 z-30 flex w-88 max-w-[88%] flex-col overflow-hidden border-l border-border bg-chat-sheet animate-in duration-200 ease-out fade-in-0 slide-in-from-right-2 motion-reduce:animate-none"
+      className="pih-glass-strong pih-light-edge absolute top-[calc(var(--orca-pane-title-height,calc(var(--spacing)*6))+var(--spacing)*2)] right-2 bottom-2 z-30 flex w-88 max-w-[calc(100%-var(--spacing)*4)] flex-col overflow-hidden rounded-xl border border-floating-border shadow-dialog animate-in duration-200 ease-[var(--motion-ease-spring-soft)] fade-in-0 slide-in-from-right-3 motion-reduce:animate-none"
     >
       <SessionTreePanel source={source} onClose={onClose} />
     </aside>

@@ -21,13 +21,13 @@ const RING_STROKE = 2
 const RING_RADIUS = (RING_SIZE - RING_STROKE) / 2
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS
 
-const VIAL_WIDTH = 16
-const VIAL_HEIGHT = 22
+// A slim test tube: straight walls, rounded base, a lip at the mouth.
+const VIAL_WIDTH = 12
+const VIAL_HEIGHT = 20
 const VIAL_INNER_TOP = 4
-const VIAL_INNER_BOTTOM = 19
+const VIAL_INNER_BOTTOM = 18.4
 const VIAL_INNER_HEIGHT = VIAL_INNER_BOTTOM - VIAL_INNER_TOP
-const VIAL_TUBE_PATH =
-  'M4.2 2.4h7.6a1.4 1.4 0 0 1 1.4 1.4v14.4a2.4 2.4 0 0 1-2.4 2.4H5.2a2.4 2.4 0 0 1-2.4-2.4V3.8a1.4 1.4 0 0 1 1.4-1.4Z'
+const VIAL_TUBE_PATH = 'M3.2 2.6h5.6v13.1a2.8 2.8 0 0 1-5.6 0Z'
 
 function staticWavePath(surfaceY: number): string {
   const path: number[] = []
@@ -188,8 +188,8 @@ export function NativeChatContextVial({
           />
           <path ref={waveRef} className="native-chat-vial-wave" d={staticWavePath(surfaceY)} />
         </g>
-        <path className="native-chat-vial-highlight" d="M2.7 4.2v10.4" />
-        <path className="native-chat-vial-rim" d="M5.6 1.4h4.8" />
+        <path className="native-chat-vial-highlight" d="M4.5 5v9.6" />
+        <path className="native-chat-vial-rim" d="M2.2 2.6h7.6" />
       </svg>
     </span>
   )

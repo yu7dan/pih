@@ -72,7 +72,7 @@ export function SessionTreePanel({
       data-session-tree-variant={variant}
       className={cn(
         'flex h-full min-h-0 flex-col text-chat-foreground',
-        variant === 'drawer' ? 'bg-chat-sheet' : 'bg-transparent',
+        'bg-transparent',
         className
       )}
       onKeyDown={(event) => {

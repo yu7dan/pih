@@ -80,11 +80,7 @@ function TabsList({
         data-variant={variant}
         data-size={size}
         data-sliding-indicator={sliding ? 'true' : undefined}
-        className={cn(
-          tabsListVariants({ variant, size }),
-          sliding && 'pih-tabs-track relative',
-          className
-        )}
+        className={cn(tabsListVariants({ variant, size }), sliding && 'relative', className)}
         {...props}
       >
         {sliding ? <SlidingIndicator containerRef={listRef} variant="tabs" /> : null}

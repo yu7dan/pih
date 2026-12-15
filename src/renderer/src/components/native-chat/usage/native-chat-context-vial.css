@@ -11,22 +11,21 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--foreground) 18%, transparent))
-    drop-shadow(0 0 6px color-mix(in srgb, var(--pih-cut-glow) 34%, transparent));
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--pih-cut-glow) 30%, transparent));
 }
 
 .native-chat-vial-glass {
-  fill: color-mix(in srgb, var(--primary) 7%, transparent);
+  fill: color-mix(in srgb, var(--foreground) 5%, transparent);
   stroke: currentColor;
-  stroke-width: 1.1;
+  stroke-width: 1;
 }
 
 .native-chat-vial-liquid {
-  fill: color-mix(in srgb, var(--primary) 78%, transparent);
+  fill: color-mix(in srgb, var(--primary) 62%, transparent);
 }
 
 .native-chat-vial-wave {
-  fill: color-mix(in srgb, var(--primary) 58%, transparent);
+  fill: color-mix(in srgb, var(--primary) 42%, transparent);
 }
 
 .native-chat-vial-critical .native-chat-vial-glass {
@@ -51,9 +50,9 @@
 
 .native-chat-vial-rim {
   fill: none;
-  stroke: var(--pih-light-edge-soft, transparent);
-  stroke-width: 0.8;
-  opacity: 0.9;
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-linecap: round;
 }
 
 /* The wave is driven by the component's solver only while motion is allowed and visible; */
