@@ -1522,7 +1522,7 @@
         "readFailed": "Tastenbelegungsdatei konnte nicht gelesen werden: {{reason}}"
       },
       "groups": {
-        "bots": "Bots",
+        "bots": "Assistenten",
         "agents": "Agenten",
         "browser": "Browser",
         "chat": "Chat",
@@ -1738,13 +1738,13 @@
       "connectorsDescription": "Wo Menschen deine Bots erreichen können.",
       "noSlackWorkspaces": "Noch keine Slack-Workspaces",
       "comingSoon": "Demnächst verfügbar",
-      "pageTitle": "Bots > {{name}}",
+      "pageTitle": "Assistenten > {{name}}",
       "fileSaveFailed": "Die Datei konnte nicht gespeichert werden",
-      "title": "Bots",
+      "title": "Assistenten",
       "description": "Dein KI-Teammitglied mit Namen, Gedächtnis und Automatisierungen.",
       "slackConnected": "Verbunden",
-      "enable": "Bots aktivieren",
-      "enableDescription": "Zeigt Bots auf diesem Computer an, auch Bots auf deinen Servern, und lässt die Bots dieses Computers Nachrichten annehmen und Automatisierungen ausführen. Wenn du das ausschaltest, werden sie ausgeblendet; ihre Ordner, ihr Gedächtnis und ihre Chats bleiben erhalten.",
+      "enable": "Assistenten aktivieren",
+      "enableDescription": "Zeigt Assistenten auf diesem Computer an, auch Assistenten auf deinen Servern, und lässt die Assistenten dieses Computers Nachrichten annehmen und Automatisierungen ausführen. Wenn du das ausschaltest, werden sie ausgeblendet; ihre Ordner, ihr Gedächtnis und ihre Chats bleiben erhalten.",
       "slackStatus": {
         "unknown": "Prüfung nicht möglich",
         "notInstalled": "Nicht installiert",
@@ -1759,14 +1759,14 @@
         "unlinked": "Nicht verknüpft",
         "notInstalled": "Pih nicht installiert"
       },
-      "noLinearBots": "Noch keine Bots in Linear",
+      "noLinearBots": "Noch keine Assistenten in Linear",
       "githubStatus": {
         "checking": "Wird geprüft",
         "unknown": "Prüfung nicht möglich",
         "unlinked": "Nicht verknüpft",
         "notInstalled": "Pih nicht installiert"
       },
-      "noGitHubBots": "Noch keine Bots auf GitHub",
+      "noGitHubBots": "Noch keine Assistenten auf GitHub",
       "connectorPeopleCount": "{{count}} mit Zugriff",
       "whoCanAsk": "Wer {{bot}} fragen darf",
       "addConnector": "Konnektor hinzufügen",
@@ -1831,8 +1831,8 @@
         "offline": "{{host}} nicht erreichbar"
       },
       "connectorsOnHost": "Wo Personen die Bots auf {{host}} erreichen können.",
-      "enableOnHost": "Bots auf {{host}} aktivieren",
-      "enableOnHostDescription": "Die Bots auf {{host}} können Nachrichten annehmen und Automatisierungen ausführen. Das gilt auf allen gekoppelten Geräten. Wenn du die Funktion deaktivierst, werden die Bots überall ausgeblendet. Ihre Ordner, ihr Gedächtnis und ihre Chats bleiben auf {{host}}.",
+      "enableOnHost": "Assistenten auf {{host}} aktivieren",
+      "enableOnHostDescription": "Die Assistenten auf {{host}} können Nachrichten annehmen und Automatisierungen ausführen. Das gilt auf allen gekoppelten Geräten. Wenn du die Funktion deaktivierst, werden die Assistenten überall ausgeblendet. Ihre Ordner, ihr Gedächtnis und ihre Chats bleiben auf {{host}}.",
       "composioKeyOnHost": "Ein Schlüssel für alle Bots auf {{host}}, für die Apps, die du bei Composio verbindest. Deine App-Anmeldungen werden von Composio verwaltet.",
       "serverEnableFailed": "Die Einstellung für Bots auf {{host}} konnte nicht geändert werden.",
       "composioEventsElsewhere": "Composio-Ereignisse für diesen Schlüssel gehen an {{holder}}. Verwende auf {{host}} einen eigenen Schlüssel.",
@@ -1849,7 +1849,7 @@
       "soulStats": "{{lines}} Zeilen · {{words}} Wörter",
       "soulDoubleClickHint": "Zum Bearbeiten doppelklicken",
       "soulEmpty": "Noch keine Anweisungen. Klicke doppelt oder wähle „Bearbeiten“, um Anweisungen zu schreiben.",
-      "teamDisabled": "Bots wurden von deinem Team deaktiviert.",
+      "teamDisabled": "Assistenten wurden von deinem Team deaktiviert.",
       "lookAround": {
         "firstLook": "Erstes Umsehen: {{time}}",
         "notArmed": "Der Bot sieht sich einige Stunden nach deiner ersten Unterhaltung zum ersten Mal um.",
@@ -1969,7 +1969,7 @@
         "notLoaded": "Kein Agent lädt ihn"
       },
       "askNewHomeChat": "Vor neuem Home-Chat nachfragen",
-      "askNewHomeChatDescription": "Nachfragen, bevor „Neuer Home-Chat“ die bisherige Unterhaltung des Bots ersetzt.",
+      "askNewHomeChatDescription": "Nachfragen, bevor „Neuer Home-Chat“ die bisherige Unterhaltung des Assistenten ersetzt.",
       "memoryAlreadySaved": "Diese Erinnerung ist bereits gespeichert.",
       "memoryNoFact": "Gib zuerst ein paar Wörter ein."
     },
@@ -3521,7 +3521,7 @@
         "0059bd17f3": "Agenten die Steuerung beliebiger Apps auf dem Computer ermöglichen.",
         "b35e92364b": "Computersteuerung",
         "cd50cec5d7": "Mehrere Coding-Agenten über Pih koordinieren.",
-        "58a868e8e4": "Orchestrierung",
+        "58a868e8e4": "Multi-Task-Zusammenarbeit",
         "7c79d3b7bf": "Optional",
         "f70ac54d38": "Konten bei KI-Anbietern",
         "4121f7a0a2": "KI-Agenten verwalten, einen Standard festlegen und Befehle anpassen.",
@@ -9683,24 +9683,24 @@
           "d686e15816": "Apps für „Öffnen in“"
         },
         "OrchestrationPane": {
-          "52e0634e2c": "Einen koordinierenden Agenten auffordern, die Orchestrierung für Kontextübergaben, Worktree-Übergaben und sequenzielle oder parallele Unteragenten zu verwenden.",
+          "52e0634e2c": "Einen koordinierenden Agenten auffordern, die Multi-Task-Zusammenarbeit für Kontextübergaben, Worktree-Übergaben und sequenzielle oder parallele Unteragenten zu verwenden.",
           "ae79504732": "Verwendung",
           "9bedd2a6e5": "Ermöglicht Agenten, Kontext zu übergeben und die Arbeit über Pih zu koordinieren.",
           "07641b9768": "Orchestrierungs-Skill",
           "2aacdb0517": "Coding-Agenten bei Kontextübergaben, Worktree-Übergaben und der Arbeit von Unteragenten koordinieren.",
-          "nestedWorkerDepthTitle": "Verschachtelungstiefe der Arbeitsagenten",
-          "nestedWorkerDepthDescription": "Wie viele Generationen beauftragter Arbeitsagenten eigene Arbeitsagenten starten dürfen. Bei 1 bleibt der Agentenbaum flach: Ein Koordinator beauftragt Arbeitsagenten, die selbst keine weiteren beauftragen.",
+          "nestedWorkerDepthTitle": "Verschachtelungstiefe der Pi-Unteraufgaben",
+          "nestedWorkerDepthDescription": "Wie viele Generationen beauftragter Pi-Unteraufgaben eigene Pi-Unteraufgaben starten dürfen. Bei 1 bleibt der Agentenbaum flach: Ein Koordinator beauftragt Pi-Unteraufgaben, die selbst keine weiteren beauftragen.",
           "7bc082f4de": "Installationsbefehl kopieren",
-          "workerAutoReleaseTitle": "Abgeschlossene Worker automatisch schließen",
+          "workerAutoReleaseTitle": "Abgeschlossene Pi-Unteraufgabe automatisch schließen",
           "workerAutoReleaseDescription": "Schließt das Terminal oder den Chat eines Workers 2 Minuten nach Abschluss, sofern du nicht „Offen halten“ wählst. Wenn er erneut arbeitet, beginnen die 2 Minuten nach dem Abschluss von vorn.",
           "workerAutoReleaseKeywordClose": "schließen",
           "workerAutoReleaseKeywordRelease": "freigeben",
-          "coordinatorApprovalsTitle": "Koordinatoren dürfen Berechtigungsanfragen von Workern genehmigen",
+          "coordinatorApprovalsTitle": "Koordinatoren dürfen Berechtigungsanfragen von Pi-Unteraufgaben genehmigen",
           "coordinatorApprovalsDescription": "Ein Koordinator-Agent kann eine Berechtigungsanfrage eines Workers mit einer Begründung zulassen. „Zulassen“ und „Ablehnen“ bleiben sichtbar, und die erste Antwort gilt.",
-          "coordinatorApprovalsDescriptionOnHost": "Ein Koordinator-Agent kann eine Berechtigungsanfrage eines Workers mit einer Begründung zulassen. „Zulassen“ und „Ablehnen“ bleiben sichtbar, und die erste Antwort gilt. Gilt für Worker, die {{host}} startet.",
+          "coordinatorApprovalsDescriptionOnHost": "Ein Koordinator-Agent kann eine Berechtigungsanfrage eines Workers mit einer Begründung zulassen. „Zulassen“ und „Ablehnen“ bleiben sichtbar, und die erste Antwort gilt. Gilt für Pi-Unteraufgabe, die {{host}} startet.",
           "coordinatorApprovalsKeywordApprove": "Genehmigen",
           "coordinatorApprovalsKeywordPermission": "Berechtigung",
-          "8a94078d05": "Agenten-Orchestrierung"
+          "8a94078d05": "Multi-Task-Zusammenarbeit"
         },
         "OrchestrationSetupCard": {
           "e7d2a5146c": "Ermöglicht Agenten, Kontext zu übergeben und die Arbeit über Pih zu koordinieren.",
@@ -11856,7 +11856,7 @@
             "d86705ba77": "Mehrere Agenten",
             "a7f76b4ca7": "Orchestrierung",
             "e05ff36753": "Mehrere Coding-Agenten über Nachrichten, Aufgaben-DAGs, Zuweisungen und Entscheidungspunkte koordinieren.",
-            "abafc3f10f": "Agenten-Orchestrierung"
+            "abafc3f10f": "Multi-Task-Zusammenarbeit"
           }
         },
         "privacy": {
@@ -22470,11 +22470,11 @@
         "remoteOwner": "Auf dem Computer stoppen oder entfernen, auf dem dies läuft",
         "alreadyStopped": "Bereits gestoppt",
         "cantStop": "Stoppen derzeit nicht möglich",
-        "clearAllLabel_one": "Fehlgeschlagenen Worker entfernen",
-        "clearAllLabel_other": "Alle {{count}} fehlgeschlagenen Worker entfernen",
-        "loadingWorker": "Worker wird geladen…",
-        "resultUnavailable": "Worker-Ergebnis nicht verfügbar",
-        "workersRegion": "Worker",
+        "clearAllLabel_one": "Fehlgeschlagenen Pi-Unteraufgabe entfernen",
+        "clearAllLabel_other": "Alle {{count}} fehlgeschlagenen Pi-Unteraufgabe entfernen",
+        "loadingWorker": "Pi-Unteraufgabe wird geladen…",
+        "resultUnavailable": "Pi-Unteraufgabe-Ergebnis nicht verfügbar",
+        "workersRegion": "Pi-Unteraufgabe",
         "clearName": "{{name}} entfernen",
         "stopUnavailable": "Stoppen von {{name}} · {{title}} nicht verfügbar · {{reason}}",
         "stopName": "{{name}} · {{title}} stoppen",
@@ -22490,18 +22490,18 @@
         "unexpected": "Unerwartet beendet",
         "unavailableState": "Status nicht verfügbar",
         "needsYou": "Wartet auf dich",
-        "worker": "Worker",
+        "worker": "Pi-Unteraufgabe",
         "agent": "Agent",
         "command": "Befehl",
         "workflow": "Arbeitsablauf",
         "monitor": "Überwachung",
         "task": "Aufgabe",
-        "workerCount_one": "{{count}} Worker",
-        "workerCount_other": "{{count}} Worker",
+        "workerCount_one": "{{count}} Pi-Unteraufgabe",
+        "workerCount_other": "{{count}} Pi-Unteraufgabe",
         "failedCount": "{{count}} fehlgeschlagen",
         "needsYouCount": "{{count}} mit Rückfrage",
-        "newQuestions_one": "{{count}} neue Worker-Frage wartet auf dich",
-        "newQuestions_other": "{{count}} neue Worker-Fragen warten auf dich",
+        "newQuestions_one": "{{count}} neue Pi-Unteraufgabe-Frage wartet auf dich",
+        "newQuestions_other": "{{count}} neue Pi-Unteraufgabe-Fragen warten auf dich",
         "waitingOnYouName": "{{name}} · Wartet auf dich",
         "moreQuestions": "{{count}} weitere auf dich wartend",
         "questions": "{{count}} auf dich wartend",
@@ -22527,12 +22527,12 @@
         "clearFailedWorkers": "Fehlgeschlagene Worker entfernen",
         "mixedCount": "{{workers}} · {{commands}}",
         "mixedCountSpoken": "{{workers}}, {{commands}}",
-        "elsewhereRow_one": "{{chat}}, {{count}} Worker läuft, öffnet den Chat",
-        "elsewhereRowStatic_one": "{{chat}}, {{count}} Worker läuft",
-        "elsewhereRow_other": "{{chat}}, {{count}} Worker laufen, öffnet den Chat",
-        "elsewhereRowStatic_other": "{{chat}}, {{count}} Worker laufen",
-        "elsewhereSpoken_one": "{{count}} Worker läuft in anderen Chats",
-        "elsewhereSpoken_other": "{{count}} Worker laufen in anderen Chats",
+        "elsewhereRow_one": "{{chat}}, {{count}} Pi-Unteraufgabe läuft, öffnet den Chat",
+        "elsewhereRowStatic_one": "{{chat}}, {{count}} Pi-Unteraufgabe läuft",
+        "elsewhereRow_other": "{{chat}}, {{count}} Pi-Unteraufgabe laufen, öffnet den Chat",
+        "elsewhereRowStatic_other": "{{chat}}, {{count}} Pi-Unteraufgabe laufen",
+        "elsewhereSpoken_one": "{{count}} Pi-Unteraufgabe läuft in anderen Chats",
+        "elsewhereSpoken_other": "{{count}} Pi-Unteraufgabe laufen in anderen Chats",
         "otherChats": "Andere Chats",
         "untitledChat": "Unbenannter Chat"
       },
@@ -26610,7 +26610,7 @@
       "45347db2a3": "Tab-Navigation",
       "aab2837fa5": "Schnellbefehle",
       "3492a954c8": "Terminal-Bereiche",
-      "bots": "Bots"
+      "bots": "Assistenten"
     },
     "searchKeyword": {
       "worktreePaletteFormerTitle": "Worktree wechseln",
@@ -27295,7 +27295,7 @@
         "description": "Erkennen, welche Agenten arbeiten, warten, aktiv oder blockiert sind."
       },
       "orchestration": {
-        "name": "Orchestrierung",
+        "name": "Multi-Task-Zusammenarbeit",
         "description": "Agenten ermöglichen, Pih-Arbeitsbereiche zu verwalten und zu koordinieren, um größere Aufgaben auszuführen."
       },
       "usage": {
@@ -27331,7 +27331,7 @@
     },
     "tiles": {
       "tile01": {
-        "title": "Parallele Orchestrierung von Arbeitsbereichen"
+        "title": "Parallele Multi-Task-Zusammenarbeit von Arbeitsbereichen"
       },
       "tile02": {
         "title": "Terminal auf Ghostty-Niveau"
@@ -27939,7 +27939,7 @@
       "agents": "Seine {{n}} Agenten laufen weiter und arbeiten für den Bot.",
       "newBot": "Neuer Bot…",
       "newBotNote": "Einen für diesen Arbeitsbereich einrichten",
-      "pick": "Bots",
+      "pick": "Assistenten",
       "hasIt": "Bereits zugeordnet",
       "goal": "Was soll er damit tun?",
       "optional": "(optional)",
@@ -27950,23 +27950,23 @@
       "menu": "An Bot übergeben…"
     },
     "palette": {
-      "description": "Bots, Chats, Terminals, Arbeitsbereiche, Aufgaben, Einstellungen und Aktionen suchen",
+      "description": "Assistenten, Chats, Terminals, Arbeitsbereiche, Aufgaben, Einstellungen und Aktionen suchen",
       "scopedPlaceholder": "Bots suchen…",
       "scopedLabel": "Bots suchen",
       "scopeHint": "@ eingeben, um nur Bots anzuzeigen",
-      "chip": "Bots",
-      "chipLabel": "Bots, alles anzeigen",
+      "chip": "Assistenten",
+      "chipLabel": "Assistenten, alles anzeigen",
       "searchEverything": "Überall nach „{{text}}“ suchen",
       "noMatch": "Keine Bots passen zu „{{text}}“",
       "noBotsYet": "Noch keine Bots",
       "filtersPaused": "Filter gelten für Arbeitsbereiche, nicht für Bots",
       "showEverything": "Alles anzeigen",
-      "footerBots": "Bots",
+      "footerBots": "Assistenten",
       "matchesPurpose": "Passt zum Zweck.",
       "scopedStatus_one": "Nur Bots werden angezeigt. {{count}} Ergebnis gefunden.",
       "scopedStatus_other": "Nur Bots werden angezeigt. {{count}} Ergebnisse gefunden.",
       "sidebarSearchLabel": "Bots, Arbeitsbereiche und Browser-Tabs durchsuchen",
-      "section": "Bots",
+      "section": "Assistenten",
       "upNext_one": "{{count}} neuer Vorschlag",
       "upNext_other": "{{count}} neue Vorschläge"
     },
@@ -27993,7 +27993,7 @@
     },
     "templates": {
       "browse": "Vorlagen durchsuchen",
-      "title": "Bot-Vorlagen",
+      "title": "Assistent-Vorlagen",
       "blank": "Leerer Bot",
       "close": "Schließen",
       "comesWith": "Enthält",
@@ -28033,7 +28033,7 @@
       "paletteLine": "Bot-Vorlage"
     },
     "options": {
-      "title": "Bot-Optionen",
+      "title": "Assistent-Optionen",
       "activeFilters_one": "Bot-Optionen ({{count}} Filter aktiv)",
       "activeFilters_other": "Bot-Optionen ({{count}} Filter aktiv)",
       "sortBy": "Sortieren nach",
@@ -28042,7 +28042,7 @@
       "sortRecent": "Zuletzt aktiv",
       "sortName": "Name",
       "sortManualDescription": "Ziehe Bots, um sie anzuordnen. Neue Bots erscheinen oben.",
-      "sortSmartDescription": "Bots, die dich brauchen, dann die zuletzt aktiven.",
+      "sortSmartDescription": "Assistenten, die dich brauchen, dann die zuletzt aktiven.",
       "hidePaused": "Pausierte Bots ausblenden",
       "hideSleepingWorkers": "Ruhende Worker ausblenden",
       "hideSleepingWorkersAria": "Worker-Arbeitsbereiche eines Bots ausblenden, in denen nichts läuft"
@@ -28052,7 +28052,7 @@
       "agentClaude": "Claude Code",
       "hostUnreachable": "{{host}} nicht erreichbar",
       "hostUpdate": "Pih auf {{host}} aktualisieren",
-      "hostNoBots": "Pih auf {{host}} kann noch keine Bots ausführen",
+      "hostNoBots": "Pih auf {{host}} kann noch keine Assistenten ausführen",
       "fromTemplate": "Vorlage",
       "purposeLabel": "Identität",
       "purposePlaceholder": "Wer er ist und was er tut",
@@ -28112,7 +28112,7 @@
       "pictureUpload": "Dein Bild",
       "validation": {
         "addName": "Name eingeben",
-        "botsUnavailable": "Bots nicht verfügbar",
+        "botsUnavailable": "Assistenten nicht verfügbar",
         "computerOffline": "Offline",
         "findingAgents": "Agents werden gesucht…",
         "identityTooLong": "Zu lang",
@@ -28758,17 +28758,17 @@
     "section": {
       "scrollLeft": "Nach links scrollen · {{amount}} ausgeblendet",
       "scrollRight": "Nach rechts scrollen · {{amount}} ausgeblendet",
-      "title": "Bots",
-      "newBot": "Neuer Bot",
+      "title": "Assistenten",
+      "newBot": "Neuer Assistent",
       "startFromScratch": "Ohne Vorlage starten",
       "emptyCardTitle": "Dein KI-Teammitglied",
       "emptySkip": "Überspringen",
-      "expand": "Bots ausklappen",
-      "collapse": "Bots einklappen",
-      "summary": "{{action}}, Bots insgesamt: {{total}}, Hilfe nötig: {{attention}}, ungelesen: {{unread}}, in Arbeit: {{working}}",
-      "new": "Neuer Bot oder neue Gruppe",
-      "expandAll": "Alle Bots ausklappen",
-      "collapseAll": "Alle Bots einklappen"
+      "expand": "Assistenten ausklappen",
+      "collapse": "Assistenten einklappen",
+      "summary": "{{action}}, Assistenten insgesamt: {{total}}, Hilfe nötig: {{attention}}, ungelesen: {{unread}}, in Arbeit: {{working}}",
+      "new": "Neuer Assistent oder neue Gruppe",
+      "expandAll": "Alle Assistenten ausklappen",
+      "collapseAll": "Alle Assistenten einklappen"
     },
     "errors": {
       "nameTaken": "Ein anderer Bot hat bereits diesen Namen.",
@@ -29353,7 +29353,7 @@
     },
     "firstScreen": {
       "namesMore": "{{names}} und {{count}} weitere",
-      "stepCreate": "Bot erstellen",
+      "stepCreate": "Assistent erstellen",
       "stepReply": "Erste Nachricht",
       "projectsReading": "Projekte: Ich sehe mir an, was du in Pih hast…",
       "projectsDone": "Deine Projekte angesehen",
@@ -29416,7 +29416,7 @@
       "name": "Name",
       "cancel": "Abbrechen",
       "saving": "Wird gespeichert…",
-      "allBots": "Alle Bots",
+      "allBots": "Alle Assistenten",
       "onlyWhenMentioned": "Nur bei Erwähnung",
       "stopValue": "{{value0}} stoppen",
       "replyToValue": "{{value0}} antworten",
@@ -29444,7 +29444,7 @@
       "deleteGroupMenu": "Gruppe löschen…",
       "deleteGroup": "Gruppe löschen",
       "create": "Erstellen",
-      "dialogDescription": "Bots in einer Gruppe teilen sich einen Raum.",
+      "dialogDescription": "Assistenten in einer Gruppe teilen sich einen Raum.",
       "members": "Mitglieder",
       "you": "Du",
       "namePlaceholder": "Gib deiner Gruppe einen Namen",
@@ -29452,7 +29452,7 @@
       "picked": "{{count}} ausgewählt",
       "filter": "Bots filtern",
       "pickTwo": "Wähle mindestens 2 Bots aus",
-      "sameComputer": "Bots in einer Gruppe müssen auf demselben Computer sein.",
+      "sameComputer": "Assistenten in einer Gruppe müssen auf demselben Computer sein.",
       "pairedComputersOnly": "Du kannst einer Gruppe nur Bots von gekoppelten Computern hinzufügen.",
       "needsLocalBot": "Diese Gruppe braucht mindestens einen Bot auf diesem Computer.",
       "pickLocalBot": "Wähle einen Bot auf diesem Computer",
@@ -30018,8 +30018,8 @@
       "openAsFile": "Als Datei öffnen",
       "backToSettings": "Zurück zu den Einstellungen",
       "backToItems": "Zurück zu Home",
-      "backToBots": "Zurück zu Bots",
-      "crumb": "Bot-Einstellungen",
+      "backToBots": "Zurück zu Assistenten",
+      "crumb": "Assistent-Einstellungen",
       "sharing": "Teilen",
       "reading": "{{file}} wird gelesen…",
       "soulLeaveDescription": "Behalte deine Änderung oder verwende die Datei im aktuellen Stand, bevor du gehst.",

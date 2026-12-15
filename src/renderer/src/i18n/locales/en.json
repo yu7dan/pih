@@ -330,6 +330,12 @@
     },
     "agentMarkStack": {
       "summary": "{{agents}} · {{status}}"
+    },
+    "advanced": {
+      "title": "Advanced",
+      "multiTask": "Multi-task collaboration",
+      "multiTaskHint": "Pi subtasks · orchestration & workers",
+      "openTerminal": "Open terminal"
     }
   },
   "app": {
@@ -1844,7 +1850,7 @@
       "connectorsDescription": "Where people can reach your bots.",
       "noSlackWorkspaces": "No Slack workspaces yet",
       "comingSoon": "Coming soon",
-      "pageTitle": "Bots > {{name}}",
+      "pageTitle": "Assistants > {{name}}",
       "fileSaveFailed": "Couldn't save the file",
       "title": "Assistants",
       "description": "Pi assistants with a name, memory and automations.",
@@ -1861,8 +1867,8 @@
       "permissionUnknown": "Unknown",
       "permissionHostUnreadable": "Default: can’t read {{host}} right now · From {{link}}",
       "permissionHostUnreadableOnHost": "Default: can’t read {{host}} right now · From {{link}} on {{host}}",
-      "enable": "Enable bots",
-      "enableDescription": "Shows bots on this computer, including bots on your servers, and lets this computer’s bots take messages and run automations. Turning this off hides them; their folders, memory and chats stay where they are.",
+      "enable": "Enable assistants",
+      "enableDescription": "Shows Pi assistants on this computer, including assistants on your servers, and lets them take messages and run automations. Turning this off hides them; their folders, memory and chats stay where they are.",
       "slackStatus": {
         "unknown": "Can’t check",
         "notInstalled": "Not installed",
@@ -1877,14 +1883,14 @@
         "unlinked": "Not linked",
         "notInstalled": "Pih not installed"
       },
-      "noLinearBots": "No bots on Linear yet",
+      "noLinearBots": "No assistants on Linear yet",
       "githubStatus": {
         "checking": "Checking",
         "unknown": "Can’t check",
         "unlinked": "Not linked",
         "notInstalled": "Pih not installed"
       },
-      "noGitHubBots": "No bots on GitHub yet",
+      "noGitHubBots": "No assistants on GitHub yet",
       "connectorPeopleCount": "{{count}} with access",
       "whoCanAsk": "Who can ask {{bot}}",
       "addConnector": "Add a connector",
@@ -2018,7 +2024,7 @@
         "notLoaded": "No agent loads it"
       },
       "askNewHomeChat": "Ask before a new Home Chat",
-      "askNewHomeChatDescription": "Confirm before New Home Chat replaces the conversation a bot carries.",
+      "askNewHomeChatDescription": "Confirm before New Home Chat replaces the conversation an assistant carries.",
       "tidyUp": {
         "readChats_one": "read {{count}} chat",
         "readChats_other": "read {{count}} chats",
@@ -2075,8 +2081,8 @@
         "offline": "Can’t reach {{host}}"
       },
       "connectorsOnHost": "Where people can reach the bots on {{host}}.",
-      "enableOnHost": "Enable bots on {{host}}",
-      "enableOnHostDescription": "Lets {{host}}’s bots take messages and run automations, for every device paired to it. Turning this off hides them everywhere; their folders, memory and chats stay on {{host}}.",
+      "enableOnHost": "Enable assistants on {{host}}",
+      "enableOnHostDescription": "Lets {{host}}’s Pi assistants take messages and run automations, for every device paired to it. Turning this off hides them everywhere; their folders, memory and chats stay on {{host}}.",
       "composioKeyOnHost": "One key for every bot on {{host}}, for the apps you connect at Composio. Your app sign-ins are held by Composio.",
       "serverEnableFailed": "Couldn’t change bots on {{host}}.",
       "composioEventsElsewhere": "Composio events for this key go to {{holder}}. Use a separate key on {{host}}.",
@@ -2095,7 +2101,7 @@
       "soulStats": "{{lines}} lines · {{words}} words",
       "soulDoubleClickHint": "Double-click to edit",
       "soulEmpty": "No instructions yet. Double-click or select Edit to write.",
-      "teamDisabled": "Bots are turned off by your team.",
+      "teamDisabled": "Assistants are turned off by your team.",
       "askRemoveAccess": "Ask before removing access",
       "askRemoveAccessDescription": "Confirm before someone you shared a bot with loses access.",
       "discordStatus": {
@@ -2104,7 +2110,8 @@
         "linkDiscord": "Link Discord",
         "notInstalled": "Not installed"
       },
-      "noDiscordBots": "No bots on Discord yet"
+      "noDiscordBots": "No assistants on Discord yet",
+      "assistantsKeyword": "Pi assistants"
     },
     "windowMaterial": {
       "description": "What shows behind translucent terminals. Requires restart.",
@@ -2867,15 +2874,15 @@
       "loadFailed": "Could not read Pi ecosystem files: {{error}}",
       "retry": "Retry",
       "overview": {
-        "title": "Pi agent home",
-        "description": "Pi reads user resources from its agent directory and project resources from the workspace .pi folder.",
+        "title": "Pi home",
+        "description": "Pi reads user resources from its directory and project resources from the workspace .pi folder.",
         "resources": "{{count}} resources discovered",
         "collected": "Read at {{time}}",
         "warnings": "Warnings"
       },
       "reload": "Reload",
       "validate": "Validate",
-      "agentDir": "Agent directory",
+      "agentDir": "Pi directory",
       "openFolder": "Open folder",
       "projectDir": "Workspace .pi folder",
       "noWorkspace": "Open a workspace to inspect project-level .pi resources.",
@@ -2995,6 +3002,20 @@
       "openDocument": "Open",
       "sourceTitle": "Source repository",
       "releasesTitle": "Releases"
+    },
+    "companions": {
+      "enable": "Show companions",
+      "enableDescription": "Adds a small pixel companion in the corner above the status bar. It is click-through, pauses offscreen, and respects reduced motion.",
+      "speciesTitle": "Companion",
+      "speciesDescription": "Pick the pixel species that visits when companions are on.",
+      "speciesLabel": "Companion species",
+      "attribution": "Pixel companion art adapted from Obsidian Prism (GPL-3.0-only, RMvdesi). Off by default.",
+      "title": "Companions",
+      "description": "Optional pixel companions in the corner. Off by default.",
+      "keywordCompanions": "companions",
+      "keywordMascot": "mascot",
+      "keywordPixel": "pixel art",
+      "keywordEasterEgg": "easter egg"
     }
   },
   "menu": {
@@ -3623,11 +3644,11 @@
             "bddc4c09b8": "Run a phased workflow",
             "ab0e9803b7": "Hand off to another worktree",
             "5e0d489fe1": "Hand off an active task",
-            "handoffSummary": "Move ownership to another agent with enough context to continue.",
-            "worktreeHandoffSummary": "Move work to an agent that is already running in a different branch.",
-            "childSequenceSummary": "Use child agents one after another when each phase depends on the last.",
-            "childParallelSummary": "Split non-overlapping investigation or implementation tasks across child agents.",
-            "prSplitSummary": "Give each child agent its own worktree so parallel implementation stays reviewable."
+            "handoffSummary": "Move ownership to another Pi session with enough context to continue.",
+            "worktreeHandoffSummary": "Move work to a Pi session that is already running in a different branch.",
+            "childSequenceSummary": "Use Pi subtasks one after another when each phase depends on the last.",
+            "childParallelSummary": "Split non-overlapping investigation or implementation tasks across Pi subtasks.",
+            "prSplitSummary": "Give each Pi subtask its own worktree so parallel implementation stays reviewable."
           }
         }
       },
@@ -4248,7 +4269,7 @@
         "3618579df6": "Privacy & Telemetry",
         "65ec7d1968": "macOS privacy access for terminal-launched developer tools.",
         "d91ae31fbd": "macOS Permissions",
-        "95a1886d94": "Control terminals and agents from your phone.",
+        "95a1886d94": "Control Pi sessions and terminals from your phone.",
         "1cd25673df": "Mobile",
         "31e57d1c70": "Use existing machines over SSH for files, terminals, Git, and workspaces.",
         "94a5afe910": "SSH Hosts",
@@ -4294,7 +4315,7 @@
         "58a868e8e4": "Multi-task collaboration",
         "7c79d3b7bf": "Optional",
         "f70ac54d38": "AI Provider Accounts",
-        "4121f7a0a2": "Manage AI agents, set a default, and customize commands.",
+        "4121f7a0a2": "Configure Pi models, defaults, and commands.",
         "b49abbd2f7": "Agents",
         "dev": "Dev Tools",
         "devDescription": "Dev-only tools for exercising UI states.",
@@ -6133,6 +6154,13 @@
         "command": {
           "paletteTitle": "Command Palette",
           "paletteDescription": "Search for a command to run..."
+        },
+        "motion": {
+          "selectionBar": {
+            "actions": "Selection actions",
+            "selected": "selected",
+            "clear": "Clear"
+          }
         }
       },
       "terminal": {
@@ -7678,7 +7706,8 @@
           "retry_one": "Retry {{count}} skill",
           "retry_other": "Retry {{count}} skills",
           "deleted_one": "Deleted {{count}} skill",
-          "deleted_other": "Deleted {{count}} skills"
+          "deleted_other": "Deleted {{count}} skills",
+          "selectedSuffix": "selected"
         },
         "host": {
           "local": "This machine",
@@ -10572,15 +10601,15 @@
           "9bedd2a6e5": "Enables Pi coordinators and subtasks to hand off context and coordinate work through Pih.",
           "07641b9768": "Multi-task collaboration skill",
           "2aacdb0517": "Coordinate Pi subtasks across handoffs, worktree handovers, and child tasks.",
-          "nestedWorkerDepthTitle": "Nested worker depth",
-          "nestedWorkerDepthDescription": "How many generations of dispatched workers may spawn their own workers. 1 keeps the agent tree flat: a coordinator dispatches workers, and those workers do not dispatch.",
-          "workerAutoReleaseTitle": "Auto-close finished workers",
-          "workerAutoReleaseDescription": "Closes a worker's terminal or chat 2 minutes after it finishes, unless you choose Keep open. If it starts working again, the 2 minutes start over when it finishes.",
+          "nestedWorkerDepthTitle": "Nested Pi subtask depth",
+          "nestedWorkerDepthDescription": "How many generations of dispatched Pi subtasks may spawn their own subtasks. 1 keeps the tree flat: a coordinator dispatches Pi subtasks, and those subtasks do not dispatch.",
+          "workerAutoReleaseTitle": "Auto-close finished Pi subtasks",
+          "workerAutoReleaseDescription": "Closes a finished Pi subtask's terminal or chat 2 minutes after it completes, unless you choose Keep open. If it starts working again, the 2 minutes start over when it finishes.",
           "workerAutoReleaseKeywordClose": "close",
           "workerAutoReleaseKeywordRelease": "release",
-          "coordinatorApprovalsTitle": "Let coordinators approve worker permission prompts",
-          "coordinatorApprovalsDescription": "A coordinator agent can allow a worker's permission prompt, with a reason. You still see Allow and Deny, and the first answer wins.",
-          "coordinatorApprovalsDescriptionOnHost": "A coordinator agent can allow a worker's permission prompt, with a reason. You still see Allow and Deny, and the first answer wins. Applies to workers {{host}} starts.",
+          "coordinatorApprovalsTitle": "Let coordinators approve Pi subtask permission prompts",
+          "coordinatorApprovalsDescription": "A coordinator can allow a Pi subtask's permission prompt, with a reason. You still see Allow and Deny, and the first answer wins.",
+          "coordinatorApprovalsDescriptionOnHost": "A coordinator can allow a Pi subtask's permission prompt, with a reason. You still see Allow and Deny, and the first answer wins. Applies to Pi subtasks {{host}} starts.",
           "coordinatorApprovalsKeywordApprove": "approve",
           "coordinatorApprovalsKeywordPermission": "permission",
           "7bc082f4de": "Copy install command",
@@ -11056,7 +11085,7 @@
         "SettingsSidebar": {
           "e0900f83e7": "SSH",
           "5c9669ff9c": "Projects",
-          "dbceaa8840": "Search settings",
+          "dbceaa8840": "Search Pi settings",
           "60f8a673a7": "Back to app",
           "6503182299": "Onboarding checklist",
           "82db1b7de4": "Onboarding checklist, {{value0}} of {{value1}} done. Show setup guide.",
@@ -12763,7 +12792,7 @@
         },
         "orchestration": {
           "search": {
-            "f5d39af41e": "child agents",
+            "f5d39af41e": "child runs",
             "c766a01978": "handoff",
             "08c65b12a2": "examples",
             "f278fd04db": "codex",
@@ -12778,8 +12807,10 @@
             "13ba5c6cbd": "agents",
             "d86705ba77": "multi-agent",
             "a7f76b4ca7": "orchestration",
-            "e05ff36753": "Coordinate multiple coding agents via messaging, task DAGs, dispatch, and decision gates.",
-            "abafc3f10f": "Agent orchestration"
+            "e05ff36753": "Split work across Pi subtasks and workers via handoffs, task DAGs, dispatch, and decision gates.",
+            "abafc3f10f": "Multi-task collaboration",
+            "piSubtasks": "pi subtasks",
+            "multiTask": "multi-task collaboration"
           }
         },
         "privacy": {
@@ -13849,7 +13880,7 @@
             "skill": {
               "install": {
                 "cta": {
-                  "skillLabel": "Agent skill:",
+                  "skillLabel": "Pi skill:",
                   "checking": "Checking...",
                   "installed": "Installed",
                   "notInstalled": "Not installed",
@@ -14455,11 +14486,11 @@
         "automations": {
           "showButtonDescription": "Show the Automations shortcut in the sidebar.",
           "howItWorksTitle": "How Automations work",
-          "howItWorksDescription": "Schedule agent work once, then let Pih create each run and keep its results together.",
+          "howItWorksDescription": "Schedule Pi work once, then let Pih create each run and keep its results together.",
           "defineStepTitle": "Describe the work",
-          "defineStepDescription": "Choose a project, agent, prompt, and schedule.",
+          "defineStepDescription": "Choose a project, Pi model, prompt, and schedule.",
           "runStepTitle": "Pih starts each run",
-          "runStepDescription": "The selected agent gets a fresh workspace when the schedule is due.",
+          "runStepDescription": "The selected Pi model gets a fresh workspace when the schedule is due.",
           "reviewStepTitle": "Review the results",
           "reviewStepDescription": "Inspect recent runs and continue the work whenever you need to.",
           "openAutomationsDescription": "Create schedules and inspect recent runs.",
@@ -14470,7 +14501,9 @@
           "keywordAgent": "agent",
           "keywordRuns": "runs",
           "d92f253d2d": "Show automations button",
-          "9cb6e73d53": "Open automations"
+          "9cb6e73d53": "Open Pi automations",
+          "keywordPi": "pi automation",
+          "keywordPiTasks": "pi tasks"
         },
         "AgentAwakeSetting": {
           "on": "On",
@@ -19896,7 +19929,7 @@
           "host": "Host",
           "401f40ae79": "Est. spend",
           "a7c312430d": "Last run",
-          "2df8970cd5": "Agent",
+          "2df8970cd5": "Pi",
           "e353ab9516": "Precheck",
           "15ea446b93": "Session",
           "5405a09b1f": "Run location",
@@ -19940,7 +19973,7 @@
         },
         "AutomationEditorDialog": {
           "fb1896a5e7": "Cancel",
-          "57b722cbba": "Agent",
+          "57b722cbba": "Pi",
           "6ff66f9012": "New run",
           "a2e688226d": "Worktree",
           "6f9610e667": "Worktree runs in the selected workspace. New run creates a fresh workspace from the selected branch each time.",
@@ -20354,7 +20387,7 @@
           "advanced": "Advanced",
           "clear": "Clear arguments",
           "unsupported": "Extra arguments aren't supported for this agent yet.",
-          "label": "Extra agent arguments",
+          "label": "Extra Pi arguments",
           "needsFreshSession": "Extra arguments require a fresh session for every run.",
           "useFreshSessions": "Use fresh sessions",
           "helper": "Added to this host's default arguments for each fresh session.",
@@ -20509,12 +20542,12 @@
           "f70e4bec47": "Compact mode",
           "db8a1878b5": "Thread list options",
           "d1a88df9a8": "Show unread threads only",
-          "f6396e1f85": "Agent",
+          "f6396e1f85": "Pi",
           "b29191b3e0": "Worktree",
           "8c3b621ddf": "Project",
           "4a3986b200": "Status",
           "770d458144": "Group by",
-          "groupAgentActivityBy": "Group agent activity by",
+          "groupAgentActivityBy": "Group Pi activity by",
           "795cbf26e2": "Filter Pi activity…",
           "4616ea39fd": "Jump to workspace",
           "markThreadRead": "Mark thread as read",
@@ -20585,7 +20618,7 @@
           "markUnread": "Mark Unread",
           "goToWorkspace": "Go to Workspace",
           "clear": "Clear from List",
-          "agentSection": "Agent",
+          "agentSection": "Pi",
           "markManyRead_one": "Mark {{count}} Agent Read",
           "markManyRead_other": "Mark {{count}} Agents Read",
           "markManyUnread_one": "Mark {{count}} Agent Unread",
@@ -20999,13 +21032,13 @@
           "shareSignInCopy": "Use your Pih account to upload artifacts and manage their public links.",
           "signIn": "Sign in to Pih",
           "empty": "No shared artifacts",
-          "emptyCopy": "Open an HTML or Markdown file and select Share as artifact, or ask your agent to share it.",
+          "emptyCopy": "Open an HTML or Markdown file and select Share as artifact, or ask Pi to share it.",
           "deleteArtifact": "Delete artifact",
           "moreAvailable": "More artifacts are available",
           "moreAvailableCopy": "Load the next page to continue.",
           "loadMoreFailed": "Could not load more artifacts.",
           "publishingOff": "Publishing is turned off",
-          "publishingOffCopy": "Nothing on this device can create a public artifact link yet. Allow publishing in Settings → Artifacts, then share from an open HTML or Markdown file or ask your agent.",
+          "publishingOffCopy": "Nothing on this device can create a public artifact link yet. Allow publishing in Settings → Artifacts, then share from an open HTML or Markdown file or ask Pi.",
           "openArtifactsSettings": "Artifact settings",
           "retry": "Retry",
           "reconnectHeading": "Sign in to Pih again",
@@ -21123,7 +21156,8 @@
           "delete": "Delete",
           "clear": "Clear",
           "selected_one": "{{count}} selected",
-          "selected_other": "{{count}} selected"
+          "selected_other": "{{count}} selected",
+          "selectedSuffix": "selected"
         }
       },
       "BrowserCookieImportMachineNotice": {
@@ -21686,22 +21720,33 @@
           "windowsTerminal": "Windows Terminal",
           "notifications": "Notifications",
           "integrations": "Integrations",
-          "agentSurface": "Start with Pi"
+          "agentSurface": "Start with Pi",
+          "welcome": "Welcome"
         },
         "actions": {
           "addFirstProject": "Add your first project",
           "continue": "Continue",
-          "openingAddProject": "Opening Add Project..."
+          "openingAddProject": "Opening Add Project...",
+          "startWithPi": "Start with Pi"
         },
         "agentSurface": {
           "title": "Start with Pi",
           "pickWhereAgentsOpen": "Pi is ready in every new workspace."
         },
         "agentChat": {
-          "subtitle": "Pi opens as your main conversation."
+          "subtitle": "Pi opens as your main conversation.",
+          "title": "Start with Pi"
         },
         "agentTerminal": {
-          "subtitle": "Pih runs Pi as your coding agent. Pi opens in every new workspace."
+          "subtitle": "Pih runs Pi as your coding engine. Pi opens in every new workspace.",
+          "title": "Start with Pi"
+        },
+        "welcome": {
+          "title": "Pi's native desktop",
+          "subtitle": "Pih starts with one main Pi conversation. Your workspace, artifacts, and shell commands stay beside it — no agent picker, no Chat-vs-Terminal fork."
+        },
+        "notifications": {
+          "subtitle": "Pih will notify you when Pi is done or needs your input."
         }
       },
       "skipConfirmation": {
@@ -21736,7 +21781,8 @@
           "sourceCommunity": "Terminal palette",
           "themes": "Theme"
         },
-        "changeAnyTime": "Change any time in Settings."
+        "changeAnyTime": "Change any time in Settings.",
+        "presets": "Theme preset"
       },
       "integrations": {
         "capabilities": {
@@ -21799,6 +21845,16 @@
         "userMessage": "Fix the flaky upload test",
         "agentMessage": "Found it. The retry timer wasn't mocked.",
         "cliReady": "{{agent}} CLI ready."
+      },
+      "tagline": "Pi's native desktop",
+      "welcome": {
+        "engineTitle": "One conversation with Pi",
+        "engineBody": "Pi is the default engine. Your workspace, artifacts, and shell command cards live beside one main Pi conversation. A real terminal stays available on demand.",
+        "workspaceTitle": "Workspace",
+        "workspaceReady": "Pi will open in {{workspace}} when you finish.",
+        "workspaceReadyGeneric": "Pi will open in your selected workspace when you finish.",
+        "addProject": "Add your first project",
+        "addProjectHint": "You can add more projects later from the sidebar."
       }
     },
     "jiraIssueAssigneeField": {
@@ -22335,7 +22391,25 @@
         "shellDone": "done",
         "shellFailedBadge": "failed",
         "shellDismiss": "Dismiss shell output",
-        "shellEmpty": "(no output)"
+        "shellEmpty": "(no output)",
+        "sendsAsSteerHint": "Sends into the running turn as a steer",
+        "sendsAsQueueHint": "Queues as a follow-up card",
+        "shellCancelled": "cancelled",
+        "shellSwitchToTerminal": "Switch to terminal",
+        "shellOpenInTerminal": "Open in terminal",
+        "shellCopyCommand": "Copy shell command",
+        "shellCopyOutput": "Copy output",
+        "shellHideOutput": "Hide output",
+        "shellShowOutput": "Show output",
+        "shellCardLabel": "Shell command",
+        "shellWaiting": "Waiting for output…",
+        "shellCancel": "Cancel command",
+        "shellAttachmentsUnsupported": "Remove attachments before running a shell command.",
+        "shellUnavailable": "Shell commands are not available in this chat yet.",
+        "shellFailed": "Shell command failed.",
+        "cycleThinking": "Cycle thinking level",
+        "autoCompaction": "Auto-compaction",
+        "autoCompactionDescription": "Automatically compact the conversation when context fills"
       },
       "tool": {
         "exitCode": "exit {{value0}}",
@@ -22435,7 +22509,8 @@
         "runPlan_one": "Updated the plan {{count}} time",
         "runLiveBrowser_one": "Using the browser {{count}} time",
         "runLivePlan_one": "Updating the plan {{count}} time",
-        "openCurrentFile": "{{action}} (current version)"
+        "openCurrentFile": "{{action}} (current version)",
+        "shell": "Shell"
       },
       "providerFrame": {
         "byteCount_one": "{{count}} byte",
@@ -22868,7 +22943,12 @@
         "percentLabel": "Context {{percent}}% used",
         "title": "Context",
         "estimated": "Estimated from the last response.",
-        "deferredNote": "Loaded on demand. Not counted in the used total."
+        "deferredNote": "Loaded on demand. Not counted in the used total.",
+        "compactTitle": "Compact context",
+        "compacting": "Compacting…",
+        "compact": "Compact",
+        "compactInstructions": "Optional focus for the summary",
+        "compactFailed": "Compaction was not accepted. Try again."
       },
       "contextMenu": {
         "copyOrcaSessionId": "Copy Pih Session ID",
@@ -23118,7 +23198,24 @@
         "forkSessionTerminal": "Fork the session in Terminal",
         "renameSessionTerminal": "Rename the session in Terminal",
         "timelineTerminal": "Browse the session timeline in Terminal",
-        "exportTerminal": "Export the session in Terminal"
+        "exportTerminal": "Export the session in Terminal",
+        "compactPi": "Compact the conversation, optionally with instructions",
+        "modelSelect": "Select a model",
+        "thinking": "Set the thinking level",
+        "scopedModels": "Configure the models used for cycling",
+        "login": "Add provider authentication",
+        "llama": "Manage models on the llama.cpp router",
+        "new": "Start a new session",
+        "resume": "Resume another session",
+        "name": "Set the session display name",
+        "fork": "Create a new session from an earlier message",
+        "clone": "Duplicate the current session at its current position",
+        "share": "Upload the session and return a viewer link",
+        "bug": "Prepare a private bug report",
+        "trust": "Save a project trust decision for future sessions",
+        "reload": "Reload keybindings, extensions, skills, templates, themes and context files",
+        "changelog": "Show changelog entries",
+        "quit": "Quit Pi"
       },
       "modelDescriptions": {
         "grok_4_7": "xAI's latest frontier model",
@@ -24026,6 +24123,116 @@
       },
       "steer": {
         "unread": "Steer · waiting to be read"
+      },
+      "sessionTree": {
+        "toggle": "Session tree",
+        "compare": {
+          "noLeaf": "No active leaf",
+          "leaf": "Current branch tip",
+          "active": "On the active branch · {{count}} entries before the tip",
+          "root": "the start",
+          "side": "Side branch from “{{entry}}” · {{mine}} entries here vs {{active}} on the active branch"
+        },
+        "meta": {
+          "time": "Time",
+          "model": "Model",
+          "thinking": "Thinking",
+          "tokens": "Tokens",
+          "cost": "Cost",
+          "children": "Children"
+        },
+        "bookmark": {
+          "default": "Bookmark",
+          "remove": "Remove bookmark",
+          "add": "Bookmark this entry"
+        },
+        "action": {
+          "switched": "Switched branch",
+          "switch": "Switch to this branch",
+          "forked": "Forked from this entry",
+          "fork": "Fork from here",
+          "rewound": "Rewound to this entry",
+          "labelCleared": "Label cleared",
+          "labelSaved": "Label saved",
+          "rewind": "Rewind to here",
+          "label": "Label"
+        },
+        "label": {
+          "edit": "Edit label: {{label}}",
+          "add": "Add label or bookmark",
+          "button": "Label",
+          "heading": "Label or bookmark",
+          "placeholder": "e.g. before refactor",
+          "clear": "Clear",
+          "save": "Save"
+        },
+        "tree": {
+          "label": "Session branches"
+        },
+        "summary": {
+          "entries": "{{active}} on branch · {{total}} entries",
+          "branches": "{{count}} branches"
+        },
+        "refresh": {
+          "failed": "Refresh failed: {{message}}"
+        },
+        "close": "Close session tree",
+        "title": "Session tree",
+        "unsupported": {
+          "switch": "Switching branches needs a newer Pi.",
+          "fork": "Forking from an entry needs a newer Pi.",
+          "rewind": "Rewinding from the tree needs a newer Pi.",
+          "label": "Labels and bookmarks need a newer Pi."
+        },
+        "unavailable": "The session tree is not available for this chat.",
+        "error": {
+          "message": "The session tree did not answer.",
+          "title": "Couldn’t load the session tree",
+          "retry": "Retry"
+        },
+        "rewind": {
+          "title": "Rewind to this entry?",
+          "description": "Entries after this point leave the active branch. They stay in the tree and can be visited again.",
+          "cancel": "Cancel",
+          "confirm": "Rewind"
+        },
+        "row": {
+          "labeled": "{{kind}}, {{label}}: {{text}}",
+          "plain": "{{kind}}: {{text}}"
+        },
+        "loading": "Loading branches…",
+        "blocked": {
+          "unsupportedTitle": "Session tree unavailable",
+          "unavailableTitle": "No branches to show"
+        },
+        "empty": {
+          "title": "No entries yet",
+          "body": "Messages and branch points appear here as the chat grows."
+        },
+        "kind": {
+          "user": "You",
+          "assistant": "Assistant",
+          "tool": "Tool result",
+          "system": "System",
+          "model": "Model change",
+          "thinking": "Thinking level",
+          "compaction": "Compaction",
+          "branchSummary": "Branch summary",
+          "custom": "Custom",
+          "info": "Session info",
+          "other": "Entry"
+        },
+        "invalid": "Pi returned an unreadable session tree.",
+        "actionUnsupported": "This Pi version does not support that session-tree action.",
+        "actionFailed": "The session-tree action failed.",
+        "piOnly": "The session tree is available for Pi chats only.",
+        "busy": "Another session-tree action is still running.",
+        "sidebar": {
+          "noChatTitle": "No chat in focus",
+          "noChatBody": "Focus a Pi chat to browse its branches, labels and fork points."
+        },
+        "refreshAction": "Refresh session tree",
+        "unsupportedNotice": "This Pi version does not expose the session tree. Update Pi to browse branches."
       }
     },
     "tab": {
@@ -24035,7 +24242,8 @@
           "switchToChatView": "Continue in chat",
           "allowAutoClose": "Allow Auto-Close",
           "scrollColorsLeft": "Scroll colors left",
-          "scrollColorsRight": "Scroll colors right"
+          "scrollColorsRight": "Scroll colors right",
+          "switchToTerminal": "Switch to terminal"
         },
         "BrowserTab": {
           "closeOthers": "Close Others",
@@ -24065,7 +24273,21 @@
           "windowOnly": "Renamed in this window only",
           "windowOnlyUnavailable": "Saving chat names isn't available on this host or the Pih versions are incompatible, so other windows and devices keep the old name."
         },
-        "openTerminal": "Open terminal"
+        "openTerminal": "Open terminal",
+        "newPiChat": "New Pi chat",
+        "tab": {
+          "create": {
+            "menu": {
+              "options": {
+                "pi": "pi",
+                "newPiChat": "new pi chat",
+                "chat": "chat",
+                "newChat": "new chat",
+                "agent": "agent"
+              }
+            }
+          }
+        }
       }
     },
     "workspace": {
@@ -25406,7 +25628,16 @@
         "noMatches": "No matches",
         "searchAgentsAndFiles": "Search Pi sessions and files",
         "searchShort": "Search",
-        "terminal": "Terminal"
+        "terminal": "Terminal",
+        "openTerminal": "Open terminal",
+        "searchPiAndFiles": "Search Pi, commands, and files",
+        "more": "More",
+        "startWithPi": "Start with Pi",
+        "pi": "Pi"
+      },
+      "paneActions": {
+        "newPiChat": "New Pi chat",
+        "openTerminal": "Open terminal"
       }
     },
     "toastFallbacks": {
@@ -28752,7 +28983,7 @@
       "letBotReact": "Let {{name}} react",
       "letBotReactHelp": "Each result starts a turn so {{name}} can act on it.",
       "runsInUntitledChat": "An untitled chat",
-      "agent": "Agent",
+      "agent": "Pi",
       "agentInChat": "This chat’s Pi",
       "agentInChatHelp": "A run in a chat continues on that chat's agent.",
       "sessionInChat": "Continues the chat",
@@ -29191,9 +29422,9 @@
       "agentClaude": "Claude Code",
       "hostUnreachable": "Can’t reach {{host}}",
       "hostUpdate": "Update Pih on {{host}}",
-      "hostNoBots": "Pih on {{host}} can’t run bots yet",
+      "hostNoBots": "Pih on {{host}} can’t run assistants yet",
       "defaultHostAsleep": "Your default host {{host}} is asleep. Pick it to wake it and make the bot there.",
-      "defaultHostNoBots": "Pih on your default host {{host}} can’t run bots yet.",
+      "defaultHostNoBots": "Pih on your default host {{host}} can’t run assistants yet.",
       "defaultHostNotConnected": "Your default host {{host}} isn’t connected. Connect it to make the bot there.",
       "hostNeedsServer": "Needs Pih server",
       "hostNeedsServerHint": "Set up a Pih server on {{host}} in Settings → Remote Pih Servers to run bots.",
@@ -29262,7 +29493,7 @@
       "changePicture": "Change picture",
       "validation": {
         "addName": "Add a name",
-        "botsUnavailable": "Bots unavailable",
+        "botsUnavailable": "Assistants unavailable",
         "computerOffline": "Offline",
         "findingAgents": "Finding agents…",
         "identityTooLong": "Too long",
@@ -29327,14 +29558,14 @@
       "scrollLeft": "Scroll left · {{amount}} hidden",
       "scrollRight": "Scroll right · {{amount}} hidden",
       "title": "Assistants",
-      "newBot": "New bot",
+      "newBot": "New assistant",
       "startFromScratch": "Start from scratch",
-      "emptyCardTitle": "Your AI teammate",
+      "emptyCardTitle": "Your Pi assistant",
       "emptySkip": "Skip",
       "expand": "Expand Assistants",
       "collapse": "Collapse Assistants",
-      "summary": "{{action}}, {{total}} bots, {{attention}} need you, {{unread}} unread, {{working}} working",
-      "new": "New bot or group",
+      "summary": "{{action}}, {{total}} assistants, {{attention}} need you, {{unread}} unread, {{working}} working",
+      "new": "New assistant or group",
       "expandAll": "Expand all assistants",
       "collapseAll": "Collapse all assistants"
     },
@@ -30283,7 +30514,7 @@
     },
     "firstScreen": {
       "namesMore": "{{names}} and {{count}} more",
-      "stepCreate": "Create bot",
+      "stepCreate": "Create assistant",
       "stepReply": "First message",
       "notSignedInOnHost": "{{agent}} isn’t signed in on {{host}}.",
       "notSignedInOnBotComputer": "{{agent}} isn’t signed in on the computer running this bot.",
@@ -30350,7 +30581,7 @@
       "name": "Name",
       "cancel": "Cancel",
       "saving": "Saving…",
-      "allBots": "All bots",
+      "allBots": "All assistants",
       "onlyWhenMentioned": "Only when mentioned",
       "stopValue": "Stop {{value0}}",
       "replyToValue": "Reply to {{value0}}",
@@ -30378,7 +30609,7 @@
       "deleteGroupMenu": "Delete group…",
       "deleteGroup": "Delete group",
       "create": "Create",
-      "dialogDescription": "Bots in a group share one room.",
+      "dialogDescription": "Assistants in a group share one room.",
       "members": "Members",
       "you": "You",
       "namePlaceholder": "Name your group",
@@ -30386,7 +30617,7 @@
       "picked": "{{count}} picked",
       "filter": "Filter bots",
       "pickTwo": "Pick 2 or more bots",
-      "sameComputer": "Bots in a group must be on the same computer.",
+      "sameComputer": "Assistants in a group must be on the same computer.",
       "pairedComputersOnly": "Groups can add bots only from paired computers.",
       "needsLocalBot": "This group needs at least one bot on this computer.",
       "pickLocalBot": "Pick a bot on this computer",
@@ -31341,14 +31572,14 @@
       "sortRecent": "Recent",
       "sortName": "Name",
       "sortManualDescription": "Drag bots to arrange them. New bots go on top.",
-      "sortSmartDescription": "Bots that need you, then most recent activity.",
+      "sortSmartDescription": "Assistants that need you, then most recent activity.",
       "hidePaused": "Hide paused bots",
       "hideShared": "Hide shared agents",
-      "hideSleepingBots": "Hide sleeping bots",
+      "hideSleepingBots": "Hide sleeping assistants",
       "hideSleepingBotsAria": "Hide bots with nothing running, waiting on you, or unread",
       "hideSleepingWorkers": "Hide sleeping workers",
       "hideSleepingWorkersAria": "Hide a bot's worker workspaces that have nothing running",
-      "noneMatch": "No bots match these filters."
+      "noneMatch": "No assistants match these filters."
     },
     "share": {
       "shareBot": "Share bot…",
@@ -31798,7 +32029,7 @@
       "agents": "Its {{n}} agents keep running and work for the bot.",
       "newBot": "New bot…",
       "newBotNote": "Set one up for this workspace",
-      "pick": "Bots",
+      "pick": "Assistants",
       "hasIt": "Has it now",
       "goal": "What should it do with this?",
       "optional": "(optional)",
@@ -33183,7 +33414,8 @@
     "clearSearch": "Clear search",
     "filterByStatusActive": "Filter: {{status}}",
     "rowCount_one": "{{count}} item",
-    "rowCount_other": "{{count}} items"
+    "rowCount_other": "{{count}} items",
+    "pickedCountSuffix": "selected"
   },
   "orchestration": {
     "progressNote": {
@@ -33254,5 +33486,21 @@
       "alwaysAllow": "Always allow {{host}}",
       "cancel": "Cancel"
     }
+  },
+  "palette": {
+    "actions": {
+      "newPiChat": "New Pi chat",
+      "newPiChatDescription": "Start a Pi conversation in the active workspace.",
+      "openTerminal": "Open terminal",
+      "openTerminalDescription": "Open a real terminal tab in the active workspace (advanced).",
+      "switchToTerminal": "Switch to terminal",
+      "switchToTerminalDescription": "Switch to the open terminal tab in this workspace.",
+      "switchTheme": "Switch theme preset",
+      "switchThemeDescription": "Cycle Pih Monochrome and the Prism theme presets."
+    },
+    "recentPiSessionsHeader": "Recent Pi sessions & terminals",
+    "placeholder": "Search Pi, workspaces, and commands",
+    "title": "Command palette",
+    "description": "Search Pi sessions, workspaces, tasks, settings, and commands"
   }
 }

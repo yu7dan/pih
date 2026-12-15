@@ -329,6 +329,8 @@
     "kiloProduct": "Kilo CLI",
     "kimiProduct": "Kimi Code",
     "mimoCodeProduct": "MiMo Code",
+    "modelRequiresClaude": "Requires Claude Code CLI {{version}}",
+    "modelRequiresCodex": "Requires Codex CLI {{version}}",
     "ompProduct": "OMP",
     "opencode2Product": "OpenCode 2",
     "opencodeProduct": "OpenCode",
@@ -536,6 +538,10 @@
         "stoppedUpdate_one": "{{count}} agent stopped when Pih updated.",
         "stoppedUpdate_other": "{{count}} agents stopped when Pih updated."
       },
+      "NewWorkspaceComposerCard": {
+        "23bb365554": "pih.yaml",
+        "326a578923": "pih.yaml + local"
+      },
       "PullRequestPage": {
         "statusChecksFailing_one": "{{count}} check failing",
         "statusChecksFailing_other": "{{count}} checks failing"
@@ -663,8 +669,11 @@
         "c5b3e8a17d": "Sign in to Pih"
       },
       "WorktreeJumpPalette": {
+        "2770f02910": "Search chats, terminals, workspaces, tasks, settings, and actions",
+        "4ee378034d": "Jump to...",
         "itemsAvailable_one": "{{count}} item available.",
         "itemsAvailable_other": "{{count}} items available.",
+        "recentChatsTerminalsHeader": "Recent Chats & Terminals",
         "resultsFound_one": "{{count}} result found.",
         "resultsFound_other": "{{count}} results found."
       },
@@ -743,6 +752,7 @@
           "moveOriginalUnverified": "Created on {host}, but the original deletion could not be verified. Check the old host before retrying.",
           "runUsageSummaryTokens_one": "{{cost}} est. · {{tokens}} token",
           "runUsageSummaryTokens_other": "{{cost}} est. · {{tokens}} tokens",
+          "setupSkippedChanged": "Setup didn't run: this run's branch has different pih.yaml setup commands than the ones approved when the automation was saved. Save the automation again to review the current commands.",
           "tableLastRun": "Last run",
           "tableName": "Name",
           "tableProject": "Project"
@@ -892,10 +902,20 @@
           }
         }
       },
+      "emulator": {
+        "pane": {
+          "MobileEmulatorAgentSetupGuideSteps": {
+            "64fb057667": "Teaches agents the pih emulator commands for this worktree."
+          }
+        }
+      },
       "feature": {
         "tips": {
           "CliFeatureTipVisual": {
             "22e62f3bab": "Claude Code session started"
+          },
+          "FeatureTipsModal": {
+            "ce13a742d0": "Registered `pih` in PATH."
           }
         },
         "wall": {
@@ -1345,6 +1365,14 @@
           }
         }
       },
+      "mobile": {
+        "CustomNetworkAddressDialog": {
+          "placeholder": "home.example.com:8443 or https://example.com/pih"
+        },
+        "DesktopPairingNotificationToast": {
+          "cliBody": "Created from the command line on this computer. Revoke it if you did not run <code>pih pair</code>."
+        }
+      },
       "new": {
         "workspace": {
           "SmartWorkspaceNameField": {
@@ -1386,7 +1414,21 @@
           "showMoreAgents_other": "Show {{count}} more agents →"
         },
         "OnboardingFlow": {
-          "198b148b3c": "Start with Pi"
+          "198b148b3c": "Start with Pi",
+          "ff92d15436": "Pih will notify you when agents are done or need help."
+        },
+        "ThemeStep": {
+          "06a24f4f2d": "Colors",
+          "16a9f0446a": "No Ghostty settings found to import",
+          "699ddf83c2": "Failed to import Ghostty settings",
+          "6c51398942": "Mouse",
+          "86c0f1caa2": "Padding",
+          "8ca01945f2": "Dividers",
+          "a4b254779d": "macOS Option key",
+          "ab2a583a97": "Cursor",
+          "b3a99a2d29": "Window",
+          "c021e9dddd": "Theme palette",
+          "cc1858e19e": "Font"
         }
       },
       "prCheckCounts": {
@@ -1849,6 +1891,11 @@
           "selectedEndpointStorage": "Stored locally and sent to the selected MiniMax endpoint for usage refreshes.",
           "usageTracking": "Configure MiniMax usage tracking for your account."
         },
+        "AgentsPane": {
+          "codexSessionSource": "Import Codex conversations from",
+          "codexSessionSourceInfo": "About importing Codex conversations",
+          "codexSessionSourceTooltip": "While history is shared across accounts, Pih copies this Codex home's conversations into ~/.codex so /resume lists them. Turns added in this folder after a conversation is copied don't reach the copy."
+        },
         "ComputerUsePane": {
           "07bbe4c4cb": "Screenshots",
           "0c9a33f468": "Capture app windows so agents can inspect visual state.",
@@ -1940,6 +1987,10 @@
           "usingEnvOnHostHelp": "Pih reads DEEPSEEK_API_KEY from {{host}}’s environment. Save a key below to override it.",
           "usingEnvOnHostHelpNoName": "Pih reads DEEPSEEK_API_KEY from the remote server’s environment. Save a key below to override it."
         },
+        "EphemeralVmsPane": {
+          "recipesHelp": "Recipes from pih.yaml and enabled plugins show up here, ready to launch a workspace on.",
+          "setUpWithAgentHint": "Starts your default agent in {{repo}}. It edits pih.yaml, runs the doctors until they pass, and opens a PR."
+        },
         "ExperimentalPane": {
           "sharedCodexServers": {
             "copy": "Uses less memory and starts new chats faster. If a shared process crashes, all of its chats reconnect. Applies to chats on this computer started after you change it; remote and WSL hosts keep one process per chat.",
@@ -1982,15 +2033,14 @@
           "detectedServers_other": "{{detected}} detected · {{count}} servers"
         },
         "OrchestrationPane": {
+          "2aacdb0517": "Coordinate Pi subtasks across handoffs, worktree handovers, and child tasks.",
+          "52e0634e2c": "Ask a Pi coordinator to split work across Pi subtasks, hand off worktrees, and run sequential or parallel subtasks.",
+          "8a94078d05": "Pi multi-task collaboration",
+          "9bedd2a6e5": "Enables Pi coordinators and subtasks to hand off context and coordinate work through Pih.",
           "coordinatorApprovalsKeywordApprove": "approve",
           "coordinatorApprovalsKeywordPermission": "permission",
           "workerAutoReleaseKeywordClose": "close",
-          "workerAutoReleaseKeywordRelease": "release",
-          "52e0634e2c": "Ask a Pi coordinator to split work across Pi subtasks, hand off worktrees, and run sequential or parallel subtasks.",
-          "9bedd2a6e5": "Enables Pi coordinators and subtasks to hand off context and coordinate work through Pih.",
-          "07641b9768": "Multi-task collaboration skill",
-          "2aacdb0517": "Coordinate Pi subtasks across handoffs, worktree handovers, and child tasks.",
-          "8a94078d05": "Pi multi-task collaboration"
+          "workerAutoReleaseKeywordRelease": "release"
         },
         "OrchestrationSetupCard": {
           "2777ff0fdc": "Multi-task collaboration skill",
@@ -2069,6 +2119,27 @@
         "ReleaseChannelSection": {
           "devChannelPlatforms": "macOS, Windows, and Linux"
         },
+        "RemoteServerUpdateStatus": {
+          "headlessServeHelp": "Remote updates are off: this server runs pih serve without an update supervisor, so it cannot restart itself into a new version. Update Pih on the server, then restart its service.",
+          "nodeServerHelp": "Remote updates are off: this server runs Pih without its built-in updater, as Pih’s Node server (pihd) does. Install the newer Pih release on the server, then restart pih serve."
+        },
+        "RepositoryHooksSection": {
+          "0ce113fd7b": "Local scripts are saved, but Script Source is set to pih.yaml only.",
+          "0e8b2a520d": "Ignore pih.yaml; run only your local commands.",
+          "39da2ae12f": "pih.yaml",
+          "610d90fdbd": "Command source and pih.yaml details.",
+          "623e0c9f31": "`pih.yaml` could not be parsed",
+          "7f78e5eea6": "Local scripts are saved. Pih is still checking pih.yaml before it can recommend which script source to use.",
+          "8561b0665f": "pih.yaml first, then your local commands.",
+          "8567127a40": "Scripts that run when worktrees are created or archived. Local scripts are stored on this machine; `pih.yaml` scripts are shared with your team.",
+          "bbbd6e0bc4": "Command source & pih.yaml",
+          "commandSourceDescription": "When both <yaml>pih.yaml</yaml> and local commands exist, choose which run.",
+          "d88b6ff88f": "pih.yaml only",
+          "issueCommandOptionalDefault": "Leave blank to use the repo default from <yaml>pih.yaml</yaml> when one exists.",
+          "issueCommandSharedDefault": "Leave blank to use the repo default from <yaml>pih.yaml</yaml>.",
+          "yamlDetected": "<yaml>pih.yaml</yaml> detected",
+          "yamlNotDetected": "No <yaml>pih.yaml</yaml> detected"
+        },
         "RepositoryRemoveProjectSection": {
           "checkoutCount_one": "{{count}} checkout",
           "checkoutCount_other": "{{count}} checkouts",
@@ -2076,6 +2147,9 @@
           "hostCount_other": "{{count}} hosts",
           "terminalWarning_one": "{{count}} open terminal in this project will be closed.",
           "terminalWarning_other": "{{count}} open terminals in this project will be closed."
+        },
+        "RuntimeHostAccessForm": {
+          "accessLinkPlaceholder": "pih://pair?code=..."
         },
         "Settings": {
           "084d8fac5b": "Privacy & Security",
@@ -2096,6 +2170,9 @@
           "hostCount_one": "{{count}} host",
           "hostCount_other": "{{count}} hosts"
         },
+        "SshTargetForm": {
+          "allowRemoteCliControlHelp": "On by default for new hosts. Agents and pih commands on this host can open, read and use Pih browser tabs on this desktop, only in this host's workspaces and only while it is connected. Tabs it controls show its name. Terminals started on this host by an older Pih also need this on to run pih orchestration commands. It cannot read your files, clipboard or cookies."
+        },
         "TasksPane": {
           "6b23a34f6d": "Jira",
           "7c5d7fdc20": "GitLab",
@@ -2113,6 +2190,12 @@
           "import_theme": "Import {{value0}} Themes",
           "import_theme_one": "Import {{value0}} Theme",
           "import_theme_other": "Import {{value0}} Themes"
+        },
+        "WorkspaceDirectorySetting": {
+          "6f7a8b9cad": "Use a relative path (e.g. .pih/worktrees) for a per-project location, or an absolute path for one shared folder."
+        },
+        "WslCliRegistration": {
+          "7aa456a460": "Register `pih` in ~/.local/bin inside WSL."
         },
         "ZcodePlanAccountsSection": {
           "consoleLink": "Get API key",
@@ -2330,6 +2413,7 @@
         "appearance": {
           "search": {
             "183e6b8ef9": "ZCode usage",
+            "1f2880a9d5": "pih",
             "20e7d30150": "OpenCode Go usage",
             "25e51b62ee": "rate limit",
             "2804a920ad": "gemini",
@@ -2493,6 +2577,14 @@
             }
           }
         },
+        "mobile": {
+          "emulator": {
+            "search": {
+              "9353854ff3": "pih emulator",
+              "d4b7833894": "pih cli"
+            }
+          }
+        },
         "orcaAccount": {
           "artifactsDescription": "Publish HTML and Markdown files, then manage every shared link from Pih.",
           "artifactsTitle": "Artifact sharing",
@@ -2524,6 +2616,15 @@
           "title": "Pih Account",
           "unavailable": "Pih sign-in is unavailable in this build."
         },
+        "orchestration": {
+          "search": {
+            "32c5098e7b": "claude",
+            "f278fd04db": "codex"
+          }
+        },
+        "pluginError": {
+          "installReservedIdentity": "This plugin uses a name reserved for official Pih plugins, which install only from Pih’s catalog. For your own copy or fork, change \"id\" in orca-plugin.json so it doesn’t start with \"pih-\", and set \"publisher\" to your own name."
+        },
         "privacy": {
           "search": {
             "058550f6bc": "do_not_track",
@@ -2554,6 +2655,10 @@
         },
         "repository": {
           "search": {
+            "603c68b68c": "pih.yaml",
+            "9cad92fe77": "pih.yaml hooks",
+            "d141897c90": "Command source and pih.yaml details.",
+            "d42d1e49c0": "File-based linked-issue command configured via pih.yaml and optional local override.",
             "keepForkUpToDate": "Keep Fork Up to Date"
           }
         },
@@ -2569,6 +2674,11 @@
         },
         "shareSkills": {
           "activeLinks": "Active shared links"
+        },
+        "shortcuts": {
+          "search": {
+            "afda131738": "pih first"
+          }
         },
         "sshHostServer": {
           "automationsLeftDisabled_one": "This host’s Pih server took over {{count}} automation but couldn’t turn it back on. Turn it on in Automations.",
@@ -2671,6 +2781,7 @@
       },
       "sidebar": {
         "AddRemoteHostDialog": {
+          "pairingCodePlaceholder": "pih://pair?code=...",
           "sshImportSynced": "Added {{value0}} host{{value1}} to Pih.",
           "sshImportSynced_one": "Added {{count}} host to Pih.",
           "sshImportSynced_other": "Added {{count}} hosts to Pih."
@@ -2728,6 +2839,24 @@
           "reviewHiddenWorktrees_one": "Review {{count}} hidden worktree in {{scope}}",
           "reviewHiddenWorktrees_other": "Review {{count}} hidden worktrees in {{scope}}"
         },
+        "OrcaYamlTrustDialog": {
+          "archiveChangedBody": "<code>pih.yaml</code> changed since you last approved. Re-review before it runs when this workspace is removed.",
+          "archiveRunBody": "This repository's <code>pih.yaml</code> runs on your machine when this workspace is removed. Only run if you trust <repo/>.",
+          "archiveSharedFolderChangedBody": "<code>pih.yaml</code> changed since you last approved. Every workspace in this project shares the folder <folder/>, and the archive script runs there when this workspace is removed.",
+          "archiveSharedFolderRunBody": "Every workspace in this project shares the folder <folder/>. This project's <code>pih.yaml</code> archive script runs there when this workspace is removed. Only run if you trust <repo/>.",
+          "commandsChangedBody": "<code>pih.yaml</code> changed since you last approved. Re-review before running project commands.",
+          "commandsRunBody": "This repository's <code>pih.yaml</code> defines commands that run on your machine. Only run if you trust <repo/>.",
+          "initializeChangedBody": "<code>pih.yaml</code> changed since you last approved. Re-review before it initializes a fresh checkout.",
+          "initializeRunBody": "This repository's <code>pih.yaml</code> initializes fresh checkouts on your machine. Only run if you trust <repo/>.",
+          "issueCommandChangedBody": "<code>pih.yaml</code> changed since you last approved. Re-review before it runs when this workspace launches with a linked issue.",
+          "issueCommandRunBody": "This repository's <code>pih.yaml</code> runs on your machine when this workspace launches with a linked issue. Only run if you trust <repo/>.",
+          "refreshChangedBody": "<code>pih.yaml</code> changed since you last approved. Re-review before it refreshes this checkout.",
+          "refreshRunBody": "This repository's <code>pih.yaml</code> refreshes updated checkouts on your machine. Only run if you trust <repo/>.",
+          "setupChangedBody": "<code>pih.yaml</code> changed since you last approved. Re-review before it runs when this workspace is created.",
+          "setupRunBody": "This repository's <code>pih.yaml</code> runs on your machine when this workspace is created. Only run if you trust <repo/>.",
+          "vmRecipeChangedBody": "<code>pih.yaml</code> changed since you last approved. Re-review before it runs before provisioning a VM.",
+          "vmRecipeRunBody": "This repository's <code>pih.yaml</code> runs on your machine before provisioning a VM. Only run if you trust <repo/>."
+        },
         "ProjectGroupDeleteDialog": {
           "moreProjects_one": "+{{count}} more",
           "moreProjects_other": "+{{count}} more",
@@ -2743,6 +2872,9 @@
         "SetupScriptCodeBlock": {
           "showMore_one": "Show {{count}} more line",
           "showMore_other": "Show {{count}} more lines"
+        },
+        "SetupScriptPromptCardViews": {
+          "ignoresSharedSetup": "This repo ignores shared <yaml>pih.yaml</yaml> setup scripts. Add a local command, or change the source in Settings."
         },
         "SidebarFeedbackDialog": {
           "0eb643f07f": "Send Feedback",
@@ -2779,7 +2911,9 @@
           "selectedProjects_other": "{{count}} projects"
         },
         "SidebarSettingsHelpMenu": {
-          "4cf5b868d7": "Send Feedback"
+          "4cf5b868d7": "Send Feedback",
+          "c4f8e1b72a": "X",
+          "eb9884e55b": "Discord"
         },
         "SidebarWorkspaceOptionsMenu": {
           "optionsActiveFilters_one": "Workspace options ({{count}} filter active)",
@@ -2794,6 +2928,10 @@
         "WorkspaceKanbanSearchField": {
           "workspacesMatch_one": "{{matchCount}} of {{count}} workspace matches",
           "workspacesMatch_other": "{{matchCount}} of {{count}} workspaces match"
+        },
+        "WorktreeCardMeta": {
+          "cliCreatedFromAgent": "Created by an agent via `pih worktree create`",
+          "cliCreatedFromShell": "Created via `pih worktree create`"
         },
         "WorktreeCardPorts": {
           "livePorts_one": "{{count}} live port",
@@ -2814,6 +2952,10 @@
         "WorktreeVisibilityDialog": {
           "searchHiddenPlaceholder_one": "Search {{count}} worktree…",
           "searchHiddenPlaceholder_other": "Search {{count}} worktrees…"
+        },
+        "WorktreeVisibilitySourceList": {
+          "claude": "Claude Code",
+          "gsd": "GSD"
         },
         "local": {
           "base": {
@@ -2884,6 +3026,7 @@
           "updated_other": "Updated {{count}} skills"
         },
         "SkillInstallReviewContent": {
+          "66cff7a804": "pih://skills/share/…",
           "placementsChecked_one": "{{count}} placement checked.",
           "placementsChecked_other": "{{count}} placements checked."
         },
@@ -3179,12 +3322,17 @@
             "7f7f208060": "Monthly",
             "87b5bda4d3": "{{value0}} credits available",
             "94038ad2fa": "Session",
+            "a37e8c15d4": "Run kimi in a terminal on the computer running Pih and wait for it to start, then retry usage.",
             "a79c64f87e": "Fable",
             "a9a318b7a3": "Refresh failed — showing cached data",
             "c03c61f53f": "Balance",
             "cursor": {
+              "expired": {
+                "message": "Run cursor-agent login in a terminal on the computer running Pih, then retry usage."
+              },
               "plan": "Plan"
             },
+            "d1b7f509ac": "Run grok in a terminal on the computer running Pih and wait for it to start. If prompted, complete sign-in, then retry usage. You do not need to send a chat message.",
             "d1e442a9e5": "Expires now",
             "f21b2ba897": "Credits",
             "f6a27a3c0a": "{{value0}} available",
@@ -3231,6 +3379,14 @@
           "workspaceSpaceFormat": {
             "scanningRepos_one": "Scanning {{scanned}} of {{count}} repo · {{current}}",
             "scanningRepos_other": "Scanning {{scanned}} of {{count}} repos · {{current}}"
+          }
+        }
+      },
+      "tab": {
+        "bar": {
+          "TabBar": {
+            "7c1313d237": "New Terminal:",
+            "d364f3c8d4": "New Terminal"
           }
         }
       },
@@ -3344,12 +3500,11 @@
         "3618579df6": "Privacy & Telemetry",
         "7c79d3b7bf": "Optional",
         "b351014180": "Pih stats plus Claude, Codex, OpenCode, Muse token analytics and Grok subscription usage.",
+        "cd50cec5d7": "Split work across Pi subtasks and bring results back.",
         "d72a58b5b9": "Stats & Usage",
         "f70ac54d38": "AI Provider Accounts",
         "shareSkillsDescription": "Share your skills with an unlisted link. Anyone who has it can install them.",
-        "shareSkillsTitle": "Share Skills",
-        "cd50cec5d7": "Split work across Pi subtasks and bring results back.",
-        "58a868e8e4": "Multi-task collaboration"
+        "shareSkillsTitle": "Share Skills"
       }
     },
     "lib": {
@@ -3590,15 +3745,9 @@
         }
       }
     },
-    "main": {
-      "window": {
-        "dashboard": {
-          "popout": {
-            "window": {
-              "title": "Pih Dashboard"
-            }
-          }
-        }
+    "web": {
+      "WebConnect": {
+        "27393856e4": "pih://pair?code=..."
       }
     }
   },
@@ -3684,6 +3833,12 @@
       "wslDistroStopped": "The WSL distro {{distro}} is stopped, so this scheduled run did not start it. Start the distro or use Run now; later runs go ahead while it runs.",
       "wslMoveInProgress": "This automation's project is moving to its WSL host, so Pih skipped this run. Runs resume when the move finishes.",
       "wslMoveOwnedByHost": "This automation's project now runs on its WSL host, which runs this automation there. Pih no longer runs this local copy."
+    },
+    "setupTrust": {
+      "listSkippedTitle": "The last run skipped setup because its branch's pih.yaml setup commands changed. Review them from the actions menu.",
+      "reviewBody": "A run skipped setup because its branch's <code>pih.yaml</code> setup commands changed. Approving lets later runs use these commands. Only approve if you trust <repo/>.",
+      "skippedReview": "Setup didn't run: this run's branch has different pih.yaml setup commands than the ones approved for this automation. Review them to run setup in later runs.",
+      "skippedSinceApproved": "Setup didn't run for this run because its branch's pih.yaml setup commands changed. They've since been approved, so later runs run them."
     }
   },
   "bots": {
@@ -4092,6 +4247,10 @@
       "toolValueMissing": "Enter a value for each row, or remove the row.",
       "toolValuesUnmoved": "A tool still holds its saved values. Reopen the bot’s tools to move them."
     },
+    "firstScreen": {
+      "projectsNone": "No projects in Pih yet",
+      "projectsReading": "Projects: looking at what you have in Pih…"
+    },
     "github": {
       "pill": {
         "addedRepositories_one": "Added {{count}} repository",
@@ -4457,6 +4616,7 @@
       }
     },
     "new": {
+      "agentClaude": "Claude Code",
       "parts": {
         "automations_one": "{{count}} automation",
         "automations_other": "{{count}} automations",
@@ -4468,6 +4628,9 @@
         "skillsKept_other": "{{kept}}/{{count}} skills",
         "skills_one": "{{count}} skill",
         "skills_other": "{{count}} skills"
+      },
+      "wslSetup": {
+        "installing": "Installing Pih’s server in ~/.pih-remote"
       }
     },
     "notices": {
@@ -4487,15 +4650,14 @@
       "title": "Assistant options"
     },
     "palette": {
+      "chip": "Assistants",
+      "chipLabel": "Assistants, showing all",
+      "description": "Search assistants, chats, terminals, workspaces, tasks, settings and actions",
+      "footerBots": "Assistants",
       "scopedStatus_one": "Showing only bots. {{count}} result found.",
       "scopedStatus_other": "Showing only bots. {{count}} results found.",
       "upNext_one": "{{count}} new suggestion",
-      "upNext_other": "{{count}} new suggestions",
-      "section": "Assistants",
-      "description": "Search assistants, chats, terminals, workspaces, tasks, settings and actions",
-      "chip": "Assistants",
-      "chipLabel": "Assistants, showing all",
-      "footerBots": "Assistants"
+      "upNext_other": "{{count}} new suggestions"
     },
     "panel": {
       "needYou_one": "{{count}} needs you",
@@ -4522,12 +4684,11 @@
       "pausedMatches_other": "{{count}} paused matches"
     },
     "settingsView": {
+      "crumb": "Assistant settings",
       "memoryFiles_one": "{{count}} file",
       "memoryFiles_other": "{{count}} files",
       "youAndOthers_one": "You and {{count}} other",
-      "youAndOthers_other": "You and {{count}} others",
-      "backToBots": "Back to Assistants",
-      "crumb": "Assistant settings"
+      "youAndOthers_other": "You and {{count}} others"
     },
     "share": {
       "ownersComputer": "{{name}}’s computer",
@@ -4923,6 +5084,7 @@
         },
         "watches": "Slack channels you pick"
       },
+      "title": "Assistant templates",
       "unreviewed-work": {
         "does": "Lists workspaces whose agent finished with changes nobody reviewed or opened a pull request for.",
         "example1": "mobile-pairing finished yesterday with a 340-line diff, no pull request.",
@@ -4954,8 +5116,12 @@
           }
         },
         "watches": "Your Pih workspaces and their pull requests"
-      },
-      "title": "Assistant templates"
+      }
+    },
+    "tools": {
+      "signInFailure": {
+        "desktopOnly": "Sign in from Pih on {{host}}."
+      }
     },
     "upNext": {
       "newSuggestions": "{{count}} new suggestions · click to see",
@@ -4988,13 +5154,6 @@
       "moreAgents": "{{count}} more agents",
       "moreAgents_one": "{{count}} more agent",
       "moreAgents_other": "{{count}} more agents"
-    },
-    "section": {
-      "title": "Assistants",
-      "expand": "Expand Assistants",
-      "collapse": "Collapse Assistants",
-      "expandAll": "Expand all assistants",
-      "collapseAll": "Collapse all assistants"
     }
   },
   "browser": {
@@ -5508,9 +5667,19 @@
       "composer": {
         "botCount_one": "{{count}} bot",
         "botCount_other": "{{count}} bots",
+        "effort": "Effort",
         "fileCount_one": "{{count}} file",
         "fileCount_other": "{{count}} files",
+        "noEffortLevels": "No effort levels",
+        "optionValue": {
+          "ultra": "Ultra",
+          "ultracode": "Ultracode"
+        },
         "pasteSaving": "Saving pasted text…",
+        "permissionAcceptEditsAntigravityDescription": "Approves file edits; asks for the rest",
+        "permissionAskDescription": "Asks before edits and commands your settings don't allow",
+        "permissionFullAccessCodexDescription": "Never asks; can edit any file and use the network",
+        "permissionFullAccessDescription": "Never asks before edits or commands",
         "placeholder": "Ask anything, @ to mention files, / for commands"
       },
       "composerErrors": {
@@ -5555,11 +5724,11 @@
         "attachmentLargerThan": "An image on this message is larger than {{size}} MB, so the message was not sent.",
         "attachmentNoSource": "An image on this message has no file to send, so the message was not sent.",
         "attachmentNotAFile": "An image on this message isn't a file, so the message was not sent.",
-        "attachmentTooLarge": "{{name}} is over {{maxMb}} MB.",
+        "attachmentTooLarge": "An image on this message is too large, so the message was not sent.",
         "attachmentTooMany": "This message has too many images, so it was not sent.",
         "attachmentTotalMoreThan": "The images on this message add up to more than {{size}} MB, so the message was not sent.",
         "attachmentTotalTooLarge": "The images on this message are too large together, so the message was not sent.",
-        "attachmentUnreadable": "{{name}} can't be read.",
+        "attachmentUnreadable": "An attachment on this message couldn't be read, so the message was not sent.",
         "attachmentUnsupportedType": "{{agent}} accepts only PNG, JPEG, GIF, and WebP images, so this message was not sent.",
         "attachmentsExpired": "{{names}} expired.",
         "autoPermissionUnavailable": "{{agent}} doesn't offer Approve for me on this computer or account. Choose another permission, then retry your message.",
@@ -5713,6 +5882,15 @@
         "openMemory": "Open memory",
         "removed": "Removed"
       },
+      "modelDescriptions": {
+        "fable": "Most capable for the hardest, longest-running tasks",
+        "grok_4_5": "An earlier xAI frontier model",
+        "grok_4_6": "xAI's previous frontier model",
+        "grok_4_7": "xAI's latest frontier model",
+        "haiku": "Fastest for quick answers",
+        "opus": "Best for everyday, complex tasks",
+        "sonnet": "Efficient for routine tasks"
+      },
       "notes": {
         "removed_one": "{{count}} removed",
         "removed_other": "{{count}} removed",
@@ -5828,6 +6006,92 @@
         "someonesDm": "Also posts to a DM with {{bot}}",
         "theirDm": "Also posts to {{name}}'s DM with {{bot}}",
         "thread": "Also posts to the Slack thread"
+      },
+      "slashCommandDescriptions": {
+        "agent": "Switch the active agent thread",
+        "agentsTerminal": "Choose the agent in Terminal",
+        "app": "Continue in Codex Desktop",
+        "approve": "Approve one auto-review retry",
+        "archive": "Archive this session and exit",
+        "branch": "Rewind to a previous message in Terminal",
+        "clearKeepSession": "Clear context while keeping the session",
+        "clearTerminal": "Clear the terminal and start a new chat",
+        "compactConversation": "Compact the conversation",
+        "connectTerminal": "Connect a provider in Terminal",
+        "contextEstimated": "Show estimated context usage",
+        "contextUsage": "Show context usage",
+        "copy": "Copy the last response as markdown",
+        "debugTerminal": "View debug info in Terminal",
+        "delete": "Delete this session and exit",
+        "diff": "Show the working diff",
+        "diffTerminal": "Open the diff viewer in Terminal",
+        "editorTerminal": "Open your editor in Terminal",
+        "effort": "Choose reasoning effort",
+        "exit": "Exit Codex",
+        "experimental": "Toggle experimental features",
+        "export": "Export the session to HTML",
+        "exportTerminal": "Export the session in Terminal",
+        "extensions": "Open the extension dashboard in Terminal",
+        "fast": "Toggle priority service tier",
+        "feedback": "Send logs to maintainers",
+        "forkChat": "Fork the current chat",
+        "forkMessage": "Fork from a previous message in Terminal",
+        "forkSessionTerminal": "Fork the session in Terminal",
+        "git": "Open the Git viewer in Terminal",
+        "goal": "Set or view the goal",
+        "helpTerminal": "Show help in Terminal",
+        "hooks": "View lifecycle hooks",
+        "hotkeys": "Show keyboard shortcuts in Terminal",
+        "ide": "Include IDE context",
+        "import": "Import setup from Claude Code",
+        "initAgents": "Create an AGENTS.md file",
+        "initClaude": "Initialize a CLAUDE.md",
+        "jobs": "Show background jobs",
+        "keymap": "Remap TUI shortcuts",
+        "logout": "Log out of Codex",
+        "mcp": "List configured MCP tools",
+        "mcpsTerminal": "Manage MCP servers in Terminal",
+        "memories": "Configure memory use",
+        "mention": "Mention a file",
+        "modelAndEffort": "Choose the model and reasoning effort",
+        "modelTerminal": "Open the model selector in Terminal",
+        "newChat": "Start a new chat",
+        "newSession": "Start a new session",
+        "permissions": "Choose what Codex is allowed to do",
+        "personality": "Choose a communication style",
+        "pets": "Choose or hide the terminal pet",
+        "planSwitch": "Switch to Plan mode",
+        "planToggle": "Toggle plan mode",
+        "plugins": "Browse plugins",
+        "ps": "List background terminals",
+        "raw": "Toggle raw scrollback mode",
+        "renameSession": "Rename the session",
+        "renameSessionTerminal": "Rename the session in Terminal",
+        "renameThread": "Rename the current thread",
+        "resumeSaved": "Resume a saved chat",
+        "resumeSession": "Resume a session; without arguments, choose in Terminal",
+        "review": "Review the current changes",
+        "session": "Show session information and controls",
+        "sessionsTerminal": "Switch sessions in Terminal",
+        "settings": "Open settings in Terminal",
+        "side": "Start a side conversation",
+        "skills": "Manage and use skills",
+        "skillsTerminal": "Browse skills in Terminal",
+        "status": "Show session configuration and usage",
+        "statusTerminal": "View status in Terminal",
+        "statusline": "Configure the status line",
+        "stop": "Stop all background terminals",
+        "subagents": "Switch the active agent thread",
+        "switch": "Open the temporary model selector in Terminal",
+        "theme": "Choose a syntax highlighting theme",
+        "themesTerminal": "Choose a theme in Terminal",
+        "timelineTerminal": "Browse the session timeline in Terminal",
+        "title": "Configure the terminal title",
+        "tools": "Show tools visible to the agent",
+        "tree": "Browse the session tree in Terminal",
+        "usageAccount": "View account usage",
+        "usageProvider": "Show provider usage and limits",
+        "vim": "Toggle Vim mode"
       },
       "state": {
         "empty": {
@@ -5999,23 +6263,23 @@
         "elsewhereRow_other": "{{chat}}, {{count}} Pi subtasks running, opens chat",
         "elsewhereSpoken_one": "{{count}} Pi subtask running in other chats",
         "elsewhereSpoken_other": "{{count}} Pi subtasks running in other chats",
+        "loadingWorker": "Loading Pi subtask…",
         "newQuestions_one": "{{count}} new Pi subtask question waiting on you",
         "newQuestions_other": "{{count}} new Pi subtask questions waiting on you",
+        "resultUnavailable": "Pi subtask result unavailable",
         "subagentCount_one": "{{count}} subagent",
         "subagentCount_other": "{{count}} subagents",
+        "worker": "Pi subtask",
         "workerCount_one": "{{count}} Pi subtask",
         "workerCount_other": "{{count}} Pi subtasks",
-        "loadingWorker": "Loading Pi subtask…",
-        "resultUnavailable": "Pi subtask result unavailable",
-        "workersRegion": "Pi subtasks",
-        "worker": "Pi subtask"
+        "workersRegion": "Pi subtasks"
       },
       "writeNotice": {
         "agentRefused": "The agent turned this down.",
         "agentStarting": "The agent is still starting.",
         "agentStillWorking": "The agent is still working.",
         "answerFirst": "Answer the question or approval first.",
-        "attachmentExpired": "{{names}}: this attachment expired. Attach it again.",
+        "attachmentExpired": "This attachment expired.",
         "backgroundTasksRunning": "Background tasks are still running.",
         "cancelNotSaved": "Couldn't cancel this question or approval.",
         "cannotRunHere": "Pih can't run this agent in a chat here.",
@@ -6096,6 +6360,12 @@
         "waitMoment": "Wait a moment."
       }
     },
+    "newWorkspace": {
+      "directSetup": {
+        "bothSources": "pih.yaml + local",
+        "yamlSource": "pih.yaml"
+      }
+    },
     "notes": {
       "sendButton": {
         "clearPageNotes_one": "Clear {{count}} note from this page?",
@@ -6111,6 +6381,14 @@
       }
     },
     "onboarding": {
+      "flow": {
+        "agentChat": {
+          "subtitle": "Pi opens as your main conversation."
+        },
+        "agentSurface": {
+          "pickWhereAgentsOpen": "Pi is ready in every new workspace."
+        }
+      },
       "integrations": {
         "capabilities": {
           "browseIssues": "Browse GitHub issues and pull requests in the Tasks view without leaving Pih",
@@ -6118,22 +6396,15 @@
           "reviewStatus": "See issue state, review status, and CI checks on every worktree",
           "startWorkspaceFromIssue": "Start a workspace from any GitHub issue or pull request, prefilled with its title and context"
         }
-      },
-      "flow": {
-        "stepTooltip": {
-          "agent": "Pi",
-          "agentSurface": "Pi"
-        },
-        "agentSurface": {
-          "title": "Start with Pi",
-          "pickWhereAgentsOpen": "Pi is ready in every new workspace."
-        },
-        "agentChat": {
-          "subtitle": "Pi opens as your main conversation."
-        }
       }
     },
     "settings": {
+      "RepositoryHooksSection": {
+        "approveOrcaYamlAria": "Approve pih.yaml scripts",
+        "folderDescription": "Scripts that run in this folder when a workspace is created or removed. Every workspace shares the folder. Local scripts are stored on this machine; `pih.yaml` scripts are shared with your team.",
+        "orcaYamlApprovalTitle": "pih.yaml scripts",
+        "revokeOrcaYamlApprovalAria": "Revoke approval of pih.yaml scripts"
+      },
       "agents": {
         "deleteHistoryWithWorkspace": {
           "legacyConfirmDescription": "Pih will delete Pih, Claude Code and Codex chats from workspaces that no longer exist, including ones deleted before today. Chats from workspaces you still have are kept. Deleted chats can't be recovered.",
@@ -6220,6 +6491,16 @@
         }
       }
     },
+    "tabGroup": {
+      "splitPaneLanding": {
+        "agents": "Pi sessions",
+        "chooseAgent": "Choose a Pi session",
+        "newAgent": "Start with Pi",
+        "newNamedAgent": "New {{agent}} session",
+        "searchAgentsAndFiles": "Search Pi sessions and files",
+        "terminal": "Terminal"
+      }
+    },
     "workspace": {
       "cleanup": {
         "browse": {
@@ -6276,15 +6557,6 @@
           "line_one": "Unsaved edits in {{count}} file will be discarded: {{files}}",
           "line_other": "Unsaved edits in {{count}} files will be discarded: {{files}}"
         }
-      }
-    },
-    "tabGroup": {
-      "splitPaneLanding": {
-        "agents": "Pi sessions",
-        "chooseAgent": "Choose a Pi session",
-        "newAgent": "Start with Pi",
-        "newNamedAgent": "New {{agent}} session",
-        "searchAgentsAndFiles": "Search Pi sessions and files"
       }
     }
   },
@@ -6587,7 +6859,16 @@
       "startAnother": "Start new workspace"
     }
   },
+  "keybindings": {
+    "group": {
+      "agents": "Pi"
+    },
+    "title": {
+      "tabNewAgent": "New Pi tab"
+    }
+  },
   "languages": {
+    "browseOnlineLabel": "Browse community translations on github.com/yu7dan/pih (opens in your browser)",
     "pluginsDisabledCount_one": "{{count}} community translation needs plugins turned on.",
     "pluginsDisabledCount_other": "{{count}} community translations need plugins turned on."
   },
@@ -6595,10 +6876,15 @@
     "liveTerminals_one": "{{count}} live terminal will reconnect after restart.",
     "liveTerminals_other": "{{count}} live terminals will reconnect after restart."
   },
+  "mcpServers": {
+    "paste": {
+      "badCommand": "Put the values themselves in the mcp add command: Pih can’t fill in $VARIABLES or other shell expressions.",
+      "none": "Pih found no server it can add. SSE servers, servers with their own OAuth client or tool filters, and values read from the environment (${VAR}) aren’t supported.",
+      "unsupported": "Pih can’t add this server as written: it uses SSE, its own OAuth client, or a value read from the environment."
+    }
+  },
   "menu": {
     "about": "About Pih",
-    "exploreOrca": "Explore Pih",
-    "gettingStarted": "Getting Started with Pih",
     "hide": "Hide Pih",
     "hideOthers": "Hide Others",
     "minimize": "Minimize",
@@ -6660,6 +6946,11 @@
       "tfc425a57": "Multipass VM Recipes"
     }
   },
+  "profileState": {
+    "startupFailure": {
+      "publicationMoveData": "Close Pih and pihd before checking folder permissions or moving the complete Pih data directory to a writable local filesystem that supports hard links, such as APFS, NTFS, or ext4."
+    }
+  },
   "projectViews": {
     "error": {
       "tooLargeCount_one": "This view has {{count}} item — too large to render in Pih. Narrow the view's filter on GitHub.",
@@ -6709,6 +7000,7 @@
   },
   "runtimeRpc": {
     "startupFailure": {
+      "detail": "Pih will continue to work, but commands such as pih status, pih terminal, and orchestration are unavailable for this session.\n\n{{guidance}}\n\nCause: {{cause}}",
       "guidance": {
         "addressInUse": "Another process may be holding the port. Restart Pih to try again.",
         "invalidPath": "Pih's data folder may be missing, moved, or at a path that is too long. Restore it or use a shorter path, then restart Pih.",
@@ -6742,6 +7034,9 @@
         "starred": "Starred"
       }
     },
+    "aboutPih": {
+      "group": "About"
+    },
     "accounts": {
       "claudeRemoveProfile": "Pih deletes this account's own Claude folder and the sign-in saved in it on {{host}}. Your System default login and chat history shared with it stay. If it is selected, the next Claude you start uses System default.",
       "codexRemoveHome": "Pih deletes this account's Codex folder on {{host}}, including its sign-in and MCP logins. This cannot be undone. If it is selected, the next Codex you start uses System default."
@@ -6764,6 +7059,20 @@
       "permissionOverridesFollow_other": "{{count}} agents now follow {{mode}}",
       "permissionOverridesKept_one": "{{count}} agent still uses their own permission setting:",
       "permissionOverridesKept_other": "{{count}} agents still use their own permission setting:"
+    },
+    "appearance": {
+      "prismThemes": {
+        "daylightCrystal": "Daylight Crystal",
+        "daylightCrystalDescription": "Cool daylight glass with a blue light edge.",
+        "monochrome": "Pih Monochrome",
+        "monochromeDescription": "Neutral monochrome foundation; follows light and dark.",
+        "obsidianDark": "Obsidian Dark",
+        "obsidianDarkDescription": "Cool near-black glass with a blue light edge.",
+        "warmAlabaster": "Warm Alabaster",
+        "warmAlabasterDescription": "Warm paper light with a terracotta light edge.",
+        "warmCharcoal": "Warm Charcoal",
+        "warmCharcoalDescription": "Warm graphite surfaces with an amber light edge."
+      }
     },
     "bots": {
       "composioEventsAnotherComputer": "another computer",
@@ -6800,8 +7109,10 @@
         "undo": "Undo"
       },
       "skills": {
+        "claudeOnly": "Claude only",
         "count_one": "{{count}} skill",
-        "count_other": "{{count}} skills"
+        "count_other": "{{count}} skills",
+        "notClaude": "Not for Claude"
       },
       "tidyUp": {
         "changes_one": "{{count}} change",
@@ -6814,9 +7125,7 @@
         "moved_other": "Moved {{count}} old lines to memory/archive.md",
         "readChats_one": "read {{count}} chat",
         "readChats_other": "read {{count}} chats"
-      },
-      "title": "Assistants",
-      "description": "Pi assistants with a name, memory and automations."
+      }
     },
     "browser": {
       "passwords": {
@@ -6826,6 +7135,16 @@
         "imported_other": "Imported {{count}} passwords",
         "neverHeading_one": "Never saved for {{count}} site",
         "neverHeading_other": "Never saved for {{count}} sites"
+      },
+      "userAgent": {
+        "resetRequiredCommand": "Reset it from the command line: pih browser identity set --mode <mode> --reset",
+        "serverPagesNote": "Server (streamed) pages use that server's identity; set it there with pih browser identity set."
+      }
+    },
+    "chat": {
+      "launch": {
+        "chatDescription": "New Pi sessions will launch in chat mode by default.",
+        "cliDescription": "New Pi sessions will launch as CLI by default."
       }
     },
     "cloudConsole": {
@@ -6913,6 +7232,9 @@
         "sendingNotConfigured": "sending diagnostics is not configured for this build"
       }
     },
+    "groupHooks": {
+      "description": "Scripts that run in this folder when a workspace is created. Every workspace shares the folder. Local scripts are stored on this machine; `pih.yaml` scripts are shared with your team."
+    },
     "integrations": {
       "gitea": {
         "configureServerUrlMessage": "Public repositories are detected from their git remote. Set <tokenEnv>{{tokenEnv}}</tokenEnv> and enter your Gitea server URL below (or set <baseUrlEnv>{{baseUrlEnv}}</baseUrlEnv>) for private repositories.",
@@ -6945,6 +7267,12 @@
       "unlinkTitleIn": "Unlink {{name}} in {{workspace}}?",
       "unreachable": "Pih Cloud could not be reached. Check your connection and try again.",
       "waiting": "Waiting for {{service}}…"
+    },
+    "managedServers": {
+      "outcome": {
+        "rollbackStopIncompleteLocal": "Not done: Pih couldn’t confirm the current server exited, so it did not roll back. Check pihd.log in the server’s install folder on the host before trying again.",
+        "stopIncompleteLocal": "Not done: Pih couldn’t confirm the current server exited, so it did not start the update. Check pihd.log in the server’s install folder on the host before trying again."
+      }
     },
     "mcp": {
       "serverCount_one": "{{count}} server",
@@ -7041,6 +7369,7 @@
         "repoCount_other": "{{count}} repositories"
       },
       "hub": {
+        "hooksDesc": "Setup and archive scripts, pih.yaml, and workspace cleanup",
         "memberCount_one": "{{count}} member",
         "memberCount_other": "{{count}} members",
         "secretCount_one": "{{count}} secret",
@@ -7049,6 +7378,10 @@
       "members": {
         "refreshAdded_one": "Added {{count}} repository from folder",
         "refreshAdded_other": "Added {{count}} repositories from folder"
+      },
+      "secrets": {
+        "declaredInYaml": "Declared in pih.yaml",
+        "yamlSourceBadge": "pih.yaml"
       }
     },
     "repository": {
@@ -7119,29 +7452,6 @@
         "passphraseRequired": "Cannot parse privateKey: Encrypted private OpenSSH key detected, but no passphrase given",
         "permissionDenied": "Permission denied",
         "permissionDeniedPublickey": "Permission denied (publickey)"
-      }
-    },
-    "appearance": {
-      "prismThemes": {
-        "title": "Theme presets",
-        "description": "Optional optical palettes and materials, or the default Pih Monochrome.",
-        "monochrome": "Pih Monochrome",
-        "monochromeDescription": "Neutral monochrome foundation; follows light and dark.",
-        "obsidianDark": "Obsidian Dark",
-        "obsidianDarkDescription": "Cool near-black glass with a blue light edge.",
-        "warmCharcoal": "Warm Charcoal",
-        "warmCharcoalDescription": "Warm graphite surfaces with an amber light edge.",
-        "daylightCrystal": "Daylight Crystal",
-        "daylightCrystalDescription": "Cool daylight glass with a blue light edge.",
-        "warmAlabaster": "Warm Alabaster",
-        "warmAlabasterDescription": "Warm paper light with a terracotta light edge.",
-        "attribution": "Theme presets adapted from Obsidian Prism (GPL-3.0-only, RMvdesi)."
-      }
-    },
-    "chat": {
-      "launch": {
-        "chatDescription": "New Pi sessions will launch in chat mode by default.",
-        "cliDescription": "New Pi sessions will launch as CLI by default."
       }
     }
   },
@@ -7436,10 +7746,6 @@
       "count_other": "{{count}} running terminals"
     }
   },
-  "tray": {
-    "activityWaiting": "Pih - activity waiting",
-    "openOrca": "Open Pih"
-  },
   "updates": {
     "failure": {
       "automaticInstallCheckpointFailed": "Pih could not save the current window before restarting. Try installing the update again.",
@@ -7510,6 +7816,14 @@
     }
   },
   "worktree": {
+    "archiveTrust": {
+      "inspectionFailed": "Couldn't load pih.yaml for approval.",
+      "inspectionFailedDescription": "Check that the repository host is reachable and pih.yaml is valid, then try again."
+    },
+    "archiveWarning": {
+      "trustCheckFailed": "Archive script didn't run: Pih couldn't verify pih.yaml trust before deletion.",
+      "unapproved": "Archive script didn't run: pih.yaml hasn't been approved."
+    },
     "delete": {
       "detachFailed": "Could not detach all child workspaces. The parent was not deleted. {{error}}",
       "loss": {
@@ -7524,37 +7838,18 @@
       "notCheckedCount_other": "{{count}} not checked",
       "workspaceCount_one": "{{count}} workspace",
       "workspaceCount_other": "{{count}} workspaces"
+    },
+    "setupTrust": {
+      "alwaysTrustScope": "Always trust runs future <code>pih.yaml</code> changes in <repo/> without asking.",
+      "branchDiffersBody": "The workspace was created, but its setup didn't run: its branch's <code>pih.yaml</code> differs from what you approved. Run these for this workspace only if you trust <repo/>.",
+      "changedAgain": "Setup didn't run: this workspace's pih.yaml changed again since you reviewed it.",
+      "createdBranchSkipped": "Setup didn't run: this workspace's branch has different pih.yaml setup commands than the ones you approved."
     }
   },
   "worktreeJumpPalette": {
     "filter": {
       "ariaActiveCount_one": "Filter: {{count}} active.",
       "ariaActiveCount_other": "Filter: {{count}} active."
-    }
-  },
-  "notifications": {
-    "taskComplete": {
-      "body": "Pi finished working."
-    },
-    "permissionProbe": {
-      "body": "Pih will alert you when Pi finishes or a terminal needs attention."
-    },
-    "startupRegistration": {
-      "body": "Allow notifications so Pih can alert you when Pi finishes or a terminal needs attention."
-    }
-  },
-  "keybindings": {
-    "title": {
-      "tabNewAgent": "New Pi tab"
-    },
-    "group": {
-      "agents": "Pi",
-      "bots": "Assistants"
-    }
-  },
-  "native": {
-    "dialog": {
-      "dashboardTitle": "Pih Dashboard"
     }
   }
 }

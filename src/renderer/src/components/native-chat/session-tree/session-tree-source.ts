@@ -49,7 +49,7 @@ const piOnlyReason = (): string =>
   )
 const treeUnsupportedReason = (): string =>
   translate(
-    'components.native-chat.sessionTree.unsupported',
+    'components.native-chat.sessionTree.unsupportedNotice',
     'This Pi version does not expose the session tree. Update Pi to browse branches.'
   )
 

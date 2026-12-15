@@ -259,6 +259,12 @@
       "detailsRow": "詳細資訊列",
       "workspaceUnread": "此工作區有未讀內容",
       "unreadTab": "未讀分頁"
+    },
+    "advanced": {
+      "multiTask": "多任務協作",
+      "multiTaskHint": "Pi 子任務 · 多任務協作與工作者",
+      "openTerminal": "開啟終端機",
+      "title": "進階"
     }
   },
   "app": {
@@ -1547,13 +1553,13 @@
       "connectorsDescription": "大家可以透過哪些方式聯絡你的機器人。",
       "noSlackWorkspaces": "還沒有 Slack 工作區",
       "comingSoon": "即將推出",
-      "pageTitle": "Bots > {{name}}",
+      "pageTitle": "Pi 助手 > {{name}}",
       "fileSaveFailed": "無法儲存檔案",
       "title": "Pi 助手",
       "description": "Pi 助手，擁有名字、記憶，也有自動化。",
       "slackConnected": "已連線",
-      "enable": "啟用機器人",
-      "enableDescription": "在這台電腦上顯示機器人（包含你伺服器上的機器人），並讓這台電腦的機器人接收訊息及執行自動化。關閉後會隱藏它們；它們的資料夾、記憶和聊天仍會保留在原處。",
+      "enable": "啟用 Pi 助手",
+      "enableDescription": "在這台電腦上顯示 Pi 助手（包含你伺服器上的 Pi 助手），並讓它們接收訊息及執行自動化。關閉後會隱藏它們；它們的資料夾、記憶和聊天仍會保留在原處。",
       "slackStatus": {
         "unknown": "無法檢查",
         "notInstalled": "未安裝",
@@ -1568,14 +1574,14 @@
         "unlinked": "未連結",
         "notInstalled": "未安裝 Pih"
       },
-      "noLinearBots": "Linear 上還沒有機器人",
+      "noLinearBots": "Linear 上還沒有 Pi 助手",
       "githubStatus": {
         "checking": "檢查中",
         "unknown": "無法檢查",
         "unlinked": "未連結",
         "notInstalled": "未安裝 Pih"
       },
-      "noGitHubBots": "GitHub 上還沒有機器人",
+      "noGitHubBots": "GitHub 上還沒有 Pi 助手",
       "connectorPeopleCount": "{{count}} 人有權存取",
       "tidyUp": {
         "readChats_other": "讀取了 {{count}} 則聊天",
@@ -1628,8 +1634,8 @@
         "offline": "無法連線至 {{host}}"
       },
       "connectorsOnHost": "大家可以透過哪些方式聯絡 {{host}} 上的機器人。",
-      "enableOnHost": "在 {{host}} 上啟用機器人",
-      "enableOnHostDescription": "讓 {{host}} 的機器人接收訊息並執行自動化，適用於所有與它配對的裝置。關閉後會在各處隱藏機器人；它們的資料夾、記憶和聊天仍保留在 {{host}} 上。",
+      "enableOnHost": "在 {{host}} 上啟用 Pi 助手",
+      "enableOnHostDescription": "讓 {{host}} 的 Pi 助手接收訊息並執行自動化，適用於所有與它配對的裝置。關閉後會在各處隱藏它們；它們的資料夾、記憶和聊天仍保留在 {{host}} 上。",
       "composioKeyOnHost": "{{host}} 上所有機器人共用一把金鑰，用於你在 Composio 連接的應用程式。你的應用程式登入資訊由 Composio 保管。",
       "serverEnableFailed": "無法在 {{host}} 上切換機器人功能的啟用狀態。",
       "composioEventsElsewhere": "這把金鑰的 Composio 事件會送到 {{holder}}。請在 {{host}} 上使用另一把金鑰。",
@@ -1646,7 +1652,7 @@
       "soulStats": "{{lines}} 行 · {{words}} 個詞",
       "soulDoubleClickHint": "按兩下即可編輯",
       "soulEmpty": "還沒有任何指示。按兩下或選取「編輯」即可撰寫。",
-      "teamDisabled": "你的團隊已關閉機器人功能。",
+      "teamDisabled": "你的團隊已關閉 Pi 助手功能。",
       "lookAround": {
         "firstLook": "首次檢視：{{time}}",
         "notArmed": "首次檢視會在你第一次對話後幾小時進行。",
@@ -1764,7 +1770,7 @@
         "notLoaded": "沒有代理程式載入此技能"
       },
       "askNewHomeChat": "開始新的 Home Chat 前先詢問",
-      "askNewHomeChatDescription": "選擇「新的 Home Chat」來取代機器人目前的對話時，會先要求確認。",
+      "askNewHomeChatDescription": "選擇「新的 Home Chat」來取代 Pi 助手目前的對話時，會先要求確認。",
       "whoCanAsk": "誰可以向 {{bot}} 提問",
       "addConnector": "新增連接器",
       "connectorRequests": "{{count}} 個請求",
@@ -1772,7 +1778,9 @@
       "connectorOnlyYou": "僅你自己",
       "memorySource": "來自 {{source}}",
       "memoryAlreadySaved": "這條已經在記憶裡了",
-      "memoryNoFact": "請先輸入一些文字"
+      "memoryNoFact": "請先輸入一些文字",
+      "assistantsKeyword": "Pi 助手",
+      "noDiscordBots": "Discord 上還沒有 Pi 助手"
     },
     "windowMaterial": {
       "description": "半透明終端機後方顯示的內容。需要重新啟動。",
@@ -2261,6 +2269,27 @@
       "openDocument": "開啟",
       "sourceTitle": "原始碼倉庫",
       "releasesTitle": "版本發佈"
+    },
+    "companions": {
+      "attribution": "像素夥伴素材改編自 Obsidian Prism（GPL-3.0-only，RMvdesi）。預設關閉。",
+      "description": "角落裡可選的像素夥伴。預設關閉。",
+      "enable": "顯示夥伴",
+      "enableDescription": "在狀態列上方的角落新增一個小像素夥伴。它可穿透點擊、在螢幕外暫停，並遵循減少動態效果設定。",
+      "keywordCompanions": "夥伴",
+      "keywordEasterEgg": "彩蛋",
+      "keywordMascot": "吉祥物",
+      "keywordPixel": "像素畫",
+      "speciesDescription": "選擇夥伴開啟時來訪的像素物種。",
+      "speciesLabel": "夥伴物種",
+      "speciesTitle": "夥伴",
+      "title": "夥伴"
+    },
+    "piEcosystem": {
+      "agentDir": "Pi 目錄",
+      "overview": {
+        "description": "Pi 從自己的目錄讀取使用者資源，從工作區的 .pi 資料夾讀取專案資源。",
+        "title": "Pi 主目錄"
+      }
     }
   },
   "menu": {
@@ -2853,11 +2882,11 @@
             "bddc4c09b8": "執行分階段工作流程",
             "ab0e9803b7": "移交給另一個工作樹",
             "5e0d489fe1": "移交進行中的任務",
-            "handoffSummary": "將工作交由另一個代理程式負責，並提供足夠的上下文，讓它能接續處理。",
-            "worktreeHandoffSummary": "將工作移至已在不同分支中執行的代理程式。",
-            "childSequenceSummary": "當每個階段都依賴上一個階段時，依序使用子代理程式。",
-            "childParallelSummary": "將不重疊的調查或實作任務分配給子代理程式。",
-            "prSplitSummary": "為每個子代理程式提供自己的工作樹，以便並行實作時仍可進行審查。"
+            "handoffSummary": "將工作交由另一個 Pi 工作階段負責，並提供足夠的上下文讓它能接續處理。",
+            "worktreeHandoffSummary": "將工作移至已在不同分支中執行的 Pi 工作階段。",
+            "childSequenceSummary": "當每個階段都依賴上一個階段時，依序使用 Pi 子任務。",
+            "childParallelSummary": "將不重疊的調查或實作任務分配給 Pi 子任務。",
+            "prSplitSummary": "為每個 Pi 子任務提供自己的工作樹，以便並行實作時仍可進行審查。"
           }
         }
       },
@@ -3464,7 +3493,7 @@
         "3618579df6": "隱私與遙測",
         "65ec7d1968": "由終端機啟動的開發者工具所需的 macOS 隱私存取權限。",
         "d91ae31fbd": "macOS 權限",
-        "95a1886d94": "透過手機控制終端機和代理程式。",
+        "95a1886d94": "透過手機控制 Pi 工作階段和終端機。",
         "1cd25673df": "行動版",
         "31e57d1c70": "透過 SSH 使用已有機器處理檔案、終端機、Git 和工作區。",
         "94a5afe910": "SSH 主機",
@@ -3510,7 +3539,7 @@
         "58a868e8e4": "多任務協作",
         "7c79d3b7bf": "可選",
         "f70ac54d38": "AI 供應商帳戶",
-        "4121f7a0a2": "管理 AI 代理程式、設定預設值並自訂命令。",
+        "4121f7a0a2": "設定 Pi 模型、預設值與命令。",
         "b49abbd2f7": "代理程式",
         "dev": "開發工具",
         "devDescription": "僅供開發使用的工具，用於測試 UI 狀態。",
@@ -5315,6 +5344,13 @@
         "command": {
           "paletteTitle": "命令面板",
           "paletteDescription": "搜尋要執行的命令…"
+        },
+        "motion": {
+          "selectionBar": {
+            "actions": "選取操作",
+            "clear": "清除",
+            "selected": "已選"
+          }
         }
       },
       "terminal": {
@@ -6749,7 +6785,8 @@
           "share_other": "分享 {{count}} 個技能",
           "install_other": "安裝 {{count}} 個技能",
           "retry_other": "重試 {{count}} 個技能",
-          "deleted_other": "已刪除 {{count}} 個技能"
+          "deleted_other": "已刪除 {{count}} 個技能",
+          "selectedSuffix": "已選"
         },
         "host": {
           "local": "本機",
@@ -9550,16 +9587,16 @@
           "9bedd2a6e5": "使 Pi 協調者與子任務能夠透過 Pih 交接上下文並協調工作。",
           "07641b9768": "多任務協作技能",
           "2aacdb0517": "在交接、工作樹移交與子任務之間協調 Pi 子任務。",
-          "nestedWorkerDepthTitle": "巢狀工作者層數",
-          "nestedWorkerDepthDescription": "允許派出的工作者再派出工作者的最大層數。設為 1 時，代理程式樹維持單層：協調者可派出工作者，但工作者不能再派出其他工作者。",
+          "nestedWorkerDepthTitle": "Pi 子任務巢狀層數",
+          "nestedWorkerDepthDescription": "派出的 Pi 子任務可再建立子任務的最大層數。設為 1 時樹保持扁平：協調者派出 Pi 子任務，這些子任務不再派出。",
           "7bc082f4de": "複製安裝命令",
-          "workerAutoReleaseTitle": "自動關閉已完成的工作代理程式",
-          "workerAutoReleaseDescription": "除非選擇「保持開啟」，否則工作代理程式完成 2 分鐘後會關閉其終端機或聊天。如果它再次開始工作，完成後會重新計時 2 分鐘。",
+          "workerAutoReleaseTitle": "自動關閉已完成的 Pi 子任務",
+          "workerAutoReleaseDescription": "除非選擇「保持開啟」，否則已完成的 Pi 子任務會在完成 2 分鐘後關閉其終端機或聊天。如果它再次開始工作，完成後會重新計時 2 分鐘。",
           "workerAutoReleaseKeywordClose": "關閉",
           "workerAutoReleaseKeywordRelease": "釋放",
-          "coordinatorApprovalsTitle": "允許協調者核准工作代理程式的權限請求",
-          "coordinatorApprovalsDescription": "協調者代理程式可以允許工作代理程式的權限請求，並提供理由。你仍會看到「允許」和「拒絕」，以最先給出的答覆為準。",
-          "coordinatorApprovalsDescriptionOnHost": "協調者代理程式可以允許工作代理程式的權限請求，並提供理由。你仍會看到「允許」和「拒絕」，以最先給出的答覆為準。適用於 {{host}} 啟動的工作代理程式。",
+          "coordinatorApprovalsTitle": "允許協調者核准 Pi 子任務的權限請求",
+          "coordinatorApprovalsDescription": "協調者可以核准 Pi 子任務的權限請求並提供理由。你仍會看到「允許」和「拒絕」，以最先給出的答覆為準。",
+          "coordinatorApprovalsDescriptionOnHost": "協調者可以核准 Pi 子任務的權限請求並提供理由。你仍會看到「允許」和「拒絕」，以最先給出的答覆為準。適用於 {{host}} 啟動的 Pi 子任務。",
           "coordinatorApprovalsKeywordApprove": "核准",
           "coordinatorApprovalsKeywordPermission": "權限",
           "8a94078d05": "Pi 多任務協作"
@@ -10027,7 +10064,7 @@
         "SettingsSidebar": {
           "e0900f83e7": "SSH",
           "5c9669ff9c": "專案",
-          "dbceaa8840": "搜尋設定",
+          "dbceaa8840": "搜尋 Pi 設定",
           "60f8a673a7": "返回應用程式",
           "6503182299": "入門清單",
           "82db1b7de4": "入門清單，已完成 {{value0}}/{{value1}}。顯示設定指南。",
@@ -11702,7 +11739,7 @@
         },
         "orchestration": {
           "search": {
-            "f5d39af41e": "子代理程式",
+            "f5d39af41e": "子執行",
             "c766a01978": "交接",
             "08c65b12a2": "例子",
             "f278fd04db": "codex",
@@ -11717,8 +11754,10 @@
             "13ba5c6cbd": "代理程式",
             "d86705ba77": "多代理程式",
             "a7f76b4ca7": "編排",
-            "e05ff36753": "透過訊息傳遞、任務 DAG、派遣和決策關卡來協調多個程式設計代理程式。",
-            "abafc3f10f": "代理程式編排"
+            "e05ff36753": "透過移交、任務 DAG、派遣和決策關卡，將工作拆分給 Pi 子任務和工作者。",
+            "abafc3f10f": "多任務協作",
+            "multiTask": "多任務協作",
+            "piSubtasks": "pi 子任務"
           }
         },
         "privacy": {
@@ -12779,7 +12818,7 @@
             "skill": {
               "install": {
                 "cta": {
-                  "skillLabel": "代理程式技能：",
+                  "skillLabel": "Pi 技能：",
                   "checking": "檢查中...",
                   "installed": "已安裝",
                   "notInstalled": "未安裝",
@@ -13380,11 +13419,11 @@
         "automations": {
           "showButtonDescription": "在側邊欄顯示自動化捷徑。",
           "howItWorksTitle": "自動化如何運作",
-          "howItWorksDescription": "只需設定一次代理程式工作的排程，Pih 就會建立每次執行並將結果集中儲存。",
+          "howItWorksDescription": "只需設定一次 Pi 工作的排程，Pih 就會建立每次執行並將結果集中儲存。",
           "defineStepTitle": "描述工作",
-          "defineStepDescription": "選擇專案、代理程式、提示詞和排程。",
+          "defineStepDescription": "選擇專案、Pi 模型、提示詞和排程。",
           "runStepTitle": "Pih 啟動每次執行作業",
-          "runStepDescription": "排程時間一到，所選的代理程式就會取得一個全新的工作區。",
+          "runStepDescription": "排程時間一到，所選 Pi 模型就會取得一個全新的工作區。",
           "reviewStepTitle": "查看結果",
           "reviewStepDescription": "檢查最近的執行並在需要時繼續工作。",
           "openAutomationsDescription": "建立排程並檢查最近的執行。",
@@ -13395,7 +13434,9 @@
           "keywordAgent": "代理程式",
           "keywordRuns": "執行",
           "d92f253d2d": "顯示自動化按鈕",
-          "9cb6e73d53": "開啟自動化"
+          "9cb6e73d53": "開啟 Pi 自動化",
+          "keywordPi": "pi 自動化",
+          "keywordPiTasks": "pi 任務"
         },
         "AgentAwakeSetting": {
           "on": "開啟",
@@ -18639,7 +18680,7 @@
           "host": "主機",
           "401f40ae79": "預估花費",
           "a7c312430d": "最後一次執行",
-          "2df8970cd5": "代理程式",
+          "2df8970cd5": "Pi",
           "e353ab9516": "預檢查",
           "15ea446b93": "工作階段",
           "5405a09b1f": "執行位置",
@@ -18680,7 +18721,7 @@
         },
         "AutomationEditorDialog": {
           "fb1896a5e7": "取消",
-          "57b722cbba": "代理程式",
+          "57b722cbba": "Pi",
           "6ff66f9012": "新執行",
           "a2e688226d": "工作樹",
           "6f9610e667": "工作樹在選定的工作區中執行。新執行每次都會從所選分支建立一個新的工作區。",
@@ -19090,7 +19131,7 @@
           "advanced": "進階",
           "clear": "清除引數",
           "unsupported": "此代理程式暫不支援額外引數。",
-          "label": "額外的代理程式引數",
+          "label": "額外的 Pi 引數",
           "needsFreshSession": "額外引數要求每次執行都使用新工作階段。",
           "useFreshSessions": "使用新工作階段",
           "helper": "每次新工作階段時附加到此主機的預設引數之後。",
@@ -19238,13 +19279,13 @@
           "f70e4bec47": "精簡模式",
           "db8a1878b5": "討論串清單選項",
           "d1a88df9a8": "僅顯示未讀討論串",
-          "f6396e1f85": "代理程式",
+          "f6396e1f85": "Pi",
           "b29191b3e0": "工作樹",
           "8c3b621ddf": "專案",
           "4a3986b200": "狀態",
           "770d458144": "分組依據",
-          "groupAgentActivityBy": "代理程式活動的分組依據",
-          "795cbf26e2": "篩選...",
+          "groupAgentActivityBy": "Pi 活動分組依據",
+          "795cbf26e2": "篩選 Pi 活動…",
           "4616ea39fd": "跳至工作區",
           "markThreadRead": "將討論串標示為已讀",
           "59b131fbd9": "將討論串標示為未讀",
@@ -19310,7 +19351,7 @@
           "markUnread": "標記為未讀",
           "goToWorkspace": "轉到工作區",
           "clear": "從清單中清除",
-          "agentSection": "代理程式",
+          "agentSection": "Pi",
           "markManyRead_one": "將 {{count}} 個代理程式標記為已讀",
           "markManyRead_other": "將 {{count}} 個代理程式標記為已讀",
           "markManyUnread_one": "將 {{count}} 個代理程式標記為未讀",
@@ -19714,13 +19755,13 @@
           "shareSignInCopy": "使用 Pih 帳戶上傳成品，並管理其公開連結。",
           "signIn": "登入 Pih",
           "empty": "沒有已分享的成品",
-          "emptyCopy": "開啟 HTML 或 Markdown 檔案並選取「分享為成品」，或請代理程式分享。",
+          "emptyCopy": "開啟 HTML 或 Markdown 檔案並選取「分享為成品」，或請 Pi 分享。",
           "deleteArtifact": "刪除成品",
           "moreAvailable": "還有更多成品",
           "moreAvailableCopy": "載入下一頁以繼續。",
           "loadMoreFailed": "無法載入更多成品。",
           "publishingOff": "發布功能已停用",
-          "publishingOffCopy": "此裝置目前無法建立公開成品連結。請在「設定」→「成品」允許發布，再從已開啟的 HTML 或 Markdown 檔案分享，或請代理程式分享。",
+          "publishingOffCopy": "此裝置目前無法建立公開成品連結。請在「設定」→「成品」允許發布，再從已開啟的 HTML 或 Markdown 檔案分享，或請 Pi 分享。",
           "openArtifactsSettings": "成品設定",
           "retry": "重試",
           "reconnectHeading": "重新登入 Pih",
@@ -19834,7 +19875,8 @@
         "ArtifactListSelectionBar": {
           "delete": "刪除",
           "clear": "清除",
-          "selected_other": "已選取 {{count}} 項"
+          "selected_other": "已選取 {{count}} 項",
+          "selectedSuffix": "已選"
         }
       },
       "BrowserCookieImportMachineNotice": {
@@ -20350,22 +20392,33 @@
           "windowsTerminal": "Windows Terminal",
           "notifications": "通知",
           "integrations": "整合",
-          "agentSurface": "Pi"
+          "agentSurface": "從 Pi 開始",
+          "welcome": "歡迎"
         },
         "actions": {
           "addFirstProject": "新增第一個專案",
           "continue": "繼續",
-          "openingAddProject": "正在開啟「新增專案」…"
+          "openingAddProject": "正在開啟「新增專案」…",
+          "startWithPi": "從 Pi 開始"
         },
         "agentSurface": {
           "title": "以 Pi 開始",
           "pickWhereAgentsOpen": "每個新工作區都可以直接使用 Pi。"
         },
         "agentChat": {
-          "subtitle": "Pi 會作為你的主要對話開啟。"
+          "subtitle": "Pi 會作為你的主要對話開啟。",
+          "title": "從 Pi 開始"
         },
         "agentTerminal": {
-          "subtitle": "Pih 支援所有 CLI 代理程式。選擇你最常用的那一個。"
+          "subtitle": "Pih 將 Pi 作為你的編碼引擎。每個新工作區都會開啟 Pi。",
+          "title": "從 Pi 開始"
+        },
+        "notifications": {
+          "subtitle": "當 Pi 完成或需要你輸入時，Pih 會通知你。"
+        },
+        "welcome": {
+          "subtitle": "Pih 從一個主要 Pi 對話開始。你的工作區、成品和 Shell 命令都在它旁邊——沒有代理程式選擇器，也不分聊天和終端機。",
+          "title": "Pi 的原生桌面端"
         }
       },
       "skipConfirmation": {
@@ -20400,7 +20453,8 @@
           "sourceCommunity": "終端機調色盤",
           "themes": "主題"
         },
-        "changeAnyTime": "隨時可在「設定」中變更。"
+        "changeAnyTime": "隨時可在「設定」中變更。",
+        "presets": "主題預設"
       },
       "integrations": {
         "capabilities": {
@@ -20463,6 +20517,16 @@
         "userMessage": "修正不穩定的上傳測試",
         "agentMessage": "找到了。重試計時器沒有被模擬。",
         "cliReady": "{{agent}} CLI 已就緒。"
+      },
+      "tagline": "Pi 的原生桌面端",
+      "welcome": {
+        "addProject": "新增第一個專案",
+        "addProjectHint": "之後可以在側邊欄新增更多專案。",
+        "engineBody": "Pi 是預設引擎。你的工作區、成品和 Shell 命令卡片都在一個主要 Pi 對話旁邊。真正的終端機仍可依需求開啟。",
+        "engineTitle": "與 Pi 的一個對話",
+        "workspaceReady": "完成後 Pi 將在 {{workspace}} 中開啟。",
+        "workspaceReadyGeneric": "完成後 Pi 將在你選擇的工作區中開啟。",
+        "workspaceTitle": "工作區"
       }
     },
     "jiraIssueAssigneeField": {
@@ -20951,7 +21015,25 @@
         "shellDone": "完成",
         "shellFailedBadge": "失敗",
         "shellDismiss": "關閉命令輸出",
-        "shellEmpty": "（無輸出）"
+        "shellEmpty": "（無輸出）",
+        "autoCompaction": "自動壓縮",
+        "autoCompactionDescription": "上下文填滿時自動壓縮對話",
+        "cycleThinking": "切換思考等級",
+        "sendsAsQueueHint": "排入佇列，作為後續卡片傳送",
+        "sendsAsSteerHint": "作為引導傳送到正在進行的回合",
+        "shellAttachmentsUnsupported": "執行 Shell 命令前請先移除附件。",
+        "shellCancel": "取消命令",
+        "shellCancelled": "已取消",
+        "shellCardLabel": "Shell 命令",
+        "shellCopyCommand": "複製 Shell 命令",
+        "shellCopyOutput": "複製輸出",
+        "shellFailed": "Shell 命令失敗。",
+        "shellHideOutput": "隱藏輸出",
+        "shellOpenInTerminal": "在終端機中開啟",
+        "shellShowOutput": "顯示輸出",
+        "shellSwitchToTerminal": "切換到終端機",
+        "shellUnavailable": "此聊天尚不支援 Shell 命令。",
+        "shellWaiting": "等待輸出…"
       },
       "tool": {
         "exitCode": "結束碼 {{value0}}",
@@ -21027,7 +21109,8 @@
         "runLiveIntegration_other": "正在使用 {{count}} 個整合服務",
         "runLiveAgent_other": "正在執行 {{count}} 個代理程式",
         "runLivePlan_other": "正在進行 {{count}} 次計畫更新",
-        "runLiveTool_other": "正在使用 {{count}} 個工具"
+        "runLiveTool_other": "正在使用 {{count}} 個工具",
+        "shell": "Shell"
       },
       "providerFrame": {
         "byteCount_other": "{{count}} 位元組"
@@ -21404,7 +21487,12 @@
         "percentLabel": "已使用 {{percent}}% 的上下文",
         "title": "上下文",
         "estimated": "根據上一次回應的估算值。",
-        "deferredNote": "按需載入，不計入已用總量。"
+        "deferredNote": "按需載入，不計入已用總量。",
+        "compact": "壓縮",
+        "compactFailed": "壓縮未被接受，請重試。",
+        "compactInstructions": "可選的摘要重點",
+        "compactTitle": "壓縮上下文",
+        "compacting": "正在壓縮…"
       },
       "contextMenu": {
         "copyOrcaSessionId": "複製 Pih 工作階段 ID",
@@ -21652,7 +21740,24 @@
         "forkSessionTerminal": "在終端機中從工作階段建立分支",
         "renameSessionTerminal": "在終端機中重新命名工作階段",
         "timelineTerminal": "在終端機中瀏覽工作階段時間軸",
-        "exportTerminal": "在終端機中匯出工作階段"
+        "exportTerminal": "在終端機中匯出工作階段",
+        "bug": "準備一份私密問題回報",
+        "changelog": "顯示更新日誌項目",
+        "clone": "在目前位置複製目前工作階段",
+        "compactPi": "壓縮對話，可選附帶說明",
+        "fork": "從較早的訊息建立新工作階段",
+        "llama": "管理 llama.cpp 路由器上的模型",
+        "login": "新增供應商身分驗證",
+        "modelSelect": "選擇模型",
+        "name": "設定工作階段顯示名稱",
+        "new": "開始新工作階段",
+        "quit": "結束 Pi",
+        "reload": "重新載入按鍵綁定、擴充功能、技能、範本、主題和上下文檔案",
+        "resume": "繼續另一個工作階段",
+        "scopedModels": "設定用於循環切換的模型",
+        "share": "上傳工作階段並傳回檢視器連結",
+        "thinking": "設定思考等級",
+        "trust": "為未來的工作階段儲存專案信任決定"
       },
       "modelDescriptions": {
         "fable": "能力最強，適合最困難、耗時最長的任務",
@@ -22472,6 +22577,116 @@
       },
       "harnessSwitch": {
         "pendingNextTurn": "下一則訊息將使用 {{agent}}"
+      },
+      "sessionTree": {
+        "action": {
+          "fork": "從此處分岔",
+          "forked": "已從此項目分岔",
+          "label": "標籤",
+          "labelCleared": "已清除標籤",
+          "labelSaved": "已儲存標籤",
+          "rewind": "回溯到此處",
+          "rewound": "已回溯到此項目",
+          "switch": "切換到此分支",
+          "switched": "已切換分支"
+        },
+        "actionFailed": "工作階段樹操作失敗。",
+        "actionUnsupported": "此 Pi 版本不支援該工作階段樹操作。",
+        "blocked": {
+          "unavailableTitle": "沒有可顯示的分支",
+          "unsupportedTitle": "工作階段樹不可用"
+        },
+        "bookmark": {
+          "add": "收藏此項目",
+          "default": "收藏",
+          "remove": "移除收藏"
+        },
+        "busy": "另一個工作階段樹操作仍在進行中。",
+        "close": "關閉工作階段樹",
+        "compare": {
+          "active": "在活動分支上 · 末端前有 {{count}} 個項目",
+          "leaf": "目前分支末端",
+          "noLeaf": "沒有活動末端",
+          "root": "起點",
+          "side": "從「{{entry}}」分出的側分支 · 這裡有 {{mine}} 個項目，活動分支有 {{active}} 個"
+        },
+        "empty": {
+          "body": "隨著聊天成長，訊息和分支點會顯示在這裡。",
+          "title": "還沒有項目"
+        },
+        "error": {
+          "message": "工作階段樹沒有回應。",
+          "retry": "重試",
+          "title": "無法載入工作階段樹"
+        },
+        "invalid": "Pi 傳回了無法讀取的工作階段樹。",
+        "kind": {
+          "assistant": "助手",
+          "branchSummary": "分支摘要",
+          "compaction": "壓縮",
+          "custom": "自訂",
+          "info": "工作階段資訊",
+          "model": "模型變更",
+          "other": "項目",
+          "system": "系統",
+          "thinking": "思考等級",
+          "tool": "工具結果",
+          "user": "你"
+        },
+        "label": {
+          "add": "新增標籤或收藏",
+          "button": "標籤",
+          "clear": "清除",
+          "edit": "編輯標籤：{{label}}",
+          "heading": "標籤或收藏",
+          "placeholder": "例如：重構前",
+          "save": "儲存"
+        },
+        "loading": "正在載入分支…",
+        "meta": {
+          "children": "子項目",
+          "cost": "費用",
+          "model": "模型",
+          "thinking": "思考",
+          "time": "時間",
+          "tokens": "代幣"
+        },
+        "piOnly": "工作階段樹僅適用於 Pi 聊天。",
+        "refresh": {
+          "failed": "重新整理失敗：{{message}}"
+        },
+        "refreshAction": "重新整理工作階段樹",
+        "rewind": {
+          "cancel": "取消",
+          "confirm": "回溯",
+          "description": "此後的項目會離開活動分支。它們仍保留在樹中，可以再次造訪。",
+          "title": "回溯到此項目？"
+        },
+        "row": {
+          "labeled": "{{kind}}，{{label}}：{{text}}",
+          "plain": "{{kind}}：{{text}}"
+        },
+        "sidebar": {
+          "noChatBody": "聚焦一個 Pi 聊天以瀏覽其分支、標籤和分岔點。",
+          "noChatTitle": "沒有聚焦的聊天"
+        },
+        "summary": {
+          "branches": "{{count}} 個分支",
+          "entries": "分支上 {{active}} 個 · 共 {{total}} 個項目"
+        },
+        "title": "工作階段樹",
+        "toggle": "工作階段樹",
+        "tree": {
+          "label": "工作階段分支"
+        },
+        "unavailable": "此聊天無法使用工作階段樹。",
+        "unsupported": {
+          "fork": "從項目分岔需要更新的 Pi。",
+          "label": "標籤和收藏需要更新的 Pi。",
+          "rewind": "從樹中回溯需要更新的 Pi。",
+          "switch": "切換分支需要更新的 Pi。"
+        },
+        "unsupportedNotice": "此 Pi 版本未提供工作階段樹。請更新 Pi 以瀏覽分支。"
       }
     },
     "tab": {
@@ -22479,7 +22694,8 @@
         "SortableTabContextMenu": {
           "switchToTerminalView": "在終端機中繼續",
           "switchToChatView": "在聊天中繼續",
-          "allowAutoClose": "允許自動關閉"
+          "allowAutoClose": "允許自動關閉",
+          "switchToTerminal": "切換到終端機"
         },
         "BrowserTab": {
           "closeOthers": "關閉其他",
@@ -22505,6 +22721,21 @@
         "chatRename": {
           "empty": "聊天名稱不可空白",
           "failed": "無法重新命名此聊天"
+        },
+        "newPiChat": "新增 Pi 聊天",
+        "openTerminal": "開啟終端機",
+        "tab": {
+          "create": {
+            "menu": {
+              "options": {
+                "agent": "代理程式",
+                "chat": "聊天",
+                "newChat": "新增聊天",
+                "newPiChat": "新增 Pi 聊天",
+                "pi": "pi"
+              }
+            }
+          }
         }
       }
     },
@@ -23698,7 +23929,16 @@
         "noMatches": "沒有相符項目",
         "searchAgentsAndFiles": "搜尋 Pi 工作階段與檔案",
         "searchShort": "搜尋",
-        "terminal": "終端機"
+        "terminal": "終端機",
+        "more": "更多",
+        "openTerminal": "開啟終端機",
+        "pi": "Pi",
+        "searchPiAndFiles": "搜尋 Pi、命令和檔案",
+        "startWithPi": "從 Pi 開始"
+      },
+      "paneActions": {
+        "newPiChat": "新增 Pi 聊天",
+        "openTerminal": "開啟終端機"
       }
     },
     "contextualTours": {
@@ -26782,8 +27022,8 @@
       "letBotReact": "讓 {{name}} 做出回應",
       "letBotReactHelp": "每個結果都會開啟一個新回合，讓 {{name}} 據此採取行動。",
       "runsInUntitledChat": "未命名的聊天",
-      "agent": "代理程式",
-      "agentInChat": "此聊天的代理程式",
+      "agent": "Pi",
+      "agentInChat": "此聊天的 Pi",
       "agentInChatHelp": "在聊天中執行時，會由該聊天的代理程式接續進行。",
       "agentSameAsBot": "與 {{name}} 相同"
     },
@@ -27615,7 +27855,7 @@
       "agents": "它的 {{n}} 個代理程式會繼續執行，並為機器人工作。",
       "newBot": "新增機器人…",
       "newBotNote": "為此工作區設定一個",
-      "pick": "機器人",
+      "pick": "Pi 助手",
       "hasIt": "現在由它負責",
       "goal": "它應該怎麼處理這個？",
       "optional": "（選填）",
@@ -27715,16 +27955,18 @@
       "sortRecent": "最近活動",
       "sortName": "名稱",
       "sortManualDescription": "拖曳機器人即可調整順序。新機器人會放在最上面。",
-      "sortSmartDescription": "先顯示需要你處理的機器人，再依最近活動排序。",
+      "sortSmartDescription": "先顯示需要你處理的 Pi 助手，再依最近活動排序。",
       "hidePaused": "隱藏已暫停的機器人",
       "hideSleepingWorkers": "隱藏休眠中的工作者",
-      "hideSleepingWorkersAria": "隱藏機器人底下未在執行工作的工作者工作區"
+      "hideSleepingWorkersAria": "隱藏機器人底下未在執行工作的工作者工作區",
+      "hideSleepingBots": "隱藏休眠中的 Pi 助手",
+      "noneMatch": "沒有符合這些篩選條件的 Pi 助手。"
     },
     "new": {
       "agentClaude": "Claude Code",
       "hostUnreachable": "無法連線至 {{host}}",
       "hostUpdate": "更新 {{host}} 上的 Pih",
-      "hostNoBots": "{{host}} 上的 Pih 尚不支援執行機器人",
+      "hostNoBots": "{{host}} 上的 Pih 尚不支援執行 Pi 助手",
       "fromTemplate": "範本",
       "purposeLabel": "身分",
       "purposePlaceholder": "它是誰，負責做什麼",
@@ -27784,7 +28026,7 @@
       "pictureUpload": "你的圖片",
       "validation": {
         "addName": "新增名稱",
-        "botsUnavailable": "無法執行機器人",
+        "botsUnavailable": "Pi 助手不可用",
         "computerOffline": "離線",
         "findingAgents": "正在尋找代理程式…",
         "identityTooLong": "內容過長",
@@ -27834,7 +28076,8 @@
       },
       "hostSleeping": "休眠中 · 使用時喚醒",
       "wslWaking": "正在喚醒 {{distro}}…",
-      "hostWaking": "正在喚醒…"
+      "hostWaking": "正在喚醒…",
+      "defaultHostNoBots": "你預設主機 {{host}} 上的 Pih 尚不支援執行 Pi 助手。"
     },
     "apps": {
       "close": "關閉",
@@ -28418,14 +28661,14 @@
       "scrollLeft": "向左捲動 · 隱藏 {{amount}} 個",
       "scrollRight": "向右捲動 · 隱藏 {{amount}} 個",
       "title": "Pi 助手",
-      "newBot": "新機器人",
+      "newBot": "新增 Pi 助手",
       "startFromScratch": "從頭開始",
-      "emptyCardTitle": "你的 AI 隊友",
+      "emptyCardTitle": "你的 Pi 助手",
       "emptySkip": "跳過",
       "expand": "展開 Pi 助手",
       "collapse": "收合 Pi 助手",
-      "summary": "{{action}}，共 {{total}} 個機器人，{{attention}} 個需要你，{{unread}} 個未讀，{{working}} 個工作中",
-      "new": "新機器人或群組",
+      "summary": "{{action}}，共 {{total}} 個 Pi 助手，{{attention}} 個需要你，{{unread}} 個未讀，{{working}} 個工作中",
+      "new": "新增 Pi 助手或群組",
       "expandAll": "展開所有 Pi 助手",
       "collapseAll": "收合所有 Pi 助手"
     },
@@ -28969,7 +29212,7 @@
     },
     "firstScreen": {
       "namesMore": "{{names}} 及另外 {{count}} 個",
-      "stepCreate": "建立機器人",
+      "stepCreate": "建立助手",
       "stepReply": "第一則訊息",
       "projectsReading": "專案：正在檢視你在 Pih 中有什麼…",
       "projectsDone": "已檢視你的專案",
@@ -29032,7 +29275,7 @@
       "name": "名稱",
       "cancel": "取消",
       "saving": "儲存中…",
-      "allBots": "所有機器人",
+      "allBots": "所有 Pi 助手",
       "onlyWhenMentioned": "僅在被提及時",
       "stopValue": "停止 {{value0}}",
       "replyToValue": "回覆 {{value0}}",
@@ -29060,7 +29303,7 @@
       "deleteGroupMenu": "刪除群組…",
       "deleteGroup": "刪除群組",
       "create": "建立",
-      "dialogDescription": "群組中的機器人共用同一個聊天室。",
+      "dialogDescription": "群組中的 Pi 助手共用同一個聊天室。",
       "members": "成員",
       "you": "你",
       "namePlaceholder": "為群組命名",
@@ -29068,7 +29311,7 @@
       "picked": "已選 {{count}} 個",
       "filter": "篩選機器人",
       "pickTwo": "請選擇 2 個以上的機器人",
-      "sameComputer": "群組中的機器人必須在同一台電腦上。",
+      "sameComputer": "群組中的 Pi 助手必須在同一台電腦上。",
       "pairedComputersOnly": "群組只能加入來自已配對電腦的機器人。",
       "needsLocalBot": "此群組至少需要一個在此電腦上執行的機器人。",
       "pickLocalBot": "選擇這台電腦上的機器人",
@@ -30480,7 +30723,8 @@
     "itemNoLongerNeedsYou": "不再需要你",
     "accessContextExpires": "存取要求 · {{source}} · 將於 {{left}} 後過期",
     "toDo": "待辦",
-    "rowCount_other": "{{count}} 項"
+    "rowCount_other": "{{count}} 項",
+    "pickedCountSuffix": "已選"
   },
   "queueBatch": {
     "changed": "佇列已變更。請查看最新訊息後再試一次。",
@@ -30501,5 +30745,21 @@
       "gitUnconfirmed": "無法透過 Git 確認，因此未能完成清理",
       "replacementCheckoutKept": "新的檢出副本正在使用此資料夾，因此保留了該資料夾"
     }
+  },
+  "palette": {
+    "actions": {
+      "newPiChat": "新增 Pi 聊天",
+      "newPiChatDescription": "在目前工作區開始一個 Pi 對話。",
+      "openTerminal": "開啟終端機",
+      "openTerminalDescription": "在目前工作區開啟一個真正的終端機分頁（進階）。",
+      "switchTheme": "切換主題預設",
+      "switchThemeDescription": "在 Pih Monochrome 和 Prism 主題預設之間循環切換。",
+      "switchToTerminal": "切換到終端機",
+      "switchToTerminalDescription": "切換到目前工作區中開啟的終端機分頁。"
+    },
+    "description": "搜尋 Pi 工作階段、工作區、任務、設定和命令",
+    "placeholder": "搜尋 Pi、工作區和命令",
+    "recentPiSessionsHeader": "最近的 Pi 工作階段和終端機",
+    "title": "命令面板"
   }
 }

@@ -822,7 +822,7 @@
         "tabNavigation": "タブナビゲーション",
         "tabs": "タブ",
         "terminalPanes": "ターミナルペイン",
-        "bots": "ボット"
+        "bots": "アシスタント"
       }
     },
     "network": {
@@ -1020,8 +1020,8 @@
       "title": "Bots",
       "description": "名前、メモリー、オートメーションを持つ、あなたの AI チームメイトです。",
       "slackConnected": "接続済み",
-      "enable": "ボットを有効にする",
-      "enableDescription": "サーバー上のボットも含め、このコンピュータにボットを表示します。このコンピュータ上のボットはメッセージの受信とオートメーションの実行ができるようになります。オフにすると非表示になりますが、フォルダー、メモリー、チャットはそのまま残ります。",
+      "enable": "アシスタントを有効にする",
+      "enableDescription": "サーバー上のアシスタントも含め、このコンピュータにアシスタントを表示します。このコンピュータ上のアシスタントはメッセージの受信とオートメーションの実行ができるようになります。オフにすると非表示になりますが、フォルダー、メモリー、チャットはそのまま残ります。",
       "slackStatus": {
         "unknown": "確認できません",
         "notInstalled": "未インストール",
@@ -1036,14 +1036,14 @@
         "unlinked": "未リンク",
         "notInstalled": "Pih 未インストール"
       },
-      "noLinearBots": "Linear 上のボットはまだありません",
+      "noLinearBots": "Linear 上のアシスタントはまだありません",
       "githubStatus": {
         "checking": "確認中",
         "unknown": "確認できません",
         "unlinked": "未リンク",
         "notInstalled": "Pih 未インストール"
       },
-      "noGitHubBots": "GitHub 上のボットはまだありません",
+      "noGitHubBots": "GitHub 上のアシスタントはまだありません",
       "connectorPeopleCount": "アクセス権のあるユーザー {{count}} 人",
       "whoCanAsk": "{{bot}} に質問できる人",
       "addConnector": "コネクターを追加",
@@ -1102,8 +1102,8 @@
         "offline": "{{host}} に接続できません"
       },
       "connectorsOnHost": "{{host}} のボットに連絡できる場所です。",
-      "enableOnHost": "{{host}} でボットを有効にする",
-      "enableOnHostDescription": "{{host}} のボットがメッセージを受け取りオートメーションを実行できるようにします。ペアリングされたすべてのデバイスが対象です。オフにするとどこでも非表示になりますが、フォルダー、メモリー、チャットは {{host}} に残ります。",
+      "enableOnHost": "{{host}} でアシスタントを有効にする",
+      "enableOnHostDescription": "{{host}} のアシスタントがメッセージを受け取りオートメーションを実行できるようにします。ペアリングされたすべてのデバイスが対象です。オフにするとどこでも非表示になりますが、フォルダー、メモリー、チャットは {{host}} に残ります。",
       "composioKeyOnHost": "{{host}} のすべてのボットで共通のキーです。Composio で接続するアプリに使われます。アプリのサインイン情報は Composio が保持します。",
       "serverEnableFailed": "{{host}} のボットの有効・無効を切り替えられませんでした。",
       "composioEventsElsewhere": "このキーの Composio イベントは {{holder}} に届きます。{{host}} では別のキーを使ってください。",
@@ -1238,7 +1238,7 @@
         "notLoaded": "どの Agent も読み込みません"
       },
       "askNewHomeChat": "新規ホームチャットの前に確認",
-      "askNewHomeChatDescription": "ボットの現在の会話を新規ホームチャットに切り替える前に確認します。",
+      "askNewHomeChatDescription": "アシスタントの現在の会話を新規ホームチャットに切り替える前に確認します。",
       "memoryAlreadySaved": "その内容はすでにメモリーにあります。",
       "memoryNoFact": "まず言葉を入力してください。"
     },
@@ -2104,9 +2104,9 @@
             "5e0d489fe1": "アクティブなタスクを引き渡す",
             "handoffSummary": "継続するのに十分なコンテキストを持つ別の Agent に所有権を移動します。",
             "worktreeHandoffSummary": "別のブランチですでに実行されている Agent に作業を移動します。",
-            "childSequenceSummary": "各フェーズが最後に依存する場合は、子 Agent を次々に使用します。",
-            "childParallelSummary": "重複しない調査または実装タスクを子 Agent 間で分割します。",
-            "prSplitSummary": "各子 Agent に独自のワークツリーを与えて、並列実装をレビューしやすくします。"
+            "childSequenceSummary": "各フェーズが最後に依存する場合は、Pi サブタスク を次々に使用します。",
+            "childParallelSummary": "重複しない調査または実装タスクをPi サブタスク 間で分割します。",
+            "prSplitSummary": "各Pi サブタスク に独自のワークツリーを与えて、並列実装をレビューしやすくします。"
           }
         }
       },
@@ -2763,7 +2763,7 @@
         "0059bd17f3": "Agent がコンピュータ上の任意のアプリを制御できるようにします。",
         "b35e92364b": "コンピュータ操作",
         "cd50cec5d7": "Pih を通じて複数のコーディング Agent を調整します。",
-        "58a868e8e4": "オーケストレーション",
+        "58a868e8e4": "マルチタスク連携",
         "7c79d3b7bf": "任意",
         "f70ac54d38": "AI プロバイダーアカウント",
         "4121f7a0a2": "AI Agent を管理し、デフォルトを設定し、コマンドをカスタマイズします。",
@@ -8785,28 +8785,28 @@
           "d686e15816": "アプリで開く"
         },
         "OrchestrationPane": {
-          "52e0634e2c": "コーディネーター Agent に、ハンドオフ、ワークツリーハンドオーバー、および順次または並列の子 Agent にオーケストレーションを使用するように依頼します。",
+          "52e0634e2c": "コーディネーター Agent に、ハンドオフ、ワークツリーハンドオーバー、および順次または並列のPi サブタスク にマルチタスク連携を使用するように依頼します。",
           "ae79504732": "使い方",
           "9bedd2a6e5": "Agent がコンテキストを引き継ぎ、Pih を通じて作業を調整できるようにします。",
-          "07641b9768": "オーケストレーションスキル",
-          "2aacdb0517": "ハンドオフ、ワークツリーのハンドオーバー、および子 Agent の作業全体にわたってコーディング Agent を調整します。",
-          "nestedWorkerDepthTitle": "ネストされたワーカーの深さ",
-          "nestedWorkerDepthDescription": "起動されたワーカーが、さらに自分のワーカーを起動できる世代数です。1 にすると Agent ツリーはフラットになります。コーディネーターがワーカーを起動し、そのワーカーはワーカーを起動しません。",
+          "07641b9768": "マルチタスク連携スキル",
+          "2aacdb0517": "ハンドオフ、ワークツリーのハンドオーバー、およびPi サブタスク の作業全体にわたってコーディング Agent を調整します。",
+          "nestedWorkerDepthTitle": "ネストされたPi サブタスクの深さ",
+          "nestedWorkerDepthDescription": "起動されたPi サブタスクが、さらに自分のPi サブタスクを起動できる世代数です。1 にすると Agent ツリーはフラットになります。コーディネーターがPi サブタスクを起動し、そのPi サブタスクはPi サブタスクを起動しません。",
           "7bc082f4de": "インストールコマンドのコピー",
-          "workerAutoReleaseTitle": "完了したワーカーを自動的に閉じる",
-          "workerAutoReleaseDescription": "「開いたままにする」を選ばない限り、ワーカーの終了から2分後にターミナルまたはチャットを閉じます。再び作業を開始した場合、終了時に2分のカウントがやり直されます。",
+          "workerAutoReleaseTitle": "完了したPi サブタスクを自動的に閉じる",
+          "workerAutoReleaseDescription": "「開いたままにする」を選ばない限り、Pi サブタスクの終了から2分後にターミナルまたはチャットを閉じます。再び作業を開始した場合、終了時に2分のカウントがやり直されます。",
           "workerAutoReleaseKeywordClose": "閉じる",
           "workerAutoReleaseKeywordRelease": "解放",
-          "coordinatorApprovalsTitle": "コーディネーターがワーカーの許可プロンプトを承認できるようにする",
-          "coordinatorApprovalsDescription": "コーディネーター Agent が、理由を添えてワーカーの許可プロンプトを許可できます。「許可」と「拒否」は引き続き表示され、最初の回答が優先されます。",
-          "coordinatorApprovalsDescriptionOnHost": "コーディネーター Agent が、理由を添えてワーカーの許可プロンプトを許可できます。「許可」と「拒否」は引き続き表示され、最初の回答が優先されます。{{host}} が起動するワーカーに適用されます。",
+          "coordinatorApprovalsTitle": "コーディネーターがPi サブタスクの許可プロンプトを承認できるようにする",
+          "coordinatorApprovalsDescription": "コーディネーター Agent が、理由を添えてPi サブタスクの許可プロンプトを許可できます。「許可」と「拒否」は引き続き表示され、最初の回答が優先されます。",
+          "coordinatorApprovalsDescriptionOnHost": "コーディネーター Agent が、理由を添えてPi サブタスクの許可プロンプトを許可できます。「許可」と「拒否」は引き続き表示され、最初の回答が優先されます。{{host}} が起動するPi サブタスクに適用されます。",
           "coordinatorApprovalsKeywordApprove": "承認",
           "coordinatorApprovalsKeywordPermission": "許可",
-          "8a94078d05": "Agent オーケストレーション"
+          "8a94078d05": "マルチタスク連携"
         },
         "OrchestrationSetupCard": {
           "e7d2a5146c": "Agent がコンテキストを引き継ぎ、Pih を通じて作業を調整できるようにします。",
-          "2777ff0fdc": "オーケストレーションスキル"
+          "2777ff0fdc": "マルチタスク連携スキル"
         },
         "OrchestrationSkillAgentCoverage": {
           "6dec5ce2d2": "Agent の範囲",
@@ -10932,7 +10932,7 @@
         },
         "orchestration": {
           "search": {
-            "f5d39af41e": "子 Agent",
+            "f5d39af41e": "Pi サブタスク",
             "c766a01978": "渡す",
             "08c65b12a2": "例",
             "f278fd04db": "codex",
@@ -10948,7 +10948,7 @@
             "d86705ba77": "マルチ Agent",
             "a7f76b4ca7": "オーケストレーション",
             "e05ff36753": "メッセージング、タスク DAG、ディスパッチ、意思決定ゲートを介して複数のコーディング Agent を調整します。",
-            "abafc3f10f": "Agent オーケストレーション"
+            "abafc3f10f": "マルチタスク連携"
           }
         },
         "privacy": {
@@ -21213,10 +21213,10 @@
         "remoteOwner": "実行元のコンピュータで停止またはクリアしてください",
         "alreadyStopped": "停止済み",
         "cantStop": "今は停止できません",
-        "clearAllLabel_other": "失敗したワーカー {{count}} 件をすべてクリア",
-        "loadingWorker": "ワーカーを読み込み中…",
-        "resultUnavailable": "ワーカーの結果を取得できません",
-        "workersRegion": "ワーカー",
+        "clearAllLabel_other": "失敗したPi サブタスク {{count}} 件をすべてクリア",
+        "loadingWorker": "Pi サブタスクを読み込み中…",
+        "resultUnavailable": "Pi サブタスクの結果を取得できません",
+        "workersRegion": "Pi サブタスク",
         "clearName": "{{name}} をクリア",
         "stopUnavailable": "{{name}} · {{title}} を停止できません · {{reason}}",
         "stopName": "{{name}} · {{title}} を停止",
@@ -21232,16 +21232,16 @@
         "unexpected": "予期せず停止しました",
         "unavailableState": "ステータスを取得できません",
         "needsYou": "対応待ち",
-        "worker": "ワーカー",
+        "worker": "Pi サブタスク",
         "agent": "Agent",
         "command": "コマンド",
         "workflow": "ワークフロー",
         "monitor": "モニター",
         "task": "タスク",
-        "workerCount_other": "{{count}} 件のワーカー",
+        "workerCount_other": "{{count}} 件のPi サブタスク",
         "failedCount": "失敗 {{count}} 件",
         "needsYouCount": "対応待ち {{count}} 件",
-        "newQuestions_other": "ワーカーからの新規質問 {{count}} 件が回答待ちです",
+        "newQuestions_other": "Pi サブタスクからの新規質問 {{count}} 件が回答待ちです",
         "waitingOnYouName": "{{name}} · 対応待ち",
         "moreQuestions": "ほかに対応待ち {{count}} 件",
         "questions": "対応待ち {{count}} 件",
@@ -21265,9 +21265,9 @@
         "clearFailedWorkers": "失敗したワーカーをクリア",
         "mixedCount": "{{workers}} · {{commands}}",
         "mixedCountSpoken": "{{workers}}、{{commands}}",
-        "elsewhereRow_other": "{{chat}}、ワーカー {{count}} 件が実行中、チャットを開く",
-        "elsewhereRowStatic_other": "{{chat}}、ワーカー {{count}} 件が実行中",
-        "elsewhereSpoken_other": "他のチャットで {{count}} 件のワーカーが実行中",
+        "elsewhereRow_other": "{{chat}}、Pi サブタスク {{count}} 件が実行中、チャットを開く",
+        "elsewhereRowStatic_other": "{{chat}}、Pi サブタスク {{count}} 件が実行中",
+        "elsewhereSpoken_other": "他のチャットで {{count}} 件のPi サブタスクが実行中",
         "otherChats": "他のチャット",
         "untitledChat": "無題のチャット"
       },
@@ -25968,7 +25968,7 @@
       "45347db2a3": "タブナビゲーション",
       "aab2837fa5": "クイックコマンド",
       "3492a954c8": "ターミナルペイン",
-      "bots": "ボット"
+      "bots": "アシスタント"
     },
     "searchKeyword": {
       "worktreePaletteFormerTitle": "ワークツリーを切り替え",
@@ -26954,7 +26954,7 @@
         "description": "どの Agent が作業中、待機中、稼働中、ブロック中かを把握できます。"
       },
       "orchestration": {
-        "name": "オーケストレーション",
+        "name": "マルチタスク連携",
         "description": "Agent が Pih のワークスペースを管理・連携させ、より大きなタスクを実行できるようにします。"
       },
       "usage": {
@@ -26990,7 +26990,7 @@
     },
     "tiles": {
       "tile01": {
-        "title": "ワークスペースの並列オーケストレーション"
+        "title": "ワークスペースの並列マルチタスク連携"
       },
       "tile02": {
         "title": "Ghostty クラスのターミナル"
@@ -27741,7 +27741,7 @@
       "agents": "その {{n}} 個の Agent は動作を続け、ボットのために作業します。",
       "newBot": "新規ボット…",
       "newBotNote": "このワークスペース用に設定する",
-      "pick": "ボット",
+      "pick": "アシスタント",
       "hasIt": "引き渡し済み",
       "goal": "ボットに何を任せますか？",
       "optional": "(任意)",
@@ -27793,7 +27793,7 @@
     },
     "templates": {
       "browse": "テンプレートを見る",
-      "title": "ボットテンプレート",
+      "title": "アシスタントテンプレート",
       "blank": "空のボット",
       "close": "閉じる",
       "comesWith": "含まれるもの",
@@ -27833,7 +27833,7 @@
       "paletteLine": "ボットテンプレート"
     },
     "options": {
-      "title": "ボットのオプション",
+      "title": "アシスタントのオプション",
       "activeFilters_other": "ボットのオプション（{{count}} 件のフィルターが有効）",
       "sortBy": "並べ替え",
       "sortManual": "手動",
@@ -27841,7 +27841,7 @@
       "sortRecent": "最近",
       "sortName": "名前",
       "sortManualDescription": "ボットをドラッグして並べ替えます。新規ボットは先頭に追加されます。",
-      "sortSmartDescription": "対応が必要なボットを先頭に、続いてアクティビティが新しい順に並べます。",
+      "sortSmartDescription": "対応が必要なアシスタントを先頭に、続いてアクティビティが新しい順に並べます。",
       "hidePaused": "一時停止中のボットを隠す",
       "hideSleepingWorkers": "スリープ中のワーカーを隠す",
       "hideSleepingWorkersAria": "ボットのワーカーワークスペースのうち、何も実行していないものを非表示にする"
@@ -27850,7 +27850,7 @@
       "agentClaude": "Claude Code",
       "hostUnreachable": "{{host}} に接続できません",
       "hostUpdate": "{{host}} の Pih を更新",
-      "hostNoBots": "{{host}} の Pih はまだボットを実行できません",
+      "hostNoBots": "{{host}} の Pih はまだアシスタントを実行できません",
       "fromTemplate": "テンプレート",
       "purposeLabel": "人物像",
       "purposePlaceholder": "何者で、何をするか",
@@ -27910,7 +27910,7 @@
       "pictureUpload": "自分の画像",
       "validation": {
         "addName": "名前を入力",
-        "botsUnavailable": "ボットを利用できません",
+        "botsUnavailable": "アシスタントを利用できません",
         "computerOffline": "オフライン",
         "findingAgents": "Agent を検索中…",
         "identityTooLong": "長すぎます",
@@ -28649,16 +28649,16 @@
       "scrollLeft": "左にスクロール · 非表示 {{amount}} 件",
       "scrollRight": "右にスクロール · 非表示 {{amount}} 件",
       "title": "Bots",
-      "newBot": "新規ボット",
+      "newBot": "新規アシスタント",
       "startFromScratch": "最初から作成",
       "emptyCardTitle": "あなたの AI チームメイト",
       "emptySkip": "スキップ",
-      "expand": "ボットを展開",
-      "collapse": "ボットを折りたたむ",
-      "summary": "{{action}}、ボット {{total}} 件、対応が必要 {{attention}} 件、未読 {{unread}} 件、作業中 {{working}} 件",
-      "new": "新規ボットまたはグループ",
-      "expandAll": "すべてのボットを展開",
-      "collapseAll": "すべてのボットを折りたたむ"
+      "expand": "アシスタントを展開",
+      "collapse": "アシスタントを折りたたむ",
+      "summary": "{{action}}、アシスタント {{total}} 件、対応が必要 {{attention}} 件、未読 {{unread}} 件、作業中 {{working}} 件",
+      "new": "新規アシスタントまたはグループ",
+      "expandAll": "すべてのアシスタントを展開",
+      "collapseAll": "すべてのアシスタントを折りたたむ"
     },
     "errors": {
       "nameTaken": "その名前はすでに別のボットが使っています。",
@@ -29231,7 +29231,7 @@
     },
     "firstScreen": {
       "namesMore": "{{names}} ほか {{count}} 件",
-      "stepCreate": "ボットを作成",
+      "stepCreate": "アシスタントを作成",
       "stepReply": "最初のメッセージ",
       "projectsReading": "プロジェクト: Pih にあるものを確認中…",
       "projectsDone": "プロジェクトを確認しました",
@@ -29294,7 +29294,7 @@
       "name": "名前",
       "cancel": "キャンセル",
       "saving": "保存中…",
-      "allBots": "すべてのボット",
+      "allBots": "すべてのアシスタント",
       "onlyWhenMentioned": "メンションされたときのみ",
       "stopValue": "{{value0}} を停止",
       "replyToValue": "{{value0}} に返信",
@@ -29322,7 +29322,7 @@
       "deleteGroupMenu": "グループを削除…",
       "deleteGroup": "グループを削除",
       "create": "作成",
-      "dialogDescription": "グループ内のボットは 1 つのルームを共有します。",
+      "dialogDescription": "グループ内のアシスタントは 1 つのルームを共有します。",
       "members": "メンバー",
       "you": "あなた",
       "namePlaceholder": "グループに名前を付ける",
@@ -29330,7 +29330,7 @@
       "picked": "{{count}} 件選択",
       "filter": "ボットを絞り込む",
       "pickTwo": "ボットを 2 つ以上選択してください",
-      "sameComputer": "グループ内のボットは同じコンピュータ上にある必要があります。",
+      "sameComputer": "グループ内のアシスタントは同じコンピュータ上にある必要があります。",
       "pairedComputersOnly": "グループに追加できるのは、ペアリングされたコンピュータのボットのみです。",
       "needsLocalBot": "このグループには、このコンピュータ上のボットが少なくとも 1 件必要です。",
       "pickLocalBot": "このコンピュータ上のボットを選択",
@@ -29792,7 +29792,7 @@
       "backToSettings": "設定に戻る",
       "backToItems": "ホームに戻る",
       "backToBots": "Bots に戻る",
-      "crumb": "ボットの設定",
+      "crumb": "アシスタントの設定",
       "sharing": "共有",
       "reading": "{{file}} を読み込み中…",
       "soulLeaveDescription": "移動する前に、編集内容を保持するか、ファイルを現在の状態のまま使用してください。",

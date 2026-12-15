@@ -62,7 +62,7 @@ export function SessionTreePanel({
           .filter(Boolean)
           .join(' · ')
       : null
-  const refreshLabel = t('components.native-chat.sessionTree.refresh', 'Refresh session tree')
+  const refreshLabel = t('components.native-chat.sessionTree.refreshAction', 'Refresh session tree')
   const closeLabel = t('components.native-chat.sessionTree.close', 'Close session tree')
 
   return (
@@ -131,7 +131,7 @@ export function SessionTreePanel({
             source.unavailableReason ??
             source.error ??
             t(
-              'components.native-chat.sessionTree.unsupported',
+              'components.native-chat.sessionTree.unsupportedNotice',
               'This Pi version does not expose the session tree. Update Pi to browse branches.'
             )
           }

@@ -1072,13 +1072,13 @@
       "connectorsDescription": "人们可以通过这些渠道联系你的 bots",
       "noSlackWorkspaces": "还没有 Slack 工作区",
       "comingSoon": "即将推出",
-      "pageTitle": "Bots > {{name}}",
+      "pageTitle": "Pi 助手 > {{name}}",
       "fileSaveFailed": "无法保存文件",
       "title": "Pi 助手",
       "description": "Pi 助手，拥有名字、记忆和自动化",
       "slackConnected": "已连接",
-      "enable": "启用 bots",
-      "enableDescription": "在此电脑上显示 bots（包括你服务器上的 bots），并允许此电脑上的 bots 接收消息和运行自动化。关闭后会隐藏它们；它们的文件夹、记忆和聊天仍保留在原处",
+      "enable": "启用 Pi 助手",
+      "enableDescription": "在此电脑上显示 Pi 助手（包括你服务器上的 Pi 助手），并允许它们接收消息和运行自动化。关闭后会隐藏它们；它们的文件夹、记忆和聊天仍保留在原处。",
       "slackStatus": {
         "unknown": "无法检查",
         "notInstalled": "未安装",
@@ -1093,14 +1093,14 @@
         "unlinked": "未关联",
         "notInstalled": "未安装 Pih"
       },
-      "noLinearBots": "Linear 上还没有 bots",
+      "noLinearBots": "Linear 上还没有 Pi 助手",
       "githubStatus": {
         "checking": "检查中",
         "unknown": "无法检查",
         "unlinked": "未关联",
         "notInstalled": "未安装 Pih"
       },
-      "noGitHubBots": "GitHub 上还没有 bots",
+      "noGitHubBots": "GitHub 上还没有 Pi 助手",
       "connectorPeopleCount": "{{count}} 人有访问权限",
       "whoCanAsk": "谁可以向 {{bot}} 提问",
       "addConnector": "添加连接器",
@@ -1227,7 +1227,7 @@
         "notLoaded": "没有智能体加载它"
       },
       "askNewHomeChat": "开始新的主聊天前询问",
-      "askNewHomeChatDescription": "在“新的主聊天”替换 bot 当前的对话之前进行确认",
+      "askNewHomeChatDescription": "在“新的主聊天”替换 Pi 助手当前的对话之前进行确认。",
       "notifyCouldNotFinishOnHostDescription": "当自动化运行或工作者失败时。只有与 {{host}} 配对的手机会收到通知",
       "group": {
         "noAccount": "Pih 账户",
@@ -1239,8 +1239,8 @@
         "offline": "无法连接到 {{host}}"
       },
       "connectorsOnHost": "人们可以通过这些渠道联系 {{host}} 上的 bots",
-      "enableOnHost": "在 {{host}} 上启用 bots",
-      "enableOnHostDescription": "允许 {{host}} 上的 bots 接收消息并运行自动化，适用于与其配对的所有设备。关闭后会在所有地方隐藏它们；它们的文件夹、记忆和聊天仍保留在 {{host}} 上",
+      "enableOnHost": "在 {{host}} 上启用 Pi 助手",
+      "enableOnHostDescription": "允许 {{host}} 上的 Pi 助手接收消息并运行自动化，适用于与其配对的所有设备。关闭后会在所有地方隐藏它们；它们的文件夹、记忆和聊天仍保留在 {{host}} 上。",
       "composioKeyOnHost": "{{host}} 上的所有 bot 共用一个密钥，用于你在 Composio 连接的应用。你的应用登录信息由 Composio 保管",
       "serverEnableFailed": "无法更改 {{host}} 上的 bots 设置",
       "composioEventsElsewhere": "此密钥的 Composio 事件会发送到 {{holder}}。请在 {{host}} 上使用单独的密钥",
@@ -1261,9 +1261,11 @@
       "soulEmpty": "还没有指令。双击或选择“编辑”开始撰写",
       "muteNotifications": "静音通知",
       "muteNotificationsDescription": "不再发送系统通知。未读圆点仍会显示",
-      "teamDisabled": "你的团队已关闭 Bots",
+      "teamDisabled": "你的团队已关闭 Pi 助手。",
       "askRemoveAccess": "移除访问权限前询问",
-      "askRemoveAccessDescription": "在与你共享 bot 的人失去访问权限之前进行确认"
+      "askRemoveAccessDescription": "在与你共享 bot 的人失去访问权限之前进行确认",
+      "assistantsKeyword": "Pi 助手",
+      "noDiscordBots": "Discord 上还没有 Pi 助手"
     },
     "automaticUpdates": {
       "title": "自动更新",
@@ -1551,6 +1553,27 @@
       "openDocument": "打开",
       "sourceTitle": "源代码仓库",
       "releasesTitle": "版本发布"
+    },
+    "companions": {
+      "attribution": "像素伙伴素材改编自 Obsidian Prism（GPL-3.0-only，RMvdesi）。默认关闭。",
+      "description": "角落里可选的像素伙伴。默认关闭。",
+      "enable": "显示伙伴",
+      "enableDescription": "在状态栏上方的角落添加一个小像素伙伴。它可穿透点击、在屏幕外暂停，并遵循减少动态效果设置。",
+      "keywordCompanions": "伙伴",
+      "keywordEasterEgg": "彩蛋",
+      "keywordMascot": "吉祥物",
+      "keywordPixel": "像素画",
+      "speciesDescription": "选择伙伴开启时来访的像素物种。",
+      "speciesLabel": "伙伴物种",
+      "speciesTitle": "伙伴",
+      "title": "伙伴"
+    },
+    "piEcosystem": {
+      "agentDir": "Pi 目录",
+      "overview": {
+        "description": "Pi 从自己的目录读取用户资源，从工作区的 .pi 文件夹读取项目资源。",
+        "title": "Pi 主目录"
+      }
     }
   },
   "menu": {
@@ -2133,11 +2156,11 @@
             "bddc4c09b8": "运行分阶段工作流程",
             "ab0e9803b7": "移交给另一个工作树",
             "5e0d489fe1": "移交活动任务",
-            "handoffSummary": "将所有权移交给另一个有足够上下文可继续的代理",
-            "worktreeHandoffSummary": "将工作移交给已在另一分支运行的代理",
-            "childSequenceSummary": "当每个阶段依赖上一阶段时，依次使用子代理",
-            "childParallelSummary": "将互不重叠的调查或实现任务拆分给子代理",
-            "prSplitSummary": "为每个子代理分配独立工作树，以便并行实现仍可评审"
+            "handoffSummary": "将所有权移交给另一个有足够上下文可继续的 Pi 会话。",
+            "worktreeHandoffSummary": "将工作移交给已在另一分支运行的 Pi 会话。",
+            "childSequenceSummary": "当每个阶段依赖上一阶段时，依次使用 Pi 子任务。",
+            "childParallelSummary": "将互不重叠的调查或实现任务拆分给 Pi 子任务。",
+            "prSplitSummary": "为每个 Pi 子任务分配独立工作树，以便并行实现仍可评审。"
           }
         }
       },
@@ -2751,7 +2774,7 @@
         "3618579df6": "隐私与遥测",
         "65ec7d1968": "终端启动的开发者工具所需的 macOS 隐私权限",
         "d91ae31fbd": "macOS 权限",
-        "95a1886d94": "用手机控制终端和代理",
+        "95a1886d94": "用手机控制 Pi 会话和终端。",
         "1cd25673df": "移动端",
         "31e57d1c70": "通过 SSH 在已有机器上处理文件、终端、Git 和工作区",
         "94a5afe910": "SSH 主机",
@@ -2797,7 +2820,7 @@
         "58a868e8e4": "多任务协作",
         "7c79d3b7bf": "可选",
         "f70ac54d38": "AI 提供商账户",
-        "4121f7a0a2": "管理代理、默认项与命令",
+        "4121f7a0a2": "配置 Pi 模型、默认项与命令。",
         "b49abbd2f7": "代理",
         "dev": "开发工具",
         "devDescription": "仅用于调试 UI 状态",
@@ -4568,6 +4591,13 @@
         "command": {
           "paletteTitle": "命令面板",
           "paletteDescription": "搜索要运行的命令…"
+        },
+        "motion": {
+          "selectionBar": {
+            "actions": "选择操作",
+            "clear": "清除",
+            "selected": "已选"
+          }
         }
       },
       "terminal": {
@@ -5851,7 +5881,8 @@
           "share_other": "分享 {{count}} 个技能",
           "install_other": "安装 {{count}} 个技能",
           "retry_other": "重试 {{count}} 个技能",
-          "deleted_other": "已删除 {{count}} 个技能"
+          "deleted_other": "已删除 {{count}} 个技能",
+          "selectedSuffix": "已选"
         },
         "filter": {
           "allAgents": "所有代理",
@@ -8764,17 +8795,17 @@
           "9bedd2a6e5": "使 Pi 协调者与子任务能够通过 Pih 传递上下文并协调工作",
           "07641b9768": "多任务协作技能",
           "2aacdb0517": "在交接、工作树移交与子任务之间协调 Pi 子任务。",
-          "nestedWorkerDepthTitle": "嵌套工作进程深度",
-          "nestedWorkerDepthDescription": "工作进程的最大派生代数，设为 1 时代理树扁平，工作进程不再派发子进程",
+          "nestedWorkerDepthTitle": "Pi 子任务嵌套深度",
+          "nestedWorkerDepthDescription": "派出的 Pi 子任务可再创建子任务的最大代数。设为 1 时树保持扁平：协调者派出 Pi 子任务，这些子任务不再派出。",
           "7bc082f4de": "复制安装命令",
-          "workerAutoReleaseTitle": "自动关闭已完成的工作者",
-          "workerAutoReleaseDescription": "除非选择“保持打开”，否则工作者完成后 2 分钟会关闭其终端或聊天。如果它再次开始工作，完成后将重新计时 2 分钟",
+          "workerAutoReleaseTitle": "自动关闭已完成的 Pi 子任务",
+          "workerAutoReleaseDescription": "除非选择“保持打开”，否则已完成的 Pi 子任务会在完成 2 分钟后关闭其终端或聊天。如果它再次开始工作，完成后将重新计时 2 分钟。",
           "workerAutoReleaseKeywordClose": "关闭",
           "workerAutoReleaseKeywordRelease": "释放",
           "8a94078d05": "Pi 多任务协作",
-          "coordinatorApprovalsTitle": "允许协调者批准工作者的权限提示",
-          "coordinatorApprovalsDescription": "协调智能体可以允许工作者的权限提示并说明原因，你仍会看到“允许”和“拒绝”，以最先给出的回答为准。",
-          "coordinatorApprovalsDescriptionOnHost": "协调智能体可以允许工作者的权限提示并说明原因，你仍会看到“允许”和“拒绝”，以最先给出的回答为准。此设置适用于 {{host}} 启动的工作者。",
+          "coordinatorApprovalsTitle": "允许协调者批准 Pi 子任务的权限提示",
+          "coordinatorApprovalsDescription": "协调者可以批准 Pi 子任务的权限提示并说明原因。你仍会看到“允许”和“拒绝”，以最先给出的回答为准。",
+          "coordinatorApprovalsDescriptionOnHost": "协调者可以批准 Pi 子任务的权限提示并说明原因。你仍会看到“允许”和“拒绝”，以最先给出的回答为准。适用于 {{host}} 启动的 Pi 子任务。",
           "coordinatorApprovalsKeywordApprove": "批准",
           "coordinatorApprovalsKeywordPermission": "权限"
         },
@@ -9235,7 +9266,7 @@
         "SettingsSidebar": {
           "e0900f83e7": "SSH",
           "5c9669ff9c": "项目",
-          "dbceaa8840": "搜索设置",
+          "dbceaa8840": "搜索 Pi 设置",
           "60f8a673a7": "返回应用",
           "6503182299": "入门清单",
           "82db1b7de4": "入门清单，已完成 {{value0}}/{{value1}}，显示设置指南",
@@ -10929,7 +10960,7 @@
         },
         "orchestration": {
           "search": {
-            "f5d39af41e": "子代理",
+            "f5d39af41e": "子运行",
             "c766a01978": "不可触摸",
             "08c65b12a2": "例子",
             "f278fd04db": "codex",
@@ -10944,8 +10975,10 @@
             "13ba5c6cbd": "代理",
             "d86705ba77": "多代理",
             "a7f76b4ca7": "编排",
-            "e05ff36753": "通过消息传递、任务 DAG、调度和决策门来协调多个编码代理",
-            "abafc3f10f": "智能体编排"
+            "e05ff36753": "通过移交、任务 DAG、调度和决策门，将工作拆分给 Pi 子任务和工作者。",
+            "abafc3f10f": "多任务协作",
+            "multiTask": "多任务协作",
+            "piSubtasks": "pi 子任务"
           }
         },
         "privacy": {
@@ -12087,7 +12120,7 @@
             "skill": {
               "install": {
                 "cta": {
-                  "skillLabel": "代理技能：",
+                  "skillLabel": "Pi 技能：",
                   "checking": "检查中...",
                   "installed": "已安装",
                   "notInstalled": "未安装",
@@ -12756,11 +12789,11 @@
         "automations": {
           "showButtonDescription": "在侧边栏显示自动化快捷入口",
           "howItWorksTitle": "自动化如何工作",
-          "howItWorksDescription": "安排一次代理工作，随后由 Pih 创建每次运行并集中保存结果",
+          "howItWorksDescription": "安排一次 Pi 工作，随后由 Pih 创建每次运行并集中保存结果。",
           "defineStepTitle": "描述工作",
-          "defineStepDescription": "选择项目、代理、提示和计划",
+          "defineStepDescription": "选择项目、Pi 模型、提示和计划。",
           "runStepTitle": "Pih 启动每次运行",
-          "runStepDescription": "计划到期时，所选代理会获得一个新工作区",
+          "runStepDescription": "计划到期时，所选 Pi 模型会获得一个新工作区。",
           "reviewStepTitle": "评审结果",
           "reviewStepDescription": "查看最近运行，并在需要时继续工作",
           "openAutomationsDescription": "创建计划并查看最近运行",
@@ -12771,7 +12804,9 @@
           "keywordAgent": "代理",
           "keywordRuns": "运行",
           "d92f253d2d": "显示自动化按钮",
-          "9cb6e73d53": "开放式自动化"
+          "9cb6e73d53": "打开 Pi 自动化",
+          "keywordPi": "pi 自动化",
+          "keywordPiTasks": "pi 任务"
         },
         "shareSkills": {
           "linksReconnect": "请重新登录以管理分享链接",
@@ -18001,7 +18036,7 @@
           "host": "主机",
           "401f40ae79": "预计，花费",
           "a7c312430d": "最后一次运行",
-          "2df8970cd5": "代理",
+          "2df8970cd5": "Pi",
           "e353ab9516": "预检查",
           "15ea446b93": "会话",
           "5405a09b1f": "运行位置",
@@ -18042,7 +18077,7 @@
         },
         "AutomationEditorDialog": {
           "fb1896a5e7": "取消",
-          "57b722cbba": "代理",
+          "57b722cbba": "Pi",
           "6ff66f9012": "新运行",
           "a2e688226d": "工作树",
           "6f9610e667": "工作树在选定的工作区中运行，新运行每次都会从所选分支创建一个新的工作区",
@@ -18425,7 +18460,7 @@
           "advanced": "高级",
           "clear": "清除参数",
           "unsupported": "此代理暂不支持额外参数",
-          "label": "额外的代理参数",
+          "label": "额外的 Pi 参数",
           "needsFreshSession": "额外参数要求每次运行都使用新会话",
           "useFreshSessions": "使用新会话",
           "helper": "每次新会话时附加到此主机的默认参数之后",
@@ -18573,13 +18608,13 @@
           "f70e4bec47": "紧凑模式",
           "db8a1878b5": "线程列表选项",
           "d1a88df9a8": "仅显示未读主题",
-          "f6396e1f85": "代理",
+          "f6396e1f85": "Pi",
           "b29191b3e0": "工作树",
           "8c3b621ddf": "项目",
           "4a3986b200": "状态",
           "770d458144": "对代理活动进行分组",
-          "groupAgentActivityBy": "智能体活动分组方式",
-          "795cbf26e2": "筛选...",
+          "groupAgentActivityBy": "Pi 活动分组方式",
+          "795cbf26e2": "筛选 Pi 活动…",
           "4616ea39fd": "跳转到工作区",
           "showSearch": "显示搜索",
           "markThreadRead": "将话题标记为已读",
@@ -18645,7 +18680,7 @@
           "markUnread": "标记为未读",
           "goToWorkspace": "转到工作区",
           "clear": "从列表中清除",
-          "agentSection": "智能体",
+          "agentSection": "Pi",
           "markManyRead_one": "将 {{count}} 个智能体标记为已读",
           "markManyRead_other": "将 {{count}} 个智能体标记为已读",
           "markManyUnread_one": "将 {{count}} 个智能体标记为未读",
@@ -19020,13 +19055,13 @@
           "shareSignInCopy": "使用你的 Pih 帐户上传产物并管理其公开链接",
           "signIn": "登录 Pih",
           "empty": "没有已分享的产物",
-          "emptyCopy": "打开 HTML 或 Markdown 文件并选择分享为产物，或让代理分享",
+          "emptyCopy": "打开 HTML 或 Markdown 文件并选择分享为产物，或让 Pi 分享。",
           "deleteArtifact": "删除产物",
           "moreAvailable": "还有更多产物",
           "moreAvailableCopy": "加载下一页以继续",
           "loadMoreFailed": "无法加载更多产物",
           "publishingOff": "发布已关闭",
-          "publishingOffCopy": "此设备尚不能创建公开产物链接，请在 设置 → 产物中允许发布，然后从打开的 HTML 或 Markdown 文件分享，或让代理分享",
+          "publishingOffCopy": "此设备尚不能创建公开产物链接，请在 设置 → 产物 中允许发布，然后从打开的 HTML 或 Markdown 文件分享，或让 Pi 分享。",
           "openArtifactsSettings": "制品设置",
           "retry": "重试",
           "reconnectHeading": "重新登录 Pih",
@@ -19139,7 +19174,8 @@
         "ArtifactListSelectionBar": {
           "delete": "删除",
           "clear": "清除",
-          "selected_other": "已选择 {{count}} 项"
+          "selected_other": "已选择 {{count}} 项",
+          "selectedSuffix": "已选"
         }
       },
       "ComposerParentWorktreePicker": {
@@ -20092,7 +20128,25 @@
         "shellDone": "完成",
         "shellFailedBadge": "失败",
         "shellDismiss": "关闭命令输出",
-        "shellEmpty": "（无输出）"
+        "shellEmpty": "（无输出）",
+        "autoCompaction": "自动压缩",
+        "autoCompactionDescription": "上下文填满时自动压缩对话",
+        "cycleThinking": "切换思考等级",
+        "sendsAsQueueHint": "排入队列，作为后续卡片发送",
+        "sendsAsSteerHint": "作为引导发送到正在进行的轮次",
+        "shellAttachmentsUnsupported": "运行 Shell 命令前请先移除附件。",
+        "shellCancel": "取消命令",
+        "shellCancelled": "已取消",
+        "shellCardLabel": "Shell 命令",
+        "shellCopyCommand": "复制 Shell 命令",
+        "shellCopyOutput": "复制输出",
+        "shellFailed": "Shell 命令失败。",
+        "shellHideOutput": "隐藏输出",
+        "shellOpenInTerminal": "在终端中打开",
+        "shellShowOutput": "显示输出",
+        "shellSwitchToTerminal": "切换到终端",
+        "shellUnavailable": "此聊天尚不支持 Shell 命令。",
+        "shellWaiting": "等待输出…"
       },
       "tool": {
         "result": "结果",
@@ -20168,7 +20222,8 @@
         "runLiveIntegration_other": "正在使用 {{count}} 个集成",
         "runLiveAgent_other": "正在运行 {{count}} 个智能体",
         "runLivePlan_other": "正在进行 {{count}} 次计划更新",
-        "runLiveTool_other": "正在使用 {{count}} 个工具"
+        "runLiveTool_other": "正在使用 {{count}} 个工具",
+        "shell": "Shell"
       },
       "status": {
         "responding": "代理正在回复",
@@ -20615,7 +20670,12 @@
         "label": "上下文 {{used}}/{{window}} token，已用 {{percent}}%",
         "title": "上下文",
         "estimated": "根据上一次响应的估算值",
-        "deferredNote": "按需加载，不计入已用总量"
+        "deferredNote": "按需加载，不计入已用总量",
+        "compact": "压缩",
+        "compactFailed": "压缩未被接受，请重试。",
+        "compactInstructions": "可选的摘要重点",
+        "compactTitle": "压缩上下文",
+        "compacting": "正在压缩…"
       },
       "dismissDeliveryNotice": "关闭",
       "addSelectionToChat": "添加到聊天",
@@ -20853,7 +20913,24 @@
         "forkSessionTerminal": "在终端中派生会话",
         "renameSessionTerminal": "在终端中重命名会话",
         "timelineTerminal": "在终端中浏览会话时间线",
-        "exportTerminal": "在终端中导出会话"
+        "exportTerminal": "在终端中导出会话",
+        "bug": "准备一份私密问题报告",
+        "changelog": "显示更新日志条目",
+        "clone": "在当前位置复制当前会话",
+        "compactPi": "压缩对话，可选附带说明",
+        "fork": "从较早的消息创建新会话",
+        "llama": "管理 llama.cpp 路由器上的模型",
+        "login": "添加提供商身份验证",
+        "modelSelect": "选择模型",
+        "name": "设置会话显示名称",
+        "new": "开始新会话",
+        "quit": "退出 Pi",
+        "reload": "重新加载键位绑定、扩展、技能、模板、主题和上下文文件",
+        "resume": "恢复另一个会话",
+        "scopedModels": "配置用于循环切换的模型",
+        "share": "上传会话并返回查看器链接",
+        "thinking": "设置思考等级",
+        "trust": "为未来的会话保存项目信任决定"
       },
       "modelDescriptions": {
         "grok_4_7": "xAI 最新的前沿模型",
@@ -21685,6 +21762,116 @@
         "goneNotAdded": "{{name}} 的备注未添加。",
         "closeAdds": "关闭时会添加到你的消息",
         "closeAndAdd": "关闭并将备注添加到消息"
+      },
+      "sessionTree": {
+        "action": {
+          "fork": "从此处分叉",
+          "forked": "已从此条目分叉",
+          "label": "标签",
+          "labelCleared": "已清除标签",
+          "labelSaved": "已保存标签",
+          "rewind": "回退到此处",
+          "rewound": "已回退到此条目",
+          "switch": "切换到此分支",
+          "switched": "已切换分支"
+        },
+        "actionFailed": "会话树操作失败。",
+        "actionUnsupported": "此 Pi 版本不支持该会话树操作。",
+        "blocked": {
+          "unavailableTitle": "没有可显示的分支",
+          "unsupportedTitle": "会话树不可用"
+        },
+        "bookmark": {
+          "add": "收藏此条目",
+          "default": "收藏",
+          "remove": "移除收藏"
+        },
+        "busy": "另一个会话树操作仍在进行中。",
+        "close": "关闭会话树",
+        "compare": {
+          "active": "在活动分支上 · 末端前有 {{count}} 个条目",
+          "leaf": "当前分支末端",
+          "noLeaf": "没有活动末端",
+          "root": "起点",
+          "side": "从“{{entry}}”分出的侧分支 · 这里有 {{mine}} 个条目，活动分支有 {{active}} 个"
+        },
+        "empty": {
+          "body": "随着聊天增长，消息和分支点会显示在这里。",
+          "title": "还没有条目"
+        },
+        "error": {
+          "message": "会话树没有响应。",
+          "retry": "重试",
+          "title": "无法加载会话树"
+        },
+        "invalid": "Pi 返回了无法读取的会话树。",
+        "kind": {
+          "assistant": "助手",
+          "branchSummary": "分支摘要",
+          "compaction": "压缩",
+          "custom": "自定义",
+          "info": "会话信息",
+          "model": "模型变更",
+          "other": "条目",
+          "system": "系统",
+          "thinking": "思考等级",
+          "tool": "工具结果",
+          "user": "你"
+        },
+        "label": {
+          "add": "添加标签或收藏",
+          "button": "标签",
+          "clear": "清除",
+          "edit": "编辑标签：{{label}}",
+          "heading": "标签或收藏",
+          "placeholder": "例如：重构前",
+          "save": "保存"
+        },
+        "loading": "正在加载分支…",
+        "meta": {
+          "children": "子条目",
+          "cost": "费用",
+          "model": "模型",
+          "thinking": "思考",
+          "time": "时间",
+          "tokens": "令牌"
+        },
+        "piOnly": "会话树仅适用于 Pi 聊天。",
+        "refresh": {
+          "failed": "刷新失败：{{message}}"
+        },
+        "refreshAction": "刷新会话树",
+        "rewind": {
+          "cancel": "取消",
+          "confirm": "回退",
+          "description": "此后的条目会离开活动分支。它们仍保留在树中，可以再次访问。",
+          "title": "回退到此条目？"
+        },
+        "row": {
+          "labeled": "{{kind}}，{{label}}：{{text}}",
+          "plain": "{{kind}}：{{text}}"
+        },
+        "sidebar": {
+          "noChatBody": "聚焦一个 Pi 聊天以浏览其分支、标签和分叉点。",
+          "noChatTitle": "没有聚焦的聊天"
+        },
+        "summary": {
+          "branches": "{{count}} 个分支",
+          "entries": "分支上 {{active}} 个 · 共 {{total}} 个条目"
+        },
+        "title": "会话树",
+        "toggle": "会话树",
+        "tree": {
+          "label": "会话分支"
+        },
+        "unavailable": "此聊天无法使用会话树。",
+        "unsupported": {
+          "fork": "从条目分叉需要更新的 Pi。",
+          "label": "标签和收藏需要更新的 Pi。",
+          "rewind": "从树中回退需要更新的 Pi。",
+          "switch": "切换分支需要更新的 Pi。"
+        },
+        "unsupportedNotice": "此 Pi 版本未提供会话树。请更新 Pi 以浏览分支。"
       }
     },
     "tab": {
@@ -21692,7 +21879,8 @@
         "SortableTabContextMenu": {
           "switchToTerminalView": "在终端中继续",
           "switchToChatView": "在聊天中继续",
-          "allowAutoClose": "允许自动关闭"
+          "allowAutoClose": "允许自动关闭",
+          "switchToTerminal": "切换到终端"
         },
         "BrowserTab": {
           "closeOthers": "关闭其他",
@@ -21718,6 +21906,21 @@
         "chatRename": {
           "empty": "聊天名称不能为空",
           "failed": "无法重命名此聊天"
+        },
+        "newPiChat": "新建 Pi 聊天",
+        "openTerminal": "打开终端",
+        "tab": {
+          "create": {
+            "menu": {
+              "options": {
+                "agent": "智能体",
+                "chat": "聊天",
+                "newChat": "新建聊天",
+                "newPiChat": "新建 Pi 聊天",
+                "pi": "pi"
+              }
+            }
+          }
         }
       }
     },
@@ -22121,22 +22324,33 @@
           "windowsTerminal": "Windows 终端",
           "notifications": "通知",
           "integrations": "集成",
-          "agentSurface": "Pi"
+          "agentSurface": "从 Pi 开始",
+          "welcome": "欢迎"
         },
         "actions": {
           "addFirstProject": "添加第一个项目",
           "continue": "继续",
-          "openingAddProject": "正在打开添加项目…"
+          "openingAddProject": "正在打开添加项目…",
+          "startWithPi": "从 Pi 开始"
         },
         "agentSurface": {
           "title": "用 Pi 开始",
           "pickWhereAgentsOpen": "每个新工作区都可以直接用 Pi。"
         },
         "agentChat": {
-          "subtitle": "Pi 作为你的主对话打开。"
+          "subtitle": "Pi 作为你的主对话打开。",
+          "title": "从 Pi 开始"
         },
         "agentTerminal": {
-          "subtitle": "Pih 支持所有 CLI 智能体，选择你最常用的那个"
+          "subtitle": "Pih 将 Pi 作为你的编码引擎。每个新工作区都会打开 Pi。",
+          "title": "从 Pi 开始"
+        },
+        "notifications": {
+          "subtitle": "当 Pi 完成或需要你输入时，Pih 会通知你。"
+        },
+        "welcome": {
+          "subtitle": "Pih 从一个主 Pi 对话开始。你的工作区、产物和 Shell 命令都在它旁边——不提供智能体选择器，也不分聊天和终端。",
+          "title": "Pi 的原生桌面端"
         }
       },
       "skipConfirmation": {
@@ -22171,7 +22385,8 @@
           "sourceCommunity": "终端调色板",
           "themes": "主题"
         },
-        "changeAnyTime": "可随时在设置中更改"
+        "changeAnyTime": "可随时在设置中更改",
+        "presets": "主题预设"
       },
       "integrations": {
         "capabilities": {
@@ -22234,6 +22449,16 @@
         "userMessage": "修复不稳定的上传测试",
         "agentMessage": "找到了，重试计时器没有被 mock",
         "cliReady": "{{agent}} CLI 已就绪"
+      },
+      "tagline": "Pi 的原生桌面端",
+      "welcome": {
+        "addProject": "添加第一个项目",
+        "addProjectHint": "之后可以在侧边栏添加更多项目。",
+        "engineBody": "Pi 是默认引擎。你的工作区、产物和 Shell 命令卡片都在一个主 Pi 对话旁边。真正的终端仍可按需打开。",
+        "engineTitle": "与 Pi 的一个对话",
+        "workspaceReady": "完成后 Pi 将在 {{workspace}} 中打开。",
+        "workspaceReadyGeneric": "完成后 Pi 将在你选择的工作区中打开。",
+        "workspaceTitle": "工作区"
       }
     },
     "jiraUserPicker": {
@@ -23032,7 +23257,16 @@
         "noMatches": "没有匹配项",
         "searchAgentsAndFiles": "搜索 Pi 会话和文件",
         "searchShort": "搜索",
-        "terminal": "终端"
+        "terminal": "终端",
+        "more": "更多",
+        "openTerminal": "打开终端",
+        "pi": "Pi",
+        "searchPiAndFiles": "搜索 Pi、命令和文件",
+        "startWithPi": "从 Pi 开始"
+      },
+      "paneActions": {
+        "newPiChat": "新建 Pi 聊天",
+        "openTerminal": "打开终端"
       }
     },
     "contextualTours": {
@@ -23968,6 +24202,12 @@
       "detailsRow": "详情行",
       "workspaceUnread": "此工作区中有未读内容",
       "unreadTab": "未读标签页"
+    },
+    "advanced": {
+      "multiTask": "多任务协作",
+      "multiTaskHint": "Pi 子任务 · 多任务协作与工作者",
+      "openTerminal": "打开终端",
+      "title": "高级"
     }
   },
   "editor": {
@@ -26819,8 +27059,8 @@
       "letBotReact": "让 {{name}} 做出回应",
       "letBotReactHelp": "每个结果都会开启一个新回合，让 {{name}} 据此采取行动",
       "runsInUntitledChat": "未命名的聊天",
-      "agent": "智能体",
-      "agentInChat": "此聊天的智能体",
+      "agent": "Pi",
+      "agentInChat": "此聊天中的 Pi",
       "agentInChatHelp": "在聊天中的运行会沿用该聊天的智能体",
       "agentSameAsBot": "与 {{name}} 相同"
     },
@@ -27849,7 +28089,7 @@
       "agentClaude": "Claude Code",
       "hostUnreachable": "无法连接到 {{host}}",
       "hostUpdate": "更新 {{host}} 上的 Pih",
-      "hostNoBots": "{{host}} 上的 Pih 暂时无法运行 bots",
+      "hostNoBots": "{{host}} 上的 Pih 暂时无法运行 Pi 助手",
       "hostNeedsServer": "需要 Pih 服务器",
       "hostNeedsServerHint": "要运行 bots，请在“设置 → 远程 Pih 服务器”中为 {{host}} 设置 Pih 服务器",
       "hostAs": "以 {{account}} 身份",
@@ -27898,7 +28138,7 @@
       "changePicture": "更换头像",
       "validation": {
         "addName": "添加名称",
-        "botsUnavailable": "无法运行机器人",
+        "botsUnavailable": "Pi 助手不可用",
         "computerOffline": "离线",
         "findingAgents": "正在查找代理…",
         "identityTooLong": "内容过长",
@@ -27961,7 +28201,8 @@
       "wslWaking": "正在唤醒 {{distro}}…",
       "hostWaking": "正在唤醒…",
       "offerUnavailable": "无法在 {{host}} 上接受该提议。请在该主机上检查其名称、智能体和账户",
-      "staysBehind": "留在发起提议的主机上"
+      "staysBehind": "留在发起提议的主机上",
+      "defaultHostNoBots": "你的默认主机 {{host}} 上的 Pih 暂时无法运行 Pi 助手。"
     },
     "googleSetup": {
       "otherAccount": "切换账号",
@@ -28672,7 +28913,7 @@
     },
     "firstScreen": {
       "namesMore": "{{names}} 以及另外 {{count}} 个",
-      "stepCreate": "创建 bot",
+      "stepCreate": "创建助手",
       "stepReply": "首条消息",
       "projectsReading": "项目：正在查看你在 Pih 中的项目…",
       "projectsDone": "已查看你的项目",
@@ -29321,7 +29562,7 @@
       "name": "名称",
       "cancel": "取消",
       "saving": "正在保存…",
-      "allBots": "所有 bots",
+      "allBots": "所有 Pi 助手",
       "onlyWhenMentioned": "仅在被提及时",
       "stopValue": "停止 {{value0}}",
       "replyToValue": "回复 {{value0}}",
@@ -29349,7 +29590,7 @@
       "deleteGroupMenu": "删除群组…",
       "deleteGroup": "删除群组",
       "create": "创建",
-      "dialogDescription": "群组中的 bots 共用一个聊天室",
+      "dialogDescription": "群组中的 Pi 助手共用一个聊天室。",
       "members": "成员",
       "you": "你",
       "namePlaceholder": "为你的群组命名",
@@ -29357,7 +29598,7 @@
       "picked": "已选择 {{count}} 个",
       "filter": "筛选 bots",
       "pickTwo": "请至少选择 2 个 bot",
-      "sameComputer": "群组中的 bots 必须位于同一台电脑上",
+      "sameComputer": "群组中的 Pi 助手必须位于同一台电脑上。",
       "pairedComputersOnly": "群组只能添加来自已配对电脑的 bots",
       "needsLocalBot": "此群组至少需要一个位于这台电脑上的 bot",
       "thisComputer": "这台电脑",
@@ -29670,7 +29911,7 @@
       "agents": "它的 {{n}} 个智能体会继续运行，并为该 bot 工作",
       "newBot": "新建 bot…",
       "newBotNote": "为此工作区设置一个 bot",
-      "pick": "Bots",
+      "pick": "Pi 助手",
       "hasIt": "当前持有",
       "goal": "希望它如何处理这个工作区？",
       "optional": "（可选）",
@@ -29690,11 +29931,13 @@
       "sortRecent": "最近",
       "sortName": "名称",
       "sortManualDescription": "拖动 bots 进行排列。新 bots 会放在最上方",
-      "sortSmartDescription": "需要你处理的 bots 优先，其次按最近活动排序",
+      "sortSmartDescription": "需要你处理的 Pi 助手优先，其次按最近活动排序。",
       "hidePaused": "隐藏已暂停的 bots",
       "hideSleepingBotsAria": "隐藏没有运行中任务、没有待你处理事项、也没有未读内容的 bots",
       "hideSleepingWorkers": "隐藏休眠的工作者",
-      "hideSleepingWorkersAria": "隐藏没有任何内容在运行的 bot 工作者工作区"
+      "hideSleepingWorkersAria": "隐藏没有任何内容在运行的 bot 工作者工作区",
+      "hideSleepingBots": "隐藏休眠中的 Pi 助手",
+      "noneMatch": "没有符合这些筛选条件的 Pi 助手。"
     },
     "lookSteps": {
       "slackThread": "Slack 话题",
@@ -29979,14 +30222,14 @@
       "scrollLeft": "向左滚动 · 隐藏 {{amount}} 个",
       "scrollRight": "向右滚动 · 隐藏 {{amount}} 个",
       "title": "Pi 助手",
-      "newBot": "新建 bot",
+      "newBot": "新建 Pi 助手",
       "startFromScratch": "从空白开始",
-      "emptyCardTitle": "你的 AI 队友",
+      "emptyCardTitle": "你的 Pi 助手",
       "emptySkip": "跳过",
       "expand": "展开 Pi 助手",
       "collapse": "折叠 Pi 助手",
-      "summary": "{{action}}，{{total}} 个 bot，{{attention}} 个需要你，{{unread}} 个未读，{{working}} 个工作中",
-      "new": "新建 bot 或群组",
+      "summary": "{{action}}，{{total}} 个 Pi 助手，{{attention}} 个需要你，{{unread}} 个未读，{{working}} 个工作中",
+      "new": "新建 Pi 助手或群组",
       "expandAll": "展开所有 Pi 助手",
       "collapseAll": "折叠所有 Pi 助手"
     },
@@ -31000,12 +31243,29 @@
     "itemNoLongerNeedsYou": "不再需要你",
     "accessContextExpires": "访问请求 · {{source}} · {{left}} 后过期",
     "toDo": "待办",
-    "rowCount_other": "{{count}} 项"
+    "rowCount_other": "{{count}} 项",
+    "pickedCountSuffix": "已选"
   },
   "workspaceCleanup": {
     "removal": {
       "gitUnconfirmed": "无法通过 Git 确认，因此未能完成清理",
       "replacementCheckoutKept": "新的仓库副本正在使用此文件夹，因此保留了该文件夹"
     }
+  },
+  "palette": {
+    "actions": {
+      "newPiChat": "新建 Pi 聊天",
+      "newPiChatDescription": "在当前工作区开始一个 Pi 对话。",
+      "openTerminal": "打开终端",
+      "openTerminalDescription": "在当前工作区打开一个真正的终端标签页（高级）。",
+      "switchTheme": "切换主题预设",
+      "switchThemeDescription": "在 Pih Monochrome 和 Prism 主题预设之间循环切换。",
+      "switchToTerminal": "切换到终端",
+      "switchToTerminalDescription": "切换到当前工作区中打开的终端标签页。"
+    },
+    "description": "搜索 Pi 会话、工作区、任务、设置和命令",
+    "placeholder": "搜索 Pi、工作区和命令",
+    "recentPiSessionsHeader": "最近的 Pi 会话和终端",
+    "title": "命令面板"
   }
 }
