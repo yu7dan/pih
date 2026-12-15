@@ -60,7 +60,7 @@ export function WorktreeJumpPaletteSurface({
   const scopeHintId = 'worktree-jump-palette-bot-scope-hint'
   const placeholder = scoped
     ? t('bots.palette.scopedPlaceholder', 'Search bots...')
-    : t('auto.components.WorktreeJumpPalette.4ee378034d', 'Jump to...')
+    : t('palette.placeholder', 'Search Pi, workspaces, and commands')
   const paletteDialog = (
     <CommandDialog
       open={controller.visible}
@@ -68,16 +68,16 @@ export function WorktreeJumpPaletteSurface({
       shouldFilter={false}
       onOpenAutoFocus={controller.handleOpenAutoFocus}
       onCloseAutoFocus={controller.handleCloseAutoFocus}
-      title={t('auto.components.WorktreeJumpPalette.4ee378034d', 'Jump to...')}
+      title={t('palette.title', 'Command palette')}
       description={
         botsEnabled
           ? t(
               'bots.palette.description',
-              'Search bots, chats, terminals, workspaces, tasks, settings, and actions'
+              'Search Pi sessions, workspaces, tasks, commands, bots, and terminals'
             )
           : t(
-              'auto.components.WorktreeJumpPalette.2770f02910',
-              'Search chats, terminals, workspaces, tasks, settings, and actions'
+              'palette.description',
+              'Search Pi sessions, workspaces, tasks, settings, and commands'
             )
       }
       surface="palette"

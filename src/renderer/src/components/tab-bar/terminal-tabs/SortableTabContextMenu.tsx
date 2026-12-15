@@ -16,6 +16,8 @@ import { CopyTabIdMenuItem } from '../pane-actions/CopyTabIdMenuItem'
 import { useAllowAutoClose } from './use-allow-auto-close'
 import { CloseSplitPaneMenuItem } from '../pane-actions/CloseSplitPaneMenuItem'
 import { TabColorPickerRow } from './TabColorPickerRow'
+import { openOrSwitchTerminalInGroup } from '../../terminal/tabs/on-demand/switch-to-terminal'
+import { showClientCreationActionError } from '@/lib/workspace/creation/surface-policy/client-creation-action-error'
 
 type SortableTabContextMenuProps = {
   tab: Pick<TerminalTab, 'id' | 'worktreeId' | 'color'>
@@ -110,17 +112,25 @@ export function SortableTabContextMenu({
         splitDownShortcut={splitDownShortcut}
         showTerminalSplit={canSplitTerminal}
       />
+      <ContextMenuSeparator />
+      <ContextMenuItem
+        onSelect={() => {
+          void openOrSwitchTerminalInGroup(tab.worktreeId, groupId).catch(
+            showClientCreationActionError
+          )
+        }}
+      >
+        <SquareTerminal className="size-3.5 shrink-0" />
+        {t('components.tab.bar.SortableTabContextMenu.switchToTerminal', 'Switch to terminal')}
+      </ContextMenuItem>
       {showTerminalViewSwitch ? (
-        <>
-          <ContextMenuSeparator />
-          <ContextMenuItem onSelect={onToggleViewMode}>
-            <SquareTerminal className="size-3.5 shrink-0" />
-            {t(
-              'components.tab.bar.SortableTabContextMenu.switchToTerminalView',
-              'Continue in terminal'
-            )}
-          </ContextMenuItem>
-        </>
+        <ContextMenuItem onSelect={onToggleViewMode}>
+          <SquareTerminal className="size-3.5 shrink-0" />
+          {t(
+            'components.tab.bar.SortableTabContextMenu.switchToTerminalView',
+            'Continue in terminal'
+          )}
+        </ContextMenuItem>
       ) : null}
       {/* Moving a chat to the terminal retires its tab, so a tab that stays open cannot move. */}
       {closable && canContinueInTerminal ? (

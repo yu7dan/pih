@@ -1,4 +1,5 @@
 import { defineFixture } from '../../component-fixtures/component-fixture'
+import { applyPihTheme } from '@/app-shell/appearance/pih-theme'
 import { useAppStore } from '@/store'
 import type { Repo } from '../../../../shared/repository/repo-types'
 import type { Tab } from '../../../../shared/workspace-layout/tab-groups/tab-types'
@@ -368,4 +369,20 @@ export const taskSelected = defineFixture({
       await new Promise((resolve) => setTimeout(resolve, 40))
     }
   }
+})
+
+export const commandPaletteMonochrome = empty
+
+export const commandPalettePrismObsidian = defineFixture({
+  width: 900,
+  store,
+  setup: () => applyPihTheme('obsidian-dark', { dark: true }),
+  render: () => <WorktreeJumpPalette />
+})
+
+export const commandPalettePrismDaylight = defineFixture({
+  width: 900,
+  store,
+  setup: () => applyPihTheme('daylight-crystal', { dark: false }),
+  render: () => <WorktreeJumpPalette />
 })

@@ -112,10 +112,7 @@ export function useWorktreeJumpPaletteListEntries({
         type: 'section-header',
         label: hasQuery
           ? t('auto.components.WorktreeJumpPalette.50a1d11d5b', 'Open Tabs')
-          : t(
-              'auto.components.WorktreeJumpPalette.recentChatsTerminalsHeader',
-              'Recent Chats & Terminals'
-            )
+          : t('palette.recentPiSessionsHeader', 'Recent Pi sessions & terminals')
       })
     }
     const pushWorktreesHeader = (idSuffix = ''): void => {
