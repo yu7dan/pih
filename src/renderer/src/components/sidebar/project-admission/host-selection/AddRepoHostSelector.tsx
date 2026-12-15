@@ -143,11 +143,11 @@ export function AddRepoHostSelector({
                             onAddWslHost
                               ? t(
                                   'auto.components.sidebar.AddRepoHostSelector.addRemoteHostDetailWithWsl',
-                                  'SSH host, Orca server, or WSL distro'
+                                  'SSH host, Pih server, or WSL distro'
                                 )
                               : t(
                                   'auto.components.sidebar.AddRepoHostSelector.addRemoteHostDetail',
-                                  'SSH host or Orca server'
+                                  'SSH host or Pih server'
                                 )
                           }
                         >
@@ -197,7 +197,7 @@ export function AddRepoHostSelector({
                         <FilePathCursorTooltip
                           path={t(
                             'auto.components.sidebar.AddRepoHostSelector.addRemoteServerDetail',
-                            'Orca on another computer, no SSH needed.'
+                            'Pih on another computer, no SSH needed.'
                           )}
                         >
                           <button
@@ -230,7 +230,7 @@ export function AddRepoHostSelector({
                         <FilePathCursorTooltip
                           path={t(
                             'auto.components.sidebar.AddRepoHostSelector.addWslHostDetailNative',
-                            'Run an Orca server inside a WSL 2 distro.'
+                            'Run a Pih server inside a WSL 2 distro.'
                           )}
                         >
                           <button

@@ -63,7 +63,7 @@ const LINEAR_ADAPTER: HostIntegrationAdapter<
   updateHostToChange: (t, host) =>
     t(
       'components.integrations.linear.updateHostToChange',
-      'Update Orca on {{host}} to change its Linear access from here.',
+      'Update Pih on {{host}} to change its Linear access from here.',
       { host }
     ),
   hostUnreachable: (t, host) =>

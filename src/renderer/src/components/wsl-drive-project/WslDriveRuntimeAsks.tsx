@@ -62,7 +62,7 @@ function GlobalDefaultAsk({
           <p className="text-xs leading-snug text-muted-foreground">
             {t(
               'wslDriveRuntimeAsk.global.why',
-              'New projects run in WSL by default. Orca is ending support for running agents in WSL for projects on Windows drives, so new projects should run on Windows, where agents may need you to sign in again. Projects that use WSL now keep it, and keep their agent sign-ins, until you choose for each one.'
+              'New projects run in WSL by default. Pih is ending support for running agents in WSL for projects on Windows drives, so new projects should run on Windows, where agents may need you to sign in again. Projects that use WSL now keep it, and keep their agent sign-ins, until you choose for each one.'
             )}
           </p>
           {moved.map(({ projectId, name, from, to }) => (

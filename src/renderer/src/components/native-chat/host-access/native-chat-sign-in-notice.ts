@@ -31,7 +31,7 @@ export function nativeChatNotSignedInSentence(
     if (setup?.switchedToSignInAccount) {
       return t(
         'components.native-chat.signInNotice.switchedAccountNotSignedIn',
-        "Orca switched this chat to {{account}}, which isn't signed in.",
+        "Pih switched this chat to {{account}}, which isn't signed in.",
         { account }
       )
     }

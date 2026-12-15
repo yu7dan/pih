@@ -101,7 +101,7 @@ export function WslDriveRuntimeProjectAsk({
       })
     } catch {
       setStep({ kind: 'ask' })
-      toast.error(t('wslDriveProject.checkFailed', 'Orca could not check this project.'))
+      toast.error(t('wslDriveProject.checkFailed', 'Pih could not check this project.'))
     }
   }
   const convert = async (preview: WslDriveProjectPreview): Promise<void> => {
@@ -129,7 +129,7 @@ export function WslDriveRuntimeProjectAsk({
           toast.error(
             t(
               'wslDriveRuntimeAsk.project.lineEndingsFailed',
-              'Orca could not set core.autocrlf in this repo.'
+              'Pih could not set core.autocrlf in this repo.'
             )
           )
         })
@@ -187,7 +187,7 @@ export function WslDriveRuntimeProjectAsk({
           <p className="text-muted-foreground">
             {t(
               'wslDriveRuntimeAsk.project.why',
-              '{{name}} is on a Windows drive but runs in {{distro}}. Orca is ending support for that, so run it on Windows instead (recommended). Agents may need you to sign in again on Windows.',
+              '{{name}} is on a Windows drive but runs in {{distro}}. Pih is ending support for that, so run it on Windows instead (recommended). Agents may need you to sign in again on Windows.',
               { name, distro }
             )}
           </p>

@@ -63,11 +63,7 @@ function blockedRecordLine(record: WslWorktreeRepairBlockedRecord, t: Translate)
     case 'missing':
       return t('wslMove.repair.blockedMissing', '{{path}} (its folder is gone)', record)
     case 'unreadable':
-      return t(
-        'wslMove.repair.blockedUnreadable',
-        '{{path}} (Orca can’t access its folder)',
-        record
-      )
+      return t('wslMove.repair.blockedUnreadable', '{{path}} (Pih can’t access its folder)', record)
     case 'out-of-reach':
       return t('wslMove.repair.blockedOutOfReach', '{{path}} (this Git can’t reach it)', record)
     case 'other-repo':
@@ -105,7 +101,7 @@ export function reportWslWorktreeRepairThrew(t: Translate = translate): void {
   toast.error(
     t(
       'wslMove.repair.failed',
-      'Orca couldn’t repair these worktrees. Nothing was deleted. Check them with git worktree list, then try again.'
+      'Pih couldn’t repair these worktrees. Nothing was deleted. Check them with git worktree list, then try again.'
     )
   )
 }

@@ -130,11 +130,11 @@ function typeCopy(
       return context.totalCount === undefined
         ? t(
             'projectViews.error.tooLargeUnknownCount',
-            "This view has too many items to render in Orca. Narrow the view's filter on GitHub."
+            "This view has too many items to render in Pih. Narrow the view's filter on GitHub."
           )
         : t(
             'projectViews.error.tooLargeCount',
-            "This view has {{count}} items — too large to render in Orca. Narrow the view's filter on GitHub.",
+            "This view has {{count}} items — too large to render in Pih. Narrow the view's filter on GitHub.",
             {
               count: context.totalCount,
               defaultValue_one:
@@ -145,7 +145,7 @@ function typeCopy(
       // Older hosts may still reject roadmaps; keep the explanation independent of the requested layout.
       return t(
         'projectViews.unsupported.description',
-        'Orca renders table, board, and roadmap project views. This view uses a layout it cannot render yet.'
+        'Pih renders table, board, and roadmap project views. This view uses a layout it cannot render yet.'
       )
     case 'schema_drift':
       return error.detail

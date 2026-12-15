@@ -55,11 +55,9 @@ function getHostMetadata(host: SidebarHostOption, t: Translate = translate): str
   const relayed = relayedWslHostOf(host.id)
   if (relayed?.needsUpdate) {
     // The only fix is on the machine that runs it: say so instead of showing no projects.
-    return t(
-      'hosts.relayedWsl.needsUpdate',
-      'Update Orca on {{distro}} to open its projects here',
-      { distro: relayed.distro }
-    )
+    return t('hosts.relayedWsl.needsUpdate', 'Update Pih on {{distro}} to open its projects here', {
+      distro: relayed.distro
+    })
   }
   const presenceLabel =
     host.presence === 'active'
