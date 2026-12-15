@@ -24,7 +24,8 @@ export function CompanionOverlay({ species }: { species: CompanionSpecies }): Re
       return
     }
     let tick = 0
-    let intervalId: number | null = null
+    let frameId: number | null = null
+    let lastPaintAt = 0
     let pageVisible =
       typeof document === 'undefined' ? true : document.visibilityState === 'visible'
     let onScreen = true
@@ -33,20 +34,29 @@ export function CompanionOverlay({ species }: { species: CompanionSpecies }): Re
       drawCompanionFrame(canvas, species, tick, still)
     }
     const stop = (): void => {
-      if (intervalId !== null) {
-        window.clearInterval(intervalId)
-        intervalId = null
+      if (frameId !== null) {
+        window.cancelAnimationFrame(frameId)
+        frameId = null
       }
     }
     const shouldRun = (): boolean => !still && pageVisible && onScreen
-    const start = (): void => {
-      if (intervalId !== null || !shouldRun()) {
+    const onFrame = (now: number): void => {
+      frameId = null
+      if (!shouldRun()) {
         return
       }
-      intervalId = window.setInterval(() => {
+      if (now - lastPaintAt >= COMPANION_TICK_MS) {
+        lastPaintAt = now
         tick += 1
         paint()
-      }, COMPANION_TICK_MS)
+      }
+      start()
+    }
+    const start = (): void => {
+      if (frameId !== null || !shouldRun()) {
+        return
+      }
+      frameId = window.requestAnimationFrame(onFrame)
     }
     const sync = (): void => {
       stop()

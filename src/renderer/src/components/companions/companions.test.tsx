@@ -83,20 +83,20 @@ describe('companions preference', () => {
     }
   })
 
-  it('cleans up timers, observers and canvas backing size on unmount', () => {
+  it('cleans up animation frames, observers and canvas backing size on unmount', () => {
     const restore = stubReducedMotion(false)
-    const setIntervalSpy = vi.spyOn(window, 'setInterval')
-    const clearIntervalSpy = vi.spyOn(window, 'clearInterval')
+    const requestFrameSpy = vi.spyOn(window, 'requestAnimationFrame').mockImplementation(() => 1)
+    const cancelFrameSpy = vi.spyOn(window, 'cancelAnimationFrame')
     try {
       const { container, unmount } = render(<CompanionsCorner />)
       const canvas = container.querySelector<HTMLCanvasElement>('[data-companions-canvas]')
       expect(canvas).not.toBeNull()
       expect(canvas?.width).toBeGreaterThan(0)
       expect(FakeIntersectionObserver.instances).toHaveLength(1)
-      expect(setIntervalSpy).toHaveBeenCalled()
+      expect(requestFrameSpy).toHaveBeenCalled()
 
       unmount()
-      expect(clearIntervalSpy).toHaveBeenCalled()
+      expect(cancelFrameSpy).toHaveBeenCalledWith(1)
       expect(FakeIntersectionObserver.instances[0]?.disconnect).toHaveBeenCalled()
       expect(canvas?.width).toBe(0)
       expect(canvas?.height).toBe(0)
@@ -105,21 +105,21 @@ describe('companions preference', () => {
     }
   })
 
-  it('does not start an interval under reduced motion or reduced effects', () => {
+  it('does not schedule animation frames under reduced motion or reduced effects', () => {
     const restore = stubReducedMotion(true)
-    const setIntervalSpy = vi.spyOn(window, 'setInterval')
+    const requestFrameSpy = vi.spyOn(window, 'requestAnimationFrame')
     try {
       render(<CompanionsCorner />)
-      expect(setIntervalSpy).not.toHaveBeenCalled()
+      expect(requestFrameSpy).not.toHaveBeenCalled()
     } finally {
       restore()
     }
     cleanup()
-    setIntervalSpy.mockClear()
+    requestFrameSpy.mockClear()
     document.documentElement.setAttribute('data-reduce-effects', '')
     try {
       render(<CompanionsCorner />)
-      expect(setIntervalSpy).not.toHaveBeenCalled()
+      expect(requestFrameSpy).not.toHaveBeenCalled()
     } finally {
       document.documentElement.removeAttribute('data-reduce-effects')
     }
