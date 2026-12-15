@@ -213,6 +213,89 @@ const promptTurn = () => {
   isStreaming = false
 }
 
+// Streaming probe reply: realistic token-sized deltas over a few seconds, with the markdown
+// constructs that change structure while streaming (bold, lists, a code fence, a table).
+const STREAM_PROBE_TEXT = [
+  '## Streaming probe',
+  '',
+  'Pih should draw this reply **smoothly**, word by word, without re-fading text that is already on screen. It mixes the constructs that reshape markdown while it streams: `inline code`, **bold runs**, _emphasis_, and [a link](https://example.com).',
+  '',
+  'Here is what the probe checks:',
+  '',
+  "1. Words appear at the model's pace with a short, even smoothing buffer.",
+  '2. A paragraph that becomes a list does not flash the earlier words.',
+  '3. The view follows the bottom without jumping a whole line at a time.',
+  '',
+  '```ts',
+  'export function reveal(text: string, shown: number): string {',
+  '  // Only the growing tail should change between frames.',
+  '  return text.slice(0, shown)',
+  '}',
+  '```',
+  '',
+  '| Signal | Before | Target |',
+  '| --- | --- | --- |',
+  '| Re-faded words | many | none |',
+  '| Step render | grows with length | constant |',
+  '| Scroll | jumps | glides |',
+  '',
+  'A longer closing paragraph keeps streaming after the table so the probe can watch the cost of each step as the reply grows and the view follows it down. '
+    .repeat(18)
+    .trim(),
+  '',
+  'That is the end of the streaming probe.'
+].join('\n')
+
+function streamTokens(text) {
+  const tokens = []
+  let index = 0
+  let seed = 7
+  while (index < text.length) {
+    seed = (seed * 9301 + 49297) % 233280
+    const size = 2 + Math.floor((seed / 233280) * 6)
+    tokens.push(text.slice(index, index + size))
+    index += size
+  }
+  return tokens
+}
+
+const streamProbeTurn = () => {
+  isStreaming = true
+  messageTimestamp = Date.now()
+  write({ type: 'agent_start' })
+  write({ type: 'message_start', message: assistantMessage('', '') })
+  const tokens = streamTokens(STREAM_PROBE_TEXT)
+  let text = ''
+  let index = 0
+  const step = () => {
+    if (!isStreaming) {
+      return
+    }
+    // About 60 tokens/s with jitter, like a fast hosted model.
+    const burst = 1 + (index % 3 === 0 ? 1 : 0)
+    for (let n = 0; n < burst && index < tokens.length; n += 1) {
+      const delta = tokens[index]
+      index += 1
+      text += delta
+      write({
+        type: 'message_update',
+        assistantMessageEvent: { type: 'text_delta', contentIndex: 0, delta },
+        message: assistantMessage(text, '')
+      })
+    }
+    if (index < tokens.length) {
+      setTimeout(step, 14 + (index % 5) * 6)
+      return
+    }
+    write({ type: 'message_end', message: assistantMessage(text, '') })
+    write({ type: 'turn_end', message: assistantMessage(text, '') })
+    write({ type: 'agent_end' })
+    write({ type: 'agent_settled' })
+    isStreaming = false
+  }
+  setTimeout(step, 120)
+}
+
 readline.createInterface({ input: process.stdin, crlfDelay: Infinity }).on('line', (line) => {
   let request
   try {
@@ -256,7 +339,11 @@ readline.createInterface({ input: process.stdin, crlfDelay: Infinity }).on('line
   } else if (request.type === 'prompt') {
     append({ event: 'prompt', message: request.message ?? '' })
     reply(request, {})
-    promptTurn()
+    if (String(request.message ?? '').includes('STREAM_PROBE')) {
+      streamProbeTurn()
+    } else {
+      promptTurn()
+    }
   } else if (request.type === 'bash') {
     const command = typeof request.command === 'string' ? request.command : ''
     append({ event: 'bash', command })

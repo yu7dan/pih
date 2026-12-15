@@ -145,6 +145,34 @@ export function createSurfaceRunner({ page, outDir, onlyIds, log, repoPath, crea
     await page.waitForTimeout(400)
   }
 
+  /** Makes a bot over runtime RPC and opens its Home chat from the sidebar; returns once its composer shows. */
+  async function openProbeBotChat() {
+    const created = await page.evaluate(async () => {
+      const result = await window.api.runtime.call({
+        method: 'bots.create',
+        params: { name: 'Stream Probe' }
+      })
+      return result
+    })
+    log(`bot create: ${JSON.stringify(created).slice(0, 200)}`)
+    const row = page.getByText('Stream Probe', { exact: true }).first()
+    await row.waitFor({ state: 'visible', timeout: 30_000 })
+    await row.click({ force: true })
+    const chat = page.locator('[data-native-chat-root="true"]').last()
+    await chat.waitFor({ state: 'visible', timeout: 30_000 })
+    await chat.getByRole('textbox').last().waitFor({ state: 'visible', timeout: 30_000 })
+    // Let the bot's first turn (if any) settle before probing.
+    await page.waitForTimeout(4_000)
+  }
+
+  async function sendPromptText(text) {
+    const chat = page.locator('[data-native-chat-root="true"]').last()
+    const composer = chat.getByRole('textbox').last()
+    await composer.click({ force: true })
+    await page.keyboard.type(text)
+    await page.keyboard.press('Enter')
+  }
+
   async function sendPiPrompt() {
     const chat = page.locator('[data-native-chat-root="true"]').last()
     const composer = chat.getByRole('textbox').last()
@@ -453,6 +481,9 @@ export function createSurfaceRunner({ page, outDir, onlyIds, log, repoPath, crea
   }
 
   return {
+    sendPromptText,
+    openProbeBotChat,
+    setTheme,
     seedWorkspaceAndPiChat,
     openPiChat,
     sendPiPrompt,

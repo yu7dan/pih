@@ -29,6 +29,7 @@ import path from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 import { killGroup, killListenersOnPort, killProcessesMatching } from './cdp-process.mjs'
 import { createSurfaceRunner } from './cdp-surfaces.mjs'
+import { runStreamProbes } from './cdp-stream-probe.mjs'
 import { designQaDir, parseFlags, repoRoot, defaultOutDir, resolveCdpThemes } from './lib.mjs'
 
 const require = createRequire(import.meta.url)
@@ -572,6 +573,7 @@ async function main() {
         await surfaces.seedWorkspaceAndPiChat()
         manifest.seeded = true
         await surfaces.openPiChat()
+        await runStreamProbes({ page, surfaces, themes, onlyIds, manifest, outDir, log })
         if (!onlyIds || onlyIds.has('pi-chat')) {
           await surfaces.sendPiPrompt()
         }
@@ -584,8 +586,10 @@ async function main() {
         manifest.failures.push({ id: 'seed-workspace-pi-chat', error: message })
         log(`seed/open Pi chat failed: ${message}`)
       }
-      for (const theme of themes) {
-        await surfaces.captureTheme(theme, manifest)
+      if (![...(onlyIds ?? [])].every((id) => id.startsWith('stream-probe')) || !onlyIds) {
+        for (const theme of themes) {
+          await surfaces.captureTheme(theme, manifest)
+        }
       }
     }
 
