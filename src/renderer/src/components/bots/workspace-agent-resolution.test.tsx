@@ -606,7 +606,7 @@ describe('workspace-scoped agent resolution', () => {
               excludedTabId={null}
               menuOpen
               menuOptions={[]}
-              botHome={{ bot: agentInView, agents: [{ agent: 'pi' }, { agent: 'pi' }] }}
+              botHome={{ bot: agentInView, agents: [{ agent: 'pi' }] }}
               onOpenDefaultTerminal={() => {}}
               onOpenEntry={async () => {}}
               onSelectMenuOption={() => {}}
