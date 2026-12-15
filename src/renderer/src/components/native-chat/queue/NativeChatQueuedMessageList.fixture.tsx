@@ -201,6 +201,16 @@ export const interruptsTurn = defineFixture({
   render: () => <Pane queue={controller(cards(3), false, true)} height={700} />
 })
 
+const reorderQueue: StructuredAgentSessionQueuedMessagesController = {
+  ...controller(cards(3)),
+  reorder: { scope: 'queue-fixture', pending: false, move: noop }
+}
+
+export const reorderable = defineFixture({
+  width: 560,
+  render: () => <Pane queue={reorderQueue} height={700} />
+})
+
 export const paused = defineFixture({
   width: 560,
   render: () => <Pane queue={controller(cards(3), true)} height={700} />
