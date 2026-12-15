@@ -10,6 +10,5 @@ export function selectOnboardingWorkspaceName(state: AppState): string | null {
   if (!workspace) {
     return null
   }
-  const record = workspace as { displayName?: string; name?: string }
-  return record.displayName ?? record.name ?? null
+  return workspace.displayName ?? ('name' in workspace ? String(workspace.name) : null)
 }

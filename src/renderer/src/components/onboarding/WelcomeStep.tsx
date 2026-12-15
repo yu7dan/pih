@@ -53,13 +53,7 @@ export function WelcomeStep({
           </p>
         ) : (
           <div className="flex flex-wrap items-center gap-3">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              className="gap-2"
-              onClick={onAddProject}
-            >
+            <Button type="button" variant="outline" size="sm" onClick={onAddProject}>
               <FolderPlus className="size-3.5" />
               {t('components.onboarding.welcome.addProject', 'Add your first project')}
             </Button>

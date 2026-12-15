@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest'
+import { Circle } from 'lucide-react'
 import type { CmdJQuickAction } from '@/components/cmd-j/quick-actions'
 import { mergePiFirstPaletteActions } from './pi-first-palette-actions'
 
@@ -9,7 +10,7 @@ function stubAction(id: string): CmdJQuickAction {
     kind: 'action',
     title: id,
     description: '',
-    icon: (() => null) as unknown as CmdJQuickAction['icon'],
+    icon: Circle,
     verbKeywords: [],
     isAvailable: () => ({ available: true }),
     run: async () => ({ status: 'ok' })
