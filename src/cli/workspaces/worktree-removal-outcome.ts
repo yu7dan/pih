@@ -27,7 +27,7 @@ function formatOutcome(
   }
   // Hosts that predate waiting answer on acceptance.
   if (value.removing) {
-    return 'removed: false\nOrca is still deleting the checkout in the background.'
+    return 'removed: false\nPih is still deleting the checkout in the background.'
   }
   return value.removed === true ? 'removed: true' : 'Removal is not confirmed.'
 }

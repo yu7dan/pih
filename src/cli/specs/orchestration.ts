@@ -10,7 +10,7 @@ const REPLY_FLAGS = ['id', 'body', 'body-file', 'run', 'from', 'on', 'retry-requ
 export const ORCHESTRATION_COMMAND_SPECS: CommandSpec[] = [
   {
     path: ['orchestration', 'run-create'],
-    summary: 'Create and bind a lightweight orchestration Run',
+    summary: 'Create and bind a lightweight multi-task collaboration Run',
     usage:
       'pih orchestration run-create --objective <text> [--from <handle>] [--retry-request <id>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'objective', 'from', 'retry-request'],
@@ -40,20 +40,20 @@ export const ORCHESTRATION_COMMAND_SPECS: CommandSpec[] = [
   },
   {
     path: ['orchestration', 'run-list'],
-    summary: 'List lightweight orchestration Runs',
+    summary: 'List lightweight multi-task collaboration Runs',
     usage: 'pih orchestration run-list [--limit <n>] [--cursor <cursor>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'limit', 'cursor']
   },
   {
     path: ['orchestration', 'run-show'],
-    summary: 'Show one lightweight orchestration Run',
+    summary: 'Show one lightweight multi-task collaboration Run',
     usage: 'pih orchestration run-show --id <run_id> [--removed] [--cursor <cursor>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'id', 'removed', 'cursor']
   },
   ORCHESTRATION_SEND_COMMAND_SPEC,
   {
     path: ['orchestration', 'check'],
-    summary: "Check this agent's messages",
+    summary: "Check this Pi session's messages",
     usage:
       'pih orchestration check [--terminal <handle>] [--run <run_id>] [--ack <delivery_id>] [--unread | --peek | --all] [--types <type,...>] [--format] [--wait] [--timeout-ms <n>] [--retry-request <id>] [--json]\n' +
       "  default: return the bound Run's oldest unread FIFO batch and mark it handled.\n" +
@@ -113,7 +113,7 @@ export const ORCHESTRATION_COMMAND_SPECS: CommandSpec[] = [
   },
   {
     path: ['orchestration', 'task-create'],
-    summary: 'Create an orchestration task',
+    summary: 'Create a multi-task collaboration task',
     usage:
       'pih orchestration task-create (--spec <text> | --spec-file <path|->) [--task-title <text>] [--display-name <text>] [--deps <json_array>] [--parent <task_id>] [--run <run_id>] [--from <handle>] [--retry-request <id>] [--json]',
     allowedFlags: [
@@ -132,7 +132,7 @@ export const ORCHESTRATION_COMMAND_SPECS: CommandSpec[] = [
   },
   {
     path: ['orchestration', 'task-list'],
-    summary: 'List orchestration tasks',
+    summary: 'List multi-task collaboration tasks',
     usage:
       'pih orchestration task-list [--status <status>] [--ready] [--brief] [--run <run_id>] [--from <handle>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'status', 'ready', 'brief', 'run', 'from'],
@@ -143,7 +143,7 @@ export const ORCHESTRATION_COMMAND_SPECS: CommandSpec[] = [
   },
   {
     path: ['orchestration', 'task-update'],
-    summary: 'Update a task status or passive worker note',
+    summary: 'Update a task status or passive Pi subtask note',
     usage:
       'pih orchestration task-update [--id <task_id>] (--status <status> [--result <text>] | --note <text> | --note-file <path|->) [--run <run_id>] [--from <handle>] [--dispatch-capability <token>] [--retry-request <id>] [--json]',
     allowedFlags: [
@@ -169,7 +169,7 @@ export const ORCHESTRATION_COMMAND_SPECS: CommandSpec[] = [
   ...ORCHESTRATION_WORKER_COMMAND_SPECS,
   {
     path: ['orchestration', 'dispatch'],
-    summary: 'Dispatch a task to a terminal',
+    summary: 'Dispatch a Pi subtask task to a terminal',
     usage:
       'pih orchestration dispatch --task <task_id> --to <handle> [--from <handle>] [--run <run_id>] [--inject] [--dry-run] [--return-preamble] [--retry-request <id>] [--json]',
     allowedFlags: [
@@ -187,7 +187,7 @@ export const ORCHESTRATION_COMMAND_SPECS: CommandSpec[] = [
   },
   {
     path: ['orchestration', 'request-show'],
-    summary: 'Ask whether one orchestration mutation request already took effect',
+    summary: 'Ask whether one multi-task collaboration mutation request already took effect',
     usage: 'pih orchestration request-show --request <request_id> [--on <server>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'request', 'on'],
     notes: [

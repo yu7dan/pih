@@ -21,7 +21,7 @@ export const LINEAR_COMMAND_SPECS: CommandSpec[] = [
   },
   {
     path: ['linear', 'issue'],
-    summary: 'Read Linear issue context for agents',
+    summary: 'Read Linear issue context for Pi',
     usage:
       'pih linear issue [<id>] [--current] [--comments] [--children] [--depth <n>] [--attachments] [--relations] [--activity] [--full] [--workspace <id>] [--json]',
     allowedFlags: [

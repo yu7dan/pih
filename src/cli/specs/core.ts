@@ -97,7 +97,7 @@ export const CORE_COMMAND_SPECS: CommandSpec[] = [
   },
   {
     path: ['worktree', 'ps'],
-    summary: 'Show a compact orchestration summary across worktrees',
+    summary: 'Show a compact multi-task collaboration summary across worktrees',
     usage: 'pih worktree ps [--since <age>] [--limit <n>] [--agent-wait] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'since', 'limit', 'agent-wait'],
     notes: [

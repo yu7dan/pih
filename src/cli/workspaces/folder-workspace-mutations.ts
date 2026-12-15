@@ -150,7 +150,7 @@ export async function removeIfFolderWorkspace(
   printResult(
     result,
     json,
-    () => 'removed: true\nOrca no longer lists this folder workspace; the folder stays on disk.'
+    () => 'removed: true\nPih no longer lists this folder workspace; the folder stays on disk.'
   )
   return true
 }

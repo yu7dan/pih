@@ -952,8 +952,8 @@
         "off": "Chat UI is off",
         "agents": "Default launch mode per agent",
         "agentsDescription": "Choose whether each agent opens in Chat UI or its CLI.",
-        "chatDescription": "New agents will launch in chat mode by default.",
-        "cliDescription": "New agents will launch as CLI by default.",
+        "chatDescription": "New Pi sessions will launch in chat mode by default.",
+        "cliDescription": "New Pi sessions will launch as CLI by default.",
         "turnOn": "Turn on",
         "turnOff": "Turn off",
         "toggle": "Use Chat UI by default"
@@ -1558,7 +1558,7 @@
       "actions": {
         "tab": {
           "newAgentNamed": "New {{agent}} tab",
-          "newAgent": "New agent tab (default agent)"
+          "newAgent": "New Pi tab"
         }
       },
       "filters": {
@@ -1569,7 +1569,7 @@
       "conflict": "{{binding}} conflicts with {{titles}}.",
       "dashboardOff": "Dashboard is off",
       "groups": {
-        "agents": "Agents",
+        "agents": "Pi",
         "browser": "Browser",
         "chat": "Chat",
         "editors": "Editors",
@@ -1580,7 +1580,7 @@
         "tabNavigation": "Tab Navigation",
         "tabs": "Tabs",
         "terminalPanes": "Terminal Panes",
-        "bots": "Bots"
+        "bots": "Assistants"
       },
       "keybindingsPathFallback": "~/.pih/keybindings.json"
     },
@@ -1831,8 +1831,8 @@
       "comingSoon": "Coming soon",
       "pageTitle": "Bots > {{name}}",
       "fileSaveFailed": "Couldn't save the file",
-      "title": "Bots",
-      "description": "Your AI teammate with a name, memory and automations.",
+      "title": "Assistants",
+      "description": "Pi assistants with a name, memory and automations.",
       "slackConnected": "Connected",
       "permissionDefaultShort": "Default",
       "permissionDefaultTooltip": "From Settings → Agents",
@@ -2963,6 +2963,23 @@
         "stopIncompleteLocal": "Not done: Pih couldn’t confirm the current server exited, so it did not start the update. Check pihd.log in the server’s install folder on the host before trying again.",
         "rollbackStopIncompleteLocal": "Not done: Pih couldn’t confirm the current server exited, so it did not roll back. Check pihd.log in the server’s install folder on the host before trying again."
       }
+    },
+    "aboutPih": {
+      "group": "About",
+      "title": "About Pih",
+      "description": "Version, license, and attribution.",
+      "licenseTitle": "License & attribution",
+      "licenseDescription": "Combined GPL-3.0-only license and upstream credits.",
+      "documentsTitle": "Legal documents",
+      "documentsDescription": "LICENSE, NOTICE, third-party notices, and source.",
+      "combinedLicense": "Combined work license: GPL-3.0-only",
+      "combinedLicenseDescription": "Pih is distributed as a combined work under GPL-3.0-only, with complete corresponding source publicly available.",
+      "orcaTitle": "Upstream foundation",
+      "prismTitle": "Obsidian Prism",
+      "piTitle": "Pi upstream",
+      "openDocument": "Open",
+      "sourceTitle": "Source repository",
+      "releasesTitle": "Releases"
     }
   },
   "menu": {
@@ -3008,7 +3025,11 @@
     "toggleFullScreen": "Toggle Full Screen",
     "undo": "Undo",
     "unhide": "Show All",
-    "zoom": "Zoom"
+    "zoom": "Zoom",
+    "piDocs": "Pi Documentation",
+    "pihGitHub": "Pih on GitHub",
+    "pihReleases": "Pih Releases",
+    "aboutLegal": "About & Legal..."
   },
   "tray": {
     "openOrca": "Open Pih",
@@ -4254,8 +4275,8 @@
         "6a50cdcd7c": "Voice",
         "0059bd17f3": "Enable agents to control any app on your computer.",
         "b35e92364b": "Computer Use",
-        "cd50cec5d7": "Coordinate multiple coding agents through Pih.",
-        "58a868e8e4": "Orchestration",
+        "cd50cec5d7": "Split work across Pi subtasks and bring results back.",
+        "58a868e8e4": "Multi-task collaboration",
         "7c79d3b7bf": "Optional",
         "f70ac54d38": "AI Provider Accounts",
         "4121f7a0a2": "Manage AI agents, set a default, and customize commands.",
@@ -10531,11 +10552,11 @@
           "d686e15816": "Open in apps"
         },
         "OrchestrationPane": {
-          "52e0634e2c": "Ask a coordinator agent to use orchestration for handoffs, worktree handovers, and sequential or parallel child agents.",
+          "52e0634e2c": "Ask a Pi coordinator to split work across Pi subtasks, hand off worktrees, and run sequential or parallel subtasks.",
           "ae79504732": "How to use it",
-          "9bedd2a6e5": "Enables agents to hand off context and coordinate work through Pih.",
-          "07641b9768": "Orchestration skill",
-          "2aacdb0517": "Coordinate coding agents across handoffs, worktree handovers, and child-agent work.",
+          "9bedd2a6e5": "Enables Pi coordinators and subtasks to hand off context and coordinate work through Pih.",
+          "07641b9768": "Multi-task collaboration skill",
+          "2aacdb0517": "Coordinate Pi subtasks across handoffs, worktree handovers, and child tasks.",
           "nestedWorkerDepthTitle": "Nested worker depth",
           "nestedWorkerDepthDescription": "How many generations of dispatched workers may spawn their own workers. 1 keeps the agent tree flat: a coordinator dispatches workers, and those workers do not dispatch.",
           "workerAutoReleaseTitle": "Auto-close finished workers",
@@ -10548,11 +10569,11 @@
           "coordinatorApprovalsKeywordApprove": "approve",
           "coordinatorApprovalsKeywordPermission": "permission",
           "7bc082f4de": "Copy install command",
-          "8a94078d05": "Agent orchestration"
+          "8a94078d05": "Pi multi-task collaboration"
         },
         "OrchestrationSetupCard": {
-          "e7d2a5146c": "Enables agents to hand off context and coordinate work through Pih.",
-          "2777ff0fdc": "Orchestration skill"
+          "e7d2a5146c": "Enables Pi coordinators and subtasks to hand off context and coordinate work through Pih.",
+          "2777ff0fdc": "Multi-task collaboration skill"
         },
         "OrchestrationSkillAgentCoverage": {
           "6dec5ce2d2": "Agent coverage",
@@ -17400,7 +17421,7 @@
           "ff92d15436": "Pih will notify you when agents are done or need help.",
           "b054332836": "Set up notifications",
           "f396db9f20": "Make it feel like home",
-          "198b148b3c": "Pick your default agent",
+          "198b148b3c": "Start with Pi",
           "windowsTerminalTitle": "Set Windows terminal defaults",
           "windowsTerminalSubtitle": "Choose the DEFAULT Shell for new panes and how right-click behaves in the terminal.",
           "stepOfTotal": "{{current}} of {{total}}"
@@ -21612,7 +21633,7 @@
         "dashboard": {
           "popout": {
             "window": {
-              "title": "Pih Agent Dashboard"
+              "title": "Pih Dashboard"
             }
           }
         }
@@ -21645,12 +21666,12 @@
     "onboarding": {
       "flow": {
         "stepTooltip": {
-          "agent": "Default Agent",
+          "agent": "Pi",
           "theme": "Appearance",
           "windowsTerminal": "Windows Terminal",
           "notifications": "Notifications",
           "integrations": "Integrations",
-          "agentSurface": "Chat or Terminal"
+          "agentSurface": "Pi"
         },
         "actions": {
           "addFirstProject": "Add your first project",
@@ -21658,11 +21679,11 @@
           "openingAddProject": "Opening Add Project..."
         },
         "agentSurface": {
-          "title": "How do you want to work with agents?",
-          "pickWhereAgentsOpen": "Pick where new agents open."
+          "title": "Start with Pi",
+          "pickWhereAgentsOpen": "Pi is ready in every new workspace."
         },
         "agentChat": {
-          "subtitle": "Pick a Chat UI agent. Agents without chat support open in a terminal instead."
+          "subtitle": "Pi opens as your main conversation."
         },
         "agentTerminal": {
           "subtitle": "Pih runs Pi as your coding agent. Pi opens in every new workspace."
@@ -22291,7 +22312,15 @@
         "mentionChecking": "Checking the bot's chat…",
         "clearingHold": "Clearing this chat…",
         "sendingPreviousMessage": "Sending your previous message…",
-        "sendTemporarilyBlocked": "Can't send right now — wait for the current action to finish"
+        "sendTemporarilyBlocked": "Can't send right now — wait for the current action to finish",
+        "shellPill": "Shell",
+        "shellHint": "Runs in the workspace shell, never sent to Pi",
+        "shellRunning": "running…",
+        "shellExit": "exit {{code}}",
+        "shellDone": "done",
+        "shellFailedBadge": "failed",
+        "shellDismiss": "Dismiss shell output",
+        "shellEmpty": "(no output)"
       },
       "tool": {
         "exitCode": "exit {{value0}}",
@@ -23777,12 +23806,12 @@
         "remoteOwner": "Stop or clear this from the computer it runs on",
         "alreadyStopped": "Already stopped",
         "cantStop": "Can't stop now",
-        "clearAllLabel_one": "Clear failed worker",
-        "clearAllLabel_other": "Clear all {{count}} failed workers",
-        "loadingWorker": "Loading worker…",
-        "resultUnavailable": "Worker result unavailable",
+        "clearAllLabel_one": "Clear failed Pi subtask",
+        "clearAllLabel_other": "Clear all {{count}} failed Pi subtasks",
+        "loadingWorker": "Loading Pi subtask…",
+        "resultUnavailable": "Pi subtask result unavailable",
         "subagentResultUnavailable": "Subagent result unavailable",
-        "workersRegion": "Workers",
+        "workersRegion": "Pi subtasks",
         "subagentsRegion": "Subagents",
         "workersAndSubagentsRegion": "Workers and subagents",
         "clearName": "Clear {{name}}",
@@ -23800,20 +23829,20 @@
         "unexpected": "Stopped unexpectedly",
         "unavailableState": "Status unavailable",
         "needsYou": "Waiting on you",
-        "worker": "Worker",
+        "worker": "Pi subtask",
         "agent": "Subagent",
         "command": "Command",
         "workflow": "Workflow",
         "monitor": "Monitor",
         "task": "Task",
-        "workerCount_one": "{{count}} worker",
-        "workerCount_other": "{{count}} workers",
+        "workerCount_one": "{{count}} Pi subtask",
+        "workerCount_other": "{{count}} Pi subtasks",
         "subagentCount_one": "{{count}} subagent",
         "subagentCount_other": "{{count}} subagents",
         "failedCount": "{{count}} failed",
         "needsYouCount": "{{count}} needs you",
-        "newQuestions_one": "{{count}} new worker question waiting on you",
-        "newQuestions_other": "{{count}} new worker questions waiting on you",
+        "newQuestions_one": "{{count}} new Pi subtask question waiting on you",
+        "newQuestions_other": "{{count}} new Pi subtask questions waiting on you",
         "waitingOnYouName": "{{name}} · Waiting on you",
         "moreQuestions": "{{count}} more waiting on you",
         "questions": "{{count}} waiting on you",
@@ -23841,12 +23870,12 @@
         "clearFailedWorkers": "Clear failed workers",
         "mixedCount": "{{workers}} · {{commands}}",
         "mixedCountSpoken": "{{workers}}, {{commands}}",
-        "elsewhereRow_one": "{{chat}}, {{count}} worker running, opens chat",
-        "elsewhereRowStatic_one": "{{chat}}, {{count}} worker running",
-        "elsewhereRow_other": "{{chat}}, {{count}} workers running, opens chat",
-        "elsewhereRowStatic_other": "{{chat}}, {{count}} workers running",
-        "elsewhereSpoken_one": "{{count}} worker running in other chats",
-        "elsewhereSpoken_other": "{{count}} workers running in other chats",
+        "elsewhereRow_one": "{{chat}}, {{count}} Pi subtask running, opens chat",
+        "elsewhereRowStatic_one": "{{chat}}, {{count}} Pi subtask running",
+        "elsewhereRow_other": "{{chat}}, {{count}} Pi subtasks running, opens chat",
+        "elsewhereRowStatic_other": "{{chat}}, {{count}} Pi subtasks running",
+        "elsewhereSpoken_one": "{{count}} Pi subtask running in other chats",
+        "elsewhereSpoken_other": "{{count}} Pi subtasks running in other chats",
         "otherChats": "Other chats",
         "untitledChat": "Untitled chat"
       },
@@ -25348,18 +25377,18 @@
     },
     "tabGroup": {
       "splitPaneLanding": {
-        "agents": "Agents",
+        "agents": "Pi sessions",
         "browser": "Browser",
-        "chooseAgent": "Choose agent",
+        "chooseAgent": "Choose a Pi session",
         "closePane": "Close pane",
         "files": "Files",
         "markdown": "Markdown",
         "mobileEmulator": "Mobile emulator",
         "new": "New",
-        "newAgent": "New Agent",
-        "newNamedAgent": "New {{agent}} agent",
+        "newAgent": "Start with Pi",
+        "newNamedAgent": "New {{agent}} session",
         "noMatches": "No matches",
-        "searchAgentsAndFiles": "Search agents and files",
+        "searchAgentsAndFiles": "Search Pi sessions and files",
         "searchShort": "Search",
         "terminal": "Terminal"
       }
@@ -26207,14 +26236,14 @@
     },
     "taskComplete": {
       "title": "Task complete in {{worktree}}",
-      "body": "A coding agent finished working."
+      "body": "Pi finished working."
     },
     "permissionProbe": {
-      "body": "Pih will alert you when agents finish or terminals need attention."
+      "body": "Pih will alert you when Pi finishes or a terminal needs attention."
     },
     "startupRegistration": {
       "title": "Pih is ready to notify you",
-      "body": "Allow notifications so Pih can alert you when agents finish or terminals need attention."
+      "body": "Allow notifications so Pih can alert you when Pi finishes or a terminal needs attention."
     }
   },
   "sessionSearch": {
@@ -28021,7 +28050,7 @@
       "sidebarExplorerToggle": "Show Explorer",
       "sidebarFocusWorktreeList": "Focus worktree list",
       "tabNewTerminal": "New terminal tab",
-      "tabNewAgent": "New agent tab (default agent)",
+      "tabNewAgent": "New Pi tab",
       "tabNewBrowser": "New browser tab",
       "tabNewSimulator": "New mobile emulator tab",
       "tabNewMarkdown": "New markdown tab",
@@ -28127,11 +28156,11 @@
       "fileExplorer": "File Explorer",
       "settings": "Settings",
       "chat": "Chat",
-      "agents": "Agents",
+      "agents": "Pi",
       "45347db2a3": "Tab navigation",
       "aab2837fa5": "Quick commands",
       "3492a954c8": "Terminal panes",
-      "bots": "Bots"
+      "bots": "Assistants"
     },
     "searchKeyword": {
       "worktreePaletteFormerTitle": "Switch worktree",
@@ -28391,7 +28420,7 @@
     },
     "dialog": {
       "spaceTitle": "Pih Space Beta",
-      "dashboardTitle": "Pih Agent Dashboard",
+      "dashboardTitle": "Pih Dashboard",
       "importCookies": "Import Cookies",
       "cookieFiles": "Cookie Files",
       "allFiles": "All Files",
@@ -28869,8 +28898,8 @@
         "description": "Know which agents are working, waiting, live, or blocked."
       },
       "orchestration": {
-        "name": "Orchestration",
-        "description": "Enable agents to manage and coordinate Pih workspaces to execute larger tasks."
+        "name": "Multi-task collaboration",
+        "description": "Split work across Pi subtasks and bring results back in Pih."
       },
       "usage": {
         "name": "Usage",
@@ -28905,7 +28934,7 @@
     },
     "tiles": {
       "tile01": {
-        "title": "Parallel workspace orchestration"
+        "title": "Multi-task collaboration"
       },
       "tile02": {
         "title": "Ghostty-class terminal"
@@ -29281,17 +29310,17 @@
     "section": {
       "scrollLeft": "Scroll left · {{amount}} hidden",
       "scrollRight": "Scroll right · {{amount}} hidden",
-      "title": "Bots",
+      "title": "Assistants",
       "newBot": "New bot",
       "startFromScratch": "Start from scratch",
       "emptyCardTitle": "Your AI teammate",
       "emptySkip": "Skip",
-      "expand": "Expand Bots",
-      "collapse": "Collapse Bots",
+      "expand": "Expand Assistants",
+      "collapse": "Collapse Assistants",
       "summary": "{{action}}, {{total}} bots, {{attention}} need you, {{unread}} unread, {{working}} working",
       "new": "New bot or group",
-      "expandAll": "Expand all bots",
-      "collapseAll": "Collapse all bots"
+      "expandAll": "Expand all assistants",
+      "collapseAll": "Collapse all assistants"
     },
     "errors": {
       "nameTaken": "Another bot already has that name.",
@@ -30856,7 +30885,7 @@
     },
     "templates": {
       "browse": "Browse templates",
-      "title": "Bot templates",
+      "title": "Assistant templates",
       "blank": "Blank bot",
       "close": "Close",
       "comesWith": "Comes with",
@@ -31287,7 +31316,7 @@
       }
     },
     "options": {
-      "title": "Bot options",
+      "title": "Assistant options",
       "activeFilters_one": "Bot options ({{count}} filter active)",
       "activeFilters_other": "Bot options ({{count}} filters active)",
       "sortBy": "Sort by",
@@ -31764,21 +31793,21 @@
       "menu": "Hand to bot…"
     },
     "palette": {
-      "section": "Bots",
+      "section": "Assistants",
       "upNext_one": "{{count}} new suggestion",
       "upNext_other": "{{count}} new suggestions",
-      "description": "Search bots, chats, terminals, workspaces, tasks, settings, and actions",
+      "description": "Search assistants, chats, terminals, workspaces, tasks, settings and actions",
       "scopedPlaceholder": "Search bots...",
       "scopedLabel": "Search bots",
       "scopeHint": "Type @ to show only bots",
-      "chip": "Bots",
-      "chipLabel": "Bots, show everything",
+      "chip": "Assistants",
+      "chipLabel": "Assistants, showing all",
       "searchEverything": "Search everything for \"{{text}}\"",
       "noMatch": "No bots match \"{{text}}\"",
       "noBotsYet": "No bots yet",
       "filtersPaused": "Filters apply to workspaces, not bots",
       "showEverything": "Show everything",
-      "footerBots": "Bots",
+      "footerBots": "Assistants",
       "matchesPurpose": "Matches purpose.",
       "scopedStatus_one": "Showing only bots. {{count}} result found.",
       "scopedStatus_other": "Showing only bots. {{count}} results found.",
@@ -31960,8 +31989,8 @@
       "openAsFile": "Open as file",
       "backToSettings": "Back to Settings",
       "backToItems": "Back to Home",
-      "backToBots": "Back to Bots",
-      "crumb": "Bot settings",
+      "backToBots": "Back to Assistants",
+      "crumb": "Assistant settings",
       "sharing": "Sharing",
       "reading": "Reading {{file}}…",
       "soulLeaveDescription": "Keep your edit or use the file as it is now before you leave.",

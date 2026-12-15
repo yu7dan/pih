@@ -4,7 +4,7 @@ import type { CommandSpec } from '../discovery/command-spec'
 export const ORCHESTRATION_WORKER_COMMAND_SPECS: CommandSpec[] = [
   {
     path: ['orchestration', 'worker-start'],
-    summary: 'Start one supervised worker on the Run home or a connected Pih server',
+    summary: 'Start one supervised Pi subtask (worker) on the Run home or a connected Pih server',
     usage:
       'pih orchestration worker-start (--task <task_id> | --spec <text> | --spec-file <path|->) [--keep-open] [--on <saved-environment>] [--worktree <current|selector|new-child|new-top-level>] (--agent <agent> | --terminal <handle>) [--task-title <text>] [--deps <json_array>] [--parent <task_id>] [--model <id>] [--effort <level>] [--name <name>] [--repo <selector>] [--base-branch <ref>] [--display-name <text>] [--comment <text>] [--setup <run|skip|inherit>] [--retry-of <dispatch_id>] [--timeout-ms <n>] [--run <run_id>] [--from <handle>] [--retry-request <id>] [--item <n>] [--for <message_id>] [--json]',
     allowedFlags: [
@@ -66,7 +66,7 @@ export const ORCHESTRATION_WORKER_COMMAND_SPECS: CommandSpec[] = [
   },
   {
     path: ['orchestration', 'worker-show'],
-    summary: 'Inspect one supervised worker Dispatch',
+    summary: 'Inspect one supervised Pi subtask Dispatch',
     usage: 'pih orchestration worker-show --dispatch <dispatch_id> [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'dispatch'],
     notes: [
@@ -76,7 +76,7 @@ export const ORCHESTRATION_WORKER_COMMAND_SPECS: CommandSpec[] = [
   },
   {
     path: ['orchestration', 'worker-read'],
-    summary: 'Read bounded output from one supervised worker',
+    summary: 'Read bounded output from one supervised Pi subtask',
     usage:
       'pih orchestration worker-read --dispatch <dispatch_id> [--source <auto|transcript|terminal>] [--cursor <cursor>] [--limit <n>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'dispatch', 'source', 'cursor', 'limit'],
@@ -90,7 +90,7 @@ export const ORCHESTRATION_WORKER_COMMAND_SPECS: CommandSpec[] = [
   {
     path: ['orchestration', 'worker-stop'],
     destructive: true,
-    summary: 'Fence one Dispatch and stop its supervised agent terminal and its helpers',
+    summary: 'Fence one Dispatch and stop its supervised Pi terminal and its helpers',
     usage: 'pih orchestration worker-stop --dispatch <dispatch_id> [--retry-request <id>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'dispatch', 'retry-request'],
     notes: [
@@ -132,7 +132,7 @@ export const ORCHESTRATION_WORKER_COMMAND_SPECS: CommandSpec[] = [
   },
   {
     path: ['orchestration', 'worker-abandon'],
-    summary: 'Fence a worker without claiming its process stopped',
+    summary: 'Fence a Pi subtask without claiming its process stopped',
     usage:
       'pih orchestration worker-abandon --dispatch <dispatch_id> [--retry-request <id>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'dispatch', 'retry-request'],
@@ -141,7 +141,7 @@ export const ORCHESTRATION_WORKER_COMMAND_SPECS: CommandSpec[] = [
   {
     path: ['orchestration', 'worker-release'],
     destructive: true,
-    summary: 'Release the terminal of one settled supervised worker',
+    summary: 'Release the terminal of one settled supervised Pi subtask',
     usage:
       'pih orchestration worker-release --dispatch <dispatch_id> [--retry-request <id>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'dispatch', 'retry-request'],
@@ -157,7 +157,7 @@ export const ORCHESTRATION_WORKER_COMMAND_SPECS: CommandSpec[] = [
   },
   {
     path: ['orchestration', 'worker-keep-open'],
-    summary: 'Keep a worker open after it finishes',
+    summary: 'Keep a Pi subtask open after it finishes',
     usage:
       'pih orchestration worker-keep-open --dispatch <dispatch_id> [--retry-request <id>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'dispatch', 'retry-request'],
@@ -173,14 +173,14 @@ export const ORCHESTRATION_WORKER_COMMAND_SPECS: CommandSpec[] = [
     // Old name of worker-keep-open; hidden so it runs for existing scripts but is never suggested.
     path: ['orchestration', 'worker-retain'],
     hidden: true,
-    summary: 'Keep a worker open after it finishes (old name of worker-keep-open)',
+    summary: 'Keep a Pi subtask open after it finishes (old name of worker-keep-open)',
     usage:
       'pih orchestration worker-retain --dispatch <dispatch_id> [--retry-request <id>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'dispatch', 'retry-request']
   },
   {
     path: ['orchestration', 'worker-list'],
-    summary: 'List supervised worker terminal resource accounting',
+    summary: 'List supervised Pi subtask terminal resource accounting',
     usage:
       'pih orchestration worker-list [--run <run_id>] [--terminal-state <active|reclaimable|retained|release_pending|release_unknown|released>] [--include-remote] [--on <server>] [--cursor <cursor>] [--limit <1-100>] [--json]',
     allowedFlags: [

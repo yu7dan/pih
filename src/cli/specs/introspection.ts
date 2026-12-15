@@ -4,7 +4,7 @@ import { LOCAL_COMMAND_FLAGS } from '../arguments/args'
 export const INTROSPECTION_COMMAND_SPECS: CommandSpec[] = [
   {
     path: ['agent-context'],
-    summary: 'Print the machine-readable command schema for agents',
+    summary: 'Print the machine-readable command schema for Pi and coding agents',
     usage: 'pih agent-context [--json]',
     allowedFlags: [...LOCAL_COMMAND_FLAGS],
     notes: [

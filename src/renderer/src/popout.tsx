@@ -101,7 +101,7 @@ function PopoutSettingsSync(): null {
 function PopoutRoot(): React.JSX.Element {
   const t = useTranslate()
   useEffect(() => {
-    document.title = t('auto.main.window.dashboard.popout.window.title', 'Pih Agent Dashboard')
+    document.title = t('auto.main.window.dashboard.popout.window.title', 'Pih Dashboard')
   }, [t])
   return (
     <RecoverableRenderErrorBoundary

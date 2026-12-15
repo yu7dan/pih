@@ -5,7 +5,7 @@ import type { CommandSpec } from '../discovery/command-spec'
 export const SEARCH_COMMAND_SPECS: CommandSpec[] = [
   {
     path: ['search'],
-    summary: 'Search the full text of agent sessions indexed on the selected Pih host',
+    summary: 'Search the full text of Pi sessions indexed on the selected Pih host',
     usage:
       'pih search <query> [--scope conversation|all] [--fresh] [--limit <n>] [--cursor <c>] [--agent <id>] [--path <p>] [--since <iso>] [--sort relevance|newest] [--debug] [--json]\n  pih search --index-status [--json]',
     allowedFlags: [

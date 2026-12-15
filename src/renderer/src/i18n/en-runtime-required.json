@@ -1985,8 +1985,8 @@
           "workerAutoReleaseKeywordRelease": "release"
         },
         "OrchestrationSetupCard": {
-          "2777ff0fdc": "Orchestration skill",
-          "e7d2a5146c": "Enables agents to hand off context and coordinate work through Pih."
+          "2777ff0fdc": "Multi-task collaboration skill",
+          "e7d2a5146c": "Enables Pi coordinators and subtasks to hand off context and coordinate work through Pih."
         },
         "OrchestrationSkillAgentCoverage": {
           "fullCoverage_one": "All 1 detected agent has the skill.",
@@ -5952,22 +5952,22 @@
       "workerDock": {
         "backgroundCommandCount_one": "{{count}} background command",
         "backgroundCommandCount_other": "{{count}} background commands",
-        "clearAllLabel_one": "Clear failed worker",
-        "clearAllLabel_other": "Clear all {{count}} failed workers",
+        "clearAllLabel_one": "Clear failed Pi subtask",
+        "clearAllLabel_other": "Clear all {{count}} failed Pi subtasks",
         "commandCount_one": "{{count}} command",
         "commandCount_other": "{{count}} commands",
-        "elsewhereRowStatic_one": "{{chat}}, {{count}} worker running",
-        "elsewhereRowStatic_other": "{{chat}}, {{count}} workers running",
-        "elsewhereRow_one": "{{chat}}, {{count}} worker running, opens chat",
-        "elsewhereRow_other": "{{chat}}, {{count}} workers running, opens chat",
-        "elsewhereSpoken_one": "{{count}} worker running in other chats",
-        "elsewhereSpoken_other": "{{count}} workers running in other chats",
-        "newQuestions_one": "{{count}} new worker question waiting on you",
-        "newQuestions_other": "{{count}} new worker questions waiting on you",
+        "elsewhereRowStatic_one": "{{chat}}, {{count}} Pi subtask running",
+        "elsewhereRowStatic_other": "{{chat}}, {{count}} Pi subtasks running",
+        "elsewhereRow_one": "{{chat}}, {{count}} Pi subtask running, opens chat",
+        "elsewhereRow_other": "{{chat}}, {{count}} Pi subtasks running, opens chat",
+        "elsewhereSpoken_one": "{{count}} Pi subtask running in other chats",
+        "elsewhereSpoken_other": "{{count}} Pi subtasks running in other chats",
+        "newQuestions_one": "{{count}} new Pi subtask question waiting on you",
+        "newQuestions_other": "{{count}} new Pi subtask questions waiting on you",
         "subagentCount_one": "{{count}} subagent",
         "subagentCount_other": "{{count}} subagents",
-        "workerCount_one": "{{count}} worker",
-        "workerCount_other": "{{count}} workers"
+        "workerCount_one": "{{count}} Pi subtask",
+        "workerCount_other": "{{count}} Pi subtasks"
       },
       "writeNotice": {
         "agentRefused": "The agent turned this down.",
@@ -6321,8 +6321,8 @@
         "subtitle": "Notes & diffs"
       },
       "orchestration": {
-        "description": "Enable agents to manage and coordinate Pih workspaces to execute larger tasks.",
-        "name": "Orchestration"
+        "description": "Split work across Pi subtasks and bring results back in Pih.",
+        "name": "Multi-task collaboration"
       },
       "prView": {
         "description": "See PR status in the Checks tab.",
@@ -6349,7 +6349,7 @@
     },
     "tiles": {
       "tile01": {
-        "title": "Parallel workspace orchestration"
+        "title": "Multi-task collaboration"
       },
       "tile02": {
         "title": "Ghostty-class terminal"
@@ -6999,7 +6999,7 @@
     "shortcuts": {
       "actions": {
         "tab": {
-          "newAgent": "New agent tab (default agent)"
+          "newAgent": "New Pi tab"
         }
       },
       "diagnostics": {
@@ -7012,8 +7012,8 @@
         "unknownPlatform": "Unknown platform \"{{platform}}\" was ignored."
       },
       "groups": {
-        "agents": "Agents",
-        "bots": "Bots",
+        "agents": "Pi",
+        "bots": "Assistants",
         "browser": "Browser",
         "chat": "Chat",
         "editors": "Editors",
