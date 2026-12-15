@@ -3,7 +3,7 @@
     "antigravity": {
       "adcAuth": "AGY_ADC_AUTH is set, so agy and chats use gcloud · unset it to use a Google account",
       "adcAuthTerminal": "AGY_ADC_AUTH is set, so agy in the terminal uses gcloud · unset it to use a Google account",
-      "adcHint": "Optional. Orca uses your gcloud project and the global location. Run gcloud auth application-default login once first.",
+      "adcHint": "Optional. Pih uses your gcloud project and the global location. Run gcloud auth application-default login once first.",
       "adcTitle": "gcloud credentials",
       "addAccount": "Add account",
       "addAccountHelp": "To add an account, run /logout in agy, sign in again, then Save it here.",
@@ -23,7 +23,7 @@
       "apiKeyRemove": "Remove",
       "apiKeyReplace": "Replace key",
       "apiKeySave": "Save",
-      "apiKeySaveFailed": "Orca couldn't save the key. Try again.",
+      "apiKeySaveFailed": "Pih couldn't save the key. Try again.",
       "apiKeySaved": "Key saved on this host, encrypted.",
       "authMethod": "Sign in with",
       "changed": "The native account changed. Select a saved account again before launching agy.",
@@ -94,8 +94,8 @@
       "searchDescription": "Save and select native agy Google accounts on the execution host.",
       "selectedAccount": "the selected account",
       "settingsIncomplete": "Choose an Antigravity account type and enter its Google Cloud project and location.",
-      "settingsLoadFailed": "Orca couldn't load your Antigravity sign-in settings. Try again.",
-      "settingsSaveFailed": "Orca couldn't save your Antigravity sign-in settings. Try again.",
+      "settingsLoadFailed": "Pih couldn't load your Antigravity sign-in settings. Try again.",
+      "settingsSaveFailed": "Pih couldn't save your Antigravity sign-in settings. Try again.",
       "showAccount": "Show account",
       "signInAgain": "Sign in again",
       "signInEllipsis": "Sign in…",
@@ -104,13 +104,13 @@
       "signedInUnread": "agy is signed in",
       "switchFailedToast": "Antigravity account update failed.",
       "switchSessions": {
-        "bodyFresh": "1 Antigravity session is still running on {{previous}}. Orca doesn't know its conversation, so restarting starts a new one on {{next}}. A busy session stops its current work and restarts now.",
-        "bodyFreshCount_one": "{{count}} of them starts a new conversation, because Orca doesn't know which one it was in.",
-        "bodyFreshCount_other": "{{count}} of them start new conversations, because Orca doesn't know which ones they were in.",
+        "bodyFresh": "1 Antigravity session is still running on {{previous}}. Pih doesn't know its conversation, so restarting starts a new one on {{next}}. A busy session stops its current work and restarts now.",
+        "bodyFreshCount_one": "{{count}} of them starts a new conversation, because Pih doesn't know which one it was in.",
+        "bodyFreshCount_other": "{{count}} of them start new conversations, because Pih doesn't know which ones they were in.",
         "body_one": "{{count}} Antigravity session is still running on {{previous}}. Restarting continues the conversation on {{next}}. Busy sessions stop their current work and restart now.",
         "body_other": "{{count}} Antigravity sessions are still running on {{previous}}. Restarting continues each conversation on {{next}}. Busy sessions stop their current work and restart now.",
-        "freshRestarts_one": "{{count}} starts a new conversation, because Orca doesn't know which one it was in.",
-        "freshRestarts_other": "{{count}} start new conversations, because Orca doesn't know which ones they were in.",
+        "freshRestarts_one": "{{count}} starts a new conversation, because Pih doesn't know which one it was in.",
+        "freshRestarts_other": "{{count}} start new conversations, because Pih doesn't know which ones they were in.",
         "hostAskOne": "1 Antigravity session is still on {{previous}}.",
         "hostAskOther": "{{count}} Antigravity sessions are still on {{previous}}.",
         "listLabel": "Antigravity sessions to restart",
@@ -147,7 +147,7 @@
       "couldNotCheck": "Couldn't check the other {{agent}} accounts, so this chat stays on this one.",
       "historyCannotMove": "{{agent}} is out of usage, but this chat can't continue on another account. Start a new chat to use one.",
       "noOtherAccount": "{{agent}} is out of usage. You only have one {{agent}} account saved, so there's nothing to switch to.",
-      "notSignedIn": "{{agent}} is out of usage. Your other accounts need signing in again before Orca can switch.",
+      "notSignedIn": "{{agent}} is out of usage. Your other accounts need signing in again before Pih can switch.",
       "onwardMoved": "{{from}} isn't signed in. Switched to {{to}}.",
       "onwardStopped": "{{from}} isn't signed in, and no other {{agent}} account is ready. Sign in to {{from}} to continue."
     },
@@ -227,7 +227,7 @@
         "uncheckedOther": "Couldn't check {{count}} terminals for Claude. Any Claude running there stays on {{previous}} until restarted."
       },
       "systemDefault": "System default",
-      "systemDefaultIsSaved": "System default is signed in as {{value0}}, which is also a saved account. An earlier Orca version may have copied that login there. If it is not your own login, select System default and run claude /login.",
+      "systemDefaultIsSaved": "System default is signed in as {{value0}}, which is also a saved account. An earlier Pih version may have copied that login there. If it is not your own login, select System default and run claude /login.",
       "systemDefaultIsSavedDismiss": "Dismiss",
       "systemDefaultNamed": "System default: {{value0}}",
       "unnamedAccount": "Claude account"
@@ -248,7 +248,7 @@
       "enterCode": "Enter this code on that page:",
       "errors": {
         "failed": "Sign-in failed. Try again.",
-        "noPrompt": "The server's login command didn't show a sign-in link within a minute. Update Orca on the server, then try again.",
+        "noPrompt": "The server's login command didn't show a sign-in link within a minute. Update Pih on the server, then try again.",
         "ownerSilent": "The device that started this sign-in stopped answering.",
         "superseded": "An account change on this host stopped the sign-in. Start it again."
       },
@@ -263,13 +263,13 @@
       "add": "Copy setup command",
       "cancel": "Cancel",
       "copied": "Copied",
-      "description": "Add accounts by running this command in a terminal on the Orca host. Selection applies to new explicit agent launches on that host; direct SSH relay and Windows-hosted WSL launches use their own credentials.",
+      "description": "Add accounts by running this command in a terminal on the Pih host. Selection applies to new explicit agent launches on that host; direct SSH relay and Windows-hosted WSL launches use their own credentials.",
       "refresh": "Refresh accounts",
       "remove": "Remove",
       "removeDescription": "Stop agents using this profile first. Removal deletes its saved credentials and conversation data. Your system login stays unchanged.",
       "removeTitle": "Remove managed account?",
       "system": "System default",
-      "upgrade": "If accounts do not appear, update or restart the Orca host."
+      "upgrade": "If accounts do not appear, update or restart the Pih host."
     },
     "order": {
       "handle": "Reorder {{account}}",
@@ -285,7 +285,7 @@
     "rename": {
       "action": "Rename",
       "inputLabel": "Account name",
-      "unsupportedHost": "Update Orca on {{host}} to change this setting there."
+      "unsupportedHost": "Update Pih on {{host}} to change this setting there."
     },
     "rowMenu": {
       "moreActions": "More actions",
@@ -367,12 +367,12 @@
       "openCodeWslDatabaseUnsupported": "{{label}} sessions inside WSL can't be searched from Windows yet.",
       "openCodeWslReaderNotPrepared": "The WSL SQLite reader is not prepared. Refresh Vault to retry.",
       "openCodeWslReaderPreparing": "Preparing the WSL SQLite reader. Refresh Vault after setup finishes.",
-      "orcaJournalScanIncomplete": "Orca chat history scan incomplete: {{detail}}",
-      "orcaJournalScannerUnavailable": "Orca chat history was skipped because its scanner could not start.",
+      "orcaJournalScanIncomplete": "Pih chat history scan incomplete: {{detail}}",
+      "orcaJournalScannerUnavailable": "Pih chat history was skipped because its scanner could not start.",
       "scanTimedOut": "Session scan timed out after {{seconds}}s — the machine may be busy. Refresh to try again.",
       "scanTimedOutOnSshHost": "Session scan timed out after {{seconds}}s on this SSH host. Refresh to try again.",
       "scannerBusy": "Too many session scans in flight. Wait a moment, then refresh.",
-      "scannerMissing": "The session scanner is missing from this Orca install. Reinstalling Orca restores it.",
+      "scannerMissing": "The session scanner is missing from this Pih install. Reinstalling Pih restores it.",
       "scannerPaused": "Session scanning paused after repeated failures. Refresh to try again.",
       "scannerStopped": "The session scanner stopped unexpectedly. Refresh to try again.",
       "scopePathsTruncated": "Only the first {{limit}} project paths were scanned.",
@@ -381,16 +381,16 @@
       "wslDistroNotRunning": "WSL transcript files are unavailable because WSL distro '{{distro}}' is not running. Open a terminal in it to start it.",
       "wslDistroUnverifiable": "WSL transcript files are unavailable because WSL didn't answer whether '{{distro}}' is running. Try again shortly.",
       "wslSessionsFromLastScan": "WSL could not be checked; its sessions are from the last scan.",
-      "wslTranscriptFsCapacity": "WSL transcript discovery is temporarily unavailable because too many filesystem requests are already waiting. Try again shortly or restart Orca if the issue continues.",
-      "wslTranscriptFsProcessFailed": "WSL transcript files are temporarily unavailable because the filesystem helper process failed ({{detail}}). Try again shortly or restart Orca if the issue continues.",
-      "wslTranscriptFsSlow": "WSL transcript files are temporarily unavailable because filesystem access is taking too long. Try again shortly or restart Orca if the issue continues."
+      "wslTranscriptFsCapacity": "WSL transcript discovery is temporarily unavailable because too many filesystem requests are already waiting. Try again shortly or restart Pih if the issue continues.",
+      "wslTranscriptFsProcessFailed": "WSL transcript files are temporarily unavailable because the filesystem helper process failed ({{detail}}). Try again shortly or restart Pih if the issue continues.",
+      "wslTranscriptFsSlow": "WSL transcript files are temporarily unavailable because filesystem access is taking too long. Try again shortly or restart Pih if the issue continues."
     },
     "sessionAccount": "Account",
     "sessionAccountUnknown": "Unknown"
   },
   "auto": {
     "App": {
-      "5096cbbc86": "Orca"
+      "5096cbbc86": "Pih"
     },
     "components": {
       "FirstLaunchBanner": {
@@ -531,10 +531,10 @@
         "resuming_other": "Resuming {{count}} agents…",
         "stoppedOn_one": "{{count}} agent stopped on {{machine}}.",
         "stoppedOn_other": "{{count}} agents stopped on {{machine}}.",
-        "stoppedRestart_one": "{{count}} agent stopped when Orca closed.",
-        "stoppedRestart_other": "{{count}} agents stopped when Orca closed.",
-        "stoppedUpdate_one": "{{count}} agent stopped when Orca updated.",
-        "stoppedUpdate_other": "{{count}} agents stopped when Orca updated."
+        "stoppedRestart_one": "{{count}} agent stopped when Pih closed.",
+        "stoppedRestart_other": "{{count}} agents stopped when Pih closed.",
+        "stoppedUpdate_one": "{{count}} agent stopped when Pih updated.",
+        "stoppedUpdate_other": "{{count}} agents stopped when Pih updated."
       },
       "PullRequestPage": {
         "statusChecksFailing_one": "{{count}} check failing",
@@ -547,8 +547,8 @@
       "StarNagCard": {
         "157bb5ecbb": "Open GitHub",
         "2d67b6c849": "Star on GitHub",
-        "30c36231c1": "Orca is open source. If it helped today, a GitHub star helps other developers find it.",
-        "5f6df21046": "Enjoying Orca?",
+        "30c36231c1": "Pih is open source. If it helped today, a GitHub star helps other developers find it.",
+        "5f6df21046": "Enjoying Pih?",
         "8c967b4d15": "Later",
         "af3c9bbb37": "Starring…",
         "b5e685e4d9": "Dismiss",
@@ -650,17 +650,17 @@
       },
       "UnexpectedSignoutCard": {
         "1f6b2c9d4e": "What you get back",
-        "2c9a5b6e8d": "Publish HTML and Markdown files and manage every shared link from Orca.",
+        "2c9a5b6e8d": "Publish HTML and Markdown files and manage every shared link from Pih.",
         "3d8e5f1b9c": "Share skills behind an unlisted link and install them on any machine you use.",
         "3e8f5c2a91": "Dismiss",
-        "4b7d2e8f1a": "Connect Orca Mobile to this desktop across cellular or any Wi-Fi.",
-        "5a1c8d3e6f": "Sign in again to restore Artifact sharing, Orca Relay, and skill sharing.",
-        "6e3f1a9c5b": "Orca Relay",
-        "7b4d9e1f2a": "Sign in again as {{value0}} to restore Artifact sharing, Orca Relay, and skill sharing.",
+        "4b7d2e8f1a": "Connect Pih Mobile to this desktop across cellular or any Wi-Fi.",
+        "5a1c8d3e6f": "Sign in again to restore Artifact sharing, Pih Relay, and skill sharing.",
+        "6e3f1a9c5b": "Pih Relay",
+        "7b4d9e1f2a": "Sign in again as {{value0}} to restore Artifact sharing, Pih Relay, and skill sharing.",
         "8d2e4f7a1b": "Artifact sharing",
         "9a4c6b2d7e": "Skill sharing",
         "9f2c1a4b7d": "You've been signed out",
-        "c5b3e8a17d": "Sign in to Orca"
+        "c5b3e8a17d": "Sign in to Pih"
       },
       "WorktreeJumpPalette": {
         "itemsAvailable_one": "{{count}} item available.",
@@ -872,7 +872,7 @@
         },
         "editor": {
           "save": {
-            "bytesUpdateRequired": "Saving binary files here requires a newer Orca server. Update the Orca server and try again.",
+            "bytesUpdateRequired": "Saving binary files here requires a newer Pih server. Update the Pih server and try again.",
             "notUtf8": {
               "refused": "This file isn't UTF-8 text, so it wasn't saved."
             },
@@ -903,11 +903,11 @@
             "1aa657d8f4": "Some capability setup needs attention",
             "1b51644c2d": "Let agents control the desktop, moving the cursor, clicking, and typing in any app.",
             "362a07517d": "Computer Use",
-            "5e8fe5a72d": "Give agents direct access to Orca's browser so they can test pages, capture screenshots, and act on what they see.",
+            "5e8fe5a72d": "Give agents direct access to Pih's browser so they can test pages, capture screenshots, and act on what they see.",
             "ac07f8887f": "Agent Orchestration",
             "b8dc9dd8a2": "Installed",
             "c605f51f2b": "Capability setup ready",
-            "c61c91e642": "Let agents coordinate through Orca to keep large, multi-step tasks moving to completion.",
+            "c61c91e642": "Let agents coordinate through Pih to keep large, multi-step tasks moving to completion.",
             "disableRow": "Disable {{title}}",
             "e638da007a": "Agent Browser Use",
             "e9eb197e12": "Opened Computer Use permissions",
@@ -948,20 +948,20 @@
             "f39be6ca14": "/signup"
           },
           "BrowserUseSkillSetupCard": {
-            "cbc45022d4": "Enables agents to navigate and verify pages in Orca's browser.",
+            "cbc45022d4": "Enables agents to navigate and verify pages in Pih's browser.",
             "d5bb1cd4ba": "Browser Use skill"
           },
           "ConnectIntegrationsList": {
-            "33b650af52": "Connect where your team tracks work. Orca starts workspaces with the issue title, link, and context already attached.",
+            "33b650af52": "Connect where your team tracks work. Pih starts workspaces with the issue title, link, and context already attached.",
             "codeHostTasksSummary": "<provider>{{provider}}</provider> issues available as tasks · add Linear or Jira if your team plans work there",
             "code_host_tasks_caption": "Your code host's issues also work as tasks.",
             "list_end": ", and ",
             "list_mid": ", ",
             "list_pair": " and ",
             "reviewConnectedSummary": "<provider>{{provider}}</provider> connected for review status",
-            "review_step_description": "Connect a review provider so Orca can show PR or MR status, checks, and reviews.",
+            "review_step_description": "Connect a review provider so Pih can show PR or MR status, checks, and reviews.",
             "review_step_title": "See PR status while agents work",
-            "task_step_title": "Start agents on your tasks without leaving Orca",
+            "task_step_title": "Start agents on your tasks without leaving Pih",
             "tasksConnectedSummary": "<sources/> connected for tasks"
           },
           "EditorAnimatedVisual": {
@@ -998,8 +998,8 @@
             "e02b11e6b0": "Browser setup ready"
           },
           "FeatureWallModal": {
-            "33dca8bbbe": "A short, workflow-by-workflow tour of Orca.",
-            "3567e147c8": "Get to know Orca"
+            "33dca8bbbe": "A short, workflow-by-workflow tour of Pih.",
+            "3567e147c8": "Get to know Pih"
           },
           "FeatureWallPreview": {
             "a666384798": "Also in this workflow"
@@ -1031,7 +1031,7 @@
           "FeatureWallTourSurface": {
             "continue": "Continue",
             "done": "Done",
-            "reopenHint": "Reopen any time from Help > Explore Orca."
+            "reopenHint": "Reopen any time from Help > Explore Pih."
           },
           "FullDiskAccessSetupPrompt": {
             "0d6efe9cf4": "Recommended on macOS when projects or worktrees live in protected folders.",
@@ -1143,7 +1143,7 @@
                   "aa8e143a2f": "Could not check install",
                   "needsMacAccess": "Needs macOS access",
                   "notInstalled": "Not installed",
-                  "requiresOrcaDesktop": "Requires Orca Desktop"
+                  "requiresOrcaDesktop": "Requires Pih Desktop"
                 }
               }
             }
@@ -1207,16 +1207,16 @@
                       "06fe30fdb0": "Start an agent from a task in one click and keep PR status in view.",
                       "29aa2c2077": "Turn on notifications",
                       "2cf795433b": "Start work in multiple repos",
-                      "42525ba8a4": "Bring your key repos into Orca so you can start agent work without hunting for folders.",
-                      "43781563c3": "Browse your web app without leaving Orca. Grab any element and send its exact source and styles to an agent with one click.",
+                      "42525ba8a4": "Bring your key repos into Pih so you can start agent work without hunting for folders.",
+                      "43781563c3": "Browse your web app without leaving Pih. Grab any element and send its exact source and styles to an agent with one click.",
                       "46db810da8": "Choose your default agent",
                       "56049b74c2": "Run install and setup commands automatically so every new worktree is ready for agents.",
                       "62bac8f43c": "Work in 2 different worktrees at once. Each one is isolated (even in the same project). Perfect for working on 2 features at once.",
                       "71bd9a8c95": "Know the moment an agent finishes, needs attention, or gets blocked.",
-                      "908898c3ee": "Use Orca's browser",
+                      "908898c3ee": "Use Pih's browser",
                       "ad342dd4c6": "Connect integrations",
-                      "agentSkillsDescription": "Install the skills agents use to drive Orca's browser, control your computer, and coordinate multi-step work.",
-                      "agentSkillsName": "Give agents Orca skills",
+                      "agentSkillsDescription": "Install the skills agents use to drive Pih's browser, control your computer, and coordinate multi-step work.",
+                      "agentSkillsName": "Give agents Pih skills",
                       "b8e5bae17f": "Start new work faster with your preferred agent already selected.",
                       "eddc532e58": "Automate workspace setup",
                       "workOnTwoTasks": "Work on two tasks at once"
@@ -1273,7 +1273,7 @@
               "display": {
                 "0a891e8935": "REST API",
                 "14e144f7a7": "GitLab API Budget",
-                "2f9c16d6c3": "Orca uses REST through the GitLab CLI.",
+                "2f9c16d6c3": "Pih uses REST through the GitLab CLI.",
                 "953f7c6062": "This GitLab host did not return rate-limit headers.",
                 "a2d3d1fdde": "GitLab API budget is unavailable.",
                 "a2f68645ac": "Refresh GitLab API budget",
@@ -1487,7 +1487,7 @@
                   "title": "{{provider}} authentication failed"
                 },
                 "auth_required": {
-                  "body": "{{provider}} must be connected in this environment before Orca can create a {{reviewLabel}}.",
+                  "body": "{{provider}} must be connected in this environment before Pih can create a {{reviewLabel}}.",
                   "title": "Connect {{provider}}"
                 },
                 "base_missing": {
@@ -1495,7 +1495,7 @@
                   "title": "Base branch not on remote"
                 },
                 "cli": {
-                  "body": "Orca could not run {{provider}} CLI in this environment. Set it up here, then retry.",
+                  "body": "Pih could not run {{provider}} CLI in this environment. Set it up here, then retry.",
                   "title": "{{provider}} CLI unavailable"
                 },
                 "default_branch": {
@@ -1511,7 +1511,7 @@
                   "title": "Commit changes first"
                 },
                 "fork": {
-                  "body": "Orca cannot create a {{reviewLabel}} from this fork head here.",
+                  "body": "Pih cannot create a {{reviewLabel}} from this fork head here.",
                   "title": "Fork head unsupported"
                 },
                 "needs_sync": {
@@ -1532,7 +1532,7 @@
                 },
                 "skipped": {
                   "archived": {
-                    "body": "This repository is archived, so Orca is not refreshing {{reviewLabel}} status.",
+                    "body": "This repository is archived, so Pih is not refreshing {{reviewLabel}} status.",
                     "title": "Repository archived"
                   },
                   "bare": {
@@ -1540,24 +1540,24 @@
                     "title": "Bare repository"
                   },
                   "disconnected": {
-                    "body": "This repository's execution host is disconnected, so Orca cannot refresh {{reviewLabel}} status.",
+                    "body": "This repository's execution host is disconnected, so Pih cannot refresh {{reviewLabel}} status.",
                     "title": "Host disconnected"
                   },
                   "host_off": {
-                    "body": "Orca refreshes {{reviewLabel}} status through this project’s WSL host, which is off. Reconnect it to refresh.",
+                    "body": "Pih refreshes {{reviewLabel}} status through this project’s WSL host, which is off. Reconnect it to refresh.",
                     "title": "WSL host is off"
                   },
                   "not_git": {
-                    "body": "Orca could not treat this folder as a Git repository for {{reviewLabel}} status.",
+                    "body": "Pih could not treat this folder as a Git repository for {{reviewLabel}} status.",
                     "title": "Not a Git repository"
                   },
                   "remote": {
-                    "body": "Orca could not refresh {{reviewLabel}} status for this remote context. Retry after the host is available.",
+                    "body": "Pih could not refresh {{reviewLabel}} status for this remote context. Retry after the host is available.",
                     "title": "Remote-only context"
                   }
                 },
                 "unsupported": {
-                  "body": "This repository provider does not support creating a {{reviewLabel}} from Orca.",
+                  "body": "This repository provider does not support creating a {{reviewLabel}} from Pih.",
                   "title": "{{reviewLabelCap}} not supported here"
                 }
               }
@@ -1725,12 +1725,12 @@
           "316ca4e610": "Forget cookie",
           "31d24a4e87": "Cookie expires when you sign out in the browser.",
           "33bba5ad83": "Paste your MiniMax session cookie for local rate-limit fetching.",
-          "340d6f7a85": "Each account keeps its own local sign-in context in Orca. Account auth stays on this device.",
+          "340d6f7a85": "Each account keeps its own local sign-in context in Pih. Account auth stays on this device.",
           "37b4b4a3f7": "auth=…; __Host-console_session=…",
           "3a30aaf526": "just now",
           "3c92b0d31c": "general",
           "3d245ef7d9": "Codex reported this sign-in is out of date",
-          "3fe7862418": "No managed Claude accounts for {{value0}}. Orca will use that environment's system default Claude login until you add one here.",
+          "3fe7862418": "No managed Claude accounts for {{value0}}. Pih will use that environment's system default Claude login until you add one here.",
           "435df0ee51": "Under Request Headers, copy the Cookie value.",
           "43d7a45b97": "How to copy",
           "46cf7e7495": "Account location",
@@ -1752,7 +1752,7 @@
           "63843e37e2": "Remove Claude Account?",
           "67e3c33670": "OpenCode Go session cookie",
           "699680a328": "Remove account",
-          "72b36ea174": "Optional. Orca can use your normal Claude login; add accounts only if you want quick switching without moving chat sessions.",
+          "72b36ea174": "Optional. Pih can use your normal Claude login; add accounts only if you want quick switching without moving chat sessions.",
           "73ea15f24b": "Saved",
           "7492fb3bba": "Paste it here and click Save.",
           "75ca9b718e": "Codex reported that the active account needs a fresh sign-in. Re-authenticate it before starting new Codex sessions.",
@@ -1783,16 +1783,16 @@
           "b1e2743313": "Optional. Leave blank to use minimax_group_id_v2 from the cookie.",
           "b398b834c9": "Clear",
           "b43e761fe5": "MiniMax cookie update failed.",
-          "b4c9450319": "No managed Codex accounts for {{value0}}. Orca will use that environment's system default Codex login until you add one here.",
+          "b4c9450319": "No managed Codex accounts for {{value0}}. Pih will use that environment's system default Codex login until you add one here.",
           "b8a4f21c3e": "Paste the Cookie header from DevTools",
           "bd16d363ed": "Codex accounts",
           "bee4e63e1c": "Reload the page.",
           "bf160bb6c0": "Group ID override",
           "c0a52abfc5": "Showing accounts for {{value0}}. New accounts are added there.",
-          "c2aee76420": "Extracts OAuth credentials from your local Gemini CLI installation to authenticate with Google for {{value0}}. This uses credentials issued to the Gemini CLI app, not Orca. May break if Google updates the CLI. Use at your own risk.",
-          "cedfab35ab": "Optional. Orca can use your normal Codex login; add accounts only if you want quick switching in Orca.",
+          "c2aee76420": "Extracts OAuth credentials from your local Gemini CLI installation to authenticate with Google for {{value0}}. This uses credentials issued to the Gemini CLI app, not Pih. May break if Google updates the CLI. Use at your own risk.",
+          "cedfab35ab": "Optional. Pih can use your normal Codex login; add accounts only if you want quick switching in Pih.",
           "codexConfigSyncBlankSource": "Codex is still using the settings it last synced because {{value0}} is empty. That is expected while a synced folder finishes downloading.",
-          "codexConfigSyncManagedHomeUnavailable": "Orca could not read this account’s Codex files just now, so settings may not be syncing. This usually clears on its own — antivirus or a backup tool briefly locks them.",
+          "codexConfigSyncManagedHomeUnavailable": "Pih could not read this account’s Codex files just now, so settings may not be syncing. This usually clears on its own — antivirus or a backup tool briefly locks them.",
           "codexConfigSyncMissingSource": "Codex is still using the settings it last synced because {{value0}} is missing. Restore that file to resume syncing.",
           "codexConfigSyncUnreadableSource": "Codex is still using the settings it last synced because {{value0}} could not be read. Check that file's permissions.",
           "codexLoginLinkCopied": "Copied",
@@ -1805,9 +1805,9 @@
           "cookieSelectedEndpoint": "Stored locally and sent to the selected MiniMax endpoint for usage refreshes.",
           "copySelectedConsoleCookie": "Open the selected console, sign in, then copy the Cookie request header from DevTools (Network → any remains request → Cookie).",
           "credentialsNotSet": "Credentials not set",
-          "d0d53b7eb0": "Manage which Codex account Orca uses for live rate limit fetching.",
+          "d0d53b7eb0": "Manage which Codex account Pih uses for live rate limit fetching.",
           "d5267cce63": "). The auth cookie still covers workspace discovery; auth alone is not enough for usage. OpenCode Go auth is web-based and shared across Windows and WSL terminals.",
-          "d676c41fc6": "Extracts OAuth credentials from your local Gemini CLI installation to authenticate with Google. This uses credentials issued to the Gemini CLI app, not Orca. May break if Google updates the CLI. Use at your own risk.",
+          "d676c41fc6": "Extracts OAuth credentials from your local Gemini CLI installation to authenticate with Google. This uses credentials issued to the Gemini CLI app, not Pih. May break if Google updates the CLI. Use at your own risk.",
           "d6f1b9b6a2": "MiniMax API key is required.",
           "d70a5287a4": "Optional workspace ID override if the automatic lookup fails.",
           "dbb9626ed1": "Cancel",
@@ -1832,7 +1832,7 @@
             "apiKey": {
               "9447604f08": "OpenCode Go API key",
               "checking": "Checking…",
-              "description": "Optional override. Orca otherwise uses the key OpenCode saved when you ran /connect, then OPENCODE_API_KEY.",
+              "description": "Optional override. Pih otherwise uses the key OpenCode saved when you ran /connect, then OPENCODE_API_KEY.",
               "help": "Used for OpenCode Go usage in the status bar. The session cookie below is only needed for legacy console (OpenCode Black) accounts.",
               "label": "OpenCode Go API key",
               "placeholder": "Leave blank to use the key saved by /connect or OPENCODE_API_KEY",
@@ -1861,7 +1861,7 @@
           "resets": "Resets {{when}}",
           "settingsLink": "Copilot settings",
           "signedIn": "Signed in",
-          "signedInFrom": "Signed in. Orca reads AI credits from {{source}}.",
+          "signedInFrom": "Signed in. Pih reads AI credits from {{source}}.",
           "signedInGeneric": "Signed in via Copilot CLI on this computer.",
           "signedOut": "No GitHub Copilot CLI sign-in found on this computer",
           "signedOutHelp": "Run copilot login in a terminal, then click Refresh usage here.",
@@ -1871,7 +1871,7 @@
           },
           "staleUsage": "Last known usage — the latest refresh failed: {{reason}}",
           "statusLoadFailed": "Unable to read Copilot CLI sign-in",
-          "subtitle": "Shows AI credit usage for your Copilot CLI sign-in on this computer. Orca never uses or stores your GitHub token.",
+          "subtitle": "Shows AI credit usage for your Copilot CLI sign-in on this computer. Pih never uses or stores your GitHub token.",
           "title": "GitHub Copilot",
           "usageDescription": "The status bar shows your remaining AI credits. Chat and Completions appear in usage details.",
           "usageLabel": "Usage",
@@ -1879,15 +1879,15 @@
         },
         "CursorAccountsSection": {
           "dashboardLink": "Cursor dashboard",
-          "expired": "Sign-in expired — run cursor-agent login on the computer running Orca, then click Refresh usage.",
+          "expired": "Sign-in expired — run cursor-agent login on the computer running Pih, then click Refresh usage.",
           "loading": "Loading…",
           "noAllowance": "Cursor reported no usage allowance for this account.",
           "planTotal": "Plan",
           "refreshUsage": "Refresh usage",
           "resets": "Resets {{when}}",
           "signedIn": "Signed in",
-          "signedInFrom": "Signed in. Orca reads the session stored in {{source}}.",
-          "signedInGeneric": "Signed in. Orca reads the Cursor session stored on this computer.",
+          "signedInFrom": "Signed in. Pih reads the session stored in {{source}}.",
+          "signedInGeneric": "Signed in. Pih reads the Cursor session stored on this computer.",
           "signedOut": "No Cursor sign-in found on this computer",
           "signedOutHelp": "Sign in with Cursor IDE, or run cursor-agent login in a terminal, then click Refresh usage here.",
           "source": {
@@ -1897,7 +1897,7 @@
             "keyring": "Linux keyring (cursor-agent)"
           },
           "staleUsage": "Last known usage — the latest refresh failed: {{reason}}",
-          "subtitle": "Shows your Cursor plan usage from the sign-in already on this computer. Orca only reads it — it never changes your Cursor login.",
+          "subtitle": "Shows your Cursor plan usage from the sign-in already on this computer. Pih only reads it — it never changes your Cursor login.",
           "title": "Cursor",
           "usageDescription": "Cursor bills two pools that reset with your billing cycle, plus on-demand spend once they run out.",
           "usageLabel": "Usage",
@@ -1907,9 +1907,9 @@
           "balanceDescription": "Live prepaid balance for the linked DeepSeek API account.",
           "balanceTitle": "Account balance",
           "consoleLink": "Get API key",
-          "detailsUnavailable": "DeepSeek API key details are only readable on the computer running Orca.",
+          "detailsUnavailable": "DeepSeek API key details are only readable on the computer running Pih.",
           "forgetKey": "Forget key",
-          "hostOnly": "Change the DeepSeek API key in the desktop app on the computer running Orca.",
+          "hostOnly": "Change the DeepSeek API key in the desktop app on the computer running Pih.",
           "keyDescription": "Paste an API key from platform.deepseek.com. Stored locally, encrypted when the OS supports it, and sent only to api.deepseek.com for balance checks.",
           "keyHelp": "Used read-only against GET api.deepseek.com/user/balance to show your remaining USD or CNY balance.",
           "keyOnHostDescription": "Paste an API key from platform.deepseek.com. Stored on {{host}} and sent from there only to api.deepseek.com for balance checks.",
@@ -1933,9 +1933,9 @@
           "subtitle": "Track your DeepSeek API prepaid balance in the status bar and on mobile.",
           "title": "DeepSeek API",
           "usingEnv": "Using DEEPSEEK_API_KEY from environment",
-          "usingEnvHelp": "Orca reads DEEPSEEK_API_KEY from this computer’s environment. Save a key below to override it.",
-          "usingEnvOnHostHelp": "Orca reads DEEPSEEK_API_KEY from {{host}}’s environment. Save a key below to override it.",
-          "usingEnvOnHostHelpNoName": "Orca reads DEEPSEEK_API_KEY from the remote server’s environment. Save a key below to override it."
+          "usingEnvHelp": "Pih reads DEEPSEEK_API_KEY from this computer’s environment. Save a key below to override it.",
+          "usingEnvOnHostHelp": "Pih reads DEEPSEEK_API_KEY from {{host}}’s environment. Save a key below to override it.",
+          "usingEnvOnHostHelpNoName": "Pih reads DEEPSEEK_API_KEY from the remote server’s environment. Save a key below to override it."
         },
         "ExperimentalPane": {
           "sharedCodexServers": {
@@ -1951,7 +1951,7 @@
           "8cdbaf4b03": "Jira key casing",
           "c4f610d057": "Current GitLab CLI REST rate-limit headers when available.",
           "f2765fbbf6": "GitLab API budget",
-          "jiraIssueKeyCasingDescription": "Casing of the Jira issue key in the workspace and branch names Orca suggests for new Jira-linked workspaces, such as PROJ-123-fix-login instead of proj-123-fix-login. Existing workspaces and names you type are never changed.",
+          "jiraIssueKeyCasingDescription": "Casing of the Jira issue key in the workspace and branch names Pih suggests for new Jira-linked workspaces, such as PROJ-123-fix-login instead of proj-123-fix-login. Existing workspaces and names you type are never changed.",
           "jiraIssueKeyCasingLowercase": "Lowercase",
           "jiraIssueKeyCasingPreserve": "Uppercase key"
         },
@@ -1965,12 +1965,12 @@
           "a8f4139350": "Grok reported no usage percentage for this account.",
           "ad47a33f72": "Loading…",
           "b2c3d4e5f6": "Signed in",
-          "b36fa2c908": "Signed in. Orca reads the Grok CLI session stored on disk.",
+          "b36fa2c908": "Signed in. Pih reads the Grok CLI session stored on disk.",
           "b7e2d9f0a3": "Same weekly credit % as the grok /usage screen in the terminal.",
           "c6d1a8f4e2": "Resets {{when}}",
           "e5f6a7b8c9": "Not signed in to Grok CLI",
           "e6dadc1e2b": "Monthly usage",
-          "f08c41de73": "Session expired — run grok on the computer running Orca and wait for it to start. If prompted, complete sign-in, then click Refresh usage. No chat message is needed.",
+          "f08c41de73": "Session expired — run grok on the computer running Pih and wait for it to start. If prompted, complete sign-in, then click Refresh usage. No chat message is needed.",
           "f6a7b8c9d0": "In a terminal, run grok login, then click Refresh usage here.",
           "f6e5d4c3b2": "Shows weekly credit usage from your Grok CLI sign-in (session file ~/.grok/auth.json)."
         },
@@ -1986,7 +1986,7 @@
         },
         "OrchestrationSetupCard": {
           "2777ff0fdc": "Orchestration skill",
-          "e7d2a5146c": "Enables agents to hand off context and coordinate work through Orca."
+          "e7d2a5146c": "Enables agents to hand off context and coordinate work through Pih."
         },
         "OrchestrationSkillAgentCoverage": {
           "fullCoverage_one": "All 1 detected agent has the skill.",
@@ -2000,8 +2000,8 @@
           "capability": {
             "appearanceWrite": "Publish and select desktop application, editor and terminal colors",
             "automationRead": "Read your automations: their names, prompts, agents, projects, workspaces and schedules",
-            "automationWrite": "Create automations that start agents in your projects on a schedule, even when the plugin is not running, and change or delete them (Orca asks you first for ones the plugin did not create, and before it changes what one with extra agent settings runs)",
-            "historyRead": "Read the list of your past agent sessions on this computer, from the history files of the coding agents Orca supports, including running WSL distributions on Windows (not SSH or other machines, Antigravity IDE conversations or subagent transcripts): each session's title, which is often the start of its first message, agent, workspace, branch, times, and message and token counts; never the conversation itself",
+            "automationWrite": "Create automations that start agents in your projects on a schedule, even when the plugin is not running, and change or delete them (Pih asks you first for ones the plugin did not create, and before it changes what one with extra agent settings runs)",
+            "historyRead": "Read the list of your past agent sessions on this computer, from the history files of the coding agents Pih supports, including running WSL distributions on Windows (not SSH or other machines, Antigravity IDE conversations or subagent transcripts): each session's title, which is often the start of its first message, agent, workspace, branch, times, and message and token counts; never the conversation itself",
             "workspaceCreate": "Create workspaces (new Git branches and worktrees) in your projects, local and SSH; a project's setup script runs as its settings say"
           }
         },
@@ -2044,7 +2044,7 @@
           "36e0e2e63b": "environment variable. Unset it and restart to re-enable.",
           "77410e0566": "Privacy policy",
           "79a0f3c16c": "Telemetry is disabled by the",
-          "8bfdd23a88": "Help us figure out what to build next. Orca sends anonymous counts of which features you use and where things break.",
+          "8bfdd23a88": "Help us figure out what to build next. Pih sends anonymous counts of which features you use and where things break.",
           "e3970bbbf5": "Telemetry is disabled because a CI environment variable is set. Unset it and restart.",
           "fe904ac984": "Share anonymous usage data"
         },
@@ -2071,7 +2071,7 @@
         },
         "Settings": {
           "084d8fac5b": "Privacy & Security",
-          "21f09426ea": "Optional. Orca works with your existing provider logins; add accounts only if you want Orca to help switch between them.",
+          "21f09426ea": "Optional. Pih works with your existing provider logins; add accounts only if you want Pih to help switch between them.",
           "23931df7e8": "Remote Hosts",
           "23c6874fdf": "AI Capabilities",
           "4198aae333": "AI provider accounts",
@@ -2108,9 +2108,9 @@
         },
         "ZcodePlanAccountsSection": {
           "consoleLink": "Get API key",
-          "detailsUnavailable": "Plan credential details are only readable on the computer running Orca.",
+          "detailsUnavailable": "Plan credential details are only readable on the computer running Pih.",
           "forgetKey": "Forget key",
-          "hostOnly": "Change the plan site and API key in the desktop app on the computer running Orca.",
+          "hostOnly": "Change the plan site and API key in the desktop app on the computer running Pih.",
           "keyDescription": "Paste the API key from the selected console’s API Keys page. Stored locally, encrypted when the OS supports it, and sent only to that site for usage refreshes.",
           "keyHelp": "The same key your coding tools use for the plan (for example Claude Code with ANTHROPIC_BASE_URL pointed at the site). Switching the site above changes which host receives it.",
           "keyOnHostDescription": "Paste the API key from the selected console’s API Keys page. Stored on {{host}} and sent from there only to that site for usage refreshes.",
@@ -2143,8 +2143,8 @@
           "usageDescription": "Live quota windows for the linked Coding Plan, refreshed with the status bar usage cycle.",
           "usageTitle": "Plan usage",
           "usingCli": "Using the ZCode CLI sign-in",
-          "usingCliHelp": "Orca reads the selected Coding Plan from the ZCode CLI credential store on this computer. Save an API key below to link the plan here instead.",
-          "usingCliOnHostHelp": "Orca reads the selected Coding Plan from the ZCode CLI credential store on {{host}}. Save an API key below to link the plan there instead.",
+          "usingCliHelp": "Pih reads the selected Coding Plan from the ZCode CLI credential store on this computer. Save an API key below to link the plan here instead.",
+          "usingCliOnHostHelp": "Pih reads the selected Coding Plan from the ZCode CLI credential store on {{host}}. Save an API key below to link the plan there instead.",
           "window": {
             "mcp": "MCP monthly",
             "session": "5 hours",
@@ -2256,13 +2256,13 @@
           }
         },
         "accountsPaneActionErrors": {
-          "claudeCliNotFound": "Claude Code CLI not found. Install Claude Code and make sure `{{command}}` is on your {{pathVariable}} (restart Orca if you just installed it), then try again.",
+          "claudeCliNotFound": "Claude Code CLI not found. Install Claude Code and make sure `{{command}}` is on your {{pathVariable}} (restart Pih if you just installed it), then try again.",
           "claudeSignInFailed": "Claude sign-in failed. Please try again.",
           "codexSignInTimedOut": "Codex sign-in took too long to finish. Please try again.",
           "codexSignInUnavailable": "Codex sign-in is temporarily unavailable. Please try again in a minute."
         },
         "agent-awake-copy": {
-          "modeDescriptionDefault": "Choose On, Agent, or Off. Agent mode stays awake while agents are working. Orca also asks this device to stay awake when the lid is closed, subject to its power policy.",
+          "modeDescriptionDefault": "Choose On, Agent, or Off. Agent mode stays awake while agents are working. Pih also asks this device to stay awake when the lid is closed, subject to its power policy.",
           "modeDescriptionMac": "Choose On, Agent, or Off. Agent mode prevents idle sleep while agents work, so long runs finish with the lid open. Closing the lid still puts this Mac to sleep.",
           "modeDescriptionWindows": "Choose On, Agent, or Off. Agent mode stays awake while agents are working; lid-close behavior follows this device's power settings.",
           "modeTitle": "Keep computer awake"
@@ -2273,7 +2273,7 @@
         },
         "agent-status-hooks-copy": {
           "7707c15abb": "Agent status hooks",
-          "a68a642835": "Shows working, waiting, and done states in Orca. Turn off to remove Orca-managed hooks and stop reinstalling them."
+          "a68a642835": "Shows working, waiting, and done states in Pih. Turn off to remove Pih-managed hooks and stop reinstalling them."
         },
         "agents": {
           "search": {
@@ -2422,14 +2422,14 @@
               "disconnect": "Disconnect Bitbucket",
               "disconnectFailed": "Could not remove the saved Bitbucket credential.",
               "edit": "Edit credentials",
-              "envManaged": "Configured via environment variables. Unset the ORCA_BITBUCKET_* variables to manage this credential in Orca.",
+              "envManaged": "Configured via environment variables. Unset the ORCA_BITBUCKET_* variables to manage this credential in Pih.",
               "notConfigured": "Connect a Bitbucket Cloud account with an Atlassian API token or an access token. ORCA_BITBUCKET_* environment variables work too and take precedence.",
               "replaceCredentials": "Manage credentials",
               "scopeFollowsWorkspace": "Checked on the host that runs the open workspace. Credentials saved here are stored on that host.",
               "statusLoadFailed": "Could not check for a saved Bitbucket credential.",
               "storedAuthFailed": "The saved Bitbucket credential could not authenticate. Edit it, or check that the token still has pull request access.",
-              "storedCredential": "Saved in Orca on this machine. ORCA_BITBUCKET_* environment variables take precedence when set.",
-              "storedCredentialRemote": "Saved in Orca on the selected server. ORCA_BITBUCKET_* environment variables there take precedence when set."
+              "storedCredential": "Saved in Pih on this machine. ORCA_BITBUCKET_* environment variables take precedence when set.",
+              "storedCredentialRemote": "Saved in Pih on the selected server. ORCA_BITBUCKET_* environment variables there take precedence when set."
             }
           }
         },
@@ -2486,12 +2486,12 @@
           }
         },
         "orcaAccount": {
-          "artifactsDescription": "Publish HTML and Markdown files, then manage every shared link from Orca.",
+          "artifactsDescription": "Publish HTML and Markdown files, then manage every shared link from Pih.",
           "artifactsTitle": "Artifact sharing",
           "benefitsTitle": "Included with your account",
           "checking": "Checking account status…",
           "connected": "Connected",
-          "description": "Share work instantly and reach your desktop from Orca Mobile wherever you are.",
+          "description": "Share work instantly and reach your desktop from Pih Mobile wherever you are.",
           "deviceReportNamedViewers": "Owners and admins at {{teams}} can view reports from this device.",
           "deviceReportViewers": "Team owners and admins can view reports from this device.",
           "keywordAccount": "account",
@@ -2501,20 +2501,20 @@
           "keywordRelay": "relay",
           "keywordSignIn": "sign in",
           "keywordSignOut": "sign out",
-          "managed": "Your team manages some Orca settings.",
+          "managed": "Your team manages some Pih settings.",
           "mdmManaged": "Sign-in is required on this device by your organization.",
           "reconnectRequired": "Your session expired. Sign in again to use cloud features.",
-          "relayDescription": "Connect Orca Mobile to this desktop across cellular or any Wi-Fi.",
-          "relayTitle": "Orca Relay",
+          "relayDescription": "Connect Pih Mobile to this desktop across cellular or any Wi-Fi.",
+          "relayTitle": "Pih Relay",
           "reportingDetails": "Device reporting details",
-          "reportingDisclosure": "The Devices view shows your Orca version, release channel, device name, platform, update status, required plugins Orca couldn’t install, and when the device last reported.",
-          "searchDescription": "Sign in or out of the account used by Artifacts and Orca Relay.",
-          "signIn": "Sign in to Orca",
-          "signedOut": "Sign in to extend Orca with cloud features, including Artifacts and Orca Relay.",
+          "reportingDisclosure": "The Devices view shows your Pih version, release channel, device name, platform, update status, required plugins Pih couldn’t install, and when the device last reported.",
+          "searchDescription": "Sign in or out of the account used by Artifacts and Pih Relay.",
+          "signIn": "Sign in to Pih",
+          "signedOut": "Sign in to extend Pih with cloud features, including Artifacts and Pih Relay.",
           "skillsDescription": "Share one skill or a whole set behind an unlisted link, and install them on any machine you use.",
           "skillsTitle": "Skill sharing",
-          "title": "Orca Account",
-          "unavailable": "Orca sign-in is unavailable in this build."
+          "title": "Pih Account",
+          "unavailable": "Pih sign-in is unavailable in this build."
         },
         "privacy": {
           "search": {
@@ -2536,7 +2536,7 @@
             "a966af0840": "Privacy & telemetry",
             "aa3b794c17": "Anonymous product usage data, diagnostics, and telemetry controls.",
             "b021b9cb81": "anonymous",
-            "b707cc3981": "Help improve Orca by sending anonymous feature-usage events.",
+            "b707cc3981": "Help improve Pih by sending anonymous feature-usage events.",
             "d8191ae5ca": "environment variable",
             "e058a3c98d": "Telemetry environment variables",
             "e8bc614a18": "disable",
@@ -2550,8 +2550,8 @@
           }
         },
         "restartServer": {
-          "terminalsRunning_one": "{{count}} terminal is still running on this host. Close it, then restart Orca’s server.",
-          "terminalsRunning_other": "{{count}} terminals are still running on this host. Close them, then restart Orca’s server."
+          "terminalsRunning_one": "{{count}} terminal is still running on this host. Close it, then restart Pih’s server.",
+          "terminalsRunning_other": "{{count}} terminals are still running on this host. Close them, then restart Pih’s server."
         },
         "serverList": {
           "sharedLinks_one": "Shared · {{count}} link",
@@ -2563,14 +2563,14 @@
           "activeLinks": "Active shared links"
         },
         "sshHostServer": {
-          "automationsLeftDisabled_one": "This host’s Orca server took over {{count}} automation but couldn’t turn it back on. Turn it on in Automations.",
-          "automationsLeftDisabled_other": "This host’s Orca server took over {{count}} automations but couldn’t turn them back on. Turn them on in Automations.",
-          "linkedProjects": "This host’s Orca server already had {{paths}}, so this desktop now uses the server’s copy. This desktop’s tabs and {{count}} automations there were not moved, and worktrees it created there show as external worktrees.",
-          "linkedProjects_one": "This host’s Orca server already had {{paths}}, so this desktop now uses the server’s copy. This desktop’s tabs and {{count}} automation there were not moved, and worktrees it created there show as external worktrees.",
-          "linkedProjects_other": "This host’s Orca server already had {{paths}}, so this desktop now uses the server’s copy. This desktop’s tabs and {{count}} automations there were not moved, and worktrees it created there show as external worktrees.",
-          "olderTerminals": "{{count}} terminals started by an older version of Orca are still running on this host, and they don’t stop on their own. Close them in that version of Orca or end them on the host, then reconnect.",
-          "olderTerminals_one": "{{count}} terminal started by an older version of Orca is still running on this host, and it doesn’t stop on its own. Close it in that version of Orca or end it on the host, then reconnect.",
-          "olderTerminals_other": "{{count}} terminals started by an older version of Orca are still running on this host, and they don’t stop on their own. Close them in that version of Orca or end them on the host, then reconnect."
+          "automationsLeftDisabled_one": "This host’s Pih server took over {{count}} automation but couldn’t turn it back on. Turn it on in Automations.",
+          "automationsLeftDisabled_other": "This host’s Pih server took over {{count}} automations but couldn’t turn them back on. Turn them on in Automations.",
+          "linkedProjects": "This host’s Pih server already had {{paths}}, so this desktop now uses the server’s copy. This desktop’s tabs and {{count}} automations there were not moved, and worktrees it created there show as external worktrees.",
+          "linkedProjects_one": "This host’s Pih server already had {{paths}}, so this desktop now uses the server’s copy. This desktop’s tabs and {{count}} automation there were not moved, and worktrees it created there show as external worktrees.",
+          "linkedProjects_other": "This host’s Pih server already had {{paths}}, so this desktop now uses the server’s copy. This desktop’s tabs and {{count}} automations there were not moved, and worktrees it created there show as external worktrees.",
+          "olderTerminals": "{{count}} terminals started by an older version of Pih are still running on this host, and they don’t stop on their own. Close them in that version of Pih or end them on the host, then reconnect.",
+          "olderTerminals_one": "{{count}} terminal started by an older version of Pih is still running on this host, and it doesn’t stop on its own. Close it in that version of Pih or end it on the host, then reconnect.",
+          "olderTerminals_other": "{{count}} terminals started by an older version of Pih are still running on this host, and they don’t stop on their own. Close them in that version of Pih or end them on the host, then reconnect."
         },
         "task": {
           "tracker": {
@@ -2605,17 +2605,17 @@
                   "0eb50d5593": "Pull requests and build statuses via Azure DevOps REST API tokens.",
                   "0fa5629dad": "Pull requests and build statuses",
                   "186a6689df": "ORCA_AZURE_DEVOPS_API_BASE_URL",
-                  "19fb419c12": "Gitea credentials are configured but could not authenticate. Check the token, API base URL, and repository permissions, then restart Orca if environment variables changed.",
+                  "19fb419c12": "Gitea credentials are configured but could not authenticate. Check the token, API base URL, and repository permissions, then restart Pih if environment variables changed.",
                   "1a9475dace": "Learn more",
                   "24ac1c69dc": "Bitbucket status is not available in this runtime yet.",
-                  "40f678df73": "Azure DevOps credentials are configured but could not authenticate. Check the token, API base URL, and repository permissions, then restart Orca if environment variables changed.",
+                  "40f678df73": "Azure DevOps credentials are configured but could not authenticate. Check the token, API base URL, and repository permissions, then restart Pih if environment variables changed.",
                   "48842720d2": "ORCA_AZURE_DEVOPS_TOKEN",
                   "52f75876be": "Pull requests and commit statuses for detected repositories",
                   "54636c65d4": "Pull requests and build statuses for detected Azure Repos",
-                  "6154b02093": "Bitbucket credentials are configured but could not authenticate. Check the token and repository permissions, then restart Orca if environment variables changed.",
+                  "6154b02093": "Bitbucket credentials are configured but could not authenticate. Check the token and repository permissions, then restart Pih if environment variables changed.",
                   "793a06e899": "Re-check",
                   "7bbc9c64f0": "Set",
-                  "7bd345e3f6": "only when Orca cannot derive the API base URL from the git remote.",
+                  "7bd345e3f6": "only when Pih cannot derive the API base URL from the git remote.",
                   "b8a10b07c1": ". Set",
                   "ea204f5e03": "{{value0}} · Pull requests and build statuses",
                   "f3f47dc7de": "Azure DevOps status is not available in this runtime yet.",
@@ -2633,14 +2633,14 @@
         },
         "usageCredentialHost": {
           "checking": "Checking {{host}}…",
-          "cookieNeedsDesktop": "{{host}} has no Orca desktop app to send a session cookie from. Save an API key instead.",
+          "cookieNeedsDesktop": "{{host}} has no Pih desktop app to send a session cookie from. Save an API key instead.",
           "miniMaxApiKeyDescription": "Paste the API key from your MiniMax console → API keys. Stored on {{host}} and sent from there to the selected MiniMax endpoint for usage refreshes. The API key takes priority over the cookie.",
           "miniMaxStorage": "Stored on {{host}} and sent from there to the selected MiniMax endpoint for usage refreshes.",
-          "outdated": "Update Orca on {{host}} to save this key there.",
-          "sealedElsewhereForgettable": "Saved by another Orca app on {{host}}, which this one cannot read. Change it in that app, or forget it here.",
+          "outdated": "Update Pih on {{host}} to save this key there.",
+          "sealedElsewhereForgettable": "Saved by another Pih app on {{host}}, which this one cannot read. Change it in that app, or forget it here.",
           "storedOnHost": "Stored on {{host}}",
           "unreachable": "Could not reach {{host}}, so whether a key is saved there is unknown.",
-          "unreadableKey": "Orca on {{host}} cannot read the saved key. Replace it or forget it."
+          "unreadableKey": "Pih on {{host}} cannot read the saved key. Replace it or forget it."
         },
         "useUsageHostSettings": {
           "updateFailed": "Could not update the setting on {{host}}."
@@ -2655,7 +2655,7 @@
       "setup": {
         "guide": {
           "SetupGuideModal": {
-            "3598a3ca0c": "Finish the core workflows that make Orca useful for parallel agent work.",
+            "3598a3ca0c": "Finish the core workflows that make Pih useful for parallel agent work.",
             "48a9e5ef2d": "Getting started",
             "f3b5ffb2a6": "Hide checklist"
           }
@@ -2663,27 +2663,27 @@
       },
       "sidebar": {
         "AddRemoteHostDialog": {
-          "sshImportSynced": "Added {{value0}} host{{value1}} to Orca.",
-          "sshImportSynced_one": "Added {{count}} host to Orca.",
-          "sshImportSynced_other": "Added {{count}} hosts to Orca."
+          "sshImportSynced": "Added {{value0}} host{{value1}} to Pih.",
+          "sshImportSynced_one": "Added {{count}} host to Pih.",
+          "sshImportSynced_other": "Added {{count}} hosts to Pih."
         },
         "AddRepoNestedImportStep": {
           "foundRepositories_one": "Found {{count}} repository in {{path}}.",
           "foundRepositories_other": "Found {{count}} repositories in {{path}}."
         },
         "DeleteWorktreeDialog": {
-          "removeBatchFolder_one": "Remove <target>{{count}} workspace</target> from Orca. Project folders on disk will not be deleted.",
-          "removeBatchFolder_other": "Remove <target>{{count}} workspaces</target> from Orca. Project folders on disk will not be deleted.",
+          "removeBatchFolder_one": "Remove <target>{{count}} workspace</target> from Pih. Project folders on disk will not be deleted.",
+          "removeBatchFolder_other": "Remove <target>{{count}} workspaces</target> from Pih. Project folders on disk will not be deleted.",
           "removeBatchGit_one": "Deletes {{count}} worktree and its branch (kept if unmerged).",
           "removeBatchGit_other": "Deletes {{count}} worktrees and their branches (kept if unmerged).",
-          "removeBatchMixed_one": "Remove <target>{{count}} workspace</target> from Orca. Git worktrees will also be removed from git and disk; folder workspaces will only remove the Orca workspace entry.",
-          "removeBatchMixed_other": "Remove <target>{{count}} workspaces</target> from Orca. Git worktrees will also be removed from git and disk; folder workspaces will only remove the Orca workspace entry.",
-          "removeWithChildrenFolder_one": "Removes this workspace and {{count}} child from Orca. Folders on disk are kept.",
-          "removeWithChildrenFolder_other": "Removes this workspace and {{count}} children from Orca. Folders on disk are kept.",
+          "removeBatchMixed_one": "Remove <target>{{count}} workspace</target> from Pih. Git worktrees will also be removed from git and disk; folder workspaces will only remove the Pih workspace entry.",
+          "removeBatchMixed_other": "Remove <target>{{count}} workspaces</target> from Pih. Git worktrees will also be removed from git and disk; folder workspaces will only remove the Pih workspace entry.",
+          "removeWithChildrenFolder_one": "Removes this workspace and {{count}} child from Pih. Folders on disk are kept.",
+          "removeWithChildrenFolder_other": "Removes this workspace and {{count}} children from Pih. Folders on disk are kept.",
           "removeWithChildrenGit_one": "Deletes this workspace and {{count}} child from disk. Merged branches are deleted too.",
           "removeWithChildrenGit_other": "Deletes this workspace and {{count}} children from disk. Merged branches are deleted too.",
-          "removeWithChildrenMixed_one": "Removes this workspace and {{count}} child from Orca. Git worktrees and merged branches are deleted from disk; folder workspaces stay on disk.",
-          "removeWithChildrenMixed_other": "Removes this workspace and {{count}} children from Orca. Git worktrees and merged branches are deleted from disk; folder workspaces stay on disk."
+          "removeWithChildrenMixed_one": "Removes this workspace and {{count}} child from Pih. Git worktrees and merged branches are deleted from disk; folder workspaces stay on disk.",
+          "removeWithChildrenMixed_other": "Removes this workspace and {{count}} children from Pih. Git worktrees and merged branches are deleted from disk; folder workspaces stay on disk."
         },
         "DeleteWorktreeDirtyChangeHint": {
           "changesLost_one": "{{count}} uncommitted change will be lost",
@@ -2693,10 +2693,10 @@
           "moreLoadedPaths_other": "and {{count}} more loaded paths"
         },
         "HostRemoveDialog": {
-          "alsoRemoveWorkspaces_one": "Also remove this workspace from Orca",
-          "alsoRemoveWorkspaces_other": "Also remove these {{count}} workspaces from Orca",
-          "hostKeepsWorkspaces_one": "Removes {{host}} and its credentials from this computer. Its {{count}} workspace stays in Orca — remote files are not touched.",
-          "hostKeepsWorkspaces_other": "Removes {{host}} and its credentials from this computer. Its {{count}} workspaces stay in Orca — remote files are not touched."
+          "alsoRemoveWorkspaces_one": "Also remove this workspace from Pih",
+          "alsoRemoveWorkspaces_other": "Also remove these {{count}} workspaces from Pih",
+          "hostKeepsWorkspaces_one": "Removes {{host}} and its credentials from this computer. Its {{count}} workspace stays in Pih — remote files are not touched.",
+          "hostKeepsWorkspaces_other": "Removes {{host}} and its credentials from this computer. Its {{count}} workspaces stay in Pih — remote files are not touched."
         },
         "HostSectionHeader": {
           "workspaceCount_one": "{{count}} workspace",
@@ -2727,8 +2727,8 @@
           "removeContainedProjects_other": "Remove {{count}} contained projects"
         },
         "RemoveFolderDialog": {
-          "linkedWorkspaceWarning_one": "{{count}} workspace in this project will also be removed from Orca.",
-          "linkedWorkspaceWarning_other": "{{count}} workspaces in this project will also be removed from Orca.",
+          "linkedWorkspaceWarning_one": "{{count}} workspace in this project will also be removed from Pih.",
+          "linkedWorkspaceWarning_other": "{{count}} workspaces in this project will also be removed from Pih.",
           "openTerminalWarning_one": "{{count}} open terminal in this project will be closed.",
           "openTerminalWarning_other": "{{count}} open terminals in this project will be closed."
         },
@@ -2748,7 +2748,7 @@
           "8de03e23c5": "Submit with your typed feedback only, or connect `gh` to include GitHub identity.",
           "9b33530b3d": "Other ways to reach us",
           "a2fd890d9e": "Please enter feedback before submitting.",
-          "a828fa4aee": "Share what's working, what's broken, or what Orca should do next.",
+          "a828fa4aee": "Share what's working, what's broken, or what Pih should do next.",
           "attachWhileSending": "Wait for the current feedback to finish sending before attaching more images.",
           "c9e5ea0791": "GitHub:",
           "d20439c560": "Checking GitHub identity…",
@@ -2812,8 +2812,8 @@
             "ref": {
               "suggestion": {
                 "toast": {
-                  "promptBody_one": "Local {{branch}} is <count>{{count}} commit behind</count>. Orca can sync it so AI diffs stay accurate.",
-                  "promptBody_other": "Local {{branch}} is <count>{{count}} commits behind</count>. Orca can sync it so AI diffs stay accurate."
+                  "promptBody_one": "Local {{branch}} is <count>{{count}} commit behind</count>. Pih can sync it so AI diffs stay accurate.",
+                  "promptBody_other": "Local {{branch}} is <count>{{count}} commits behind</count>. Pih can sync it so AI diffs stay accurate."
                 }
               }
             }
@@ -2860,8 +2860,8 @@
           "nothing_other": "None of the {{count}} selected skills can be deleted from here."
         },
         "SkillFreshnessNudge": {
-          "title_one": "{{count}} installed Orca skill is out of date",
-          "title_other": "{{count}} installed Orca skills are out of date"
+          "title_one": "{{count}} installed Pih skill is out of date",
+          "title_other": "{{count}} installed Pih skills are out of date"
         },
         "SkillFreshnessUpdateDialog": {
           "current_one": "{{count}} skill is up to date",
@@ -2925,7 +2925,7 @@
       "star": {
         "nag": {
           "StarNagToastHost": {
-            "body": "If you’re enjoying Orca so far, a GitHub star helps other developers discover it.",
+            "body": "If you’re enjoying Pih so far, a GitHub star helps other developers discover it.",
             "dismiss": "Dismiss",
             "githubOpened": "GitHub opened",
             "later": "Later",
@@ -3187,7 +3187,7 @@
             "notYetUpdated": "Not yet updated",
             "rateLimitResetsAvailable_one": "{{count}} reset available",
             "rateLimitResetsAvailable_other": "{{count}} resets available",
-            "remoteOwnerNoUsage": "Usage unavailable — {{server}} does not report usage. Update Orca on that host.",
+            "remoteOwnerNoUsage": "Usage unavailable — {{server}} does not report usage. Update Pih on that host.",
             "remoteOwnerUnreachable": "Usage unavailable — cannot reach {{server}}",
             "unsupportedOwner": "Usage unavailable for {{server}}",
             "updatedAgo": "Updated {{time}}",
@@ -3284,8 +3284,8 @@
       "terminal": {
         "pane": {
           "TerminalErrorToast": {
-            "hostTerminalCap": "The host is already running as many terminals as Orca allows. Close a terminal you no longer need, then try again.",
-            "ptyAllocationLimit": "Your system cannot allocate any more pty devices. Close some terminals you are not using, in Orca or another program, then try again.",
+            "hostTerminalCap": "The host is already running as many terminals as Pih allows. Close a terminal you no longer need, then try again.",
+            "ptyAllocationLimit": "Your system cannot allocate any more pty devices. Close some terminals you are not using, in Pih or another program, then try again.",
             "terminalProcessLimit": "Your system cannot start another terminal process. Close unused terminals or quit unused processes, then try again."
           },
           "terminal": {
@@ -3310,13 +3310,13 @@
         "preloadApi": {
           "accounts": {
             "claudeWslDefaultUnavailable": "Switching a WSL lane back to the system default is only available in the desktop app.",
-            "signInHostOnly": "Adding or re-signing an account is only available in the desktop app on the computer running Orca."
+            "signInHostOnly": "Adding or re-signing an account is only available in the desktop app on the computer running Pih."
           },
           "copilotAccounts": {
-            "hostOnly": "Copilot CLI sign-in details are only readable on the computer running Orca."
+            "hostOnly": "Copilot CLI sign-in details are only readable on the computer running Pih."
           },
           "cursorAccounts": {
-            "hostOnly": "Cursor sign-in details are only readable on the computer running Orca."
+            "hostOnly": "Cursor sign-in details are only readable on the computer running Pih."
           }
         }
       }
@@ -3328,14 +3328,14 @@
         "dropPartiallyAttached_other": "{{failureCount}} of {{count}} items could not be attached."
       },
       "useGlobalFileDrop": {
-        "nativeDropTempCopyFailed": "Orca couldn't copy {{count}} dropped files.",
-        "nativeDropTempCopyFailed_one": "Orca couldn't copy {{count}} dropped file.",
-        "nativeDropTempCopyFailed_other": "Orca couldn't copy {{count}} dropped files."
+        "nativeDropTempCopyFailed": "Pih couldn't copy {{count}} dropped files.",
+        "nativeDropTempCopyFailed_one": "Pih couldn't copy {{count}} dropped file.",
+        "nativeDropTempCopyFailed_other": "Pih couldn't copy {{count}} dropped files."
       },
       "useSettingsNavigationMetadata": {
         "3618579df6": "Privacy & Telemetry",
         "7c79d3b7bf": "Optional",
-        "b351014180": "Orca stats plus Claude, Codex, OpenCode, Muse token analytics and Grok subscription usage.",
+        "b351014180": "Pih stats plus Claude, Codex, OpenCode, Muse token analytics and Grok subscription usage.",
         "d72a58b5b9": "Stats & Usage",
         "f70ac54d38": "AI Provider Accounts",
         "shareSkillsDescription": "Share your skills with an unlisted link. Anyone who has it can install them.",
@@ -3398,30 +3398,30 @@
         "parentNavigationSetup": "Claude could not open the parent conversation. Enable subagent navigation in Settings → Agents, then restart Claude in this pane.",
         "parentViewFailed": "Claude could not open the parent conversation. Try again in the Claude pane.",
         "permissionPrompt": "Answer Claude’s permission prompt before switching agents.",
-        "subagentNavigationSetup": "Enable Claude subagent navigation in Settings → Agents, then launch Claude 2.1.300+ in Orca. Check that keybindings.json still binds Ctrl+Alt+G, H, or V to command:orca-agent-view."
+        "subagentNavigationSetup": "Enable Claude subagent navigation in Settings → Agents, then launch Claude 2.1.300+ in Pih. Check that keybindings.json still binds Ctrl+Alt+G, H, or V to command:orca-agent-view."
       },
       "cli": {
         "detail": {
           "devLauncherOnly": "Development mode uses a generated launcher for validation only.",
           "differentLauncher": "{{path}} points to a different launcher.",
-          "launcherMissing": "The bundled CLI launcher is missing from this Orca build.",
+          "launcherMissing": "The bundled CLI launcher is missing from this Pih build.",
           "noWslDistro": "No WSL distribution is available.",
-          "notOrcaLauncherScript": "{{path}} exists but is not an Orca launcher script.",
-          "notOrcaSymlink": "{{path}} exists but is not an Orca symlink.",
-          "olderLauncher": "{{path}} contains an older Orca launcher.",
+          "notOrcaLauncherScript": "{{path}} exists but is not a Pih launcher script.",
+          "notOrcaSymlink": "{{path}} exists but is not a Pih symlink.",
+          "olderLauncher": "{{path}} contains an older Pih launcher.",
           "platformUnsupported": "CLI registration is not implemented on this platform.",
-          "readlinkPermissionDenied": "Orca does not have permission to inspect {{path}}. Check the path and its parent directory permissions, then try again.",
+          "readlinkPermissionDenied": "Pih does not have permission to inspect {{path}}. Check the path and its parent directory permissions, then try again.",
           "registeredAt": "Registered at {{path}}.",
           "registeredInDistroAt": "Registered in {{distro}} at {{path}}.",
           "registrationUnavailable": "CLI registration is unavailable on this build.",
           "unreadableSymlink": "{{path}} cannot be read. Register again to repair it.",
-          "windowsLauncherMissing": "The Windows Orca CLI launcher is missing.",
-          "windowsPathCheckFailed": "The Orca launcher exists, but Orca could not check your Windows user PATH.",
+          "windowsLauncherMissing": "The Windows Pih CLI launcher is missing.",
+          "windowsPathCheckFailed": "The Pih launcher exists, but Pih could not check your Windows user PATH.",
           "windowsPathTimedOut": "Windows PATH command timed out after {{ms}}ms.",
           "wslCommandTimedOut": "WSL command timed out after {{ms}}ms.",
           "wslDistroUnreachable": "Could not reach the WSL distro. Try again.",
           "wslHomeUnresolved": "Unable to resolve the WSL home directory.",
-          "wslInteropUnavailable": "WSL Windows interop is unavailable; Orca cannot launch the Windows CLI from WSL.",
+          "wslInteropUnavailable": "WSL Windows interop is unavailable; Pih cannot launch the Windows CLI from WSL.",
           "wslRegistrationUnavailable": "WSL CLI registration is unavailable.",
           "wslWindowsOnly": "WSL CLI registration is only available on Windows."
         }
@@ -3497,7 +3497,7 @@
           "grokBillingUsageMissing": "Grok billing response did not include credit usage",
           "grokBuild2UsageUnsupported": "Grok usage is not available yet for Grok Build 2.0 sign-ins",
           "grokNotSignedIn": "Not signed in to Grok — run grok login",
-          "grokSignInExpired": "Grok sign-in expired — run grok on the computer running Orca; sign in if prompted. No chat message is needed.",
+          "grokSignInExpired": "Grok sign-in expired — run grok on the computer running Pih; sign in if prompted. No chat message is needed.",
           "grokUsageFailedHttp": "Grok usage request failed (HTTP {{status}})",
           "grokUsageRequestFailed": "Grok usage request failed",
           "grokUsageUnauthorizedHttp": "Grok usage request unauthorized (HTTP {{status}})",
@@ -3506,7 +3506,7 @@
           "kimiCredentialsUnreadable": "Unable to read Kimi credentials",
           "kimiNotSignedIn": "Not signed in to Kimi Code",
           "kimiQuotaWindowsMissing": "Kimi usage response did not include quota windows",
-          "kimiSessionExpiredLocal": "Kimi session expired — run kimi on the computer running Orca, then retry usage.",
+          "kimiSessionExpiredLocal": "Kimi session expired — run kimi on the computer running Pih, then retry usage.",
           "kimiSessionExpiredWsl": "Kimi session expired — run kimi inside WSL ({{distro}}), then retry usage.",
           "kimiSessionExpiredWslDefault": "Kimi session expired — run kimi in the default WSL distro, then retry usage.",
           "kimiUsageFailedHttp": "Kimi usage request failed (HTTP {{status}})",
@@ -3547,7 +3547,7 @@
     },
     "runtime": {
       "bitbucket": {
-        "credentialsNeedNewerServer": "Update the remote Orca server to save Bitbucket credentials there."
+        "credentialsNeedNewerServer": "Update the remote Pih server to save Bitbucket credentials there."
       },
       "githubCheckDetailsTimeout": {
         "timedOut": "Timed out loading check details."
@@ -3561,8 +3561,8 @@
         "timedOut": "Timed out loading the GitLab job log."
       },
       "jira": {
-        "currentSprintNeedsUpdate": "Update the remote Orca server to filter preset issues by current sprint.",
-        "transitionFieldsNeedsUpdate": "Update the remote Orca server to submit required transition fields, or complete the transition in Jira."
+        "currentSprintNeedsUpdate": "Update the remote Pih server to filter preset issues by current sprint.",
+        "transitionFieldsNeedsUpdate": "Update the remote Pih server to submit required transition fields, or complete the transition in Jira."
       }
     },
     "store": {
@@ -3623,7 +3623,7 @@
         "tooLarge": "Extra arguments must be 4 KB or less.",
         "valueNotAllowed": "\"{{option}} {{value}}\" isn't allowed. {{agent}} extra arguments accept only \"{{option}} {{prefix}}<level>\"."
       },
-      "hostUpdateRequired": "Update Orca on this host to use extra arguments."
+      "hostUpdateRequired": "Update Pih on this host to use extra arguments."
     },
     "runFailures": {
       "agentInterrupted": "The agent was interrupted before it finished this run.",
@@ -3632,37 +3632,37 @@
       "automationChanged": "The automation changed before this run could launch.",
       "botFolderMissing": "The bot's folder is no longer available.",
       "botMissing": "The bot this automation runs as no longer exists.",
-      "botPaused": "{{bot}} is paused, so Orca skipped this run.",
-      "botsOff": "Bots are turned off in Settings, so Orca skipped this run.",
-      "botsOffByTeam": "Bots are turned off by your team, so Orca skipped this run.",
+      "botPaused": "{{bot}} is paused, so Pih skipped this run.",
+      "botsOff": "Bots are turned off in Settings, so Pih skipped this run.",
+      "botsOffByTeam": "Bots are turned off by your team, so Pih skipped this run.",
       "chatDidNotTakeRun": "The agent's chat did not take this run within {{seconds}} s.",
       "destinationChanged": "The automation destination changed before this run could launch.",
-      "earlierRunQueued": "An earlier scheduled run was still waiting to start, so Orca skipped this one.",
+      "earlierRunQueued": "An earlier scheduled run was still waiting to start, so Pih skipped this one.",
       "hooksReviewBlocked": "The agent is waiting for someone to review new or changed hooks (\"Hooks need review\"). Open this run and trust them, or remove them. Scheduled runs keep going and succeed once nothing needs review.",
-      "legacyTwinHosts": "This automation was saved before Orca tracked which host it runs on, and its project is on more than one host. Open the automation and pick the host it should run on.",
+      "legacyTwinHosts": "This automation was saved before Pih tracked which host it runs on, and its project is on more than one host. Open the automation and pick the host it should run on.",
       "managedHostServer": "Needs migration to {{host}}",
-      "missedGraceWindow": "This run was past its missed-run grace window when Orca next checked.",
+      "missedGraceWindow": "This run was past its missed-run grace window when Pih next checked.",
       "newWorkspaceDidNotStart": "The new workspace and its agent did not start within {{seconds}} s.",
-      "noDispatchHost": "No Orca window was available to launch the automation.",
+      "noDispatchHost": "No Pih window was available to launch the automation.",
       "noRunnableHost": "This automation has no host to run on.",
       "precheckDidNotExit": "Precheck did not exit within {{seconds}} s.",
       "projectPathChanged": "Project path for the selected automation host has changed.",
       "projectSetupMissing": "Project is not set up on the selected automation host anymore.",
-      "remoteSchedulingUnavailable": "Remote-server automation scheduling is not available from this Orca client yet. Run this automation on the remote server or update Orca when durable remote scheduling is available.",
+      "remoteSchedulingUnavailable": "Remote-server automation scheduling is not available from this Pih client yet. Run this automation on the remote server or update Pih when durable remote scheduling is available.",
       "repoDetached": "Repository is no longer attached to the selected automation host.",
       "repoUnavailable": "Repository for the selected automation host is no longer available.",
-      "runCancelled": "Cancelled before Orca saw it finish.",
+      "runCancelled": "Cancelled before Pih saw it finish.",
       "targetMissing": "The automation host is no longer registered, so this automation has nowhere to run.",
       "targetReplaced": "The automation host was removed and re-registered, so this automation must be re-adopted before it can run.",
       "targetSetupMismatch": "Automation run target no longer matches the selected project host setup.",
       "targetUnavailable": "Automation run target is no longer available.",
       "terminalDidNotStart": "The agent's terminal did not start within {{seconds}} s.",
-      "unevaluableSchedule": "Orca could not evaluate this automation and skipped the occurrence.",
-      "watchTimedOut": "Orca stopped watching this run after 6h without a completion signal.",
-      "workspaceHostAmbiguous": "The automation workspace spans more than one host, so Orca cannot tell which one to run it on.",
+      "unevaluableSchedule": "Pih could not evaluate this automation and skipped the occurrence.",
+      "watchTimedOut": "Pih stopped watching this run after 6h without a completion signal.",
+      "workspaceHostAmbiguous": "The automation workspace spans more than one host, so Pih cannot tell which one to run it on.",
       "wslDistroStopped": "The WSL distro {{distro}} is stopped, so this scheduled run did not start it. Start the distro or use Run now; later runs go ahead while it runs.",
-      "wslMoveInProgress": "This automation's project is moving to its WSL host, so Orca skipped this run. Runs resume when the move finishes.",
-      "wslMoveOwnedByHost": "This automation's project now runs on its WSL host, which runs this automation there. Orca no longer runs this local copy."
+      "wslMoveInProgress": "This automation's project is moving to its WSL host, so Pih skipped this run. Runs resume when the move finishes.",
+      "wslMoveOwnedByHost": "This automation's project now runs on its WSL host, which runs this automation there. Pih no longer runs this local copy."
     }
   },
   "bots": {
@@ -3751,7 +3751,7 @@
       "full": "Remove someone before adding {{person}}.",
       "heading": "Asking for access",
       "notHere": "This request is for a bot on another computer. Open the link on the computer that runs it.",
-      "notOwner": "This request is for another Orca account. Sign in as the bot’s owner to review it.",
+      "notOwner": "This request is for another Pih account. Sign in as the bot’s owner to review it.",
       "reviewButton": "Review…"
     },
     "apps": {
@@ -3850,7 +3850,7 @@
       "byHand": {
         "copy": "Copy {{bot}}’s address.",
         "done": "Done",
-        "doneNote": "Orca then turns on {{trigger}} and saves Composio’s signing secret.",
+        "doneNote": "Pih then turns on {{trigger}} and saves Composio’s signing secret.",
         "open": "Open Composio",
         "paste": "In Composio, open your project’s settings, then Webhooks, and paste it."
       },
@@ -3858,8 +3858,8 @@
       "card": {
         "browse": "Browse more apps",
         "connect": "Connect {{app}}",
-        "connectKeyNote": "Opens Composio to enter your {{app}} API key. Composio keeps it, not Orca.",
-        "connectNote": "Opens {{app}}’s sign-in from Composio in your browser. Composio keeps this sign-in, not Orca.",
+        "connectKeyNote": "Opens Composio to enter your {{app}} API key. Composio keeps it, not Pih.",
+        "connectNote": "Opens {{app}}’s sign-in from Composio in your browser. Composio keeps this sign-in, not Pih.",
         "connectTitle": "Connect {{app}}",
         "declined": "Dismissed",
         "dismiss": "Dismiss",
@@ -3893,7 +3893,7 @@
         "byHand": "Manual setup",
         "chosenByHand": "Doing it in Composio",
         "done": "✓ Set up",
-        "oneAddressNote": "Orca turns on {{trigger}} for your sign-in. Your Composio project’s events come to Orca at one address, and each goes to the bot it’s for.",
+        "oneAddressNote": "Pih turns on {{trigger}} for your sign-in. Your Composio project’s events come to Pih at one address, and each goes to the bot it’s for.",
         "replace": "Replace and set up",
         "replaceNote": "Your Composio project already sends its events to another address. Setting this up sends them here instead, and that address stops getting them.",
         "setUp": "Set it up",
@@ -3963,7 +3963,7 @@
       "signInLabel": "Sign-in",
       "signInOnComposio": "Sign in to {{app}} on Composio’s page.",
       "signInsUnread": "Couldn’t read {{bot}}’s sign-ins. {{error}}",
-      "signInsUnreadNote": "Orca couldn’t ask Composio which apps {{bot}} uses.",
+      "signInsUnreadNote": "Pih couldn’t ask Composio which apps {{bot}} uses.",
       "signInsUnreadShort": "Couldn’t read sign-ins",
       "signedOut": "Signed out · {{via}}",
       "toolConnected": "{{count}} connected · {{custody}}",
@@ -3989,7 +3989,7 @@
       "commentImagesTooLarge": "These images add up to {{totalMb}} MB. A comment takes up to {{maxMb}} MB.",
       "commentImagesTooMany": "Comments take up to {{max}} images.",
       "composioKeyCantCreateSessions": "This Composio key can’t create sessions. It needs {{permission}}.",
-      "composioKeyMissingPermission": "This Composio key is missing a permission Orca needs.",
+      "composioKeyMissingPermission": "This Composio key is missing a permission Pih needs.",
       "composioKeyNeedsPermission": "This Composio key is missing a permission. It needs {{permission}}.",
       "googleAccountsChanged": "Its Google accounts changed since you opened them. Check them and save again.",
       "groupAttachFailed": "Couldn't attach the files. Try sending again in a moment.",
@@ -4011,7 +4011,7 @@
       "groupMessageIdReused": "Message identity was already used.",
       "groupNameTaken": "{{name}} is already in this group. Members need different names so mentions stay unambiguous.",
       "groupNeedsLocalBot": "This group needs at least one bot on this computer.",
-      "groupPeerTooOld": "Update Orca on {{host}} to add its bots to a group.",
+      "groupPeerTooOld": "Update Pih on {{host}} to add its bots to a group.",
       "groupPostFromHost": "To post in a group with bots on other computers, use {{host}}.",
       "groupRemoteUnreachable": "Couldn't reach {{host}}. {{detail}}",
       "groupRemoteUnreachableRetry": "Couldn't reach {{host}}. {{detail}} Post again to retry.",
@@ -4019,20 +4019,20 @@
       "groupReplierNotMember": "Choose a current room member in Room replies.",
       "groupRequestUnverifiable": "The original queued group request cannot be verified.",
       "groupTurnInactive": "This group request or member is no longer active.",
-      "itemsReadOnly": "This Orca is older than the one that last changed your items. Update Orca to edit them.",
+      "itemsReadOnly": "This Pih is older than the one that last changed your items. Update Pih to edit them.",
       "lookAsleep": "The last look was missed because this computer was asleep.",
       "lookCouldNotStart": "The last look couldn't start.",
-      "lookInterrupted": "Orca stopped during the last look.",
+      "lookInterrupted": "Pih stopped during the last look.",
       "lookTimedOut": "The last look was stopped after {{minutes}} min.",
       "lookUnfinished": "The last look didn't finish.",
-      "tidyUpAllSkipped": "Orca skipped every change the last tidy-up asked for, so nothing changed. ({{detail}})",
+      "tidyUpAllSkipped": "Pih skipped every change the last tidy-up asked for, so nothing changed. ({{detail}})",
       "tidyUpAsleep": "The last tidy-up was missed because this computer was asleep.",
-      "tidyUpBadTopic": "The last tidy-up named a topic file Orca can't write, so nothing changed.",
+      "tidyUpBadTopic": "The last tidy-up named a topic file Pih can't write, so nothing changed.",
       "tidyUpChanged": "MEMORY.md changed during the last tidy-up, so nothing changed.",
       "tidyUpCouldNotStart": "The last tidy-up couldn't start.",
-      "tidyUpMovedOnly": "The last tidy-up moved status lines to memory/journal/, but Orca could not use the rest of its reply. ({{detail}})",
+      "tidyUpMovedOnly": "The last tidy-up moved status lines to memory/journal/, but Pih could not use the rest of its reply. ({{detail}})",
       "tidyUpNoDraft": "The last tidy-up didn't reply with a new MEMORY.md.",
-      "tidyUpNoOps": "The last tidy-up's reply wasn't a list of changes Orca could read.",
+      "tidyUpNoOps": "The last tidy-up's reply wasn't a list of changes Pih could read.",
       "tidyUpNotApplied": "The last tidy-up's changes couldn't be saved, so nothing changed.",
       "tidyUpNotCopied": "The last tidy-up filed a line MEMORY.md doesn't have; new facts go in MEMORY.md, so nothing changed.",
       "tidyUpNotListLines": "The last tidy-up didn't run: MEMORY.md has more than a few lines that aren't list lines, and ops Tidy-up reads only list lines.",
@@ -4049,7 +4049,7 @@
       "toolCodexCheckFailed": "The tools could not be checked or connected. Check the setup and try again.",
       "toolCodexNoSignInPage": "The agent gave no sign-in page for {{name}}.",
       "toolCodexNoThread": "No thread started to check the tools in.",
-      "toolCredentialsRaced": "The bot’s tool credentials changed in another Orca. Try again.",
+      "toolCredentialsRaced": "The bot’s tool credentials changed in another Pih. Try again.",
       "toolCredentialsUnreadable": "The bot’s saved tool credentials are unreadable. Re-enter the tool’s values.",
       "toolDestinationChanged": "The credential destination changed. Re-enter saved values or remove their rows.",
       "toolDetailsInvalid": "Tool details are invalid. Check the name, URL or executable and values.",
@@ -4066,8 +4066,8 @@
       "toolSignInAgentUnsupported": "Pih can’t sign {{name}} in. Add it with its sign-in values instead.",
       "toolSignInEnded": "The sign-in had already ended or timed out. Start it again with Connect.",
       "toolSignInFolderFailed": "Couldn't prepare the sign-in folder: {{detail}}",
-      "toolSignInManaged": "Orca signs in to this tool. Sign it in or out instead.",
-      "toolSourceManaged": "Orca manages this tool. Change it where you set it up.",
+      "toolSignInManaged": "Pih signs in to this tool. Sign it in or out instead.",
+      "toolSourceManaged": "Pih manages this tool. Change it where you set it up.",
       "toolValueMissing": "Enter a value for each row, or remove the row.",
       "toolValuesUnmoved": "A tool still holds its saved values. Reopen the bot’s tools to move them."
     },
@@ -4138,7 +4138,7 @@
         "removeNote": "Bots stop using this account here. Bot settings stay, so Connect Google turns it back on.",
         "removeOneNote": "Bots stop using this account here.",
         "revoke": "Remove and revoke at Google",
-        "revokeNote": "Bots stop using this account here, and Google cancels Orca’s access everywhere it was allowed.",
+        "revokeNote": "Bots stop using this account here, and Google cancels Pih’s access everywhere it was allowed.",
         "title": "Disconnect {{email}}?"
       },
       "file": {
@@ -4154,7 +4154,7 @@
       "hostChoice": {
         "continue": "Continue",
         "description": "Choose how {{bot}} signs in to your Gmail, Calendar and Drive.",
-        "orca": "Orca hosted",
+        "orca": "Pih hosted",
         "orcaNote": "Sign in with Google.",
         "self": "Self hosted",
         "selfNote": "Your own Google app.",
@@ -4165,7 +4165,7 @@
         "authorizedDomain": "Authorized domain",
         "copy": "Copy {{label}}",
         "homePage": "Application home page",
-        "owner": "You’re the owner of this Google app; these links just point to Orca.",
+        "owner": "You’re the owner of this Google app; these links just point to Pih.",
         "privacyPolicy": "Application privacy policy link"
       },
       "notes": {
@@ -4179,12 +4179,12 @@
           "either": "Audience: <b>External</b> for a Gmail account, <b>Internal</b> for a work account.",
           "external": "Audience: <b>External</b>.",
           "internal": "Audience: <b>Internal</b>.",
-          "name": "App name <b>Orca</b>, and your email as the support email.",
+          "name": "App name <b>Pih</b>, and your email as the support email.",
           "start": "Click <b>Get started</b>."
         },
         "client": {
           "agent": "If you see <b>Use this client for an AI-powered agent</b>, tick it.",
-          "download": "Click <b>Download JSON</b>. Orca saves the key.",
+          "download": "Click <b>Download JSON</b>. Pih saves the key.",
           "type": "Application type: <b>Desktop app</b>, then <b>Create</b>."
         },
         "links": {
@@ -4265,9 +4265,9 @@
       },
       "turnOnForBot": "Turn Google on for a bot from the bot’s Connectors.",
       "updateServer": "Update this server to connect Google.",
-      "updateToAdd": "Update Orca on {{host}} to add another Google account.",
-      "updateToChooseAccounts": "Update Orca on {{host}} to choose accounts.",
-      "updateToSetUpNewApp": "Update Orca on {{host}} to set up a new Google app.",
+      "updateToAdd": "Update Pih on {{host}} to add another Google account.",
+      "updateToChooseAccounts": "Update Pih on {{host}} to choose accounts.",
+      "updateToSetUpNewApp": "Update Pih on {{host}} to set up a new Google app.",
       "useAnother": "Use another account",
       "useAnotherSignIn": "Sign in with Google",
       "useAnotherSignInDetail": "Uses your current Google app",
@@ -4299,11 +4299,11 @@
       "blocker": {
         "adminBlocked": "Your company’s Google admin blocked {{services}}.",
         "apiOff": "{{services}} is turned off in Google Cloud.",
-        "checkFailed": "Orca couldn’t check {{services}}.",
+        "checkFailed": "Pih couldn’t check {{services}}.",
         "keyGone": "This app’s key no longer works: it was removed in Google Cloud.",
         "keyOtherProject": "The saved key is for project {{keyProject}}, not {{project}}.",
         "needsPermission": "Almost there: allow {{services}}. Google shows a box for each one; tick them all.",
-        "noKey": "Orca needs the app’s key first.",
+        "noKey": "Pih needs the app’s key first.",
         "otherAccount": "You signed in as {{signedIn}}; this setup was for {{wanted}}.",
         "paused": "The setup paused at {{step}}. Everything so far is saved.",
         "signedOut": "The sign-in for {{email}} ended.",
@@ -4313,10 +4313,10 @@
       },
       "connect": {
         "note": "Your browser opens Google’s sign-in. Your Google sign-in stays on this computer.",
-        "noteOnHost": "Orca’s browser for {{host}} opens Google’s sign-in. Your Google sign-in stays on {{host}}.",
+        "noteOnHost": "Pih’s browser for {{host}} opens Google’s sign-in. Your Google sign-in stays on {{host}}.",
         "title": "Sign in to connect",
         "titleAccount": "Sign in to connect {{email}}",
-        "warning": "Google will show a warning because this app is yours and brand new. Choose Advanced, then Go to Orca, and tick every box on the next screen."
+        "warning": "Google will show a warning because this app is yours and brand new. Choose Advanced, then Go to Pih, and tick every box on the next screen."
       },
       "connected": {
         "add": "Add a service",
@@ -4328,7 +4328,7 @@
       "ended": "This Google setup ended.",
       "heading": "Connect Google",
       "importSetupFile": "Import setup file",
-      "keyMissed": "Downloaded the key and Orca didn’t pick it up?",
+      "keyMissed": "Downloaded the key and Pih didn’t pick it up?",
       "letMe": "Let me do this one",
       "movedDown": "Continued further down.",
       "notNow": "Not now",
@@ -4340,7 +4340,7 @@
         "guideBrowser": "Guide me in my browser",
         "guideBrowserNote": "You click, in your browser",
         "guideHere": "Guide me here",
-        "guideHereNote": "You click, in Orca",
+        "guideHereNote": "You click, in Pih",
         "title": "How should we set it up?",
         "why": "You create your own Google app, so your sign-in stays on your computer."
       },
@@ -4509,7 +4509,7 @@
     },
     "slack": {
       "postAs": {
-        "line": "When you reply to a Slack thread from Orca, it posts as <picker>{{name}}</picker>"
+        "line": "When you reply to a Slack thread from Pih, it posts as <picker>{{name}}</picker>"
       },
       "setup": {
         "preview": {
@@ -4898,7 +4898,7 @@
         "does": "Lists workspaces whose agent finished with changes nobody reviewed or opened a pull request for.",
         "example1": "mobile-pairing finished yesterday with a 340-line diff, no pull request.",
         "example2": "2 more finished this week.",
-        "firstChat": "Lists workspaces whose agent finished with changes you haven’t reviewed or turned into a pull request. Orca already tells you when an agent is waiting on you; this covers what’s done.",
+        "firstChat": "Lists workspaces whose agent finished with changes you haven’t reviewed or turned into a pull request. Pih already tells you when an agent is waiting on you; this covers what’s done.",
         "line": "A daily list of finished agent work nobody has looked at yet.",
         "name": "Unreviewed agent work",
         "reports": "Here, weekdays at 9 AM",
@@ -4908,7 +4908,7 @@
             "when": "Weekdays at 9 AM"
           }
         },
-        "watches": "Your Orca workspaces"
+        "watches": "Your Pih workspaces"
       },
       "workspace-cleanup": {
         "does": "Lists workspaces that are done or abandoned, with uncommitted changes; removes only the ones you pick.",
@@ -4924,7 +4924,7 @@
             "when": "Fridays at 4 PM"
           }
         },
-        "watches": "Your Orca workspaces and their pull requests"
+        "watches": "Your Pih workspaces and their pull requests"
       }
     },
     "upNext": {
@@ -4980,14 +4980,14 @@
         "importFailedTryClosing": "Could not import cookies from {{browser}}. Try closing {{browser}} first.",
         "importFailedWithLog": "Could not import cookies from {{browser}}: {{detail}}. Details were written to {{logPath}}.",
         "invalidBrowserProfile": "Invalid browser profile name.",
-        "macFullDiskAccess": "macOS denied access to {{browser}} cookies. Grant Full Disk Access to Orca in System Settings → Privacy & Security → Full Disk Access, then restart Orca.",
+        "macFullDiskAccess": "macOS denied access to {{browser}} cookies. Grant Full Disk Access to Pih in System Settings → Privacy & Security → Full Disk Access, then restart Pih.",
         "noCookies": "No cookies found in {{browser}}.",
         "noValidCookies": "No valid cookies found in {{browser}}.",
         "notAuthorized": "Not authorized",
         "pageChanged": "This page closed or changed profile during the import. Try again.",
         "profileNotFound": "Session profile not found.",
         "readFailed": "Could not read {{browser}} cookies.",
-        "safariFullDiskAccess": "macOS denied access to Safari cookies. Grant Full Disk Access to Orca in System Settings → Privacy & Security → Full Disk Access.",
+        "safariFullDiskAccess": "macOS denied access to Safari cookies. Grant Full Disk Access to Pih in System Settings → Privacy & Security → Full Disk Access.",
         "serverRepaired": "This server was re-paired during the import. Try again.",
         "sshHostDisconnected": "This page is no longer connected through its SSH host. Reconnect and try again."
       },
@@ -5132,7 +5132,7 @@
       "jira": {
         "disconnectFailed": "Couldn't disconnect Jira.",
         "hostUnreachable": "Couldn't read Jira access from {{host}}. Nothing from this computer is shown in its place.",
-        "updateHostToChange": "Update Orca on {{host}} to change its Jira access from here."
+        "updateHostToChange": "Update Pih on {{host}} to change its Jira access from here."
       }
     },
     "jiraIssueAssigneeField": {
@@ -5145,7 +5145,7 @@
       "failed": "Failed to generate a summary from the description.",
       "generate": "Generate title from description",
       "generating": "Generating title. Click to stop.",
-      "hostUpdateRequired": "Generating Jira titles requires a newer Orca server. Update the Jira connection’s host and try again.",
+      "hostUpdateRequired": "Generating Jira titles requires a newer Pih server. Update the Jira connection’s host and try again.",
       "stop": "Stop generating title",
       "webUnavailable": "Jira title generation is unavailable in the web client."
     },
@@ -5168,9 +5168,9 @@
       },
       "antigravityAuth": {
         "apiKeyEnvironment": "From your environment",
-        "apiKeySaved": "Saved in Orca",
+        "apiKeySaved": "Saved in Pih",
         "askApiKeyEnvironment": "Use the Gemini API key found in your environment instead?",
-        "askApiKeySaved": "Use the Gemini API key saved in Orca instead?",
+        "askApiKeySaved": "Use the Gemini API key saved in Pih instead?",
         "askGateway": "Use the configured Antigravity gateway instead?",
         "askGcloud": "Use your gcloud login (project {{project}}) instead?",
         "askGoogle": "Use your Google sign-in instead?",
@@ -5201,7 +5201,7 @@
         "settings": "Sign-in settings…",
         "signInGoogle": "Sign in with Google",
         "signedOut": "Antigravity isn't signed in.",
-        "switchFailed": "Orca couldn't change how Antigravity signs in. Try again.",
+        "switchFailed": "Pih couldn't change how Antigravity signs in. Try again.",
         "switched": "Antigravity now uses {{method}}.",
         "usageLimit": "This sign-in reached its usage limit.",
         "useApiKey": "Use your Gemini API key",
@@ -5494,7 +5494,7 @@
       "failureWords": {
         "accountSwitchInProgress": "{{agent}}'s setup is changing on this host. Try again after it finishes.",
         "agentCommandFailed": "{{agent}}'s Command in Settings → Agents didn't start {{agent}}: {{detail}}. Change it or reset it.",
-        "agentCommandNotRunnable": "{{agent}}'s Command in Settings → Agents must start with a program Orca can find. Variables, pipes and other shell syntax aren't supported; use the Environment setting for variables. Change it or reset it.",
+        "agentCommandNotRunnable": "{{agent}}'s Command in Settings → Agents must start with a program Pih can find. Variables, pipes and other shell syntax aren't supported; use the Environment setting for variables. Change it or reset it.",
         "agentCommandNotSignedIn": "Sign in to {{agent}} with `{{loginCommand}}` on the computer running this chat.",
         "agentNotSignedIn": "Sign in to {{agent}}.",
         "agentSwitchDropsApprovals": "{{targetAgent}} can't ask before it acts, so this chat stays on {{agent}} while it asks for approval.",
@@ -5528,7 +5528,7 @@
         "autoPermissionUnavailable": "{{agent}} doesn't offer Approve for me on this computer or account. Choose another permission, then retry your message.",
         "backgroundTaskNotStopped": "The background task wasn't stopped.",
         "backgroundTasksNotStopped": "The background tasks weren't stopped.",
-        "botToolsGatewayOutdated": "{{agent}}'s gateway is still running an older copy of Orca's plugin, so this bot's tools can't act as the bot. Run `hermes gateway stop`, then start a new chat.",
+        "botToolsGatewayOutdated": "{{agent}}'s gateway is still running an older copy of Pih's plugin, so this bot's tools can't act as the bot. Run `hermes gateway stop`, then start a new chat.",
         "botToolsNeedStatusHooks": "{{agent}} bots need Agent status hooks: they are how a bot's tools act as the bot. Turn them on for {{agent}} in Settings → Agents, then start a new chat.",
         "cancelUnconfirmed": "Cancellation was not confirmed.",
         "cancelled": "This message was withdrawn before the agent started it.",
@@ -5572,13 +5572,13 @@
         "fullAccessAsRoot": "{{agent}} won't use Full access while it runs as root. Choose another permission for {{agent}} in Settings → Agents for the computer running this chat, then start a new chat.",
         "historyInOtherAccount": "This chat's history is in another Claude account. Switch back to that account to continue it.",
         "historyTooLarge": "This conversation's history is too large to restore here.",
-        "hostFault": "Orca ran into a problem, so this didn't go through.",
-        "hostFaultTryAgain": "Orca ran into a problem, so this didn't go through. Try again.",
-        "hostRestarted": "Orca restarted before this message was sent.",
-        "hostStopped": "{{agent}} never finished starting, so Orca stopped it.",
+        "hostFault": "Pih ran into a problem, so this didn't go through.",
+        "hostFaultTryAgain": "Pih ran into a problem, so this didn't go through. Try again.",
+        "hostRestarted": "Pih restarted before this message was sent.",
+        "hostStopped": "{{agent}} never finished starting, so Pih stopped it.",
         "interactiveAgentNotSignedIn": "Sign in to {{agent}} by running `{{loginCommand}}` and using `{{slashCommand}}` on the computer running this chat.",
         "launchFolderMissing": "The folder this chat ran in no longer exists. Restore it to continue this chat.",
-        "launchPreparationFailed": "Orca couldn't prepare {{agent}} to start on the computer running this chat.",
+        "launchPreparationFailed": "Pih couldn't prepare {{agent}} to start on the computer running this chat.",
         "managedAccountEnvOverride": "This Claude launch sets its own Anthropic sign-in variables. Remove them to use a managed Claude account.",
         "managedAccountUnsupported": "While a Claude account is added in WSL, Claude chats need a Windows Claude account.",
         "modelNotSelected": "{{agent}} has no model selected. Check your model selection and {{agent}} sign-in, then send again.",
@@ -5610,7 +5610,7 @@
         "queueFull": "Too many messages were waiting for the agent, so this one was not sent.",
         "runCommandAgain": "Run /{{command}} again.",
         "runCommandWhenDone": "Run /{{command}} when it's done.",
-        "runtimeNotInstalled": "{{agent}} isn't installed on the computer running this chat. Install it from the chat in a current version of Orca.",
+        "runtimeNotInstalled": "{{agent}} isn't installed on the computer running this chat. Install it from the chat in a current version of Pih.",
         "savedConversationMissing": "{{agent}} couldn't find this chat's saved conversation.",
         "selectedModel": "the selected model",
         "sendAgainToTryOnceMore": "Send your message again to try once more.",
@@ -5636,7 +5636,7 @@
         "usageLimitWindowSession": "session",
         "usageLimitWindowWeekly": "weekly",
         "usageLimitWindowWeeklyModel": "weekly model",
-        "writeFailed": "Orca couldn't hand this message to the agent, so it was not sent."
+        "writeFailed": "Pih couldn't hand this message to the agent, so it was not sent."
       },
       "goal": {
         "checks_one": "{{count}} check",
@@ -5699,20 +5699,20 @@
         "idleCompaction": "Context compacted while idle",
         "modelFallback": "Claude switched models: {{from}} → {{to}}.",
         "orcaStopCanContinue": "You can continue in this conversation.",
-        "orcaStopCrash": "Orca on {{machine}} stopped unexpectedly while this response was in progress.",
-        "orcaStopQuit": "Orca on {{machine}} was closed while this response was in progress.",
+        "orcaStopCrash": "Pih on {{machine}} stopped unexpectedly while this response was in progress.",
+        "orcaStopQuit": "Pih on {{machine}} was closed while this response was in progress.",
         "orcaStopReboot": "{{machine}} restarted while this response was in progress.",
         "orcaStopRebootUnnamed": "The remote server restarted while this response was in progress.",
-        "orcaStopRemote": "Orca on {{machine}} stopped while this response was in progress.",
+        "orcaStopRemote": "Pih on {{machine}} stopped while this response was in progress.",
         "orcaStopUnnamedServer": "the remote server",
-        "orcaStopUpdate": "Orca on {{machine}} restarted for an update while this response was in progress.",
+        "orcaStopUpdate": "Pih on {{machine}} restarted for an update while this response was in progress.",
         "permissionNextMessage": "{{mode}} applies from your next message. Stop this reply to apply it now.",
         "permissionOwnNextMessage": "{{agent}} settings apply from your next message. Stop this reply to apply them now.",
         "plan": "Plan",
-        "restartContinueRefused": "Orca couldn't continue this chat after the restart. Send a message to continue it.",
-        "restartContinueUnconfirmed": "Orca asked this agent to continue after the restart but couldn't confirm it did. Check its latest reply before sending another message.",
-        "restartContinued": "Orca asked this agent to continue after a restart. Your own prompt was not re-sent.",
-        "restartNotConnected": "Orca couldn't reconnect this chat after the restart, so it didn't ask the agent to continue.",
+        "restartContinueRefused": "Pih couldn't continue this chat after the restart. Send a message to continue it.",
+        "restartContinueUnconfirmed": "Pih asked this agent to continue after the restart but couldn't confirm it did. Check its latest reply before sending another message.",
+        "restartContinued": "Pih asked this agent to continue after a restart. Your own prompt was not re-sent.",
+        "restartNotConnected": "Pih couldn't reconnect this chat after the restart, so it didn't ask the agent to continue.",
         "stoppedBeforeStart": "Stopped manually"
       },
       "openedPullRequests": {
@@ -5763,15 +5763,15 @@
       },
       "slackMirror": {
         "channel": "Also posts to {{channel}} thread",
-        "detailChannel": "Your messages and {{bot}}'s replies. Everyone in {{channel}} can see them. Tool calls and workers stay in Orca.",
-        "detailExternal": "Your messages and {{bot}}'s replies. Everyone in {{channel}} can see them, including people outside your workspace. Tool calls and workers stay in Orca.",
+        "detailChannel": "Your messages and {{bot}}'s replies. Everyone in {{channel}} can see them. Tool calls and workers stay in Pih.",
+        "detailExternal": "Your messages and {{bot}}'s replies. Everyone in {{channel}} can see them, including people outside your workspace. Tool calls and workers stay in Pih.",
         "detailFallback": "Posts as {{bot}} with your name. Update in Slack to post under your name.",
-        "detailOwnDm": "Your messages and {{bot}}'s replies. Only you see this DM. Tool calls and workers stay in Orca.",
+        "detailOwnDm": "Your messages and {{bot}}'s replies. Only you see this DM. Tool calls and workers stay in Pih.",
         "detailRemoved": "{{bot}} was removed from the channel.",
         "detailRemovedFrom": "{{bot}} was removed from {{channel}}.",
-        "detailSomeonesDm": "Your messages and {{bot}}'s replies. The person in this DM sees them. Tool calls and workers stay in Orca.",
-        "detailTheirDm": "Your messages and {{bot}}'s replies. {{name}} sees them in their DM. Tool calls and workers stay in Orca.",
-        "detailThread": "Your messages and {{bot}}'s replies. Everyone in the channel can see them. Tool calls and workers stay in Orca.",
+        "detailSomeonesDm": "Your messages and {{bot}}'s replies. The person in this DM sees them. Tool calls and workers stay in Pih.",
+        "detailTheirDm": "Your messages and {{bot}}'s replies. {{name}} sees them in their DM. Tool calls and workers stay in Pih.",
+        "detailThread": "Your messages and {{bot}}'s replies. Everyone in the channel can see them. Tool calls and workers stay in Pih.",
         "detailUnavailable": "This Slack thread was deleted or its channel archived.",
         "failed": "Not posted to Slack",
         "failedEmpty": "Not posted to Slack · nothing to post",
@@ -5780,9 +5780,9 @@
         "headingChannel": "Slack thread in {{channel}}",
         "headingDm": "Slack DM",
         "headingThread": "Slack thread",
-        "off": "Only in Orca",
-        "offNotInChannel": "Only in Orca · not in channel",
-        "offUnavailable": "Only in Orca · thread unavailable",
+        "off": "Only in Pih",
+        "offNotInChannel": "Only in Pih · not in channel",
+        "offUnavailable": "Only in Pih · thread unavailable",
         "ownDm": "Also posts to your DM with {{bot}}",
         "posting": "Posting to Slack…",
         "shortChannel": "{{channel}} thread",
@@ -5977,10 +5977,10 @@
         "attachmentExpired": "{{names}}: this attachment expired. Attach it again.",
         "backgroundTasksRunning": "Background tasks are still running.",
         "cancelNotSaved": "Couldn't cancel this question or approval.",
-        "cannotRunHere": "Orca can't run this agent in a chat here.",
-        "capacity": "Orca on the computer running this chat has hit a request limit. Update Orca there, then try again.",
-        "chatNotFound": "Orca can't find this chat.",
-        "chatSavedByNewerOrca": "This chat was saved by a newer Orca.",
+        "cannotRunHere": "Pih can't run this agent in a chat here.",
+        "capacity": "Pih on the computer running this chat has hit a request limit. Update Pih there, then try again.",
+        "chatNotFound": "Pih can't find this chat.",
+        "chatSavedByNewerOrca": "This chat was saved by a newer Pih.",
         "clearAfterAnswer": "Answer the agent's question or approval, then run /clear.",
         "clearAfterRetry": "Retry your earlier message, then run /clear.",
         "clearAfterSending": "Your earlier message is still being sent. Run /clear once it has gone.",
@@ -5995,11 +5995,11 @@
         "freeDiskSpace": "Free up space on that disk, then try again.",
         "goalsDisabled": "Goals are turned off in this agent's config, so the goal wasn't changed.",
         "goalsUnsupported": "This agent doesn't support goals.",
-        "historyUnavailable": "Orca couldn't open this chat's history right now.",
-        "historyUnreadable": "Orca couldn't read this chat's saved history.",
+        "historyUnavailable": "Pih couldn't open this chat's history right now.",
+        "historyUnreadable": "Pih couldn't read this chat's saved history.",
         "historyUnusable": "Unable to load this chat.",
-        "hostReconciling": "Orca is still checking on this chat after restarting.",
-        "mailOwnerUnconfirmed": "Orca couldn't confirm this message is still meant for this chat.",
+        "hostReconciling": "Pih is still checking on this chat after restarting.",
+        "mailOwnerUnconfirmed": "Pih couldn't confirm this message is still meant for this chat.",
         "messageNotSaved": "Couldn't save your message.",
         "messageTooLarge": "It is over the 256 KB limit for one message.",
         "messagesUnsettled": "A message you sent earlier isn't confirmed yet.",
@@ -6016,7 +6016,7 @@
         "notDoneStopTasks": "The background tasks weren't stopped.",
         "openCurrentConversation": "Open the current conversation to continue.",
         "optionRejected": "The agent didn't accept this setting.",
-        "outcomeUnknown": "Orca couldn't confirm what happened. Check the chat.",
+        "outcomeUnknown": "Pih couldn't confirm what happened. Check the chat.",
         "ownerUnproven": "The previous agent in this chat may still be running.",
         "pendingWork": "Wait for pending work and messages to finish before using this command.",
         "pickDropsApprovals": "That agent can't ask before it acts, and this chat asks for approval, so the chat stays on its agent.",
@@ -6027,15 +6027,15 @@
         "quitTerminalAgent": "Quit that agent to continue the chat here.",
         "reattachFile": "Remove it and attach it again.",
         "reattachFiles": "Remove them and attach them again.",
-        "recordFailed": "Orca couldn't save this to the chat's history.",
-        "recordUnreadable": "Orca couldn't read this chat's saved state.",
+        "recordFailed": "Pih couldn't save this to the chat's history.",
+        "recordUnreadable": "Pih couldn't read this chat's saved state.",
         "reopenChat": "Reopen the chat to check again.",
         "restartFailed": "The agent couldn't restart.",
         "runClearWhenDone": "Run /clear when it's done.",
         "runCompactWhenDone": "Run /compact when it's done.",
-        "savedByNewerOrca": "Chats were saved by a newer Orca.",
+        "savedByNewerOrca": "Chats were saved by a newer Pih.",
         "savedInOtherFolder": "This conversation was saved in another folder.",
-        "sendOutcomeLost": "Orca couldn't confirm your message reached the agent. Check the chat, then send it again if needed.",
+        "sendOutcomeLost": "Pih couldn't confirm your message reached the agent. Check the chat, then send it again if needed.",
         "settleEarlierMessage": "Wait for your earlier message to go through, or retry it.",
         "shortenMessage": "Shorten or split it, then send it again.",
         "shrinkQueue": "Delete a queued message, or wait for one to go through, then try again.",
@@ -6044,10 +6044,10 @@
         "tryAgain": "Try again.",
         "tryAgainComposerSend": "Send it again.",
         "turnActive": "The agent is still responding.",
-        "unreachable": "Orca couldn't reach the agent.",
-        "unsupported": "This needs a newer Orca on the computer running this chat. Update Orca there, then try again.",
-        "updateOrcaToKeepUsing": "Update Orca to keep using them.",
-        "updateOrcaToOpenChat": "Update Orca to open it.",
+        "unreachable": "Pih couldn't reach the agent.",
+        "unsupported": "This needs a newer Pih on the computer running this chat. Update Pih there, then try again.",
+        "updateOrcaToKeepUsing": "Update Pih to keep using them.",
+        "updateOrcaToOpenChat": "Update Pih to open it.",
         "waitForBackgroundTasks": "Wait for the background tasks to finish.",
         "waitForCommand": "Wait for the /compact or /clear to finish.",
         "waitForStart": "Wait for the agent to finish starting.",
@@ -6072,8 +6072,8 @@
     "onboarding": {
       "integrations": {
         "capabilities": {
-          "browseIssues": "Browse GitHub issues and pull requests in the Tasks view without leaving Orca",
-          "managePullRequests": "Read, comment on, and merge pull requests without leaving Orca",
+          "browseIssues": "Browse GitHub issues and pull requests in the Tasks view without leaving Pih",
+          "managePullRequests": "Read, comment on, and merge pull requests without leaving Pih",
           "reviewStatus": "See issue state, review status, and CI checks on every worktree",
           "startWorkspaceFromIssue": "Start a workspace from any GitHub issue or pull request, prefilled with its title and context"
         }
@@ -6082,8 +6082,8 @@
     "settings": {
       "agents": {
         "deleteHistoryWithWorkspace": {
-          "legacyConfirmDescription": "Orca will delete Orca, Claude Code and Codex chats from workspaces that no longer exist, including ones deleted before today. Chats from workspaces you still have are kept. Deleted chats can't be recovered.",
-          "legacyDescription": "Orca, Claude Code and Codex chats from deleted workspaces are removed automatically to free disk space. They can't be recovered."
+          "legacyConfirmDescription": "Pih will delete Pih, Claude Code and Codex chats from workspaces that no longer exist, including ones deleted before today. Chats from workspaces you still have are kept. Deleted chats can't be recovered.",
+          "legacyDescription": "Pih, Claude Code and Codex chats from deleted workspaces are removed automatically to free disk space. They can't be recovered."
         }
       },
       "bitbucket": {
@@ -6103,9 +6103,9 @@
       },
       "orcaAccount": {
         "server": {
-          "sectionDescription": "The Orca account {{host}} runs as, for its bots’ Slack, GitHub, Linear and webhooks.",
-          "signInThere": "Run `orca auth login` on {{host}} to sign it in.",
-          "unread": "Can’t read {{host}}’s Orca account. Update or reconnect {{host}}."
+          "sectionDescription": "The Pih account {{host}} runs as, for its bots’ Slack, GitHub, Linear and webhooks.",
+          "signInThere": "Run `pih auth login` on {{host}} to sign it in.",
+          "unread": "Can’t read {{host}}’s Pih account. Update or reconnect {{host}}."
         }
       },
       "workspaceCleanup": {
@@ -6282,7 +6282,7 @@
       "destroyExitedWithoutCode": "Destroy exited with code unknown.",
       "destroyFailed": "Destroy failed.",
       "provisionCancelled": "Provisioning cancelled.",
-      "provisionInterrupted": "Orca stopped while this VM was being created. Destroy it to release any provider resources.",
+      "provisionInterrupted": "Pih stopped while this VM was being created. Destroy it to release any provider resources.",
       "provisionedRootNotConfigured": "Recipe result requests provisioned-root checkout, but the recipe is not configured for it.",
       "provisionedRootResultRequired": "Provisioned-root recipes must return schemaVersion 2 with checkoutMode \"provisioned-root\".",
       "recipeExited": "Recipe exited with code {{exitCode}}.",
@@ -6290,9 +6290,9 @@
       "recipeNotFound": "Recipe not found: {{recipeId}}",
       "recipeResultMissing": "Recipe produced no JSON result.",
       "recipeResultNotJsonObject": "Recipe stdout must be one JSON object.",
-      "recipeResultPairingCodeInvalid": "Recipe result pairingCode is not a valid Orca pairing code.",
+      "recipeResultPairingCodeInvalid": "Recipe result pairingCode is not a valid Pih pairing code.",
       "recipeResultProjectRootNotAbsolute": "Recipe result projectRoot must be an absolute runtime path.",
-      "recipeTimedOut": "The recipe {{mode}} step did not finish within {{timeout}}, so Orca stopped it. Check the recipe output, or raise timeoutSeconds in orca.yaml if it needs longer.",
+      "recipeTimedOut": "The recipe {{mode}} step did not finish within {{timeout}}, so Pih stopped it. Check the recipe output, or raise timeoutSeconds in pih.yaml if it needs longer.",
       "remoteRepoUnsupported": "Ephemeral VM recipes run on the local desktop host in v1.",
       "repoNotFound": "Repo not found: {{repoId}}",
       "resumeExited": "Resume exited with code {{exitCode}}.",
@@ -6308,11 +6308,11 @@
   "featureWall": {
     "steps": {
       "browser": {
-        "description": "Run your app in Orca's browser, send selected UI elements to agents, and let your agents interact with your webpage.",
+        "description": "Run your app in Pih's browser, send selected UI elements to agents, and let your agents interact with your webpage.",
         "name": "Browser"
       },
       "editor": {
-        "description": "Use our Notion-style markdown editor to write notes without leaving Orca.",
+        "description": "Use our Notion-style markdown editor to write notes without leaving Pih.",
         "name": "Editor"
       },
       "notes": {
@@ -6321,7 +6321,7 @@
         "subtitle": "Notes & diffs"
       },
       "orchestration": {
-        "description": "Enable agents to manage and coordinate Orca workspaces to execute larger tasks.",
+        "description": "Enable agents to manage and coordinate Pih workspaces to execute larger tasks.",
         "name": "Orchestration"
       },
       "prView": {
@@ -6373,7 +6373,7 @@
         "title": "Inline review, back to the agent"
       },
       "tile09": {
-        "title": "Orca CLI"
+        "title": "Pih CLI"
       },
       "tile10": {
         "title": "Keyboard-native"
@@ -6387,7 +6387,7 @@
     },
     "workflows": {
       "agents": {
-        "lede": "Run several agents at once, track their progress, and let automation drive Orca when it helps.",
+        "lede": "Run several agents at once, track their progress, and let automation drive Pih when it helps.",
         "title": "Agents"
       },
       "review": {
@@ -6399,11 +6399,11 @@
         "title": "Tasks"
       },
       "workbench": {
-        "lede": "Bring your terminal setup into Orca, then split panes to keep servers, tests, logs, and agents running side by side.",
+        "lede": "Bring your terminal setup into Pih, then split panes to keep servers, tests, logs, and agents running side by side.",
         "title": "Workbench"
       },
       "workspaces": {
-        "lede": "Orca splits each task into an isolated workspace so agents can run in parallel.",
+        "lede": "Pih splits each task into an isolated workspace so agents can run in parallel.",
         "title": "Workspaces"
       }
     }
@@ -6512,7 +6512,7 @@
       "loadError": "Could not load status changes.",
       "loading": "Loading status changes…",
       "retry": "Retry",
-      "unsupported": "Jira requires fields Orca cannot collect yet: {{fields}}."
+      "unsupported": "Jira requires fields Pih cannot collect yet: {{fields}}."
     },
     "workspace": {
       "empty": "Link a Jira issue to a workspace, or choose another view.",
@@ -6533,10 +6533,10 @@
     "liveTerminals_other": "{{count}} live terminals will reconnect after restart."
   },
   "menu": {
-    "about": "About Orca",
-    "exploreOrca": "Explore Orca",
-    "gettingStarted": "Getting Started with Orca",
-    "hide": "Hide Orca",
+    "about": "About Pih",
+    "exploreOrca": "Explore Pih",
+    "gettingStarted": "Getting Started with Pih",
+    "hide": "Hide Pih",
     "hideOthers": "Hide Others",
     "minimize": "Minimize",
     "quitApp": "Quit {{appName}}",
@@ -6591,16 +6591,16 @@
     "displayText": {
       "t0b4f7e19": "Unofficial ports of VS Code's default color themes: Dark Modern, Light Modern, Dark+ and Light+.",
       "t0f9f5503": "GitHub's own VS Code themes: Light Default, Dark Default, Dark Dimmed and the high-contrast variants.",
-      "tb0b38488": "GitHub Themes for Orca",
-      "tb8aa98fc": "VS Code Default Themes for Orca",
+      "tb0b38488": "GitHub Themes for Pih",
+      "tb8aa98fc": "VS Code Default Themes for Pih",
       "tc86eed7d": "A reviewed starter lifecycle for disposable Multipass workspaces.",
       "tfc425a57": "Multipass VM Recipes"
     }
   },
   "projectViews": {
     "error": {
-      "tooLargeCount_one": "This view has {{count}} item — too large to render in Orca. Narrow the view's filter on GitHub.",
-      "tooLargeCount_other": "This view has {{count}} items — too large to render in Orca. Narrow the view's filter on GitHub."
+      "tooLargeCount_one": "This view has {{count}} item — too large to render in Pih. Narrow the view's filter on GitHub.",
+      "tooLargeCount_other": "This view has {{count}} items — too large to render in Pih. Narrow the view's filter on GitHub."
     }
   },
   "resourceManager": {
@@ -6623,35 +6623,35 @@
   },
   "runtime": {
     "remoteServerPairingErrors": {
-      "alreadyPairedAddAgain": "This server is already paired as \"{{name}}\". To update its connection, add it again under Settings > Remote Orca Servers.",
+      "alreadyPairedAddAgain": "This server is already paired as \"{{name}}\". To update its connection, add it again under Settings > Remote Pih Servers.",
       "alreadyPairedCloudIdentity": "This server is already paired as \"{{name}}\". The cloud workspace's server reuses that server's identity, so it was not saved.",
       "alreadyPairedCloudWorkspace": "This server is already paired as \"{{name}}\". It belongs to a cloud workspace, which pairs it again when it resumes.",
-      "alreadyPairedManagedDeployment": "This server is already paired as \"{{name}}\". Orca runs this server on an SSH host for you; its pairing cannot be replaced or removed here. To decommission it, run `orca environment stop --environment <name> --yes` or use Settings > Orca on your SSH hosts; for a host that is gone, run `orca environment forget --environment <name> --yes`.",
-      "alreadyPairedSshAccessChangePending": "This server is already paired as \"{{name}}\". This server's SSH access change didn't finish. Retry or cancel it under Settings > Remote Orca Servers > SSH access for paired servers before replacing its pairing or removing it.",
-      "alreadyPairedSshAccessLinked": "This server is already paired as \"{{name}}\". Unlink this server's SSH access under Settings > Remote Orca Servers > SSH access for paired servers before replacing its pairing or removing it.",
-      "alreadyPairedUnreadable": "This server is already paired as \"{{name}}\", whose saved settings this version of Orca cannot read.",
-      "alreadyPairedWslHost": "This server is already paired as \"{{name}}\". Orca manages it as a WSL host, so its pairing cannot be replaced here.",
-      "hostSaveFailed": "Orca verified the host but could not save it. Check local settings storage and try again.",
-      "idNeedsNewerOrca": "A server with this id already exists in a format that needs a newer version of Orca.",
-      "invalidPairingCode": "Invalid pairing code. Expected an orca://pair?... URL or bare pairing payload.",
-      "managedDeployment": "Orca runs this server on an SSH host for you; its pairing cannot be replaced or removed here. To decommission it, run `orca environment stop --environment <name> --yes` or use Settings > Orca on your SSH hosts; for a host that is gone, run `orca environment forget --environment <name> --yes`.",
+      "alreadyPairedManagedDeployment": "This server is already paired as \"{{name}}\". Pih runs this server on an SSH host for you; its pairing cannot be replaced or removed here. To decommission it, run `pih environment stop --environment <name> --yes` or use Settings > Pih on your SSH hosts; for a host that is gone, run `pih environment forget --environment <name> --yes`.",
+      "alreadyPairedSshAccessChangePending": "This server is already paired as \"{{name}}\". This server's SSH access change didn't finish. Retry or cancel it under Settings > Remote Pih Servers > SSH access for paired servers before replacing its pairing or removing it.",
+      "alreadyPairedSshAccessLinked": "This server is already paired as \"{{name}}\". Unlink this server's SSH access under Settings > Remote Pih Servers > SSH access for paired servers before replacing its pairing or removing it.",
+      "alreadyPairedUnreadable": "This server is already paired as \"{{name}}\", whose saved settings this version of Pih cannot read.",
+      "alreadyPairedWslHost": "This server is already paired as \"{{name}}\". Pih manages it as a WSL host, so its pairing cannot be replaced here.",
+      "hostSaveFailed": "Pih verified the host but could not save it. Check local settings storage and try again.",
+      "idNeedsNewerOrca": "A server with this id already exists in a format that needs a newer version of Pih.",
+      "invalidPairingCode": "Invalid pairing code. Expected an pih://pair?... URL or bare pairing payload.",
+      "managedDeployment": "Pih runs this server on an SSH host for you; its pairing cannot be replaced or removed here. To decommission it, run `pih environment stop --environment <name> --yes` or use Settings > Pih on your SSH hosts; for a host that is gone, run `pih environment forget --environment <name> --yes`.",
       "nameTaken": "A server named \"{{name}}\" already exists.",
       "repairCloudWorkspace": "This server belongs to a cloud workspace, which pairs it again when it resumes.",
-      "repairSaveFailed": "Orca verified the server but could not save the new pairing. Check local settings storage and try again.",
-      "selfPairingCode": "This pairing code is for this Orca itself. Generate the code on the other computer instead.",
-      "sshAccessChangePending": "This server's SSH access change didn't finish. Retry or cancel it under Settings > Remote Orca Servers > SSH access for paired servers before replacing its pairing or removing it.",
-      "sshAccessLinked": "Unlink this server's SSH access under Settings > Remote Orca Servers > SSH access for paired servers before replacing its pairing or removing it.",
-      "wslHostDeployment": "Orca runs this server in a WSL distro for you; its pairing cannot be replaced or removed here. Remove the WSL host in Orca, or run `orca environment forget --environment <name> --yes` to remove it without contacting its distro."
+      "repairSaveFailed": "Pih verified the server but could not save the new pairing. Check local settings storage and try again.",
+      "selfPairingCode": "This pairing code is for this Pih itself. Generate the code on the other computer instead.",
+      "sshAccessChangePending": "This server's SSH access change didn't finish. Retry or cancel it under Settings > Remote Pih Servers > SSH access for paired servers before replacing its pairing or removing it.",
+      "sshAccessLinked": "Unlink this server's SSH access under Settings > Remote Pih Servers > SSH access for paired servers before replacing its pairing or removing it.",
+      "wslHostDeployment": "Pih runs this server in a WSL distro for you; its pairing cannot be replaced or removed here. Remove the WSL host in Pih, or run `pih environment forget --environment <name> --yes` to remove it without contacting its distro."
     }
   },
   "runtimeRpc": {
     "startupFailure": {
       "guidance": {
-        "addressInUse": "Another process may be holding the port. Restart Orca to try again.",
-        "invalidPath": "Orca's data folder may be missing, moved, or at a path that is too long. Restore it or use a shorter path, then restart Orca.",
-        "permissionDenied": "Orca couldn't write its runtime file. Check permissions on Orca's data folder, then restart.",
-        "storageUnavailable": "Your disk may be full or read-only. Free up space, then restart Orca.",
-        "unknown": "Restart Orca to try again."
+        "addressInUse": "Another process may be holding the port. Restart Pih to try again.",
+        "invalidPath": "Pih's data folder may be missing, moved, or at a path that is too long. Restore it or use a shorter path, then restart Pih.",
+        "permissionDenied": "Pih couldn't write its runtime file. Check permissions on Pih's data folder, then restart.",
+        "storageUnavailable": "Your disk may be full or read-only. Free up space, then restart Pih.",
+        "unknown": "Restart Pih to try again."
       }
     }
   },
@@ -6680,8 +6680,8 @@
       }
     },
     "accounts": {
-      "claudeRemoveProfile": "Orca deletes this account's own Claude folder and the sign-in saved in it on {{host}}. Your System default login and chat history shared with it stay. If it is selected, the next Claude you start uses System default.",
-      "codexRemoveHome": "Orca deletes this account's Codex folder on {{host}}, including its sign-in and MCP logins. This cannot be undone. If it is selected, the next Codex you start uses System default."
+      "claudeRemoveProfile": "Pih deletes this account's own Claude folder and the sign-in saved in it on {{host}}. Your System default login and chat history shared with it stay. If it is selected, the next Claude you start uses System default.",
+      "codexRemoveHome": "Pih deletes this account's Codex folder on {{host}}, including its sign-in and MCP logins. This cannot be undone. If it is selected, the next Codex you start uses System default."
     },
     "agents": {
       "cliUpdateCheck": {
@@ -6726,7 +6726,7 @@
         "edited": "Edited: {{fact}}",
         "forgot": "Forgot: {{fact}}",
         "forgotMany": "Forgot {{count}} lines",
-        "kept": "Orca · {{chat}} wrote over it",
+        "kept": "Pih · {{chat}} wrote over it",
         "keptMany": "Kept {{count}} lines other chats wrote over",
         "keptOne": "Kept a line another chat wrote over",
         "owner": "You, in Settings",
@@ -6793,10 +6793,10 @@
       "close": "Close",
       "confirmButton": "Delete account",
       "confirmEmailLabel": "Type <email>{{email}}</email> to confirm",
-      "description": "Permanently deletes your Orca account and its cloud data.",
-      "dialogDescription": "This permanently deletes your Orca account (<email>{{email}}</email>) and its cloud data. You can’t undo it.",
-      "dialogDescriptionNoEmail": "This permanently deletes your Orca account and its cloud data. You can’t undo it.",
-      "dialogTitle": "Delete your Orca account?",
+      "description": "Permanently deletes your Pih account and its cloud data.",
+      "dialogDescription": "This permanently deletes your Pih account (<email>{{email}}</email>) and its cloud data. You can’t undo it.",
+      "dialogDescriptionNoEmail": "This permanently deletes your Pih account and its cloud data. You can’t undo it.",
+      "dialogTitle": "Delete your Pih account?",
       "error": {
         "afterFreezeDetail": "We’ve been notified. Contact <mail>help@stably.ai</mail> if you need help.",
         "afterFreezeTitle": "Deletion started, but hit a problem",
@@ -6815,7 +6815,7 @@
         "unknownOutcomeDetail": "Check again before retrying. Questions: <mail>help@stably.ai</mail>.",
         "unknownOutcomeTitle": "Couldn’t confirm deletion"
       },
-      "groupTitle": "Orca account",
+      "groupTitle": "Pih account",
       "keywords": {
         "closeAccount": "close account",
         "deleteAccount": "delete account",
@@ -6826,11 +6826,11 @@
       "localDataStays": "Projects and files on this computer stay.",
       "readyAnnouncement": "Account check finished. Type your email to confirm.",
       "teamBlockedDescription": "Self-serve deletion is for accounts that aren’t in a team.",
-      "title": "Delete Orca account",
+      "title": "Delete Pih account",
       "toast": {
         "description": "You’re signed out.",
         "descriptionSignOutFailed": "Sign out manually to clear this device.",
-        "title": "Deleting your Orca account"
+        "title": "Deleting your Pih account"
       },
       "triggerButton": "Delete account…",
       "tryAgain": "Try again"
@@ -6854,13 +6854,13 @@
         "envOverrideNotice": "<baseUrlEnv>{{baseUrlEnv}}</baseUrlEnv> is set in this environment and overrides the URL saved in Settings.",
         "invalidServerUrl": "Enter a valid http:// or https:// Gitea server URL.",
         "loadFailed": "Could not load the saved Gitea server URL for this host.",
-        "remoteHostUnsupported": "Update Orca on this host or set <baseUrlEnv>{{baseUrlEnv}}</baseUrlEnv> to configure the Gitea server URL.",
+        "remoteHostUnsupported": "Update Pih on this host or set <baseUrlEnv>{{baseUrlEnv}}</baseUrlEnv> to configure the Gitea server URL.",
         "retryLoad": "Retry",
         "saveFailed": "Failed to save Gitea server URL.",
         "saveServerUrl": "Save",
         "serverUrlLabel": "Gitea server URL",
         "serverUrlPlaceholder": "https://git.company.com",
-        "tokenNeedsServerUrlMessage": "<tokenEnv>{{tokenEnv}}</tokenEnv> is set. Enter your Gitea server URL below (or set <baseUrlEnv>{{baseUrlEnv}}</baseUrlEnv>) so Orca only sends your token to your Gitea host."
+        "tokenNeedsServerUrlMessage": "<tokenEnv>{{tokenEnv}}</tokenEnv> is set. Enter your Gitea server URL below (or set <baseUrlEnv>{{baseUrlEnv}}</baseUrlEnv>) so Pih only sends your token to your Gitea host."
       }
     },
     "linkedAccounts": {
@@ -6870,15 +6870,15 @@
       "linkAccount": "Link account",
       "none": "Not linked",
       "retry": "Try again",
-      "signedOut": "Sign in to Orca again.",
-      "signedOutOnHost": "Sign {{host}} in to Orca again.",
+      "signedOut": "Sign in to Pih again.",
+      "signedOutOnHost": "Sign {{host}} in to Pih again.",
       "title": "Linked accounts",
       "unlink": "Unlink",
       "unlinkNote": "Bots shared with you won’t know it’s you on {{service}}.",
       "unlinkNoteWorkspace": "Bots shared with you won’t know it’s you in that workspace.",
       "unlinkTitle": "Unlink {{name}} on {{service}}?",
       "unlinkTitleIn": "Unlink {{name}} in {{workspace}}?",
-      "unreachable": "Orca Cloud could not be reached. Check your connection and try again.",
+      "unreachable": "Pih Cloud could not be reached. Check your connection and try again.",
       "waiting": "Waiting for {{service}}…"
     },
     "mcp": {
@@ -6905,16 +6905,16 @@
         "copied_other": "Copied {{count}} servers from {{host}}"
       },
       "found": {
-        "movedMany_one": "Moved {{count}} server to Orca",
-        "movedMany_other": "Moved {{count}} servers to Orca",
+        "movedMany_one": "Moved {{count}} server to Pih",
+        "movedMany_other": "Moved {{count}} servers to Pih",
         "summary": "Found {{count}} servers in {{agents}}",
         "summary_one": "Found {{count}} server in {{agents}}",
         "summary_other": "Found {{count}} servers in {{agents}}"
       },
       "move": {
-        "allTitle": "Move {{count}} servers to Orca?",
-        "allTitle_one": "Move {{count}} server to Orca?",
-        "allTitle_other": "Move {{count}} servers to Orca?"
+        "allTitle": "Move {{count}} servers to Pih?",
+        "allTitle_one": "Move {{count}} server to Pih?",
+        "allTitle_other": "Move {{count}} servers to Pih?"
       },
       "signedInToast": "Signed in to {{name}}",
       "toast": {
@@ -6937,20 +6937,20 @@
         "someOff_other": "{{name}} turned off for {{count}} agents",
         "someOn_one": "{{name}} turned on for {{count}} agent",
         "someOn_other": "{{name}} turned on for {{count}} agents",
-        "staleTerminalsAllBusy_one": "{{count}} running session is still working. Restart it when idle to reconnect Orca’s MCP servers.",
-        "staleTerminalsAllBusy_other": "{{count}} running sessions are still working. Restart them when idle to reconnect Orca’s MCP servers.",
+        "staleTerminalsAllBusy_one": "{{count}} running session is still working. Restart it when idle to reconnect Pih’s MCP servers.",
+        "staleTerminalsAllBusy_other": "{{count}} running sessions are still working. Restart them when idle to reconnect Pih’s MCP servers.",
         "staleTerminalsOnHost_one": "{{count}} agent terminal on {{host}} uses an older MCP setup",
         "staleTerminalsOnHost_other": "{{count}} agent terminals on {{host}} use an older MCP setup",
         "staleTerminalsRestartIdleBusy_one": "{{restartable}} idle can be resumed here. {{count}} is still working.",
         "staleTerminalsRestartIdleBusy_other": "{{restartable}} idle can be resumed here. {{count}} are still working.",
-        "staleTerminalsRestartManual_one": "Restart it yourself to reconnect Orca’s MCP servers.",
-        "staleTerminalsRestartManual_other": "Restart them yourself to reconnect Orca’s MCP servers.",
+        "staleTerminalsRestartManual_one": "Restart it yourself to reconnect Pih’s MCP servers.",
+        "staleTerminalsRestartManual_other": "Restart them yourself to reconnect Pih’s MCP servers.",
         "staleTerminalsRestartSomeAndBusy_one": "{{restartable}} idle can be resumed here, {{busy}} still working, and 1 to restart yourself.",
         "staleTerminalsRestartSomeAndBusy_other": "{{restartable}} idle can be resumed here, {{busy}} still working, and {{count}} to restart yourself.",
         "staleTerminalsRestartSome_one": "{{restartable}} can be resumed here. Restart the other one yourself.",
         "staleTerminalsRestartSome_other": "{{restartable}} can be resumed here. Restart the other {{count}} yourself.",
-        "staleTerminalsRestart_one": "Restart it to reconnect Orca’s MCP servers.",
-        "staleTerminalsRestart_other": "Restart them to reconnect Orca’s MCP servers.",
+        "staleTerminalsRestart_one": "Restart it to reconnect Pih’s MCP servers.",
+        "staleTerminalsRestart_other": "Restart them to reconnect Pih’s MCP servers.",
         "staleTerminals_one": "{{count}} agent terminal uses an older MCP setup",
         "staleTerminals_other": "{{count}} agent terminals use an older MCP setup"
       }
@@ -7133,21 +7133,21 @@
         "distroStopped": "{{distro}} stopped since the list was read. Choose Start and add to start it.",
         "distroUnverifiable": "WSL didn’t answer whether {{distro}} is running. Refresh the list, or add it from the dialog, which starts it if needed.",
         "notRegistered": "{{distro}} is not an installed WSL distro. Run {{command}} in a Windows terminal to see the installed ones, or reinstall it and try again.",
-        "sshManaged": "{{distro}} already runs the Orca server for “{{server}}”, which this computer reaches over SSH. Remove that server first; moving it to a WSL host isn’t supported yet.",
-        "wsl1": "{{distro}} runs WSL 1, which Orca no longer supports. Convert it to WSL 2 in a Windows terminal with: {{command}}"
+        "sshManaged": "{{distro}} already runs the Pih server for “{{server}}”, which this computer reaches over SSH. Remove that server first; moving it to a WSL host isn’t supported yet.",
+        "wsl1": "{{distro}} runs WSL 1, which Pih no longer supports. Convert it to WSL 2 in a Windows terminal with: {{command}}"
       },
       "statusDetails": {
-        "guestUnanswered": "The distro is running but didn’t answer Orca’s check.",
-        "installLockWaitGivesUp_one": "Waiting for another Orca install in this distro to finish. If it doesn’t, Orca stops waiting in about {{count}} minute.",
-        "installLockWaitGivesUp_other": "Waiting for another Orca install in this distro to finish. If it doesn’t, Orca stops waiting in about {{count}} minutes.",
-        "installLockWaitHolderGone": "The other Orca install in this distro stopped. Orca takes over in a few seconds.",
-        "installLockWait_one": "Waiting for another Orca install in this distro to finish. If it doesn’t, Orca takes over in about {{count}} minute.",
-        "installLockWait_other": "Waiting for another Orca install in this distro to finish. If it doesn’t, Orca takes over in about {{count}} minutes.",
-        "orcadUnanswered": "Orca’s server in the distro didn’t answer.",
-        "peerCheckFailed": "Orca couldn’t ask the WSL host whether another Orca on this computer still uses it: {{detail}}",
-        "removalUnrecorded": "Orca couldn’t record what this Remove left running: {{detail}}",
-        "restartGaveUp_one": "Could not restart the Orca server in {{distro}} after {{count}} attempt",
-        "restartGaveUp_other": "Could not restart the Orca server in {{distro}} after {{count}} attempts",
+        "guestUnanswered": "The distro is running but didn’t answer Pih’s check.",
+        "installLockWaitGivesUp_one": "Waiting for another Pih install in this distro to finish. If it doesn’t, Pih stops waiting in about {{count}} minute.",
+        "installLockWaitGivesUp_other": "Waiting for another Pih install in this distro to finish. If it doesn’t, Pih stops waiting in about {{count}} minutes.",
+        "installLockWaitHolderGone": "The other Pih install in this distro stopped. Pih takes over in a few seconds.",
+        "installLockWait_one": "Waiting for another Pih install in this distro to finish. If it doesn’t, Pih takes over in about {{count}} minute.",
+        "installLockWait_other": "Waiting for another Pih install in this distro to finish. If it doesn’t, Pih takes over in about {{count}} minutes.",
+        "orcadUnanswered": "Pih’s server in the distro didn’t answer.",
+        "peerCheckFailed": "Pih couldn’t ask the WSL host whether another Pih on this computer still uses it: {{detail}}",
+        "removalUnrecorded": "Pih couldn’t record what this Remove left running: {{detail}}",
+        "restartGaveUp_one": "Could not restart the Pih server in {{distro}} after {{count}} attempt",
+        "restartGaveUp_other": "Could not restart the Pih server in {{distro}} after {{count}} attempts",
         "runningListUnavailable": "Windows didn’t report whether the distro is running.",
         "runsAsOtherUser": "Runs as {{user}}. To use {{defaultUser}}, remove the host and add it again.",
         "serverIdentityReset": "It runs a reset or reinstalled server, not the one this desktop paired with. Add the host again to pair with it.",
@@ -7167,12 +7167,12 @@
         "stackExistingReviewOtherBase": "An open pull request already exists for this branch but does not target the selected parent branch.",
         "stackGithubComOnly": "GitHub stacked pull requests are available only on GitHub.com.",
         "stackGithubOnly": "Stacked pull request creation is available only for GitHub repositories.",
-        "stackHeadAmbiguous": "Orca found multiple open pull requests for the current branch {{head}}.",
-        "stackParentAmbiguous": "Orca found multiple open pull requests for the parent branch {{base}}.",
+        "stackHeadAmbiguous": "Pih found multiple open pull requests for the current branch {{head}}.",
+        "stackParentAmbiguous": "Pih found multiple open pull requests for the parent branch {{base}}.",
         "stackParentClosed": "The selected parent belongs to a closed stack.",
         "stackParentMultipleStacks": "The selected parent pull request belongs to multiple stacks.",
         "stackParentNotTop": "Choose the top pull request in the stack as the base branch before adding another layer.",
-        "stackParentUnverified": "Orca could not verify the parent pull request. Retry in a moment.",
+        "stackParentUnverified": "Pih could not verify the parent pull request. Retry in a moment.",
         "stackParentWithoutReview": "The parent branch {{base}} does not have an open pull request. Create that pull request first.",
         "stackRegistrationFailed": "The pull request was created, but GitHub could not add it to the stack. Retry to finish stack registration.",
         "stackRegistrationUnavailable": "The pull request was created, but GitHub stacks are not available for this repository.",
@@ -7247,7 +7247,7 @@
         "kimiSessionNotFound": "Kimi couldn't find the requested session. Use an existing session or start a new one.",
         "kimiSessionOccupied": "Kimi couldn't use this session because it is active in another client. Stop the session there or exit that client, then try again.",
         "kimiSessionOtherDirectory": "This Kimi session belongs to another directory. Resume it there or use a session created for this workspace.",
-        "kimiUnreadableOutput": "Kimi returned output Orca couldn't read. Try again.",
+        "kimiUnreadableOutput": "Kimi returned output Pih couldn't read. Try again.",
         "noBranchChanges": "No branch changes to summarize.",
         "noModelForAgent": "No model is available for {{label}}.",
         "noStagedChanges": "No staged changes to summarize.",
@@ -7265,7 +7265,7 @@
         "sourceControlCustomCommandEmpty": "Custom command is empty. Add one in Settings -> Git -> Source Control AI.",
         "stagedChangesReadFailed": "Failed to read staged changes.",
         "timedOut": "Generation timed out after {{seconds}}s.",
-        "windowsBatchUnsafeArguments": "{{label}} runs through a Windows batch script that cannot take the multi-line prompt as an argument. Point Settings at the agent's executable, or use a custom command without {prompt} so Orca sends the prompt on stdin."
+        "windowsBatchUnsafeArguments": "{{label}} runs through a Windows batch script that cannot take the multi-line prompt as an argument. Point Settings at the agent's executable, or use a custom command without {prompt} so Pih sends the prompt on stdin."
       }
     }
   },
@@ -7300,7 +7300,7 @@
   "tabHoverCard": {
     "namingFailure": {
       "errors": {
-        "agentNotRun": "Orca could not run the chat-name agent.",
+        "agentNotRun": "Pih could not run the chat-name agent.",
         "antigravityFailed": "Antigravity could not name this chat. Try generating the name again.",
         "grokFailed": "Grok could not name this chat. Try generating the name again.",
         "noAgentAvailable": "No chat-name agent can run in this workspace.",
@@ -7349,43 +7349,43 @@
     }
   },
   "tray": {
-    "activityWaiting": "Orca - activity waiting",
-    "openOrca": "Open Orca"
+    "activityWaiting": "Pih - activity waiting",
+    "openOrca": "Open Pih"
   },
   "updates": {
     "failure": {
-      "automaticInstallCheckpointFailed": "Orca could not save the current window before restarting. Try installing the update again.",
-      "automaticInstallTerminalBusy": "Some terminals would end on restart. Orca will try again on a later update check.",
+      "automaticInstallCheckpointFailed": "Pih could not save the current window before restarting. Try installing the update again.",
+      "automaticInstallTerminalBusy": "Some terminals would end on restart. Pih will try again on a later update check.",
       "channelUnsupportedPlatform": "{{channel}} builds are produced only for macOS, Windows, and Linux.",
-      "daemonProtocolDowngrade": "This build may run an older terminal service than this copy of Orca, so installing it here could cut off your open terminals and chats. To use it anyway, close your terminals and chats, quit Orca, and install it manually from its release page.",
+      "daemonProtocolDowngrade": "This build may run an older terminal service than this copy of Pih, so installing it here could cut off your open terminals and chats. To use it anyway, close your terminals and chats, quit Pih, and install it manually from its release page.",
       "invalidReleaseTag": "\"{{tag}}\" is not a valid release tag.",
-      "linuxPackageExternallyManaged": "This copy of Orca is managed by your system package manager, so Orca cannot install updates itself. Update Orca through your distribution instead.",
-      "linuxPackageHashMismatch": "The downloaded package no longer matches the verified release, so Orca will not hand it to a package manager. Download the update again, or get it from the official release page.",
-      "linuxPackageInvalidPath": "The downloaded package is not at a usable path, so Orca cannot build a safe install command. Show the package and install it with your package manager.",
-      "linuxPackageManualInstall": "Quit Orca before running the system package install command.",
-      "linuxPackageMarkerUnusable": "Orca could not verify the installed Linux package format, so it will not install this update automatically. Download the update from the official release page and install it manually.",
-      "linuxPackageMetadataUnusable": "The downloaded package metadata could not be verified. Quit Orca before downloading and installing the update from the official release page.",
+      "linuxPackageExternallyManaged": "This copy of Pih is managed by your system package manager, so Pih cannot install updates itself. Update Pih through your distribution instead.",
+      "linuxPackageHashMismatch": "The downloaded package no longer matches the verified release, so Pih will not hand it to a package manager. Download the update again, or get it from the official release page.",
+      "linuxPackageInvalidPath": "The downloaded package is not at a usable path, so Pih cannot build a safe install command. Show the package and install it with your package manager.",
+      "linuxPackageManualInstall": "Quit Pih before running the system package install command.",
+      "linuxPackageMarkerUnusable": "Pih could not verify the installed Linux package format, so it will not install this update automatically. Download the update from the official release page and install it manually.",
+      "linuxPackageMetadataUnusable": "The downloaded package metadata could not be verified. Quit Pih before downloading and installing the update from the official release page.",
       "linuxPackageMissing": "The downloaded package is no longer in the update cache. Download the update again, or get it from the official release page.",
-      "linuxPackageNoPackageManager": "No supported package manager was found in the system directories, so Orca cannot build a safe install command. Show the package and install it with your package manager.",
-      "linuxPackageNoSudo": "No sudo command was found in the system directories, so Orca cannot build a safe install command. Show the package and install it with your package manager.",
+      "linuxPackageNoPackageManager": "No supported package manager was found in the system directories, so Pih cannot build a safe install command. Show the package and install it with your package manager.",
+      "linuxPackageNoSudo": "No sudo command was found in the system directories, so Pih cannot build a safe install command. Show the package and install it with your package manager.",
       "linuxPackageNotRegular": "The downloaded package is no longer a valid file in the update cache. Download the update again, or get it from the official release page.",
-      "linuxPackageReadFailed": "Orca could not read the downloaded package. Download the update again, or get it from the official release page.",
-      "macStagingTimeout": "macOS is still preparing the update. If this persists, quit and reopen Orca.",
-      "profileStateRollbackRequired": "This build predates SQLite profile storage. Quit Orca and run the current CLI’s “{{command}}” for each profile before installing it manually.",
+      "linuxPackageReadFailed": "Pih could not read the downloaded package. Download the update again, or get it from the official release page.",
+      "macStagingTimeout": "macOS is still preparing the update. If this persists, quit and reopen Pih.",
+      "profileStateRollbackRequired": "This build predates SQLite profile storage. Quit Pih and run the current CLI’s “{{command}}” for each profile before installing it manually.",
       "rateLimitedInMinute": "GitHub rate limit reached. Try again in about a minute.",
-      "rateLimitedInMinuteSignedOut": "GitHub rate limit reached. Try again in about a minute, or run `gh auth login` so Orca can use your account's higher limit.",
-      "rateLimitedInMinutesSignedOut_one": "GitHub rate limit reached. Try again in about {{count}} minute, or run `gh auth login` so Orca can use your account's higher limit.",
-      "rateLimitedInMinutesSignedOut_other": "GitHub rate limit reached. Try again in about {{count}} minutes, or run `gh auth login` so Orca can use your account's higher limit.",
+      "rateLimitedInMinuteSignedOut": "GitHub rate limit reached. Try again in about a minute, or run `gh auth login` so Pih can use your account's higher limit.",
+      "rateLimitedInMinutesSignedOut_one": "GitHub rate limit reached. Try again in about {{count}} minute, or run `gh auth login` so Pih can use your account's higher limit.",
+      "rateLimitedInMinutesSignedOut_other": "GitHub rate limit reached. Try again in about {{count}} minutes, or run `gh auth login` so Pih can use your account's higher limit.",
       "rateLimitedInMinutes_one": "GitHub rate limit reached. Try again in about {{count}} minute.",
       "rateLimitedInMinutes_other": "GitHub rate limit reached. Try again in about {{count}} minutes.",
       "rateLimitedSoon": "GitHub rate limit reached. Try again in a few minutes.",
-      "rateLimitedSoonSignedOut": "GitHub rate limit reached. Try again in a few minutes, or run `gh auth login` so Orca can use your account's higher limit.",
+      "rateLimitedSoonSignedOut": "GitHub rate limit reached. Try again in a few minutes, or run `gh auth login` so Pih can use your account's higher limit.",
       "releaseListFailed": "Could not list {{channel}} builds (HTTP {{status}}).",
       "releaseListUnreadable": "Could not read the {{channel}} release list.",
       "releaseNotReady": "A newer release isn't available for this device yet. Check again later.",
       "releaseRepoNotFound": "No releases repository found at {{repo}}.",
       "unknownReleaseChannel": "Unknown release channel \"{{channel}}\".",
-      "unsignedDevChannel": "{{channel}} builds are unsigned, and this signed build only installs updates signed by Orca's publisher. Download the installer from the release page and run it once — updates work normally from there, including back to Stable.",
+      "unsignedDevChannel": "{{channel}} builds are unsigned, and this signed build only installs updates signed by Pih's publisher. Download the installer from the release page and run it once — updates work normally from there, including back to Stable.",
       "updateServerUnreachable": "Couldn't reach the update server. Try again in a few minutes."
     }
   },
