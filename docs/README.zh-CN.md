@@ -40,7 +40,7 @@ Pih 是 [Pi](https://github.com/earendil-works/pi) 的原生桌面工作台。�
 - **Pi 助手、Items、自动任务。** Pi 助手（Bots 界面）、事项与收件箱，以及在仓库或工作区上按计划或事件运行 Pi 任务的自动化。
 - **多任务协作。** 由协调者拆分 Pi 子任务（Pi subtasks），监督工作单元、消息与审批；可从界面或 `pih orchestration` 驱动。
 - **Pi 生态与 Provider。** Provider 与登录、Skills、Extensions、Prompts、主题集中在同一个 Settings 入口；`pih` CLI 可驱动正在运行的应用或无头主机。
-- **主题、光学与动效。** 默认主题为 Pih Monochrome；Obsidian Dark、Warm Charcoal、Daylight Crystal、Warm Alabaster 为可选的 Obsidian Prism 移植主题。P1 光学令牌层（玻璃、光边、烟熏、切面晶体）已落地；P2 动效分级/弹簧与 P3 输入框光学细节（上下文药瓶、思考滑块、平滑光标）正在 Phase 2 合入。
+- **主题、光学与动效。** 默认主题为 Pih Monochrome；Obsidian Dark、Warm Charcoal、Daylight Crystal、Warm Alabaster 为可选的 Obsidian Prism 移植主题。P1 光学令牌层（玻璃、光边、烟熏、切面晶体）与主题选择器已落地；P2 动效分级/弹簧与 P3 输入框光学细节（上下文药瓶、思考滑块、平滑光标）正在 Phase 2 合入。可选像素伙伴默认关闭，后续作为可选彩蛋提供。
 - **Shell 与终端。** Shell 命令以结构化命令卡片呈现（命令、输出、退出码、耗时、可展开日志）。真实终端通过明确的「在终端中打开 / 切换到终端」按需使用；Phase 2 P3/P6 正在补齐完整卡片与入口，现有终端面板与功能保持可用。
 - **后续：Pih Mobile。** 移动端将在后续阶段成为独立的 Pih 应用。当前 `mobile/` 目录尚未改名，不属于本次桌面发布范围。
 
