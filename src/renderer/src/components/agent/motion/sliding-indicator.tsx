@@ -1,4 +1,4 @@
-import { useLayoutEffect, useState, type RefObject } from 'react'
+import { useEffect, useState, type RefObject } from 'react'
 import { cn } from '@/lib/class-names'
 import { usePrefersReducedMotion } from '@/hooks/theme/usePrefersReducedMotion'
 import { MOTION_DURATION_BASE, MOTION_EASE_SPRING_SOFT } from './motion-tokens'
@@ -42,7 +42,7 @@ export function SlidingIndicator({
   const reducedMotion = usePrefersReducedMotion()
   const [geometry, setGeometry] = useState<IndicatorGeometry | null>(null)
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     const container = containerRef.current
     if (!container) {
       return
