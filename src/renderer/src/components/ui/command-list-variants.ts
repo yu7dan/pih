@@ -23,7 +23,7 @@ export const commandItemVariants = cva('', {
     selection: {
       default: '',
       palette: 'jump-palette-item',
-      menu: 'data-[selected=true]:bg-black/8 data-[selected=true]:text-popover-foreground dark:data-[selected=true]:bg-white/14'
+      menu: 'data-[selected=true]:bg-foreground/8 data-[selected=true]:text-popover-foreground dark:data-[selected=true]:bg-foreground/14'
     },
     density: {
       default: '',
@@ -60,8 +60,7 @@ export const commandInputVariants = cva('flex items-center bg-muted/30 px-3 py-1
       pill: 'h-9 rounded-md border border-transparent bg-muted/70 px-2.5 py-0 transition-[background-color,border-color] focus-within:border-border focus-within:bg-background',
       // 36px search over `picker` rows; px-2.5 puts the icon on the rows' check column.
       picker: 'h-9 border-b border-border px-2.5 py-0',
-      palette:
-        'rounded-lg border border-border/55 bg-muted/28 px-3 py-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]'
+      palette: 'rounded-lg border border-border/55 bg-muted/28 px-3 py-1 shadow-inset-top'
     }
   },
   defaultVariants: { variant: 'default' }

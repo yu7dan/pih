@@ -65,6 +65,7 @@ function CollapsibleContent({
   return (
     <CollapsiblePrimitive.Content
       data-slot="collapsible-content"
+      data-motion={animation === 'height' ? 'collapse' : undefined}
       className={cn(collapsibleContentVariants({ animation }), className)}
       {...props}
     />
