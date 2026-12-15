@@ -7,7 +7,9 @@ export function isSpacelessScriptChar(char: string): boolean {
   return SPACELESS_SCRIPT_CHAR.test(char)
 }
 
-export const NATIVE_CHAT_TEXT_REVEAL_DELAY_MS = 350
+/** Each arrival is revealed evenly over this long: enough to smooth main's 60 ms batches into a
+ *  steady flow, short enough that the text stays close behind the model. */
+export const NATIVE_CHAT_TEXT_REVEAL_DELAY_MS = 280
 
 type TextArrival = { from: number; to: number; at: number }
 

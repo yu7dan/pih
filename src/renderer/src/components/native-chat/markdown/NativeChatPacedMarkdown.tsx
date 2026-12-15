@@ -2,7 +2,6 @@ import { memo, useRef, type ComponentProps } from 'react'
 import { NativeChatMarkdown } from './NativeChatMarkdown'
 import { useNativeChatPacedText } from './use-native-chat-paced-text'
 import { useKeptMathSelection } from './use-kept-math-selection'
-import { useNativeChatStreamInk } from '../messages/stream/native-chat-stream-ink'
 
 /** A save the reveal takes in changes its state, not the text drawn yet; that renders no reply. */
 const PacedMarkdownBody = memo(NativeChatMarkdown)
@@ -26,8 +25,9 @@ export function NativeChatPacedMarkdown({
   const root = useRef<HTMLDivElement | null>(null)
   const paced = useNativeChatPacedText(rowKey, content, streaming, root, savedRevision)
   const revealing = streaming || paced.revealing
-  // P2 ink fade replaces the per-word spans when the engine supports it; otherwise keep them.
-  const ink = useNativeChatStreamInk(root, { active: revealing, resetKey: rowKey })
+  // Words fade in through their own spans (a continuous color transition per word). The P2
+  // highlight ink only steps opacity in 60 ms buckets and re-fades text React re-creates when the
+  // markdown changes shape, which read as stutter and flicker, so it stays off for transcripts.
   useKeptMathSelection(root, revealing)
   return (
     <PacedMarkdownBody
@@ -36,8 +36,8 @@ export function NativeChatPacedMarkdown({
       rowKey={rowKey}
       content={paced.text}
       streaming={revealing}
-      fadeFrom={ink.engaged ? undefined : paced.fadeFrom}
-      fadeHold={ink.engaged ? undefined : paced.fadeHold}
+      fadeFrom={paced.fadeFrom}
+      fadeHold={paced.fadeHold}
       fadeAnimates={paced.fadeAnimates}
     />
   )
