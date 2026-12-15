@@ -85,7 +85,7 @@ function ToggleGroup({
         <SlidingIndicator
           containerRef={rootRef}
           activeSelector='[data-state="on"]'
-          className="rounded-sm bg-card shadow-xs inset-ring-1 inset-ring-foreground/12"
+          variant="thumb"
         />
       ) : null}
       <ToggleGroupContext.Provider value={contextValue}>{children}</ToggleGroupContext.Provider>

@@ -3,6 +3,15 @@ import * as React from 'react'
 import { usePrefersReducedMotion } from '@/hooks/theme/usePrefersReducedMotion'
 import { cn } from '@/lib/class-names'
 
+const INDICATOR_VARIANT_CLASSES = {
+  plain: 'rounded-md bg-background',
+  tabs: 'rounded-md border border-transparent bg-background shadow-sm dark:border-input dark:bg-input/30',
+  thumb: 'rounded-sm bg-card shadow-xs inset-ring-1 inset-ring-foreground/12',
+  rail: 'rounded-full bg-background shadow-xs'
+} as const
+
+type SlidingIndicatorVariant = keyof typeof INDICATOR_VARIANT_CLASSES
+
 const DEFAULT_ACTIVE_SELECTOR =
   '[data-state="active"], [data-state="on"], [aria-selected="true"], [aria-current="page"], [data-sliding-active="true"], [data-active="true"]'
 
@@ -77,6 +86,8 @@ type SlidingIndicatorProps = {
   inset?: number
   /** Leave the indicator hidden (for example on a line/header tab variant). */
   disabled?: boolean
+  /** Owned surface treatment so callers do not restyle the pill. */
+  variant?: SlidingIndicatorVariant
 }
 
 /**
@@ -91,7 +102,8 @@ function SlidingIndicator({
   axis = 'horizontal',
   activeKey,
   inset = 0,
-  disabled = false
+  disabled = false,
+  variant = 'plain'
 }: SlidingIndicatorProps): React.JSX.Element {
   const indicatorRef = React.useRef<HTMLSpanElement>(null)
   const geometryRef = React.useRef<IndicatorGeometry | null>(null)
@@ -264,7 +276,8 @@ function SlidingIndicator({
       data-motion="sliding-indicator"
       data-axis={axis}
       className={cn(
-        'pointer-events-none absolute top-0 left-0 z-0 origin-left rounded-md opacity-0 transition-opacity duration-[var(--motion-duration-fast)] ease-[var(--motion-ease-out)] will-change-transform data-[ready=true]:opacity-100 motion-reduce:transition-none',
+        'pointer-events-none absolute top-0 left-0 z-0 origin-left opacity-0 transition-opacity duration-[var(--motion-duration-fast)] ease-[var(--motion-ease-out)] will-change-transform data-[ready=true]:opacity-100 motion-reduce:transition-none',
+        INDICATOR_VARIANT_CLASSES[variant],
         className
       )}
     />
@@ -272,4 +285,4 @@ function SlidingIndicator({
 }
 
 export { SlidingIndicator }
-export type { SlidingIndicatorProps }
+export type { SlidingIndicatorProps, SlidingIndicatorVariant }

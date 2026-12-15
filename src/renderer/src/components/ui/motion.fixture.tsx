@@ -22,7 +22,7 @@ function CustomIndicatorRail(): React.JSX.Element {
       ref={trackRef}
       className="relative inline-flex w-fit items-center gap-1 rounded-full bg-muted p-1"
     >
-      <SlidingIndicator containerRef={trackRef} className="rounded-full bg-background shadow-xs" />
+      <SlidingIndicator containerRef={trackRef} variant="rail" />
       <span
         className="relative z-10 rounded-full px-3 py-1 text-xs font-medium text-foreground"
         data-sliding-active="true"
@@ -70,8 +70,8 @@ export const pressable = defineFixture({
       <Button>Create workspace</Button>
       <Button variant="outline">Cancel</Button>
       <Button variant="destructive">Delete</Button>
-      <Pressable className="inline-flex h-8 items-center rounded-md border border-border bg-background px-3 text-xs font-medium text-foreground">
-        Pressable
+      <Pressable asChild>
+        <Button variant="outline">Pressable</Button>
       </Pressable>
     </div>
   )
@@ -82,13 +82,22 @@ export const rollingCount = defineFixture({
   render: () => (
     <div className="flex items-center gap-8 text-sm text-foreground">
       <span className="text-muted-foreground">
-        Selected <RollingCount value={42} className="font-medium text-foreground" />
+        Selected{' '}
+        <span className="font-medium text-foreground">
+          <RollingCount value={42} />
+        </span>
       </span>
       <span className="text-muted-foreground">
-        Queued <RollingCount value={128} className="font-medium text-foreground" />
+        Queued{' '}
+        <span className="font-medium text-foreground">
+          <RollingCount value={128} />
+        </span>
       </span>
       <span className="text-muted-foreground">
-        Total <RollingCount value={1024} className="font-medium text-foreground" />
+        Total{' '}
+        <span className="font-medium text-foreground">
+          <RollingCount value={1024} />
+        </span>
       </span>
     </div>
   )
@@ -102,7 +111,7 @@ export const skeleton = defineFixture({
       <Skeleton className="h-3 w-full" />
       <Skeleton className="h-3 w-4/5" />
       <div className="flex items-center gap-3">
-        <Skeleton className="size-10 rounded-full" />
+        <Skeleton className="size-10" />
         <div className="flex flex-1 flex-col gap-2">
           <Skeleton className="h-3 w-2/3" />
           <Skeleton className="h-3 w-1/3" />

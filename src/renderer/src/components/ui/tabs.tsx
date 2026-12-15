@@ -83,12 +83,7 @@ function TabsList({
         className={cn(tabsListVariants({ variant, size }), sliding && 'relative', className)}
         {...props}
       >
-        {sliding ? (
-          <SlidingIndicator
-            containerRef={listRef}
-            className="border border-transparent bg-background shadow-sm dark:border-input dark:bg-input/30"
-          />
-        ) : null}
+        {sliding ? <SlidingIndicator containerRef={listRef} variant="tabs" /> : null}
         {children}
       </TabsPrimitive.List>
     </TabsListContext.Provider>

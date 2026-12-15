@@ -42,20 +42,14 @@ function SelectionBar({
       )}
     >
       <span className="inline-flex min-w-0 items-center gap-1 text-xs font-medium">
-        <RollingCount value={count} className="text-xs font-medium" />
+        <RollingCount value={count} />
         <span className="truncate">
           {label ?? t('auto.components.ui.motion.selectionBar.selected', 'selected')}
         </span>
       </span>
       {children}
       {onClear ? (
-        <Button
-          type="button"
-          variant="ghost-muted"
-          size="xs"
-          className="h-6 rounded-full px-2"
-          onClick={onClear}
-        >
+        <Button type="button" variant="ghost-muted" size="xs" onClick={onClear}>
           {clearLabel ?? t('auto.components.ui.motion.selectionBar.clear', 'Clear')}
         </Button>
       ) : null}
@@ -80,10 +74,7 @@ function SelectionBarAction({
       type="button"
       size="xs"
       variant={tone === 'destructive' ? 'destructive' : 'ghost-muted'}
-      className={cn(
-        'h-6 rounded-full px-2.5 transition-[color,background-color,border-color,box-shadow] duration-[var(--motion-duration-fast)] ease-[var(--motion-ease-out)] motion-reduce:transition-none',
-        className
-      )}
+      className={className}
       onClick={(event) => {
         if (ariaDisabled) {
           event.preventDefault()

@@ -1,6 +1,6 @@
 export { Pressable, pressableClasses } from './pressable'
 export { SlidingIndicator, computeIndicatorGeometry } from './sliding-indicator'
-export type { SlidingIndicatorProps } from './sliding-indicator'
+export type { SlidingIndicatorProps, SlidingIndicatorVariant } from './sliding-indicator'
 export { RollingCount } from './rolling-count'
 export type { RollingCountProps } from './rolling-count'
 export { Skeleton } from './skeleton'
