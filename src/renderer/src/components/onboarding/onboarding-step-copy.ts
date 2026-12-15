@@ -1,45 +1,47 @@
 import { translate } from '@/i18n/i18n'
 
 export const stepCopy = {
+  welcome: {
+    get title() {
+      return translate('components.onboarding.flow.welcome.title', "Pi's native desktop")
+    },
+    get subtitle() {
+      return translate(
+        'components.onboarding.flow.welcome.subtitle',
+        'Pih starts with one main Pi conversation. Your workspace, artifacts, and shell commands stay beside it — no agent picker, no Chat-vs-Terminal fork.'
+      )
+    }
+  },
   agent_surface: {
     get title() {
-      return translate(
-        'components.onboarding.flow.agentSurface.title',
-        'How do you want to work with agents?'
-      )
+      return translate('components.onboarding.flow.agentSurface.title', 'Start with Pi')
     },
     get subtitle() {
       return translate(
         'components.onboarding.flow.agentSurface.pickWhereAgentsOpen',
-        'Pick where new agents open.'
+        'Pi is the default engine. A real terminal stays available on demand.'
       )
     }
   },
   agent_chat: {
     get title() {
-      return translate(
-        'auto.components.onboarding.OnboardingFlow.198b148b3c',
-        'Pick your default agent'
-      )
+      return translate('components.onboarding.flow.agentChat.title', 'Start with Pi')
     },
     get subtitle() {
       return translate(
         'components.onboarding.flow.agentChat.subtitle',
-        'Pick a Chat UI agent. Agents without chat support open in a terminal instead.'
+        'Pi opens in one main conversation. A real terminal stays available on demand.'
       )
     }
   },
   agent: {
     get title() {
-      return translate(
-        'auto.components.onboarding.OnboardingFlow.198b148b3c',
-        'Pick your default agent'
-      )
+      return translate('components.onboarding.flow.agentTerminal.title', 'Start with Pi')
     },
     get subtitle() {
       return translate(
         'components.onboarding.flow.agentTerminal.subtitle',
-        'Pih runs Pi as your coding agent. Pi opens in every new workspace.'
+        'Pih runs Pi as your coding engine. Pi opens in every new workspace.'
       )
     }
   },
@@ -63,8 +65,8 @@ export const stepCopy = {
     },
     get subtitle() {
       return translate(
-        'auto.components.onboarding.OnboardingFlow.ff92d15436',
-        'Pih will notify you when agents are done or need help.'
+        'components.onboarding.flow.notifications.subtitle',
+        'Pih will notify you when Pi is done or needs your input.'
       )
     }
   },
@@ -99,14 +101,19 @@ export const stepCopy = {
 } as const
 
 export const stepTooltipLabels = {
+  welcome: {
+    get value() {
+      return translate('components.onboarding.flow.stepTooltip.welcome', 'Welcome')
+    }
+  },
   agent_surface: {
     get value() {
-      return translate('components.onboarding.flow.stepTooltip.agentSurface', 'Chat or Terminal')
+      return translate('components.onboarding.flow.stepTooltip.agentSurface', 'Start with Pi')
     }
   },
   agent: {
     get value() {
-      return translate('components.onboarding.flow.stepTooltip.agent', 'Default Agent')
+      return translate('components.onboarding.flow.stepTooltip.agent', 'Pi')
     }
   },
   theme: {

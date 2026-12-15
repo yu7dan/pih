@@ -12,6 +12,7 @@ import {
   buildCmdJSettingsResults
 } from '@/components/cmd-j/palette-results'
 import { getCmdJQuickActions } from '@/components/cmd-j/quick-actions'
+import { mergePiFirstPaletteActions } from '../pi-first/pi-first-palette-actions'
 import {
   buildPluginNewFileQuickActions,
   buildPluginQuickActions
@@ -56,7 +57,7 @@ export function useWorktreeJumpPaletteProjectTargets({
   const actionResults = useMemo(
     () =>
       buildCmdJActionResults([
-        ...getCmdJQuickActions(),
+        ...mergePiFirstPaletteActions(getCmdJQuickActions()),
         ...buildPluginNewFileQuickActions(pluginNewFiles),
         ...buildPluginQuickActions(pluginCommands, floatingWorkspaceShortcutsActive)
       ]),

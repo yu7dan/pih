@@ -69,7 +69,7 @@ export function AppRailButton({
           : 'text-muted-foreground data-[state=open]:text-foreground [&>svg]:opacity-80 hover:[&>svg]:opacity-100 data-[state=open]:[&>svg]:opacity-100 forced-colors:[&>svg]:opacity-100',
         tile &&
           (active
-            ? 'bg-worktree-sidebar-foreground/10'
+            ? 'bg-worktree-sidebar-foreground/10 shadow-[var(--pih-light-edge)]'
             : 'hover:bg-worktree-sidebar-foreground/6 data-[state=open]:bg-worktree-sidebar-foreground/10'),
         className
       )}

@@ -10,14 +10,9 @@ import type { GlobalSettings } from '../../../../shared/settings/global-settings
 import type { OnboardingState } from '../../../../shared/onboarding/onboarding-state-types'
 import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
 import { persistStep, type PersistCurrentStepResult } from './use-onboarding-flow-persistence'
-import { STEPS, type AgentSurface, type StepNumber } from './use-onboarding-flow-types'
+import { STEPS, type StepNumber } from './use-onboarding-flow-types'
 import { captureThemeLookSettings } from './onboarding-theme-look-settings'
-import {
-  prepareSkippedOnboardingPreferences,
-  resolveStepIndex,
-  type OnboardingStepSkipOptions,
-  type TaskSourcesExitAction
-} from './onboarding-flow-state'
+import { resolveStepIndex, type TaskSourcesExitAction } from './onboarding-flow-state'
 
 type CloseWith = (
   outcome: 'completed' | 'dismissed',
@@ -48,12 +43,10 @@ type OnboardingFlowActionsArgs = {
   onOnboardingChange: (state: OnboardingState) => void
   stepIndex: number
   setStepIndex: Dispatch<SetStateAction<number>>
-  selectedAgent: TuiAgent | null
-  agentSurface: AgentSurface
   themeLookBaseline: GlobalSettings | null
   setTheme: Dispatch<SetStateAction<GlobalSettings['theme']>>
   updateSettings: (updates: Partial<GlobalSettings>) => Promise<void> | void
-  skipOptions: OnboardingStepSkipOptions
+  skipOptions: { skipIntegrations: boolean; skipWindowsTerminal: boolean }
 }
 
 export function useOnboardingFlowActions({
@@ -74,8 +67,6 @@ export function useOnboardingFlowActions({
   onOnboardingChange,
   stepIndex,
   setStepIndex,
-  selectedAgent,
-  agentSurface,
   themeLookBaseline,
   setTheme,
   updateSettings,
@@ -87,7 +78,7 @@ export function useOnboardingFlowActions({
     async (
       workspaceExecutionHostId: Parameters<typeof launchOnboardingCompletionAgent>[2],
       path: 'workspace' | 'add_project_modal',
-      agent?: TuiAgent | null
+      agent: TuiAgent = 'pi'
     ): Promise<boolean> => {
       const closed = await closeWith('completed', ONBOARDING_FINAL_STEP, path)
       if (closed && !worktreeId && path === 'add_project_modal') {
@@ -106,7 +97,6 @@ export function useOnboardingFlowActions({
         return
       }
       nextInFlightRef.current = true
-      const agent = selectedAgent
       const workspaceExecutionHostId = worktreeId
         ? getExecutionHostIdForWorktree(useAppStore.getState(), worktreeId)
         : undefined
@@ -117,7 +107,7 @@ export function useOnboardingFlowActions({
           if (currentStep.id === 'notifications') {
             setBusyLabel(
               worktreeId
-                ? translate('components.onboarding.flow.actions.continue', 'Continue')
+                ? translate('components.onboarding.flow.actions.startWithPi', 'Start with Pi')
                 : translate(
                     'components.onboarding.flow.actions.openingAddProject',
                     'Opening Add Project...'
@@ -126,14 +116,13 @@ export function useOnboardingFlowActions({
             await complete(
               workspaceExecutionHostId,
               worktreeId ? 'workspace' : 'add_project_modal',
-              agent
+              'pi'
             )
             return
           }
           const nextIndex = getNextStepIndex(stepIndex)
           const skippedThroughStepNumber = STEPS[nextIndex].stepNumber - 1
           if (skippedThroughStepNumber > currentStep.stepNumber) {
-            // Why: skipped optional pages must still persist progress at the next visible page.
             try {
               onOnboardingChange(await persistStep(skippedThroughStepNumber))
             } catch (err) {
@@ -142,9 +131,7 @@ export function useOnboardingFlowActions({
                   'auto.components.onboarding.use.onboarding.flow.52acfbef51',
                   'Could not save progress'
                 ),
-                {
-                  description: err instanceof Error ? err.message : String(err)
-                }
+                { description: err instanceof Error ? err.message : String(err) }
               )
             }
           }
@@ -165,7 +152,6 @@ export function useOnboardingFlowActions({
       currentStep.stepNumber,
       getNextStepIndex,
       worktreeId,
-      selectedAgent,
       onOnboardingChange,
       persistCurrentStep,
       stepIndex,
@@ -188,29 +174,23 @@ export function useOnboardingFlowActions({
     const workspaceExecutionHostId = worktreeId
       ? getExecutionHostIdForWorktree(useAppStore.getState(), worktreeId)
       : undefined
-    const agent = currentStep.id === 'agent' ? selectedAgent : undefined
     const durationMs = consumeStepDurationMs()
     const stepId = currentStep.id
     setError(null)
     setBusyLabel(translate('components.onboarding.flow.actions.continue', 'Continue'))
     try {
-      const preferencesSaved = await prepareSkippedOnboardingPreferences({
-        currentStepId: stepId,
-        lookBeforePreview: themeLookBaseline ? captureThemeLookSettings(themeLookBaseline) : null,
-        settingsTheme: settings?.theme,
-        selectedAgent,
-        agentSurface,
-        settings,
-        setTheme,
-        applyTheme: applyDocumentTheme,
-        updateSettings,
-        setError
-      })
-      if (
-        !preferencesSaved ||
-        !canNavigate() ||
-        !(await complete(workspaceExecutionHostId, 'workspace', agent))
-      ) {
+      if (stepId === 'theme') {
+        const themeToRestore = themeLookBaseline?.theme ?? settings?.theme
+        if (themeToRestore) {
+          setTheme(themeToRestore)
+          applyDocumentTheme(themeToRestore)
+          await updateSettings({
+            ...(themeLookBaseline ? captureThemeLookSettings(themeLookBaseline) : {}),
+            theme: themeToRestore
+          })
+        }
+      }
+      if (!canNavigate() || !(await complete(workspaceExecutionHostId, 'workspace', 'pi'))) {
         return
       }
       if (stepId === 'integrations') {
@@ -226,8 +206,6 @@ export function useOnboardingFlowActions({
     complete,
     consumeStepDurationMs,
     currentStep.id,
-    agentSurface,
-    selectedAgent,
     settings,
     trackTaskSourcesSnapshot,
     updateSettings,

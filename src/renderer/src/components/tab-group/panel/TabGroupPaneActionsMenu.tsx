@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type RefObject } from 'react'
-import { Ellipsis, X } from 'lucide-react'
+import { Ellipsis, MessageSquare, SquareTerminal, X } from 'lucide-react'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -12,6 +12,10 @@ import { useTranslate } from '@/i18n/use-translate'
 import { useNativeChatQuickCommandsMenu } from '../../native-chat/pane/actions/use-native-chat-quick-commands-menu'
 import { focusStripActionsReturnTarget } from './strip-actions-return-focus'
 import { isGroupFocusedInStore } from './is-group-focused-in-store'
+import { launchPiChatInGroup } from '../../tab-bar/pi-first/launch-pi-chat'
+import { openOrSwitchTerminalInGroup } from '../../terminal/tabs/on-demand/switch-to-terminal'
+import { requestNativeChatComposerFocus } from '@/components/native-chat/composer/focus/native-chat-composer-focus-intent'
+import { showClientCreationActionError } from '@/lib/workspace/creation/surface-policy/client-creation-action-error'
 
 type TabGroupPaneActionsMenuProps = {
   isFocused: boolean
@@ -125,9 +129,35 @@ export function TabGroupPaneActionsMenu({
             {open && quickCommands.menu ? (
               <>
                 {quickCommands.menu}
-                {onCloseGroup ? <DropdownMenuSeparator /> : null}
+                <DropdownMenuSeparator />
               </>
             ) : null}
+            <DropdownMenuItem
+              onSelect={() => {
+                launchPiChatInGroup({
+                  worktreeId,
+                  groupId,
+                  onFocusChat: (tabId) =>
+                    requestAnimationFrame(() =>
+                      requestNativeChatComposerFocus(tabId, { onlyIfFocusUnclaimed: true })
+                    )
+                })
+              }}
+            >
+              <MessageSquare className="size-4" />
+              {t('components.tabGroup.paneActions.newPiChat', 'New Pi chat')}
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              onSelect={() => {
+                void openOrSwitchTerminalInGroup(worktreeId, groupId).catch(
+                  showClientCreationActionError
+                )
+              }}
+            >
+              <SquareTerminal className="size-4" />
+              {t('components.tabGroup.paneActions.openTerminal', 'Open terminal')}
+            </DropdownMenuItem>
+            {onCloseGroup ? <DropdownMenuSeparator /> : null}
             {onCloseGroup ? (
               <DropdownMenuItem variant="destructive" onSelect={() => onCloseGroup()}>
                 <X className="size-4" />

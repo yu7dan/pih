@@ -4,6 +4,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import { MobileEmulatorTabIntroCallout } from '../../emulator-pane/tab-intro/MobileEmulatorTabIntroCallout'
 import { NewTabMenuTipSlot } from '../menu-fit/NewTabMenuTipSlot'
 import { ShellIcon } from '../../terminal/shells/ShellIcon'
+import { AgentIcon } from '../../agent/icons/AgentIcon'
 import { useAppStore } from '@/store/index'
 import { usePluginNewFiles } from '@/store/plugins/file-creation/plugin-new-files'
 import { PluginContributionIcon } from '../../plugins/PluginContributionIcon'
@@ -33,6 +34,9 @@ export type TabBarStaticCreateMenuActions = Pick<
   | 'onNewFileTab'
   | 'onOpenFileTab'
 > & {
+  /** Pi-first primary create action */
+  onNewPiChat?: () => void
+
   /** Which + menu this is; the floating panel leads with Markdown and keeps its own layout. */
   newTabMenuSurface?: NewTabMenuSurface
 }
@@ -70,7 +74,8 @@ export function TabBarStaticCreateMenu({
     onNewBrowserTab,
     onNewSimulatorTab,
     onNewFileTab,
-    onOpenFileTab
+    onOpenFileTab,
+    onNewPiChat
   } = props
   const pluginNewFiles = usePluginNewFiles()
   // A teammate's emulator streams the host's simulator to their own tab, as a paired desktop's does.
@@ -83,7 +88,7 @@ export function TabBarStaticCreateMenu({
           // Why: the first entry is the default shell, which New Terminal's shortcut opens.
           id: index === 0 ? CREATE_ROW_TERMINAL_ID : `${CREATE_ROW_TERMINAL_ID}:${entry.shell}`,
           locked: index === 0,
-          label: `${t('auto.components.tab.bar.TabBar.7c1313d237', 'New Terminal:')} ${entry.label}`,
+          label: `${t('components.tab.bar.openTerminal', 'Open terminal')}: ${entry.label}`,
           icon: <ShellIcon shell={entry.shell} size={16} />,
           actionId: index === 0 ? 'tab.newTerminal' : undefined,
           run: () => {
@@ -95,7 +100,7 @@ export function TabBarStaticCreateMenu({
           {
             id: CREATE_ROW_TERMINAL_ID,
             locked: true,
-            label: t('auto.components.tab.bar.TabBar.d364f3c8d4', 'New Terminal'),
+            label: t('components.tab.bar.openTerminal', 'Open terminal'),
             icon: <TerminalSquare className={ICON_CLASS} />,
             actionId: 'tab.newTerminal',
             run: () => {
@@ -104,6 +109,18 @@ export function TabBarStaticCreateMenu({
             }
           }
         ]
+  const piChatItems: TabBarCreateRowItem[] =
+    !terminalOnly && onNewPiChat
+      ? [
+          {
+            id: 'pi-chat',
+            locked: true,
+            label: t('components.tab.bar.newPiChat', 'New Pi chat'),
+            icon: <AgentIcon agent="pi" size={16} />,
+            run: onNewPiChat
+          }
+        ]
+      : []
   const browserItems: TabBarCreateRowItem[] =
     !terminalOnly && managedBrowserCreationEnabled
       ? [
@@ -183,21 +200,24 @@ export function TabBarStaticCreateMenu({
             }
           ]
         : []
+  // Terminal is reachable on demand and stays last; Pi opens first.
   const items =
     newTabMenuSurface === 'floating-panel'
       ? [
           ...markdownItems,
           ...openMarkdownItems,
-          ...terminalItems,
           ...browserItems,
-          ...simulatorItems
+          ...simulatorItems,
+          ...piChatItems,
+          ...terminalItems
         ]
       : [
-          ...terminalItems,
+          ...piChatItems,
           ...browserItems,
           ...markdownItems,
           ...openMarkdownItems,
-          ...simulatorItems
+          ...simulatorItems,
+          ...terminalItems
         ]
 
   return (

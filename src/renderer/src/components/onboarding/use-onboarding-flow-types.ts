@@ -1,5 +1,6 @@
 export type StepNumber = 1 | 2 | 3 | 4 | 5
 export type StepId =
+  | 'welcome'
   | 'agent_surface'
   | 'agent'
   | 'theme'
@@ -9,17 +10,14 @@ export type StepId =
 
 export type AgentSurface = 'chat' | 'terminal'
 
-// Why: the Chat/Terminal page shares step 1 with the agent page so persisted progress and step telemetry keep their numbering.
+/** Pi-first onboarding: tagline → theme → notifications. Engine/integration/terminal setup lives in Settings. */
 export const STEPS: readonly {
   id: StepId
   stepNumber: StepNumber
-  valueKind: 'agent' | 'theme' | 'integrations' | 'windows_terminal' | 'notifications'
+  valueKind: 'welcome' | 'agent' | 'theme' | 'integrations' | 'windows_terminal' | 'notifications'
 }[] = [
-  { id: 'agent_surface', stepNumber: 1, valueKind: 'agent' },
-  { id: 'agent', stepNumber: 1, valueKind: 'agent' },
+  { id: 'welcome', stepNumber: 1, valueKind: 'welcome' },
   { id: 'theme', stepNumber: 2, valueKind: 'theme' },
-  { id: 'integrations', stepNumber: 3, valueKind: 'integrations' },
-  { id: 'windows_terminal', stepNumber: 4, valueKind: 'windows_terminal' },
   { id: 'notifications', stepNumber: 5, valueKind: 'notifications' }
 ]
 
