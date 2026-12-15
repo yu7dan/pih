@@ -11,6 +11,7 @@ import { recordCrashBreadcrumb } from '../../crash-reporting/breadcrumbs/crash-b
 import { mainProcessState as state } from '../main-process-state'
 import {
   getAppMenuQuitHandlers,
+  openAboutFromSystemMenu,
   openSettingsFromSystemMenu,
   runUserInitiatedUpdateCheck,
   sendOpenCrashReport,
@@ -42,6 +43,7 @@ export async function initializeMainProcessI18nAndMenu(): Promise<void> {
       recordCrashBreadcrumb('manual_reload_requested', { ignoreCache })
     },
     onOpenSettings: openSettingsFromSystemMenu,
+    onOpenAbout: openAboutFromSystemMenu,
     onOpenWorktreePalette: (targetWindow) =>
       sendOpenWorktreePalette(targetWindow instanceof BrowserWindow ? targetWindow : null),
     toggleFocusedPageDevTools: (focused, window) =>

@@ -31,6 +31,13 @@ export function registerSettingsAndSidebarIpcBridge(unsubs: (() => void)[]): voi
     })
   )
 
+  const openAboutPane = (): void => {
+    const store = useAppStore.getState()
+    store.openSettingsTarget({ pane: 'about', repoId: null })
+    store.openSettingsPage()
+  }
+  unsubs.push(window.api.ui.onOpenAbout?.(openAboutPane) ?? (() => {}))
+
   const unsubscribeOpenSkillShare = window.api.ui.onOpenSkillShare?.((shareId) => {
     useAppStore.getState().openSkillShare(shareId)
   })
@@ -44,6 +51,14 @@ export function registerSettingsAndSidebarIpcBridge(unsubs: (() => void)[]): voi
     .then((open) => {
       if (open) {
         useAppStore.getState().openSettingsPage()
+      }
+    })
+    .catch(() => {})
+  void window.api.ui
+    .consumePendingOpenAbout?.()
+    .then((open) => {
+      if (open) {
+        openAboutPane()
       }
     })
     .catch(() => {})

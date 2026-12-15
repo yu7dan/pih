@@ -87,6 +87,8 @@ export type UiCommandEventApi = {
   onStateChanged: (callback: (ui: PersistedUIState) => void) => () => void
   onOpenSettings: (callback: () => void) => () => void
   consumePendingOpenSettings: () => Promise<boolean>
+  onOpenAbout: (callback: () => void) => () => void
+  consumePendingOpenAbout: () => Promise<boolean>
   /** Main confirmed Quit Completely; consume the request before acting. */
   onQuitAndStopAllSessions: (callback: () => void) => () => void
   /** Consumes the one-shot Quit Completely request; true at most once per request. */

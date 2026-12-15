@@ -28,6 +28,12 @@ export const uiStateAndMenuCommandsApi = {
   },
   consumePendingOpenSettings: (): Promise<boolean> =>
     ipcRenderer.invoke('ui:consumePendingOpenSettings'),
+  onOpenAbout: (callback: () => void): (() => void) => {
+    const listener = (_event: Electron.IpcRendererEvent) => callback()
+    ipcRenderer.on('ui:openAbout', listener)
+    return () => ipcRenderer.removeListener('ui:openAbout', listener)
+  },
+  consumePendingOpenAbout: (): Promise<boolean> => ipcRenderer.invoke('ui:consumePendingOpenAbout'),
   onQuitAndStopAllSessions: (callback: () => void): (() => void) => {
     const listener = (_event: Electron.IpcRendererEvent) => callback()
     ipcRenderer.on('ui:quitAndStopAllSessions', listener)

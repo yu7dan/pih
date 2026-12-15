@@ -110,6 +110,12 @@ export function openSettingsFromSystemMenu(): void {
   }
 }
 
+export function openAboutFromSystemMenu(): void {
+  if (sendOneShotToMainWindow('ui:openAbout', state.pendingOpenAbout, Number.POSITIVE_INFINITY)) {
+    recordCrashBreadcrumb('about_opened')
+  }
+}
+
 /** On serve, user Quit closes desktop windows while paired clients keep the server (#15537); signals/supervisor/updates still quit the process. */
 export function quitFromUserCommand(): void {
   if (state.isServeMode) {
