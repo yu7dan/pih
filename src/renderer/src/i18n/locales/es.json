@@ -9468,7 +9468,7 @@
           "6d119427ef": "Lista de verificación de incorporación",
           "5063bb47a5": "Voz",
           "7118953f14": "Permite que los agentes controlen cualquier app en tu computadora.",
-          "475980f53d": "Coordina varios agentes de codificación a través de Pih.",
+          "475980f53d": "Coordina varios agentes de codificación mediante mensajería, DAG de tareas, dispatch y controles de decisión.",
           "00c3a7950d": "Orquestación",
           "21f09426ea": "Opcional. Pih funciona con tus inicios de sesión de proveedores existentes; agrega cuentas solo si quieres que Pih te ayude a cambiar entre ellas.",
           "ec1ba547f7": "Administra agentes de IA, define uno predeterminado y personaliza comandos.",

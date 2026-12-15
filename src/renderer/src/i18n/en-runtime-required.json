@@ -2157,6 +2157,7 @@
           "23931df7e8": "Remote Hosts",
           "23c6874fdf": "AI Capabilities",
           "4198aae333": "AI provider accounts",
+          "475980f53d": "Split work across Pi subtasks and workers via handoffs, task DAGs, dispatch, and decision gates.",
           "742ca66ea6": "Privacy & telemetry",
           "8bd117d669": "Interface",
           "9abb9be3bc": "Set Up",

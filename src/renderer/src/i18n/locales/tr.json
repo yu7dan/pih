@@ -10125,7 +10125,7 @@
           "6d119427ef": "Başlangıç kontrol listesi",
           "5063bb47a5": "Ses",
           "7118953f14": "Ajanların bilgisayarınızdaki herhangi bir uygulamayı kontrol etmesini sağlayın.",
-          "475980f53d": "Pih üzerinden birden fazla kodlama ajanını koordine edin.",
+          "475980f53d": "Mesajlaşma, görev DAG'leri, dağıtım ve karar kapıları aracılığıyla birden fazla Pi alt görevini koordine edin.",
           "00c3a7950d": "Orkestrasyon",
           "21f09426ea": "İsteğe bağlı. Pih, mevcut sağlayıcı girişlerinizle çalışır; hesapları yalnızca Pih'nın aralarında geçiş yapmanıza yardımcı olmasını istiyorsanız ekleyin.",
           "ec1ba547f7": "AI ajanlarını yönetin, bir varsayılan belirleyin ve komutları özelleştirin.",

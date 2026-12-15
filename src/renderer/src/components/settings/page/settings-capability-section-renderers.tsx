@@ -113,10 +113,10 @@ export function renderOrchestrationSettingsSection(
   return (
     <SettingsSection
       id="orchestration"
-      title={t('auto.components.settings.Settings.00c3a7950d', 'Orchestration')}
+      title={t('auto.components.settings.Settings.00c3a7950d', 'Multi-task collaboration')}
       description={t(
         'auto.components.settings.Settings.475980f53d',
-        'Coordinate multiple coding agents through Pih.'
+        'Split work across Pi subtasks and workers through Pih.'
       )}
       searchEntries={navigation.getSectionSearchEntries('orchestration')}
     >

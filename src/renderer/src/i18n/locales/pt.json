@@ -6779,7 +6779,7 @@
           "6d119427ef": "Checklist de introdução",
           "5063bb47a5": "Voz",
           "7118953f14": "Permita que agentes controlem qualquer aplicativo no seu computador.",
-          "475980f53d": "Coordene vários agentes de código através do Pih.",
+          "475980f53d": "Coordene vários agentes de código através de mensagens, DAGs de tarefas, despacho e portões de decisão.",
           "00c3a7950d": "Orquestração",
           "21f09426ea": "Opcional. O Pih funciona com seus logins de provedor existentes; adicione contas somente se quiser que o Pih ajude a alternar entre elas.",
           "ec1ba547f7": "Gerencie agentes de IA, defina um padrão e personalize comandos.",
