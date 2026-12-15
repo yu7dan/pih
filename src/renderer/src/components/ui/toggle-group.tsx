@@ -72,7 +72,7 @@ function ToggleGroup({
       style={{ '--gap': spacing } as React.CSSProperties}
       className={cn(
         'group/toggle-group flex w-fit items-center gap-[--spacing(var(--gap))] rounded-md data-[spacing=default]:data-[variant=outline]:shadow-xs',
-        sliding && 'relative',
+        sliding && 'pih-segmented-track relative',
         variant === 'segmented-card' && 'grid w-full grid-cols-2 rounded-md bg-muted p-0.5',
         variant === 'segmented-pill' && 'shrink-0 bg-foreground/7 p-0.5',
         // A rail page's view row: flush tabs sharing the toolbar's bottom hairline.
