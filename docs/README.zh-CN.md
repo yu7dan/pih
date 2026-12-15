@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/pih-hero.svg" alt="Pih 布局示意：侧栏中的项目与 Pi 助手、居中的 Pi 主对话与输入框，以及右侧的 diff / 文件面板" width="960" />
+  <img src="assets/pih-hero.png" alt="Pih 桌面截图：侧栏中的项目、居中的 Pi 主对话与 Shell 卡片/输入框，以及右侧文件面板" width="960" />
 </p>
 
 Pih 是 [Pi](https://github.com/earendil-works/pi) 的原生桌面工作台。一个 Pi 主对话位于中心，文件、diff、预览和结果就在旁边。项目与工作树负责组织工作区；助手、自动任务和多任务协作退居第二层，不抢主界面。
@@ -40,14 +40,14 @@ Pih 是 [Pi](https://github.com/earendil-works/pi) 的原生桌面工作台。�
 - **Pi 助手、Items、自动任务。** Pi 助手（Bots 界面）、事项与收件箱，以及在仓库或工作区上按计划或事件运行 Pi 任务的自动化。
 - **多任务协作。** 由协调者拆分 Pi 子任务（Pi subtasks），监督工作单元、消息与审批；可从界面或 `pih orchestration` 驱动。
 - **Pi 生态与 Provider。** Provider 与登录、Skills、Extensions、Prompts、主题集中在同一个 Settings 入口；`pih` CLI 可驱动正在运行的应用或无头主机。
-- **主题、光学与动效。** 默认主题为 Pih Monochrome；Obsidian Dark、Warm Charcoal、Daylight Crystal、Warm Alabaster 为可选的 Obsidian Prism 移植主题。P1 光学令牌层（玻璃、光边、烟熏、切面晶体）与主题选择器已落地；P2 动效分级/弹簧与 P3 输入框光学细节（上下文药瓶、思考滑块、平滑光标）正在 Phase 2 合入。可选像素伙伴默认关闭，后续作为可选彩蛋提供。
-- **Shell 与终端。** Shell 命令以结构化命令卡片呈现（命令、输出、退出码、耗时、可展开日志）。真实终端通过明确的「在终端中打开 / 切换到终端」按需使用；Phase 2 P3/P6 正在补齐完整卡片与入口，现有终端面板与功能保持可用。
+- **主题、光学与动效。** 默认主题为 Pih Monochrome；Obsidian Dark、Warm Charcoal、Daylight Crystal、Warm Alabaster 为可选的 Obsidian Prism 移植主题。光学令牌层（玻璃、光边、烟熏、切面晶体）、动效分级/弹簧，以及落地页/引导页可选的环境涟漪均已落地。输入框包含上下文药瓶（带回退圆环）、切面晶体思考滑块、模型选择器材质、磨砂卡片光边与可选平滑光标；像素伙伴是 Settings → Companions 中默认关闭的彩蛋。
+- **Shell 与终端。** Shell 命令以结构化命令卡片呈现在输入框与对话时间线中（命令、退出码、耗时、可展开日志、复制、取消）。真实终端通过明确的「在终端中打开 / 切换到终端」按需使用，入口包括命令卡片、面板/标签菜单、命令面板、侧栏「高级」以及落地页/新标签菜单，同时新标签与落地页仍以 Pi 为先；现有终端面板与功能保持可用。
 - **后续：Pih Mobile。** 移动端将在后续阶段成为独立的 Pih 应用。当前 `mobile/` 目录尚未改名，不属于本次桌面发布范围。
 
 ## 主题
 
 <p align="center">
-  <img src="assets/pih-themes.svg" alt="五个 Pih 主题预设：默认的 Pih Monochrome、Obsidian Dark、Warm Charcoal、Daylight Crystal、Warm Alabaster" width="960" />
+  <img src="assets/pih-themes.png" alt="Pih 引导页主题步骤：默认的 Pih Monochrome、Obsidian Dark、Warm Charcoal、Daylight Crystal、Warm Alabaster" width="960" />
 </p>
 
 Pih Monochrome 是默认基线：中性界面、细线边框，颜色只用于状态。四个 Prism 主题映射到同一套语义令牌，组件不按主题分叉。减少透明度与减少动效设置始终优先。
@@ -55,7 +55,7 @@ Pih Monochrome 是默认基线：中性界面、细线边框，颜色只用于�
 ## 结构化 Shell 命令卡片
 
 <p align="center">
-  <img src="assets/pih-shell-card.svg" alt="Pih 结构化 Shell 命令卡片示意：命令、退出码、耗时、日志、复制与在终端中打开" width="960" />
+  <img src="assets/pih-shell-card.png" alt="Pih 结构化 Shell 命令卡片：命令、exit 0、耗时、输出日志、复制与在终端中打开，位于输入框上方" width="960" />
 </p>
 
 Shell 执行是由 Pi RPC bash 与内部 PTY 支撑的桌面原生对象。长日志会折叠并可展开；状态只来自真实结果数据；需要交互式 Shell 时，「在终端中打开」把同一工作区交给完整 PTY 面板。Bots、工作单元等依赖 PTY 的功能继续使用内部 PTY。
@@ -66,7 +66,31 @@ Shell 执行是由 Pi RPC bash 与内部 PTY 支撑的桌面原生对象。长�
   <img src="assets/pih-architecture.svg" alt="Pih 架构：Electron 桌面的渲染进程与主进程、经 RPC 连接的 Pi 引擎、共享运行时与 CLI，以及 SSH 主机和 Remote Pih Server" width="960" />
 </p>
 
-本页图片是 `docs/assets/` 中的 **Pih 示意图与占位图**。Phase 2 视觉包（P3–P6）合入后，会用种子演示配置重新截取的 Pih 界面截图替换；截图只使用演示数据，不使用真实用户数据。
+<p align="center">
+  <img src="assets/pih-hero-obsidian-dark.png" alt="Obsidian Dark 主题下的 Pih：Pi 对话、Shell 卡片与输入框" width="960" />
+</p>
+
+<p align="center">
+  <img src="assets/pih-landing.png" alt="Daylight Crystal 主题下的 Pih 分屏落地页：从 Pi 开始、Browser、Markdown 与更多/打开终端" width="816" />
+</p>
+
+<p align="center">
+  <img src="assets/pih-session-tree.png" alt="Obsidian Dark 主题下的 Pih 会话树面板" width="816" />
+</p>
+
+<p align="center">
+  <img src="assets/pih-settings-appearance.png" alt="Obsidian Dark 主题下的设置外观主题预设" width="816" />
+</p>
+
+<p align="center">
+  <img src="assets/pih-settings-assistants.png" alt="Daylight Crystal 浅色主题下的设置 Pi 助手" width="816" />
+</p>
+
+<p align="center">
+  <img src="assets/pih-settings-companions.png" alt="Warm Alabaster 浅色主题下的设置伙伴（默认关闭）" width="816" />
+</p>
+
+本页界面图片是 `docs/assets/` 中的 **种子演示截图**，来自隐藏 Electron CDP 运行与一次性演示配置（绝不使用真实用户数据），覆盖 Pih Monochrome 明/暗与四个 Prism 移植主题预设。架构图仍为示意图（`pih-architecture.svg`）；文档站图示位于 `docs/site/public/docs/`。
 
 ## 快速开始
 
@@ -108,7 +132,7 @@ Pih 是 Electron 应用：React 19 渲染进程，加上通过 RPC 托管 Pi 引
 - **共享运行时与 CLI** — `~/.pih` 下的配置与会话状态、内部 PTY 宿主，以及 `pih` 命令（无头主机使用 `pih serve`）。`pih orchestration`、`pih worktree`、`pih automations` 等命令驱动正在运行的运行时。
 - **计算位置** — 默认本机工作区；其他机器可用 SSH 主机与 Remote Pih Server；非 git 项目可用文件夹工作区。
 
-Phase 2 的 P2–P6（动效/环境原语、输入框光学、对话与产物打磨、第二层界面、Pi 优先的壳层与终端策略）仍在分支上合入中；文档与示意图会把计划中的细节标注为计划，而不是已完成。
+Phase 2 的 P0–P6 已合入 `main`：法律/品牌基础与 Pi 优先文案（P0）、Pih Monochrome 与四个 Prism 主题预设/光学令牌（P1）、动效与环境原语（P2）、输入框光学与结构化 Shell 卡片（P3）、对话流/产物/会话树打磨（P4）、第二层界面与可选伙伴（P5）、Pi 优先壳层、引导、命令面板与按需终端（P6）。P7 文档与种子截图随本次一并交付；版本保持 `0.0.1`。
 
 ## 署名与许可证
 

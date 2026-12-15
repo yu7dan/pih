@@ -282,6 +282,37 @@ export function createSurfaceRunner({ page, outDir, onlyIds, log, repoPath, crea
     await page.waitForTimeout(400)
   }
 
+  async function captureLanding(theme, manifest) {
+    const landing = await page.evaluate(() => {
+      const state = window.__store.getState()
+      const worktreeId = state.activeWorktreeId
+      const sourceGroupId = state.activeGroupIdByWorktree?.[worktreeId] ?? null
+      if (!worktreeId || !sourceGroupId) {
+        return null
+      }
+      const groupId = state.createEmptySplitGroup(worktreeId, sourceGroupId, 'right', {
+        activate: true,
+        landing: true
+      })
+      return { worktreeId, groupId }
+    })
+    if (!landing) {
+      return
+    }
+    await page
+      .locator('.split-pane-landing')
+      .first()
+      .waitFor({ state: 'visible', timeout: 15_000 })
+      .catch(() => {})
+    await page.waitForTimeout(500)
+    await shot('landing', theme, manifest)
+    await page.evaluate(({ worktreeId, groupId }) => {
+      window.__store.getState().closeEmptyGroup(worktreeId, groupId)
+    }, landing)
+    await page.waitForTimeout(250)
+    await focusPiChat()
+  }
+
   async function captureTree(theme, manifest) {
     const chat = page.locator('[data-native-chat-root="true"]').last()
     const treeToggle = chat.locator('[data-session-tree-toggle]').first()
@@ -357,6 +388,7 @@ export function createSurfaceRunner({ page, outDir, onlyIds, log, repoPath, crea
           await page.keyboard.press('Escape')
           await page.waitForTimeout(200)
         }
+        await captureLanding(theme, manifest)
         await captureTree(theme, manifest)
       }
       await openCommandPalette()
@@ -416,7 +448,6 @@ export function createSurfaceRunner({ page, outDir, onlyIds, log, repoPath, crea
     await setTheme(theme)
     await ensureTerminalView()
     await page.waitForTimeout(250)
-    await shot('landing', theme, manifest)
     await shot('home-shell', theme, manifest)
     await captureOnboarding(theme, manifest)
   }

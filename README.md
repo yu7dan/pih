@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/assets/pih-hero.svg" alt="Pih layout schematic: projects and assistants in the sidebar, one main Pi conversation with composer, and a diff/files artifact pane" width="960" />
+  <img src="docs/assets/pih-hero.png" alt="Pih desktop screenshot: projects in the sidebar, one main Pi conversation with shell card and composer, and files beside it" width="960" />
 </p>
 
 Pih is a native desktop workbench for [Pi](https://github.com/earendil-works/pi). One main Pi conversation sits at the center, with files, diffs, previews, and results beside it. Projects and worktrees frame the work; assistants, automations, and multi-task collaboration stay one layer down.
@@ -40,14 +40,14 @@ Pih is a native desktop workbench for [Pi](https://github.com/earendil-works/pi)
 - **Assistants, Items, Automations.** Pi assistants (the Bots surface), their items and inbox, and scheduled or triggered automations that run Pi tasks on a repo or workspace.
 - **Multi-task collaboration.** Pi subtasks with a coordinator, supervised workers, messages, and approvals, driven from the app or `pih orchestration`.
 - **Pi Ecosystem and Providers.** Providers and auth, skills, extensions, prompts, and themes live in one first-class Settings home. The `pih` CLI drives the running app and headless hosts.
-- **Themes, optics, and motion.** Pih Monochrome is the default. Obsidian Dark, Warm Charcoal, Daylight Crystal, and Warm Alabaster are selectable presets ported from Obsidian Prism. The P1 optical token layer (glass, light edge, smoked, cut crystal) and theme picker ship now; P2 motion tiers/springs and the P3 composer optics (context vial, effort cut-crystal, smooth caret) are landing in Phase 2. Optional pixel companions are default-off and land later as an opt-in easter egg.
-- **Shell and terminal.** Shell commands appear as structured command cards (command, output, exit code, duration, expandable log). The real terminal stays available on demand through explicit **Open in terminal / Switch to terminal** actions. Phase 2 P3/P6 are landing the full card and on-demand entry points; existing terminal panes and features keep working.
+- **Themes, optics, and motion.** Pih Monochrome is the default. Obsidian Dark, Warm Charcoal, Daylight Crystal, and Warm Alabaster are selectable presets ported from Obsidian Prism. The optical token layer (glass, light edge, smoked, cut crystal), motion tiers/springs and the opt-in ambient ripple on landing/onboarding are in place. The composer carries the context vial with ring fallback, the cut-crystal thinking/effort slider, model picker material, frosted card rim, and optional smooth caret. Pixel companions are a default-off easter egg in Settings → Companions.
+- **Shell and terminal.** Shell commands appear as structured command cards (command, exit code, duration, expandable log, copy, cancel) in the composer and chat timeline. The real terminal stays available on demand through explicit **Open in terminal / Switch to terminal** actions in the card, pane/tab menus, command palette, sidebar Advanced, and landing/new-tab menu, while new tabs and landing lead with Pi. Existing terminal panes and features keep working.
 - **Later: Pih Mobile.** Mobile becomes its own Pih app in a later phase. The current `mobile/` code is not yet rebranded and is not part of this release's desktop story.
 
 ## Themes
 
 <p align="center">
-  <img src="docs/assets/pih-themes.svg" alt="The five Pih theme presets: Pih Monochrome default, Obsidian Dark, Warm Charcoal, Daylight Crystal, Warm Alabaster" width="960" />
+  <img src="docs/assets/pih-themes.png" alt="Pih onboarding theme step showing the five theme presets: Pih Monochrome default, Obsidian Dark, Warm Charcoal, Daylight Crystal, Warm Alabaster" width="960" />
 </p>
 
 Pih Monochrome is the default baseline: neutral chrome, hairline borders, and color reserved for state. The four Prism-derived presets map onto the same semantic tokens, so components do not fork per theme. Reduce-transparency and reduced-motion settings win over every effect.
@@ -55,7 +55,7 @@ Pih Monochrome is the default baseline: neutral chrome, hairline borders, and co
 ## Structured shell cards
 
 <p align="center">
-  <img src="docs/assets/pih-shell-card.svg" alt="Pih structured shell command card schematic with command, exit code, duration, log, copy and open terminal actions" width="960" />
+  <img src="docs/assets/pih-shell-card.png" alt="Pih structured shell command card with command, exit 0, duration, output log, copy and Open in terminal over the composer" width="960" />
 </p>
 
 Shell execution is a desktop-native object powered by Pi's RPC bash tool and the internal PTY. Long logs clamp and expand, status only appears from real result data, and **Open in terminal** hands the same workspace to a full PTY pane when you need an interactive shell. Bots, workers, and PTY-dependent features keep using the internal PTY.
@@ -66,7 +66,31 @@ Shell execution is a desktop-native object powered by Pi's RPC bash tool and the
   <img src="docs/assets/pih-architecture.svg" alt="Pih architecture: Electron desktop with renderer and main process, Pi engine over RPC, shared runtime and CLI, SSH hosts and Remote Pih Servers" width="960" />
 </p>
 
-The images on this page are **Pih schematics and placeholders** in `docs/assets/`. Seeded demo screenshots replace them after the Phase 2 visual packets (P3–P6) land; screenshots are captured from seeded demo profiles only, never real user data. Docs site diagrams live in `docs/site/public/docs/`.
+<p align="center">
+  <img src="docs/assets/pih-hero-obsidian-dark.png" alt="Pih in the Obsidian Dark theme with Pi chat, shell card and composer" width="960" />
+</p>
+
+<p align="center">
+  <img src="docs/assets/pih-landing.png" alt="Pih split-pane landing in Daylight Crystal with Start with Pi, Browser, Markdown and More/Open terminal" width="816" />
+</p>
+
+<p align="center">
+  <img src="docs/assets/pih-session-tree.png" alt="Pih session tree panel over Pi chat in Obsidian Dark" width="816" />
+</p>
+
+<p align="center">
+  <img src="docs/assets/pih-settings-appearance.png" alt="Settings Appearance theme presets in Obsidian Dark" width="816" />
+</p>
+
+<p align="center">
+  <img src="docs/assets/pih-settings-assistants.png" alt="Settings Assistants in the Daylight Crystal light theme" width="816" />
+</p>
+
+<p align="center">
+  <img src="docs/assets/pih-settings-companions.png" alt="Settings Companions (off by default) in the Warm Alabaster light theme" width="816" />
+</p>
+
+The UI images on this page are **seeded demo screenshots** in `docs/assets/`, captured from hidden Electron CDP runs against a disposable demo profile (never real user data) across Pih Monochrome light/dark and the four Prism-derived theme presets. The architecture graphic remains a diagram (`pih-architecture.svg`); docs site diagrams live in `docs/site/public/docs/`.
 
 ## Quick start
 
@@ -109,7 +133,7 @@ Pih is an Electron app with a React 19 renderer and a main process that supervis
 - **Shared runtime and CLI** — profile and session state under `~/.pih`, the internal PTY host, and the `pih` command (`pih serve` for headless hosts). `pih orchestration`, `pih worktree`, `pih automations`, and the rest of the CLI talk to the running runtime.
 - **Compute** — local workspaces by default; SSH hosts and Remote Pih Servers for other machines; folder workspaces for non-git projects.
 
-Phase 2 packets P2–P6 (motion/ambient primitives, composer optics, chat/artifacts polish, secondary layer, and Pi-first shell hierarchy) are in flight on branches; docs and schematics mark planned details instead of calling them done.
+Phase 2 packets P0–P6 are merged on `main`: legal/brand foundation and Pi-first copy (P0), Pih Monochrome plus four Prism theme presets and optical tokens (P1), motion/ambient primitives (P2), composer optics and structured shell cards (P3), chat stream/artifacts/session-tree polish (P4), secondary layer and opt-in companions (P5), and Pi-first shell hierarchy, onboarding, command palette and terminal on demand (P6). P7 docs and seeded screenshots ship with this pass; the version stays `0.0.1`.
 
 ## Attribution & License
 

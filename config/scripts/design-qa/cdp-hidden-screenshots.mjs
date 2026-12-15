@@ -556,14 +556,13 @@ async function main() {
     // Home/landing before any workspace seed.
     const homeOnlyIds = new Set([
       'home-shell',
-      'landing',
       'onboarding-welcome',
       'onboarding-theme',
       'reduced-motion'
     ])
     for (const theme of themes) {
       const homeOnly = onlyIds && ![...onlyIds].some((id) => !homeOnlyIds.has(id))
-      if (!onlyIds || onlyIds.has('home-shell') || onlyIds.has('landing') || homeOnly) {
+      if (!onlyIds || onlyIds.has('home-shell') || homeOnly) {
         await surfaces.captureHome(theme, manifest)
       }
     }

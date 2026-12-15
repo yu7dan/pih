@@ -20,10 +20,10 @@ A command card contains:
 Cards are triggered by Pi's shell tool calls and by composer **`!` shell mode** (shown with the Shell pill). Multiple commands appear as stacked cards or grouped results in the turn, not as an xterm surface.
 
 <Callout title="Phase 2 status">
-  P3 owns the shared command-card primitive and P6 wires the Open/Switch-to-terminal entry points
-  across the pane menu, command palette, and shortcut. On `main` today, the shell result row already
-  shows command, output, running state, and dismiss; the expanded card anatomy and P6 entry points
-  are landing on Phase 2 branches.
+  P3's shared command-card primitive renders in both the composer and the chat timeline, and P6's
+  terminal-on-demand entry points (pane/tab menus, command palette, sidebar Advanced,
+  landing/new-tab menu) are merged on `main`. Shell cards support live/final output, exit status,
+  duration, copy, cancel and Open/Switch to terminal.
 </Callout>
 
 ## Open a terminal when you need one

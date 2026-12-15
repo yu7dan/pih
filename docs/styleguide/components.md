@@ -129,26 +129,26 @@ Springy but restrained; everything is CSS or a tiny compositor-only primitive, n
 - **Rules:** animate `transform`/`opacity` only, keep controls under 320ms, never animate keyboard highlighters, and pause or drop endless loops offscreen (`data-animation-offscreen`, `data-row-offscreen`). Every motion primitive carries `data-motion` and an explicit `motion-reduce:` path; under reduced motion `RollingCount` renders plain final text and indicators snap to their final geometry.
 - **Shadows:** use the documented tokens — `shadow-floating`, `shadow-floating-glass`, `shadow-dialog`, `shadow-menu`, `shadow-palette` — instead of arbitrary `shadow-[…]` recipes.
 
-### P2 motion primitives (landing from `yu7dan/pih-phase2-p2`)
+### P2 motion primitives (landed)
 
-P2 ports Obsidian Prism's damped-spring physics and motion tiers as pure Pih modules (GPL-3.0-only; see `docs/PRISM_ORIGIN.md`). Until the P2 branch merges, these live on that branch; after merge they are the default motion contract and replace ad-hoc springs/timing in components.
+P2 ports Obsidian Prism's damped-spring physics and motion tiers as pure Pih modules (GPL-3.0-only; see `docs/PRISM_ORIGIN.md`). They are the default motion contract on `main` and replace ad-hoc springs/timing in components.
 
 - **Tiers (`lib/motion/tiers.ts`):** `off`, `subtle`, `standard` (default), `ultra`. `standard` allows named-surface springs and switches; `subtle` keeps state transitions only; `ultra` is opt-in for ambient/ripple/stream/caret; `off` keeps final states and color-only transitions. Reduced motion always resolves to `off` for movement.
 - **Springs (`lib/motion/spring.ts`, `animate.ts`, `glide.ts`):** presets `snappy`, `micro`, `indicator`, `default`, `gentle`, `bouncy` with stiffness/damping/mass; `springLinear()`, `animateSpring()`, `staggerSpring()`, `glideIndicator()`. CSS `linear()`/WAAPI only — never a new runtime animation dependency.
 - **React helpers (`components/ui/motion/use-motion-tier.ts`):** read/set tiers; `Pressable`, `SlidingIndicator`, `RollingCount`, `SpringCollapse`, `useListReorderTransition` consume the tier instead of hardcoded timing. Keep `data-motion` and explicit `motion-reduce:` paths.
 - **Ambient (`components/ambient/**`):** lazy canvas ripple/aura host for the home/conversation backdrop. Default ambient tier is `standard` rendered subtly; ripple/companions stay opt-in. Pauses offscreen/hidden, releases backing stores, exposes dispose, and is disabled under reduced motion/reduce effects.
-- **Stream fade & smooth caret (`lib/motion/stream-fade*.ts`, `smooth-caret*.ts`):** progressive ink fade for streaming Pi turns (never animate the whole transcript; reduced motion = instant text) and an optional composer caret controller (IME-safe, device-pixel snapped). Integration lands in P3/P4 surfaces.
+- **Stream fade & smooth caret (`lib/motion/stream-fade*.ts`, `smooth-caret*.ts`):** progressive ink fade for streaming Pi turns (never animate the whole transcript; reduced motion = instant text) and an optional composer caret controller (IME-safe, device-pixel snapped). Wired into P3 composer and P4 streaming text.
 
-## Shell command cards (P3 contract, landing)
+## Shell command cards (P3 contract, landed)
 
-Structured shell command cards are the primary shell surface. `NativeChatShellResultRow` / `NativeChatShellSurfaces` is the current baseline; P3 owns the shared card primitive and P4 renders timeline occurrences through it.
+Structured shell command cards are the primary shell surface. `components/native-chat/composer/controls/shell-card` owns the shared card primitive; the composer (`NativeChatShellResultRow` / `NativeChatShellSurfaces`) and chat timeline command rows render it through the same contract.
 
 - **Anatomy:** command line (monospace) → status pill (running / exit code / failed) → duration and summary → output body (streamed then final, stderr distinct, long logs clamped with expand/collapse) → actions: copy, cancel while running, dismiss, **Open in terminal / Switch to terminal**.
 - **Truthfulness:** status comes only from real exit code/output data; running state is neutral, failure names what failed. Never infer success from silence.
 - **Composer link:** `!` shell mode and the Shell pill author the same card. Composer-side shell controls live under `components/native-chat/composer/controls/`.
 - **Terminal policy:** the card's Open/Switch action is one of the documented entry points for the real terminal (also pane/session menu, command palette, shortcut, Settings → Terminal). The terminal itself keeps every PTY feature and is not a primary new-tab/onboarding entry.
 
-### Composer optics (P3, landing)
+### Composer optics (P3, landed)
 
 - **Context vial:** replace/augment `NativeChatContextUsageRing` with a vial whose fill reflects actual Pi context usage and the real model context window (never hardcoded 512K). Keep an accessible ring/percent fallback; pause when hidden/reduced motion; 2D fallback preferred.
 - **Thinking / effort cut-crystal:** keep Pi's 7 thinking levels, keyboard cycle and width-stable labels; the cut-crystal/starfield is a material layer (use `--pih-cut-*`/`.pih-cut-crystal*`). Reduced motion shows the final state.

@@ -89,4 +89,4 @@ The new content references no raster media: `public/docs/logo.svg` is the Pih ma
 - Own `package.json` + `pnpm-lock.yaml` under `docs/site/`
 - Not listed in the root `pnpm-workspace.yaml`; its own `pnpm-workspace.yaml` makes it a separate workspace root
 - Engineering notes remain in repo-root `docs/` — do not confuse with this package
-- `.github/workflows/docs.yml` still contains Orca-era release/deploy (Vercel/Cloudflare `orca.dev`) steps; deployment config is outside this documentation rewrite and should be updated or disabled before publishing.
+- `.github/workflows/docs.yml` keeps the PR build/check job only; the Orca-era release/deploy (Vercel/Cloudflare `orca.dev`) steps are removed until Pih configures its own docs hosting target.

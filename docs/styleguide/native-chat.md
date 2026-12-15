@@ -8,7 +8,7 @@ Read before changing anything under `src/renderer/src/components/native-chat/`. 
 - **Copy says Pi.** The agent is Pi; the product is Pih. No generic "agent" where Pi is meant, no removed-agent names, no "Chat or Terminal" fork, no default-agent picker. Pending work uses neutral process language; result verbs only with real result data.
 - **Composer:** slash commands, `!` shell mode (Shell pill), thinking/effort, model picker, attachments, steer/queue follow-ups, and Extension UI are Pi surfaces. Thinking keeps Pi's 7 levels; shell results are structured cards with Open/Switch-to-terminal actions, not raw terminal output dumped into chat.
 - **Session tree:** branches, fork, rewind, labels; active leaf clear, side branches calm and secondary. Keep the tree usable with keyboard focus and without competing with the transcript.
-- **Optical layers (Phase 2):** P1 `--pih-*` glass/light-edge/cut tokens are landed; P2 stream ink fade and P3 context vial / effort cut-crystal / smooth caret compose here after their branches merge. Use tokens and the shared card primitive; never fork per-theme styles or port host selectors.
+- **Optical layers (Phase 2, landed):** P1 `--pih-*` glass/light-edge/cut tokens, P2 stream ink fade, and P3 context vial / effort cut-crystal / smooth caret compose in the chat and composer. Use tokens and the shared shell card primitive; never fork per-theme styles or port host selectors.
 
 ## Chat type scale
 
