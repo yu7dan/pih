@@ -39,7 +39,7 @@ export function AgentSurfaceTreatment({
     <div className="space-y-3">
       <div
         role="group"
-        aria-label={t('components.onboarding.flow.stepTooltip.agentSurface', 'Chat or Terminal')}
+        aria-label={t('components.onboarding.flow.stepTooltip.agentSurface', 'Start with Pi')}
         className="grid grid-cols-2 gap-3 sm:gap-4"
       >
         {options.map(({ value, label, description }) => (

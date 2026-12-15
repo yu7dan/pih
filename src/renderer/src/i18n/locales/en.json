@@ -20515,7 +20515,7 @@
           "4a3986b200": "Status",
           "770d458144": "Group by",
           "groupAgentActivityBy": "Group agent activity by",
-          "795cbf26e2": "Filter...",
+          "795cbf26e2": "Filter Pi activity…",
           "4616ea39fd": "Jump to workspace",
           "markThreadRead": "Mark thread as read",
           "59b131fbd9": "Mark thread unread",
@@ -21686,7 +21686,7 @@
           "windowsTerminal": "Windows Terminal",
           "notifications": "Notifications",
           "integrations": "Integrations",
-          "agentSurface": "Pi"
+          "agentSurface": "Start with Pi"
         },
         "actions": {
           "addFirstProject": "Add your first project",
@@ -24064,7 +24064,8 @@
           "hostUnreachable": "Pih couldn't confirm this chat's host can save names. Try again once it's connected.",
           "windowOnly": "Renamed in this window only",
           "windowOnlyUnavailable": "Saving chat names isn't available on this host or the Pih versions are incompatible, so other windows and devices keep the old name."
-        }
+        },
+        "openTerminal": "Open terminal"
       }
     },
     "workspace": {
@@ -28752,7 +28753,7 @@
       "letBotReactHelp": "Each result starts a turn so {{name}} can act on it.",
       "runsInUntitledChat": "An untitled chat",
       "agent": "Agent",
-      "agentInChat": "This chat's agent",
+      "agentInChat": "This chat’s Pi",
       "agentInChatHelp": "A run in a chat continues on that chat's agent.",
       "sessionInChat": "Continues the chat",
       "agentSameAsBot": "Same as {{name}}"

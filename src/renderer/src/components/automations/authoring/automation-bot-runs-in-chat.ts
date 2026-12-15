@@ -19,7 +19,7 @@ export function runsOnChatAgent(automation: Pick<Automation, 'bot'>): boolean {
 /** The agent an automation's runs start on, by name. */
 export function automationAgentLabel(automation: Pick<Automation, 'bot' | 'agentId'>): string {
   if (runsOnChatAgent(automation)) {
-    return translate('automations.botTarget.agentInChat', "This chat's agent")
+    return translate('automations.botTarget.agentInChat', 'This chat’s Pi')
   }
   return automation.bot ? botAgentLabel(automation.agentId) : getAgentLabel(automation.agentId)
 }

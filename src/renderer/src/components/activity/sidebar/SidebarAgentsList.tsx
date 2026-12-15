@@ -193,7 +193,7 @@ function SidebarAgentsListBody({
             }}
             placeholder={t(
               'auto.components.activity.ActivityPrototypePage.795cbf26e2',
-              'Filter...'
+              'Filter Pi activity…'
             )}
             className="h-7 w-full text-[11px] shadow-none focus-visible:ring-0"
             aria-label={t('auto.components.activity.ActivityPrototypePage.search', 'Search')}

@@ -194,7 +194,7 @@ export function buildTabCreateMenuOptions(
         t('auto.components.tab.bar.tab.create.menu.options.9630dd5494', 'shell'),
         t('auto.components.tab.bar.tab.create.menu.options.a094576900', 'new terminal'),
         t('auto.components.tab.bar.tab.create.menu.options.4f23f4d01d', 'new shell'),
-        t('components.tab.bar.openTerminal', 'open terminal')
+        t('components.tab.bar.openTerminal', 'Open terminal')
       ]
     })
   }
