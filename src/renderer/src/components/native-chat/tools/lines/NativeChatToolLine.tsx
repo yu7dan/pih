@@ -18,7 +18,10 @@ import { NativeChatToolFileTarget } from './NativeChatToolFileTarget'
 import { NativeChatDiffView } from '../diffs/NativeChatDiffView'
 import { NativeChatHighlightedCode } from '../../markdown/code/NativeChatHighlightedCode'
 import { nativeChatToolRowVerb } from './native-chat-tool-line-label'
-import { NATIVE_CHAT_TOOL_ACTIVITY_COPY } from '../../../../../../shared/native-chat/tools/native-chat-tool-activity'
+import {
+  isCommandToolName,
+  NATIVE_CHAT_TOOL_ACTIVITY_COPY
+} from '../../../../../../shared/native-chat/tools/native-chat-tool-activity'
 import { nativeChatToolLineView } from '../../../../../../shared/native-chat/tools/native-chat-tool-line-view'
 import type { NativeChatWebSearchResult } from '../../../../../../shared/native-chat/tools/native-chat-tool-identity'
 import {
@@ -101,6 +104,9 @@ export function NativeChatToolLine({
   const name = isCall
     ? block.name
     : t('components.native-chat.tool.result', NATIVE_CHAT_TOOL_ACTIVITY_COPY.result)
+  // Shell rows read as Pi's own Shell surface, not as a raw tool name.
+  const commandRow = isCall && isCommandToolName(name)
+  const spokenName = commandRow ? t('components.native-chat.tool.shell', 'Shell') : name
   const { label: sharedLabel, body, resultPreview, failed, results, hasDetail } = view
   const label = sharedLabel && {
     ...sharedLabel,
@@ -132,7 +138,9 @@ export function NativeChatToolLine({
           /* Translated result labels identify no tool category; reserve an empty slot for alignment. */
           <span aria-hidden className="size-3.5 shrink-0" />
         )}
-        {label?.verb && label.verb !== name ? <span className="sr-only">{name} </span> : null}
+        {label?.verb && label.verb !== spokenName ? (
+          <span className="sr-only">{spokenName} </span>
+        ) : null}
         {commandAlone ? (
           // The run's header already says these ran; the row is the command itself.
           <span className="sr-only">{label?.verb} </span>
@@ -172,6 +180,8 @@ export function NativeChatToolLine({
       </button>
       {hasDetail ? (
         <NativeChatExpandable open={expanded}>
+          {/* Timeline seam: when P3 publishes the shared shell command card, command rows render it
+              here in place of this detail body; the row's disclosure and verbs stay ours. */}
           <ToolLineDetail
             block={block}
             body={body}

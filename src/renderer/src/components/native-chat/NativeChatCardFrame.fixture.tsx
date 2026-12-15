@@ -75,3 +75,12 @@ export const narrowSmallText = defineFixture({ width: 380, render: () => <Stress
 export const narrowLargeText = defineFixture({ width: 380, render: () => <Stress size="large" /> })
 
 export const normalLargeText = defineFixture({ width: 640, render: () => <Stress size="large" /> })
+
+export const obsidianDark = defineFixture({
+  width: 640,
+  render: () => (
+    <div data-pih-theme-scope data-pih-theme="obsidian-dark" className="dark bg-background">
+      <Stress size="small" />
+    </div>
+  )
+})

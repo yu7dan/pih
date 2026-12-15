@@ -217,3 +217,15 @@ export const empty = defineFixture({
     </Frame>
   )
 })
+
+/** Prism theme skin: the panel's material tokens on a scoped preset palette. */
+export const obsidianDark = defineFixture({
+  width: 384,
+  render: () => (
+    <div data-pih-theme-scope data-pih-theme="obsidian-dark" className="dark bg-background p-3">
+      <div className="h-[520px] overflow-hidden rounded-lg border border-border">
+        <SessionTreePanel source={source()} />
+      </div>
+    </div>
+  )
+})

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslate } from '@/i18n/use-translate'
+import { SlidingIndicator } from '@/components/ui/motion'
 import { SessionTreeRow } from './SessionTreeRow'
 import type { SessionTreeGraph, SessionTreeRow as SessionTreeRowModel } from './session-tree-types'
 
@@ -163,8 +164,15 @@ export function SessionTreeList({
       aria-label={t('components.native-chat.sessionTree.tree.label', 'Session branches')}
       data-session-tree-list=""
       onKeyDown={handleKeyDown}
-      className="scrollbar-sleek min-h-0 flex-1 overflow-y-auto px-1.5 py-1"
+      className="relative isolate scrollbar-sleek min-h-0 flex-1 overflow-y-auto px-1.5 py-1"
     >
+      <SlidingIndicator
+        containerRef={containerRef}
+        axis="vertical"
+        activeKey={selectedId}
+        activeSelector="[data-session-tree-row][data-selected]"
+        variant="thumb"
+      />
       {visibleRows.map((row) => (
         <SessionTreeRow
           key={row.id}

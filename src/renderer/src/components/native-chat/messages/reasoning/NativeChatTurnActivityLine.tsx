@@ -26,6 +26,7 @@ import {
 } from './NativeChatReasoningDisclosure'
 import { useNativeChatDisclosure } from '../disclosure/native-chat-disclosure-store'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
+import { useMotionTier } from '@/components/ui/motion'
 import { useRetryCountdownSeconds } from './use-retry-countdown-seconds'
 
 // Literal keys with literal fallbacks: a dynamic key registers no catalog reference.
@@ -108,6 +109,8 @@ export function NativeChatTurnActivityLine({
   context?: Pick<NativeChatTranscriptRowContext, 'heldTextSession' | 'savesAsRepliesGrow'>
 }): React.JSX.Element {
   const t = useTranslate()
+  const motionTier = useMotionTier()
+  const motionOn = motionTier !== 'off'
   const resolved = describeNativeChatActiveTurnLabel(line)
   const retryAt = resolved.source === 'retry' ? resolved.retry.retryAt : undefined
   const remainingSeconds = useRetryCountdownSeconds(retryAt)
@@ -150,7 +153,7 @@ export function NativeChatTurnActivityLine({
   const labelClassName = cn(
     'min-w-0 truncate text-chat-foreground',
     resolved.source === 'retry' && 'tabular-nums',
-    live && 'shimmer motion-reduce:animate-none'
+    live && motionOn && 'shimmer motion-reduce:animate-none'
   )
   return (
     <Collapsible open={open} onOpenChange={disclosure.setOpen}>
@@ -173,7 +176,7 @@ export function NativeChatTurnActivityLine({
                 <span id={labelId} className={labelClassName}>
                   {label}
                 </span>
-                {live ? <StreamingCaret /> : null}
+                {live ? <StreamingCaret animated={motionOn} /> : null}
               </span>
             </TooltipTrigger>
             <TooltipContent side="right" sideOffset={8} className="max-w-sm break-words">
@@ -186,7 +189,7 @@ export function NativeChatTurnActivityLine({
             <span id={labelId} className={labelClassName}>
               {label}
             </span>
-            {live ? <StreamingCaret /> : null}
+            {live ? <StreamingCaret animated={motionOn} /> : null}
           </>
         )}
         {reasoning ? (
@@ -222,11 +225,14 @@ export function NativeChatTurnActivityLine({
   )
 }
 
-function StreamingCaret(): React.JSX.Element {
+function StreamingCaret({ animated }: { animated: boolean }): React.JSX.Element {
   return (
     <span
       aria-hidden="true"
-      className="inline-block h-3.5 w-px shrink-0 rounded-full bg-chat-foreground-faint/70 motion-safe:animate-pulse motion-reduce:animate-none"
+      className={cn(
+        'inline-block h-3.5 w-px shrink-0 rounded-full bg-chat-foreground-faint/70',
+        animated && 'motion-safe:animate-pulse motion-reduce:animate-none'
+      )}
     />
   )
 }

@@ -130,11 +130,11 @@ export function ArtifactsPageEmptyState({
             : publishingBlocked
               ? t(
                   'auto.components.artifacts.ArtifactsPage.publishingOffCopy',
-                  'Nothing on this device can create a public artifact link yet. Allow publishing in Settings → Artifacts, then share from an open HTML or Markdown file or ask your agent.'
+                  'Nothing on this device can create a public artifact link yet. Allow publishing in Settings → Artifacts, then share from an open HTML or Markdown file or ask Pi.'
                 )
               : t(
                   'auto.components.artifacts.ArtifactsPage.emptyCopy',
-                  'Open an HTML or Markdown file and select Share as artifact, or ask your agent to share it.'
+                  'Open an HTML or Markdown file and select Share as artifact, or ask Pi to share it.'
                 )}
       </p>
       {!hasMore && !publishingBlockedByTeam ? (

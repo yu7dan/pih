@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Bookmark, GitBranch, GitFork, Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { useMotionTier } from '@/components/ui/motion'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { SessionTreeNodeIcon } from './SessionTreeNodeIcon'
@@ -48,6 +49,8 @@ export function SessionTreeDetail({
   onSetLabel: (entryId: string, label: string | null) => Promise<SessionTreeActionOutcome>
 }): React.JSX.Element {
   const t = useTranslate()
+  // Each selection remounts this inspector (keyed by row id), revealing the new entry on a spring.
+  const motionOn = useMotionTier() !== 'off'
   const [feedback, setFeedback] = useState<Feedback | null>(null)
   const anyPending = pendingAction !== null
   const busyKind: SessionTreeActionKind | null =
@@ -157,7 +160,11 @@ export function SessionTreeDetail({
   return (
     <div
       data-session-tree-detail=""
-      className="scrollbar-sleek max-h-[45%] shrink-0 overflow-y-auto border-t border-border px-3 py-2.5"
+      className={cn(
+        'scrollbar-sleek max-h-[45%] shrink-0 overflow-y-auto border-t border-border px-3 py-2.5',
+        motionOn &&
+          'motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-1 motion-safe:duration-[var(--motion-duration-base)] motion-safe:ease-[var(--motion-ease-spring-pop)] motion-reduce:animate-none'
+      )}
     >
       <div className="flex items-center gap-1.5 text-2xs text-chat-foreground-faint">
         <SessionTreeNodeIcon kind={row.kind} className="opacity-100" />

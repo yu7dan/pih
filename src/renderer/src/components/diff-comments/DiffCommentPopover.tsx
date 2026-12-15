@@ -3,6 +3,8 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from
 import { CornerDownLeft } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
+import { useMotionTier } from '@/components/ui/motion'
+import { cn } from '@/lib/class-names'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import {
   getCommentBodySubmitState,
@@ -47,6 +49,7 @@ export function DiffCommentPopover({
   onSubmit
 }: Props): React.JSX.Element {
   const t = useTranslate()
+  const motionOn = useMotionTier() !== 'off'
   const placeholder =
     placeholderOverride ??
     t('auto.components.diff.comments.DiffCommentPopover.f6c449191e', 'Add note for the AI')
@@ -182,7 +185,11 @@ export function DiffCommentPopover({
   return (
     <div
       ref={popoverRef}
-      className="orca-diff-comment-popover motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-top-1 motion-safe:duration-150 motion-reduce:animate-none"
+      className={cn(
+        'orca-diff-comment-popover',
+        motionOn &&
+          'motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-top-1 motion-safe:duration-[var(--motion-duration-base)] motion-safe:ease-[var(--motion-ease-spring-pop)] motion-reduce:animate-none'
+      )}
       style={{ top: `${resolvedTop}px`, ...(left == null ? {} : { left: `${left}px` }) }}
       role="dialog"
       aria-modal="true"

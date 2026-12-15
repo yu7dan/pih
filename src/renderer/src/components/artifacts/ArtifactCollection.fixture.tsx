@@ -116,6 +116,16 @@ function rowCheckbox(frame: HTMLElement, index: number): HTMLElement | undefined
 
 export const wide = defineFixture({ width: 960, render: () => <Scene /> })
 
+/** Prism theme skin: the collection and its material tokens on a scoped preset palette. */
+export const obsidianDark = defineFixture({
+  width: 960,
+  render: () => (
+    <div data-pih-theme-scope data-pih-theme="obsidian-dark" className="dark bg-background">
+      <Scene />
+    </div>
+  )
+})
+
 export const narrow = defineFixture({ width: 420, render: () => <Scene /> })
 
 export const filterMenuOpen = defineFixture({

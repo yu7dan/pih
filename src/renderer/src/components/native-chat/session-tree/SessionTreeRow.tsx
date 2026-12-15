@@ -3,7 +3,7 @@ import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { SessionTreeNodeIcon } from './SessionTreeNodeIcon'
 import { sessionTreeKindLabel } from './session-tree-copy'
-import { RollingCount } from '@/components/ui/motion'
+import { RollingCount, pressableSubtleClasses } from '@/components/ui/motion'
 import type { SessionTreeRow as SessionTreeRowModel } from './session-tree-types'
 
 export function SessionTreeRow({
@@ -51,9 +51,10 @@ export function SessionTreeRow({
       data-active={row.isActive ? '' : undefined}
       data-selected={selected ? '' : undefined}
       className={cn(
-        'group flex min-h-7 cursor-pointer items-center gap-1 rounded-md py-0.5 pr-2 text-sm outline-none transition-[color,background-color,transform] duration-[var(--motion-duration-fast)] ease-[var(--motion-ease-out)] motion-safe:active:scale-[0.995] motion-safe:animate-in motion-safe:fade-in-0 motion-reduce:transition-none motion-reduce:animate-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
+        'group relative flex min-h-7 cursor-pointer items-center gap-1 rounded-md py-0.5 pr-2 text-sm outline-none motion-safe:animate-in motion-safe:fade-in-0 motion-reduce:animate-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
+        pressableSubtleClasses,
         selected
-          ? 'bg-accent text-chat-foreground-strong'
+          ? 'text-chat-foreground-strong'
           : row.isLeaf
             ? 'text-chat-foreground-strong hover:bg-accent/20'
             : row.isActive

@@ -40,7 +40,7 @@ export default function SessionTreeSidebarPanel({
   return (
     <div
       data-session-tree-sidebar=""
-      className="flex h-full min-h-0 flex-col bg-sidebar text-sidebar-foreground [--chat-canvas:var(--sidebar)] [--chat-sheet:var(--sidebar)] [--chat-foreground:var(--sidebar-foreground)] [--chat-foreground-strong:var(--sidebar-foreground)] [--chat-foreground-faint:color-mix(in_srgb,var(--sidebar-foreground)_62%,var(--sidebar))] [--chat-focus-ring:var(--sidebar-ring)]"
+      className="pih-inner-light flex h-full min-h-0 flex-col bg-sidebar text-sidebar-foreground [--chat-canvas:var(--sidebar)] [--chat-sheet:var(--sidebar)] [--chat-foreground:var(--sidebar-foreground)] [--chat-foreground-strong:var(--sidebar-foreground)] [--chat-foreground-faint:color-mix(in_srgb,var(--sidebar-foreground)_62%,var(--sidebar))] [--chat-focus-ring:var(--sidebar-ring)]"
     >
       {tab ? (
         <SessionTreePanel source={source} variant="sidebar" />

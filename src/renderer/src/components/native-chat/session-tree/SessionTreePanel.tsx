@@ -82,7 +82,7 @@ export function SessionTreePanel({
         }
       }}
     >
-      <header className="flex shrink-0 items-center gap-1.5 border-b border-border px-3 py-2">
+      <header className="pih-light-edge relative flex shrink-0 items-center gap-1.5 border-b border-border px-3 py-2">
         <ListTree aria-hidden className="size-3.5 shrink-0 text-chat-foreground-faint" />
         <h2 className="shrink-0 text-xs font-medium text-chat-foreground">
           {t('components.native-chat.sessionTree.title', 'Session tree')}

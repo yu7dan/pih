@@ -22,7 +22,7 @@ import { submitDiffSectionComment } from './diff-section-comment-submit'
 import type { DiffSectionItemProps } from './diff-section-item-props'
 import { useDiffSectionModelLifecycle } from './use-diff-section-model-lifecycle'
 import { hasLayoutBox } from '@/lib/list-interaction/virtualized-hidden-row-measurement'
-import { Collapse } from '@/components/ui/collapse'
+import { SpringCollapse } from '@/components/ui/motion'
 import { DiffSectionSaveConflictBar } from './DiffSectionSaveConflictBar'
 import { onDiffModelEdit, useDiffModelLineEnding } from '../monaco-view/diff-model-line-ending'
 import { isEditableDiffSection } from './diff-section-types'
@@ -328,7 +328,7 @@ export function DiffSectionItem({
           onOverwrite={() => void handleSectionSaveRef.current(index, 'overwrite')}
         />
       )}
-      <Collapse open={!section.collapsed}>
+      <SpringCollapse open={!section.collapsed}>
         <DiffSectionBody
           section={section}
           index={index}
@@ -348,7 +348,7 @@ export function DiffSectionItem({
           onSaveLimitedDiff={() => void handleSectionSaveRef.current(index)}
           onMount={handleMount}
         />
-      </Collapse>
+      </SpringCollapse>
     </div>
   )
 }
