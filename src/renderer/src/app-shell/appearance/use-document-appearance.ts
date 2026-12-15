@@ -31,6 +31,7 @@ import { usePluginFontRegistration } from '../../store/plugins/appearance/plugin
 import { scheduleRuntimeGraphSync } from '../../runtime/sync-runtime-graph/graph-sync-scheduler'
 import { useAppStore } from '../../store/index'
 import { useReduceVisualEffects } from '@/hooks/theme/use-reduce-visual-effects'
+import { applyPihTheme, usePihTheme } from './pih-theme'
 
 export function useDocumentAppearance(): void {
   const {
@@ -44,6 +45,10 @@ export function useDocumentAppearance(): void {
     ready,
     appPainted
   } = useAppThemePaint()
+  const [pihTheme] = usePihTheme()
+  useEffect(() => {
+    applyPihTheme(pihTheme, { dark })
+  }, [pihTheme, dark])
   const editorTheme = findCodeEditorTheme(
     useAppStore((s) => (dark ? s.settings?.editorThemeDark : s.settings?.editorThemeLight)),
     pluginThemes
