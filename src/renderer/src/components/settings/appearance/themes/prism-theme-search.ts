@@ -8,7 +8,7 @@ export const getPrismThemeEntries = createLocalizedCatalog((): SettingsSearchEnt
     title: translate('settings.appearance.prismThemes.title', 'Theme presets'),
     description: translate(
       'settings.appearance.prismThemes.description',
-      'Optional optical palettes and materials, or the default Pih Monochrome.'
+      'Optical palettes and materials across Pih Monochrome and the four Prism presets.'
     ),
     keywords: [
       'theme presets',

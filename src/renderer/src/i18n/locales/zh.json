@@ -278,7 +278,7 @@
       },
       "prismThemes": {
         "title": "主题预设",
-        "description": "可选的光学配色与材质，或默认的 Pih 单色主题。",
+        "description": "Pih 单色主题与四个 Prism 预设共用的光学配色与材质。",
         "monochrome": "Pih 单色",
         "monochromeDescription": "中性单色基础；跟随浅色与深色模式。",
         "obsidianDark": "Obsidian Dark",

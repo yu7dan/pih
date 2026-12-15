@@ -104,7 +104,7 @@ export function AppearanceInterfaceSection({
   const themePresetsTitle = t('settings.appearance.prismThemes.title', 'Theme presets')
   const themePresetsDescription = t(
     'settings.appearance.prismThemes.description',
-    'Optional optical palettes and materials, or the default Pih Monochrome.'
+    'Optical palettes and materials across Pih Monochrome and the four Prism presets.'
   )
   const titlebarEntry = getTitlebarEntries()[0]
   const typographyEntry = getTypographyEntries()[0]
