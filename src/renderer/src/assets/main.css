@@ -5,6 +5,9 @@
 @import '@xterm/xterm/css/xterm.css';
 @import './terminal.css';
 @import './text-shimmer.css';
+@import './themes/prism-palettes.css';
+@import './themes/prism-optics.css';
+@import './themes/prism-theme-previews.css';
 @import '../../../shared/styles/scrollbar-sleek.css';
 
 @font-face {
@@ -251,6 +254,12 @@
   --shadow-palette: var(--palette-shadow);
   --shadow-inset-top: inset 0 1px 0 rgb(255 255 255 / 0.04);
   --shadow-notice: var(--notice-shadow);
+  /* L2 optical/material tokens (see assets/themes/prism-optics.css). */
+  --color-pih-glass: var(--pih-glass-tint);
+  --color-pih-glass-strong: var(--pih-glass-tint-strong);
+  --color-pih-smoked: var(--pih-smoked-surface);
+  --color-pih-rim: var(--pih-rim-glow);
+  --color-pih-cut: var(--pih-cut-glow);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);

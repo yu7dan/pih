@@ -4,6 +4,7 @@ import { useLayoutEffect } from 'react'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 
 import { AppearanceInterfaceSection } from './AppearanceInterfaceSection'
+import { getPrismThemeEntries } from './themes/prism-theme-search'
 import { AppearanceWindowSidebarSection } from './AppearanceWindowSidebarSection'
 import { SearchableSetting } from '../section-layout/SearchableSetting'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
@@ -121,6 +122,7 @@ export function AppearancePane({
   const interfaceSearchEntries = [
     { title: interfaceTitle },
     ...getThemeEntries(),
+    ...getPrismThemeEntries(),
     ...getCodeEditorThemeEntries(),
     ...getZoomEntries(),
     ...getTypographyEntries(),

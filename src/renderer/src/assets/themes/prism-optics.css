@@ -1,0 +1,202 @@
+/*
+ * Ported from Obsidian Prism (commit 41c40706, v1.1.0-beta.5, GPL-3.0-only, RMvdesi) — Modified for Pih on 2026-12-15
+ * Source: style.css (glass/frost surfaces, light-edge/sheen, smoked/faceted panels, rim/specular highlights)
+ * and src/theme/prism-theme-tokens.css (semantic glass/shadow/rim token ladder).
+ * Adapted to Pih-namespaced `--pih-*` material tokens and utility classes; host selectors dropped.
+ *
+ * L2 material/optical layer. Components consume the `.pih-*` classes or the `--pih-*` tokens.
+ * Blur is reserved for floating surfaces (popover, hover card, select, media chrome) — never rows.
+ */
+
+:root,
+[data-pih-theme-scope] {
+  /* Pih Monochrome defaults: neutral, translucent floating glass with no color cast. */
+  --pih-glass-blur: 40px;
+  --pih-glass-saturate: 1;
+  --pih-glass-tint: var(--floating-surface);
+  --pih-glass-tint-strong: var(--dialog-surface);
+  --pih-glass-filter: blur(var(--pih-glass-blur)) saturate(var(--pih-glass-saturate));
+  --pih-glass-filter-strong: var(--pih-glass-filter);
+  --pih-glass-sheen: rgb(255 255 255 / 0.4);
+  --pih-glass-sheen-image: none;
+  --pih-light-edge: inset 0 1px 0 transparent;
+  --pih-light-edge-soft: transparent;
+  --pih-inner-light-image: none;
+  --pih-rim-gradient: linear-gradient(90deg, transparent, transparent);
+  --pih-rim-opacity: 0;
+  --pih-rim-glow: 0 0 14px transparent;
+  --pih-smoked-surface: var(--popover);
+  --pih-smoked-sheen: none;
+  --pih-smoked-border: var(--menu-border-default);
+  --pih-cut-facet-1: rgb(255 255 255 / 0.5);
+  --pih-cut-facet-2: rgb(255 255 255 / 0.18);
+  --pih-cut-facet-3: rgb(0 0 0 / 0.05);
+  --pih-cut-gradient: linear-gradient(180deg, var(--foreground), var(--muted-foreground));
+  --pih-cut-glow: transparent;
+  --pih-focus-glow: 0 0 0 3px color-mix(in srgb, var(--ring) 45%, transparent);
+}
+
+.dark,
+[data-pih-theme-scope].dark {
+  --pih-glass-sheen: rgb(255 255 255 / 0.04);
+}
+
+/* Glass / frost floating surface. Defaults reproduce --floating-surface + backdrop-blur-2xl. */
+.pih-glass {
+  background-color: var(--pih-glass-tint);
+  background-image: var(--pih-glass-sheen-image);
+  -webkit-backdrop-filter: var(--pih-glass-filter);
+  backdrop-filter: var(--pih-glass-filter);
+}
+
+/* Near-opaque dialogs/sheets: theme supplies blur only when it wants translucent depth. */
+.pih-glass-strong {
+  background-color: var(--pih-glass-tint-strong);
+  background-image: var(--pih-glass-sheen-image);
+  -webkit-backdrop-filter: var(--pih-glass-filter-strong);
+  backdrop-filter: var(--pih-glass-filter-strong);
+}
+
+/* Smoked / faceted solid panel (menus, command surfaces, cards). No blur. */
+.pih-smoked {
+  background-color: var(--pih-smoked-surface);
+  background-image: var(--pih-smoked-sheen);
+  border-color: var(--pih-smoked-border);
+}
+
+/* 1px inner light edge overlay. Host must already be positioned (relative/fixed/absolute). */
+.pih-light-edge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--pih-light-edge);
+  pointer-events: none;
+}
+
+/* Subtle top inner light wash; transparent in Monochrome unless a theme supplies it. */
+.pih-inner-light {
+  background-image: var(--pih-inner-light-image);
+}
+
+/* Single-hue rim hairline (no rainbow chrome) following the element radius. Host must be positioned. */
+.pih-rim::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--pih-rim-gradient);
+  opacity: var(--pih-rim-opacity);
+  pointer-events: none;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+/* Cut-crystal facets + glow for focal accents (effort slider, context vial, previews). */
+.pih-cut-crystal {
+  background-image:
+    linear-gradient(135deg, var(--pih-cut-facet-1), transparent 42%),
+    linear-gradient(315deg, var(--pih-cut-facet-2), transparent 46%), var(--pih-cut-gradient);
+  box-shadow:
+    inset 0 1px 0 var(--pih-light-edge-soft),
+    0 0 18px var(--pih-cut-glow);
+}
+
+.pih-cut-facet {
+  background-image:
+    linear-gradient(135deg, var(--pih-cut-facet-1), transparent 46%),
+    linear-gradient(315deg, var(--pih-cut-facet-2), transparent 50%);
+}
+
+.pih-rim-glow {
+  box-shadow: var(--pih-rim-glow);
+}
+
+/* Themed material recipes on shared Pih primitives; Monochrome keeps its baseline paint. */
+:is(html, [data-pih-theme-scope])[data-pih-theme]:not([data-pih-theme='monochrome']) .pih-card {
+  background-image: var(--pih-inner-light-image);
+}
+
+:is(html, [data-pih-theme-scope])[data-pih-theme]:not([data-pih-theme='monochrome'])
+  .pih-button:is([data-variant='default'], [data-variant='composer-primary']) {
+  background-image: linear-gradient(180deg, var(--pih-glass-sheen), transparent 58%);
+  box-shadow: inset 0 1px 0 var(--pih-light-edge-soft);
+}
+
+:is(html, [data-pih-theme-scope])[data-pih-theme]:not([data-pih-theme='monochrome'])
+  .pih-button:is(
+    [data-variant='outline'],
+    [data-variant='secondary'],
+    [data-variant='outline-strong']
+  ) {
+  background-image: linear-gradient(180deg, var(--pih-glass-sheen), transparent 62%);
+}
+
+:is(html, [data-pih-theme-scope])[data-pih-theme]:not([data-pih-theme='monochrome']) .pih-toggle {
+  border-color: var(--pih-smoked-border);
+}
+
+:is(html, [data-pih-theme-scope])[data-pih-theme]:not([data-pih-theme='monochrome'])
+  .pih-toggle:is([data-state='on'], [data-pressed='true']) {
+  box-shadow:
+    inset 0 1px 0 var(--pih-light-edge-soft),
+    var(--pih-rim-glow);
+}
+
+:is(html, [data-pih-theme-scope])[data-pih-theme]:not([data-pih-theme='monochrome'])
+  .pih-tabs-track {
+  background-image: var(--pih-inner-light-image);
+  box-shadow: inset 0 1px 0 var(--pih-light-edge-soft);
+}
+
+:is(html, [data-pih-theme-scope])[data-pih-theme]:not([data-pih-theme='monochrome'])
+  .pih-segmented-track {
+  background-image: var(--pih-inner-light-image);
+  box-shadow: inset 0 1px 0 var(--pih-light-edge-soft);
+}
+
+:is(html, [data-pih-theme-scope])[data-pih-theme]:not([data-pih-theme='monochrome'])
+  .pih-switch[data-state='checked'] {
+  box-shadow:
+    inset 0 1px 0 var(--pih-light-edge-soft),
+    var(--pih-rim-glow);
+}
+
+/* Reduced transparency / reduce-effects fallback: solid surfaces, no backdrop blur. */
+@media (prefers-reduced-transparency: reduce) {
+  /* :not(#_) outranks the palette blocks' two-class specificity regardless of import order. */
+  :root:not(#_),
+  [data-pih-theme-scope]:not(#_) {
+    --pih-glass-tint: var(--popover);
+    --pih-glass-tint-strong: var(--popover);
+    --pih-glass-filter: none;
+    --pih-glass-filter-strong: none;
+    --pih-glass-sheen-image: none;
+    --pih-smoked-surface: var(--popover);
+    --pih-smoked-sheen: none;
+    --pih-inner-light-image: none;
+  }
+}
+
+:root[data-reduce-effects],
+:root[data-pih-reduced-transparency],
+:root[data-reduce-effects][data-pih-theme],
+:root[data-pih-reduced-transparency][data-pih-theme],
+[data-pih-theme-scope][data-reduce-effects],
+[data-pih-theme-scope][data-pih-reduced-transparency] {
+  --pih-glass-tint: var(--popover);
+  --pih-glass-tint-strong: var(--popover);
+  --pih-glass-filter: none;
+  --pih-glass-filter-strong: none;
+  --pih-glass-sheen-image: none;
+  --pih-smoked-surface: var(--popover);
+  --pih-smoked-sheen: none;
+  --pih-inner-light-image: none;
+}

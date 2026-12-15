@@ -32,6 +32,8 @@ import {
 } from './themes/AppearanceThemeControl'
 import { useIconThemePickerLabels } from './use-appearance-picker-labels'
 import { AppearanceLanguageSetting } from './AppearanceLanguageSetting'
+import { PrismThemePicker } from './themes/PrismThemePicker'
+import { getPrismThemeEntries } from './themes/prism-theme-search'
 
 type AppearanceInterfaceSectionProps = {
   settings: GlobalSettings
@@ -97,7 +99,13 @@ export function AppearanceInterfaceSection({
   const menuBarIconEntry = getMenuBarIconEntries({ showMenuBarIcon: true })[0]
   const systemTrayEntry = getSystemTrayEntries({ showSystemTray: true })[0]
   const themeEntry = getThemeEntries()[0]
+  const themePresetsEntry = getPrismThemeEntries()[0]
   const themeLabel = t('auto.components.settings.AppearancePane.932ff1fbff', 'Theme')
+  const themePresetsTitle = t('settings.appearance.prismThemes.title', 'Theme presets')
+  const themePresetsDescription = t(
+    'settings.appearance.prismThemes.description',
+    'Optional optical palettes and materials, or the default Pih Monochrome.'
+  )
   const titlebarEntry = getTitlebarEntries()[0]
   const typographyEntry = getTypographyEntries()[0]
   const zoomEntry = getZoomEntries()[0]
@@ -129,6 +137,21 @@ export function AppearanceInterfaceSection({
             />
           }
         />
+      </SearchableSetting>
+
+      <SearchableSetting
+        title={themePresetsTitle}
+        description={themePresetsDescription}
+        keywords={themePresetsEntry?.keywords ?? []}
+        forceVisible={forceVisiblePrimary}
+      >
+        <div className="space-y-2.5 py-3">
+          <div className="space-y-0.5">
+            <div className="text-sm leading-none font-medium">{themePresetsTitle}</div>
+            <p className="text-xs text-muted-foreground">{themePresetsDescription}</p>
+          </div>
+          <PrismThemePicker themePreference={settings.theme} applyTheme={applyTheme} />
+        </div>
       </SearchableSetting>
 
       {themeSlots.map((slot) => (

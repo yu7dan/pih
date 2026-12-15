@@ -50,7 +50,7 @@ function SheetOverlay({
 
 const sheetContentVariants = cva(
   // Match dropdown/dialog surface/border/shadow tokens for a visible edge in either theme.
-  'fixed z-50 flex flex-col gap-0 border-floating-border bg-dialog-surface text-foreground shadow-dialog outline-none transition ease-in-out data-[state=closed]:animate-out data-[state=closed]:duration-[var(--motion-duration-base)] data-[state=open]:animate-in data-[state=open]:duration-[var(--motion-duration-slow)] motion-reduce:data-[state=open]:animate-none motion-reduce:data-[state=closed]:animate-none',
+  'pih-glass-strong pih-rim fixed z-50 flex flex-col gap-0 border-floating-border text-foreground shadow-dialog outline-none transition ease-in-out data-[state=closed]:animate-out data-[state=closed]:duration-[var(--motion-duration-base)] data-[state=open]:animate-in data-[state=open]:duration-[var(--motion-duration-slow)] motion-reduce:data-[state=open]:animate-none motion-reduce:data-[state=closed]:animate-none',
   {
     variants: {
       side: {

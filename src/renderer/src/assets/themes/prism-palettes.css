@@ -1,0 +1,362 @@
+/*
+ * Ported from Obsidian Prism (commit 41c40706, v1.1.0-beta.5, GPL-3.0-only, RMvdesi) — Modified for Pih on 2026-12-15
+ * Source: style.css four palettes (obsidian dark, warm dark, daylight crystal light, warm alabaster light)
+ * and src/theme/prism-theme-tokens.css L1 semantic contract.
+ * Adapted to Pih semantic tokens, with contrast-safe primaries/status colors and single-hue rims.
+ *
+ * Theme presets: Pih Monochrome (default, main.css) + Obsidian Dark / Warm Charcoal /
+ * Daylight Crystal / Warm Alabaster. Each preset applies only while the document scheme
+ * matches its polarity; `data-pih-theme-scope` lets fixtures/previews render a preset inline.
+ */
+
+/* Obsidian Dark — obsidian dark palette (upstream obsidian dark). */
+:where(html, [data-pih-theme-scope])[data-pih-theme='obsidian-dark'].dark {
+  --background: #0e0e11;
+  --editor-surface: #121319;
+  --foreground: #f1f5f9;
+  --card: #15161b;
+  --card-foreground: #f1f5f9;
+  --popover: #17181e;
+  --popover-foreground: #f1f5f9;
+  --primary: #5b9cf8;
+  --primary-foreground: #081120;
+  --secondary: #1c1f27;
+  --secondary-foreground: #cbd5e1;
+  --muted: #16181e;
+  --muted-foreground: #9ba6b8;
+  --accent: #232630;
+  --accent-foreground: #f1f5f9;
+  --border: #262a35;
+  --input: #353b49;
+  --ring: #5b9cf8;
+  --sidebar: #0b0c0f;
+  --sidebar-foreground: #f1f5f9;
+  --sidebar-primary: #5b9cf8;
+  --sidebar-primary-foreground: #081120;
+  --sidebar-accent: #1a1d25;
+  --sidebar-accent-foreground: #f1f5f9;
+  --sidebar-border: #232833;
+  --sidebar-ring: #5b9cf8;
+  --worktree-sidebar: #0b0c0f;
+  --worktree-sidebar-foreground: #f1f5f9;
+  --worktree-sidebar-accent: #1a1d25;
+  --worktree-sidebar-accent-foreground: #f1f5f9;
+  --worktree-sidebar-border: #232833;
+  --worktree-sidebar-section-divider: #303644;
+  --worktree-sidebar-ring: #5b9cf8;
+  --sidebar-seam-border: none;
+  --destructive: #f87171;
+  --destructive-foreground: #1a0606;
+  --status-success: #34d399;
+  --status-success-background: color-mix(in srgb, var(--status-success) 12%, transparent);
+  --status-success-border: color-mix(in srgb, var(--status-success) 28%, transparent);
+  --status-warning: #fbbf24;
+  --status-warning-text: var(--status-warning);
+  --status-warning-background: color-mix(in srgb, var(--status-warning) 12%, transparent);
+  --status-warning-border: color-mix(in srgb, var(--status-warning) 28%, transparent);
+  --status-warning-foreground: var(--status-warning);
+  --callout-note: #8ab4f8;
+  --text-link: #8ab4f8;
+  --theme-accent-foreground: #081120;
+  --floating-surface: rgb(23 24 30 / 0.82);
+  --dialog-surface: rgb(21 22 28 / 0.96);
+  --floating-border-default: rgb(218 228 255 / 0.13);
+  --menu-border-default: rgb(218 228 255 / 0.09);
+  --menu-separator-default: rgb(218 228 255 / 0.09);
+  --overlay-scrim: rgb(9 9 11 / 0.72);
+  --overlay-scrim-strong: rgb(9 9 11 / 0.86);
+  --floating-shadow-glass: 0 20px 44px rgb(0 0 0 / 0.45), inset 0 1px 0 rgb(218 228 255 / 0.08);
+  --dialog-shadow: 0 24px 64px rgb(0 0 0 / 0.55), inset 0 1px 0 rgb(218 228 255 / 0.09);
+  --menu-shadow: 0 12px 32px rgb(0 0 0 / 0.42);
+  --palette-shadow: 0 26px 84px rgb(0 0 0 / 0.42);
+  --pih-glass-blur: 18px;
+  --pih-glass-saturate: 1.35;
+  --pih-glass-tint: var(--floating-surface);
+  --pih-glass-tint-strong: var(--dialog-surface);
+  --pih-glass-filter: blur(var(--pih-glass-blur)) saturate(var(--pih-glass-saturate));
+  --pih-glass-filter-strong: blur(14px) saturate(1.25);
+  --pih-glass-sheen: rgb(255 255 255 / 0.06);
+  --pih-glass-sheen-image: linear-gradient(180deg, rgb(255 255 255 / 0.05), transparent 42%);
+  --pih-light-edge: inset 0 1px 0 rgb(218 228 255 / 0.14);
+  --pih-light-edge-soft: rgb(218 228 255 / 0.12);
+  --pih-inner-light-image: radial-gradient(
+    90% 42% at 50% 0%,
+    rgb(138 180 248 / 0.08),
+    transparent 70%
+  );
+  --pih-rim-gradient: linear-gradient(90deg, #8ab4f8, #5b9cf8, #3b82f6);
+  --pih-rim-opacity: 0.5;
+  --pih-rim-glow: 0 0 18px rgb(91 156 248 / 0.32);
+  --pih-smoked-surface: rgb(20 21 26 / 0.97);
+  --pih-smoked-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.05), transparent 40%);
+  --pih-smoked-border: rgb(218 228 255 / 0.1);
+  --pih-cut-facet-1: rgb(138 180 248 / 0.45);
+  --pih-cut-facet-2: rgb(255 255 255 / 0.14);
+  --pih-cut-facet-3: rgb(0 0 0 / 0.25);
+  --pih-cut-gradient: linear-gradient(180deg, #8ab4f8, #5b9cf8 55%, #2563eb);
+  --pih-cut-glow: rgb(91 156 248 / 0.3);
+}
+
+/* Warm Charcoal — warm dark palette (upstream warm dark). */
+:where(html, [data-pih-theme-scope])[data-pih-theme='warm-charcoal'].dark {
+  --background: #141413;
+  --editor-surface: #191816;
+  --foreground: #f2efe9;
+  --card: #1b1a18;
+  --card-foreground: #f2efe9;
+  --popover: #1f1d1a;
+  --popover-foreground: #f2efe9;
+  --primary: #e08a58;
+  --primary-foreground: #1d0e07;
+  --secondary: #22201d;
+  --secondary-foreground: #cec8bc;
+  --muted: #1b1a18;
+  --muted-foreground: #a8a297;
+  --accent: #2b2723;
+  --accent-foreground: #f2efe9;
+  --border: #2f2b26;
+  --input: #423c35;
+  --ring: #e08a58;
+  --sidebar: #10100f;
+  --sidebar-foreground: #f2efe9;
+  --sidebar-primary: #e08a58;
+  --sidebar-primary-foreground: #1d0e07;
+  --sidebar-accent: #201e1b;
+  --sidebar-accent-foreground: #f2efe9;
+  --sidebar-border: #2a2622;
+  --sidebar-ring: #e08a58;
+  --worktree-sidebar: #10100f;
+  --worktree-sidebar-foreground: #f2efe9;
+  --worktree-sidebar-accent: #1e1c19;
+  --worktree-sidebar-accent-foreground: #f2efe9;
+  --worktree-sidebar-border: #2a2622;
+  --worktree-sidebar-section-divider: #38332c;
+  --worktree-sidebar-ring: #e08a58;
+  --sidebar-seam-border: none;
+  --destructive: #e56b5d;
+  --destructive-foreground: #1a0806;
+  --status-success: #6bc79a;
+  --status-success-background: color-mix(in srgb, var(--status-success) 12%, transparent);
+  --status-success-border: color-mix(in srgb, var(--status-success) 28%, transparent);
+  --status-warning: #e5a93b;
+  --status-warning-text: var(--status-warning);
+  --status-warning-background: color-mix(in srgb, var(--status-warning) 12%, transparent);
+  --status-warning-border: color-mix(in srgb, var(--status-warning) 28%, transparent);
+  --status-warning-foreground: var(--status-warning);
+  --callout-note: #e59377;
+  --text-link: #e59377;
+  --theme-accent-foreground: #1d0e07;
+  --floating-surface: rgb(26 25 23 / 0.82);
+  --dialog-surface: rgb(21 20 18 / 0.97);
+  --floating-border-default: rgb(245 240 230 / 0.14);
+  --menu-border-default: rgb(245 240 230 / 0.1);
+  --menu-separator-default: rgb(245 240 230 / 0.1);
+  --overlay-scrim: rgb(0 0 0 / 0.66);
+  --overlay-scrim-strong: rgb(0 0 0 / 0.84);
+  --floating-shadow-glass: 0 20px 44px rgb(0 0 0 / 0.46), inset 0 1px 0 rgb(255 244 228 / 0.09);
+  --dialog-shadow: 0 24px 64px rgb(0 0 0 / 0.56), inset 0 1px 0 rgb(255 244 228 / 0.1);
+  --menu-shadow: 0 12px 32px rgb(0 0 0 / 0.44);
+  --palette-shadow: 0 26px 84px rgb(0 0 0 / 0.44);
+  --pih-glass-blur: 16px;
+  --pih-glass-saturate: 1.25;
+  --pih-glass-tint: var(--floating-surface);
+  --pih-glass-tint-strong: var(--dialog-surface);
+  --pih-glass-filter: blur(var(--pih-glass-blur)) saturate(var(--pih-glass-saturate));
+  --pih-glass-filter-strong: blur(14px) saturate(1.2);
+  --pih-glass-sheen: rgb(244 232 214 / 0.07);
+  --pih-glass-sheen-image: linear-gradient(180deg, rgb(255 248 236 / 0.05), transparent 42%);
+  --pih-light-edge: inset 0 1px 0 rgb(255 244 228 / 0.15);
+  --pih-light-edge-soft: rgb(255 244 228 / 0.13);
+  --pih-inner-light-image: radial-gradient(
+    90% 42% at 50% 0%,
+    rgb(224 138 88 / 0.09),
+    transparent 70%
+  );
+  --pih-rim-gradient: linear-gradient(90deg, #f0a37e, #e08a58, #c96a3a);
+  --pih-rim-opacity: 0.46;
+  --pih-rim-glow: 0 0 18px rgb(224 138 88 / 0.3);
+  --pih-smoked-surface: rgb(28 27 25 / 0.97);
+  --pih-smoked-sheen: linear-gradient(180deg, rgb(240 180 140 / 0.06), transparent 42%);
+  --pih-smoked-border: rgb(245 240 230 / 0.11);
+  --pih-cut-facet-1: rgb(240 163 126 / 0.42);
+  --pih-cut-facet-2: rgb(255 244 228 / 0.14);
+  --pih-cut-facet-3: rgb(0 0 0 / 0.25);
+  --pih-cut-gradient: linear-gradient(180deg, #f0a37e, #e08a58 55%, #b34d22);
+  --pih-cut-glow: rgb(224 138 88 / 0.28);
+}
+
+/* Daylight Crystal — crystal light palette (upstream light / crystal). */
+:where(html, [data-pih-theme-scope])[data-pih-theme='daylight-crystal'].light {
+  --background: #f4f7fb;
+  --editor-surface: #ffffff;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --secondary: #e9eff8;
+  --secondary-foreground: #334155;
+  --muted: #ecf1f9;
+  --muted-foreground: #4b5b73;
+  --accent: #e6eef9;
+  --accent-foreground: #0f172a;
+  --border: #d6e0ee;
+  --input: #c5d3e6;
+  --ring: #2563eb;
+  --sidebar: #e8eef6;
+  --sidebar-foreground: #0f172a;
+  --sidebar-primary: #2563eb;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #dde6f2;
+  --sidebar-accent-foreground: #0f172a;
+  --sidebar-border: #d2deec;
+  --sidebar-ring: #2563eb;
+  --worktree-sidebar: #e8eef6;
+  --worktree-sidebar-foreground: #0f172a;
+  --worktree-sidebar-accent: #dce6f3;
+  --worktree-sidebar-accent-foreground: #0f172a;
+  --worktree-sidebar-border: #d2deec;
+  --worktree-sidebar-section-divider: #c1d0e2;
+  --worktree-sidebar-ring: #2563eb;
+  --sidebar-seam-border: none;
+  --destructive: #b91c1c;
+  --destructive-foreground: #ffffff;
+  --status-success: #047857;
+  --status-success-background: color-mix(in srgb, var(--status-success) 10%, transparent);
+  --status-success-border: color-mix(in srgb, var(--status-success) 25%, transparent);
+  --status-warning: #b45309;
+  --status-warning-text: color-mix(in srgb, var(--status-warning) 82%, var(--foreground));
+  --status-warning-background: color-mix(in srgb, var(--status-warning) 10%, transparent);
+  --status-warning-border: color-mix(in srgb, var(--status-warning) 25%, transparent);
+  --status-warning-foreground: color-mix(in srgb, var(--status-warning) 82%, var(--foreground));
+  --callout-note: #1d4ed8;
+  --text-link: #1d4ed8;
+  --theme-accent-foreground: #ffffff;
+  --floating-surface: rgb(255 255 255 / 0.86);
+  --dialog-surface: rgb(255 255 255 / 0.96);
+  --floating-border-default: rgb(15 23 42 / 0.14);
+  --menu-border-default: rgb(15 23 42 / 0.08);
+  --menu-separator-default: rgb(15 23 42 / 0.08);
+  --overlay-scrim: rgb(15 23 42 / 0.36);
+  --overlay-scrim-strong: rgb(15 23 42 / 0.64);
+  --floating-shadow-glass: 0 16px 36px rgb(15 23 42 / 0.12), inset 0 1px 0 rgb(255 255 255 / 0.85);
+  --dialog-shadow: 0 20px 56px rgb(15 23 42 / 0.16), inset 0 1px 0 rgb(255 255 255 / 0.9);
+  --menu-shadow: 0 10px 28px rgb(15 23 42 / 0.1);
+  --palette-shadow: 0 24px 72px rgb(15 23 42 / 0.18);
+  --pih-glass-blur: 16px;
+  --pih-glass-saturate: 1.3;
+  --pih-glass-tint: var(--floating-surface);
+  --pih-glass-tint-strong: var(--dialog-surface);
+  --pih-glass-filter: blur(var(--pih-glass-blur)) saturate(var(--pih-glass-saturate));
+  --pih-glass-filter-strong: blur(14px) saturate(1.2);
+  --pih-glass-sheen: rgb(255 255 255 / 0.6);
+  --pih-glass-sheen-image: linear-gradient(180deg, rgb(255 255 255 / 0.65), transparent 45%);
+  --pih-light-edge: inset 0 1px 0 rgb(255 255 255 / 0.85);
+  --pih-light-edge-soft: rgb(255 255 255 / 0.8);
+  --pih-inner-light-image: radial-gradient(
+    90% 42% at 50% 0%,
+    rgb(37 99 235 / 0.06),
+    transparent 70%
+  );
+  --pih-rim-gradient: linear-gradient(90deg, #60a5fa, #3b82f6, #2563eb);
+  --pih-rim-opacity: 0.46;
+  --pih-rim-glow: 0 0 14px rgb(37 99 235 / 0.22);
+  --pih-smoked-surface: rgb(255 255 255 / 0.95);
+  --pih-smoked-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.7), transparent 42%);
+  --pih-smoked-border: rgb(15 23 42 / 0.1);
+  --pih-cut-facet-1: rgb(59 130 246 / 0.28);
+  --pih-cut-facet-2: rgb(255 255 255 / 0.7);
+  --pih-cut-facet-3: rgb(15 23 42 / 0.06);
+  --pih-cut-gradient: linear-gradient(180deg, #60a5fa, #3b82f6 55%, #1d4ed8);
+  --pih-cut-glow: rgb(37 99 235 / 0.2);
+}
+
+/* Warm Alabaster — alabaster warm light palette (upstream warm light / alabaster). */
+:where(html, [data-pih-theme-scope])[data-pih-theme='warm-alabaster'].light {
+  --background: #f6f4ee;
+  --editor-surface: #fffdf9;
+  --foreground: #1c1814;
+  --card: #fffdf9;
+  --card-foreground: #1c1814;
+  --popover: #fffdf9;
+  --popover-foreground: #1c1814;
+  --primary: #b04a24;
+  --primary-foreground: #ffffff;
+  --secondary: #efece3;
+  --secondary-foreground: #3f3830;
+  --muted: #f1eee6;
+  --muted-foreground: #574f45;
+  --accent: #ede8dc;
+  --accent-foreground: #1c1814;
+  --border: #e0d8c9;
+  --input: #cfc6b5;
+  --ring: #b04a24;
+  --sidebar: #ebe6dc;
+  --sidebar-foreground: #1c1814;
+  --sidebar-primary: #b04a24;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e2dcd0;
+  --sidebar-accent-foreground: #1c1814;
+  --sidebar-border: #d9d2c4;
+  --sidebar-ring: #b04a24;
+  --worktree-sidebar: #ebe6dc;
+  --worktree-sidebar-foreground: #1c1814;
+  --worktree-sidebar-accent: #e1dbcf;
+  --worktree-sidebar-accent-foreground: #1c1814;
+  --worktree-sidebar-border: #d9d2c4;
+  --worktree-sidebar-section-divider: #cbc2b1;
+  --worktree-sidebar-ring: #b04a24;
+  --sidebar-seam-border: none;
+  --destructive: #c53030;
+  --destructive-foreground: #ffffff;
+  --status-success: #126b36;
+  --status-success-background: color-mix(in srgb, var(--status-success) 10%, transparent);
+  --status-success-border: color-mix(in srgb, var(--status-success) 25%, transparent);
+  --status-warning: #a04a0a;
+  --status-warning-text: color-mix(in srgb, var(--status-warning) 82%, var(--foreground));
+  --status-warning-background: color-mix(in srgb, var(--status-warning) 10%, transparent);
+  --status-warning-border: color-mix(in srgb, var(--status-warning) 25%, transparent);
+  --status-warning-foreground: color-mix(in srgb, var(--status-warning) 82%, var(--foreground));
+  --callout-note: #9c3f1d;
+  --text-link: #9c3f1d;
+  --theme-accent-foreground: #ffffff;
+  --floating-surface: rgb(253 249 243 / 0.88);
+  --dialog-surface: rgb(255 252 247 / 0.97);
+  --floating-border-default: rgb(42 32 20 / 0.15);
+  --menu-border-default: rgb(42 32 20 / 0.09);
+  --menu-separator-default: rgb(42 32 20 / 0.09);
+  --overlay-scrim: rgb(32 24 16 / 0.36);
+  --overlay-scrim-strong: rgb(32 24 16 / 0.62);
+  --floating-shadow-glass: 0 16px 36px rgb(56 42 26 / 0.12), inset 0 1px 0 rgb(255 253 249 / 0.9);
+  --dialog-shadow: 0 20px 56px rgb(56 42 26 / 0.16), inset 0 1px 0 rgb(255 253 249 / 0.92);
+  --menu-shadow: 0 10px 28px rgb(56 42 26 / 0.1);
+  --palette-shadow: 0 24px 72px rgb(56 42 26 / 0.18);
+  --pih-glass-blur: 14px;
+  --pih-glass-saturate: 1.2;
+  --pih-glass-tint: var(--floating-surface);
+  --pih-glass-tint-strong: var(--dialog-surface);
+  --pih-glass-filter: blur(var(--pih-glass-blur)) saturate(var(--pih-glass-saturate));
+  --pih-glass-filter-strong: blur(12px) saturate(1.15);
+  --pih-glass-sheen: rgb(255 252 246 / 0.65);
+  --pih-glass-sheen-image: linear-gradient(180deg, rgb(255 253 247 / 0.75), transparent 45%);
+  --pih-light-edge: inset 0 1px 0 rgb(255 253 249 / 0.9);
+  --pih-light-edge-soft: rgb(255 253 249 / 0.85);
+  --pih-inner-light-image: radial-gradient(
+    90% 42% at 50% 0%,
+    rgb(192 89 52 / 0.06),
+    transparent 70%
+  );
+  --pih-rim-gradient: linear-gradient(90deg, #e07a56, #c25934, #9a3412);
+  --pih-rim-opacity: 0.42;
+  --pih-rim-glow: 0 0 14px rgb(192 89 52 / 0.24);
+  --pih-smoked-surface: rgb(255 253 249 / 0.96);
+  --pih-smoked-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.8), transparent 42%);
+  --pih-smoked-border: rgb(42 32 20 / 0.11);
+  --pih-cut-facet-1: rgb(224 122 86 / 0.3);
+  --pih-cut-facet-2: rgb(255 253 249 / 0.75);
+  --pih-cut-facet-3: rgb(42 32 20 / 0.06);
+  --pih-cut-gradient: linear-gradient(180deg, #e07a56, #c25934 55%, #9a3412);
+  --pih-cut-glow: rgb(192 89 52 / 0.2);
+}

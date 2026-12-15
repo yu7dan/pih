@@ -131,7 +131,7 @@ function HoverCardContent({
         sideOffset={sideOffset}
         // Match dropdown surface/border/shadow tokens so hover cards remain distinct from the dark canvas.
         className={cn(
-          'z-50 origin-(--radix-hover-card-content-transform-origin) rounded-md border border-floating-border bg-floating-surface text-popover-foreground shadow-floating-glass backdrop-blur-2xl outline-hidden',
+          'z-50 origin-(--radix-hover-card-content-transform-origin) pih-glass pih-rim rounded-md border border-floating-border text-popover-foreground shadow-floating-glass outline-hidden',
           // Opened from popover content (z-[60]): stack over it, on the menu layer.
           insidePopover && 'z-[70]',
           hoverCardContentVariants({ variant, motion }),
