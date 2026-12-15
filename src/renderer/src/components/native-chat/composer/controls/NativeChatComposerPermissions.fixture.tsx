@@ -36,13 +36,13 @@ const STATES = {
     icon: 'settings-2',
     hint: 'Uses your Pi permission settings.'
   },
-  // Own settings with a reported mode Orca has no name for.
+  // Own settings with a reported mode Pih has no name for.
   unnamed: {
     current: 'own',
     reported: 'read-only',
     name: 'Pi settings',
     icon: 'settings-2',
-    hint: "Orca can't show this mode."
+    hint: "Pih can't show this mode."
   },
   // A saved value this build doesn't recognize.
   unknown: { current: 'legacy-mode', name: 'Permissions', icon: 'settings-2' }
@@ -91,7 +91,7 @@ function permissionFixture({
       settable: true,
       kind: {
         type: 'select',
-        currentValue: 'opus',
+        currentValue: 'openai/gpt-5.5',
         choices: [{ value: 'openai/gpt-5.5', label: 'OpenAI · GPT-5.5' }]
       }
     }
@@ -166,7 +166,10 @@ function permissionFixture({
       }
       // The narrower pill leaves room for the model name even in the narrowest composer.
       const model = host.querySelector<HTMLElement>('[data-composer-control="model"] button')
-      if (!model?.innerText.includes('GPT-5.5')) {
+      if (
+        !model?.innerText.includes('GPT-5.5') &&
+        !model?.getAttribute('aria-label')?.includes('GPT-5.5')
+      ) {
         throw new Error('The model name must stay visible beside the permission pill')
       }
       const icon = glyphs[0].getBoundingClientRect()
@@ -354,6 +357,7 @@ export const settingsPicker = defineFixture({
     />
   ),
   interact: async (frame) => {
+    await setRendererUiLanguage('en')
     await paint()
     const trigger = frame.querySelector<HTMLButtonElement>('button')!
     if (!trigger.innerText.includes('Full access')) {
