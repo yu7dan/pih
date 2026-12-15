@@ -137,7 +137,7 @@ export function ArtifactsPageEmptyState({
                   'Open an HTML or Markdown file and select Share as artifact, or ask your agent to share it.'
                 )}
       </p>
-      {!hasMore && publishingBlocked && !publishingBlockedByTeam ? (
+      {!hasMore && !publishingBlockedByTeam ? (
         <Button
           type="button"
           variant="outline"

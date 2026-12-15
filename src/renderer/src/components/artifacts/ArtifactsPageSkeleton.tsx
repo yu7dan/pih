@@ -5,7 +5,14 @@ import { ARTIFACTS_TABLE_GRID_CLASS } from './artifacts-table-layout'
 import { LIST_TABLE_HEADER_CLASS } from '@/lib/list-interaction/list-table-layout'
 
 function SkeletonBar({ className }: { className?: string }): React.JSX.Element {
-  return <div className={cn('animate-pulse rounded bg-muted/60', className)} />
+  return (
+    <div
+      className={cn(
+        'motion-safe:animate-pulse rounded bg-muted/60 motion-reduce:animate-none',
+        className
+      )}
+    />
+  )
 }
 
 const TABLE_ROW_SKELETONS = [

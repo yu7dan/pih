@@ -227,7 +227,7 @@ export function ActivityInboxRow({
             <span className="flex min-w-0 items-start gap-2">
               <span
                 className={cn(
-                  'block min-w-0 flex-1 truncate text-[13px] leading-5',
+                  'block min-w-0 flex-1 truncate text-xs leading-5',
                   read ? 'font-medium text-foreground' : 'font-semibold text-foreground'
                 )}
               >
@@ -235,7 +235,7 @@ export function ActivityInboxRow({
               </span>
               {readLabel ? <span className="sr-only">{readLabel}</span> : null}
               {badge ? (
-                <span className="mt-0.5 shrink-0 rounded-sm border border-border px-1 text-[10px] font-medium leading-4 text-muted-foreground">
+                <span className="mt-0.5 shrink-0 rounded-sm border border-border px-1 text-3xs font-medium leading-4 text-muted-foreground">
                   {badge}
                 </span>
               ) : null}
@@ -247,11 +247,11 @@ export function ActivityInboxRow({
               )}
             </span>
             {line ? (
-              <span className="line-clamp-2 min-w-0 break-words text-[13px] leading-5 text-foreground/80">
+              <span className="line-clamp-2 min-w-0 break-words text-xs leading-5 text-foreground/80">
                 {line}
               </span>
             ) : null}
-            <span className="flex min-w-0 items-center gap-1.5 pt-0.5 text-[11px] text-muted-foreground">
+            <span className="flex min-w-0 items-center gap-1.5 pt-0.5 text-2xs text-muted-foreground">
               <span className="inline-flex shrink-0 items-center">{contextIcon}</span>
               <span className="truncate">{context}</span>
             </span>

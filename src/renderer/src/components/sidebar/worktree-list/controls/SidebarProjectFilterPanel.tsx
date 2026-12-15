@@ -158,11 +158,11 @@ export function SidebarProjectFilterPanel({
         onValueChange={setQuery}
         onKeyDown={handleInputKeyDown}
         className="h-8 py-2 text-xs"
-        wrapperClassName="mx-1 rounded-[7px] border border-border/70 px-2"
+        wrapperClassName="mx-1 rounded-md border border-border/70 px-2"
         iconClassName="h-3.5 w-3.5"
       />
       <CommandList className="max-h-48 py-1">
-        <CommandEmpty className="py-4 text-[11px]">
+        <CommandEmpty className="py-4 text-2xs">
           {hasRepoFilter
             ? t(
                 'auto.components.sidebar.SidebarRepositoryFilterSection.bbbc6e8e3b',
@@ -179,7 +179,7 @@ export function SidebarProjectFilterPanel({
             value={repo.id}
             keywords={[repo.displayName, repo.path]}
             onSelect={() => handleSelectRepo(repo.id)}
-            className="mx-1 my-0.5 items-center gap-2 rounded-[7px] px-2 py-1 text-[12px] leading-5 font-medium data-[selected=true]:bg-black/8 dark:data-[selected=true]:bg-white/14"
+            className="mx-1 my-0.5 items-center gap-2 rounded-md px-2 py-1 text-xs leading-5 font-medium data-[selected=true]:bg-black/8 dark:data-[selected=true]:bg-white/14"
           >
             <span className="inline-flex min-w-0 flex-1 items-center gap-1.5">
               <RepoBadgeLabel
@@ -189,7 +189,7 @@ export function SidebarProjectFilterPanel({
                 className="max-w-full"
               />
               {repo.connectionId && (
-                <span className="shrink-0 inline-flex items-center gap-0.5 rounded bg-muted px-1 py-0.5 text-[9px] font-medium leading-none text-muted-foreground">
+                <span className="shrink-0 inline-flex items-center gap-0.5 rounded bg-muted px-1 py-0.5 text-3xs font-medium leading-none text-muted-foreground">
                   <Server className="size-2.5" />
                   {t('auto.components.sidebar.SidebarRepositoryFilterSection.2656053db4', 'SSH')}
                 </span>
@@ -215,12 +215,12 @@ function SelectedProjectPills({
   }
 
   return (
-    <div className="scrollbar-sleek mx-1 mb-1 flex max-h-16 flex-wrap gap-1 overflow-y-auto rounded-[7px] border border-border/70 bg-muted/25 p-1">
+    <div className="scrollbar-sleek mx-1 mb-1 flex max-h-16 flex-wrap gap-1 overflow-y-auto rounded-md border border-border/70 bg-muted/25 p-1">
       {selectedRepos.map((repo) => (
         <Badge
           key={repo.id}
           variant="outline"
-          className="h-5 max-w-full gap-1 border-border/70 bg-background px-1.5 py-0 text-[11px] font-medium"
+          className="h-5 max-w-full gap-1 border-border/70 bg-background px-1.5 py-0 text-2xs font-medium"
         >
           <RepoBadgeLabel
             name={repo.displayName}

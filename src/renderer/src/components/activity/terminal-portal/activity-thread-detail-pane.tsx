@@ -124,7 +124,7 @@ export function ActivityThreadDetailPane({
                       </div>
                     ) : showTerminalLoadingLabel ? (
                       <div className="ml-3 mt-3 inline-flex items-center gap-2 rounded-md border border-border bg-background/85 px-2 py-1 text-xs text-muted-foreground shadow-xs">
-                        <span className="h-3 w-1.5 animate-pulse rounded-sm bg-muted-foreground/70" />
+                        <span className="h-3 w-1.5 motion-safe:animate-pulse rounded-sm bg-muted-foreground/70 motion-reduce:animate-none" />
                         <span>
                           {t(
                             'auto.components.activity.ActivityPrototypePage.1b633f5c1e',

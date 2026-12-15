@@ -15,7 +15,7 @@ export function ActivityInboxEmpty({
   return (
     <div className="flex flex-col items-center gap-1.5 px-6 py-10 text-center">
       <CheckCheck className="size-5 text-muted-foreground" aria-hidden />
-      <span className="text-[13px] font-medium text-foreground">
+      <span className="text-xs font-medium text-foreground">
         {onClearFilters
           ? t('activityInbox.noMatchingActivity', 'No matching activity')
           : t('activityInbox.caughtUp', 'You’re all caught up')}

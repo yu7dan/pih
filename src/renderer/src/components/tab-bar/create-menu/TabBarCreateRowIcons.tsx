@@ -72,7 +72,7 @@ export function TabBarCreateRowIcons({
                   aria-label={item.label}
                   data-create-row-item={item.id}
                   className={cn(
-                    'flex h-7 w-9 shrink-0 items-center justify-center rounded-[7px] text-muted-foreground outline-hidden',
+                    'flex h-7 w-9 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-hidden',
                     highlighted && CREATE_ROW_HIGHLIGHT_CLASS
                   )}
                   // Why move, not enter: scrolling slides icons under a resting cursor without a real hover.
