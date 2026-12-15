@@ -1,0 +1,108 @@
+// @vitest-environment happy-dom
+import * as React from 'react'
+import { cleanup, render } from '@testing-library/react'
+import { afterEach, describe, expect, it } from 'vitest'
+
+import { RollingCount } from './rolling-count'
+import { SlidingIndicator } from './sliding-indicator'
+
+afterEach(cleanup)
+
+function stubReducedMotion(matches: boolean): () => void {
+  const original = window.matchMedia
+  window.matchMedia = ((query: string) => ({
+    matches: query.includes('prefers-reduced-motion') ? matches : false,
+    media: query,
+    onchange: null,
+    addEventListener: () => undefined,
+    removeEventListener: () => undefined,
+    addListener: () => undefined,
+    removeListener: () => undefined,
+    dispatchEvent: () => false
+  })) as typeof window.matchMedia
+  return () => {
+    window.matchMedia = original
+  }
+}
+
+function rect(left: number, top: number, width: number, height: number): DOMRect {
+  return {
+    x: left,
+    y: top,
+    left,
+    top,
+    width,
+    height,
+    right: left + width,
+    bottom: top + height,
+    toJSON: () => ({})
+  } as DOMRect
+}
+
+describe('RollingCount', () => {
+  it('renders the final value as plain text without digit columns under reduced motion', () => {
+    const restore = stubReducedMotion(true)
+    try {
+      const { container, rerender } = render(<RollingCount value={42} />)
+      expect(container.textContent).toBe('42')
+      expect(container.querySelector('[data-digit-column]')).toBeNull()
+      expect(container.querySelector('[style*="translate3d"]')).toBeNull()
+
+      rerender(<RollingCount value={128} />)
+      expect(container.textContent).toBe('128')
+      expect(container.querySelector('[data-digit-column]')).toBeNull()
+    } finally {
+      restore()
+    }
+  })
+})
+
+describe('SlidingIndicator', () => {
+  it('falls back to synchronous geometry without ResizeObserver', () => {
+    const originalResizeObserver = Object.getOwnPropertyDescriptor(globalThis, 'ResizeObserver')
+    const originalWindowResizeObserver = Object.getOwnPropertyDescriptor(window, 'ResizeObserver')
+    const originalGetRect = HTMLElement.prototype.getBoundingClientRect
+    Reflect.deleteProperty(globalThis, 'ResizeObserver')
+    Reflect.deleteProperty(window, 'ResizeObserver')
+    HTMLElement.prototype.getBoundingClientRect = function measureRect(this: HTMLElement) {
+      if (this.dataset.testid === 'track') {
+        return rect(0, 0, 200, 32)
+      }
+      if (this.getAttribute('data-state') === 'active') {
+        return rect(12, 4, 80, 24)
+      }
+      return rect(0, 0, 0, 0)
+    }
+
+    try {
+      function Harness(): React.JSX.Element {
+        const trackRef = React.useRef<HTMLDivElement>(null)
+        return (
+          <div ref={trackRef} data-testid="track" style={{ position: 'relative' }}>
+            <SlidingIndicator containerRef={trackRef} />
+            <button type="button" data-state="active">
+              One
+            </button>
+            <button type="button">Two</button>
+          </div>
+        )
+      }
+
+      const { container } = render(<Harness />)
+      const indicator = container.querySelector<HTMLElement>('[data-slot="sliding-indicator"]')
+      expect(indicator).not.toBeNull()
+      expect(indicator?.dataset.ready).toBe('true')
+      expect(indicator?.style.transform).toBe('translate3d(12px, 4px, 0) scaleX(1)')
+      expect(indicator?.style.width).toBe('80px')
+      expect(indicator?.style.height).toBe('24px')
+    } finally {
+      HTMLElement.prototype.getBoundingClientRect = originalGetRect
+      if (originalResizeObserver) {
+        Object.defineProperty(globalThis, 'ResizeObserver', originalResizeObserver)
+      }
+      if (originalWindowResizeObserver) {
+        Object.defineProperty(window, 'ResizeObserver', originalWindowResizeObserver)
+      }
+    }
+  })
+})

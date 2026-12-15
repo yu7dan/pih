@@ -1,0 +1,275 @@
+import * as React from 'react'
+
+import { usePrefersReducedMotion } from '@/hooks/theme/usePrefersReducedMotion'
+import { cn } from '@/lib/class-names'
+
+const DEFAULT_ACTIVE_SELECTOR =
+  '[data-state="active"], [data-state="on"], [aria-selected="true"], [aria-current="page"], [data-sliding-active="true"], [data-active="true"]'
+
+type IndicatorGeometry = {
+  x: number
+  y: number
+  width: number
+  height: number
+}
+
+function readCssNumber(el: HTMLElement, property: string, fallback: number): number {
+  if (typeof getComputedStyle !== 'function') {
+    return fallback
+  }
+  const parsed = Number.parseFloat(getComputedStyle(el).getPropertyValue(property))
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback
+}
+
+function readCssEasing(el: HTMLElement, property: string, fallback: string): string {
+  if (typeof getComputedStyle !== 'function') {
+    return fallback
+  }
+  return getComputedStyle(el).getPropertyValue(property).trim() || fallback
+}
+
+function prefersReducedMotionNow(): boolean {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return false
+  }
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
+/** Geometry of the active item relative to the indicator's padding box. */
+export function computeIndicatorGeometry(
+  container: HTMLElement,
+  active: HTMLElement
+): IndicatorGeometry {
+  const containerRect = container.getBoundingClientRect()
+  const activeRect = active.getBoundingClientRect()
+  const rectMeasured =
+    containerRect.width > 0 ||
+    containerRect.height > 0 ||
+    activeRect.width > 0 ||
+    activeRect.height > 0
+  if (!rectMeasured && (container.offsetWidth > 0 || active.offsetWidth > 0)) {
+    return {
+      x: active.offsetLeft,
+      y: active.offsetTop,
+      width: active.offsetWidth,
+      height: active.offsetHeight
+    }
+  }
+  return {
+    x: activeRect.left - containerRect.left - container.clientLeft + container.scrollLeft,
+    y: activeRect.top - containerRect.top - container.clientTop + container.scrollTop,
+    width: activeRect.width,
+    height: activeRect.height
+  }
+}
+
+type SlidingIndicatorProps = {
+  /** Positioned container whose active descendant the pill tracks. */
+  containerRef: React.RefObject<HTMLElement | null>
+  className?: string
+  /** Selector for the active item; defaults to Radix active states and aria-current. */
+  activeSelector?: string
+  /** Vertical rails travel on the y axis and use a top scale origin. */
+  axis?: 'horizontal' | 'vertical'
+  /** Re-measure when the active value changes even if no DOM attribute mutation is observed. */
+  activeKey?: string | number | null
+  /** Inset the pill from the active item's edges. */
+  inset?: number
+  /** Leave the indicator hidden (for example on a line/header tab variant). */
+  disabled?: boolean
+}
+
+/**
+ * Layout-ID-free sliding active pill: tracks the active item with a ResizeObserver and
+ * MutationObserver, then animates only transform geometry (translate3d + scaleX).
+ * Falls back to instant geometry when ResizeObserver, WAAPI, or motion is unavailable.
+ */
+function SlidingIndicator({
+  containerRef,
+  className,
+  activeSelector = DEFAULT_ACTIVE_SELECTOR,
+  axis = 'horizontal',
+  activeKey,
+  inset = 0,
+  disabled = false
+}: SlidingIndicatorProps): React.JSX.Element {
+  const indicatorRef = React.useRef<HTMLSpanElement>(null)
+  const geometryRef = React.useRef<IndicatorGeometry | null>(null)
+  const frameRef = React.useRef<number | null>(null)
+  const mountedRef = React.useRef(false)
+  const reduced = usePrefersReducedMotion()
+
+  const measure = React.useCallback(
+    (animate: boolean): void => {
+      const container = containerRef.current
+      const indicator = indicatorRef.current
+      if (!container || !indicator) {
+        return
+      }
+      if (disabled) {
+        indicator.dataset.ready = 'false'
+        geometryRef.current = null
+        return
+      }
+      const active = container.querySelector<HTMLElement>(activeSelector)
+      if (!active) {
+        indicator.dataset.ready = 'false'
+        geometryRef.current = null
+        return
+      }
+
+      const raw = computeIndicatorGeometry(container, active)
+      const next: IndicatorGeometry = {
+        x: raw.x + inset,
+        y: raw.y + inset,
+        width: Math.max(raw.width - inset * 2, 0),
+        height: Math.max(raw.height - inset * 2, 0)
+      }
+      const previous = geometryRef.current
+      geometryRef.current = next
+
+      indicator.style.width = `${next.width}px`
+      indicator.style.height = `${next.height}px`
+      const finalTransform = `translate3d(${next.x}px, ${next.y}px, 0) scaleX(1)`
+      indicator.style.transform = finalTransform
+      indicator.dataset.ready = 'true'
+
+      const offscreen = container.closest('[data-animation-offscreen], [data-row-offscreen]')
+      if (
+        !animate ||
+        !previous ||
+        reduced ||
+        offscreen ||
+        prefersReducedMotionNow() ||
+        typeof indicator.animate !== 'function'
+      ) {
+        return
+      }
+
+      const scaleX = previous.width > 0 && next.width > 0 ? previous.width / next.width : 1
+      const fromTransform = `translate3d(${previous.x}px, ${previous.y}px, 0) scaleX(${scaleX})`
+      if (fromTransform === finalTransform) {
+        return
+      }
+      const duration = readCssNumber(indicator, '--motion-duration-base', 180)
+      const easing = readCssEasing(
+        indicator,
+        '--motion-ease-spring-soft',
+        'cubic-bezier(0.22, 1, 0.36, 1)'
+      )
+      try {
+        indicator.animate([{ transform: fromTransform }, { transform: finalTransform }], {
+          duration,
+          easing
+        })
+      } catch {
+        // Older engines reject linear() easings; the final geometry is already applied.
+      }
+    },
+    [activeSelector, containerRef, disabled, inset, reduced]
+  )
+
+  React.useLayoutEffect(() => {
+    const animate = mountedRef.current
+    mountedRef.current = true
+    measure(animate)
+  }, [activeKey, measure])
+
+  React.useEffect(() => {
+    const container = containerRef.current
+    if (!container || disabled) {
+      return
+    }
+    if (!geometryRef.current) {
+      measure(false)
+    }
+    const scheduleMeasure = (animate: boolean): void => {
+      if (frameRef.current !== null) {
+        return
+      }
+      const view = container.ownerDocument.defaultView
+      const run = (): void => {
+        frameRef.current = null
+        measure(animate)
+      }
+      if (view && typeof view.requestAnimationFrame === 'function') {
+        frameRef.current = view.requestAnimationFrame(run)
+      } else {
+        run()
+      }
+    }
+
+    const onMutation = (): void => scheduleMeasure(true)
+    let mutationObserver: MutationObserver | null = null
+    if (typeof MutationObserver === 'function') {
+      mutationObserver = new MutationObserver(onMutation)
+      mutationObserver.observe(container, {
+        subtree: true,
+        childList: true,
+        attributes: true,
+        attributeFilter: [
+          'data-state',
+          'data-active',
+          'data-sliding-active',
+          'aria-selected',
+          'aria-current'
+        ]
+      })
+    }
+
+    const view = container.ownerDocument.defaultView
+    const ResizeObserverImpl =
+      view && 'ResizeObserver' in view
+        ? view.ResizeObserver
+        : typeof ResizeObserver === 'function'
+          ? ResizeObserver
+          : undefined
+    let resizeObserver: ResizeObserver | null = null
+    const observeTargets = (): void => {
+      if (!ResizeObserverImpl) {
+        return
+      }
+      if (!resizeObserver) {
+        resizeObserver = new ResizeObserverImpl(() => scheduleMeasure(false))
+      }
+      resizeObserver.disconnect()
+      resizeObserver.observe(container)
+      for (const child of container.children) {
+        if (child instanceof HTMLElement) {
+          resizeObserver.observe(child)
+        }
+      }
+    }
+    observeTargets()
+
+    const onWindowResize = (): void => scheduleMeasure(false)
+    view?.addEventListener('resize', onWindowResize)
+
+    return () => {
+      mutationObserver?.disconnect()
+      resizeObserver?.disconnect()
+      view?.removeEventListener('resize', onWindowResize)
+      if (frameRef.current !== null && view) {
+        view.cancelAnimationFrame(frameRef.current)
+        frameRef.current = null
+      }
+    }
+  }, [activeKey, containerRef, disabled, measure])
+
+  return (
+    <span
+      ref={indicatorRef}
+      aria-hidden="true"
+      data-slot="sliding-indicator"
+      data-motion="sliding-indicator"
+      data-axis={axis}
+      className={cn(
+        'pointer-events-none absolute top-0 left-0 z-0 origin-left rounded-md opacity-0 transition-opacity duration-[var(--motion-duration-fast)] ease-[var(--motion-ease-out)] will-change-transform data-[ready=true]:opacity-100 motion-reduce:transition-none',
+        className
+      )}
+    />
+  )
+}
+
+export { SlidingIndicator }
+export type { SlidingIndicatorProps }
