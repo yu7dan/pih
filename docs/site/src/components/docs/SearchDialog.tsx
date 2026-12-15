@@ -1,7 +1,7 @@
 'use client'
 
 import { useDocsSearch } from 'fumadocs-core/search/client'
-import { GitBranch, MessageCircle, Search, X } from 'lucide-react'
+import { BookOpen, GitBranch, Search, X } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
@@ -54,53 +54,53 @@ const POPULAR_SEARCHES: {
   url: string
 }[] = [
   {
-    breadcrumb: ['Documentation', 'The Orca Model', 'Worktrees'],
-    title: 'Worktrees',
+    breadcrumb: ['Documentation', 'Pi', 'Conversation'],
+    title: 'Pi conversation',
     description:
-      "Every feature or bug gets its own on-disk copy of the repo via git worktree — parallel agents never step on each other's files.",
-    url: '/docs/model/worktrees'
+      'One main Pi conversation: streaming turns, tool calls, thinking levels, steer and queued follow-ups, slash commands, and Extension UI.',
+    url: '/docs/pi/conversation'
   },
   {
-    breadcrumb: ['Working with Agents', 'Hot-swap Codex accounts'],
-    title: 'Hot-swap Codex accounts',
+    breadcrumb: ['Documentation', 'Pi', 'Shell'],
+    title: 'Shell command cards',
     description:
-      'Switch between multiple Codex or Claude accounts in one click to maximize tokens — no re-login, no config editing.',
-    url: '/docs/agents/codex-hot-swap'
+      'Shell execution as structured command cards with output, exit code, duration, and an explicit Open in terminal action.',
+    url: '/docs/pi/shell'
   },
   {
-    breadcrumb: ['Browser & Design Mode', 'Design Mode'],
-    title: 'Design Mode',
+    breadcrumb: ['Documentation', 'Pi', 'Session tree'],
+    title: 'Session tree',
     description:
-      'Click any UI element in the Orca browser — its HTML, computed styles, and screenshot drop straight into the agent chat.',
-    url: '/docs/browser/design-mode'
+      'Branches, fork, rewind, and labels over Pi sessions so you can explore alternatives without losing the main thread.',
+    url: '/docs/pi/session-tree'
   },
   {
-    breadcrumb: ['Reviewing & Shipping Code', 'Annotate AI Diff'],
-    title: 'Annotate AI Diff',
+    breadcrumb: ['Documentation', 'Workspaces', 'Worktrees'],
+    title: 'Worktrees and workspaces',
     description:
-      'Leave inline comments on any line of an agent-generated hunk, then batch them back to the agent for revision.',
-    url: '/docs/review/annotate-ai-diff'
+      'Every task gets its own git worktree or folder workspace, with its own tabs, splits, and Pi sessions.',
+    url: '/docs/workspaces/worktrees'
   },
   {
-    breadcrumb: ['Recipes', 'Race three agents on the same task'],
-    title: 'Race three agents on the same task',
+    breadcrumb: ['Documentation', 'Review', 'Annotate'],
+    title: 'Annotate a diff',
     description:
-      'Same prompt, three worktrees, three different agents — pick the winning diff and throw the rest away.',
-    url: '/docs/recipes/parallel-agents'
+      'Leave inline comments on any line of a diff and send the whole batch back to Pi for revision.',
+    url: '/docs/review/annotate'
   },
   {
-    breadcrumb: ['Working with Agents', 'Agent hooks & memory'],
-    title: 'Agent hooks & memory',
+    breadcrumb: ['Documentation', 'Assistants'],
+    title: 'Assistants, items, and automations',
     description:
-      "Orca reads each repo's .claude/ and .codex/ config, runs your hooks on worktree create, and surfaces CLAUDE.md / AGENTS.md inline.",
-    url: '/docs/agents/hooks-memory'
+      'Pi assistants, their items and inbox, and scheduled or triggered automations that run Pi tasks.',
+    url: '/docs/assistants'
   },
   {
-    breadcrumb: ['Recipes', 'Work on a remote machine over SSH'],
-    title: 'Work on a remote machine over SSH',
+    breadcrumb: ['Documentation', 'Pi Ecosystem', 'Providers'],
+    title: 'Pi Ecosystem and providers',
     description:
-      'Point Orca at any SSH target — a dev box, a GPU host, a cloud sandbox — and open remote repos or just folders. Same editor, same diff view, different compute.',
-    url: '/docs/recipes/remote-worktrees'
+      'Providers and auth, skills, extensions, prompts, and themes in one first-class Settings home.',
+    url: '/docs/ecosystem/pi-ecosystem'
   }
 ]
 
@@ -261,7 +261,7 @@ export default function SearchDialog({ dialogId = 'docs-search-dialog', onClose 
               </div>
               <div className="flex flex-col gap-2 sm:flex-row">
                 <a
-                  href="https://github.com/stablyai/orca"
+                  href="https://github.com/yu7dan/pih"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={onClose}
@@ -270,26 +270,26 @@ export default function SearchDialog({ dialogId = 'docs-search-dialog', onClose 
                   <div className="flex items-center gap-2.5 text-left">
                     <GitBranch className="size-4 shrink-0" aria-hidden="true" />
                     <div className="min-w-0">
-                      <div className="font-medium">View on GitHub</div>
+                      <div className="font-medium">Pih on GitHub</div>
                       <div className="truncate text-[11px] text-muted-foreground">
-                        Browse the source code
+                        Source, releases, and notices
                       </div>
                     </div>
                   </div>
                 </a>
                 <a
-                  href="https://discord.gg/fzjDKHxv8Q"
+                  href="https://github.com/earendil-works/pi"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={onClose}
                   className="flex-1 rounded-md border border-border bg-card px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
                 >
                   <div className="flex items-center gap-2.5 text-left">
-                    <MessageCircle className="size-4 shrink-0" aria-hidden="true" />
+                    <BookOpen className="size-4 shrink-0" aria-hidden="true" />
                     <div className="min-w-0">
-                      <div className="font-medium">Join Discord</div>
+                      <div className="font-medium">Pi upstream</div>
                       <div className="truncate text-[11px] text-muted-foreground">
-                        Ask the community
+                        Pi coding agent documentation
                       </div>
                     </div>
                   </div>

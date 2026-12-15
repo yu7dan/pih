@@ -1,0 +1,53 @@
+---
+title: Multi-task collaboration
+description: 'Split larger work into Pi subtasks: a coordinator creates tasks, starts supervised Pi workers in their own workspaces, and brings results and questions back together.'
+---
+
+import { Callout } from '@/components/docs/prose'
+
+**Multi-task collaboration** (Orchestration / Pi subtasks / workers) is the advanced layer for splitting a larger task across supervised Pi workers. It stays expandable and secondary: the default way to use Pih is still one main Pi conversation.
+
+## Core model
+
+- **Run:** a durable namespace and coordinator inbox. It does not start workers by itself.
+- **Task:** a work item with a spec, optional dependencies, and status (`pending`, `ready`, `dispatched`, `completed`, `failed`, `blocked`).
+- **Dispatch:** one attempt of a task on a terminal or Pi session; it carries completion authority.
+- **Message:** inbox mail between coordinator and workers — `status`, `dispatch`, `worker_done`, `escalation`, `question`, `heartbeat`.
+- **Decision gate:** a coordinator-owned question that blocks a task until answered.
+- **Worker:** a supervised Pi session (or terminal) started for a task, optionally in a new child worktree. Workers can start helper workers up to the configured nested depth (default 4). Stopping a worker also stops its helpers.
+
+## The supervised loop
+
+```bash
+pih orchestration run-create --objective "Split checkout QA and summarize blockers"
+pih orchestration task-create --spec "Audit billing settings for mobile layout" --task-title "Billing audit"
+pih orchestration worker-start --task <taskId> --worktree current --agent pi
+pih orchestration worker-start --task <taskId> --worktree new-child --name billing-audit --agent pi
+```
+
+- `--worktree new-child` creates a new workspace (git worktree) for the worker; `--worktree current` uses the current workspace.
+- `--agent pi` is the default engine. Pi takes a `provider/id` model selector and maps `--effort` to Pi's 7 thinking levels (`off`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`).
+- Every command prints a short view with IDs and next steps; `--json` prints one line, `--full --json` prints the full record. A failed or unconfirmed outcome exits non-zero and writes `error: <code>: <message>` to stderr.
+- When a coordinator asks a question, worker questions and escalations appear in the coordinator's inbox; `worker_done` requires both `taskId` and `dispatchId`.
+
+## In the app
+
+- The Orchestration surface lists runs, tasks, dispatches, and worker state; it is an advanced/secondary page.
+- Task IDs printed in terminals (for example `task_...`) are clickable and focus the assigned worker's tab, including on remote or SSH runtimes.
+- Worker sessions are Pi sessions; approvals, questions, and completion flow through the same conversation and inbox surfaces.
+- Task state and worker history persist on the host that runs them; a Remote Pih Server keeps orchestrating when your laptop sleeps.
+
+## Terminal policy for workers
+
+Workers run Pi in a Pi session or a terminal pane owned by the internal PTY. The terminal policy (structured shell cards, terminal on demand) does not change worker execution; it only changes what the user sees as the primary entry.
+
+## Phase 2 status
+
+P5 reframes the multi-task surfaces with Pi wording and secondary placement. The orchestration CLI and worker lifecycle above are available on `main` today; the user-facing label leads with **Pi subtasks / Multi-task collaboration** where copy has landed.
+
+## Related
+
+- [Assistants](/docs/assistants)
+- [Automations](/docs/assistants/automations)
+- [CLI](/docs/ecosystem/cli)
+- [Worktrees](/docs/workspaces/worktrees)

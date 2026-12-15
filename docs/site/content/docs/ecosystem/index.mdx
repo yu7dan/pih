@@ -1,0 +1,40 @@
+---
+title: Ecosystem and compute overview
+description: 'Configure Pi providers, skills, extensions, prompts, and themes; drive Pih from the pih CLI; run workspaces locally, over SSH, or on a Remote Pih Server.'
+---
+
+import { Callout } from '@/components/docs/prose'
+
+Pih stays close to Pi: providers, skills, extensions, prompts, and themes are configured in one place, and everything you can do in the app is reachable from the `pih` CLI.
+
+## Pi Ecosystem
+
+**Settings → Pi Ecosystem** is the first-class configuration home:
+
+- **Providers & auth** — Pi provider accounts and model availability.
+- **Skills** — installed Pi skills, updates, and freshness.
+- **Extensions** — Pi extensions and their UI capabilities.
+- **Prompts** — saved prompts and prompt files.
+- **Themes** — Theme presets and appearance live under Settings → Appearance; see [Settings](/docs/ecosystem/settings).
+
+See [Pi Ecosystem](/docs/ecosystem/pi-ecosystem).
+
+## CLI
+
+`pih` drives the running desktop runtime or a headless host: worktrees, terminals, files, orchestration, automations, bots, browser profiles, skills, and pairing. See [CLI](/docs/ecosystem/cli).
+
+## Compute
+
+- **Local desktop** — default. Files, git, Pi, and the internal PTY run on your machine.
+- **SSH host** — connect to a machine you already use; Pih sets up its managed server on first connect.
+- **Remote Pih Server** — run Pih desktop or `pih serve` on a machine you control and pair clients to it.
+
+Pih does not sell managed hosting; remote modes always use machines you control. Cloud VM provisioning is not part of Pih. See [Remote hosts and servers](/docs/ecosystem/remote).
+
+## Mobile
+
+Pih Mobile will become its own app in a later phase. The current `mobile/` code carries legacy branding and is not part of this release. See [Mobile](/docs/ecosystem/mobile).
+
+<Callout title="Next">
+  Start with [Pi Ecosystem](/docs/ecosystem/pi-ecosystem) or [Settings](/docs/ecosystem/settings).
+</Callout>

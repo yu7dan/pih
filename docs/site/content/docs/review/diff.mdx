@@ -1,0 +1,45 @@
+---
+title: Diff viewer
+description: 'Use Pih’s @pierre/diffs diff viewer for combined and per-file diffs, image comparison, HTML previews, whitespace markers, word wrap, and collapsible unchanged regions.'
+---
+
+import { Callout } from '@/components/docs/prose'
+
+Every workspace has a built-in diff against its start-from ref. The diff viewer is designed for reviewing Pi-generated code properly.
+
+## Features
+
+- **Combined diff** across staged, unstaged, and untracked files.
+- **Per-file diffs** with line numbers on both sides; toggle line numbers from the toolbar.
+- **Image diffs** in side-by-side, swipe, and onion-skin modes.
+- **HTML preview** — open the working-tree HTML in a side preview (deleted files and commit-only surfaces skip the eye).
+- **Merge-conflict UI** with a three-way view and inline resolution.
+- **Staging** from the Source Control panel updates the diff immediately.
+- **Show whitespace** to reveal spaces, tabs, and other whitespace characters.
+- **Collapse unchanged regions** to fold long context bands while keeping surrounding lines visible.
+- **Word wrap** for wide diffs; the per-editor toggle and Settings → General → Diff Word Wrap share one setting.
+- **File tree** in combined diffs, with a resizable divider.
+
+## Scoping
+
+The diff defaults to the workspace's start-from ref. Switch to compare against another commit, branch, or the base ref from the diff toolbar. In a folder workspace without git, the diff is unavailable and says why.
+
+## Keyboard
+
+- `F7` / `Shift+F7` — next / previous change in the active editor or diff.
+- `Cmd/Ctrl+F` — find in the diff.
+
+## Review markers
+
+Comments created with [Annotate a diff](/docs/review/annotate) pin to the exact line and follow it as the diff shifts. Resolved threads collapse; unresolved threads stay visible and roll into the next batch sent to Pi.
+
+## Material and motion
+
+Diff surfaces use the same semantic tokens and P1 light-edge material as the rest of Pih. Git decoration colors are reserved for git status; diff added/removed tints use their own tokens so themes can tune them separately. Reduced motion keeps all interactions instant.
+
+<Callout title="Phase 2 status">
+  P4 owns diff-surface polish (material, focus rings, iconography) after P1/P2 land. The diff viewer
+  features above are on `main` today.
+</Callout>
+
+Next: [Annotate a diff](/docs/review/annotate), [Commit and push](/docs/review/commit-push).

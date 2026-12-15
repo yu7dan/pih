@@ -1,0 +1,56 @@
+---
+title: Pi Ecosystem and providers
+description: 'Manage Pi providers and auth, skills, extensions, prompts, and themes in one Settings home, with Pi’s own configuration as the source of truth.'
+---
+
+import { Callout } from '@/components/docs/prose'
+
+Pih hosts Pi, so Pi's ecosystem is Pih's ecosystem. **Settings → Pi Ecosystem** gathers the configuration surfaces that belong to Pi.
+
+## Providers & auth
+
+- Pi's provider accounts and sign-in state are read from the Pi installation on the host that runs the workspace. Pih does not store provider secrets in a second place.
+- Add or switch a provider by signing in with Pi on that host (for example through Pi's CLI); Pih shows the available models in the composer's model picker.
+- Provider status, model availability, and any missing configuration appear in the Providers section. If Pi reports a model or provider error, the error names what failed and links back to the provider setup.
+
+## Models and thinking
+
+- The composer's model picker lists the models Pi reports for the active provider. Each model shows its context window and supported thinking levels.
+- Thinking keeps Pi's 7 levels (off, minimal, low, medium, high, xhigh, max). A model that does not support a level says so instead of silently clamping.
+- `pih orchestration worker-start --model <provider/id> --effort <level>` passes the same choices to Pi workers.
+
+## Skills
+
+- Skills are Pi skills installed on the host. The Skills section lists installed skills, their source, freshness, and updates.
+- Update skills in the background from Settings; progress appears in the status bar and closing the dialog does not cancel the update.
+- Skills installed by a workspace or assistant stay on the host that owns them.
+
+## Extensions
+
+- Pi extensions can add tools, slash commands, dialogs, widgets, and composer prefills. Pih renders Extension UI natively: modal dialogs, a status rail for non-modal notices, widget strips, and composer prefill.
+- Extension settings are shown with their provider; broken or incompatible extensions show an error instead of disappearing.
+- Extensions that require credentials use Pi's configuration; Pih never asks for a secret in a web view.
+
+## Prompts
+
+- Saved prompts let you reuse a prompt across sessions and projects. Author, edit, and insert them from the composer.
+- Prompt files live with the workspace or Pi's global configuration depending on scope.
+
+## Themes
+
+- Pih Monochrome is the default theme. Obsidian Dark, Warm Charcoal, Daylight Crystal, and Warm Alabaster are selectable presets adapted from Obsidian Prism (GPL-3.0-only).
+- Theme selection lives under Settings → Appearance (see [Settings](/docs/ecosystem/settings#appearance)); Pi Ecosystem's Themes section links to the same theme controls.
+- Plugin themes remain supported and use the same semantic token roles.
+
+## Attribution
+
+Optical and theme components adapted from Obsidian Prism (GPL-3.0-only, RMvdesi) are attributed in Settings → About, `NOTICE`, and `THIRD_PARTY_NOTICES.md`. Pih is not an official Obsidian Prism release and is not endorsed by RMvdesi.
+
+<Callout title="Phase 2 status">
+  P5 organizes Pi Ecosystem as the first-class settings home and moves
+  Assistants/Orchestration/Automations/Terminal to secondary/advanced sections. The Providers,
+  Skills, Extensions, Prompts, and Themes surfaces exist on `main` today; the settings hierarchy
+  polish lands with P5.
+</Callout>
+
+Next: [Settings](/docs/ecosystem/settings), [CLI](/docs/ecosystem/cli).

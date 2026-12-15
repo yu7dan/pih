@@ -1,0 +1,52 @@
+---
+title: Worktrees
+description: 'How Pih isolates tasks in real git worktrees: background creation, start-from refs, shared paths and gitignored files, cleanup, and branch preservation.'
+---
+
+import { Callout } from '@/components/docs/prose'
+
+Pih is worktree-native. A git workspace is a real `git worktree` checkout on its own branch, so Pi can work on several tasks at once without stashing or stepping on another checkout's files.
+
+## The model
+
+- A project has a **base ref** (usually `origin/main`).
+- Each worktree has a **start-from ref** — the base ref, another local branch, a specific commit, or a remote branch.
+- Each worktree has its own branch, its own files on disk, its own tabs, and its own Pi sessions.
+- Deleting a worktree removes the directory and asks before removing its branch. If git cannot remove a checkout, the workspace stays listed so you can retry or force delete.
+
+## Creating a workspace
+
+1. Pick the project and a task name (or let Pih generate one).
+2. Pick a **start-from** ref. Most of the time this is the base ref.
+3. Optionally link a pull request or issue so its state shows on the card.
+4. Choose **Start with Pi** (default) or open the empty workspace.
+
+Creation runs in the background: the dialog closes, the new workspace appears with a progress row, and you can keep working elsewhere. If creation fails, the panel shows the error with Retry.
+
+When the local base branch has commits missing from its remote, Pih may offer **Sync**: it saves those commits on a backup branch and moves the local base branch to the remote tip. Undo restores the previous base tip if it has not moved.
+
+## Shared paths and gitignored files
+
+A fresh worktree is a clean checkout, so caches, dependencies, and local secrets are missing until recreated. Pih fills the gap three ways:
+
+1. **Worktree shared paths** (per repo, in Settings → Repository): paths materialize from the primary checkout into each new worktree — APFS clone-copy on macOS when possible, otherwise symlink.
+2. **Repository config shared directories:** a committed list of gitignored directories to link into new worktrees (for example `node_modules`, `.cache`). Paths must exist in the primary checkout and be gitignored.
+3. **`.worktreeinclude`:** a list of gitignored files or directories to copy (not link) into each worktree — `.env`, local settings, and similar. Literal paths only; globs and negation are skipped with a warning.
+
+Setup scripts can run automatically on create under an approval policy, and default tabs can open with the workspace.
+
+## Review and ship from a worktree
+
+- **Review:** diff against the start-from ref, annotate lines, and send notes back to Pi.
+- **Ship:** commit, push, open a pull request, and watch checks from the workspace.
+- **Archive/delete:** remove the worktree and branch (with confirmation). If a branch may have unmerged commits, Pih can offer a review step instead of deleting it.
+
+## Worktrees and Pi
+
+A worktree is an isolation boundary for files, not a security sandbox. Pi still has access to the files and network available to its process. Pi sessions, tabs, and terminal panes stay scoped to the workspace that owns them.
+
+## Preserved branches
+
+If git refuses to delete a local branch because it may contain unmerged commits, Pih can present a review step so you can confirm deletion or keep the branch. Force delete is available as a split control with an option to remember the choice for future deletions.
+
+See [Tabs, panes, and splits](/docs/workspaces/tabs) and [Review a diff](/docs/review/diff).

@@ -18,7 +18,7 @@ function getSectionLabel(url: string): string {
 }
 
 function getFooterTag(title: string, section: string): string {
-  return `${title} - ${section} - Orca`
+  return `${title} - ${section} - Pih`
 }
 
 function getTitleFontSize(title: string): number {
@@ -86,12 +86,12 @@ export async function createDocsOgImage({ title, url }: { title: string; url: st
             justifyContent: 'center',
             width: 48,
             height: 48,
-            borderRadius: 10,
+            borderRadius: 12,
             border: '1px solid rgba(255,255,255,0.12)',
             background: '#000000'
           }}
         >
-          <img src={logoSrc} width={32} height={20} alt="" />
+          <img src={logoSrc} width={30} height={30} alt="" />
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>

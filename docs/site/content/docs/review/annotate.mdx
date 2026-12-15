@@ -1,0 +1,40 @@
+---
+title: Annotate a diff
+description: 'Leave inline comments on single or multi-line hunks in Pih’s diff viewer and send them to Pi as one line-anchored batch for revision.'
+---
+
+import { Callout } from '@/components/docs/prose'
+
+Annotate is the inline review loop for Pi-generated code: comment on exact lines, then send all notes back to Pi in one batch.
+
+## Leave a comment
+
+1. Hover any line in the diff. A **+** appears in the gutter. Drag across adjacent lines, or hold `Shift` while extending, to comment on a range inside the hunk.
+2. Click the gutter control (or press `c` with the cursor on the line).
+3. Write your feedback — Markdown is supported.
+4. Press `Enter` or `Cmd/Ctrl+Enter` to save, `Shift+Enter` for a new line, or `Esc` to cancel.
+
+Comments pin to the exact line and follow it across edits when the diff shifts.
+
+## Send the batch
+
+When your review is ready, choose **Send to agent** at the top of the diff. Pih composes one prompt with every comment, line-anchored, and opens a destination menu. Pick the workspace's Pi session (or start a new Pi session from the same menu).
+
+The **Send Review Notes to Agent** command is unbound by default; assign a shortcut under Settings → Shortcuts if you want to open the send menu from the keyboard.
+
+## Why batch
+
+Sending comments one at a time makes Pi swing back and forth. One batch keeps the feedback coherent: one revision pass, one set of edits to verify.
+
+## Reply, resolve, re-review
+
+- Comments stay pinned after Pi revises so you can verify the fix.
+- **Resolve** collapses a thread once it is handled.
+- Unresolved comments are included in the next batch when you send again.
+- Comments persist with the workspace and restore with the diff.
+
+## Related
+
+- [Diff viewer](/docs/review/diff)
+- [Commit, push, and pull requests](/docs/review/commit-push)
+- [Pi conversation](/docs/pi/conversation)

@@ -1,37 +1,46 @@
 ---
-title: What is Orca?
-description: 'Orca is the open-source desktop IDE for running Claude Code, Codex, Gemini CLI, and other coding agents side by side in isolated git worktrees.'
+title: What is Pih?
+description: 'Pih is Pi’s native desktop: a Pi-only desktop workbench built around one main Pi conversation and its artifacts, with worktrees, assistants, automations, and themes.'
 ---
 
-import { Callout, ImagePlaceholder } from '@/components/docs/prose'
+import { Callout } from '@/components/docs/prose'
 
-Orca is a desktop IDE for running multiple AI coding agents side by side. Every task gets its own git worktree, its own agent terminal, and its own browser tab — so you can fan out work across Claude Code, Codex, Cursor CLI, and friends without stashing, branch-juggling, or losing flow.
+Pih is **Pi's native desktop** (「Pi 的原生桌面端」): a native desktop app that hosts the upstream [Pi](https://github.com/earendil-works/pi) coding agent as its single engine. One main Pi conversation sits at the center, with files, diffs, previews, and results beside it. Projects and worktrees frame the work; assistants, automations, and multi-task collaboration stay one layer down.
 
-<ImagePlaceholder
-  src="/docs/videos/orca-split-screen.mp4"
-  caption="Orca main window: sidebar of worktrees, split panes with agent terminals and a diff view"
-/>
+Pih is built on **Orca (MIT)** and adapts optical UI, theme, and motion components from **Obsidian Prism (GPL-3.0-only, RMvdesi)**. The combined work is licensed **GPL-3.0-only**; see [Attribution & License](/docs/attribution).
 
-## When to use Orca
+## What Pih is
 
-- You want three agents trying the same bug in parallel and to pick the winner.
-- You want to review AI-generated diffs seriously before you ship them.
-- You already pay for Claude Code, Codex, or Cursor CLI and want one place to orchestrate them.
-- You want agents to run remotely — over SSH, on a self-hosted Orca server, or in an on-demand VM — without giving up your IDE.
-- You want an AI teammate with its own name, memory, and automations that people can reach from Slack, GitHub, or Linear. See [Bots](/docs/bots).
+- **Pi-only.** Pih runs Pi (1.7.0+) over RPC. There is no default-agent picker, no Chat-or-Terminal fork, and no removed agent to configure.
+- **Desktop-native.** Electron app for macOS, Windows, and Linux. Real workspaces on disk, real git worktrees, and a real terminal when you ask for one.
+- **Pi conversation first.** ChatGPT-style turns are the primary surface: streaming transcript, tool calls, thinking levels, steer and queued follow-ups, slash commands, `!` shell mode, Extension UI, and session restore.
+- **Artifacts beside the conversation.** Monaco, `@pierre/diffs`, file explorer, Source Control, previews, and the session tree live next to the Pi conversation, not in a separate tool.
+- **Everything else stays, one layer down.** Assistants (the Bots surface), items, automations, multi-task collaboration (orchestration and Pi subtasks), worktrees, remote hosts, and mobile pairing all remain reachable.
 
-## Who it's for
+## What Pih is not
 
-Orca is designed for people who already write code for a living and want to use AI as leverage — not as a replacement. It assumes you read diffs, care about commits, and keep a worktree tidy. If you're looking for a no-code tool, Orca is not that.
+- **Not a model.** Pih hosts Pi and uses the providers and credentials you configure for Pi.
+- **Not a hosted service.** Pih runs on your desktop by default. Remote work uses SSH hosts or a Remote Pih Server you control.
+- **Not a terminal-first IDE.** Shell execution is a desktop-native structured command card; the real terminal is available on demand.
+- **Not an official Obsidian Prism release.** Prism-derived themes and optics are adapted for Pih under GPL-3.0-only and are not endorsed by RMvdesi.
 
-## What Orca is not
+## The shape of the app
 
-- **Not a model.** Orca runs agents you already use — bring your own Claude, Codex, or OpenCode subscription.
-- **Not a git replacement.** Every worktree is a real git worktree. You can `cd` in and use plain git whenever you want.
-- **Not a hosted VPS product.** Orca runs on your desktop by default. Remote compute uses machines and cloud accounts you control — [SSH targets](/docs/ssh), [self-hosted Orca servers](/docs/remote-servers), or [Cloud VMs / per-workspace environments](/docs/ways-to-run#4-cloud-vms-per-workspace-environments).
+| Layer     | Surfaces                                                                                | Role                                                                |
+| --------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Primary   | Home, Pi conversation, composer, artifacts, session tree                                | The hero. One main Pi conversation plus its results.                |
+| Secondary | Projects, worktrees, Assistants, Items, Automations, Multi-task collaboration, Settings | Expandable layer around the conversation.                           |
+| On demand | Real terminal, browser, mobile emulator, plugins                                        | Explicit actions; never the default entry.                          |
+| Later     | Pih Mobile                                                                              | Its own Pih app in a later phase; not part of this desktop release. |
+
+## Status of Phase 2
+
+The brand, legal, and theme foundation is on `main`: GPL-3.0-only license and notices, Pi-first copy, the Pih mark, the five theme presets (Pih Monochrome + four Prism-derived presets), and the optical material token layer (P1).
+
+Motion and ambient primitives (P2), composer optics and shell command cards (P3), chat stream/artifacts/session-tree polish (P4), the secondary layer and settings (P5), and Pi-first shell hierarchy/onboarding (P6) are landing on Phase 2 branches. Where a page describes something still in flight, it says so. Existing features keep working while those packets land.
 
 <Callout title="Next steps">
-  Head to [Install](/docs/install), then walk through [Your first 3-agent
-  session](/docs/first-session) — the single most important page in these docs. When you're ready to
-  move agents off the laptop, start with [Ways to run Orca](/docs/ways-to-run).
+  Go to [Install](/docs/install), then [Start with Pi](/docs/first-session). When you want the model
+  behind the interface, read [Pi conversation](/docs/pi/conversation) and [Shell command
+  cards](/docs/pi/shell).
 </Callout>

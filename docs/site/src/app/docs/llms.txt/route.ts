@@ -1,19 +1,18 @@
 import { source } from '@/lib/source'
 import { getDocRawMarkdownPath } from '@/lib/docs-metadata'
-
-const SITE_URL = 'https://orca.dev'
+import { SITE_URL, SOURCE_REPO } from '@/lib/site'
 
 export const dynamic = 'force-static'
 
 export function GET(): Response {
   const pages = source.getPages()
   const lines: string[] = [
-    '# Orca Documentation',
+    '# Pih Documentation',
     '',
-    '> Orca is the open-source Agent Development Environment (ADE) for running Claude Code, Codex, Gemini CLI, Cursor CLI, and other coding agents side by side in isolated git worktrees.',
+    "> Pih is Pi's native desktop: a Pi-only native workbench built around one main Pi conversation and its artifacts. Built on Orca (MIT); themes and optics adapted from Obsidian Prism (GPL-3.0-only).",
     '',
     `Canonical site: ${SITE_URL}/docs`,
-    `Source repository: https://github.com/stablyai/orca/tree/main/docs/site`,
+    `Source repository: ${SOURCE_REPO}/tree/main/docs/site`,
     '',
     '## All documentation pages',
     ''

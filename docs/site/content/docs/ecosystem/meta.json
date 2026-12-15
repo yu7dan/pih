@@ -1,0 +1,5 @@
+{
+  "title": "Ecosystem & Compute",
+  "defaultOpen": true,
+  "pages": ["index", "pi-ecosystem", "settings", "cli", "remote", "mobile"]
+}

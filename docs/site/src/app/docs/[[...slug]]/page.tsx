@@ -14,8 +14,7 @@ import {
   getDocRawMarkdownPath
 } from '@/lib/docs-metadata'
 import { buildDocJsonLd, serializeJsonLd, type BreadcrumbItem } from '@/lib/docs-jsonld'
-
-const siteUrl = 'https://orca.dev'
+import { SITE_URL as siteUrl } from '@/lib/site'
 
 export function generateStaticParams() {
   return source.generateParams()
@@ -32,36 +31,34 @@ export async function generateMetadata({
     return {}
   }
   const { title, description, keywords } = page.data
-  const resolvedDescription = description ?? `${title} — Orca documentation.`
+  const resolvedDescription = description ?? `${title} — Pih documentation.`
   const ogImagePath = slug && slug.length > 0 ? `/docs/og/${slug.join('/')}` : '/docs/og'
   const lastModified = getDocLastModified(page.path).toISOString()
 
   return {
-    title: `${title} — Orca Docs`,
+    title: `${title} — Pih Docs`,
     description: resolvedDescription,
     keywords,
     alternates: { canonical: `${siteUrl}${page.url}` },
     openGraph: {
       type: 'article',
       modifiedTime: lastModified,
-      title: `${title} — Orca Docs`,
+      title: `${title} — Pih Docs`,
       description: resolvedDescription,
       url: `${siteUrl}${page.url}`,
-      siteName: 'Orca',
+      siteName: 'Pih',
       images: [
         {
           url: ogImagePath,
           width: 1200,
           height: 630,
-          alt: `${title} — Orca Docs`
+          alt: `${title} — Pih Docs`
         }
       ]
     },
     twitter: {
       card: 'summary_large_image',
-      site: '@orca_build',
-      creator: '@orca_build',
-      title: `${title} — Orca Docs`,
+      title: `${title} — Pih Docs`,
       description: resolvedDescription,
       images: [ogImagePath]
     }
@@ -141,7 +138,7 @@ export default async function DocsPage({ params }: { params: Promise<{ slug?: st
   // Only include folder crumbs that have a real URL so every non-final BreadcrumbList item has `item`.
   const hasLinkedSection = Boolean(section?.indexUrl && section.indexUrl !== page.url)
   const breadcrumbs: BreadcrumbItem[] = [
-    { name: 'Orca', url: siteUrl },
+    { name: 'Pih', url: siteUrl },
     { name: 'Docs', url: `${siteUrl}/docs` },
     ...(hasLinkedSection && section?.indexUrl
       ? [{ name: section.name, url: `${siteUrl}${section.indexUrl}` }]
@@ -153,7 +150,7 @@ export default async function DocsPage({ params }: { params: Promise<{ slug?: st
 
   const jsonLd = buildDocJsonLd({
     title: page.data.title,
-    description: page.data.description ?? `${page.data.title} — Orca documentation.`,
+    description: page.data.description ?? `${page.data.title} — Pih documentation.`,
     url: page.url,
     ogImagePath,
     dateModified: lastModified,

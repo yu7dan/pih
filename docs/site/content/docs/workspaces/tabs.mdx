@@ -1,0 +1,54 @@
+---
+title: Tabs, panes, and splits
+description: 'Arrange Pi conversations, diffs, editors, previews, and terminals in tabs and nested split panes, with quick open, pinning, and saved layouts per workspace.'
+---
+
+import { Callout } from '@/components/docs/prose'
+
+Each workspace keeps its own tabs and pane layout. Tabs group into panes; panes split into nested layouts, so the Pi conversation can sit beside a diff and a browser or terminal when a task needs it.
+
+## Tabs
+
+A tab holds one thing: a Pi conversation, an editor buffer, a diff, a browser page, a preview, or a terminal.
+
+- Drag tabs to reorder within a group or move them to another group.
+- Pin tabs you need to keep.
+- Right-click a tab to copy its tab ID (useful for scripts and agents), close siblings, or move it.
+- Hover a tab to see its full title, icon, and program.
+
+## Split panes
+
+Drag a tab to an edge of a pane to split:
+
+- **Right edge:** left/right split.
+- **Bottom edge:** top/bottom split.
+
+Splits nest. In an empty split pane, press `/` to search for a Pi session, file, or other pane to open. Closing a pane just before quitting does not resurrect it on relaunch; dragging a pane out into its own tab does not show it twice.
+
+## Pi-first ordering (Phase 2)
+
+The target order for a new tab or split is:
+
+1. **New Pi session** (primary action)
+2. Browser, file, diff, and other workspace tabs
+3. **Open terminal** (on demand, under more/advanced or explicit action)
+
+P6 is landing this ordering plus the on-demand terminal entry points. Until it merges, the existing create menu still includes terminal entries; existing terminal tabs restore as-is.
+
+## Quick open and the command palette
+
+- Jump to any workspace, tab, Pi session, or command from the command palette (`Cmd/Ctrl+J` by default for worktree/global jump, `Cmd/Ctrl+K` search in the palette).
+- Quick open searches files and folders in the active workspace.
+- Pih actions and Pi sessions lead the palette; **Open terminal** remains searchable.
+
+## Layout and restore
+
+- Each workspace remembers its tab and pane layout, including which Pi conversation was active.
+- Session restore brings back tabs and conversations after a restart; working Pi chats resume according to Settings → Chat → Behavior.
+- Placeholder tabs and empty landing panes never steal focus from the active pane.
+
+## Related
+
+- [Pi conversation](/docs/pi/conversation)
+- [Shell command cards](/docs/pi/shell) — opening a real terminal from a card or pane menu.
+- [Workspaces overview](/docs/workspaces) — how projects and worktrees scope tabs.

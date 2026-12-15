@@ -1,0 +1,38 @@
+---
+title: Session tree
+description: 'Explore Pi session branches in Pih: fork from an entry, rewind to an earlier point, label branches, and switch leaves without losing the main thread.'
+---
+
+import { Callout } from '@/components/docs/prose'
+
+Pi stores a session as a tree, not just a flat transcript. Pih exposes that tree as a calm side panel: the active path stays expanded, side branches fold under their fork, and you can move between them without leaving the conversation.
+
+## What you can do
+
+- **See branches:** the tree lists entries depth-first with the active path open. The active leaf is marked; selecting another entry moves you there.
+- **Fork from here:** creates a new branch from the selected entry. Use it to explore an alternative continuation while the original path stays intact. A top-level workspace fork can also start a fresh Pi session with captured context in a new workspace.
+- **Rewind:** return to an earlier entry on the active branch. The current leaf moves; the abandoned path stays in the tree so you can come back.
+- **Labels:** name a branch or entry so it is easy to recognize later.
+- **Switch leaf:** move the session's active leaf to another branch.
+
+## Pi 1.7.0 requirements
+
+Pih negotiates Pi's session-tree RPC capabilities at connect time. Fork, rewind, set-label, and set-leaf actions depend on Pi 1.7.0 or later. When the connected Pi build lacks a capability, Pih keeps the tree read-only for that action and explains what is unsupported instead of failing silently.
+
+## Where it lives
+
+- **Right sidebar → Session tree:** the default home, beside Files, Source Control, and artifacts.
+- **Session header / command palette:** jump to the tree or invoke fork from a reply.
+- **History:** the tree is read from Pi's own session files, so branches survive restarts and show up on other clients reading the same session.
+
+## Status and errors
+
+Tree actions show pending state on the affected row; unsupported actions explain the Pi version requirement. A fork that cannot complete keeps the original session unchanged.
+
+<Callout title="Phase 2 status">
+  P4 polishes the session tree material, iconography, and motion (spring collapse, rolling counts)
+  after the P1/P2 primitives land. The tree, fork, rewind, and labels above are available on `main`
+  with Pi 1.7.0+.
+</Callout>
+
+Next: [Workspaces and worktrees](/docs/workspaces/worktrees), [Artifacts](/docs/workspaces/artifacts).

@@ -1,0 +1,105 @@
+---
+title: Pih CLI
+description: 'Use the pih command to drive a running Pih runtime or a headless host: worktrees, terminals, files, orchestration, automations, bots, skills, pairing, and serve.'
+---
+
+import { Callout } from '@/components/docs/prose'
+
+The `pih` CLI talks to a running Pih runtime from any shell — desktop app, headless `pih serve`, or a remote host. Agents and scripts use the same commands.
+
+## Install and verify
+
+Install or register the CLI under Settings → General → Pih CLI, or build it from source with `pnpm build:cli`. On a packaged install the binary is `pih`; the dev alias is `pih-dev`.
+
+```bash
+command -v pih
+pih status --json
+```
+
+If the runtime is not running, commands that need it explain how to start Pih or `pih serve`.
+
+## Worktrees and workspaces
+
+```bash
+pih worktree ps --json
+pih worktree create --project github:yu7dan/pih --name fix-login --json
+pih worktree current --json
+pih worktree set --worktree active --comment "reproduced bug" --json
+pih worktree rm --worktree id:<id> --force --json
+```
+
+Selectors accept IDs or paths (`--worktree current`, `--worktree path:/path/to/workspace`). `pih project` manages projects and host setup.
+
+## Terminals
+
+```bash
+pih terminal list --json
+pih terminal read --json
+pih terminal send --text "pnpm test" --enter --json
+pih terminal wait --for tui-idle --timeout-ms 30000 --json
+pih terminal create --worktree path:/projects/app --command "pnpm test" --json
+pih terminal split --direction vertical --command "pnpm run dev" --json
+```
+
+`terminal send` is for shells, dev servers, and REPLs. To message another Pi session or worker, use `pih orchestration send`. Terminals created by the CLI use the internal PTY and appear as real terminal tabs; Pi chat sessions use the structured conversation.
+
+## Files and diffs
+
+Open files and diffs as tabs in their workspace from a shell. Add `--focus` to bring the tab to the front:
+
+```bash
+pih file open src/App.tsx
+pih file diff src/App.tsx --staged
+pih file open-changed --mode both
+```
+
+Use `--worktree <selector>` when the shell's current directory is not inside the target workspace.
+
+## Orchestration
+
+Structured multi-task collaboration: runs, tasks, dispatches, supervised Pi workers, messages, and decision gates.
+
+```bash
+pih orchestration run-create --objective "Split checkout QA and summarize blockers"
+pih orchestration task-create --spec "Audit billing settings" --task-title "Billing audit"
+pih orchestration worker-start --task <taskId> --worktree current --agent pi
+pih orchestration send --to orca_session_id:<id> --subject "Status" --body "Ready for review"
+```
+
+`worker-start` accepts `--spec <text>` to create a task inline, `--worktree new-child` to start a worker in a new worktree, and `--model <provider/id>` / `--effort <level>` for Pi. See [Multi-task collaboration](/docs/assistants/collaboration).
+
+## Automations
+
+```bash
+pih automations create \
+  --name "Weekday triage" \
+  --trigger weekdays \
+  --time 09:00 \
+  --provider pi \
+  --prompt "Triage new issues and summarize blockers" \
+  --repo my-repo \
+  --disabled \
+  --json
+
+pih automations runs --id <automationId> --json
+```
+
+Use `--disabled` while tuning, `--precheck <command>` to gate scheduled runs, and `--workspace active` to run in an existing workspace. See [Automations](/docs/assistants/automations).
+
+## Assistants and pairing
+
+- `pih bot` manages assistants (list, chats, connectors, reply).
+- `pih pair` creates a pairing offer for a phone or browser client.
+- `pih serve` runs a headless runtime with pairing, project roots, and optional supervision.
+- `pih plugin`, `pih skill`, `pih env`, and `pih diagnostics` cover plugins, skills, environments, and host checks.
+
+## Output
+
+Every command prints a short view with IDs and next steps; `--json` prints one compact JSON object (`{"ok":true,"result":{...}}`), and `--full --json` prints the complete record. Failed or unconfirmed outcomes exit non-zero and write `error: <code>: <message>` to stderr.
+
+## Related
+
+- [Multi-task collaboration](/docs/assistants/collaboration)
+- [Automations](/docs/assistants/automations)
+- [Remote hosts and servers](/docs/ecosystem/remote)
+- [Settings](/docs/ecosystem/settings)

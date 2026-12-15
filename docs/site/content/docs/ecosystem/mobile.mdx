@@ -1,0 +1,26 @@
+---
+title: Mobile (later)
+description: 'Pih Mobile will be its own app in a later phase. The current mobile code carries legacy branding and is not part of this desktop release.'
+---
+
+import { Callout } from '@/components/docs/prose'
+
+Mobile is **deferred** in Phase 2. It will later become its own **Pih Mobile** app, with its own name, bundle identifiers, icons, pairing copy, and store metadata.
+
+## Current state
+
+- The `mobile/` code in the repository still carries legacy identifiers and assets. Do not treat it as a Pih release.
+- The desktop app's Remote Pih Server and pairing surfaces exist for future clients, but the mobile reskin is not part of this release.
+- Phase 2 P8 (deferred) covers the mobile rename and reskin: `mobile/app.json`, icons and splash, permission prompts, pairing copy, i18n, store listings, and screenshots.
+
+<Callout title="GPL-3.0-only">
+  If future Pih Mobile reuses Prism-derived code, that distribution is GPL-3.0-only with complete
+  corresponding source and notices, and needs a store-compliance and legal review before release.
+</Callout>
+
+## What exists on desktop today
+
+- Remote Pih Servers can be paired with browser clients; headless `pih serve` and pairing commands are available.
+- Mobile-specific settings live under Settings → Mobile; they are not part of primary onboarding.
+
+See [Remote hosts and servers](/docs/ecosystem/remote) and [Pih CLI](/docs/ecosystem/cli).

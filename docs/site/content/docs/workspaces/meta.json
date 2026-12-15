@@ -1,0 +1,5 @@
+{
+  "title": "Workspaces & Artifacts",
+  "defaultOpen": true,
+  "pages": ["index", "worktrees", "tabs", "files", "artifacts"]
+}

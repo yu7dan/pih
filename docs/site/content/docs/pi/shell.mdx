@@ -1,0 +1,55 @@
+---
+title: Shell command cards
+description: 'Pih presents shell execution as structured command cards with output, exit code, duration, and an explicit Open in terminal action. The real terminal is on demand.'
+---
+
+import { Callout } from '@/components/docs/prose'
+
+Pih is desktop-first, not terminal-first. Shell execution is a desktop-native structured object — a **command card** — powered by Pi's RPC bash tool and the internal PTY. A full terminal stays available on demand when you need an interactive shell.
+
+## Command cards
+
+A command card contains:
+
+- **Command line** in monospace, with the shell context when relevant.
+- **Status:** running, exit code, failed, or cancelled. Status is shown only from real result data.
+- **Duration** and a short summary.
+- **Output body:** streamed while running, then final. stderr is distinguished from stdout; long logs clamp with expand/collapse.
+- **Actions:** copy, cancel while running, dismiss, and **Open in terminal / Switch to terminal**.
+
+Cards are triggered by Pi's shell tool calls and by composer **`!` shell mode** (shown with the Shell pill). Multiple commands appear as stacked cards or grouped results in the turn, not as an xterm surface.
+
+<Callout title="Phase 2 status">
+  P3 owns the shared command-card primitive and P6 wires the Open/Switch-to-terminal entry points
+  across the pane menu, command palette, and shortcut. On `main` today, the shell result row already
+  shows command, output, running state, and dismiss; the expanded card anatomy and P6 entry points
+  are landing on Phase 2 branches.
+</Callout>
+
+## Open a terminal when you need one
+
+The real terminal is a full PTY pane with every existing feature: tabs, splits, shells, search, links, quick commands, OSC 52, remote/SSH/WSL parity, and worker terminal integration. It is not the default new-tab item, not the landing hero, and not part of primary onboarding.
+
+Entry points:
+
+1. **Open in terminal / Switch to terminal** on a shell command card.
+2. Session or pane header menu → **Open in terminal**.
+3. Command palette → **Open terminal**.
+4. The `tab.newTerminal` shortcut (documented under Settings → Shortcuts).
+5. Settings → Terminal (advanced) for shell defaults, fonts, themes, and clipboard behavior.
+6. Terminal tabs that were already open restore as they are.
+
+Bots, workers, approvals, and other PTY-dependent features keep using the internal PTY unchanged; the terminal policy changes exposure and ordering, not capability.
+
+## Shell configuration
+
+- **Default shell:** Settings → Terminal → Terminal shell (PowerShell, Command Prompt, or WSL on Windows; system shell or custom on Unix).
+- **Themes:** Pih ships terminal themes and imports Ghostty and Warp themes.
+- **Bold text in bright colors**, cursor style, padding, and scrollback behave as configured.
+- **Link actions:** a plain click on a terminal link opens a compact action popover (open in Pih browser, system browser, copy link). Modifier-click opens directly.
+
+## Related
+
+- [Pi conversation](/docs/pi/conversation) — where shell cards appear in the timeline.
+- [Tabs, panes, and splits](/docs/workspaces/tabs) — arranging the conversation, diff, and terminal side by side.
+- [Settings](/docs/ecosystem/settings) — Terminal settings are in the advanced section.

@@ -1,0 +1,88 @@
+---
+title: Settings
+description: 'Reference for Pih Settings: General, Appearance and theme presets, Chat, Git, Terminal (advanced), Quick Commands, Agents, Pi Ecosystem, Assistants, Automations, Shortcuts, and About.'
+---
+
+import { Callout } from '@/components/docs/prose'
+
+Settings opens from the app menu or `Cmd/Ctrl+,`. Every pane is searchable: type a keyword to jump to a section or control. Feature pages link to the relevant pane.
+
+## General
+
+- **Pih CLI** — register or inspect the `pih` command for shells and agents.
+- **Updates** — choose Off, Check, or Install and an update delay. Update checks follow the stable channel; prerelease builds use their own channel.
+- **Open in menu** — choose which external editors appear on the workspace **Open in** menu.
+- **UI zoom**, **default new-workspace name**, **editor defaults** (word wrap, format on save, final newline, end of line), **Markdown view**, preview tabs, and diff unchanged-region folding.
+- **Language** — System, English, 简体中文, 繁體中文, 한국어, 日本語, Español, Français, Português (Brasil), Русский, Türkçe, Deutsch.
+
+## Appearance
+
+- **Theme** — **Pih Monochrome** (default) plus four selectable presets: **Obsidian Dark**, **Warm Charcoal**, **Daylight Crystal**, and **Warm Alabaster**. The four presets are adapted from Obsidian Prism (GPL-3.0-only, RMvdesi); the attribution note appears in Appearance and About.
+- **Optical materials** — Pih's P1 optical tokens control glass/frost, light edge, smoked surfaces, rims, and cut crystal. Blur stays on floating surfaces and the composer; reduced transparency and reduced effects make surfaces solid.
+- **Fonts and density** — UI font family, editor font override, minimap, status bar segments and usage display, app icon variant.
+- **Workspace cards** — minimal or review-focused card style.
+- **Motion (P2, landing)** — the motion tier control (`off`, `subtle`, `standard`, `ultra`) arrives with P2. The default tier is `standard`; ambient ripple and companions stay opt-in and reduced motion always wins.
+
+## Chat UI
+
+- **Behavior** — queue follow-ups, scroll position on send, idle stop, resume working chats after restart, and automatic continuation when a usage limit resets.
+- **Agents** — Pi is the only engine; there is no per-agent Chat/CLI picker for removed agents.
+- **Appearance** — chat font, text size, code text size, line height, width, and contrast; **Match terminal interface** follows your terminal font and colors.
+- **Inline visuals** — let Pi draw charts, diagrams, and mockups in replies.
+- **Chat naming** — how new chats get their titles.
+
+## Git
+
+- Default base ref resolver, commit signing, editor for external git tools, branch rename behavior, GitHub API budget and rate-limit status.
+
+## Terminal (advanced)
+
+The real terminal is on demand, but its settings remain first-class when you need them:
+
+- **Shell** — default shell for new terminal tabs; custom arguments on Unix; PowerShell/CMD/WSL on Windows.
+- **Appearance** — font, theme (including importing Ghostty and Warp themes), cursor style, padding, bold-as-bright.
+- **Behavior** — running terminal limit, OSC 52 clipboard writes (on by default), quick commands, link actions.
+- **Terminal entry** — open a terminal from a shell command card, pane/session menu, command palette, `tab.newTerminal`, or this settings pane.
+
+## Quick Commands
+
+Saved terminal commands and prompt presets, scoped globally or to a project. Each row copies its command body; the same list syncs to paired mobile clients when available.
+
+## Agents (Pi)
+
+- **Pi installation** — version and path of the Pi CLI on each host (1.7.0+ required).
+- **Launch defaults** — override Pi's command, arguments, and environment per host.
+- **Permissions** — approval behavior for new Pi sessions. Existing chats keep their current mode.
+- **Folder trust** — whether a repository is trusted for Pi or Pi asks per session.
+- **Keep computer awake** — when Pi is working or always.
+- **Session history** — session restore and history controls.
+
+## Pi Ecosystem
+
+Providers and auth, Skills, Extensions, Prompts, and Themes. See [Pi Ecosystem](/docs/ecosystem/pi-ecosystem).
+
+## MCP servers
+
+One MCP server list per host: add a server once, sign in once, and choose which Pi sessions and workspaces receive it. Changes apply to new sessions.
+
+## Assistants, Orchestration, Automations
+
+Secondary sections for the assistant/automation surfaces: enable assistants, connector settings, orchestration defaults (nested worker depth), and automation settings. See [Assistants](/docs/assistants), [Automations](/docs/assistants/automations), and [Multi-task collaboration](/docs/assistants/collaboration).
+
+## Browser, Notifications, Shortcuts, Integrations, Remote
+
+- **Browser** — profiles, password manager, design mode, link routing, default search engine.
+- **Notifications** — desktop notifications for Pi and terminal events.
+- **Shortcuts** — remap bindings; the label always matches the platform binding. `tab.newTerminal` opens the real terminal.
+- **Integrations** — GitHub and other provider connections.
+- **Remote Pih Servers** and **SSH** — see [Remote hosts and servers](/docs/ecosystem/remote).
+
+## About
+
+Shows the Pih version, the tagline **Pi's native desktop** / 「Pi 的原生桌面端」, and the legal attribution: Orca (MIT), Obsidian Prism (GPL-3.0-only, RMvdesi), and links to `LICENSE`, `NOTICE`, `THIRD_PARTY_NOTICES.md`, and the Prism origin manifest. See [Attribution & License](/docs/attribution).
+
+<Callout title="Phase 2 status">
+  The theme picker and optical material tokens are landed (P1). Motion tiers are landing with P2. P5
+  moves Assistants/Orchestration/Automations/Terminal into secondary/advanced sections; the panes
+  described above exist on `main` today with their current ordering.
+</Callout>

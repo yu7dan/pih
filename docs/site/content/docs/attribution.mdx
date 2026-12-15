@@ -1,0 +1,44 @@
+---
+title: Attribution and license
+description: 'Pih is a GPL-3.0-only combined work built on Orca (MIT), with optical and theme components adapted from Obsidian Prism (GPL-3.0-only, RMvdesi), hosting Pi as a separate upstream project.'
+---
+
+import { Callout } from '@/components/docs/prose'
+
+## Combined license
+
+Pih is licensed as a combined work under **GPL-3.0-only**. Complete corresponding source is available at [github.com/yu7dan/pih](https://github.com/yu7dan/pih).
+
+Files: [LICENSE](https://github.com/yu7dan/pih/blob/main/LICENSE), [NOTICE](https://github.com/yu7dan/pih/blob/main/NOTICE), [THIRD_PARTY_NOTICES.md](https://github.com/yu7dan/pih/blob/main/THIRD_PARTY_NOTICES.md).
+
+## Orca (MIT)
+
+Pih is built on **Orca (MIT)** — [github.com/stablyai/orca](https://github.com/stablyai/orca), Copyright (c) 2026 Lovecast Inc. Orca's MIT license text is preserved in `THIRD_PARTY_NOTICES.md`. Orca's MIT terms are compatible with the GPL-3.0-only combined work; Orca's copyright and permission notice remains in the distribution.
+
+## Obsidian Prism (GPL-3.0-only)
+
+Optical UI, theme, motion, and companion components are adapted from **Obsidian Prism (GPL-3.0-only)** by **RMvdesi** — [github.com/RMvdesi/obsidian-prism](https://github.com/RMvdesi/obsidian-prism), inspected at commit `41c40706f41fc8d17abb132ff6c3e167800d33c9` (v1.1.0-beta.5).
+
+- The combined Pih distribution remains GPL-3.0-only with complete corresponding source publicly available.
+- `NOTICE` preserves Prism's required clauses: copyleft/source availability, attribution to Obsidian Prism and RMvdesi, modification marking, and non-endorsement.
+- Every adapted Prism file carries a modification header with origin, copyright, license, date, and change summary; all adapted files are listed in `docs/PRISM_ORIGIN.md`.
+- Prism's absorbed MIT components and design credits are carried forward in `THIRD_PARTY_NOTICES.md`.
+
+**Non-endorsement:** Pih is not an official Obsidian Prism release and is not endorsed by RMvdesi. "Obsidian Prism" and "RMvdesi" are used only for truthful attribution and are not used to promote or misrepresent Pih.
+
+## Pi upstream
+
+[Pi](https://github.com/earendil-works/pi) is a separate upstream project that Pih hosts. Pih does not claim ownership of Pi, and Pi's own license applies to Pi itself. Pih does not bundle Pi or replace its provider configuration.
+
+## Bundled third-party components
+
+Bundled third-party licenses (for example ripgrep, heic-to, emojibase-data, scowl, shadcn, and the Geist font used by the docs site) live under `resources/licenses/**` and `docs/site/THIRD_PARTY_NOTICES.md`. They are preserved in the distribution.
+
+## In the app
+
+**Settings → About** shows the Pih version, the tagline **Pi's native desktop** / 「Pi 的原生桌面端」, and the same attribution links with a legal notice note. Help menu links point to Pih releases, the Pih repository, Pi documentation, and the legal files.
+
+<Callout title="Public source">
+  Pih stays public so every distributed build can satisfy GPL-3.0-only source availability. Future
+  Pih Mobile distributions that reuse Prism-derived code follow the same rule.
+</Callout>

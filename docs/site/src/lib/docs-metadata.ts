@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { docsVersioning } from '../../versioning.config'
+import { SITE_URL, sourceFileUrl } from './site'
 
 const docsRoot = join(/*turbopackIgnore: true*/ process.cwd(), 'content', 'docs')
 const lastModifiedCache = new Map<string, Date>()
@@ -11,7 +12,7 @@ function resolveDocFilePath(relativePath: string): string {
 }
 
 export function getDocGithubEditUrl(relativePath: string): string {
-  return `https://github.com/stablyai/orca/blob/main/docs/site/${docsVersioning.current.sourceDir}/${relativePath}`
+  return sourceFileUrl(relativePath)
 }
 
 export function getDocRawMarkdownPath(slug?: string[]): string {
@@ -70,7 +71,7 @@ export function readCleanDocMarkdown(relativePath: string, title: string, url: s
     .replace(/\n{3,}/g, '\n\n')
     .trim()
 
-  return `# ${title}\n\nSource: https://orca.dev${url}\n\n${cleaned}\n`
+  return `# ${title}\n\nSource: ${SITE_URL}${url}\n\n${cleaned}\n`
 }
 
 export type FaqItem = {
@@ -128,3 +129,6 @@ export function extractFaqItems(relativePath: string): FaqItem[] {
 
   return items
 }
+
+// Keep the versioning config referenced so docs version paths stay in sync with link generation.
+export const docsSourceDir = docsVersioning.current.sourceDir

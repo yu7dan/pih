@@ -1,21 +1,15 @@
 import type { FaqItem } from './docs-metadata'
-
-const SITE_URL = 'https://orca.dev'
+import { LICENSE_URL, PI_REPO, RELEASES_URL, SITE_URL, SOURCE_REPO } from './site'
 
 const ORGANIZATION = {
   '@type': 'Organization',
-  name: 'Stably AI',
-  legalName: 'Lovecast Inc. d/b/a Stably AI',
-  url: 'https://stably.ai',
+  name: 'Pih Contributors',
+  url: SOURCE_REPO,
   logo: {
     '@type': 'ImageObject',
     url: `${SITE_URL}/docs/logo.svg`
   },
-  sameAs: [
-    'https://github.com/stablyai/orca',
-    'https://x.com/orca_build',
-    'https://discord.gg/fzjDKHxv8Q'
-  ]
+  sameAs: [SOURCE_REPO, PI_REPO]
 } as const
 
 export type BreadcrumbItem = {
@@ -74,7 +68,7 @@ export function buildDocJsonLd({
       publisher: ORGANIZATION,
       isPartOf: {
         '@type': 'WebSite',
-        name: 'Orca Docs',
+        name: 'Pih Docs',
         url: `${SITE_URL}/docs`
       }
     }
@@ -83,14 +77,14 @@ export function buildDocJsonLd({
   if (isIndexPage) {
     graph.push({
       '@type': 'SoftwareApplication',
-      name: 'Orca',
+      name: 'Pih',
       applicationCategory: 'DeveloperApplication',
       operatingSystem: 'macOS, Windows, Linux',
-      url: SITE_URL,
-      downloadUrl: `${SITE_URL}/download`,
-      license: 'https://github.com/stablyai/orca/blob/main/LICENSE',
+      url: SOURCE_REPO,
+      downloadUrl: RELEASES_URL,
+      license: LICENSE_URL,
       description:
-        'Orca is the open-source Agent Development Environment (ADE) for running Claude Code, Codex, Gemini CLI, Cursor CLI, and other coding agents in parallel across isolated git worktrees.',
+        "Pih is Pi's native desktop: a Pi-only native workbench built around one main Pi conversation and its artifacts.",
       offers: {
         '@type': 'Offer',
         price: '0',
