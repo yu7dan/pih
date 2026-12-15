@@ -1,6 +1,10 @@
 import { defineFixture } from '../../../component-fixtures/component-fixture'
 import { summarizeContextUsage } from '../../../../../shared/native-chat/native-chat-context-usage-summary'
 import { NativeChatContextUsageRing } from './NativeChatContextUsageRing'
+import {
+  OpticalFixtureFrame,
+  type OpticalFixtureTheme
+} from '../composer/optical/native-chat-optical-fixture-frame'
 
 const usage = summarizeContextUsage({
   usedTokens: 607_700,
@@ -50,3 +54,42 @@ export const percentOnly = defineFixture({
     frame.querySelector<HTMLButtonElement>('button[data-native-chat-context-usage]')?.click()
   }
 })
+
+function vialThemeFixture(theme: OpticalFixtureTheme) {
+  const samples = [
+    summarizeContextUsage({
+      usedTokens: 18_600,
+      windowTokens: 200_000,
+      percentage: 9,
+      estimated: false,
+      categories: []
+    }),
+    usage,
+    summarizeContextUsage({
+      usedTokens: 188_000,
+      windowTokens: 200_000,
+      percentage: 94,
+      estimated: false,
+      categories: []
+    })
+  ]
+  return defineFixture({
+    width: 360,
+    render: () => (
+      <OpticalFixtureFrame theme={theme}>
+        <div className="flex h-40 items-end justify-end gap-2">
+          {samples.map((sample) => (
+            <NativeChatContextUsageRing key={sample.percentage} usage={sample} />
+          ))}
+        </div>
+      </OpticalFixtureFrame>
+    )
+  })
+}
+
+export const monochromeDark = vialThemeFixture('monochrome-dark')
+export const monochromeLight = vialThemeFixture('monochrome-light')
+export const obsidianDark = vialThemeFixture('obsidian-dark')
+export const warmCharcoal = vialThemeFixture('warm-charcoal')
+export const daylightCrystal = vialThemeFixture('daylight-crystal')
+export const warmAlabaster = vialThemeFixture('warm-alabaster')
