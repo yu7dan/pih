@@ -1,6 +1,8 @@
 import * as React from 'react'
 
-import { usePrefersReducedMotion } from '@/hooks/theme/usePrefersReducedMotion'
+import { readPrefersReducedMotion, supportsLinearCss } from '@/lib/motion/environment'
+import { springLinear } from '@/lib/motion/spring'
+import { useMotionPreferences } from './use-motion-tier'
 import { cn } from '@/lib/class-names'
 
 const INDICATOR_VARIANT_CLASSES = {
@@ -40,13 +42,6 @@ function readCssEasing(el: HTMLElement, property: string, fallback: string): str
     return fallback
   }
   return getComputedStyle(el).getPropertyValue(property).trim() || fallback
-}
-
-function prefersReducedMotionNow(): boolean {
-  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-    return false
-  }
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
 /** Geometry of the active item relative to the indicator's padding box. */
@@ -114,7 +109,8 @@ function SlidingIndicator({
   const geometryRef = React.useRef<IndicatorGeometry | null>(null)
   const frameRef = React.useRef<number | null>(null)
   const mountedRef = React.useRef(false)
-  const reduced = usePrefersReducedMotion()
+  const { motionTier } = useMotionPreferences()
+  const reduced = motionTier === 'off'
 
   const measure = React.useCallback(
     (animate: boolean): void => {
@@ -165,7 +161,7 @@ function SlidingIndicator({
         !previous ||
         reduced ||
         offscreen ||
-        prefersReducedMotionNow() ||
+        readPrefersReducedMotion() ||
         typeof indicator.animate !== 'function'
       ) {
         return
@@ -176,12 +172,15 @@ function SlidingIndicator({
       if (fromTransform === finalTransform) {
         return
       }
-      const duration = readCssNumber(indicator, '--motion-duration-base', 180)
-      const easing = readCssEasing(
-        indicator,
-        '--motion-ease-spring-soft',
-        'cubic-bezier(0.22, 1, 0.36, 1)'
-      )
+      const spring = motionTier === 'subtle' ? null : springLinear({ preset: 'indicator' })
+      const duration = spring
+        ? spring.durationMs
+        : readCssNumber(indicator, '--motion-duration-fast', 120)
+      const easing = spring
+        ? supportsLinearCss()
+          ? spring.easing
+          : readCssEasing(indicator, '--motion-ease-spring-soft', 'cubic-bezier(0.22, 1, 0.36, 1)')
+        : readCssEasing(indicator, '--motion-ease-out', 'ease-out')
       try {
         indicator.animate([{ transform: fromTransform }, { transform: finalTransform }], {
           duration,
@@ -191,7 +190,7 @@ function SlidingIndicator({
         // Older engines reject linear() easings; the final geometry is already applied.
       }
     },
-    [activeSelector, containerRef, disabled, inset, reduced, variant]
+    [activeSelector, containerRef, disabled, inset, motionTier, reduced, variant]
   )
 
   React.useLayoutEffect(() => {

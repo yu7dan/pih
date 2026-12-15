@@ -1,6 +1,6 @@
 import * as React from 'react'
 
-import { usePrefersReducedMotion } from '@/hooks/theme/usePrefersReducedMotion'
+import { useMotionPreferences } from './use-motion-tier'
 import { cn } from '@/lib/class-names'
 
 const DIGITS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'] as const
@@ -25,7 +25,7 @@ function RollingCount({
   className,
   ...props
 }: RollingCountProps): React.JSX.Element {
-  const reduced = usePrefersReducedMotion()
+  const { reducedMotion: reduced } = useMotionPreferences()
   const formatted = format(value)
 
   if (reduced) {

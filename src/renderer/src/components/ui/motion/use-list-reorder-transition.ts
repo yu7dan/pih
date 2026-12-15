@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { flushSync } from 'react-dom'
 
-import { readPrefersReducedMotion } from '@/hooks/theme/usePrefersReducedMotion'
+import { readMotionTier } from '@/lib/motion/environment'
 
 type ViewTransitionContainer = HTMLElement & {
   startViewTransition?: Document['startViewTransition']
@@ -45,7 +45,7 @@ export function startListReorderTransition(
   if (
     !viewport?.startViewTransition ||
     viewport.ownerDocument.hidden ||
-    readPrefersReducedMotion() ||
+    readMotionTier() === 'off' ||
     viewport.closest('[data-animation-offscreen], [data-row-offscreen]')
   ) {
     update()

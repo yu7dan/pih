@@ -15,6 +15,7 @@ export type AmbientEnvironmentHandlers = {
   onResize: (width: number, height: number) => void
   onPointerMove: (x: number, y: number) => void
   onPointerDown: (x: number, y: number) => void
+  onPreferencesChange: () => void
 }
 
 export type AmbientEnvironmentOptions = {
@@ -44,6 +45,17 @@ export function bindAmbientEnvironment(options: AmbientEnvironmentOptions): () =
   }
   let intersectionObserver: IntersectionObserver | null = null
   let resizeObserver: ResizeObserver | null = null
+  const onPreferencesChange = (): void => handlers.onPreferencesChange()
+  const media = win?.matchMedia?.('(prefers-reduced-motion: reduce)')
+  media?.addEventListener?.('change', onPreferencesChange)
+  const mutationObserver =
+    typeof MutationObserver === 'function' && doc?.documentElement
+      ? new MutationObserver(onPreferencesChange)
+      : null
+  mutationObserver?.observe(doc!.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-motion-tier', 'data-ambient-tier', 'data-reduce-effects']
+  })
 
   doc?.addEventListener('visibilitychange', onVisibility)
   if (options.pauseOnBlur) {
@@ -83,6 +95,8 @@ export function bindAmbientEnvironment(options: AmbientEnvironmentOptions): () =
       canvas.removeEventListener('pointermove', onPointerMove)
       canvas.removeEventListener('pointerdown', onPointerDown)
     }
+    media?.removeEventListener?.('change', onPreferencesChange)
+    mutationObserver?.disconnect()
     intersectionObserver?.disconnect()
     intersectionObserver = null
     resizeObserver?.disconnect()

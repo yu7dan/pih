@@ -105,10 +105,10 @@ export function computeCaretBox(input: CaretBoxInput): CaretBox {
     editorRight > 0 && hostRight > 0 ? Math.min(editorRight, hostRight) : editorRight || hostRight
   const clipLeft = host && hostWidth > 4 ? Math.max(editorLeft, hostLeft) : editorLeft
 
-  const source = !isEmpty && rangeRect && rangeRect.height > 0 ? rangeRect : null
+  const source = !isEmpty && rangeRect && (rangeRect.height ?? 0) > 0 ? rangeRect : null
   let left = source ? source.left : editorLeft + metrics.paddingLeft
   let top = source ? source.top : editorRect.top + metrics.emptyTop
-  let height = Math.min(metrics.ghostHeight, source?.height || metrics.ghostHeight)
+  let height = Math.min(metrics.ghostHeight, source?.height ?? metrics.ghostHeight)
 
   if (scrollHeight > editorHeight + 2) {
     const editorTop = editorRect.top

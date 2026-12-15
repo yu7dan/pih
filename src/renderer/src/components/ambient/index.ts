@@ -1,3 +1,4 @@
+// Ported from Obsidian Prism (commit 41c40706, v1.1.0-beta.5, GPL-3.0-only, RMvdesi) — Modified for Pih on 2026-12-15
 export { AmbientCanvas, type AmbientCanvasProps } from './AmbientCanvas'
 export {
   bindAmbientEnvironment,

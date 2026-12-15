@@ -41,8 +41,7 @@ export function createAmbientController(options: AmbientControllerOptions): Ambi
         win?.cancelAnimationFrame?.(id)
       }
     })
-  const createEngine = options.engineFactory ?? createAmbientEngine
-  const engine = createEngine({
+  const engine = (options.engineFactory ?? createAmbientEngine)({
     canvas: options.canvas,
     dark: options.dark,
     palette: options.palette,
@@ -261,7 +260,8 @@ export function createAmbientController(options: AmbientControllerOptions): Ambi
         if (interactive && state === 'running') {
           engine.disturb(x, y)
         }
-      }
+      },
+      onPreferencesChange: refresh
     }
   })
 

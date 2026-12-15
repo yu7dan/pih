@@ -27,7 +27,7 @@ export type StreamFadeController = {
 }
 
 function defaultBackend(): StreamHighlightBackend | null {
-  const scope = globalThis as {
+  const scope = globalThis as unknown as {
     CSS?: { highlights?: StreamHighlightBackend }
     Highlight?: new () => StreamHighlightBucket
   }
@@ -76,7 +76,8 @@ export function createStreamFadeController(options: StreamFadeOptions = {}): Str
         cancelAnimationFrame(id)
       }
     })
-  const scheduleTimeout = options.setTimeout ?? ((callback, ms) => setTimeout(callback, ms))
+  const scheduleTimeout =
+    options.setTimeout ?? ((callback, ms) => setTimeout(callback, ms) as unknown as number)
   const cancelTimeout = options.clearTimeout ?? ((id: number) => clearTimeout(id))
   const isEnabled = (): boolean => !disposed && (options.isEnabled ? options.isEnabled() : true)
   const resolveBackend = (): StreamHighlightBackend | null =>

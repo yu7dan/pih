@@ -171,9 +171,11 @@ export function animateSpring(
       ? Math.max(16, Math.round(Number(options.durationMs)))
       : solved!.durationMs
   const easing = subtle ? 'ease-out' : supportsLinearCss() ? solved!.easing : FALLBACK_BEZIER
+  const firstKeyframe = Array.isArray(keyframes) ? keyframes[0] : undefined
+  const lastKeyframe = Array.isArray(keyframes) ? keyframes.at(-1) : undefined
   const useKeyframes =
-    subtle && Array.isArray(keyframes) && keyframes.length > 2
-      ? [keyframes[0], keyframes.at(-1)]
+    subtle && Array.isArray(keyframes) && keyframes.length > 2 && firstKeyframe && lastKeyframe
+      ? [firstKeyframe, lastKeyframe]
       : keyframes
   const delay = Math.max(0, Number(options.delay) || 0)
   const animate = (element as HTMLElement).animate
