@@ -89,7 +89,7 @@ Notes:
 - `pnpm dev` starts the Electron dev build and prints a per-worktree profile and ports. Run agent-launched or scripted checks with `ORCA_BACKGROUND_LAUNCH=1` so windows never steal focus.
 - `pnpm build:electron-vite` builds only the main/preload/renderer bundles. Platform packaging uses `pnpm build:mac`, `pnpm build:win`, or `pnpm build:linux`.
 - Prebuilt installers, when published, live on [GitHub Releases](https://github.com/yu7dan/pih/releases).
-- Pi CLI and provider setup are covered in [Settings → Pi Ecosystem](docs/site/content/ecosystem/pi-ecosystem.mdx) and [Install](docs/site/content/install.mdx) in the docs source.
+- Pi CLI and provider setup are covered in [Settings → Pi Ecosystem](docs/site/content/docs/ecosystem/pi-ecosystem.mdx) and [Install](docs/site/content/docs/install.mdx) in the docs source.
 
 ## Documentation
 

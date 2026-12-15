@@ -89,7 +89,7 @@ pnpm build   # 桌面构建：类型检查、打包与原生部分
 - `pnpm dev` 启动 Electron 开发构建，并打印当前工作树的配置目录与端口。脚本或智能体启动应用时请设置 `ORCA_BACKGROUND_LAUNCH=1`，避免抢焦点。
 - `pnpm build:electron-vite` 只构建 main/preload/renderer 打包产物；平台打包使用 `pnpm build:mac`、`pnpm build:win` 或 `pnpm build:linux`。
 - 已发布的安装包（如有）见 [GitHub Releases](https://github.com/yu7dan/pih/releases)。
-- Pi CLI 与 Provider 配置见文档站源码中的 [安装](site/content/install.mdx) 与 [Pi 生态](site/content/ecosystem/pi-ecosystem.mdx)。
+- Pi CLI 与 Provider 配置见文档站源码中的 [安装](site/content/docs/install.mdx) 与 [Pi 生态](site/content/docs/ecosystem/pi-ecosystem.mdx)。
 
 ## 文档
 
