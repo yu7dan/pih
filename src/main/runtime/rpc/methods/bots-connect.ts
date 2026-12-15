@@ -56,7 +56,7 @@ export const BOT_CONNECT_METHODS = [
     handler: async ({ source, result }, context) => {
       assertConnectSourceAllowed(source)
       if (!CONNECTOR_CONNECT_CODE_PATTERN.test(result)) {
-        throw new InvalidArgumentError('That is not an Orca connect link.')
+        throw new InvalidArgumentError('That is not a Pih connect link.')
       }
       context.runtime.bots.assertEnabled()
       return { ok: false as const, error: BOT_SLACK_DESKTOP_ERRORS.signedOut }

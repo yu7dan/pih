@@ -84,9 +84,7 @@ export async function requestAutomationDispatch(
   const expectedDestination = expectedTarget.ok ? destination(expectedTarget) : undefined
   const readRun = (): AutomationRun => {
     if (!ctx.isActive()) {
-      throw new AutomationDispatchCancelledError(
-        'Orca stopped before this automation could launch.'
-      )
+      throw new AutomationDispatchCancelledError('Pih stopped before this automation could launch.')
     }
     const current = ctx.store.listAutomationRuns(automation.id).find((entry) => entry.id === run.id)
     if (!current || !ctx.store.listAutomations().some((entry) => entry.id === automation.id)) {

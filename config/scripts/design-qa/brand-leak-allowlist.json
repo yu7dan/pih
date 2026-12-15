@@ -16,6 +16,10 @@
     {
       "pattern": "^src/main/isolation/",
       "reason": "Isolation tests guard legacy identifiers explicitly"
+    },
+    {
+      "pattern": "\\.test-fixture\\.[cm]?[jt]sx?$",
+      "reason": "Test fixture modules are not user-facing copy"
     }
   ],
   "pathAllowlist": [
@@ -65,13 +69,53 @@
     }
   ],
   "stringPatterns": [
-    { "pattern": "orca-plugin\\.json", "reason": "Real plugin manifest filename" },
-    { "pattern": "orca-catalog\\.json", "reason": "Real plugin catalog filename" },
-    { "pattern": "github\\.com/stablyai/orca", "reason": "Upstream attribution URL" },
-    { "pattern": "stablyai/orca", "reason": "Upstream attribution URL" },
     {
-      "pattern": "~/\\.orca-remote/",
+      "pattern": "orca-plugin\\.json",
+      "reason": "Real plugin manifest filename"
+    },
+    {
+      "pattern": "orca-catalog\\.json",
+      "reason": "Real plugin catalog filename"
+    },
+    {
+      "pattern": "github\\.com/stablyai/orca",
+      "reason": "Upstream attribution URL"
+    },
+    {
+      "pattern": "stablyai/orca",
+      "reason": "Upstream attribution URL"
+    },
+    {
+      "pattern": "~/\\.orca-remote",
       "reason": "Path literal inside an allowlisted internal-identity file"
+    },
+    {
+      "pattern": "X-Orca-Agent-Hook-Token",
+      "reason": "Legacy HTTP header name kept for agent-hook compatibility"
+    },
+    {
+      "pattern": "\\bOrca journal\\b",
+      "reason": "Legacy Orca journal data-format identifier used by migration and capture diagnostics"
+    },
+    {
+      "pattern": "\\bOrca Computer Use\\b",
+      "reason": "Native macOS helper app name matching the shipped bundle"
+    },
+    {
+      "pattern": "\\bOrca Agents\\b",
+      "reason": "Packaged macOS daemon helper bundle/executable name matching terminal-host-bundle script"
+    },
+    {
+      "pattern": "~/\\.orca-remote",
+      "reason": "Truthful remote runtime directory retained for existing remote hosts and orcad compatibility"
+    },
+    {
+      "pattern": "\\bOrca \\(MIT\\)",
+      "reason": "Third-party attribution"
+    },
+    {
+      "pattern": "\\bGNOME Orca\\b",
+      "reason": "Third-party screen reader name"
     }
   ]
 }

@@ -17,7 +17,7 @@ export function callerMailProvenance(msg: {
     return payload
   }
   if (from === BOT_ITEM_MAIL_SENDER || from === BOT_SIDE_CHAT_NOTICE_SENDER) {
-    throw new OrchestrationError('invalid_argument', `${from} is Orca's own sender.`)
+    throw new OrchestrationError('invalid_argument', `${from} is Pih's own sender.`)
   }
   if (orcaAuthored === 'bot-request' || !payload) {
     return payload

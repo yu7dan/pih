@@ -309,20 +309,20 @@ function versionReadNote(
   if (!version) {
     return translate(
       'agentCliUpdate.unreadAfterUpdate',
-      'Orca could not read the version of {{location}} after the update.',
+      'Pih could not read the version of {{location}} after the update.',
       { location }
     )
   }
   if (!latest) {
     return translate(
       'agentCliUpdate.readsVersion',
-      'Orca reads {{agent}} {{version}} from {{location}}.',
+      'Pih reads {{agent}} {{version}} from {{location}}.',
       { agent: product, version, location }
     )
   }
   return translate(
     'agentCliUpdate.readsBehindLatest',
-    'Orca reads {{agent}} {{version}} from {{location}}; the latest release is {{latest}}.',
+    'Pih reads {{agent}} {{version}} from {{location}}; the latest release is {{latest}}.',
     { agent: product, version, location, latest }
   )
 }

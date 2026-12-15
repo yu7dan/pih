@@ -78,7 +78,7 @@ function selectedInstallation(
 
 // An older client may still offer Install for agy, which Orca no longer downloads.
 function noRuntimeError(agent: string): Error {
-  return new Error(`Orca installs no runtime for ${agent}.`)
+  return new Error(`Pih installs no runtime for ${agent}.`)
 }
 
 /** These chats run the user's own install when the host has one, so Orca's copy is the fallback. */
@@ -106,7 +106,7 @@ function agentCliInstallation(
 export function reclaimManagedRuntimeReleasesAtLaunch(runtime: OrcaRuntimeService): void {
   provideManagedAgentDetection()
   void removeRetiredAgyCopies(getProfileUserDataPath())
-  const agents = new Set([...MANAGED_AGENT_CLI_IDS])
+  const agents = new Set(MANAGED_AGENT_CLI_IDS)
   for (const agent of agents) {
     for (const program of installationPrograms(agent)) {
       try {
@@ -123,7 +123,7 @@ export function reclaimManagedRuntimeReleasesAtLaunch(runtime: OrcaRuntimeServic
 async function removeRetiredAgyCopies(dataDirectory: string): Promise<void> {
   for (const name of ['agy', 'antigravity']) {
     await removeTree(join(dataDirectory, 'agent-runtimes', name)).catch((error: unknown) => {
-      console.warn(`[managed-runtime] Orca's old ${name} copy not removed yet:`, error)
+      console.warn(`[managed-runtime] Pih's old ${name} copy not removed yet:`, error)
     })
   }
 }

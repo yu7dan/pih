@@ -28,9 +28,7 @@ export function installOrcadUsageService(
   let service: Promise<ReturnType<typeof createUsageService>> | null = null
   const start = (): Promise<ReturnType<typeof createUsageService>> => {
     if (abort.signal.aborted) {
-      return Promise.reject(
-        new Error('Usage service is stopping. Try again after Orca reconnects.')
-      )
+      return Promise.reject(new Error('Usage service is stopping. Try again after Pih reconnects.'))
     }
     if (service) {
       return service

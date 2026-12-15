@@ -27,7 +27,7 @@ export function requireCardCapability(
         )
       : new ConnectorActError(
           'cloud_lacks_reply_card',
-          "Orca Cloud can't post cards yet; nothing was posted. Put it in --text instead."
+          "Pih Cloud can't post cards yet; nothing was posted. Put it in --text instead."
         )
   }
 }

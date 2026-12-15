@@ -64,7 +64,7 @@ export async function collectAutomationRunUsage({
     collectedAt,
     null,
     'provider_unsupported',
-    'This agent does not report usage to Orca yet.'
+    'This agent does not report usage to Pih yet.'
   )
 }
 

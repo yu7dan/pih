@@ -12,9 +12,13 @@ export function createUsageService(_host: UsageStoreHost) {
     await Promise.allSettled(active)
     await stopUsageScanWorker()
   }
-  const dispatch = async (_method: string, _params: unknown, _privileged: boolean): Promise<unknown> => {
+  const dispatch = async (
+    _method: string,
+    _params: unknown,
+    _privileged: boolean
+  ): Promise<unknown> => {
     if (!accepting) {
-      throw new Error('Usage service is stopping. Try again after Orca reconnects.')
+      throw new Error('Usage service is stopping. Try again after Pih reconnects.')
     }
     throw new Error('This usage operation is not supported.')
   }

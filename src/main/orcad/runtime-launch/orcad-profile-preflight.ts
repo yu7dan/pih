@@ -118,7 +118,7 @@ async function runStartupPreflightChild(directory: string, identity: string): Pr
   })
   if (result.code !== 0 || result.timedOut || result.outputTruncated) {
     const Failure = result.code === ORCAD_EXIT_CONFIGURATION ? OrcadBundledRuntimeError : Error
-    throw new Failure(`The bundled Orca runtime failed readiness: ${result.stderr}`)
+    throw new Failure(`The bundled Pih runtime failed readiness: ${result.stderr}`)
   }
   try {
     parseOrcadProfilePreflight(
@@ -157,7 +157,7 @@ export async function runOrcadProfilePreflight(
     try {
       artifactVersion = await readOrcadArtifactIdentity(directory)
     } catch (cause) {
-      throw new OrcadBundledRuntimeError('The bundled Orca artifacts are incomplete or altered', {
+      throw new OrcadBundledRuntimeError('The bundled Pih artifacts are incomplete or altered', {
         cause
       })
     }
@@ -238,11 +238,8 @@ async function readInstalledVersion(directory: string): Promise<string> {
       (await readFile(join(directory, ORCAD_VERSION_FILENAME), 'utf8')).trim()
     )
   } catch (cause) {
-    throw new OrcadBundledRuntimeError(
-      'The installed Orca artifact version is missing or invalid',
-      {
-        cause
-      }
-    )
+    throw new OrcadBundledRuntimeError('The installed Pih artifact version is missing or invalid', {
+      cause
+    })
   }
 }

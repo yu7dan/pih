@@ -53,19 +53,16 @@ export async function createProfileStateStoreForStartup(
   if (options.runtime === 'orcad' && !isProfileStateSqliteAvailable()) {
     throw new ProfileStateStartupAuthorityError()
   }
-  const result = await createLiveProfileStateStore(
-    options,
-    {
-      onSaveDelayChanged: options.onPersistenceSaveDelayChanged,
-      writerIdleStopMs:
-        options.writerIdleStopMs ??
-        (options.runtime === 'desktop' ? DESKTOP_PROFILE_WRITER_IDLE_STOP_MS : undefined),
-      onFailure:
-        options.onPersistenceFailure ??
-        ((error) =>
-          console.error('[persistence] Saving has stopped. Restart Orca before continuing.', error))
-    }
-  )
+  const result = await createLiveProfileStateStore(options, {
+    onSaveDelayChanged: options.onPersistenceSaveDelayChanged,
+    writerIdleStopMs:
+      options.writerIdleStopMs ??
+      (options.runtime === 'desktop' ? DESKTOP_PROFILE_WRITER_IDLE_STOP_MS : undefined),
+    onFailure:
+      options.onPersistenceFailure ??
+      ((error) =>
+        console.error('[persistence] Saving has stopped. Restart Pih before continuing.', error))
+  })
   // Before any window or client hydrates sessions, or a fresh tab under `C:/` strands the old ones
   // (#57602). Only the authoritative desktop store writes, and a failure never blocks launch.
   if (process.platform === 'win32') {

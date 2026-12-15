@@ -89,7 +89,7 @@ export class OrcaAccountService {
   }
 
   async openConsole(_section: OrcaCloudConsoleSection): Promise<OrcaCloudConsoleOpenResult> {
-    return { status: 'failed', error: 'Orca Cloud is disabled in Pih.' }
+    return { status: 'failed', error: 'Pih Cloud is disabled in Pih.' }
   }
 
   async accountDeletionPreview(): Promise<AccountDeletionPreviewResult> {
@@ -100,7 +100,7 @@ export class OrcaAccountService {
     _email: string,
     _expectedUserId: string
   ): Promise<AccountDeletionStartResult> {
-    return { status: 'failed', error: 'Orca Cloud is disabled in Pih.' }
+    return { status: 'failed', error: 'Pih Cloud is disabled in Pih.' }
   }
 
   async refreshAuth(_options?: {

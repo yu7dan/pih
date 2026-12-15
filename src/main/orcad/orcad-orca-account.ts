@@ -40,7 +40,7 @@ export function installOrcadOrcaAccount(
   }
   const account = new OrcaAccountService({
     openBrowser: async () => {
-      throw new Error('Orca Cloud sign-in is disabled in Pih.')
+      throw new Error('Pih Cloud sign-in is disabled in Pih.')
     },
     accountBoundLinks: botAccountSwitchBlocker({
       bots: () => runtime.bots,

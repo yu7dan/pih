@@ -211,7 +211,7 @@ export async function sendBotItemMail(
       type: 'status',
       subject: mail.subject,
       body: expired.size
-        ? `${delivered.body}\n\n[Orca: Some of the owner's attachments expired before delivery.]`
+        ? `${delivered.body}\n\n[Pih: Some of the owner's attachments expired before delivery.]`
         : delivered.body,
       payload,
       orcaAuthored: 'item-mail'

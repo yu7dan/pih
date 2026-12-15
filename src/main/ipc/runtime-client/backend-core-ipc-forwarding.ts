@@ -12,7 +12,7 @@ import type { BackendRuntimeControlClient } from './backend-runtime-forwarding'
 
 export type BackendCoreIpcForwarder = { register(): void; dispose(): void }
 
-const PORT_DISCONNECTED_MESSAGE = 'Orca disconnected. Try again after it reconnects.'
+const PORT_DISCONNECTED_MESSAGE = 'Pih disconnected. Try again after it reconnects.'
 
 function maybeBroadcastWslRetry(result: unknown, arg: unknown): void {
   if (

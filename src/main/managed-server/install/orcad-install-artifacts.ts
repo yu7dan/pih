@@ -52,7 +52,7 @@ export async function clearLocalInstallMarker(
     }
   )
   if (sourceMarker) {
-    throw new Error(`The local Orca bundle already contains ${marker}.`)
+    throw new Error(`The local Pih bundle already contains ${marker}.`)
   }
   // A slot with missing artifacts may still have a marker from an earlier install.
   const staleMarker = joinRemotePath(host, destinationDir, marker)
@@ -115,7 +115,7 @@ export async function verifyLocalInstallArtifacts(
     { signal }
   )
   if (result.trim() !== 'OK') {
-    throw new Error(`The installed Orca bundle at ${directory} is missing required artifacts.`)
+    throw new Error(`The installed Pih bundle at ${directory} is missing required artifacts.`)
   }
 }
 

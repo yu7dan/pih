@@ -203,7 +203,7 @@ export class PiRpcDialogCallbacks {
           body: {
             kind: 'status',
             tone: 'warning',
-            text: 'Pi requested a dialog that was too large or exceeded the open dialog limit, so Orca cancelled it.'
+            text: 'Pi requested a dialog that was too large or exceeded the open dialog limit, so Pih cancelled it.'
           }
         }
       ])

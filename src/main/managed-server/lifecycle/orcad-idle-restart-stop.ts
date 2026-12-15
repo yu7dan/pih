@@ -58,7 +58,7 @@ async function recountThenStop(
   // Check the slot under the lock before asking that same runtime for a fence.
   const active = (await readOrcadActivationRecord(slot)).active
   if (!active) {
-    return { state: 'kept', reason: 'This host has no activated Orca server.' }
+    return { state: 'kept', reason: 'This host has no activated Pih server.' }
   }
   const target = await readRemoteOrcadManagedStopTarget(slot, active)
   if (target.state === 'refused') {
@@ -82,7 +82,7 @@ async function recountThenStop(
         ((census.chatSessions ?? 0) > 0
           ? 'Chats are running on this server. Close them before restarting it.'
           : target.fencedManagedStop && census.chatSessions !== 0
-            ? 'Orca could not verify that the server has no running chats. Retry when the host answers.'
+            ? 'Pih could not verify that the server has no running chats. Retry when the host answers.'
             : null)
       return otherWork === null ? null : { state: 'kept', reason: otherWork }
     },
@@ -123,7 +123,7 @@ async function stopRetiringIdleDaemon(
         state: 'daemon-kept',
         version: request.version,
         reason:
-          'This host’s Orca server restarted, but its terminal daemon kept running because a terminal ' +
+          'This host’s Pih server restarted, but its terminal daemon kept running because a terminal ' +
           'was open at the stop, so terminals may still lack local network access.'
       }
     case 'unsettled':

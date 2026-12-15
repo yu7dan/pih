@@ -46,11 +46,11 @@ function dispatchIdentityLines(params: PreambleParams): string {
     params.coordinatedFrom
       ? `You are coordinated from ${params.coordinatedFrom}. Your coordinator's address here is: ${params.coordinatorHandle}`
       : isSessionHandle(params.coordinatorHandle)
-        ? `Your coordinator's Orca session ID is: ${params.coordinatorHandle}`
+        ? `Your coordinator's Pih session ID is: ${params.coordinatorHandle}`
         : 'Your coordinator receives mail you send with no recipient.',
     `Your task ID is: ${params.taskId}`,
     ...(isSessionHandle(params.workerHandle)
-      ? [`Your Orca session ID is: ${params.workerHandle}`]
+      ? [`Your Pih session ID is: ${params.workerHandle}`]
       : [])
   ].join('\n')
 }
@@ -80,7 +80,7 @@ function checkLines({
   }
   const comment = unreadMail
     ? 'Messages for this task are waiting; read them'
-    : 'When Orca says you have messages, read them'
+    : 'When Pih says you have messages, read them'
   return `  # ${comment}:
   ${cli} orchestration check --terminal ${workerHandle}
 
@@ -190,7 +190,7 @@ do NOT run a sleep/poll loop, and do NOT keep calling
 \`${cli} orchestration check\`.
 
 Exit the shell after completion. Bare-shell workers have no idle agent prompt
-for Orca to reuse.`
+for Pih to reuse.`
   }
 
   return `=== AFTER YOU SEND worker_done ===

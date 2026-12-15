@@ -5,7 +5,7 @@ const APPIMAGE_CLI_SCRIPT = [
   'try{',
   'const path=require("path");',
   'const appDir=process.env.APPDIR;',
-  'if(!appDir){console.error("Orca AppImage runtime did not set APPDIR.");process.exit(1);}',
+  'if(!appDir){console.error("Pih AppImage runtime did not set APPDIR.");process.exit(1);}',
   'const cli=path.join(appDir,"resources","app.asar.unpacked","out","cli","index.js");',
   'await Promise.resolve(require(cli).main(process.argv.slice(1)));',
   '}catch(error){',

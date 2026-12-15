@@ -70,7 +70,7 @@ export const BOT_CONNECTORS_METHOD = defineMethod({
               ? places.message
               : places && !places.ok
                 ? places.message
-                : 'Orca Cloud could not list them.'
+                : 'Pih Cloud could not list them.'
         }
     return {
       bot: bot.name,

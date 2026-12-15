@@ -17,7 +17,7 @@ export class WslOrcadLaunchDeferredError extends Error {
 export class WslDistroNotRunningError extends Error {
   constructor(distro: string) {
     super(
-      `The WSL distro ${distro} isn’t running, so Orca didn’t start it for a background request.`
+      `The WSL distro ${distro} isn’t running, so Pih didn’t start it for a background request.`
     )
     this.name = 'WslDistroNotRunningError'
   }
@@ -26,9 +26,7 @@ export class WslDistroNotRunningError extends Error {
 /** A no-boot gate couldn't read WSL's running list: nothing was started, and the verdict is open. */
 export class WslDistroUnverifiableConnectError extends Error {
   constructor(distro: string) {
-    super(
-      `WSL didn’t answer whether ${distro} is running, so Orca didn’t start anything there yet.`
-    )
+    super(`WSL didn’t answer whether ${distro} is running, so Pih didn’t start anything there yet.`)
     this.name = 'WslDistroUnverifiableConnectError'
   }
 }
@@ -70,7 +68,7 @@ export async function assertWslDistroMayStart(
 /** A launch connect (#49559) found no server installed: only the user's own Connect installs one. */
 export class WslOrcadNotInstalledError extends Error {
   constructor(distro: string) {
-    super(`Orca's server isn't installed in ${distro}; connect it to install it.`)
+    super(`Pih's server isn't installed in ${distro}; connect it to install it.`)
     this.name = 'WslOrcadNotInstalledError'
   }
 }

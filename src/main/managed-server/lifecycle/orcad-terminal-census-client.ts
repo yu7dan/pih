@@ -88,15 +88,13 @@ export async function requestOrcadTerminalCensus(
           !status.ok ||
           !status.result.capabilities?.includes(ORCAD_TERMINAL_CENSUS_RUNTIME_CAPABILITY)
         ) {
-          throw new Error('This host’s Orca server does not report a terminal census.')
+          throw new Error('This host’s Pih server does not report a terminal census.')
         }
         if (
           options.admissionFenceId &&
           !status.result.capabilities?.includes(ORCAD_MANAGED_STOP_FENCE_RUNTIME_CAPABILITY)
         ) {
-          throw new Error(
-            'This host’s Orca server does not support a managed stop admission fence.'
-          )
+          throw new Error('This host’s Pih server does not support a managed stop admission fence.')
         }
       },
       undefined,

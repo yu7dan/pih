@@ -16,11 +16,7 @@ import {
   formatOrcaSessionAddress,
   isOrcaSessionId
 } from '../../shared/agent-session/identity/orca-session-address'
-import {
-  capAnswer,
-  type ConnectorBotPostBody,
-  type ConnectorResult
-} from './connector-local-types'
+import { capAnswer, type ConnectorBotPostBody, type ConnectorResult } from './connector-local-types'
 import type { ConversationKey } from '../external-conversations/external-conversation-types'
 import { missedItsThread, type AutomationLaunch } from '../automations/launch/automation-launch'
 import type { BotRunResults } from '../automations/bot-automation-launch'
@@ -117,17 +113,17 @@ function runSender(sessionId: string, name: string): AgentMessageSource {
 const COPY = {
   failed: (outcome: string) => `The bot's turn ended without finishing (${outcome}).`,
   chatResult: (automation: string, message: string) => `Result of "${automation}":\n\n${message}`,
-  cloudOff: "Orca Cloud isn't connected, so the result wasn't posted.",
+  cloudOff: "Pih Cloud isn't connected, so the result wasn't posted.",
   signedOut: (place: string, server: OrcaSignInServer, botName: string) => {
     const steps = serverSignInSteps(server, botName, 'owner')
     return steps
       ? `Not posted to ${place}. ${hostNotSignedIn(server)}. ${steps}`
-      : `Not posted to ${place}: this computer isn't signed in to Orca Cloud.`
+      : `Not posted to ${place}: this computer isn't signed in to Pih Cloud.`
   },
   postFailed: "The result couldn't be posted.",
   chatFailed: "The result couldn't be sent to the bot's Chat.",
   notInThread:
-    "Orca Cloud didn't link this event to a thread, so the result stayed in this run's conversation.",
+    "Pih Cloud didn't link this event to a thread, so the result stayed in this run's conversation.",
   backgroundTimedOut:
     'Background work did not finish within 30 minutes, so this run finished with its latest update.',
   unavailable: {
@@ -136,8 +132,8 @@ const COPY = {
     edited: "This run's message was edited in the Chat before it was sent, so no result was sent.",
     shared: ANSWERED_TOGETHER_NOTICE,
     unattributed:
-      "Orca couldn't tell which reply in the Chat was this run's, so no result was sent.",
-    unread: "Orca couldn't read how this run's turn ended, so no result was sent."
+      "Pih couldn't tell which reply in the Chat was this run's, so no result was sent.",
+    unread: "Pih couldn't read how this run's turn ended, so no result was sent."
   } satisfies Record<BotRunUnavailable, string>
 }
 

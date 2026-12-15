@@ -118,10 +118,7 @@ export function installMainWindowCloseLifecycle(args: {
       try {
         new Notification({
           title: 'Pih',
-          body: translateMain(
-            'tray.minimizeNotice.body',
-            'Orca is still running in the system tray'
-          )
+          body: translateMain('tray.minimizeNotice.body', 'Pih is still running in the system tray')
         }).show()
       } catch {
         // Notification is best-effort — never block hiding the window.

@@ -28,7 +28,7 @@ export async function updateBot(params: BotUpdateParams, context: RpcContext) {
     u.projectId !== undefined ||
     u.projectSecretGrants !== undefined
   ) {
-    ownerOnly(context, 'Only your owner changes your Who can ask or permissions, in Orca.')
+    ownerOnly(context, 'Only your owner changes your Who can ask or permissions, in Pih.')
   }
   let projectChanged = false
   const bot = await context.runtime.bots.update(params.botId, (current) => {

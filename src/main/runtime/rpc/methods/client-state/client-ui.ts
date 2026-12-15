@@ -86,7 +86,7 @@ export const CLIENT_UI_METHODS = [
           isPersonCaller(context)
         )
       ) {
-        throw new InvalidArgumentError('Change this setting from the Orca desktop app.')
+        throw new InvalidArgumentError('Change this setting from the Pih desktop app.')
       }
       if (
         (params.automaticAccountSwitching !== undefined ||
@@ -94,7 +94,7 @@ export const CLIENT_UI_METHODS = [
           params.pausedAccounts !== undefined) &&
         (clientKind === 'mobile' || plugin || isAgentRpcCaller(caller))
       ) {
-        throw new Error('Change automatic account switching from Orca Settings on desktop.')
+        throw new Error('Change automatic account switching from Pih Settings on desktop.')
       }
       if (params.botsEnabled !== undefined) {
         assertTeamAllowsBots()

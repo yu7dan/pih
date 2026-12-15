@@ -28,7 +28,7 @@ export async function runServerSignIn(
   _channel: SignInChannel,
   _publish: () => OrcaAccountServerStatus
 ): Promise<SignInResult> {
-  throw new Error('Orca Cloud sign-in is disabled in Pih.')
+  throw new Error('Pih Cloud sign-in is disabled in Pih.')
 }
 
 export function intentOf(provider: SignInProvider): OrcaAccountSignInIntent {

@@ -34,10 +34,7 @@ import type { RpcContext } from '../../core'
  *  says it is one. The orca CLI, agents and a paired Orca's forwarded calls are refused. */
 function requireOwner({ ctx }: { ctx: RpcContext }): void {
   if (!isPersonCaller(ctx)) {
-    throw new OrchestrationError(
-      'owner_required',
-      'Use Orca to clear or stop workers in this dock.'
-    )
+    throw new OrchestrationError('owner_required', 'Use Pih to clear or stop workers in this dock.')
   }
 }
 

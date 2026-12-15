@@ -274,9 +274,7 @@ function publishedPairingCode(
 ): string {
   if (!readiness) {
     throw fail(
-      new OrcadManagedPairingRepairFailedError(
-        "the server hasn't published a pairing Orca can read"
-      )
+      new OrcadManagedPairingRepairFailedError("the server hasn't published a pairing Pih can read")
     )
   }
   if (!readiness.pairing.available) {

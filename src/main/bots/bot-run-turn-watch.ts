@@ -207,7 +207,7 @@ export function watchBotTurnEnds(
   let wake = (): void => {}
   let disposeJournal = (): void => {}
   let bgCap: { expired: () => boolean; stop: () => void } | undefined
-  const stopped = () => new Error('Orca stopped watching this run before it reported completion.')
+  const stopped = () => new Error('Pih stopped watching this run before it reported completion.')
   const unsubscribeCompletions = host.subscribeTurnCompletions({
     id: `bot-run:${randomUUID()}`,
     emit: (event) => {

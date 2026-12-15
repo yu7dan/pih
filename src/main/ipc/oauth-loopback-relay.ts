@@ -15,10 +15,7 @@ import {
   type HeldLoopbackReturn,
   type LoopbackBindHost
 } from '../network/loopback-callback'
-import {
-  orcaCallbackOutcome,
-  orcaCallbackReceivedPage
-} from '../network/oauth-callback-page'
+import { orcaCallbackOutcome, orcaCallbackReceivedPage } from '../network/oauth-callback-page'
 import type { IpcHandleRegistrar } from './lazy-ipc-handle-group'
 import { abortWhenRendererGone } from './renderer-requests/renderer-lifetime-abort'
 
@@ -109,13 +106,13 @@ const outcomeHtml = ({ ok, heading, line }: OauthLoopbackOutcome): string =>
     ok,
     heading: heading ?? (ok ? 'Signed in' : 'Couldn’t sign in'),
     line:
-      line ?? (ok ? 'You can close this tab and return to Orca.' : 'Return to Orca and try again.')
+      line ?? (ok ? 'You can close this tab and return to Pih.' : 'Return to Pih and try again.')
   })
 
 const HOLD_PENDING_HTML = orcaCallbackOutcome({
   ok: null,
-  heading: 'Finishing in Orca',
-  line: 'Return to Orca to check whether sign-in completed.'
+  heading: 'Finishing in Pih',
+  line: 'Return to Pih to check whether sign-in completed.'
 })
 
 export function createOauthLoopbackRelay(holdMs = HOLD_MS) {
@@ -206,7 +203,7 @@ export function createOauthLoopbackRelay(holdMs = HOLD_MS) {
       read: (url) =>
         isValidCallbackQuery(url.searchParams, entry.armed, entry.expectedState)
           ? { kind: 'accept', value: { query: url.search.slice(1), rawSearch: url.search } }
-          : { kind: 'stray', message: 'Nothing to finish here. Return to Orca.' },
+          : { kind: 'stray', message: 'Nothing to finish here. Return to Pih.' },
       onListening: (port) => {
         boundPort = port
         opened.resolve(port)

@@ -54,7 +54,7 @@ export function relayedWslHostRefusal(
   return {
     code: 'remote_runtime_unavailable',
     message: verified
-      ? 'The computer this WSL host runs on needs an Orca update to open it from here.'
+      ? 'The computer this WSL host runs on needs a Pih update to open it from here.'
       : 'The computer this WSL host runs on isn’t connected. Reconnect to it, then try again.'
   }
 }
@@ -89,7 +89,7 @@ export async function callRelayedWslHost<TResult = unknown>(
   const refusal = UPDATER_WRITES.has(method)
     ? {
         code: 'forbidden',
-        message: 'Update this WSL host from Orca on the computer it runs on.'
+        message: 'Update this WSL host from Pih on the computer it runs on.'
       }
     : relayedWslHostRefusal(target.pairedEnvironmentId)
   if (refusal) {
@@ -138,7 +138,7 @@ function machineRefusalForThisClient<TResult>(
   if (response.ok || response.error.code !== 'remote_runtime_unavailable' || !fromMachine) {
     return response
   }
-  const message = `${machine.name} can’t reach this WSL host right now. If it’s stopped, start it in Orca on ${machine.name}, then try again.`
+  const message = `${machine.name} can’t reach this WSL host right now. If it’s stopped, start it in Pih on ${machine.name}, then try again.`
   return { ...response, error: { ...response.error, message } }
 }
 
