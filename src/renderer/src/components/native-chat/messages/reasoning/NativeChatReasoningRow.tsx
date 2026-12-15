@@ -1,5 +1,5 @@
-import { Collapsible, CollapsibleTrigger } from '@/components/ui/collapsible'
-import { SpringCollapse, useMotionTier } from '@/components/ui/motion'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
+import { useMotionTier } from '@/components/ui/motion'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -84,7 +84,7 @@ export function NativeChatReasoningRow({
             <NativeChatReasoningChevron />
           </button>
         </CollapsibleTrigger>
-        <SpringCollapse open={disclosure.open}>
+        <CollapsibleContent animation="height">
           <NativeChatReplyRevealsContext.Provider value={heldReveals}>
             <NativeChatReasoningBody
               rowKey={disclosureKey}
@@ -93,7 +93,7 @@ export function NativeChatReasoningRow({
               savedRevision={message.journalRevision}
             />
           </NativeChatReplyRevealsContext.Provider>
-        </SpringCollapse>
+        </CollapsibleContent>
       </Collapsible>
     </div>
   )

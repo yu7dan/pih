@@ -38,11 +38,8 @@ const FADE_MAX_CHARS = 1500
 /** Reduced motion still steps on the clock, so slow replies back off, but each step shows all it has. */
 const PLAIN_REVEAL_MS = 1
 
-/** Step as often as a frame allows: a streaming reply renders block by block, so a step re-parses
- *  only its growing tail and costs little. The clock still spaces steps by their measured cost
- *  (REVEAL_BUSY_SHARE), so a reply that does render slowly backs off on its own. Stepping only on
- *  each 60 ms arrival showed text two or three words at a time, a visible stutter. */
-const ARRIVAL_STEP_MS = 0
+/** Text arrives every 60 ms; stepping faster would parse and draw the reply again between arrivals. */
+const ARRIVAL_STEP_MS = 60
 /** A reply that renders slowly leaves most of the thread to typing and scrolling. Until a reply
  *  switches to its saves (a 100 ms step), steps stay under 0.4 s apart, so none is a visible pause. */
 const REVEAL_BUSY_SHARE = 1 / 4

@@ -124,10 +124,9 @@ Springy but restrained; everything is CSS or a tiny compositor-only primitive, n
 
 ### Streaming replies
 
-- The reveal steps on every frame the clock allows (block-by-block rendering keeps a step cheap; the clock backs off by measured cost). Never batch text on the 60 ms arrival cadence — that reads as stutter.
+- Output pacing, follow-to-end scrolling and streaming disclosures keep Orca's design: the reveal steps on main's 60 ms arrivals (each smoothed over 350 ms), a following transcript pins straight to the end, and reasoning/tool disclosures use the plain `Collapsible` height animation. Do not add springs, glides or transforms to these: under real model streams they made the transcript shake.
 - New words fade through their own spans with a continuous color transition. Never fade text in discrete opacity buckets, and never re-fade text that is already on screen when markdown changes shape.
-- A following transcript pins the scroll to the end and glides the drawn content into place (`native-chat-follow-glide.ts`); reduced motion pins without the glide.
-- Measure changes with `node config/scripts/design-qa/cdp-hidden-screenshots.mjs --only stream-probe,stream-probe-bot` (frame gaps, per-frame growth, re-created text, visual jumps).
+- Measure any change with `node config/scripts/design-qa/cdp-hidden-screenshots.mjs --only stream-probe,stream-probe-bot` (frame gaps, per-frame growth, re-created text, visual jumps and reversals), and confirm on a real model before shipping.
 
 ### Material hierarchy (where Prism optics go)
 

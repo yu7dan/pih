@@ -155,6 +155,9 @@ function summarize(raw) {
   let lastVisual = frames[0]?.visualTop ?? 0
   let visualJumps = 0
   let maxVisualStep = 0
+  // Shake: the drawn reply moving down after moving up (or back), beyond sub-pixel noise.
+  let lastVisualDirection = 0
+  let visualReversals = 0
   for (const frame of frames) {
     if (frame.chars > lastChars) {
       growthFrames += 1
@@ -174,7 +177,15 @@ function summarize(raw) {
       scrollJumps += 1
     }
     lastScroll = frame.scrollTop
-    const visualStep = Math.abs(frame.visualTop - lastVisual)
+    const visualDelta = frame.visualTop - lastVisual
+    const direction = Math.abs(visualDelta) > 1 ? Math.sign(visualDelta) : 0
+    if (direction !== 0) {
+      if (lastVisualDirection !== 0 && direction !== lastVisualDirection) {
+        visualReversals += 1
+      }
+      lastVisualDirection = direction
+    }
+    const visualStep = Math.abs(visualDelta)
     maxVisualStep = Math.max(maxVisualStep, visualStep)
     if (visualStep > 12) {
       visualJumps += 1
@@ -205,6 +216,7 @@ function summarize(raw) {
     scrollJumpsOver12px: scrollJumps,
     maxScrollStepPx: maxScrollStep,
     visualJumpsOver12px: visualJumps,
+    visualReversals,
     maxVisualStepPx: Math.round(maxVisualStep * 10) / 10,
     finalChars: lastChars
   }

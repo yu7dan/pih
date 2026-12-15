@@ -265,8 +265,49 @@ const streamProbeTurn = () => {
   write({ type: 'agent_start' })
   write({ type: 'message_start', message: assistantMessage('', '') })
   const tokens = streamTokens(STREAM_PROBE_TEXT)
+  // Think first, as reasoning models do, then read a file, then answer.
+  const thinkingTokens = streamTokens(
+    'Planning the reply: a heading, two rich paragraphs, a numbered list, a code block, a table, and a long closing paragraph that keeps the view following the bottom. '.repeat(
+      3
+    )
+  )
+  let thinking = ''
   let text = ''
   let index = 0
+  let thinkingIndex = 0
+  const think = () => {
+    if (!isStreaming) {
+      return
+    }
+    const delta = thinkingTokens[thinkingIndex]
+    thinkingIndex += 1
+    thinking += delta
+    write({
+      type: 'message_update',
+      assistantMessageEvent: { type: 'thinking_delta', contentIndex: 0, delta },
+      message: assistantMessage('', thinking)
+    })
+    if (thinkingIndex < thinkingTokens.length) {
+      setTimeout(think, 18)
+      return
+    }
+    write({
+      type: 'tool_execution_start',
+      toolCallId: 'tool-stream-probe-read',
+      toolName: 'read',
+      args: { path: 'README.md', offset: 1, limit: 40 }
+    })
+    setTimeout(() => {
+      write({
+        type: 'tool_execution_end',
+        toolCallId: 'tool-stream-probe-read',
+        toolName: 'read',
+        result: { content: [{ type: 'text', text: '# fixture-repo\n\nA small fixture.' }] },
+        isError: false
+      })
+      setTimeout(step, 200)
+    }, 400)
+  }
   const step = () => {
     if (!isStreaming) {
       return
@@ -279,21 +320,21 @@ const streamProbeTurn = () => {
       text += delta
       write({
         type: 'message_update',
-        assistantMessageEvent: { type: 'text_delta', contentIndex: 0, delta },
-        message: assistantMessage(text, '')
+        assistantMessageEvent: { type: 'text_delta', contentIndex: 1, delta },
+        message: assistantMessage(text, thinking)
       })
     }
     if (index < tokens.length) {
       setTimeout(step, 14 + (index % 5) * 6)
       return
     }
-    write({ type: 'message_end', message: assistantMessage(text, '') })
-    write({ type: 'turn_end', message: assistantMessage(text, '') })
+    write({ type: 'message_end', message: assistantMessage(text, thinking) })
+    write({ type: 'turn_end', message: assistantMessage(text, thinking) })
     write({ type: 'agent_end' })
     write({ type: 'agent_settled' })
     isStreaming = false
   }
-  setTimeout(step, 120)
+  setTimeout(think, 120)
 }
 
 readline.createInterface({ input: process.stdin, crlfDelay: Infinity }).on('line', (line) => {
