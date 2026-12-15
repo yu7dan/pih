@@ -93,7 +93,7 @@ describe('relayed WSL host calls', () => {
       relaying([RUNTIME_CLIENT_RELAY_RUNTIME_CAPABILITY], 'unavailable'),
       /isn’t connected/
     ],
-    ['an older machine', relaying([]), /needs an Orca update/]
+    ['an older machine', relaying([]), /needs a Pih update/]
   ])('refuses without sending on %s', async (_case, snapshot, message) => {
     if (snapshot) {
       snapshots.set('windows', snapshot)
@@ -249,7 +249,7 @@ describe('relayed WSL host calls', () => {
     const response = await callRelayedWslHost('/data', target, { method: 'terminal.create' })
     expect(response).toMatchObject({
       ok: false,
-      error: { message: expect.stringMatching(/start it in Orca on Windows/) }
+      error: { message: expect.stringMatching(/start it in Pih on Windows/) }
     })
     expect(JSON.stringify(response)).not.toContain('your computer')
   })
