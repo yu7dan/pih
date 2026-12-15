@@ -1,6 +1,7 @@
 import { defineFixture } from '../../component-fixtures/component-fixture'
 import { stubBots } from '../../component-fixtures/fixture-bots'
-import { applyPihTheme } from '@/app-shell/appearance/pih-theme'
+import { applyPihTheme, type PihThemeId } from '@/app-shell/appearance/pih-theme'
+import { applyDocumentTheme } from '@/app-shell/appearance/document-theme'
 import { makeFolderWorkspace } from '@/store/folder-workspaces/folder-workspace.test-fixture'
 import type { Bot } from '../../../../shared/bot-types'
 import { mascotAvatar, type BotMascotId } from '../../../../shared/bot-avatar'
@@ -137,3 +138,35 @@ export const sidebarAdvancedPrismDaylight = defineFixture({
     frame.querySelector<HTMLButtonElement>('[data-sidebar-advanced-trigger]')?.click()
   }
 })
+
+type SidebarOpticalTheme =
+  | 'monochrome-light'
+  | 'monochrome-dark'
+  | 'obsidian-dark'
+  | 'daylight-crystal'
+  | 'warm-alabaster'
+
+function sidebarOpticalFixture(theme: SidebarOpticalTheme) {
+  const dark = theme === 'monochrome-dark' || theme === 'obsidian-dark'
+  const id: PihThemeId =
+    theme === 'monochrome-light' || theme === 'monochrome-dark' ? 'monochrome' : theme
+  return defineFixture({
+    width: 300,
+    store,
+    setup: () => {
+      stubBots(BOTS)
+      applyDocumentTheme(dark ? 'dark' : 'light')
+      applyPihTheme(id, { dark })
+    },
+    render: renderSidebar,
+    interact: (frame) => {
+      frame.querySelector<HTMLButtonElement>('[data-sidebar-advanced-trigger]')?.click()
+    }
+  })
+}
+
+export const sidebarOpticsMonochromeLight = sidebarOpticalFixture('monochrome-light')
+export const sidebarOpticsMonochromeDark = sidebarOpticalFixture('monochrome-dark')
+export const sidebarOpticsObsidianDark = sidebarOpticalFixture('obsidian-dark')
+export const sidebarOpticsDaylightCrystal = sidebarOpticalFixture('daylight-crystal')
+export const sidebarOpticsWarmAlabaster = sidebarOpticalFixture('warm-alabaster')

@@ -3,6 +3,8 @@ import { defineFixture } from '../../component-fixtures/component-fixture'
 import { useAppStore } from '@/store'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 import { AppRail } from './AppRail'
+import { applyPihTheme, type PihThemeId } from '@/app-shell/appearance/pih-theme'
+import { applyDocumentTheme } from '@/app-shell/appearance/document-theme'
 
 // Tall enough for every page plus "…"; the short one folds into More.
 const TALL_PX = 420
@@ -122,3 +124,31 @@ export const shortFoldedSignedIn = defineFixture({
   setup: () => echoSettingsWrites(),
   render: () => <RailFrame height={SHORT_PX} />
 })
+
+type RailOpticalTheme =
+  | 'monochrome-light'
+  | 'monochrome-dark'
+  | 'obsidian-dark'
+  | 'daylight-crystal'
+  | 'warm-alabaster'
+
+function railOpticalFixture(theme: RailOpticalTheme) {
+  const dark = theme === 'monochrome-dark' || theme === 'obsidian-dark'
+  const id: PihThemeId =
+    theme === 'monochrome-light' || theme === 'monochrome-dark' ? 'monochrome' : theme
+  return defineFixture({
+    width: 300,
+    setup: () => {
+      echoSettingsWrites()
+      applyDocumentTheme(dark ? 'dark' : 'light')
+      applyPihTheme(id, { dark })
+    },
+    render: () => <RailFrame height={TALL_PX} />
+  })
+}
+
+export const opticsMonochromeLight = railOpticalFixture('monochrome-light')
+export const opticsMonochromeDark = railOpticalFixture('monochrome-dark')
+export const opticsObsidianDark = railOpticalFixture('obsidian-dark')
+export const opticsDaylightCrystal = railOpticalFixture('daylight-crystal')
+export const opticsWarmAlabaster = railOpticalFixture('warm-alabaster')
