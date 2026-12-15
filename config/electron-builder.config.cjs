@@ -637,12 +637,9 @@ module.exports = {
     prunePackagedUnusedSharedFiles(resourcesDir)
     // Platform-specific app icons: macOS uses -mac variants; Windows/Linux use the standard tile.
     if (context.electronPlatformName === 'darwin') {
-      rmSync(
-        join(resourcesDir, 'app.asar.unpacked', 'resources', 'app-icons/pih-watercolor.png'),
-        {
-          force: true
-        }
-      )
+      rmSync(join(resourcesDir, 'app.asar.unpacked', 'resources', 'app-icons/pih-watercolor.png'), {
+        force: true
+      })
     } else {
       for (const macIcon of ['app-icons/pih-watercolor-mac.png', 'icon-dev-mac.png']) {
         rmSync(join(resourcesDir, 'app.asar.unpacked', 'resources', macIcon), { force: true })
