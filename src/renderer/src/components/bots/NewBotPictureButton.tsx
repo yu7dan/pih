@@ -99,7 +99,7 @@ export function NewBotPictureButton({
                 src={picture.src}
                 outfit={picture.outfitArt}
                 fallback=""
-                className="size-16 rounded-[inherit] shadow-[0_0_0_3px_var(--dialog-surface)] transition-[filter] group-hover/picture:brightness-95"
+                className="size-16 rounded-[inherit] ring-[3px] ring-(--dialog-surface) transition-[filter] group-hover/picture:brightness-95"
               />
               {line.kind === 'drop' ? (
                 <span className="absolute inset-0 overflow-hidden rounded-[inherit] [&>span]:rounded-[inherit] [&>span]:text-[10px]">
@@ -109,7 +109,7 @@ export function NewBotPictureButton({
               <span
                 aria-hidden
                 className={cn(
-                  'absolute -right-1.5 -bottom-1.5 flex size-[22px] items-center justify-center rounded-full border border-border bg-popover text-muted-foreground shadow-[0_0_0_2px_var(--dialog-surface)] transition-colors group-hover/picture:text-foreground group-aria-expanded/picture:text-foreground',
+                  'absolute -right-1.5 -bottom-1.5 flex size-[22px] items-center justify-center rounded-full border border-border bg-popover text-muted-foreground ring-2 ring-(--dialog-surface) transition-colors group-hover/picture:text-foreground group-aria-expanded/picture:text-foreground',
                   // The spinner reads at full contrast, as the pencil does on hover.
                   running && 'text-foreground',
                   pencil === 'hover' &&

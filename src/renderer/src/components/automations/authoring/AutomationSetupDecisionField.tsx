@@ -75,9 +75,9 @@ export function AutomationSetupDecisionField({
             <label className="group flex items-center gap-2 text-xs text-foreground">
               <span
                 className={cn(
-                  'flex size-4 items-center justify-center rounded-[3px] border shadow-sm transition',
+                  'flex size-4 items-center justify-center rounded-sm border shadow-xs transition-colors motion-safe:active:scale-95 motion-reduce:transition-none',
                   checked
-                    ? 'border-emerald-500/60 bg-emerald-500 text-white'
+                    ? 'border-primary bg-primary text-primary-foreground'
                     : 'border-foreground/20 bg-background dark:border-white/20 dark:bg-muted/10'
                 )}
               >

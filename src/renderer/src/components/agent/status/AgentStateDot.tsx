@@ -155,7 +155,7 @@ export const AgentStateDot = React.memo(function AgentStateDot({
         className={cn('inline-flex shrink-0 items-center justify-center', box, className)}
         aria-label={label}
       >
-        <CircleCheck className={cn('text-emerald-500', icon)} aria-hidden="true" />
+        <CircleCheck className={cn('text-status-success', icon)} aria-hidden="true" />
       </span>
     )
   } else if (state === 'unverifiable' || state === 'unconfirmed') {
@@ -165,7 +165,7 @@ export const AgentStateDot = React.memo(function AgentStateDot({
         className={cn('inline-flex shrink-0 items-center justify-center', box, className)}
         aria-label={stateLabel}
       >
-        <CircleDashed className={cn('text-amber-500', icon)} aria-hidden="true" />
+        <CircleDashed className={cn('text-status-warning', icon)} aria-hidden="true" />
       </span>
     )
   } else if (state === 'permission' || state === 'waiting' || state === 'blocked') {
@@ -189,11 +189,11 @@ export const AgentStateDot = React.memo(function AgentStateDot({
             'block rounded-full',
             inner,
             state === 'failed'
-              ? 'bg-red-500'
+              ? 'bg-destructive'
               : // User Stop is muted, not a fault or completion.
                 state === 'interrupted'
                 ? 'bg-muted-foreground'
-                : 'bg-neutral-500/40'
+                : 'bg-foreground/25'
           )}
         />
       </span>

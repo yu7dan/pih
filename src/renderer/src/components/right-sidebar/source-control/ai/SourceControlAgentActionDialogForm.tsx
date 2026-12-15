@@ -309,7 +309,7 @@ export function SourceControlAgentActionDialogForm({
           <div
             className={cn(
               'space-y-2 rounded-md border border-border bg-background p-3',
-              saveLaunchRecipe && 'border-foreground shadow-[inset_0_0_0_1px_var(--foreground)]'
+              saveLaunchRecipe && 'border-foreground ring-1 ring-foreground ring-inset'
             )}
           >
             <label className="grid cursor-pointer grid-cols-[1rem_1fr] items-start gap-2.5">

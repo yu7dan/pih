@@ -167,7 +167,7 @@ export function CliSection({
             <div className="space-y-0.5">
               <Label>{shellCommandLabel}</Label>
               <p
-                className={`text-xs ${pathStatusUnknown ? 'text-amber-600 dark:text-amber-400' : 'text-muted-foreground'}`}
+                className={`text-xs ${pathStatusUnknown ? 'text-status-warning-text' : 'text-muted-foreground'}`}
               >
                 {loading
                   ? t(
@@ -225,7 +225,7 @@ export function CliSection({
           ) : null}
 
           {status?.state === 'stale' && status.currentTarget ? (
-            <p className="text-xs text-amber-600 dark:text-amber-400">
+            <p className="text-xs text-status-warning-text">
               {t('auto.components.settings.CliSection.b0c310ab46', 'Existing launcher target:')}{' '}
               <code>{status.currentTarget}</code>
             </p>
@@ -234,7 +234,7 @@ export function CliSection({
           {status?.state === 'installed' &&
           status.pathConfigured === false &&
           status.pathDirectory ? (
-            <p className="text-xs text-amber-600 dark:text-amber-400">
+            <p className="text-xs text-status-warning-text">
               {status.pathDirectory}{' '}
               {t(
                 'auto.components.settings.CliSection.7f2747f7dd',

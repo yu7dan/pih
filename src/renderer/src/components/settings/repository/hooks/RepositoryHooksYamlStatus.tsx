@@ -20,8 +20,8 @@ issueCommand: |
   Complete {{artifact_url}}`
 
 const YAML_WARNING_CARD_STYLES = {
-  card: 'border-amber-500/20 bg-amber-500/5',
-  titleClassName: 'text-amber-700 dark:text-amber-300'
+  card: 'border-status-warning-border bg-status-warning-background',
+  titleClassName: 'text-status-warning-text'
 }
 
 function getYamlStateCopy(
@@ -237,8 +237,8 @@ export function RepositoryHooksYamlStatus({
       </div>
       {yamlState === 'invalid' ? (
         <div className="space-y-4">
-          <div className="flex items-start gap-3 rounded-lg border border-amber-500/20 bg-background/60 p-3">
-            <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-600 dark:text-amber-300" />
+          <div className="flex items-start gap-3 rounded-lg border border-status-warning-border bg-background/60 p-3">
+            <AlertTriangle className="mt-0.5 size-4 shrink-0 text-status-warning-text" />
             <div className="space-y-2 text-xs text-muted-foreground">
               <p>
                 {!presentation.issueCommand

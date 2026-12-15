@@ -198,7 +198,7 @@ export function SettingsSidebar({
   ])
   const navItemClassName = (isActive: boolean): string =>
     cn(
-      'flex w-full items-center gap-2 rounded-lg px-3 py-1.5 text-left text-[13px] outline-none transition-colors duration-150 focus-visible:ring-[3px] focus-visible:ring-worktree-sidebar-ring/50',
+      'flex w-full items-center gap-2 rounded-lg px-3 py-1.5 text-left text-[13px] outline-none transition-[color,background-color,transform] duration-[var(--motion-duration-fast,120ms)] ease-[var(--motion-ease-out,cubic-bezier(0.22,1,0.36,1))] motion-safe:active:scale-[0.99] motion-reduce:transition-none focus-visible:ring-[3px] focus-visible:ring-worktree-sidebar-ring/50',
       isActive
         ? 'bg-worktree-sidebar-accent font-medium text-worktree-sidebar-accent-foreground ring-1 ring-worktree-sidebar-ring/25'
         : 'text-worktree-sidebar-foreground/60 hover:bg-worktree-sidebar-accent/60 hover:text-worktree-sidebar-foreground'
@@ -215,7 +215,7 @@ export function SettingsSidebar({
     }
   }
   const installStatusClassName =
-    'ml-auto shrink-0 rounded-full border border-amber-500/40 bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-medium leading-none text-amber-700 dark:text-amber-300'
+    'ml-auto shrink-0 rounded-full border border-status-warning-border bg-status-warning-background px-1.5 py-0.5 text-3xs font-medium leading-none text-status-warning-text'
 
   return (
     <aside
@@ -229,7 +229,7 @@ export function SettingsSidebar({
         <button
           type="button"
           onClick={onBack}
-          className="flex h-8 w-full items-center gap-2 rounded-lg px-3 text-left text-[13px] font-medium text-muted-foreground outline-none transition-colors hover:bg-worktree-sidebar-accent/60 hover:text-worktree-sidebar-foreground focus-visible:ring-[3px] focus-visible:ring-worktree-sidebar-ring/50"
+          className="flex h-8 w-full items-center gap-2 rounded-lg px-3 text-left text-[13px] font-medium text-muted-foreground outline-none transition-[color,background-color,transform] duration-[var(--motion-duration-fast,120ms)] ease-[var(--motion-ease-out,cubic-bezier(0.22,1,0.36,1))] hover:bg-worktree-sidebar-accent/60 hover:text-worktree-sidebar-foreground motion-safe:active:scale-[0.99] motion-reduce:transition-none focus-visible:ring-[3px] focus-visible:ring-worktree-sidebar-ring/50"
         >
           <ArrowLeft className="size-4 shrink-0" />
           <span className="truncate">
@@ -284,7 +284,7 @@ export function SettingsSidebar({
           <div className="space-y-5">
             {generalGroups.map((group) => (
               <div key={group.id} className="space-y-2">
-                <p className="px-3 text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
+                <p className="px-3 text-2xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
                   {group.title}
                 </p>
                 <div className="space-y-1">
@@ -305,10 +305,7 @@ export function SettingsSidebar({
                           className={navItemClassName(isActive)}
                         >
                           {section.bot ? (
-                            <BotAvatar
-                              bot={section.bot}
-                              className="size-4 rounded-[4px] text-3xs"
-                            />
+                            <BotAvatar bot={section.bot} className="size-4 rounded-sm text-3xs" />
                           ) : (
                             <Icon className="size-4 shrink-0" />
                           )}
@@ -321,7 +318,7 @@ export function SettingsSidebar({
                               {installStatusLabel(section.installStatus)}
                             </span>
                           ) : section.badge ? (
-                            <span className="ml-auto rounded-full bg-muted px-1.5 py-0.5 text-[9px] font-medium uppercase tracking-wider text-muted-foreground">
+                            <span className="ml-auto rounded-full bg-muted px-1.5 py-0.5 text-3xs font-medium uppercase tracking-wider text-muted-foreground">
                               {section.badge}
                             </span>
                           ) : null}
@@ -333,7 +330,7 @@ export function SettingsSidebar({
             ))}
 
             <div className="space-y-2">
-              <p className="px-3 text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
+              <p className="px-3 text-2xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
                 {t('auto.components.settings.SettingsSidebar.5c9669ff9c', 'Projects')}
               </p>
 

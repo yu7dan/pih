@@ -138,8 +138,8 @@ export function renderDaemonUnreachableBanner(
   t: Translate = translate
 ): React.JSX.Element {
   return (
-    <div className="flex items-start gap-2 border-b border-border bg-yellow-500/10 px-3 py-2 text-[11px] text-foreground">
-      <AlertTriangle className="mt-0.5 size-3 shrink-0 text-yellow-500" />
+    <div className="flex items-start gap-2 border-b border-status-warning-border bg-status-warning-background px-3 py-2 text-2xs text-foreground">
+      <AlertTriangle className="mt-0.5 size-3 shrink-0 text-status-warning" />
       <div className="flex-1">
         <div className="font-medium">
           {t(
@@ -169,11 +169,11 @@ export function renderDaemonUnreachableBanner(
 }
 
 const OWNER_SWATCH_CLS = {
-  orca: 'bg-blue-500 dark:bg-blue-400',
-  browsers: 'bg-violet-500 dark:bg-violet-400',
-  agents: 'bg-teal-500 dark:bg-teal-400',
-  yourProcesses: 'bg-foreground/45',
-  teammates: 'bg-fuchsia-500 dark:bg-fuchsia-400'
+  orca: 'bg-foreground/80',
+  browsers: 'bg-foreground/60',
+  agents: 'bg-foreground/45',
+  yourProcesses: 'bg-foreground/25',
+  teammates: 'bg-foreground/15'
 } as const
 
 function visibleOwners(split: ResourceOwnerSplit): readonly ResourceOwnerKey[] {
@@ -256,7 +256,7 @@ export function renderResourceUsageSummary(
   const hostTotalLabel = hostBytes > 0 ? formatMemoryCompact(hostBytes, 'capacity') : null
   const privateLabel = t(
     'resourceManager.owner.privateBytes',
-    'Committed by Orca, browser, agents and terminals'
+    'Committed by Pih, browser, agents and terminals'
   )
   return (
     <div className="shrink-0 border-b border-border px-3 py-2.5 text-xs tabular-nums">

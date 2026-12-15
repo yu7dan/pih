@@ -218,7 +218,7 @@ export function WslCliRegistration({
         ) : null}
 
         {status?.state === 'stale' && status.currentTarget ? (
-          <p className="text-xs text-amber-600 dark:text-amber-400">
+          <p className="text-xs text-status-warning-text">
             {t(
               'auto.components.settings.WslCliRegistration.1dbb0377d9',
               'Existing launcher target:'

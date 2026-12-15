@@ -64,8 +64,7 @@ const PROVIDER_META: Record<
       )
     },
     Icon: ({ className }) => <LinearIcon className={className} />
-  },
-
+  }
 }
 
 export function TasksPane({ settings, updateSettings }: TasksPaneProps): React.JSX.Element {
@@ -78,7 +77,10 @@ export function TasksPane({ settings, updateSettings }: TasksPaneProps): React.J
   useIntegrationProviderStatusRefresh()
 
   // Warn only about started-then-stalled setup; untouched providers are the default.
-  const stalledVisible = getStalledVisibleTaskProviders(DISPLAYED_TASK_PROVIDERS, readinessByProvider)
+  const stalledVisible = getStalledVisibleTaskProviders(
+    DISPLAYED_TASK_PROVIDERS,
+    readinessByProvider
+  )
   // Claim sticky expansion through render state before passive effects; rechecks must preserve open install terminals without impure ref writes.
   const [previousAutoExpanded, setPreviousAutoExpanded] = useState<TaskProvider | null>(null)
   const autoExpandedProvider = resolveStickyAutoExpandedTaskProvider({
@@ -98,7 +100,9 @@ export function TasksPane({ settings, updateSettings }: TasksPaneProps): React.J
 
     const nextProviders = isVisible
       ? visibleProviders.filter((entry) => entry !== provider)
-      : DISPLAYED_TASK_PROVIDERS.filter((entry) => entry === provider || visibleProviders.includes(entry))
+      : DISPLAYED_TASK_PROVIDERS.filter(
+          (entry) => entry === provider || visibleProviders.includes(entry)
+        )
 
     updateSettings({
       visibleTaskProviders: nextProviders,
@@ -125,7 +129,7 @@ export function TasksPane({ settings, updateSettings }: TasksPaneProps): React.J
     >
       {stalledVisible.length > 0 ? (
         <div className="my-4 rounded-xl border border-status-warning-border bg-status-warning-background px-3.5 py-3 text-xs text-muted-foreground">
-          <p className="font-medium text-amber-800 dark:text-amber-200">
+          <p className="font-medium text-status-warning-text">
             {t(
               'auto.components.settings.TasksPane.incompleteBannerTitle',
               'Some visible providers still need setup'
