@@ -62,3 +62,45 @@ export {
   type StaggerOptions
 } from './animate'
 export { glideIndicator, type RectInput, type RectLike } from './glide'
+export {
+  MAX_STREAM_FADE_RANGES,
+  STREAM_FADE_MS,
+  STREAM_FADE_STEPS,
+  STREAM_FADE_STEP_MS,
+  STREAM_HIGHLIGHT_NAMES,
+  canCoalesceStreamFade,
+  fadeBucketForAge,
+  hasVisibleStreamText,
+  isStreamFadeComplete,
+  nextStreamFadeDueAt,
+  type StreamFadeItem,
+  type StreamFadeOptions,
+  type StreamHighlightBackend,
+  type StreamHighlightBucket
+} from './stream-fade'
+export { createStreamFadeController, type StreamFadeController } from './stream-fade-controller'
+export {
+  SMOOTH_CARET_ATTRIBUTE,
+  SMOOTH_CARET_CLASS,
+  SMOOTH_CARET_HOST_ATTRIBUTE,
+  SMOOTH_CARET_TYPING_ATTRIBUTE,
+  SMOOTH_CARET_VISIBLE_ATTRIBUTE,
+  caretTypingDurationMs,
+  classifyCaretInput,
+  computeCaretBox,
+  computeCaretMetrics,
+  shouldAnimateCaretInput,
+  snapDevicePx,
+  type CaretBox,
+  type CaretBoxInput,
+  type CaretInputEvent,
+  type CaretInputKind,
+  type CaretMetrics,
+  type CaretRect,
+  type CaretSnapshot
+} from './smooth-caret-geometry'
+export {
+  createSmoothCaretController,
+  type SmoothCaretController,
+  type SmoothCaretOptions
+} from './smooth-caret'

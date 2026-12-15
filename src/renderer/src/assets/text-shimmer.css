@@ -1,3 +1,5 @@
+/* Ported from Obsidian Prism (commit 41c40706, v1.1.0-beta.5, GPL-3.0-only, RMvdesi) — Modified for Pih on 2026-12-15 */
+/* Upstream: stream-choreography.js (highlight fade), smooth-caret.js (caret overlay), ripple-core.js (ambient host) */
 /* Source: https://github.com/shadcn-ui/ui/blob/main/packages/shadcn/src/tailwind.css (MIT). */
 @property --shimmer-angle {
   syntax: '<angle>';
@@ -152,4 +154,101 @@
       opacity: 0;
     }
   }
+}
+
+/* Pih motion primitives: streaming ink fade (CSS highlights, zero wrapper nodes). */
+:root::highlight(pih-stream-f0) {
+  color: color-mix(in srgb, var(--foreground, currentColor) 18%, transparent);
+}
+:root::highlight(pih-stream-f1) {
+  color: color-mix(in srgb, var(--foreground, currentColor) 42%, transparent);
+}
+:root::highlight(pih-stream-f2) {
+  color: color-mix(in srgb, var(--foreground, currentColor) 66%, transparent);
+}
+:root::highlight(pih-stream-f3) {
+  color: color-mix(in srgb, var(--foreground, currentColor) 85%, transparent);
+}
+:root::highlight(pih-stream-f4) {
+  color: color-mix(in srgb, var(--foreground, currentColor) 94%, transparent);
+}
+
+/* Pih smooth caret overlay (opt-in via controller; disabled under reduced motion). */
+[data-pih-caret-host='1'] {
+  position: relative;
+}
+[data-pih-smooth-caret='1'] {
+  caret-color: transparent;
+}
+.pih-smooth-caret {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 2px;
+  height: 20px;
+  border-radius: 1px;
+  contain: layout style;
+  will-change: transform, opacity;
+  background: var(--pih-caret-color, var(--foreground));
+  box-shadow: 0 0 6px color-mix(in srgb, var(--pih-caret-color, var(--foreground)) 45%, transparent);
+  pointer-events: none;
+  z-index: 12;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    transform 55ms var(--motion-ease-out),
+    opacity 70ms ease;
+}
+.pih-smooth-caret[data-pih-caret-visible='1'] {
+  opacity: 1;
+  visibility: visible;
+  animation: pih-caret-blink 1.05s step-end infinite;
+}
+.pih-smooth-caret[data-pih-caret-visible='1'][data-pih-caret-typing='1'] {
+  animation: none;
+  opacity: 1;
+}
+@keyframes pih-caret-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Pih ambient layer host (P2 mount point; components own canvas sizing). */
+.pih-ambient-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+.pih-ambient-layer[data-ambient-tier='off'] {
+  display: none;
+}
+.pih-ambient-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pih-smooth-caret {
+    animation: none !important;
+    transition: none !important;
+  }
+  :root::highlight(pih-stream-f0),
+  :root::highlight(pih-stream-f1),
+  :root::highlight(pih-stream-f2),
+  :root::highlight(pih-stream-f3),
+  :root::highlight(pih-stream-f4) {
+    color: inherit;
+  }
+}
+
+:root[data-reduce-effects] .pih-smooth-caret {
+  transition: none;
+  box-shadow: none;
 }
