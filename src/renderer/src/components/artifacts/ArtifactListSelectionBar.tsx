@@ -1,6 +1,7 @@
 import { Loader2, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { RollingCount } from '@/components/ui/motion'
+import { RollingCount, useMotionTier } from '@/components/ui/motion'
+import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 
 /** The toolbar's left side while rows are checked: count, the bulk action, and the way back out. */
@@ -18,10 +19,15 @@ export function ArtifactListSelectionBar({
   onClear: () => void
 }): React.JSX.Element {
   const t = useTranslate()
+  const motionOn = useMotionTier() !== 'off'
   return (
     <div
       ref={ref}
-      className="flex min-w-0 items-center gap-1.5 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-left-1 motion-safe:duration-150 motion-reduce:animate-none"
+      className={cn(
+        'flex min-w-0 items-center gap-1.5',
+        motionOn &&
+          'motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-left-1 motion-safe:duration-[var(--motion-duration-base)] motion-safe:ease-[var(--motion-ease-spring-pop)] motion-reduce:animate-none'
+      )}
     >
       <span className="me-1 flex shrink-0 items-center gap-1 text-xs font-medium">
         <span className="sr-only">
