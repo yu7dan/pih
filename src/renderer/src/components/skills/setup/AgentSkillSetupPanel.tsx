@@ -222,7 +222,9 @@ function BundledAgentSkillSetupPanel({
     <div
       className={cn(
         'min-w-0',
-        variant === 'card' ? 'rounded-xl border border-border bg-muted/20' : null,
+        variant === 'card'
+          ? 'pih-card pih-light-edge relative rounded-xl border border-border bg-muted/20'
+          : null,
         className
       )}
     >

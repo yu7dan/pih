@@ -272,7 +272,7 @@ export function HandToBotFlow({
                 trailing={<ChevronRight className="size-4 shrink-0 text-muted-foreground" />}
               />
               <RadioGroup
-                aria-label={t('bots.handToBot.pick', 'Bots')}
+                aria-label={t('bots.handToBot.pick', 'Assistants')}
                 value={pickedKey ?? ''}
                 onValueChange={(key) => {
                   setPopped(key)

@@ -139,7 +139,7 @@ export function SkillInstallReview({
       ))
   return (
     <div className="space-y-4">
-      <div className="space-y-3 rounded-xl border border-border/70 bg-card/40 p-3.5">
+      <div className="pih-card pih-light-edge relative space-y-3 rounded-xl border border-border/70 bg-card/40 p-3.5">
         <SkillPackageChecklist
           items={checklistItemsFromVersion(version)}
           selectedIds={null}
@@ -156,7 +156,7 @@ export function SkillInstallReview({
         <SkillInstallRiskNotice summary={riskSummary} />
       </div>
 
-      <div className="space-y-3 rounded-xl border border-border/70 bg-card/40 p-3.5">
+      <div className="pih-card pih-light-edge relative space-y-3 rounded-xl border border-border/70 bg-card/40 p-3.5">
         <div className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
           {t(
             'auto.components.skills.SkillInstallReviewContent.targetHeader',

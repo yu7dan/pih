@@ -5,14 +5,14 @@ import { searchKeywords } from '../search/settings-search-keywords'
 export function getWorkerAutoReleaseTitle(t: Translate = translate): string {
   return t(
     'auto.components.settings.OrchestrationPane.workerAutoReleaseTitle',
-    'Auto-close finished workers'
+    'Auto-close finished Pi subtasks'
   )
 }
 
 export function getWorkerAutoReleaseDescription(t: Translate = translate): string {
   return t(
     'auto.components.settings.OrchestrationPane.workerAutoReleaseDescription',
-    "Closes a worker's terminal or chat 2 minutes after it finishes, unless you choose Keep open. If it starts working again, the 2 minutes start over when it finishes."
+    "Closes a finished Pi subtask's terminal or chat 2 minutes after it completes, unless you choose Keep open. If it starts working again, the 2 minutes start over when it finishes."
   )
 }
 

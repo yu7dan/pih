@@ -37,7 +37,7 @@ export function AutomationsSettingsPane({
         title={t('auto.components.settings.automations.howItWorksTitle', 'How Automations work')}
         description={t(
           'auto.components.settings.automations.howItWorksDescription',
-          'Schedule agent work once, then let Pih create each run and keep its results together.'
+          'Schedule Pi work once, then let Pih create each run and keep its results together.'
         )}
         bodyClassName="py-4"
       >
@@ -54,7 +54,7 @@ export function AutomationsSettingsPane({
                 <p className="text-xs leading-relaxed text-muted-foreground">
                   {t(
                     'auto.components.settings.automations.defineStepDescription',
-                    'Choose a project, agent, prompt, and schedule.'
+                    'Choose a project, Pi model, prompt, and schedule.'
                   )}
                 </p>
               </div>
@@ -70,7 +70,7 @@ export function AutomationsSettingsPane({
                 <p className="text-xs leading-relaxed text-muted-foreground">
                   {t(
                     'auto.components.settings.automations.runStepDescription',
-                    'The selected agent gets a fresh workspace when the schedule is due.'
+                    'The selected Pi model gets a fresh workspace when the schedule is due.'
                   )}
                 </p>
               </div>
@@ -104,7 +104,7 @@ export function AutomationsSettingsPane({
             </span>
             <span className="min-w-0 flex-1 space-y-0.5">
               <span className="block text-sm font-medium text-foreground">
-                {t('auto.components.settings.automations.9cb6e73d53', 'Open automations')}
+                {t('auto.components.settings.automations.9cb6e73d53', 'Open Pi automations')}
               </span>
               <span className="block text-xs font-normal text-muted-foreground">
                 {t(

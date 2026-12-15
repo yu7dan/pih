@@ -17,7 +17,7 @@ export const SETTINGS_NAV_GROUPS = [
   {
     id: 'capabilities',
     titleKey: 'auto.components.settings.Settings.23c6874fdf',
-    titleDefault: 'AI Capabilities'
+    titleDefault: 'Pi Capabilities'
   },
   { id: 'setup', titleKey: 'auto.components.settings.Settings.9abb9be3bc', titleDefault: 'Set Up' },
   {
@@ -51,7 +51,7 @@ export const SETTINGS_NAV_GROUPS = [
     titleDefault: 'Experimental'
   },
   // Last, so it sits directly above Projects, as bots sit above the projects in the sidebar.
-  { id: 'bots', titleKey: 'settings.bots.title', titleDefault: 'Bots' }
+  { id: 'bots', titleKey: 'settings.bots.title', titleDefault: 'Assistants' }
 ] as const
 
 export type SettingsNavGroupDefinition = (typeof SETTINGS_NAV_GROUPS)[number]

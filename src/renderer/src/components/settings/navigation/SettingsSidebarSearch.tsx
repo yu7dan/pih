@@ -61,8 +61,14 @@ export function SettingsSearchField({
               setShowFocusRing(true)
             }
           }}
-          placeholder={t('auto.components.settings.SettingsSidebar.dbceaa8840', 'Search settings')}
-          aria-label={t('auto.components.settings.SettingsSidebar.dbceaa8840', 'Search settings')}
+          placeholder={t(
+            'auto.components.settings.SettingsSidebar.dbceaa8840',
+            'Search Pi settings'
+          )}
+          aria-label={t(
+            'auto.components.settings.SettingsSidebar.dbceaa8840',
+            'Search Pi settings'
+          )}
           role="combobox"
           aria-autocomplete="list"
           aria-expanded={expanded}

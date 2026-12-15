@@ -1,4 +1,5 @@
 import { defineFixture } from '../../../component-fixtures/component-fixture'
+import { i18n } from '../../../i18n/i18n'
 import type { PiEcosystemCatalog } from '../../../../../shared/rpc-contract/pi-ecosystem/pi-ecosystem-types'
 import { PiEcosystemPane } from './PiEcosystemPane'
 
@@ -161,10 +162,51 @@ function stubPiEcosystem(): void {
 
 export const populated = defineFixture({
   width: 760,
+  interact: async () => {
+    await i18n.changeLanguage('en')
+  },
   setup: stubPiEcosystem,
   render: () => (
     <div className="settings-view-shell bg-background p-6 text-foreground">
       <PiEcosystemPane />
+    </div>
+  )
+})
+
+export const obsidianDark = defineFixture({
+  width: 760,
+  interact: async () => {
+    await i18n.changeLanguage('en')
+  },
+  setup: stubPiEcosystem,
+  render: () => (
+    <div
+      data-pih-theme-scope
+      data-pih-theme="obsidian-dark"
+      className="dark bg-background p-6 text-foreground"
+    >
+      <div className="settings-view-shell">
+        <PiEcosystemPane />
+      </div>
+    </div>
+  )
+})
+
+export const daylightCrystal = defineFixture({
+  width: 760,
+  interact: async () => {
+    await i18n.changeLanguage('en')
+  },
+  setup: stubPiEcosystem,
+  render: () => (
+    <div
+      data-pih-theme-scope
+      data-pih-theme="daylight-crystal"
+      className="light bg-background p-6 text-foreground"
+    >
+      <div className="settings-view-shell">
+        <PiEcosystemPane />
+      </div>
     </div>
   )
 })

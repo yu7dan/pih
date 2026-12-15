@@ -59,7 +59,7 @@ export function SkillBundleInstallReview(props: {
 
   return (
     <div className="space-y-4">
-      <div className="space-y-3 rounded-xl border border-border/70 bg-card/40 p-3.5">
+      <div className="pih-card pih-light-edge relative space-y-3 rounded-xl border border-border/70 bg-card/40 p-3.5">
         {manifest.skills.length > 1 ? (
           <div className="flex items-center justify-between gap-3 pb-1">
             <p className="text-xs text-muted-foreground">
@@ -96,7 +96,7 @@ export function SkillBundleInstallReview(props: {
         <SkillInstallRiskNotice summary={props.riskSummary} />
       </div>
 
-      <div className="space-y-3 rounded-xl border border-border/70 bg-card/40 p-3.5">
+      <div className="pih-card pih-light-edge relative space-y-3 rounded-xl border border-border/70 bg-card/40 p-3.5">
         <div className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
           {t(
             'auto.components.skills.SkillInstallReviewContent.targetHeader',

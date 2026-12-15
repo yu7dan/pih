@@ -16,7 +16,9 @@ export const getAutomationsSettingsSearchEntries = createLocalizedCatalog(() => 
       ),
       ...translateSearchKeyword('auto.components.settings.automations.keywordSchedule', 'schedule'),
       ...translateSearchKeyword('auto.components.settings.automations.keywordAgent', 'agent'),
-      ...translateSearchKeyword('auto.components.settings.automations.keywordRuns', 'runs')
+      ...translateSearchKeyword('auto.components.settings.automations.keywordRuns', 'runs'),
+      ...translateSearchKeyword('auto.components.settings.automations.keywordPi', 'pi automation'),
+      ...translateSearchKeyword('auto.components.settings.automations.keywordPiTasks', 'pi tasks')
     ]
   }
 ])

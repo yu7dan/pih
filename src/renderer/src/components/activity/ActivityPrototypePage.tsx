@@ -319,7 +319,10 @@ export default function ActivityPrototypePage(): React.JSX.Element {
 
   // Page content reaches window edges; titlebars supply top spacing.
   return (
-    <div ref={setActivityPageRef} className="flex h-full min-h-0 flex-col bg-background pb-3">
+    <div
+      ref={setActivityPageRef}
+      className="pih-inner-light flex h-full min-h-0 flex-col bg-background pb-3"
+    >
       <main className="flex min-h-0 flex-1 overflow-hidden">
         <ActivityThreadListPane
           threadListRef={threadListRef}

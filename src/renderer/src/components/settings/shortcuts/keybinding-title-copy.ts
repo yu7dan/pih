@@ -179,7 +179,7 @@ const GROUP_COPY = {
   Settings: () => translate('keybindings.group.settings', 'Settings'),
   'Terminal Panes': () => translate('keybindings.group.3492a954c8', 'Terminal panes'),
   Chat: () => translate('keybindings.group.chat', 'Chat'),
-  Bots: () => translate('keybindings.group.bots', 'Bots'),
+  Bots: () => translate('keybindings.group.bots', 'Assistants'),
   Agents: () => translate('keybindings.group.agents', 'Agents')
 } satisfies Record<string, () => string>
 

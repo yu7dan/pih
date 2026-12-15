@@ -44,7 +44,7 @@ export function buildCapabilitySettingsSections(
       title: t('auto.hooks.useSettingsNavigationMetadata.b49abbd2f7', 'Agents'),
       description: t(
         'auto.hooks.useSettingsNavigationMetadata.4121f7a0a2',
-        'Manage AI agents, set a default, and customize commands.'
+        'Configure Pi models, defaults, and commands.'
       ),
       icon: Bot,
       searchEntries: getAgentsPaneSearchEntries({
@@ -88,10 +88,10 @@ export function buildCapabilitySettingsSections(
       : []),
     {
       id: 'orchestration',
-      title: t('auto.hooks.useSettingsNavigationMetadata.58a868e8e4', 'Orchestration'),
+      title: t('auto.hooks.useSettingsNavigationMetadata.58a868e8e4', 'Multi-task collaboration'),
       description: t(
         'auto.hooks.useSettingsNavigationMetadata.cd50cec5d7',
-        'Coordinate multiple coding agents through Pih.'
+        'Split work across Pi subtasks and workers through Pih.'
       ),
       icon: Network,
       searchEntries: getOrchestrationPaneSearchEntries({
@@ -215,7 +215,7 @@ export function buildSetupSettingsSections(
             title: t('auto.hooks.useSettingsNavigationMetadata.1cd25673df', 'Mobile'),
             description: t(
               'auto.hooks.useSettingsNavigationMetadata.95a1886d94',
-              'Control terminals and agents from your phone.'
+              'Control Pi sessions and terminals from your phone.'
             ),
             icon: Smartphone,
             searchEntries: getMobileSettingsPaneSearchEntries(),

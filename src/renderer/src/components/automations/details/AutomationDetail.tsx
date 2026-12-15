@@ -72,7 +72,7 @@ function DetailPropertySection({
   properties: DetailProperty[]
 }): React.JSX.Element {
   return (
-    <section className="min-w-0 rounded-lg border border-border/60">
+    <section className="pih-card pih-light-edge relative min-w-0 rounded-lg border border-border/60">
       <h3
         className={`border-b border-border/60 px-4 py-2.5 text-muted-foreground ${AUTOMATION_EDITOR_SECTION_LABEL_CLASS}`}
       >
@@ -222,7 +222,7 @@ export function AutomationDetail({
   const executionProperties: DetailProperty[] = [
     {
       key: 'agent',
-      label: t('auto.components.automations.AutomationDetail.2df8970cd5', 'Agent'),
+      label: t('auto.components.automations.AutomationDetail.2df8970cd5', 'Pi'),
       value: (
         <span className="flex min-w-0 items-center gap-2">
           {onChatAgent ? (

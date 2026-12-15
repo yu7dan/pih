@@ -41,13 +41,13 @@ export function BotsSettingsPane({
   ])
   const enableRow = (
     <SettingsSwitchRow
-      label={t('settings.bots.enable', 'Enable bots')}
+      label={t('settings.bots.enable', 'Enable assistants')}
       description={
         blocked
-          ? t('settings.bots.teamDisabled', 'Bots are turned off by your team.')
+          ? t('settings.bots.teamDisabled', 'Assistants are turned off by your team.')
           : t(
               'settings.bots.enableDescription',
-              'Shows bots on this computer, including bots on your servers, and lets this computer’s bots take messages and run automations. Turning this off hides them; their folders, memory and chats stay where they are.'
+              'Shows Pi assistants on this computer, including assistants on your servers, and lets them take messages and run automations. Turning this off hides them; their folders, memory and chats stay where they are.'
             )
       }
       checked={enabled}
@@ -64,7 +64,7 @@ export function BotsSettingsPane({
             label={t('settings.bots.askNewHomeChat', 'Ask before a new Home Chat')}
             description={t(
               'settings.bots.askNewHomeChatDescription',
-              'Confirm before New Home Chat replaces the conversation a bot carries.'
+              'Confirm before New Home Chat replaces the conversation an assistant carries.'
             )}
             checked={!settings.skipNewHomeChatConfirm}
             onChange={() =>

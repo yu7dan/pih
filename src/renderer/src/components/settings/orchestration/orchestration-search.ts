@@ -34,11 +34,11 @@ const getAllOrchestrationPaneSearchEntries = createLocalizedCatalog(() => [
   {
     title: translate(
       'auto.components.settings.orchestration.search.abafc3f10f',
-      'Agent orchestration'
+      'Multi-task collaboration'
     ),
     description: translate(
       'auto.components.settings.orchestration.search.e05ff36753',
-      'Coordinate multiple coding agents via messaging, task DAGs, dispatch, and decision gates.'
+      'Split work across Pi subtasks and workers via handoffs, task DAGs, dispatch, and decision gates.'
     ),
     keywords: [
       ...translateSearchKeyword(
@@ -76,12 +76,12 @@ const getAllOrchestrationPaneSearchEntries = createLocalizedCatalog(() => [
         'coordinator'
       ),
       ...translateSearchKeyword(
-        'auto.components.settings.orchestration.search.32c5098e7b',
-        'claude'
+        'auto.components.settings.orchestration.search.piSubtasks',
+        'pi subtasks'
       ),
       ...translateSearchKeyword(
-        'auto.components.settings.orchestration.search.f278fd04db',
-        'codex'
+        'auto.components.settings.orchestration.search.multiTask',
+        'multi-task collaboration'
       ),
       ...translateSearchKeyword(
         'auto.components.settings.orchestration.search.08c65b12a2',
@@ -93,7 +93,7 @@ const getAllOrchestrationPaneSearchEntries = createLocalizedCatalog(() => [
       ),
       ...translateSearchKeyword(
         'auto.components.settings.orchestration.search.f5d39af41e',
-        'child agents'
+        'child runs'
       )
     ]
   },

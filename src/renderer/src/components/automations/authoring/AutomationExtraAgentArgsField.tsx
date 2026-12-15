@@ -38,7 +38,7 @@ export function AutomationExtraAgentArgsField({
       </div>
       <div className="mt-2 space-y-1.5">
         <label htmlFor={inputId} className="block text-xs text-muted-foreground">
-          {t('auto.components.automations.extraAgentArgs.label', 'Extra agent arguments')}
+          {t('auto.components.automations.extraAgentArgs.label', 'Extra Pi arguments')}
         </label>
         <Textarea
           id={inputId}

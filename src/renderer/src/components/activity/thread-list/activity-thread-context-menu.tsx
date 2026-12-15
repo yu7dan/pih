@@ -115,7 +115,7 @@ export function ActivityThreadContextMenu({
       {/* Why no focus restore: refocusing the row would reopen its hover preview and pin it open. */}
       <ContextMenuContent className="w-52" onCloseAutoFocus={(event) => event.preventDefault()}>
         <ContextMenuLabel>
-          {t('auto.components.activity.ActivityThreadContextMenu.agentSection', 'Agent')}
+          {t('auto.components.activity.ActivityThreadContextMenu.agentSection', 'Pi')}
         </ContextMenuLabel>
         {targets.length > 1 ? (
           <ActivityThreadBulkMenuItems

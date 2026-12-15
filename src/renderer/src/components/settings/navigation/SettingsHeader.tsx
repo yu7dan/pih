@@ -37,7 +37,7 @@ export function SettingsHeader({
   return (
     <header
       className={cn(
-        'flex h-12 shrink-0 items-center gap-3 border-b px-5 text-sm transition-colors',
+        'pih-inner-light flex h-12 shrink-0 items-center gap-3 border-b px-5 text-sm transition-colors',
         scrolled ? 'border-border' : 'border-transparent'
       )}
     >

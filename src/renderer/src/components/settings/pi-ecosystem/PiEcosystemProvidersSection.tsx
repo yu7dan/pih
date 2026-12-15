@@ -117,7 +117,7 @@ export function PiEcosystemProvidersSection({
       wrapAction
     >
       <div className="space-y-4 py-3">
-        <p className="rounded-md border border-border/60 bg-muted/20 px-3 py-2 text-xs leading-relaxed text-muted-foreground">
+        <p className="pih-inner-light pih-light-edge relative rounded-md border border-border/60 bg-muted/20 px-3 py-2 text-xs leading-relaxed text-muted-foreground">
           {t(
             'settings.piEcosystem.providers.signInGuidance',
             'Run pi and use /login or /logout to manage provider sign-in. Pi stores credentials in auth.json; environment variables (for example ANTHROPIC_API_KEY or OPENAI_API_KEY) work without a login.'
@@ -136,7 +136,7 @@ export function PiEcosystemProvidersSection({
               )}
             </p>
           ) : (
-            <ul className="divide-y divide-border/60 rounded-md border border-border/60">
+            <ul className="pih-inner-light pih-light-edge relative divide-y divide-border/60 rounded-md border border-border/60">
               {catalog.providers.map((entry) => {
                 const expiry =
                   entry.expiresAt !== undefined ? formatExpiry(entry.expiresAt, locale) : null
@@ -173,7 +173,7 @@ export function PiEcosystemProvidersSection({
           <SettingsSubsectionHeader
             title={t('settings.piEcosystem.providers.configTitle', 'Pi configuration files')}
           />
-          <div className="divide-y divide-border/60 rounded-md border border-border/60 px-3">
+          <div className="pih-inner-light pih-light-edge relative divide-y divide-border/60 rounded-md border border-border/60 px-3">
             <SettingsFileStatus
               label="auth.json"
               path={catalog.auth.path}
@@ -215,7 +215,7 @@ export function PiEcosystemProvidersSection({
                 'Custom providers in models.json'
               )}
             />
-            <ul className="divide-y divide-border/60 rounded-md border border-border/60">
+            <ul className="pih-inner-light pih-light-edge relative divide-y divide-border/60 rounded-md border border-border/60">
               {catalog.models.providers.map((provider) => (
                 <li
                   key={provider.id}

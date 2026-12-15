@@ -233,7 +233,7 @@ export function AutomationEditorSettingsSidebar({
         <div className="mb-4 flex flex-col gap-5">
           <Field
             labelClassName={AUTOMATION_EDITOR_SECTION_LABEL_CLASS}
-            label={t('auto.components.automations.AutomationEditorDialog.57b722cbba', 'Agent')}
+            label={t('auto.components.automations.AutomationEditorDialog.57b722cbba', 'Pi')}
           >
             <AutomationAgentLaunchPicker
               draft={draft}

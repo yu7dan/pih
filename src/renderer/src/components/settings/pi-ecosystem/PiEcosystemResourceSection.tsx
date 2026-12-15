@@ -113,7 +113,7 @@ function ResourceGroup({
           {group.resources.map((resource) => (
             <li
               key={resource.id}
-              className="rounded-md border border-border/60 bg-background/40 px-3 py-2"
+              className="pih-inner-light pih-light-edge relative rounded-md border border-border/60 bg-background/40 px-3 py-2"
             >
               <div className="flex flex-wrap items-center gap-2">
                 <span className="min-w-0 truncate text-xs font-medium">{resource.name}</span>

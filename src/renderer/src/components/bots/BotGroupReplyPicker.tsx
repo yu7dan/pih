@@ -97,7 +97,7 @@ export function BotGroupReplyPicker({
           >
             <span className="flex-1 text-left">
               {kind === 'all'
-                ? t('bots.groups.allBots', 'All bots')
+                ? t('bots.groups.allBots', 'All assistants')
                 : t('bots.groups.onlyWhenMentioned', 'Only when mentioned')}
             </span>
             {mode.kind === kind ? <Check className="size-4" /> : null}

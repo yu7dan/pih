@@ -5,7 +5,7 @@ import { searchKeywords } from '../search/settings-search-keywords'
 export function getCoordinatorApprovalsTitle(t: Translate = translate): string {
   return t(
     'auto.components.settings.OrchestrationPane.coordinatorApprovalsTitle',
-    'Let coordinators approve worker permission prompts'
+    'Let coordinators approve Pi subtask permission prompts'
   )
 }
 
@@ -17,11 +17,11 @@ export function getCoordinatorApprovalsDescription(
   return host === undefined
     ? t(
         'auto.components.settings.OrchestrationPane.coordinatorApprovalsDescription',
-        "A coordinator agent can allow a worker's permission prompt, with a reason. You still see Allow and Deny, and the first answer wins."
+        "A coordinator can allow a Pi subtask's permission prompt, with a reason. You still see Allow and Deny, and the first answer wins."
       )
     : t(
         'auto.components.settings.OrchestrationPane.coordinatorApprovalsDescriptionOnHost',
-        "A coordinator agent can allow a worker's permission prompt, with a reason. You still see Allow and Deny, and the first answer wins. Applies to workers {{host}} starts.",
+        "A coordinator can allow a Pi subtask's permission prompt, with a reason. You still see Allow and Deny, and the first answer wins. Applies to Pi subtasks {{host}} starts.",
         { host }
       )
 }

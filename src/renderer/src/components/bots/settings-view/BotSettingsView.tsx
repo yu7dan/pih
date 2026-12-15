@@ -55,7 +55,7 @@ function Crumb({
     ? t('bots.settingsView.backToSettings', 'Back to Settings')
     : host === 'panel'
       ? t('bots.settingsView.backToItems', 'Back to Home')
-      : t('bots.settingsView.backToBots', 'Back to Bots')
+      : t('bots.settingsView.backToBots', 'Back to Assistants')
   const sep = (
     <span aria-hidden className="shrink-0 text-muted-foreground">
       /

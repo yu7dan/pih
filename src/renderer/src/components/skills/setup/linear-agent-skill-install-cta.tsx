@@ -83,7 +83,7 @@ function BundledLinearAgentSkillInstallCta({
     <div className={subordinateRowClass}>
       <div className="flex flex-wrap items-center gap-2">
         <p className="text-xs font-medium text-foreground">
-          {t('auto.components.settings.linear.agent.skill.install.cta.skillLabel', 'Agent skill:')}{' '}
+          {t('auto.components.settings.linear.agent.skill.install.cta.skillLabel', 'Pi skill:')}{' '}
           <span className="font-mono text-[11px]">{ORCA_LINEAR_SKILL_NAME}</span>
         </p>
         {unsupported ? (
