@@ -47,6 +47,7 @@ import { getRendererAppPlatform } from '@/app-shell/platform/renderer-app-platfo
 import { ActivityBarPositionMenuHost } from './activity-bar/lazy-activity-bar-position-menu'
 import { useActivityBarContextPlugin } from './activity-bar/use-activity-bar-context-plugin'
 import { RightSidebarTopActivityBar } from './activity-bar/right-sidebar-top-activity-bar'
+import { ActivityBarSideRail } from './activity-bar/activity-bar-side-indicator'
 import { RightSidebarPanelCard } from './layout/right-sidebar-panel-card'
 import { cancelActivityBarFocusHandoff } from './activity-bar/activity-bar-focus-handoff'
 import { activityBarDragAnnouncements } from './activity-bar/activity-bar-drag-announcements'
@@ -383,7 +384,7 @@ function RightSidebarInner(): React.JSX.Element {
               onContextMenu={contextPlugin.onContextMenu}
               onPointerDown={contextPlugin.onPointerDown}
             >
-              <div className="flex flex-col items-center w-10 min-w-[40px] bg-app-canvas side-activity-bar-windows-inset">
+              <ActivityBarSideRail activeId={effectiveTab} itemCount={visibleItems.length}>
                 <TooltipProvider>
                   <SortableContext
                     items={visibleItems.map((item) => item.id)}
@@ -404,7 +405,7 @@ function RightSidebarInner(): React.JSX.Element {
                     />
                   )}
                 </TooltipProvider>
-              </div>
+              </ActivityBarSideRail>
             </ContextMenuTrigger>
             <ActivityBarPositionMenuHost
               open={sideContextMenuOpen}

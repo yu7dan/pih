@@ -4,6 +4,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { RailPageBand } from '@/components/rail-page/RailPageHeader'
 import { useTranslate } from '@/i18n/use-translate'
 import { selectedCountLabel } from '../presentation/skill-display-labels'
+import { ShellRollingCount } from '@/app-shell/motion/shell-rolling-count'
 import { SKILLS_SUBTITLE_ACTION_CLASS } from './skills-subtitle-action'
 
 /** Keep submit in the header’s action slot; close and Escape leave selection mode before leaving the page. */
@@ -61,8 +62,16 @@ export function SkillsSelectionHeader({
       <div className="min-w-0 flex-1">
         <h1 className="truncate text-sm font-semibold">{title}</h1>
         <div className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
-          <span className="shrink-0" role="status" aria-live="polite">
-            {selectedCountLabel(selectedCount, t)}
+          <span
+            className="flex shrink-0 items-baseline gap-1 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-left-1 motion-safe:duration-150 motion-reduce:animate-none"
+            role="status"
+            aria-live="polite"
+          >
+            <span className="sr-only">{selectedCountLabel(selectedCount, t)}</span>
+            <span aria-hidden="true" className="inline-flex items-baseline gap-1">
+              <ShellRollingCount value={selectedCount} />
+              <span>{t('auto.components.skills.count.selectedSuffix', 'selected')}</span>
+            </span>
           </span>
           <span aria-hidden>·</span>
           <Button

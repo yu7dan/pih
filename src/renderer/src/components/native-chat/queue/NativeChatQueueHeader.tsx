@@ -5,6 +5,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import type { QueuedMessagesPendingAction } from './use-structured-agent-session-queued-messages'
 import { NativeChatPendingIcon } from './NativeChatPendingIcon'
+import { ShellRollingCount } from '@/app-shell/motion/shell-rolling-count'
 import {
   queueBatchBlockText,
   type AgentSessionQueueBatchBlock
@@ -66,7 +67,7 @@ export function NativeChatQueueHeader({
           ref={foldRef}
           type="button"
           className={cn(
-            'group/queue-header flex h-6 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-md px-1.5 text-left outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring',
+            'group/queue-header flex h-6 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-md px-1.5 text-left outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring motion-safe:transition-[color,background-color,transform] motion-safe:duration-150 motion-safe:active:scale-[0.99] motion-reduce:transition-none',
             hasBatchAndPause && 'max-w-full min-w-36 @max-xs:basis-full'
           )}
           aria-expanded={expanded}
@@ -75,9 +76,24 @@ export function NativeChatQueueHeader({
         >
           <span className="min-w-0 truncate">
             {pause && !expanded ? <span>{state} · </span> : null}
-            <span className="font-medium text-foreground group-hover/queue-header:text-accent-foreground">
-              {expanded ? state : hiddenCount}
-            </span>
+            {expanded ? (
+              <span className="font-medium text-foreground group-hover/queue-header:text-accent-foreground">
+                {state}
+              </span>
+            ) : (
+              <>
+                <span className="sr-only">{hiddenCount}</span>
+                <span
+                  aria-hidden="true"
+                  className="inline-flex items-baseline gap-1 font-medium text-foreground group-hover/queue-header:text-accent-foreground"
+                >
+                  <ShellRollingCount value={count} />
+                  <span className="lowercase">
+                    {t('components.native-chat.queuedMessages.queued', 'Queued')}
+                  </span>
+                </span>
+              </>
+            )}
           </span>
           {expanded ? (
             <ChevronUp className="size-3 shrink-0" aria-hidden />

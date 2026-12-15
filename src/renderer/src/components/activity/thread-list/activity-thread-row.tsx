@@ -265,7 +265,7 @@ export const ActivityThreadRow = React.memo(function ActivityThreadRow({
                           className={cn(
                             'flex size-4 shrink-0 cursor-pointer items-center justify-center rounded transition-opacity',
                             'can-hover:opacity-0 can-hover:group-hover:opacity-100',
-                            'hover:bg-accent/80 active:scale-95',
+                            'hover:bg-accent/80 motion-safe:active:scale-95 motion-safe:transition-transform motion-reduce:transition-none',
                             'focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring'
                           )}
                           aria-label={t(

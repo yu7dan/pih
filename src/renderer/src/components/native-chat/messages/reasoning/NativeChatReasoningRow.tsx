@@ -1,6 +1,7 @@
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
+import { cn } from '@/lib/class-names'
 import type { NativeChatMessage } from '../../../../../../shared/native-chat/native-chat-types'
 import {
   nativeChatReasoningDisclosureKey,
@@ -70,7 +71,12 @@ export function NativeChatReasoningRow({
           >
             {headline === label ? null : <span className="sr-only">{label}: </span>}
             <NativeChatToolRunIcon iconName="brain" className="text-chat-foreground-faint" />
-            <span className="min-w-0 truncate text-sm leading-relaxed text-chat-foreground-faint transition-colors group-hover/reasoning:text-chat-foreground">
+            <span
+              className={cn(
+                'min-w-0 truncate text-sm leading-relaxed text-chat-foreground-faint transition-colors group-hover/reasoning:text-chat-foreground',
+                turnIsWorking && 'shimmer motion-reduce:animate-none'
+              )}
+            >
               {headline}
             </span>
             <NativeChatReasoningChevron />

@@ -18,6 +18,7 @@ import { GripVertical } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
+import { usePrefersReducedMotion } from '@/hooks/theme/usePrefersReducedMotion'
 import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
 import type { QueuedMessageCard } from '../../../../../shared/agent-session/view/structured-agent-session-queued-cards'
 import type { QueuedMessageReorder } from './use-structured-agent-session-queued-reorder'
@@ -86,6 +87,7 @@ function SortableQueuedMessages({
   const movableIds = useShallow((input: QueuedMessageCard[]) =>
     input.filter((card) => card.hold !== 'sending').map((card) => card.messageId)
   )(cards)
+  const reducedMotion = usePrefersReducedMotion()
   const [drag, setDrag] = useState<{ from: string; over: string } | null>(null)
   const fromIndex = drag ? movableIds.indexOf(drag.from) : -1
   const overIndex = drag ? movableIds.indexOf(drag.over) : -1
@@ -123,6 +125,7 @@ function SortableQueuedMessages({
               card={card}
               movableIds={movableIds}
               pending={reorder.pending}
+              reducedMotion={reducedMotion}
               insertion={
                 card.messageId === drag?.over && fromIndex !== overIndex
                   ? fromIndex < overIndex
@@ -142,12 +145,14 @@ const SortableQueuedMessage = memo(function SortableQueuedMessage({
   card,
   movableIds,
   pending,
-  insertion
+  insertion,
+  reducedMotion
 }: {
   card: QueuedMessageCard
   movableIds: string[]
   pending: boolean
   insertion: QueuedMessageDragPresentation['insertion']
+  reducedMotion: boolean
 }): ReactNode {
   useUiLanguageRevision()
   const sortable = useSortable({
@@ -160,6 +165,7 @@ const SortableQueuedMessage = memo(function SortableQueuedMessage({
       movableIds={movableIds}
       pending={pending}
       insertion={insertion}
+      reducedMotion={reducedMotion}
       sortable={sortable}
     />
   )
@@ -170,12 +176,14 @@ function QueuedMessagePresentation({
   movableIds,
   pending,
   insertion,
+  reducedMotion,
   sortable
 }: {
   card: QueuedMessageCard
   movableIds: string[]
   pending: boolean
   insertion: QueuedMessageDragPresentation['insertion']
+  reducedMotion: boolean
   sortable: ReturnType<typeof useSortable>
 }): ReactNode {
   const t = useTranslate()
@@ -190,7 +198,7 @@ function QueuedMessagePresentation({
     rowRef: setNodeRef,
     rowStyle: {
       transform: CSS.Transform.toString(transform),
-      transition
+      transition: reducedMotion ? undefined : transition
     },
     insertion,
     grip: movable ? (
@@ -202,7 +210,7 @@ function QueuedMessagePresentation({
               variant="ghost"
               size="icon-xs"
               ref={setActivatorNodeRef}
-              className="h-7 w-5 cursor-grab touch-none active:cursor-grabbing"
+              className="h-7 w-5 cursor-grab touch-none active:cursor-grabbing motion-safe:active:scale-[0.96] motion-safe:transition-transform"
               {...attributes}
               {...listeners}
               aria-label={label}

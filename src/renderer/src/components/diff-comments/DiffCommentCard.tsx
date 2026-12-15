@@ -271,7 +271,7 @@ export function DiffCommentCard({
 
         {/* Body or Edit Mode */}
         {editing ? (
-          <div className="flex flex-col gap-2 mt-1">
+          <div className="flex flex-col gap-2 mt-1 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-top-1 motion-safe:duration-150 motion-reduce:animate-none">
             <ImeTextarea
               ref={textareaRef}
               className="orca-diff-comment-popover-textarea"

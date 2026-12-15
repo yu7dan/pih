@@ -63,6 +63,7 @@ export function BulkIconButton({
             type="button"
             variant="outline"
             size="icon-xs"
+            className="motion-safe:transition-transform motion-safe:active:scale-[0.96] motion-reduce:transition-none"
             aria-label={label}
             disabled={disabled}
             onClick={onClick}
