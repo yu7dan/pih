@@ -41,6 +41,7 @@ import {
   buildRemoteSettingsSections
 } from './settings-navigation-remote-sections'
 import { buildWorkflowSettingsSections } from './settings-navigation-workflow-sections'
+import { buildAboutSettingsSection } from '@/components/settings/about/about-navigation'
 import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
 import { useMcpServersAvailable } from './use-mcp-servers-available'
 import {
@@ -137,6 +138,7 @@ export function buildSettingsNavigationMetadata(
     ...buildRemoteSettingsSections(options, runtimeEnvironmentsSearchEntry, t),
     // Directly above Projects, as bots sit above the projects in the sidebar.
     ...buildBotSettingsSections(options),
+    buildAboutSettingsSection(t),
     ...buildProjectSettingsSections(options, reposById, t)
   ]
 }

@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 import { AdvancedPane } from '../advanced/AdvancedPane'
 import { ExperimentalPane } from '../advanced/ExperimentalPane'
 import { PluginsSettingsSection } from '../../plugins/list/PluginsSettingsSection'
+import { AboutPane } from '../about/AboutPane'
 import { SettingsSection } from '../section-layout/SettingsSection'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
@@ -97,6 +98,23 @@ export function renderExperimentalSettingsSection(
           optInOnlyExperimentRows={model.optInOnlyExperimentRows}
         />
       ) : null}
+    </SettingsSection>
+  )
+}
+
+export function renderAboutSettingsSection(
+  context: SettingsRenderContext,
+  t: Translate = translate
+): React.JSX.Element {
+  const { navigation, view } = context
+  return (
+    <SettingsSection
+      id="about"
+      title={t('settings.aboutPih.title', 'About Pih')}
+      description={t('settings.aboutPih.description', 'Version, license, and attribution.')}
+      searchEntries={navigation.getSectionSearchEntries('about')}
+    >
+      {view.isSectionMounted('about') ? <AboutPane /> : null}
     </SettingsSection>
   )
 }

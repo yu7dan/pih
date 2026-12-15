@@ -15,7 +15,8 @@ const ALLOWED_ORCA_MENTIONS = [
   /\.orca\/issue-command/,
   /ORCA_[A-Z0-9_]+/,
   /\bGNOME Orca\b/,
-  /\bOrca \(MIT\)/
+  /\bOrca \(MIT\)/,
+  /stablyai\/orca/
 ]
 
 function findOrcaMentions(value: string): string[] {
@@ -90,6 +91,10 @@ describe('Pih brand copy', () => {
     const ownedCopyFiles = [
       'src/renderer/src/components/sidebar/chrome/HelpMenuItems.tsx',
       'src/renderer/src/components/sidebar/chrome/help-links.ts',
+      'src/renderer/src/components/settings/about/AboutPane.tsx',
+      'src/renderer/src/components/settings/about/about-navigation.ts',
+      'src/renderer/src/components/settings/about/about-search.ts',
+      'src/shared/legal/pih-legal.ts',
       'src/renderer/src/main.tsx',
       'src/renderer/src/popout.tsx',
       'src/main/window/workspace-space-window.ts',
@@ -119,6 +124,7 @@ describe('Pih brand copy', () => {
       }
     }
 
+    const legalAttributionFiles = new Set(['src/shared/legal/pih-legal.ts'])
     const violations: string[] = []
     for (const file of files) {
       const source = stripComments(readFileSync(join(repoRoot, file), 'utf8'))
@@ -128,7 +134,10 @@ describe('Pih brand copy', () => {
       if (source.includes('~/.orca')) {
         violations.push(`${file} → ~/.orca copy`)
       }
-      if (/orca\.dev|stablyai\/orca|discord\.gg\/fzjDKHxv8Q|x\.com\/orca_build/.test(source)) {
+      if (
+        /orca\.dev|discord\.gg\/fzjDKHxv8Q|x\.com\/orca_build/.test(source) ||
+        (!legalAttributionFiles.has(file) && /stablyai\/orca/.test(source))
+      ) {
         violations.push(`${file} → stale Orca destination`)
       }
     }

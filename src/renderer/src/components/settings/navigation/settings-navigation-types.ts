@@ -55,7 +55,8 @@ const SETTINGS_NAV_TARGETS = [
   'mobile',
   'mobile-emulator',
   'project-settings',
-  'repo'
+  'repo',
+  'about'
 ] as const
 
 const SETTINGS_NAV_INTENTS = [
