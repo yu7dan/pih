@@ -121,7 +121,7 @@ export function CommandDialog({
             ref={focusScopeRef}
             // Match DialogContent’s surface/border/shadow recipe so the palette remains distinct in dark mode.
             className={cn(
-              'fixed top-[20%] left-[50%] z-50 w-[660px] max-w-[90vw] translate-x-[-50%] rounded-lg border border-floating-border bg-dialog-surface text-foreground shadow-dialog outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:data-[state=open]:animate-none motion-reduce:data-[state=closed]:animate-none',
+              'pih-glass-strong pih-rim pih-light-edge fixed top-[20%] left-[50%] z-50 w-[660px] max-w-[90vw] translate-x-[-50%] rounded-lg border border-floating-border bg-dialog-surface text-foreground shadow-dialog outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:data-[state=open]:animate-none motion-reduce:data-[state=closed]:animate-none',
               insidePopover && 'z-[65]',
               surface === 'palette'
                 ? 'rounded-xl border-floating-border/70 shadow-palette data-[state=open]:duration-100'

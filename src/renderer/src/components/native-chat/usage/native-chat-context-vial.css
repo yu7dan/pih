@@ -3,6 +3,7 @@
  * Copyright (C) 2026 RMvdesi — GPL-3.0-only.
  * Modified for Pih on 2026-12-15: adapted the glass capsule liquid/highlight paint and
  * reduced-motion still state for the composer context vial; host selectors dropped.
+ * Modified for Pih on 2026-12-16 (Phase 2.1): neutral glass glow active in every palette.
  * Source: vial-core.js (2D glass vial paint) and style.css (glass/light-edge recipe).
  */
 
@@ -10,7 +11,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--foreground) 18%, transparent));
+  filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--foreground) 18%, transparent))
+    drop-shadow(0 0 6px color-mix(in srgb, var(--pih-cut-glow) 34%, transparent));
 }
 
 .native-chat-vial-glass {
@@ -52,10 +54,6 @@
   stroke: var(--pih-light-edge-soft, transparent);
   stroke-width: 0.8;
   opacity: 0.9;
-}
-
-[data-pih-theme]:not([data-pih-theme='monochrome']) .native-chat-vial {
-  filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--pih-cut-glow) 34%, transparent));
 }
 
 /* The wave is driven by the component's solver only while motion is allowed and visible; */

@@ -3,6 +3,8 @@
  * Copyright (C) 2026 RMvdesi — GPL-3.0-only.
  * Modified for Pih on 2026-12-15: cut-crystal thumb facets, track sheen and starfield
  * detents adapted to Pih's thinking slider tokens; reduced motion lands on the still frame.
+ * Modified for Pih on 2026-12-16 (Phase 2.1): crystal track edge, facet shine and quiet glow
+ * active by default in every palette.
  * Source: crystal-prism-core.js (glints/facets), vendor/effort-slider/upstream-client.js
  * (starfield ticks) and style.css (cut-crystal recipe via P1 --pih-cut-* tokens).
  */
@@ -13,13 +15,18 @@
 
 .native-chat-effort-track-facet {
   background-image:
+    linear-gradient(180deg, var(--pih-light-edge-soft) 0 1px, transparent 1px),
     linear-gradient(135deg, var(--pih-cut-facet-1), transparent 46%),
     linear-gradient(180deg, transparent 44%, var(--pih-cut-facet-3) 100%);
-  opacity: 0.55;
+  background-repeat: no-repeat;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pih-cut-facet-2) 42%, transparent);
+  opacity: 0.72;
 }
 
 .native-chat-effort-slider[data-effort-max='true'] .native-chat-effort-track-facet {
-  box-shadow: 0 0 12px color-mix(in srgb, var(--native-chat-effort-glow) 55%, transparent);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--pih-cut-facet-2) 62%, transparent),
+    0 0 12px color-mix(in srgb, var(--native-chat-effort-glow) 55%, transparent);
 }
 
 .native-chat-effort-starfield {
@@ -59,10 +66,14 @@
 
 .native-chat-effort-thumb-facet {
   background-image:
+    linear-gradient(180deg, var(--pih-light-edge-soft) 0 1px, transparent 1px),
     linear-gradient(135deg, var(--pih-cut-facet-1), transparent 44%),
     linear-gradient(315deg, var(--pih-cut-facet-2), transparent 50%);
-  box-shadow: inset 0 1px 0 var(--pih-light-edge-soft, transparent);
-  opacity: 0.85;
+  background-repeat: no-repeat;
+  box-shadow:
+    inset 0 1px 0 var(--pih-light-edge-soft, transparent),
+    0 0 10px -4px var(--pih-cut-glow, transparent);
+  opacity: 0.94;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -73,4 +84,9 @@
 
 :root[data-motion-tier='off'] .native-chat-effort-star {
   animation: none;
+}
+
+:root[data-reduce-effects] .native-chat-effort-track-facet,
+:root[data-reduce-effects] .native-chat-effort-thumb-facet {
+  box-shadow: none;
 }

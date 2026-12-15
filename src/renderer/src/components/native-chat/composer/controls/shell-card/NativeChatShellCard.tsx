@@ -142,7 +142,7 @@ export function NativeChatShellCard({
       data-shell-ok={state.failed ? 'false' : 'true'}
       aria-label={t('components.native-chat.composer.shellCardLabel', 'Shell command')}
       className={cn(
-        'native-chat-shell-card pih-rim pih-light-edge relative mb-1.5 overflow-hidden rounded-lg border border-border bg-card text-card-foreground shadow-xs',
+        'native-chat-shell-card pih-rim pih-faceted pih-light-edge relative mb-1.5 overflow-hidden rounded-lg border border-border bg-card text-card-foreground shadow-xs',
         className
       )}
     >

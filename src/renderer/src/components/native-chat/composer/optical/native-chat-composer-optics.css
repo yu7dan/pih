@@ -3,12 +3,31 @@
  * Copyright (C) 2026 RMvdesi — GPL-3.0-only.
  * Modified for Pih on 2026-12-15: composer frosted glass, light-edge rim and quiet focus
  * glow built on Pih's P1 optical tokens; canvas rim host selectors dropped.
+ * Modified for Pih on 2026-12-16 (Phase 2.1): frosted crystal card with top light edge,
+ * cut-crystal facets and quiet halo on by default in every palette.
  * Source: prism-rim-canvas.js (rim proximity/palette concept), style.css (glass/frost and
  * light-edge recipes) and src/theme/prism-theme-tokens.css (material tokens via P1).
  */
 
 .native-chat-composer-card {
-  background-image: var(--pih-inner-light-image);
+  background-image:
+    var(--pih-edge-line-image),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--pih-cut-facet-1) 24%, transparent),
+      transparent 46%
+    ),
+    var(--pih-inner-light-image),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--pih-glass-sheen) 62%, transparent),
+      transparent 62%
+    );
+  background-repeat: no-repeat;
+  box-shadow:
+    inset 0 1px 0 var(--pih-light-edge-soft),
+    0 10px 30px -24px color-mix(in srgb, var(--foreground) 55%, transparent),
+    0 0 24px -16px var(--pih-cut-glow);
   -webkit-backdrop-filter: var(--pih-glass-filter);
   backdrop-filter: var(--pih-glass-filter);
   transition:
@@ -20,8 +39,9 @@
 .native-chat-composer-card:focus-within {
   border-color: color-mix(in srgb, var(--ring) 34%, var(--chat-composer-border));
   box-shadow:
+    inset 0 1px 0 var(--pih-light-edge-soft),
     0 0 0 1px color-mix(in srgb, var(--ring) 18%, transparent),
-    0 0 22px -12px color-mix(in srgb, var(--ring) 48%, transparent);
+    0 0 24px -12px color-mix(in srgb, var(--ring) 46%, transparent);
 }
 
 .native-chat-composer-card .pih-button[data-composer-primary-phase] {
@@ -30,7 +50,13 @@
 
 .native-chat-composer-card
   .pih-button:is([data-composer-primary-phase='send'], [data-composer-primary-phase='steer']) {
-  background-image: linear-gradient(180deg, var(--pih-glass-sheen, transparent), transparent 62%);
+  background-image:
+    linear-gradient(180deg, var(--pih-light-edge-soft) 0 1px, transparent 1px),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--pih-glass-sheen) 68%, transparent),
+      transparent 62%
+    );
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -45,8 +71,13 @@
 
 @media (prefers-reduced-transparency: reduce) {
   .native-chat-composer-card {
-    background-image: none;
+    background-image: var(--pih-edge-line-image);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
+}
+
+:root[data-reduce-effects] .native-chat-composer-card {
+  background-image: var(--pih-edge-line-image);
+  box-shadow: none;
 }
