@@ -1,0 +1,85 @@
+/*
+ * Ported from Obsidian Prism (commit 41c40706, v1.1.0-beta.5, GPL-3.0-only, RMvdesi) — Modified for Pih on 2026-12-15
+ * Source: style.css palette previews for the four selectable themes.
+ * Swatches live in CSS so the settings picker stays token-pure (no raw hex in TSX).
+ */
+
+[data-pih-theme-preview] {
+  --preview-bg: var(--background);
+  --preview-surface: var(--card);
+  --preview-ink: var(--foreground);
+  --preview-muted: var(--muted-foreground);
+  --preview-accent: var(--primary);
+  --preview-accent-ink: var(--primary-foreground);
+  --preview-edge: var(--border);
+  --preview-sidebar: var(--worktree-sidebar);
+}
+
+[data-pih-theme-preview='obsidian-dark'] {
+  --preview-bg: #0e0e11;
+  --preview-surface: #17181e;
+  --preview-ink: #f1f5f9;
+  --preview-muted: #9ba6b8;
+  --preview-accent: #5b9cf8;
+  --preview-accent-ink: #081120;
+  --preview-edge: #2a2f3c;
+  --preview-sidebar: #0b0c0f;
+}
+
+[data-pih-theme-preview='warm-charcoal'] {
+  --preview-bg: #141413;
+  --preview-surface: #1f1d1a;
+  --preview-ink: #f2efe9;
+  --preview-muted: #a8a297;
+  --preview-accent: #e08a58;
+  --preview-accent-ink: #1d0e07;
+  --preview-edge: #342f29;
+  --preview-sidebar: #10100f;
+}
+
+[data-pih-theme-preview='daylight-crystal'] {
+  --preview-bg: #f4f7fb;
+  --preview-surface: #ffffff;
+  --preview-ink: #0f172a;
+  --preview-muted: #4b5b73;
+  --preview-accent: #2563eb;
+  --preview-accent-ink: #ffffff;
+  --preview-edge: #d6e0ee;
+  --preview-sidebar: #e8eef6;
+}
+
+[data-pih-theme-preview='warm-alabaster'] {
+  --preview-bg: #f6f4ee;
+  --preview-surface: #fffdf9;
+  --preview-ink: #1c1814;
+  --preview-muted: #574f45;
+  --preview-accent: #b04a24;
+  --preview-accent-ink: #ffffff;
+  --preview-edge: #e0d8c9;
+  --preview-sidebar: #ebe6dc;
+}
+
+.pih-theme-preview-canvas {
+  background-color: var(--preview-bg);
+  border-color: var(--preview-edge);
+  color: var(--preview-ink);
+}
+
+.pih-theme-preview-sidebar {
+  background-color: var(--preview-sidebar);
+  border-color: var(--preview-edge);
+}
+
+.pih-theme-preview-surface {
+  background-color: var(--preview-surface);
+  border-color: var(--preview-edge);
+}
+
+.pih-theme-preview-accent {
+  background-color: var(--preview-accent);
+  color: var(--preview-accent-ink);
+}
+
+.pih-theme-preview-muted {
+  background-color: var(--preview-muted);
+}
