@@ -212,7 +212,7 @@ export const NativeChatComposerActions = memo(function NativeChatComposerActions
     >
       <span
         key={stops ? 'stop' : sendPending ? 'sending' : 'send'}
-        className="inline-flex animate-in fade-in-0 zoom-in-90 duration-[var(--motion-duration-base,180ms)] motion-reduce:animate-none"
+        className="inline-flex animate-in fade-in-0 zoom-in-90 duration-[var(--motion-duration-base)] motion-reduce:animate-none"
       >
         {stops ? (
           <Square className="size-3.5 fill-current" />
@@ -349,7 +349,7 @@ export const NativeChatComposerActions = memo(function NativeChatComposerActions
           >
             <span
               key={steerPreview}
-              className="inline-flex animate-in fade-in-0 zoom-in-90 duration-[var(--motion-duration-base,180ms)] motion-reduce:animate-none"
+              className="inline-flex animate-in fade-in-0 zoom-in-90 duration-[var(--motion-duration-base)] motion-reduce:animate-none"
             >
               {steerPreview === 'queue' ? (
                 <ListEnd className="size-4" />

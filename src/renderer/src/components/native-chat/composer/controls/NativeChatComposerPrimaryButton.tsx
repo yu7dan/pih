@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
-import { PRESSABLE_SPRING_CLASS } from '@/components/agent/motion/motion-tokens'
+import { pressableClasses } from '@/components/ui/motion'
 
 /** The composer's round primary action (Send, Stop, Steer). `compact` fits a one-line box, beside its + button. */
 export function NativeChatComposerPrimaryButton({
@@ -19,7 +19,7 @@ export function NativeChatComposerPrimaryButton({
       type="button"
       variant={variant}
       size={size === 'compact' ? 'icon-round-compact' : 'icon-round'}
-      className={cn(PRESSABLE_SPRING_CLASS, 'motion-safe:active:scale-[0.93]', className)}
+      className={cn(pressableClasses, 'motion-safe:active:scale-[0.93]', className)}
       {...props}
       onMouseDown={(event) => {
         // A press keeps focus where it was; a focused button drops it to <body> when it disables.

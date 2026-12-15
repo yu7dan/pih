@@ -16,7 +16,7 @@ export function BotFoldChevron({
       aria-hidden
       className={cn(
         // Never the click target: a rotated arrow would sit over a row's stretched button.
-        'pointer-events-none shrink-0 text-muted-foreground transition-transform duration-[var(--motion-duration-base,180ms)] ease-[var(--motion-ease-spring-soft,cubic-bezier(0.22,1,0.36,1))] motion-reduce:transition-none',
+        'pointer-events-none shrink-0 text-muted-foreground transition-transform duration-[var(--motion-duration-base)] ease-[var(--motion-ease-spring-soft)] motion-reduce:transition-none',
         !open && '-rotate-90',
         className
       )}

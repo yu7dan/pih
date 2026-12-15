@@ -15,7 +15,7 @@ import { keepPaneFocusPressProps } from '@/lib/overlay-interaction/focus-keeping
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
 import { activityItemAriaLabel, activityItemTooltip } from './activity-bar-item-names'
-import { ShellRollingCount } from '@/app-shell/motion/shell-rolling-count'
+import { RollingCount } from '@/components/ui/motion'
 
 const LazyTopActivityOverflowMenuContent = lazyWithRetry(
   () =>
@@ -189,7 +189,7 @@ function ActivityCount({ count }: { count: number }): React.JSX.Element {
       aria-hidden="true"
       className="flex h-4 min-w-4 shrink-0 items-center justify-center rounded-full bg-foreground px-1 text-3xs font-semibold leading-none text-background"
     >
-      <ShellRollingCount value={count} />
+      <RollingCount value={count} />
     </span>
   )
 }
@@ -308,7 +308,7 @@ export function ActivityBarButton({
             isPill ? '-right-0.5 top-0' : 'right-0.5 top-1.5'
           )}
         >
-          <ShellRollingCount value={item.count} />
+          <RollingCount value={item.count} />
         </span>
       ) : null}
     </button>

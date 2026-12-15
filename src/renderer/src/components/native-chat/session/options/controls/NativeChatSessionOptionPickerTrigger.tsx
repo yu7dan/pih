@@ -5,7 +5,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { useTranslate } from '@/i18n/use-translate'
 import { AgentVariantIcon } from '@/components/agent/icons/AgentVariantIcon'
 import { isTuiAgent } from '../../../../../../../shared/agent-launch/catalog/tui-agent-config'
-import { PRESSABLE_SPRING_CLASS } from '@/components/agent/motion/motion-tokens'
+import { pressableClasses } from '@/components/ui/motion'
 
 export function NativeChatSessionOptionPickerTrigger({
   triggerRef,
@@ -38,7 +38,7 @@ export function NativeChatSessionOptionPickerTrigger({
             aria-label={props.accessibleName}
             aria-description={props.ariaDescription || undefined}
             aria-disabled={props.disabled || undefined}
-            className={`${props.agentIcon ? 'max-w-72' : 'max-w-64'} ${PRESSABLE_SPRING_CLASS}`}
+            className={`${props.agentIcon ? 'max-w-72' : 'max-w-64'} ${pressableClasses}`}
             onClick={(event) => {
               if (props.disabled) {
                 event.preventDefault()

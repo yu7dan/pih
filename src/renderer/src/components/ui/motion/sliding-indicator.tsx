@@ -7,10 +7,15 @@ const INDICATOR_VARIANT_CLASSES = {
   plain: 'rounded-md bg-background',
   tabs: 'rounded-md border border-transparent bg-background shadow-sm dark:border-input dark:bg-input/30',
   thumb: 'rounded-sm bg-card shadow-xs inset-ring-1 inset-ring-foreground/12',
-  rail: 'rounded-full bg-background shadow-xs'
+  rail: 'rounded-full bg-background shadow-xs',
+  'rail-mark': 'rounded-full bg-foreground/70'
 } as const
 
 type SlidingIndicatorVariant = keyof typeof INDICATOR_VARIANT_CLASSES
+
+// Vertical rails use a thin centered marker instead of a full-box pill.
+const RAIL_MARK_WIDTH = 2
+const RAIL_MARK_HEIGHT = 28
 
 const DEFAULT_ACTIVE_SELECTOR =
   '[data-state="active"], [data-state="on"], [aria-selected="true"], [aria-current="page"], [data-sliding-active="true"], [data-active="true"]'
@@ -131,12 +136,20 @@ function SlidingIndicator({
       }
 
       const raw = computeIndicatorGeometry(container, active)
-      const next: IndicatorGeometry = {
-        x: raw.x + inset,
-        y: raw.y + inset,
-        width: Math.max(raw.width - inset * 2, 0),
-        height: Math.max(raw.height - inset * 2, 0)
-      }
+      const next: IndicatorGeometry =
+        variant === 'rail-mark'
+          ? {
+              x: raw.x + 2,
+              y: raw.y + Math.max(0, (raw.height - RAIL_MARK_HEIGHT) / 2),
+              width: RAIL_MARK_WIDTH,
+              height: RAIL_MARK_HEIGHT
+            }
+          : {
+              x: raw.x + inset,
+              y: raw.y + inset,
+              width: Math.max(raw.width - inset * 2, 0),
+              height: Math.max(raw.height - inset * 2, 0)
+            }
       const previous = geometryRef.current
       geometryRef.current = next
 
@@ -178,7 +191,7 @@ function SlidingIndicator({
         // Older engines reject linear() easings; the final geometry is already applied.
       }
     },
-    [activeSelector, containerRef, disabled, inset, reduced]
+    [activeSelector, containerRef, disabled, inset, reduced, variant]
   )
 
   React.useLayoutEffect(() => {

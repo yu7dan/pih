@@ -9,7 +9,7 @@ export function BotItemLoading(): React.JSX.Element {
   return (
     <div
       aria-busy="true"
-      className="min-h-0 flex-1 overflow-hidden motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-[var(--motion-duration-base,180ms)] motion-reduce:animate-none"
+      className="min-h-0 flex-1 overflow-hidden motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-[var(--motion-duration-base)] motion-reduce:animate-none"
     >
       <div aria-hidden="true" className="flex min-h-full flex-col">
         <div className="flex shrink-0 flex-col gap-1.5 border-b border-border/60 px-3.5 pt-1 pb-2">

@@ -2,7 +2,7 @@ import { Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
-import { PRESSABLE_SPRING_CLASS } from '@/components/agent/motion/motion-tokens'
+import { pressableClasses } from '@/components/ui/motion'
 
 /** The composer's + button: picks files to attach. */
 export function NativeChatAttachButton({
@@ -23,7 +23,7 @@ export function NativeChatAttachButton({
           aria-label={t('components.native-chat.composer.attach', 'Attach file')}
           disabled={disabled}
           onClick={onAttach}
-          className={`pointer-coarse:size-11 ${PRESSABLE_SPRING_CLASS}`}
+          className={`pointer-coarse:size-11 ${pressableClasses}`}
         >
           <Plus className="size-4" />
         </Button>

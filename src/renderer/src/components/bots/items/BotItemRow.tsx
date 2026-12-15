@@ -158,7 +158,7 @@ function BotItemRowView({
       role={listItem ? 'listitem' : undefined}
       data-bot-item={item.number}
       className={cn(
-        'group/item relative flex min-w-0 items-start gap-2 rounded-sm px-2 py-1 transition-colors duration-[var(--motion-duration-fast,120ms)] ease-out hover:bg-accent has-[:focus-visible]:bg-accent has-[[aria-expanded=true]]:bg-accent has-[[data-state=open]]:bg-accent motion-reduce:transition-none',
+        'group/item relative flex min-w-0 items-start gap-2 rounded-sm px-2 py-1 transition-colors duration-[var(--motion-duration-fast)] ease-out hover:bg-accent has-[:focus-visible]:bg-accent has-[[aria-expanded=true]]:bg-accent has-[[data-state=open]]:bg-accent motion-reduce:transition-none',
         selected && 'bg-accent'
       )}
     >
@@ -171,7 +171,7 @@ function BotItemRowView({
           aria-label={t('bots.items.row.select', 'Select {{title}}', { title: item.title })}
           checked={selected}
           className={cn(
-            'size-3.5 transition-transform duration-[var(--motion-duration-fast,120ms)] ease-[var(--motion-ease-spring-pop,cubic-bezier(0.34,1.56,0.64,1))] motion-safe:active:scale-90 motion-reduce:transition-none',
+            'size-3.5 transition-transform duration-[var(--motion-duration-fast)] ease-[var(--motion-ease-spring-pop)] motion-safe:active:scale-90 motion-reduce:transition-none',
             !checkbox && 'hidden group-hover/check:flex'
           )}
           onClick={(event) => {
@@ -199,7 +199,7 @@ function BotItemRowView({
           tabIndex={tabbable ? undefined : -1}
           title={question || wait ? undefined : item.title}
           aria-describedby={question || wait ? questionId : undefined}
-          className="min-w-0 flex-1 cursor-pointer rounded-sm text-left transition-transform duration-[var(--motion-duration-fast,120ms)] ease-[var(--motion-ease-out,cubic-bezier(0.22,1,0.36,1))] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring motion-safe:active:scale-[0.995] motion-reduce:transition-none"
+          className="min-w-0 flex-1 cursor-pointer rounded-sm text-left transition-transform duration-[var(--motion-duration-fast)] ease-[var(--motion-ease-out)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring motion-safe:active:scale-[0.995] motion-reduce:transition-none"
           onClick={() => onAction(item, { kind: 'open' })}
         >
           <span className="flex min-w-0 items-start">

@@ -18,7 +18,7 @@ import {
 import { useTranslate } from '@/i18n/use-translate'
 import type { ActivityInboxStatusFilter } from './activity-inbox-filters'
 import { BulkIconButton, PresetItem, StatusFilterItem } from './ActivityInboxToolbarParts'
-import { ShellRollingCount } from '@/app-shell/motion/shell-rolling-count'
+import { RollingCount } from '@/components/ui/motion'
 
 export type ActivityInboxBulkAction = 'read' | 'unread' | 'clear'
 export type ActivityInboxPickPreset = 'all' | 'none' | 'read' | 'unread'
@@ -162,7 +162,7 @@ export function ActivityInboxToolbar({
                 {t('activityInbox.pickedCount', '{{count}} selected', { count: pickedCount })}
               </span>
               <span aria-hidden="true" className="inline-flex items-baseline gap-1">
-                <ShellRollingCount value={pickedCount} />
+                <RollingCount value={pickedCount} />
                 <span>{t('activityInbox.pickedCountSuffix', 'selected')}</span>
               </span>
             </span>

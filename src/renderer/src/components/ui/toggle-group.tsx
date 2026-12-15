@@ -6,7 +6,7 @@ import * as ToggleGroupPrimitive from 'radix-ui/toggle-group'
 
 import { cn } from '@/lib/class-names'
 import { toggleVariants } from '@/components/ui/toggle'
-import { SlidingIndicator } from './motion/sliding-indicator'
+import { SlidingIndicator } from '@/components/ui/motion'
 
 type ToggleGroupVariantProps = Omit<VariantProps<typeof toggleVariants>, 'variant'> & {
   variant?:

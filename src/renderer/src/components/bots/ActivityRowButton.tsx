@@ -29,7 +29,7 @@ export function ActivityRowButton({
     <button
       type="button"
       className={cn(
-        'flex min-w-0 flex-1 items-start gap-2 px-2 py-1.5 text-left transition-transform duration-[var(--motion-duration-fast,120ms)] ease-[var(--motion-ease-out,cubic-bezier(0.22,1,0.36,1))] enabled:cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:hover:bg-transparent motion-safe:active:scale-[0.995] motion-reduce:transition-none',
+        'flex min-w-0 flex-1 items-start gap-2 px-2 py-1.5 text-left transition-transform duration-[var(--motion-duration-fast)] ease-[var(--motion-ease-out)] enabled:cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:hover:bg-transparent motion-safe:active:scale-[0.995] motion-reduce:transition-none',
         nested && '@max-[240px]:gap-1.5 @max-[240px]:px-1',
         className
       )}

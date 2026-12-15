@@ -14,7 +14,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { AgentDefaultContextMenu } from './agent-combobox-items'
 import { bindAgentRailScroll, revealAgent } from './agent-picker-rail-scroll'
-import { SlidingIndicator } from './motion/sliding-indicator'
+import { SlidingIndicator } from '@/components/ui/motion'
 export { AgentPickerBlankTerminalPane } from './AgentPickerBlankTerminalPane'
 import type { AgentPickerChoice } from './agent-picker-search-rows'
 import type { AgentPickerEntry } from '../../../../shared/agent-launch/picker/agent-launch-picker'
@@ -292,8 +292,9 @@ function AgentPickerAgentList({
     >
       <SlidingIndicator
         containerRef={listRef}
+        axis="vertical"
         activeKey={pane === null ? '__blank__' : pane}
-        activeAttribute="aria-selected"
+        activeSelector='[role="tab"][aria-selected="true"]'
         className="rounded-lg bg-foreground/8"
       />
       {blankTerminal ? (
@@ -392,7 +393,7 @@ function AgentPickerRailTab({
           onMouseDown={(event) => event.preventDefault()}
           onClick={disabledReason ? undefined : onClick}
           className={cn(
-            'relative mx-auto grid size-[30px] shrink-0 place-items-center rounded-lg outline-none transition-[color,background-color,opacity,transform] duration-[var(--motion-duration-fast,120ms)] ease-[var(--motion-ease-out,cubic-bezier(0.22,1,0.36,1))] motion-safe:active:scale-[0.96] motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-inset',
+            'relative mx-auto grid size-[30px] shrink-0 place-items-center rounded-lg outline-none transition-[color,background-color,opacity,transform] duration-[var(--motion-duration-fast)] ease-[var(--motion-ease-out)] motion-safe:active:scale-[0.96] motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-inset',
             disabledReason
               ? 'cursor-default text-foreground opacity-40'
               : cn(

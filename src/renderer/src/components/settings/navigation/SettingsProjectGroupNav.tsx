@@ -224,7 +224,7 @@ function SettingsProjectGroupRow({
           <span className="flex h-5 w-6 shrink-0 items-center justify-center text-muted-foreground">
             <ChevronRight
               className={cn(
-                'size-3 transition-transform duration-[var(--motion-duration-base,180ms)] ease-[var(--motion-ease-spring-soft,cubic-bezier(0.22,1,0.36,1))] motion-reduce:transition-none',
+                'size-3 transition-transform duration-[var(--motion-duration-base)] ease-[var(--motion-ease-spring-soft)] motion-reduce:transition-none',
                 open && 'rotate-90'
               )}
               aria-hidden

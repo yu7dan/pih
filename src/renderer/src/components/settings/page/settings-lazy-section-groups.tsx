@@ -254,7 +254,7 @@ function SettingsPaneLoadingSkeleton({ t }: { t: Translate }): React.JSX.Element
     <div
       role="status"
       aria-busy="true"
-      className="flex min-h-[16rem] flex-col gap-5 p-6 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-[var(--motion-duration-base,180ms)] motion-reduce:animate-none"
+      className="flex min-h-[16rem] flex-col gap-5 p-6 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-[var(--motion-duration-base)] motion-reduce:animate-none"
     >
       <span className="sr-only">
         {t('auto.components.settings.Settings.c7ad095d96', 'Loading settings...')}

@@ -65,7 +65,7 @@ export function SettingsGroupDisclosure({
               <ChevronRight
                 aria-hidden="true"
                 className={cn(
-                  'size-3.5 shrink-0 text-muted-foreground transition-transform duration-[var(--motion-duration-base,180ms)] ease-[var(--motion-ease-spring-soft,cubic-bezier(0.22,1,0.36,1))] motion-reduce:transition-none',
+                  'size-3.5 shrink-0 text-muted-foreground transition-transform duration-[var(--motion-duration-base)] ease-[var(--motion-ease-spring-soft)] motion-reduce:transition-none',
                   expanded && 'rotate-90'
                 )}
               />
@@ -85,7 +85,7 @@ export function SettingsGroupDisclosure({
               <ChevronRight
                 aria-hidden="true"
                 className={cn(
-                  'size-3.5 shrink-0 text-muted-foreground transition-transform duration-[var(--motion-duration-base,180ms)] ease-[var(--motion-ease-spring-soft,cubic-bezier(0.22,1,0.36,1))] motion-reduce:transition-none',
+                  'size-3.5 shrink-0 text-muted-foreground transition-transform duration-[var(--motion-duration-base)] ease-[var(--motion-ease-spring-soft)] motion-reduce:transition-none',
                   expanded && 'rotate-90'
                 )}
               />

@@ -3,7 +3,7 @@ import React, { useEffect, useId, useState } from 'react'
 import { SlackIcon } from '@/components/icons/SlackIcon'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
-import { TOGGLE_PRESS_CLASS } from '@/components/agent/motion/motion-tokens'
+import { pressableToggleClasses } from '@/components/ui/motion'
 import { DialogFooter } from '@/components/ui/dialog'
 import { Label } from '@/components/ui/label'
 import { useTranslate } from '@/i18n/use-translate'
@@ -339,7 +339,7 @@ function BotSlackSetupFlow({
             <div className="flex items-center gap-2">
               <Checkbox
                 id={checkboxId}
-                className={TOGGLE_PRESS_CLASS}
+                className={pressableToggleClasses}
                 checked={checkedSlack}
                 onCheckedChange={(checked) => setCheckedSlack(checked === true)}
               />

@@ -1,4 +1,9 @@
-export { Pressable, pressableClasses } from './pressable'
+export {
+  Pressable,
+  pressableClasses,
+  pressableSubtleClasses,
+  pressableToggleClasses
+} from './pressable'
 export { SlidingIndicator, computeIndicatorGeometry } from './sliding-indicator'
 export type { SlidingIndicatorProps, SlidingIndicatorVariant } from './sliding-indicator'
 export { RollingCount } from './rolling-count'

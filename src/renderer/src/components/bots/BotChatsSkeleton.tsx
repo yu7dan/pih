@@ -8,7 +8,7 @@ export function BotChatsSkeleton({ toolbar = false }: { toolbar?: boolean }): Re
       role="status"
       aria-busy="true"
       className={cn(
-        'motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-[var(--motion-duration-base,180ms)] motion-reduce:animate-none',
+        'motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-[var(--motion-duration-base)] motion-reduce:animate-none',
         toolbar ? '@container px-2 pt-2.5' : undefined
       )}
     >

@@ -4,7 +4,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { RailPageBand } from '@/components/rail-page/RailPageHeader'
 import { useTranslate } from '@/i18n/use-translate'
 import { selectedCountLabel } from '../presentation/skill-display-labels'
-import { ShellRollingCount } from '@/app-shell/motion/shell-rolling-count'
+import { RollingCount } from '@/components/ui/motion'
 import { SKILLS_SUBTITLE_ACTION_CLASS } from './skills-subtitle-action'
 
 /** Keep submit in the header’s action slot; close and Escape leave selection mode before leaving the page. */
@@ -69,7 +69,7 @@ export function SkillsSelectionHeader({
           >
             <span className="sr-only">{selectedCountLabel(selectedCount, t)}</span>
             <span aria-hidden="true" className="inline-flex items-baseline gap-1">
-              <ShellRollingCount value={selectedCount} />
+              <RollingCount value={selectedCount} />
               <span>{t('auto.components.skills.count.selectedSuffix', 'selected')}</span>
             </span>
           </span>

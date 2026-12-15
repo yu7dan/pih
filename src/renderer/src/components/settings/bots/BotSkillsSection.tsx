@@ -18,7 +18,7 @@ import { useAppStore } from '@/store'
 import { translate } from '@/i18n/i18n'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { namesLine } from '@/components/bots/bot-settings-row-states'
-import { TOGGLE_PRESS_CLASS } from '@/components/agent/motion/motion-tokens'
+import { pressableToggleClasses } from '@/components/ui/motion'
 import { botAgentLabel } from '@/components/bots/bot-presentation'
 import {
   getRepoExecutionHostId,
@@ -308,7 +308,7 @@ function LinkProjectRow(props: {
                       checked={linked}
                       tabIndex={-1}
                       aria-hidden
-                      className={TOGGLE_PRESS_CLASS}
+                      className={pressableToggleClasses}
                     />
                     <span className="min-w-0 flex-1 truncate">{repo.displayName}</span>
                     <span className="shrink-0 text-xs text-muted-foreground">

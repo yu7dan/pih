@@ -5,7 +5,7 @@ import { Folder, FolderGit2, RefreshCw } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
-import { TOGGLE_PRESS_CLASS } from '@/components/agent/motion/motion-tokens'
+import { pressableToggleClasses } from '@/components/ui/motion'
 import { useTranslate } from '@/i18n/use-translate'
 import { botToolErrorMessage } from '@/components/bots/bot-tools-client'
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
@@ -42,7 +42,7 @@ function CheckRow({
     <div data-settings-row="" className="flex min-h-11 items-center gap-3 py-2">
       <Checkbox
         id={id}
-        className={TOGGLE_PRESS_CLASS}
+        className={pressableToggleClasses}
         checked={checked}
         disabled={disabled}
         onCheckedChange={(next) => onChange(next === true)}

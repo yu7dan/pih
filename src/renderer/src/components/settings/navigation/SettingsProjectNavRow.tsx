@@ -170,7 +170,7 @@ export function SettingsProjectNavRow({
             >
               <ChevronRight
                 className={cn(
-                  'transition-transform duration-[var(--motion-duration-base,180ms)] ease-[var(--motion-ease-spring-soft,cubic-bezier(0.22,1,0.36,1))] motion-reduce:transition-none',
+                  'transition-transform duration-[var(--motion-duration-base)] ease-[var(--motion-ease-spring-soft)] motion-reduce:transition-none',
                   open && 'rotate-90'
                 )}
               />

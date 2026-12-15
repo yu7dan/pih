@@ -17,7 +17,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import { resolveLeftSidebarStyleVariables } from '@/app-shell/appearance/left-sidebar-appearance'
 import { useAppStore } from '@/store/index'
 import { BotAvatar } from '../../bots/BotAvatar'
-import { SlidingIndicator } from '@/components/agent/motion/sliding-indicator'
+import { SlidingIndicator } from '@/components/ui/motion'
 import type { Bot } from '../../../../../shared/bot-types'
 import {
   rankSettingsSearchResults,
@@ -200,7 +200,7 @@ export function SettingsSidebar({
   ])
   const navItemClassName = (isActive: boolean): string =>
     cn(
-      'relative flex w-full items-center gap-2 rounded-lg px-3 py-1.5 text-left text-[13px] outline-none transition-[color,background-color,transform] duration-[var(--motion-duration-fast,120ms)] ease-[var(--motion-ease-out,cubic-bezier(0.22,1,0.36,1))] motion-safe:active:scale-[0.99] motion-reduce:transition-none focus-visible:ring-[3px] focus-visible:ring-worktree-sidebar-ring/50',
+      'relative flex w-full items-center gap-2 rounded-lg px-3 py-1.5 text-left text-[13px] outline-none transition-[color,background-color,transform] duration-[var(--motion-duration-fast)] ease-[var(--motion-ease-out)] motion-safe:active:scale-[0.99] motion-reduce:transition-none focus-visible:ring-[3px] focus-visible:ring-worktree-sidebar-ring/50',
       isActive
         ? 'font-medium text-worktree-sidebar-accent-foreground'
         : 'text-worktree-sidebar-foreground/60 hover:bg-worktree-sidebar-accent/60 hover:text-worktree-sidebar-foreground'
@@ -232,7 +232,7 @@ export function SettingsSidebar({
         <button
           type="button"
           onClick={onBack}
-          className="flex h-8 w-full items-center gap-2 rounded-lg px-3 text-left text-[13px] font-medium text-muted-foreground outline-none transition-[color,background-color,transform] duration-[var(--motion-duration-fast,120ms)] ease-[var(--motion-ease-out,cubic-bezier(0.22,1,0.36,1))] hover:bg-worktree-sidebar-accent/60 hover:text-worktree-sidebar-foreground motion-safe:active:scale-[0.99] motion-reduce:transition-none focus-visible:ring-[3px] focus-visible:ring-worktree-sidebar-ring/50"
+          className="flex h-8 w-full items-center gap-2 rounded-lg px-3 text-left text-[13px] font-medium text-muted-foreground outline-none transition-[color,background-color,transform] duration-[var(--motion-duration-fast)] ease-[var(--motion-ease-out)] hover:bg-worktree-sidebar-accent/60 hover:text-worktree-sidebar-foreground motion-safe:active:scale-[0.99] motion-reduce:transition-none focus-visible:ring-[3px] focus-visible:ring-worktree-sidebar-ring/50"
         >
           <ArrowLeft className="size-4 shrink-0" />
           <span className="truncate">
@@ -287,8 +287,8 @@ export function SettingsSidebar({
           <div ref={navContentRef} className="relative isolate space-y-5">
             <SlidingIndicator
               containerRef={navContentRef}
+              axis="vertical"
               activeKey={navIndicatorKey}
-              activeAttribute="data-current"
               className="rounded-lg bg-worktree-sidebar-accent ring-1 ring-worktree-sidebar-ring/25"
             />
             {generalGroups.map((group) => (

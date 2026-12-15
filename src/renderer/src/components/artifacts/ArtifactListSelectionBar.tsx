@@ -1,6 +1,6 @@
 import { Loader2, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { ShellRollingCount } from '@/app-shell/motion/shell-rolling-count'
+import { RollingCount } from '@/components/ui/motion'
 import { useTranslate } from '@/i18n/use-translate'
 
 /** The toolbar's left side while rows are checked: count, the bulk action, and the way back out. */
@@ -31,7 +31,7 @@ export function ArtifactListSelectionBar({
           })}
         </span>
         <span aria-hidden="true" className="inline-flex items-baseline gap-1">
-          <ShellRollingCount value={count} />
+          <RollingCount value={count} />
           <span>
             {t('auto.components.artifacts.ArtifactListSelectionBar.selectedSuffix', 'selected')}
           </span>

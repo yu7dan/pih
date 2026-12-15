@@ -47,7 +47,7 @@ import { getRendererAppPlatform } from '@/app-shell/platform/renderer-app-platfo
 import { ActivityBarPositionMenuHost } from './activity-bar/lazy-activity-bar-position-menu'
 import { useActivityBarContextPlugin } from './activity-bar/use-activity-bar-context-plugin'
 import { RightSidebarTopActivityBar } from './activity-bar/right-sidebar-top-activity-bar'
-import { ActivityBarSideRail } from './activity-bar/activity-bar-side-indicator'
+import { ActivityBarSideRail } from './activity-bar/activity-bar-side-rail'
 import { RightSidebarPanelCard } from './layout/right-sidebar-panel-card'
 import { cancelActivityBarFocusHandoff } from './activity-bar/activity-bar-focus-handoff'
 import { activityBarDragAnnouncements } from './activity-bar/activity-bar-drag-announcements'

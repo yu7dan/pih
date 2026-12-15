@@ -32,7 +32,7 @@ import {
 } from './native-chat-permission-mode-labels'
 import { runSessionOptionSurfaceCall } from './native-chat-session-option-surface-call'
 import { PermissionChoiceRadioItem } from './PermissionChoiceRadioItem'
-import { PRESSABLE_SPRING_CLASS } from '@/components/agent/motion/motion-tokens'
+import { pressableClasses } from '@/components/ui/motion'
 
 export function NativeChatPermissionModeName(props: {
   mode: AgentChatPermissionMode
@@ -209,7 +209,7 @@ function NativeChatPermissionModePickerInner({
                       }
                     )
               }
-              className={`${PRESSABLE_SPRING_CLASS} ${
+              className={`${pressableClasses} ${
                 appearance === 'form'
                   ? 'h-8 w-64 max-w-full justify-between'
                   : iconOnly

@@ -14,7 +14,7 @@ export function BotTemplatesEmpty({
   const t = useTranslate()
   const trimmed = query.trim()
   return (
-    <div className="flex flex-col items-center gap-3 px-6 pt-[12vh] text-center motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-1 motion-safe:duration-[var(--motion-duration-base,180ms)] motion-reduce:animate-none">
+    <div className="flex flex-col items-center gap-3 px-6 pt-[12vh] text-center motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-1 motion-safe:duration-[var(--motion-duration-base)] motion-reduce:animate-none">
       <p className="text-sm font-medium text-foreground">
         {t('bots.templates.noMatch', 'No templates match “{{query}}”', { query: trimmed })}
       </p>

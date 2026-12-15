@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Files, GitBranch, ListTree, Search } from 'lucide-react'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
-import { ActivityBarSideRail } from './activity-bar-side-indicator'
+import { ActivityBarSideRail } from './activity-bar-side-rail'
 import { ActivityBarButton, type ActivityBarItem } from './activity-bar-buttons'
 
 const ITEMS: ActivityBarItem[] = [

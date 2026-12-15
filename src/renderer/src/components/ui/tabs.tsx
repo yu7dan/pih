@@ -5,7 +5,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import * as TabsPrimitive from 'radix-ui/tabs'
 
 import { cn } from '@/lib/class-names'
-import { SlidingIndicator } from './motion/sliding-indicator'
+import { SlidingIndicator } from '@/components/ui/motion'
 
 const SLIDING_TABS_CONTEXT = { sliding: true }
 const STATIC_TABS_CONTEXT = { sliding: false }

@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import type React from 'react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../ui/tooltip'
-import { SlidingIndicator } from '@/components/agent/motion/sliding-indicator'
+import { SlidingIndicator } from '@/components/ui/motion'
 import { cn } from '@/lib/class-names'
 
 type SegmentedOption<T extends string | number> = {
@@ -98,6 +98,7 @@ export function SettingsSegmentedControl<T extends string | number>({
     >
       <SlidingIndicator
         containerRef={groupRef}
+        activeSelector='[aria-checked="true"]'
         activeKey={activeIndex === -1 ? null : String(value)}
         className="rounded-sm bg-accent"
       />
@@ -140,7 +141,7 @@ export function SettingsSegmentedControl<T extends string | number>({
               }
             }}
             className={cn(
-              'relative rounded-sm text-center outline-none transition-[color,background-color,transform] duration-[var(--motion-duration-fast,120ms)] ease-[var(--motion-ease-out,cubic-bezier(0.22,1,0.36,1))] motion-safe:active:scale-[0.97] motion-reduce:transition-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
+              'relative rounded-sm text-center outline-none transition-[color,background-color,transform] duration-[var(--motion-duration-fast)] ease-[var(--motion-ease-out)] motion-safe:active:scale-[0.97] motion-reduce:transition-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
               size === 'icon'
                 ? 'grid h-[26px] w-7 place-items-center'
                 : size === 'sm'

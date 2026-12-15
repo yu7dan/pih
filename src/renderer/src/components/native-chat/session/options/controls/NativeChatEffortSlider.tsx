@@ -41,7 +41,7 @@ const KEY_STEPS: Readonly<Record<string, number>> = {
 
 // Thumb and fill glide on the compositor, so a busy main thread (a level being applied) cannot stall them.
 const GLIDE =
-  'pointer-events-none absolute inset-y-0 left-0 w-[calc(100%-22px)] transition-transform duration-[var(--motion-duration-base,180ms)] ease-[var(--motion-ease-spring-soft,cubic-bezier(0.22,1,0.36,1))] group-data-[dragging]/effort:transition-none motion-reduce:transition-none'
+  'pointer-events-none absolute inset-y-0 left-0 w-[calc(100%-22px)] transition-transform duration-[var(--motion-duration-base)] ease-[var(--motion-ease-spring-soft)] group-data-[dragging]/effort:transition-none motion-reduce:transition-none'
 
 const along = (fraction: number, inset: number): string =>
   `calc(${inset}px + ${fraction} * (100% - ${THUMB_PX}px))`
@@ -122,7 +122,7 @@ export function NativeChatEffortSlider({
         ))}
         <span
           className={cn(
-            'col-start-1 row-start-1 truncate transition-opacity duration-[var(--motion-duration-base,180ms)] ease-[var(--motion-ease-out,cubic-bezier(0.22,1,0.36,1))] motion-reduce:transition-none',
+            'col-start-1 row-start-1 truncate transition-opacity duration-[var(--motion-duration-base)] ease-[var(--motion-ease-out)] motion-reduce:transition-none',
             // Overlaid on the sizers so a longer unknown name truncates instead of moving the track.
             labelSizers.length > 0 && 'absolute inset-0',
             off ? 'text-muted-foreground' : 'text-foreground',
@@ -151,7 +151,7 @@ export function NativeChatEffortSlider({
           'group/effort relative h-7 min-w-0 flex-1 touch-none select-none outline-none',
           off ? 'cursor-not-allowed opacity-50' : 'cursor-pointer',
           dimmed && !off && 'opacity-50',
-          'transition-opacity duration-[var(--motion-duration-base,180ms)] ease-[var(--motion-ease-out,cubic-bezier(0.22,1,0.36,1))] motion-reduce:transition-none'
+          'transition-opacity duration-[var(--motion-duration-base)] ease-[var(--motion-ease-out)] motion-reduce:transition-none'
         )}
         onPointerDown={(event) => {
           if (off || busy || drag || event.button !== 0) {
@@ -259,7 +259,7 @@ export function NativeChatEffortSlider({
         <span
           aria-hidden
           className={cn(
-            'absolute inset-x-0 top-1.5 h-4 overflow-hidden rounded-full bg-primary/20 transition-colors duration-[var(--motion-duration-fast,120ms)] ease-[var(--motion-ease-out,cubic-bezier(0.22,1,0.36,1))] motion-reduce:transition-none',
+            'absolute inset-x-0 top-1.5 h-4 overflow-hidden rounded-full bg-primary/20 transition-colors duration-[var(--motion-duration-fast)] ease-[var(--motion-ease-out)] motion-reduce:transition-none',
             !off && 'group-hover/effort:bg-primary/28',
             // With no thumb to carry the focus ring, the track carries the same one.
             unplaced &&
@@ -278,7 +278,7 @@ export function NativeChatEffortSlider({
             aria-hidden
             data-effort-stop={stop.value}
             data-on={(!unplaced && fractionOf(stopIndex) <= f + 0.001) || undefined}
-            className="absolute top-3 -ml-0.5 size-1 rounded-full bg-primary/45 transition-colors duration-[var(--motion-duration-base,180ms)] ease-[var(--motion-ease-out,cubic-bezier(0.22,1,0.36,1))] data-[on]:bg-primary-foreground/70 motion-reduce:transition-none"
+            className="absolute top-3 -ml-0.5 size-1 rounded-full bg-primary/45 transition-colors duration-[var(--motion-duration-base)] ease-[var(--motion-ease-out)] data-[on]:bg-primary-foreground/70 motion-reduce:transition-none"
             style={{ left: along(fractionOf(stopIndex), THUMB_PX / 2) }}
           />
         ))}
@@ -287,7 +287,7 @@ export function NativeChatEffortSlider({
             data-effort-thumb=""
             className={cn(
               'absolute left-0 top-0.75 size-5.5 rounded-full bg-primary-foreground shadow-sm ring-1 ring-primary/40 outline-ring/50 outline-offset-1',
-              'transition-[box-shadow,outline-color,transform] duration-[var(--motion-duration-base,180ms)] ease-[var(--motion-ease-spring-soft,cubic-bezier(0.22,1,0.36,1))] group-active/effort:scale-105 motion-reduce:transition-none',
+              'transition-[box-shadow,outline-color,transform] duration-[var(--motion-duration-base)] ease-[var(--motion-ease-spring-soft)] group-active/effort:scale-105 motion-reduce:transition-none',
               !off &&
                 'group-hover/effort:shadow-md group-hover/effort:ring-primary/65 group-data-[dragging]/effort:shadow-md group-data-[dragging]/effort:ring-primary/65 group-focus-visible/effort:outline-3 group-focus-visible/effort:ring-primary/65'
             )}

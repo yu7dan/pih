@@ -5,7 +5,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import type { QueuedMessagesPendingAction } from './use-structured-agent-session-queued-messages'
 import { NativeChatPendingIcon } from './NativeChatPendingIcon'
-import { ShellRollingCount } from '@/app-shell/motion/shell-rolling-count'
+import { RollingCount } from '@/components/ui/motion'
 import {
   queueBatchBlockText,
   type AgentSessionQueueBatchBlock
@@ -87,7 +87,7 @@ export function NativeChatQueueHeader({
                   aria-hidden="true"
                   className="inline-flex items-baseline gap-1 font-medium text-foreground group-hover/queue-header:text-accent-foreground"
                 >
-                  <ShellRollingCount value={count} />
+                  <RollingCount value={count} />
                   <span className="lowercase">
                     {t('components.native-chat.queuedMessages.queued', 'Queued')}
                   </span>

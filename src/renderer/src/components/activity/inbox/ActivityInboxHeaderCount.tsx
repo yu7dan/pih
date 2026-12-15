@@ -1,9 +1,8 @@
 import React, { useMemo } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslate } from '@/i18n/use-translate'
+import { RollingCount } from '@/components/ui/motion'
 import type { ActivityInboxEntry } from './activity-inbox-entries'
-
-type ActivityCountStyle = React.CSSProperties & { '--activity-count': number }
 
 /** Counts the filtered list, excluding rows kept only because they were opened. */
 export function ActivityInboxHeaderCount({
@@ -24,14 +23,13 @@ export function ActivityInboxHeaderCount({
   if (!target) {
     return null
   }
-  const countStyle: ActivityCountStyle = { '--activity-count': count }
   return createPortal(
     <>
       {!pending && count > 0 ? (
-        <span
-          aria-hidden
-          className="activity-count-tween shrink-0 whitespace-nowrap text-xs font-normal tabular-nums text-muted-foreground/70 select-none"
-          style={countStyle}
+        <RollingCount
+          aria-hidden="true"
+          value={count}
+          className="shrink-0 whitespace-nowrap text-xs font-normal tabular-nums text-muted-foreground/70 select-none"
         />
       ) : null}
       <span role="status" className="sr-only">
