@@ -109,7 +109,7 @@ Tokens pair a **surface** with a **foreground** that meets contrast on it; alway
 - **Forms:** follow `settings/SettingsFormControls.tsx`; errors via `aria-invalid`, never a hand-painted ring ([spec](./styleguide/components.md#form-anatomy)).
 - **Scrollbars:** use `.scrollbar-sleek`, `.scrollbar-editor`, or `.worktree-sidebar-scrollbar` (sidebar only); don't write a fourth ([spec](./styleguide/components.md#scrollbars)).
 - **Shell cards (P3/P4/P6, landed):** structured shell command cards are one shared primitive (`components/native-chat/composer/controls/shell-card`, re-exported via `NativeChatShellResultRow`). Command, status/exit code, duration, clamped log, copy/cancel/dismiss, and Open/Switch terminal live in one card. Composer results and timeline command rows render it; Open/Switch terminal uses the terminal-on-demand entry points. Never build a second shell-result implementation or claim success without exit data.
-- **Composer optics (P3, landed; always-on in 2.1):** the context vial (with an accessible ring/percent fallback and the real model context window), the inline thinking/effort cut-crystal (keeping Pi's 7 levels, keyboard cycle and width-stable labels), the frosted model picker material, and the default-on smooth caret are composer-scoped. Consume P1/P2 tokens and primitives; do not port Prism host selectors or brand glyphs.
+- **Composer optics (always on):** the context vial is a slim test tube in the composer toolbar whose popover holds the breakdown and Compact; the cut-crystal / starfield thinking slider lives in the model picker footer (the toolbar only names model and level once); the composer card carries the machined top edge, specular rim and focus glow; smooth caret is on. Consume P1/P2 tokens and primitives; do not port Prism host selectors or brand glyphs.
 
 ## Motion and optical details
 
@@ -119,7 +119,19 @@ Springy but restrained; everything is CSS or a tiny compositor-only primitive, n
 - **Primitives (on `main`):** `SlidingIndicator`, `Pressable` / `pressableClasses`, `RollingCount`, `Skeleton`, `SelectionBar`, `SpringCollapse`, `useListReorderTransition` under `components/ui/motion/`.
 - **P2 motion contract (landed on `main`; full Prism defaults in 2.1):** damped-spring solver and presets (`snappy`, `micro`, `indicator`, `default`, `gentle`, `bouncy`) in `lib/motion/spring.ts`; motion and ambient tiers `off` / `subtle` / `standard` / `ultra` with document attributes and `useMotionTier`; ambient ripple/aura engine in `components/ambient/` (default `ultra` with the full Prism palette, opt-out tiers); stream ink-fade controller for streaming Pi turns; default-on smooth caret; all reduced-motion, reduce-effects, offscreen-pause and dispose aware. Prefer the P2 helpers for springs, ambient, stream fade, and caret instead of writing local copies. No `framer-motion` or other new dependency.
 - **Rules:** animate `transform`/`opacity` only, keep controls under 320ms, never animate keyboard highlighters, no hover bounce on list rows, no persistent rainbow chrome. Every animation carries `motion-reduce:`; under reduced motion the final state is shown and movement is off. Ambient canvases pause offscreen/hidden and release backing stores.
-- **Pixel companions (P5, landed; on by default in 2.1):** shown in the corner by default and toggled in Settings → Companions (opt-out); never cover composer text; respect reduced motion and click-through. Only Pih-original or provenance-audited art may ship (Prism-derived pixel rig recorded in `PRISM_ORIGIN.md`).
+- **Pixel companions (on by default):** Pi's companion perches on the top edge of the chat dock (`CompanionPerchAnchor`), at 2px cells — where you work with Pi, not floating over app chrome. Opt out in Settings → Companions; click-through; respects reduced motion. Only Pih-original or provenance-audited art may ship (Prism-derived pixel rig recorded in `PRISM_ORIGIN.md`).
+- **Ambient glyph field:** lives on landing, onboarding and empty split-pane landings — the moments with nothing to read. Never mount it behind working surfaces (chat transcript, settings, workspace chrome).
+
+### Material hierarchy (where Prism optics go)
+
+Optics are always on; themes only change palette. What changes is _where_ each material appears — see `assets/themes/prism-optics.css`:
+
+1. **Working chrome** (shell, sidebars, panes, tab strips, settings pages, right sidebar) is calm and flat: solid fills and hairlines, no gradients behind text you read all day. Active markers get a single light edge.
+2. **Raised objects** (cards, bubbles, code, shell cards, composer) get one quiet light edge: the 1px top highlight (`.pih-light-edge`) and a specular rim (`.pih-rim`, a top-edge highlight that fades to the corners, tinted by the theme). No facet washes, no bottom darkening.
+3. **Floating objects** (popovers, menus, palette, dialogs, sheets, the session-tree panel) get real glass: tint, backdrop blur, top sheen, soft depth.
+4. **Focal instruments** (effort slider, context vial, active indicators, composer focus) carry the cut-crystal and glow vocabulary. That is where Prism's character lives.
+
+Adding a new surface: pick its tier first. Never stack recipes (facet + sheen + inner light + rim) on one element.
 
 ## UX rules
 
