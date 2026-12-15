@@ -3,6 +3,7 @@ import { summarizeContextUsage } from '../../../../../shared/native-chat/native-
 import { NativeChatContextUsageRing } from './NativeChatContextUsageRing'
 import {
   OpticalFixtureFrame,
+  applyOpticalFixtureTheme,
   type OpticalFixtureTheme
 } from '../composer/optical/native-chat-optical-fixture-frame'
 
@@ -75,6 +76,7 @@ function vialThemeFixture(theme: OpticalFixtureTheme) {
   ]
   return defineFixture({
     width: 360,
+    setup: () => applyOpticalFixtureTheme(theme),
     render: () => (
       <OpticalFixtureFrame theme={theme}>
         <div className="flex h-40 items-end justify-end gap-2">

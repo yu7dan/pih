@@ -6,6 +6,7 @@ import type {
 import { NativeChatModelCombobox } from './NativeChatModelCombobox'
 import {
   OpticalFixtureFrame,
+  applyOpticalFixtureTheme,
   type OpticalFixtureTheme
 } from '../../../composer/optical/native-chat-optical-fixture-frame'
 
@@ -98,6 +99,7 @@ export const piReasoningTooOldTooltip = picker(
 function modelThemeFixture(theme: OpticalFixtureTheme) {
   return defineFixture({
     width: 360,
+    setup: () => applyOpticalFixtureTheme(theme),
     render: () => (
       <OpticalFixtureFrame theme={theme}>
         <div className="w-[320px] rounded-lg border border-border bg-popover p-1 text-popover-foreground">

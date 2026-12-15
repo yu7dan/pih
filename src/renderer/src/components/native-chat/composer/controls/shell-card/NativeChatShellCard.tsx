@@ -154,26 +154,19 @@ export function NativeChatShellCard({
         className
       )}
     >
-      <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 border-b border-border px-2.5 py-1.5">
+      <div className="flex items-center gap-1.5 border-b border-border px-2.5 py-1.5">
         <span className="inline-flex shrink-0 items-center gap-1 rounded-sm bg-muted px-1.5 py-0.5 text-2xs font-medium text-muted-foreground">
           <Command aria-hidden className="size-3" />
           {shellLabel}
         </span>
-        <code
-          className="min-w-0 flex-1 basis-24 truncate font-mono text-xs text-foreground"
-          title={command}
-        >
+        <code className="min-w-0 flex-1 truncate font-mono text-xs text-foreground" title={command}>
           {command}
         </code>
         <span
           data-shell-status-badge=""
           className={cn(
             'inline-flex shrink-0 items-center gap-1 rounded-sm px-1.5 py-0.5 font-mono text-2xs tabular-nums',
-            state.failed
-              ? 'bg-destructive/10 text-destructive'
-              : state.cancelled
-                ? 'bg-muted text-muted-foreground'
-                : 'bg-muted text-muted-foreground'
+            state.failed ? 'bg-destructive/10 text-destructive' : 'bg-muted text-muted-foreground'
           )}
         >
           {state.running ? (
@@ -189,53 +182,6 @@ export function NativeChatShellCard({
             {duration}
           </span>
         ) : null}
-        <div className="flex shrink-0 items-center gap-0.5">
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon-xs"
-            aria-label={copyCommandLabel}
-            title={copyCommandLabel}
-            onClick={() => copy('command')}
-          >
-            {copied === 'command' ? <Check className="size-3" /> : <Copy className="size-3" />}
-          </Button>
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon-xs"
-            aria-label={collapseLabel}
-            aria-expanded={expanded}
-            aria-controls={logId}
-            title={collapseLabel}
-            onClick={() => setExpanded((value) => !value)}
-          >
-            {expanded ? <ChevronDown className="size-3" /> : <ChevronRight className="size-3" />}
-          </Button>
-          {state.running && onCancel ? (
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon-xs"
-              aria-label={t('components.native-chat.composer.shellCancel', 'Cancel command')}
-              title={t('components.native-chat.composer.shellCancel', 'Cancel command')}
-              onClick={onCancel}
-            >
-              <CircleStop className="size-3" />
-            </Button>
-          ) : !state.running && onDismiss ? (
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon-xs"
-              aria-label={t('components.native-chat.composer.shellDismiss', 'Dismiss shell output')}
-              title={t('components.native-chat.composer.shellDismiss', 'Dismiss shell output')}
-              onClick={onDismiss}
-            >
-              <X className="size-3" />
-            </Button>
-          ) : null}
-        </div>
       </div>
       {expanded ? (
         <div id={logId} className="nc-shell-card-log bg-background/40">
@@ -264,8 +210,30 @@ export function NativeChatShellCard({
           ) : null}
         </div>
       ) : null}
-      {onOpenTerminal || (hasLog && !state.running) ? (
-        <div className="flex flex-wrap items-center justify-between gap-1.5 border-t border-border px-2.5 py-1.5">
+      <div className="flex flex-wrap items-center gap-1.5 border-t border-border px-2.5 py-1.5">
+        <div className="flex shrink-0 items-center gap-0.5">
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-xs"
+            aria-label={copyCommandLabel}
+            title={copyCommandLabel}
+            onClick={() => copy('command')}
+          >
+            {copied === 'command' ? <Check className="size-3" /> : <Copy className="size-3" />}
+          </Button>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-xs"
+            aria-label={collapseLabel}
+            aria-expanded={expanded}
+            aria-controls={logId}
+            title={collapseLabel}
+            onClick={() => setExpanded((value) => !value)}
+          >
+            {expanded ? <ChevronDown className="size-3" /> : <ChevronRight className="size-3" />}
+          </Button>
           {hasLog ? (
             <Button
               type="button"
@@ -277,17 +245,44 @@ export function NativeChatShellCard({
               {copied === 'log' ? <Check className="size-3" /> : <Copy className="size-3" />}
               {copyLogLabel}
             </Button>
-          ) : (
-            <span />
-          )}
-          {onOpenTerminal ? (
-            <Button type="button" variant="outline" size="xs" onClick={onOpenTerminal}>
-              <SquareTerminal className="size-3" />
-              {terminalLabel}
+          ) : null}
+          {state.running && onCancel ? (
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-xs"
+              aria-label={t('components.native-chat.composer.shellCancel', 'Cancel command')}
+              title={t('components.native-chat.composer.shellCancel', 'Cancel command')}
+              onClick={onCancel}
+            >
+              <CircleStop className="size-3" />
+            </Button>
+          ) : !state.running && onDismiss ? (
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-xs"
+              aria-label={t('components.native-chat.composer.shellDismiss', 'Dismiss shell output')}
+              title={t('components.native-chat.composer.shellDismiss', 'Dismiss shell output')}
+              onClick={onDismiss}
+            >
+              <X className="size-3" />
             </Button>
           ) : null}
         </div>
-      ) : null}
+        {onOpenTerminal ? (
+          <Button
+            type="button"
+            variant="outline"
+            size="xs"
+            className="ml-auto"
+            onClick={onOpenTerminal}
+          >
+            <SquareTerminal className="size-3" />
+            {terminalLabel}
+          </Button>
+        ) : null}
+      </div>
     </section>
   )
 }

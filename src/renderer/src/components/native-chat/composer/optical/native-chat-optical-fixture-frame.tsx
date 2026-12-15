@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { PihThemeId } from '@/app-shell/appearance/pih-theme'
+import { applyDocumentTheme } from '@/app-shell/appearance/document-theme'
 
 export type OpticalFixtureTheme =
   | 'monochrome-dark'
@@ -62,4 +63,10 @@ export function OpticalFixtureFrame({
       <div className="native-chat-appearance p-4">{children}</div>
     </div>
   )
+}
+
+/** Fixture setup: align the document polarity so Monochrome light/dark shots are self-contained. */
+export function applyOpticalFixtureTheme(theme: OpticalFixtureTheme): void {
+  const spec = opticalFixtureThemeSpec(theme)
+  applyDocumentTheme(spec.dark ? 'dark' : 'light', { disableTransitions: false })
 }

@@ -1,6 +1,7 @@
 import { defineFixture } from '../../../../../component-fixtures/component-fixture'
 import {
   OpticalFixtureFrame,
+  applyOpticalFixtureTheme,
   type OpticalFixtureTheme
 } from '../../../composer/optical/native-chat-optical-fixture-frame'
 import { NativeChatEffortSlider, type NativeChatEffortStop } from './NativeChatEffortSlider'
@@ -20,6 +21,7 @@ const LABEL_SIZERS = ['Off', 'Min', 'Low', 'Med', 'High', 'XHigh', 'Max', '—']
 function effortThemeFixture(theme: OpticalFixtureTheme) {
   return defineFixture({
     width: 390,
+    setup: () => applyOpticalFixtureTheme(theme),
     render: () => (
       <OpticalFixtureFrame theme={theme}>
         <div className="flex w-[340px] flex-col gap-4 rounded-xl border border-border bg-card p-4">

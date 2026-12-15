@@ -3,6 +3,7 @@ import { summarizeContextUsage } from '../../../../../shared/native-chat/native-
 import { NativeChatComposerField } from './editor/NativeChatComposerField'
 import {
   OpticalFixtureFrame,
+  applyOpticalFixtureTheme,
   type OpticalFixtureTheme
 } from './optical/native-chat-optical-fixture-frame'
 
@@ -71,6 +72,7 @@ function ComposerOpticsScene({ theme }: { theme: OpticalFixtureTheme }): React.J
 function composerThemeFixture(theme: OpticalFixtureTheme) {
   return defineFixture({
     width: 720,
+    setup: () => applyOpticalFixtureTheme(theme),
     render: () => <ComposerOpticsScene theme={theme} />
   })
 }

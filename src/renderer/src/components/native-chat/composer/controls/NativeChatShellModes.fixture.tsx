@@ -1,6 +1,7 @@
 import { defineFixture } from '../../../../component-fixtures/component-fixture'
 import {
   OpticalFixtureFrame,
+  applyOpticalFixtureTheme,
   type OpticalFixtureTheme
 } from '../optical/native-chat-optical-fixture-frame'
 import { NativeChatShellPill } from './NativeChatShellPill'
@@ -97,6 +98,7 @@ export const shellResultFailed = defineFixture({
 function shellThemeFixture(theme: OpticalFixtureTheme) {
   return defineFixture({
     width: 420,
+    setup: () => applyOpticalFixtureTheme(theme),
     render: () => (
       <OpticalFixtureFrame theme={theme}>
         <div className="flex w-[380px] flex-col gap-2">
