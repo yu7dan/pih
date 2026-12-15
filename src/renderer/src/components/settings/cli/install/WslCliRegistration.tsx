@@ -218,7 +218,7 @@ export function WslCliRegistration({
         ) : null}
 
         {status?.state === 'stale' && status.currentTarget ? (
-          <p className="text-xs text-amber-600 dark:text-amber-400">
+          <p className="text-xs text-status-warning-text">
             {t(
               'auto.components.settings.WslCliRegistration.1dbb0377d9',
               'Existing launcher target:'
@@ -248,11 +248,11 @@ export function WslCliRegistration({
               {isEnabled
                 ? t(
                     'auto.components.settings.WslCliRegistration.d8216eb22e',
-                    'This removes the WSL shell command. Orca itself remains installed on Windows.'
+                    'This removes the WSL shell command. Pih itself remains installed on Windows.'
                   )
                 : t(
                     'auto.components.settings.WslCliRegistration.7ee4e52b99',
-                    'Orca will register {{value0}} so the command works from WSL terminals.',
+                    'Pih will register {{value0}} so the command works from WSL terminals.',
                     { value0: status?.commandPath ?? commandName }
                   )}
             </DialogDescription>

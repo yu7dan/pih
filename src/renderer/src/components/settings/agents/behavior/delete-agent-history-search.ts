@@ -5,11 +5,11 @@ import { translateSearchKeyword } from '../../search/settings-search-keywords'
 export const getDeleteOrcaChatsSearchEntry = createLocalizedCatalog(() => ({
   title: translate(
     'components.settings.agents.deleteHistoryWithWorkspace.orcaTitle',
-    'Delete Orca chats when a workspace is deleted'
+    'Delete Pih chats when a workspace is deleted'
   ),
   description: translate(
     'components.settings.agents.deleteHistoryWithWorkspace.orcaDescription',
-    "Orca chats from deleted workspaces are removed automatically to free disk space. They can't be recovered."
+    "Pih chats from deleted workspaces are removed automatically to free disk space. They can't be recovered."
   ),
   keywords: [
     ...translateSearchKeyword('components.settings.agents.deleteHistoryWithWorkspace.chat', 'chat'),

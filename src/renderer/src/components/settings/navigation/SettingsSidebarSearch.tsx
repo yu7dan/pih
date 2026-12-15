@@ -77,7 +77,7 @@ export function SettingsSearchField({
                 keys={combo.keys}
                 doubleTap={combo.doubleTap}
                 className="inline-flex gap-0.5"
-                separatorClassName="text-[10px] text-muted-foreground"
+                separatorClassName="text-3xs text-muted-foreground"
               />
             ))}
           </span>

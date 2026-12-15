@@ -17,6 +17,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import { resolveLeftSidebarStyleVariables } from '@/app-shell/appearance/left-sidebar-appearance'
 import { useAppStore } from '@/store/index'
 import { BotAvatar } from '../../bots/BotAvatar'
+import { SlidingIndicator } from '@/components/agent/motion/sliding-indicator'
 import type { Bot } from '../../../../../shared/bot-types'
 import {
   rankSettingsSearchResults,
@@ -101,6 +102,7 @@ export function SettingsSidebar({
   const searchQuery = useAppStore((state) => state.settingsSearchInputQuery)
   const setSearchQuery = useAppStore((state) => state.setSettingsSearchQuery)
   const navScrollRef = useRef<HTMLDivElement>(null)
+  const navContentRef = useRef<HTMLDivElement>(null)
   const listboxId = useId()
   // Ranking follows the deferred query so a large catalog never blocks typing.
   const deferredSearchQuery = useDeferredValue(searchQuery)
@@ -198,11 +200,12 @@ export function SettingsSidebar({
   ])
   const navItemClassName = (isActive: boolean): string =>
     cn(
-      'flex w-full items-center gap-2 rounded-lg px-3 py-1.5 text-left text-[13px] outline-none transition-colors duration-150 focus-visible:ring-[3px] focus-visible:ring-worktree-sidebar-ring/50',
+      'relative flex w-full items-center gap-2 rounded-lg px-3 py-1.5 text-left text-[13px] outline-none transition-[color,background-color,transform] duration-[var(--motion-duration-fast,120ms)] ease-[var(--motion-ease-out,cubic-bezier(0.22,1,0.36,1))] motion-safe:active:scale-[0.99] motion-reduce:transition-none focus-visible:ring-[3px] focus-visible:ring-worktree-sidebar-ring/50',
       isActive
-        ? 'bg-worktree-sidebar-accent font-medium text-worktree-sidebar-accent-foreground ring-1 ring-worktree-sidebar-ring/25'
+        ? 'font-medium text-worktree-sidebar-accent-foreground'
         : 'text-worktree-sidebar-foreground/60 hover:bg-worktree-sidebar-accent/60 hover:text-worktree-sidebar-foreground'
     )
+  const navIndicatorKey = `${activeSectionId}:${resolvedActiveCheckout?.id ?? ''}:${resolvedActiveCheckout?.hostId ?? ''}`
   const installStatusLabel = (status: VisibleInstallStatus): string => {
     switch (status) {
       case 'update-available':
@@ -215,7 +218,7 @@ export function SettingsSidebar({
     }
   }
   const installStatusClassName =
-    'ml-auto shrink-0 rounded-full border border-amber-500/40 bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-medium leading-none text-amber-700 dark:text-amber-300'
+    'ml-auto shrink-0 rounded-full border border-status-warning-border bg-status-warning-background px-1.5 py-0.5 text-3xs font-medium leading-none text-status-warning-text'
 
   return (
     <aside
@@ -229,7 +232,7 @@ export function SettingsSidebar({
         <button
           type="button"
           onClick={onBack}
-          className="flex h-8 w-full items-center gap-2 rounded-lg px-3 text-left text-[13px] font-medium text-muted-foreground outline-none transition-colors hover:bg-worktree-sidebar-accent/60 hover:text-worktree-sidebar-foreground focus-visible:ring-[3px] focus-visible:ring-worktree-sidebar-ring/50"
+          className="flex h-8 w-full items-center gap-2 rounded-lg px-3 text-left text-[13px] font-medium text-muted-foreground outline-none transition-[color,background-color,transform] duration-[var(--motion-duration-fast,120ms)] ease-[var(--motion-ease-out,cubic-bezier(0.22,1,0.36,1))] hover:bg-worktree-sidebar-accent/60 hover:text-worktree-sidebar-foreground motion-safe:active:scale-[0.99] motion-reduce:transition-none focus-visible:ring-[3px] focus-visible:ring-worktree-sidebar-ring/50"
         >
           <ArrowLeft className="size-4 shrink-0" />
           <span className="truncate">
@@ -281,10 +284,16 @@ export function SettingsSidebar({
           ref={navScrollRef}
           className="min-h-0 flex-1 overflow-y-auto scrollbar-sleek px-3 pt-1 pb-4"
         >
-          <div className="space-y-5">
+          <div ref={navContentRef} className="relative isolate space-y-5">
+            <SlidingIndicator
+              containerRef={navContentRef}
+              activeKey={navIndicatorKey}
+              activeAttribute="data-current"
+              className="rounded-lg bg-worktree-sidebar-accent ring-1 ring-worktree-sidebar-ring/25"
+            />
             {generalGroups.map((group) => (
               <div key={group.id} className="space-y-2">
-                <p className="px-3 text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
+                <p className="px-3 text-2xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
                   {group.title}
                 </p>
                 <div className="space-y-1">
@@ -305,10 +314,7 @@ export function SettingsSidebar({
                           className={navItemClassName(isActive)}
                         >
                           {section.bot ? (
-                            <BotAvatar
-                              bot={section.bot}
-                              className="size-4 rounded-[4px] text-3xs"
-                            />
+                            <BotAvatar bot={section.bot} className="size-4 rounded-sm text-3xs" />
                           ) : (
                             <Icon className="size-4 shrink-0" />
                           )}
@@ -321,7 +327,7 @@ export function SettingsSidebar({
                               {installStatusLabel(section.installStatus)}
                             </span>
                           ) : section.badge ? (
-                            <span className="ml-auto rounded-full bg-muted px-1.5 py-0.5 text-[9px] font-medium uppercase tracking-wider text-muted-foreground">
+                            <span className="ml-auto rounded-full bg-muted px-1.5 py-0.5 text-3xs font-medium uppercase tracking-wider text-muted-foreground">
                               {section.badge}
                             </span>
                           ) : null}
@@ -333,7 +339,7 @@ export function SettingsSidebar({
             ))}
 
             <div className="space-y-2">
-              <p className="px-3 text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
+              <p className="px-3 text-2xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
                 {t('auto.components.settings.SettingsSidebar.5c9669ff9c', 'Projects')}
               </p>
 

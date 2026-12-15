@@ -11,6 +11,7 @@ import {
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'
+import { PRESSABLE_SPRING_CLASS } from '@/components/agent/motion/motion-tokens'
 import {
   botItemPickerStatuses,
   isOpenBotItemStatus,
@@ -44,13 +45,13 @@ export function BotItemSelectionPill({
   const open = items.filter((item) => isOpenBotItemStatus(item.status))
   const waiting = items.every((item) => botHostTakes(botOf(item), BOTS_ITEM_WAITING_CAPABILITY))
   return (
-    <div className="sticky bottom-2 z-10 mx-auto flex items-center gap-0.5 rounded-full border border-border bg-popover py-0.5 pl-3 pr-1 text-xs shadow-lg">
+    <div className="sticky bottom-2 z-10 mx-auto flex items-center gap-0.5 rounded-full border border-border bg-popover py-0.5 pr-1 pl-3 text-xs shadow-floating motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-1 motion-safe:duration-[var(--motion-duration-base,180ms)] motion-reduce:animate-none">
       <span className="whitespace-nowrap font-medium tabular-nums">
         {t('bots.items.selected', '{{count}} selected', { count })}
       </span>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="xs">
+          <Button variant="ghost" size="xs" className={PRESSABLE_SPRING_CLASS}>
             {t('bots.items.pill.moveTo', 'Move to')}
             <ChevronUp className="size-3" />
           </Button>
@@ -81,6 +82,7 @@ export function BotItemSelectionPill({
       <Button
         variant="ghost"
         size="icon-xs"
+        className={PRESSABLE_SPRING_CLASS}
         aria-label={t('bots.items.pill.clear', 'Clear selection')}
         onClick={onClear}
       >

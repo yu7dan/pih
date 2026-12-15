@@ -18,6 +18,7 @@ import { useAppStore } from '@/store'
 import { translate } from '@/i18n/i18n'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { namesLine } from '@/components/bots/bot-settings-row-states'
+import { TOGGLE_PRESS_CLASS } from '@/components/agent/motion/motion-tokens'
 import { botAgentLabel } from '@/components/bots/bot-presentation'
 import {
   getRepoExecutionHostId,
@@ -100,7 +101,7 @@ function ProjectRow(props: {
         description={
           view.status === 'remote'
             ? remoteDescription(bot, host)
-            : t('settings.bots.skills.missing', 'This project is no longer in Orca.')
+            : t('settings.bots.skills.missing', 'This project is no longer in Pih.')
         }
         trailing={
           <>
@@ -303,7 +304,12 @@ function LinkProjectRow(props: {
                   onSelect={() => toggle(repo.id)}
                 >
                   <span className="flex w-full min-w-0 items-center gap-2">
-                    <Checkbox checked={linked} tabIndex={-1} aria-hidden />
+                    <Checkbox
+                      checked={linked}
+                      tabIndex={-1}
+                      aria-hidden
+                      className={TOGGLE_PRESS_CLASS}
+                    />
                     <span className="min-w-0 flex-1 truncate">{repo.displayName}</span>
                     <span className="shrink-0 text-xs text-muted-foreground">
                       {views ? pickerDetail(view) : null}

@@ -32,6 +32,7 @@ import {
 } from './native-chat-permission-mode-labels'
 import { runSessionOptionSurfaceCall } from './native-chat-session-option-surface-call'
 import { PermissionChoiceRadioItem } from './PermissionChoiceRadioItem'
+import { PRESSABLE_SPRING_CLASS } from '@/components/agent/motion/motion-tokens'
 
 export function NativeChatPermissionModeName(props: {
   mode: AgentChatPermissionMode
@@ -171,7 +172,7 @@ function NativeChatPermissionModePickerInner({
     hint === 'unnamed-report'
       ? t(
           'components.native-chat.composer.permissionAgentSettingsUnnamedHint',
-          "Uses your {{agent}} permission settings. Orca can't show this mode.",
+          "Uses your {{agent}} permission settings. Pih can't show this mode.",
           { agent: settingsAgent }
         )
       : hint === 'settings'
@@ -208,13 +209,13 @@ function NativeChatPermissionModePickerInner({
                       }
                     )
               }
-              className={
+              className={`${PRESSABLE_SPRING_CLASS} ${
                 appearance === 'form'
                   ? 'h-8 w-64 max-w-full justify-between'
                   : iconOnly
                     ? 'size-7 pointer-coarse:size-11'
                     : 'min-w-0 shrink'
-              }
+              }`}
             >
               {iconOnly ? (
                 <TriggerIcon className="size-3.5 shrink-0" aria-hidden />

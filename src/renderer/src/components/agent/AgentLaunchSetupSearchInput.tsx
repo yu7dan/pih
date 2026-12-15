@@ -72,7 +72,7 @@ export function AgentLaunchSetupSearchInput({
                 ?.querySelector<HTMLInputElement>('[cmdk-input]')
                 ?.focus({ preventScroll: true })
             }}
-            className="grid size-5 shrink-0 cursor-pointer place-items-center rounded-[6px] text-muted-foreground hover:bg-foreground/6 hover:text-foreground dark:hover:bg-accent/50"
+            className="grid size-5 shrink-0 cursor-pointer place-items-center rounded-md text-muted-foreground transition-[color,background-color,transform] duration-[var(--motion-duration-fast,120ms)] ease-[var(--motion-ease-out,cubic-bezier(0.22,1,0.36,1))] hover:bg-foreground/6 hover:text-foreground motion-safe:active:scale-90 motion-reduce:transition-none dark:hover:bg-accent/50"
           >
             <X className="size-3" />
           </button>

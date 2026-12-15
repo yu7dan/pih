@@ -78,7 +78,7 @@ function SurfaceTile({
         'block min-w-0 cursor-pointer rounded-xl border p-2.5 pb-3.5 transition-[border-color,box-shadow,background-color] duration-150 motion-reduce:transition-none has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-[3px] has-[:focus-visible]:outline-ring',
         pending && 'cursor-wait opacity-60',
         checked
-          ? 'border-foreground bg-card shadow-[0_0_0_1px_var(--foreground),0_4px_14px_rgb(0_0_0/0.08)]'
+          ? 'border-foreground bg-card shadow-xs ring-1 ring-foreground'
           : 'group border-foreground/15 bg-card/60 hover:border-foreground/40 hover:bg-card'
       )}
     >

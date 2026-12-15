@@ -1,13 +1,21 @@
-import { useState, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react'
+import {
+  useCallback,
+  useRef,
+  useState,
+  type ComponentProps,
+  type KeyboardEvent,
+  type ReactNode
+} from 'react'
 import { createPortal } from 'react-dom'
-import { Check, SquareTerminal } from 'lucide-react'
+import { SquareTerminal } from 'lucide-react'
 import { AgentVariantIcon } from '@/components/agent/icons/AgentVariantIcon'
-import { Command, CommandGroup, CommandItem, CommandList } from '@/components/ui/command'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { AgentDefaultContextMenu } from './agent-combobox-items'
 import { bindAgentRailScroll, revealAgent } from './agent-picker-rail-scroll'
+import { SlidingIndicator } from './motion/sliding-indicator'
+export { AgentPickerBlankTerminalPane } from './AgentPickerBlankTerminalPane'
 import type { AgentPickerChoice } from './agent-picker-search-rows'
 import type { AgentPickerEntry } from '../../../../shared/agent-launch/picker/agent-launch-picker'
 
@@ -80,8 +88,6 @@ export function agentPickerBodyHeight(footerPx: number) {
 /** Switcher geometry matching the approved mock: 38px search + 6x36px list + 38px footer = 292px. */
 export const SWITCHER_GEOMETRY = { body: 292, search: 38, footer: 38, row: 36, list: 216 } as const
 export type AgentPickerRailVariant = 'launch' | 'switcher'
-
-const focusOnMount = (node: HTMLElement | null) => node?.focus({ preventScroll: true })
 
 export type AgentPickerAgentRailProps = {
   entries: AgentPickerEntry[]
@@ -231,9 +237,14 @@ function AgentPickerAgentList({
 }: AgentPickerAgentRailProps) {
   const t = useTranslate()
   const isSwitcher = variant === 'switcher'
+  const listRef = useRef<HTMLDivElement>(null)
+  const setRailRef = useCallback((node: HTMLDivElement | null) => {
+    listRef.current = node
+    return bindAgentRailScroll(node)
+  }, [])
   return (
     <div
-      ref={bindAgentRailScroll}
+      ref={setRailRef}
       // Whatever moves focus here (arrows, Shift+Tab, the rows above), the agent clears the edge fade.
       onFocus={(event) => {
         if (event.target instanceof HTMLElement && event.target.matches('[role="tab"]')) {
@@ -244,7 +255,7 @@ function AgentPickerAgentList({
       aria-orientation="vertical"
       aria-label={t('agentPicker.agents', 'Agents')}
       // oxlint-disable-next-line renderer-scrollbar-style/require-styled-vertical-scrollbar -- rail uses edge fades instead of visible scrollbars
-      className="absolute inset-0 flex flex-col overflow-x-hidden overflow-y-auto py-1 scrollbar-none data-[scroll-fade=both]:[mask-image:linear-gradient(to_bottom,transparent,#000_20px,#000_calc(100%-20px),transparent)] data-[scroll-fade=bottom]:[mask-image:linear-gradient(to_bottom,#000_calc(100%-20px),transparent)] data-[scroll-fade=top]:[mask-image:linear-gradient(to_bottom,transparent,#000_20px)]"
+      className="absolute inset-0 isolate flex flex-col overflow-x-hidden overflow-y-auto py-1 scrollbar-none data-[scroll-fade=both]:[mask-image:linear-gradient(to_bottom,transparent,#000_20px,#000_calc(100%-20px),transparent)] data-[scroll-fade=bottom]:[mask-image:linear-gradient(to_bottom,#000_calc(100%-20px),transparent)] data-[scroll-fade=top]:[mask-image:linear-gradient(to_bottom,transparent,#000_20px)]"
       onKeyDown={(event) => {
         if (event.key === 'Escape') {
           return
@@ -279,6 +290,12 @@ function AgentPickerAgentList({
         }
       }}
     >
+      <SlidingIndicator
+        containerRef={listRef}
+        activeKey={pane === null ? '__blank__' : pane}
+        activeAttribute="aria-selected"
+        className="rounded-lg bg-foreground/8"
+      />
       {blankTerminal ? (
         <>
           <AgentDefaultContextMenu
@@ -375,13 +392,13 @@ function AgentPickerRailTab({
           onMouseDown={(event) => event.preventDefault()}
           onClick={disabledReason ? undefined : onClick}
           className={cn(
-            'relative mx-auto grid size-[30px] shrink-0 place-items-center rounded-[8px] outline-none transition-[color,background-color,opacity] focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-inset',
+            'relative mx-auto grid size-[30px] shrink-0 place-items-center rounded-lg outline-none transition-[color,background-color,opacity,transform] duration-[var(--motion-duration-fast,120ms)] ease-[var(--motion-ease-out,cubic-bezier(0.22,1,0.36,1))] motion-safe:active:scale-[0.96] motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-inset',
             disabledReason
               ? 'cursor-default text-foreground opacity-40'
               : cn(
                   'cursor-pointer',
                   selected
-                    ? 'bg-foreground/8 text-foreground'
+                    ? 'text-foreground'
                     : isSwitcher
                       ? 'text-foreground hover:bg-foreground/4'
                       : 'text-muted-foreground hover:bg-foreground/4 hover:text-foreground',
@@ -403,41 +420,5 @@ function AgentPickerRailTab({
         {tooltipLabel}
       </TooltipContent>
     </Tooltip>
-  )
-}
-
-/** The form holds Blank Terminal: its one checked row, which closes as a current model row does. */
-export function AgentPickerBlankTerminalPane(props: {
-  label: string
-  disabled?: boolean
-  onClose: () => void
-}) {
-  return (
-    <Command
-      ref={focusOnMount}
-      surface="inline"
-      density="model"
-      data-agent-picker-blank-terminal=""
-      // Why: the model rows' selection surface.
-      data-agent-launch-setup=""
-      onKeyDown={(event) => event.stopPropagation()}
-    >
-      <CommandList className="scroll-py-0">
-        <CommandGroup>
-          <CommandItem
-            value="blank"
-            selection="palette"
-            disabled={props.disabled}
-            data-current
-            onSelect={props.onClose}
-          >
-            <span className="min-w-0 flex-1 truncate">{props.label}</span>
-            <span className="flex size-3.5 shrink-0 items-center justify-center">
-              <Check className="size-3.5 text-muted-foreground" />
-            </span>
-          </CommandItem>
-        </CommandGroup>
-      </CommandList>
-    </Command>
   )
 }

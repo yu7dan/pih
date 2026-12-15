@@ -2,6 +2,7 @@
 import React from 'react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Checkbox } from '@/components/ui/checkbox'
+import { TOGGLE_PRESS_CLASS } from '@/components/agent/motion/motion-tokens'
 import type { BotToolServer } from '../../../../shared/bot-tools'
 import { BotToolLogo } from './apps/BotToolAppRow'
 
@@ -49,6 +50,7 @@ export function BotToolPastedServers({
             <li key={server.name} className="flex min-h-11 items-center gap-3 py-2">
               <Checkbox
                 id={id}
+                className={TOGGLE_PRESS_CLASS}
                 checked={!added && checked.has(server.name)}
                 disabled={added}
                 onCheckedChange={(next) => onCheckedChange(server.name, next === true)}

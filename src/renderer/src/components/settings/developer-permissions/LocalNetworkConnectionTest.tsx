@@ -121,7 +121,7 @@ export function LocalNetworkConnectionTest(): React.JSX.Element {
             <span
               className={cn(
                 'flex items-center gap-1.5 text-xs font-normal',
-                lastSuccess ? 'text-emerald-700 dark:text-emerald-300' : 'text-muted-foreground'
+                lastSuccess ? 'text-status-success' : 'text-muted-foreground'
               )}
             >
               {lastSuccess && <CheckCircle2 className="size-3.5" />}
@@ -150,7 +150,7 @@ export function LocalNetworkConnectionTest(): React.JSX.Element {
           <p className="text-xs text-muted-foreground">
             {t(
               'auto.components.settings.DeveloperPermissionsPane.connectionTestDescription',
-              'Enter a service on another device on your local network. Orca tests the same network path used by terminal tools.'
+              'Enter a service on another device on your local network. Pih tests the same network path used by terminal tools.'
             )}
           </p>
           {failure && (

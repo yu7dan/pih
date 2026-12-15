@@ -161,7 +161,7 @@ export function TerminalConfigImportModal({
               )}
               {applied ? (
                 <div>
-                  <p className="text-xs font-medium text-green-600 mb-1">
+                  <p className="text-xs font-medium text-status-success mb-1">
                     {t('auto.components.settings.GhosttyImportModal.4466f4cdaa', 'Import complete')}
                   </p>
                   <ul className="text-xs space-y-1">
@@ -203,7 +203,7 @@ export function TerminalConfigImportModal({
                 </p>
               )}
 
-              {!applied && applyError && <p className="text-xs text-red-500">{applyError}</p>}
+              {!applied && applyError && <p className="text-xs text-destructive">{applyError}</p>}
 
               {!applied && preview.unsupportedKeys.length > 0 && (
                 <div>
@@ -224,7 +224,7 @@ export function TerminalConfigImportModal({
               )}
             </div>
           ) : preview.error ? (
-            <p className="text-xs text-red-500">{preview.error}</p>
+            <p className="text-xs text-destructive">{preview.error}</p>
           ) : (
             <p className="text-xs text-muted-foreground">{copy.notFound}</p>
           )}

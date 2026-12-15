@@ -1,6 +1,7 @@
 import { X, type LucideIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { PRESSABLE_SPRING_CLASS } from '@/components/agent/motion/motion-tokens'
 
 export function NativeChatComposerModeChip({
   icon: Icon,
@@ -25,7 +26,7 @@ export function NativeChatComposerModeChip({
           aria-label={exitLabel}
           onClick={onExit}
           disabled={disabled}
-          className="group/mode-chip"
+          className={`group/mode-chip ${PRESSABLE_SPRING_CLASS}`}
         >
           <Icon
             aria-hidden

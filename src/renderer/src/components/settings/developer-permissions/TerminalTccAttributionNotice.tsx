@@ -46,7 +46,7 @@ export function TerminalTccAttributionNotice(props: {
   return (
     <div
       role="alert"
-      className="flex items-start justify-between gap-4 rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-amber-700 dark:text-amber-300"
+      className="flex items-start justify-between gap-4 rounded-lg border border-status-warning-border bg-status-warning-background px-4 py-3 text-status-warning-text"
     >
       <div className="flex min-w-0 items-start gap-2.5">
         <TriangleAlert className="mt-0.5 size-4 shrink-0" />
@@ -60,7 +60,7 @@ export function TerminalTccAttributionNotice(props: {
           <p className="text-xs leading-snug">
             {t(
               'auto.components.settings.TerminalTccAttributionNotice.body',
-              'The terminal daemon was started by an Orca install that no longer exists, so macOS can’t attribute its commands to Orca — Accessibility and Automation grants are silently ignored (osascript fails with error -25211). Restarting the daemon fixes this; running terminal sessions will close.'
+              'The terminal daemon was started by a Pih install that no longer exists, so macOS can’t attribute its commands to Pih — Accessibility and Automation grants are silently ignored (osascript fails with error -25211). Restarting the daemon fixes this; running terminal sessions will close.'
             )}
           </p>
         </div>

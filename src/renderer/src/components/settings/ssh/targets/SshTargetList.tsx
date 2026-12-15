@@ -7,6 +7,7 @@ import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { getShortcutPlatform } from '@/lib/keyboard/shortcut-platform'
 import { keyTokenFromInput } from '../../../../../../shared/keybindings/input-key-identities'
 import { Checkbox } from '../../../ui/checkbox'
+import { TOGGLE_PRESS_CLASS } from '@/components/agent/motion/motion-tokens'
 import { VirtualizedList } from '../../../ui/virtualized-list'
 import { useSettingsContentScrollElement } from '../../page/settings-content-scroll-element'
 import type { SshTargetBusyAction } from './ssh-target-action-state'
@@ -37,7 +38,7 @@ type SshTargetListProps = {
 
 function groupTitle(group: SshTargetGroup, t: Translate = translate): React.JSX.Element {
   if (group.id === 'manual') {
-    return <>{t('auto.components.settings.SshTargetList.addedInOrca', 'Added in Orca')}</>
+    return <>{t('auto.components.settings.SshTargetList.addedInOrca', 'Added in Pih')}</>
   }
   return <>{t('auto.components.settings.SshTargetList.fromConfig', 'From ~/.ssh/config')}</>
 }
@@ -110,12 +111,13 @@ export function SshTargetList({
           >
             <div className="flex items-center gap-3 border-b border-border/60 bg-muted/30 px-3 py-2 has-[[data-slot=checkbox]:focus-visible]:ring-2 has-[[data-slot=checkbox]:focus-visible]:ring-ring/60 has-[[data-slot=checkbox]:focus-visible]:ring-inset">
               <Checkbox
+                className={TOGGLE_PRESS_CLASS}
                 checked={checkState}
                 aria-label={
                   group.id === 'manual'
                     ? t(
                         'auto.components.settings.SshTargetList.selectManualGroup',
-                        'Select all hosts added in Orca'
+                        'Select all hosts added in Pih'
                       )
                     : t(
                         'auto.components.settings.SshTargetList.selectConfigGroup',

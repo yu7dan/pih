@@ -72,7 +72,7 @@ function DeleteOrcaChatsSwitch(props: HistorySettingProps): React.JSX.Element {
             <TooltipContent side="bottom" className="max-w-72">
               {t(
                 'components.settings.agents.deleteHistoryWithWorkspace.orcaChatHistoryTooltip',
-                'Space Orca uses for its chat history on {{host}}, including chats from workspaces you still have.',
+                'Space Pih uses for its chat history on {{host}}, including chats from workspaces you still have.',
                 { host: hostLabel }
               )}
             </TooltipContent>
@@ -81,11 +81,11 @@ function DeleteOrcaChatsSwitch(props: HistorySettingProps): React.JSX.Element {
       }
       confirmTitle={t(
         'components.settings.agents.deleteHistoryWithWorkspace.orcaConfirmTitle',
-        'Delete Orca chats from deleted workspaces?'
+        'Delete Pih chats from deleted workspaces?'
       )}
       confirmDescription={t(
         'components.settings.agents.deleteHistoryWithWorkspace.orcaConfirmDescription',
-        "Orca will delete its chats from workspaces that no longer exist, including ones deleted before today. Chats from workspaces you still have are kept. Deleted chats can't be recovered."
+        "Pih will delete its chats from workspaces that no longer exist, including ones deleted before today. Chats from workspaces you still have are kept. Deleted chats can't be recovered."
       )}
     />
   )
@@ -183,7 +183,7 @@ function HistoryDeletionSwitch({
             setting.state === 'unsupported'
               ? t(
                   'components.settings.agents.deleteHistoryWithWorkspace.unsupported',
-                  'Update Orca on {{host}} to use this setting there.',
+                  'Update Pih on {{host}} to use this setting there.',
                   { host: hostLabel }
                 )
               : search.description

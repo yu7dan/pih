@@ -3,6 +3,7 @@ import React, { useEffect, useId, useState } from 'react'
 import { SlackIcon } from '@/components/icons/SlackIcon'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
+import { TOGGLE_PRESS_CLASS } from '@/components/agent/motion/motion-tokens'
 import { DialogFooter } from '@/components/ui/dialog'
 import { Label } from '@/components/ui/label'
 import { useTranslate } from '@/i18n/use-translate'
@@ -331,13 +332,14 @@ function BotSlackSetupFlow({
             <p className="text-sm">
               {t(
                 'bots.slack.setup.uncertain',
-                'Slack may have created an app named {{name}} that Orca cannot use. Delete it in Slack app settings if it is there, then set up again.',
+                'Slack may have created an app named {{name}} that Pih cannot use. Delete it in Slack app settings if it is there, then set up again.',
                 { name: bot.name }
               )}
             </p>
             <div className="flex items-center gap-2">
               <Checkbox
                 id={checkboxId}
+                className={TOGGLE_PRESS_CLASS}
                 checked={checkedSlack}
                 onCheckedChange={(checked) => setCheckedSlack(checked === true)}
               />

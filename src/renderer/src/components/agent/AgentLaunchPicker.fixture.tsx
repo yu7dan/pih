@@ -87,7 +87,7 @@ const codexModels = [
 const ENTRIES: AgentPickerEntry[] = [
   entry('pi', 'Claude', ['chat', 'terminal'], claudeModels),
   entry('claude-agent-teams', 'Claude agent teams', ['terminal'], claudeModels),
-  entry('pi', 'Codex', ['chat', 'terminal'], codexModels),
+  entry('codex', 'Codex', ['chat', 'terminal'], codexModels),
   entry('grok', 'Grok', ['terminal']),
   entry('opencode', 'OpenCode', []),
   entry('gemini', 'Gemini', ['terminal'])

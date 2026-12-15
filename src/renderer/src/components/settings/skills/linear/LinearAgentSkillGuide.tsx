@@ -57,7 +57,7 @@ function SetupStatusIcon({
   }
   if (done) {
     return (
-      <span className="flex size-5 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+      <span className="flex size-5 items-center justify-center rounded-full bg-status-success-background text-status-success">
         <Check className="size-3" />
       </span>
     )
@@ -157,7 +157,7 @@ export function LinearAgentSkillGuide({
             <p className="text-xs text-muted-foreground">
               {t(
                 'auto.components.settings.LinearAgentSkillGuide.setupConnectBody',
-                'Personal API key so Orca can list issues and open linked workspaces.'
+                'Personal API key so Pih can list issues and open linked workspaces.'
               )}
             </p>
           </div>

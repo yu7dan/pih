@@ -413,7 +413,7 @@ function NativePromptEditor({
           {...events}
           onCompositionStartCapture={claimSelection}
           data-disabled={disabled || undefined}
-          className="data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50"
+          className="transition-opacity duration-[var(--motion-duration-fast,120ms)] ease-[var(--motion-ease-out,cubic-bezier(0.22,1,0.36,1))] data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 motion-reduce:transition-none"
         />
       </NativeChatImageRowProvider>
     </NativeChatPastedTextScopeProvider>

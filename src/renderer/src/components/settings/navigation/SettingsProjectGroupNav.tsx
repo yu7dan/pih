@@ -223,30 +223,31 @@ function SettingsProjectGroupRow({
           {headerContent}
           <span className="flex h-5 w-6 shrink-0 items-center justify-center text-muted-foreground">
             <ChevronRight
-              className={cn('size-3 transition-transform duration-150', open && 'rotate-90')}
+              className={cn(
+                'size-3 transition-transform duration-[var(--motion-duration-base,180ms)] ease-[var(--motion-ease-spring-soft,cubic-bezier(0.22,1,0.36,1))] motion-reduce:transition-none',
+                open && 'rotate-90'
+              )}
               aria-hidden
             />
           </span>
         </button>
       </CollapsibleTrigger>
-      {open ? (
-        <CollapsibleContent className="mt-1">
-          <div className="space-y-1">
-            {node.scriptsEntries.map((entry) => (
-              <SettingsProjectGroupScriptsRow
-                key={entry.sectionId}
-                entry={entry}
-                showHostSuffix={node.scriptsEntries.length > 1}
-                depth={node.depth + 1}
-                active={shared.activeSectionId === entry.sectionId}
-                navItemClassName={shared.navItemClassName}
-                onSelectSection={shared.onSelectSection}
-              />
-            ))}
-            <SettingsProjectGroupNav nodes={node.children} {...shared} />
-          </div>
-        </CollapsibleContent>
-      ) : null}
+      <CollapsibleContent animation="height" className="mt-1">
+        <div className="space-y-1">
+          {node.scriptsEntries.map((entry) => (
+            <SettingsProjectGroupScriptsRow
+              key={entry.sectionId}
+              entry={entry}
+              showHostSuffix={node.scriptsEntries.length > 1}
+              depth={node.depth + 1}
+              active={shared.activeSectionId === entry.sectionId}
+              navItemClassName={shared.navItemClassName}
+              onSelectSection={shared.onSelectSection}
+            />
+          ))}
+          <SettingsProjectGroupNav nodes={node.children} {...shared} />
+        </div>
+      </CollapsibleContent>
     </Collapsible>
   )
 }

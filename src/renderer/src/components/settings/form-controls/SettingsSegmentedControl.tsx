@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import type React from 'react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../ui/tooltip'
+import { SlidingIndicator } from '@/components/agent/motion/sliding-indicator'
 import { cn } from '@/lib/class-names'
 
 type SegmentedOption<T extends string | number> = {
@@ -66,6 +67,7 @@ export function SettingsSegmentedControl<T extends string | number>({
   overlayTooltip = false
 }: SettingsSegmentedControlProps<T>): React.JSX.Element {
   const buttonRefs = useRef<(HTMLButtonElement | null)[]>([])
+  const groupRef = useRef<HTMLDivElement>(null)
   const activeIndex = options.findIndex((opt) => opt.value === value && !opt.disabled)
   const firstEnabledIndex = options.findIndex((opt) => !opt.disabled)
   const tabStopIndex = activeIndex !== -1 ? activeIndex : firstEnabledIndex
@@ -82,17 +84,23 @@ export function SettingsSegmentedControl<T extends string | number>({
 
   return (
     <div
+      ref={groupRef}
       role="radiogroup"
       aria-label={ariaLabel}
       aria-labelledby={ariaLabelledBy}
       aria-describedby={ariaDescribedBy}
       className={cn(
-        'inline-flex items-center rounded-md border border-border bg-background/50 p-0.5',
+        'relative isolate inline-flex items-center rounded-md border border-border bg-background/50 p-0.5',
         size === 'icon' && 'gap-0.5',
         equalWidth && 'w-full',
         wrap && 'flex-wrap'
       )}
     >
+      <SlidingIndicator
+        containerRef={groupRef}
+        activeKey={activeIndex === -1 ? null : String(value)}
+        className="rounded-sm bg-accent"
+      />
       {options.map((opt, index) => {
         const active = opt.value === value
         // Keep unavailable options with explanatory tooltips reachable by Tab while enabled radios rove on arrows.
@@ -106,6 +114,7 @@ export function SettingsSegmentedControl<T extends string | number>({
             type="button"
             role="radio"
             aria-checked={active}
+            data-motion-active={active || undefined}
             aria-label={opt.ariaLabel}
             tabIndex={tabIndex}
             // Keep unavailable options focusable for explanatory tooltips; the click guard enforces aria-disabled.
@@ -131,7 +140,7 @@ export function SettingsSegmentedControl<T extends string | number>({
               }
             }}
             className={cn(
-              'rounded-sm text-center outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50',
+              'relative rounded-sm text-center outline-none transition-[color,background-color,transform] duration-[var(--motion-duration-fast,120ms)] ease-[var(--motion-ease-out,cubic-bezier(0.22,1,0.36,1))] motion-safe:active:scale-[0.97] motion-reduce:transition-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
               size === 'icon'
                 ? 'grid h-[26px] w-7 place-items-center'
                 : size === 'sm'
@@ -139,7 +148,7 @@ export function SettingsSegmentedControl<T extends string | number>({
                   : 'px-3 py-1 text-sm',
               equalWidth && 'flex-1',
               active
-                ? 'bg-accent font-medium text-accent-foreground'
+                ? 'font-medium text-accent-foreground'
                 : opt.disabled
                   ? 'cursor-not-allowed text-muted-foreground/50'
                   : 'text-muted-foreground hover:text-foreground'

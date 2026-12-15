@@ -8,6 +8,7 @@ import type {
 import { Badge } from '../../../ui/badge'
 import { Button } from '../../../ui/button'
 import { Checkbox } from '../../../ui/checkbox'
+import { TOGGLE_PRESS_CLASS } from '@/components/agent/motion/motion-tokens'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -208,7 +209,7 @@ export function SshTargetCard({
     >
       {onSelectClick ? (
         <Checkbox
-          className="mt-0.5"
+          className={`mt-0.5 ${TOGGLE_PRESS_CLASS}`}
           checked={selected}
           aria-label={t('auto.components.settings.SshTargetCard.select', 'Select {{label}}', {
             label: target.label
@@ -226,7 +227,7 @@ export function SshTargetCard({
           <span className="truncate text-sm font-medium">{target.label}</span>
           {servedByOrcaServer ? (
             <Badge variant="hostContext" className="self-center">
-              {t('auto.components.settings.SshTargetCard.orcaServer', 'Orca server')}
+              {t('auto.components.settings.SshTargetCard.orcaServer', 'Pih server')}
             </Badge>
           ) : null}
           {/* Keep the separator outside monospace spans so its width stays compact. */}

@@ -167,7 +167,7 @@ export function CliSection({
             <div className="space-y-0.5">
               <Label>{shellCommandLabel}</Label>
               <p
-                className={`text-xs ${pathStatusUnknown ? 'text-amber-600 dark:text-amber-400' : 'text-muted-foreground'}`}
+                className={`text-xs ${pathStatusUnknown ? 'text-status-warning-text' : 'text-muted-foreground'}`}
               >
                 {loading
                   ? t(
@@ -177,10 +177,7 @@ export function CliSection({
                   : showDiagnostics
                     ? formatCliUserFacingDetail(status?.detail) ||
                       getInstallDescription(currentPlatform)
-                    : t(
-                        'settings.general.cli.description',
-                        'Orca’s own terminals already have it.'
-                      )}
+                    : t('settings.general.cli.description', 'Pih’s own terminals already have it.')}
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -225,7 +222,7 @@ export function CliSection({
           ) : null}
 
           {status?.state === 'stale' && status.currentTarget ? (
-            <p className="text-xs text-amber-600 dark:text-amber-400">
+            <p className="text-xs text-status-warning-text">
               {t('auto.components.settings.CliSection.b0c310ab46', 'Existing launcher target:')}{' '}
               <code>{status.currentTarget}</code>
             </p>
@@ -234,7 +231,7 @@ export function CliSection({
           {status?.state === 'installed' &&
           status.pathConfigured === false &&
           status.pathDirectory ? (
-            <p className="text-xs text-amber-600 dark:text-amber-400">
+            <p className="text-xs text-status-warning-text">
               {status.pathDirectory}{' '}
               {t(
                 'auto.components.settings.CliSection.7f2747f7dd',
@@ -298,10 +295,10 @@ export function CliSection({
           <div id={GENERAL_SETTING_ANCHORS.cliSkill}>
             <AgentSkillSetupPanel
               variant="row"
-              title={t('settings.general.cli.skillTitle', 'Orca skill for agents')}
+              title={t('settings.general.cli.skillTitle', 'Pih skill for agents')}
               description={t(
                 'auto.components.settings.CliSection.e8012c03a1',
-                'Enables agents to use Orca workspace, terminal, and progress commands.'
+                'Enables agents to use Pih workspace, terminal, and progress commands.'
               )}
               skillNames={[ORCA_CLI_SKILL_NAME]}
               target={skillRuntime.bundledSkillTarget}

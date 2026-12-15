@@ -23,6 +23,7 @@ import {
   type AgentPickerSurface
 } from '../../../../shared/agent-launch/picker/agent-launch-picker'
 import { useTranslate } from '@/i18n/use-translate'
+import { PRESSABLE_SUBTLE_CLASS } from './motion/motion-tokens'
 
 function pickerLaunchRow(entry: AgentPickerEntry, surface: AgentPickerSurface): NewTabAgentMenuRow {
   return {
@@ -215,6 +216,7 @@ export const AgentPickerMenuRow = memo(function AgentPickerMenuRow({
               type="button"
               variant="menu-launch"
               size="menu-launch"
+              className={PRESSABLE_SUBTLE_CLASS}
               aria-disabled={launchBlocked || undefined}
               aria-describedby={launchBlocked ? reasonId : undefined}
             >

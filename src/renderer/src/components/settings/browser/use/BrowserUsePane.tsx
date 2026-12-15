@@ -168,7 +168,7 @@ function BrowserUseSetupContent({
           <span
             className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${
               completedCount === steps.length
-                ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'
+                ? 'bg-status-success-background text-status-success'
                 : 'bg-muted text-muted-foreground'
             }`}
           >
@@ -193,7 +193,7 @@ function BrowserUseSetupContent({
           )}
           description={t(
             'auto.components.settings.BrowserUsePane.68ea76eb71',
-            "Install the Browser Use skill so agents can operate Orca's browser."
+            "Install the Browser Use skill so agents can operate Pih's browser."
           )}
           keywords={getBrowserUsePaneSearchEntries()[0].keywords}
           className={cn(

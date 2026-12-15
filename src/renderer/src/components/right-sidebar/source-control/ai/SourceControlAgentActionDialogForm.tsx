@@ -241,7 +241,7 @@ export function SourceControlAgentActionDialogForm({
               <p className="mt-1 text-[11px] leading-4 text-muted-foreground">
                 {t(
                   'auto.components.right.sidebar.SourceControlAgentActionDialogForm.5c75b24735',
-                  'Customize what the agent receives before Orca starts it.'
+                  'Customize what the agent receives before Pih starts it.'
                 )}
               </p>
             </div>
@@ -282,7 +282,7 @@ export function SourceControlAgentActionDialogForm({
               <span>
                 {t(
                   'auto.components.right.sidebar.SourceControlAgentActionDialogForm.23280cbab1',
-                  "This template does not include {basePrompt}, so the agent will not receive Orca's default prompt."
+                  "This template does not include {basePrompt}, so the agent will not receive Pih's default prompt."
                 )}
               </span>
             </p>
@@ -309,7 +309,7 @@ export function SourceControlAgentActionDialogForm({
           <div
             className={cn(
               'space-y-2 rounded-md border border-border bg-background p-3',
-              saveLaunchRecipe && 'border-foreground shadow-[inset_0_0_0_1px_var(--foreground)]'
+              saveLaunchRecipe && 'border-foreground ring-1 ring-foreground ring-inset'
             )}
           >
             <label className="grid cursor-pointer grid-cols-[1rem_1fr] items-start gap-2.5">

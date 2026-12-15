@@ -59,7 +59,13 @@ function stubLoading(workers?: BotWorkerRow[]): () => void {
     Reflect.set(window.api, 'runtime', {
       ...runtime,
       call: (request: Parameters<typeof call>[0]) =>
-        request.method === 'bots.items.owner.list' ? new Promise(() => {}) : call(request)
+        request.method === 'bots.items.owner.list'
+          ? new Promise(() => {})
+          : request.method === 'pairedServerAsks.list'
+            ? { ok: true, result: { cards: [] } }
+            : request.method === 'pairedServerAsks.servers'
+              ? { ok: true, result: { servers: [] } }
+              : call(request)
     })
   }
 }

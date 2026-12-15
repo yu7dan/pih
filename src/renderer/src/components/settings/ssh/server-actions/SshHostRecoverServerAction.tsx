@@ -13,6 +13,7 @@ import { formatUiRelativeTime } from '@/i18n/relative-time-format'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../../ui/button'
 import { Checkbox } from '../../../ui/checkbox'
+import { TOGGLE_PRESS_CLASS } from '@/components/agent/motion/motion-tokens'
 import {
   Dialog,
   DialogContent,
@@ -169,7 +170,7 @@ function OpenRecoverServerDialog({
           <DialogDescription>
             {t(
               'components.settings.recoverServer.summary',
-              'An earlier run left a lock, so Orca’s server can’t start.'
+              'An earlier run left a lock, so Pih’s server can’t start.'
             )}
           </DialogDescription>
         </DialogHeader>
@@ -183,7 +184,7 @@ function OpenRecoverServerDialog({
           <div className="flex items-start gap-2">
             <Checkbox
               id="ssh-host-recover-server-confirm"
-              className="mt-0.5"
+              className={`mt-0.5 ${TOGGLE_PRESS_CLASS}`}
               checked={confirmed}
               disabled={busy}
               onCheckedChange={(next) => setConfirmed(next === true)}
@@ -191,7 +192,7 @@ function OpenRecoverServerDialog({
             <Label htmlFor="ssh-host-recover-server-confirm" variant="dialog">
               {t(
                 'components.settings.recoverServer.confirmCheckHomeFolder',
-                'No other machine sharing this home folder is running Orca'
+                'No other machine sharing this home folder is running Pih'
               )}
             </Label>
           </div>
@@ -275,7 +276,7 @@ function CheckOutcome({
         <p className="text-[13px]">
           {t(
             'auto.components.settings.recoverServer.reclaimedNotStarted',
-            'The lock was cleared, but Orca’s server did not start.'
+            'The lock was cleared, but Pih’s server did not start.'
           )}
         </p>
         {check.notRestarted ? <DialogError>{check.notRestarted}</DialogError> : null}
@@ -287,7 +288,7 @@ function CheckOutcome({
       <p className="text-[13px] text-muted-foreground">
         {t(
           'auto.components.settings.recoverServer.none',
-          'There is no lock to clear any more. Reconnect to start this host’s Orca server.'
+          'There is no lock to clear any more. Reconnect to start this host’s Pih server.'
         )}
       </p>
     )
@@ -356,7 +357,7 @@ function ManualLockDelete({ lockPath }: { lockPath: string | undefined }): React
       <DialogWarning>
         {t(
           'auto.components.settings.recoverServer.manualDeleteWarning',
-          'Only do this if no other machine sharing this home runs Orca for this profile.'
+          'Only do this if no other machine sharing this home runs Pih for this profile.'
         )}
       </DialogWarning>
     </div>

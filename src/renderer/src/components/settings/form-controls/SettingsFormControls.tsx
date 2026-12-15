@@ -6,6 +6,7 @@ import { Label } from '../../ui/label'
 import { Switch } from '../../ui/switch'
 import { SettingsDisabledControlTooltip } from './SettingsDisabledControlTooltip'
 import { normalizeColor } from '@/lib/terminal/appearance/terminal-theme'
+import { TOGGLE_PRESS_CLASS } from '@/components/agent/motion/motion-tokens'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { SettingScopeLabel } from '../host-scope/setting-scope-label'
@@ -107,6 +108,7 @@ export function SettingsSwitchRow({
           checked={checked}
           onCheckedChange={onChange}
           disabled={disabled}
+          className={TOGGLE_PRESS_CLASS}
           aria-label={ariaLabel ?? (typeof label === 'string' ? label : undefined)}
         />
       }

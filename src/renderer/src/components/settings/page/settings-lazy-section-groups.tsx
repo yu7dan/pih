@@ -249,6 +249,39 @@ export function preloadSettingsSectionGroup(sectionId: string): void {
   void GROUP_COMPONENTS[resolveSettingsSectionGroup(sectionId)].preload()
 }
 
+function SettingsPaneLoadingSkeleton({ t }: { t: Translate }): React.JSX.Element {
+  return (
+    <div
+      role="status"
+      aria-busy="true"
+      className="flex min-h-[16rem] flex-col gap-5 p-6 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-[var(--motion-duration-base,180ms)] motion-reduce:animate-none"
+    >
+      <span className="sr-only">
+        {t('auto.components.settings.Settings.c7ad095d96', 'Loading settings...')}
+      </span>
+      {[0, 1].map((group) => (
+        <div key={group} aria-hidden className="space-y-2">
+          <div className="h-3 w-28 animate-pulse rounded-full bg-muted-foreground/15 motion-reduce:animate-none" />
+          <div className="overflow-hidden rounded-xl border border-border bg-card">
+            {[0, 1, 2].map((row) => (
+              <div
+                key={row}
+                className="flex items-center justify-between gap-4 border-t border-border px-5 py-3 first:border-t-0"
+              >
+                <div className="min-w-0 flex-1 space-y-1.5">
+                  <div className="h-3 w-1/3 animate-pulse rounded-full bg-muted-foreground/15 motion-reduce:animate-none" />
+                  <div className="h-2.5 w-2/3 animate-pulse rounded-full bg-muted-foreground/10 motion-reduce:animate-none" />
+                </div>
+                <div className="h-5 w-9 shrink-0 animate-pulse rounded-full bg-muted motion-reduce:animate-none" />
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 export function LazyActiveSettingsSections({ context, t }: SectionGroupProps): React.JSX.Element {
   const { model } = context
   const activeGroup = resolveSettingsSectionGroup(model.activeSectionId)
@@ -275,13 +308,7 @@ export function LazyActiveSettingsSections({ context, t }: SectionGroupProps): R
     (groupId) => mountedGroups.includes(groupId) || requiredGroups.includes(groupId)
   )
   return (
-    <Suspense
-      fallback={
-        <div className="flex min-h-[16rem] items-center justify-center text-sm text-muted-foreground">
-          {t('auto.components.settings.Settings.c7ad095d96', 'Loading settings...')}
-        </div>
-      }
-    >
+    <Suspense fallback={<SettingsPaneLoadingSkeleton t={t} />}>
       {groupsToRender.map((groupId) => {
         const GroupComponent = GROUP_COMPONENTS[groupId]
         return <GroupComponent key={groupId} context={context} t={t} />

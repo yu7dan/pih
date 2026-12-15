@@ -66,7 +66,7 @@ export function renderResourceUsageStatusTrigger(
             </span>
             {daemonUnreachable && (
               <AlertTriangle
-                className="size-3 text-yellow-500"
+                className="size-3 text-status-warning"
                 aria-label={t(
                   'auto.components.status.bar.ResourceUsageStatusSegment.ca95d077db',
                   'Daemon unreachable'
