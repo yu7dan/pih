@@ -3,9 +3,10 @@
 // Modified for Pih on 2026-12-15: visibility/offscreen pause and reduced-transparency ring
 // fallback hooks for the composer context vial; host attribute checks replaced with Pih's.
 
-import { useEffect, useState, type RefObject } from 'react'
+import type { RefObject } from 'react'
 import { useMediaQuery } from '@/hooks/use-media-query'
 import { useMotionPreferences } from '@/components/ui/motion'
+import { useOpticalMotion } from '../composer/optical/use-optical-motion'
 
 const REDUCED_TRANSPARENCY_QUERY = '(prefers-reduced-transparency: reduce)'
 const FORCED_COLORS_QUERY = '(forced-colors: active)'
@@ -20,39 +21,5 @@ export function useContextVialFallback(): boolean {
 
 /** True only while motion is allowed and the vial's container is visible in the document. */
 export function useContextVialMotion(ref: RefObject<HTMLElement | null>): boolean {
-  const { reducedMotion } = useMotionPreferences()
-  const [onScreen, setOnScreen] = useState(true)
-  const [documentVisible, setDocumentVisible] = useState(
-    () => typeof document === 'undefined' || !document.hidden
-  )
-
-  useEffect(() => {
-    if (typeof document === 'undefined') {
-      return
-    }
-    const onVisibility = (): void => setDocumentVisible(!document.hidden)
-    document.addEventListener('visibilitychange', onVisibility)
-    onVisibility()
-    return () => document.removeEventListener('visibilitychange', onVisibility)
-  }, [])
-
-  useEffect(() => {
-    const element = ref.current
-    if (!element || typeof IntersectionObserver !== 'function') {
-      return
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[0]
-        if (entry) {
-          setOnScreen(entry.isIntersecting)
-        }
-      },
-      { threshold: 0.1 }
-    )
-    observer.observe(element)
-    return () => observer.disconnect()
-  }, [ref])
-
-  return !reducedMotion && onScreen && documentVisible
+  return useOpticalMotion(ref)
 }

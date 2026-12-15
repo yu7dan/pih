@@ -1,0 +1,76 @@
+/*
+ * Ported from Obsidian Prism (https://github.com/RMvdesi/obsidian-prism)
+ * Copyright (C) 2026 RMvdesi — GPL-3.0-only.
+ * Modified for Pih on 2026-12-15: cut-crystal thumb facets, track sheen and starfield
+ * detents adapted to Pih's thinking slider tokens; reduced motion lands on the still frame.
+ * Source: crystal-prism-core.js (glints/facets), vendor/effort-slider/upstream-client.js
+ * (starfield ticks) and style.css (cut-crystal recipe via P1 --pih-cut-* tokens).
+ */
+
+.nc-effort-slider {
+  --nc-effort-glow: var(--pih-cut-glow, transparent);
+}
+
+.nc-effort-track-facet {
+  background-image:
+    linear-gradient(135deg, var(--pih-cut-facet-1), transparent 46%),
+    linear-gradient(180deg, transparent 44%, var(--pih-cut-facet-3) 100%);
+  opacity: 0.55;
+}
+
+.nc-effort-slider[data-effort-max='true'] .nc-effort-track-facet {
+  box-shadow: 0 0 12px color-mix(in srgb, var(--nc-effort-glow) 55%, transparent);
+}
+
+.nc-effort-starfield {
+  position: absolute;
+  inset: 6px 0;
+  overflow: hidden;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.nc-effort-star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  margin: -1px 0 0 -1px;
+  border-radius: 999px;
+  background: var(--foreground);
+  box-shadow: 0 0 4px color-mix(in srgb, var(--foreground) 55%, transparent);
+}
+
+.nc-effort-slider[data-effort-motion='active'] .nc-effort-star {
+  animation: nc-effort-star-drift 3.2s ease-in-out infinite alternate;
+}
+
+.nc-effort-slider[data-effort-motion='still'] .nc-effort-star {
+  animation: none;
+}
+
+@keyframes nc-effort-star-drift {
+  0% {
+    transform: translateX(-2px);
+  }
+  100% {
+    transform: translateX(2px);
+  }
+}
+
+.nc-effort-thumb-facet {
+  background-image:
+    linear-gradient(135deg, var(--pih-cut-facet-1), transparent 44%),
+    linear-gradient(315deg, var(--pih-cut-facet-2), transparent 50%);
+  box-shadow: inset 0 1px 0 var(--pih-light-edge-soft, transparent);
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nc-effort-star {
+    animation: none;
+  }
+}
+
+:root[data-motion-tier='off'] .nc-effort-star {
+  animation: none;
+}
