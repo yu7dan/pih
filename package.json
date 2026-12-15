@@ -1,9 +1,9 @@
 {
   "name": "pih",
   "version": "0.0.1",
-  "license": "GPL-3.0-only",
   "description": "Pih — Pi's native desktop",
   "homepage": "https://github.com/yu7dan/pih",
+  "license": "GPL-3.0-only",
   "author": "yu7dan",
   "bin": {
     "pih": "./out/cli/index.js",

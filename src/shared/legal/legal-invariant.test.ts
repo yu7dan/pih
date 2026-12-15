@@ -75,11 +75,7 @@ describe('Pih legal invariants', () => {
       '## License\n\nOrca is free and open source under the [MIT License]'
     )
 
-    const pkg = JSON.parse(read('package.json')) as {
-      version: string
-      description: string
-      license: string
-    }
+    const pkg: Record<string, unknown> = JSON.parse(read('package.json'))
     expect(pkg.version).toBe('0.0.1')
     expect(pkg.license).toBe(PIH_LICENSE_ID)
     expect(pkg.description).toBe("Pih — Pi's native desktop")

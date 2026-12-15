@@ -13,8 +13,17 @@ type MenuItem = Electron.MenuItemConstructorOptions
 
 const findItem = (items: MenuItem[], label: string): MenuItem => {
   const item = items.find((entry) => entry.label === label)
-  expect(item, label).toBeDefined()
-  return item!
+  if (!item) {
+    throw new Error(`Missing menu item: ${label}`)
+  }
+  return item
+}
+
+const clickItem = (item: MenuItem): void => {
+  if (typeof item.click !== 'function') {
+    throw new Error(`Menu item has no click handler: ${String(item.label)}`)
+  }
+  Reflect.apply(item.click, undefined, [])
 }
 
 describe('app menu Help links', () => {
@@ -25,16 +34,16 @@ describe('app menu Help links', () => {
     const onOpenSettings = vi.fn()
     const items = createAppMenuHelpLinkItems({ onOpenAbout, onOpenSettings })
 
-    findItem(items, 'Pi Documentation').click?.({} as never, undefined, {} as never)
-    findItem(items, 'Pih on GitHub').click?.({} as never, undefined, {} as never)
-    findItem(items, 'Pih Releases').click?.({} as never, undefined, {} as never)
+    clickItem(findItem(items, 'Pi Documentation'))
+    clickItem(findItem(items, 'Pih on GitHub'))
+    clickItem(findItem(items, 'Pih Releases'))
     expect(shell.openExternal.mock.calls).toEqual([
       [PI_DOCS_URL],
       [PIH_SOURCE_URL],
       [PIH_RELEASES_URL]
     ])
 
-    findItem(items, 'About & Legal...').click?.({} as never, undefined, {} as never)
+    clickItem(findItem(items, 'About & Legal...'))
     expect(onOpenAbout).toHaveBeenCalledOnce()
     expect(onOpenSettings).not.toHaveBeenCalled()
   })
@@ -42,7 +51,7 @@ describe('app menu Help links', () => {
   it('falls back to opening Settings when no About callback is wired', () => {
     const onOpenSettings = vi.fn()
     const items = createAppMenuHelpLinkItems({ onOpenSettings })
-    findItem(items, 'About & Legal...').click?.({} as never, undefined, {} as never)
+    clickItem(findItem(items, 'About & Legal...'))
     expect(onOpenSettings).toHaveBeenCalledOnce()
   })
 })
