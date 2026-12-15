@@ -1,0 +1,506 @@
+{
+  "updatedAt": "2026-12-15T00:50:34.845Z",
+  "tokenPalette": {
+    "totals": {
+      "palette": 500,
+      "hex": 58,
+      "shadow": 57,
+      "paletteFiles": 99,
+      "hexFiles": 30,
+      "shadowFiles": 37
+    },
+    "offenders": [
+      {
+        "file": "src/renderer/src/components/sidebar/workspace-status/presentation/workspace-status.ts",
+        "palette": 35,
+        "hex": 12,
+        "shadow": 0,
+        "total": 47
+      },
+      {
+        "file": "src/renderer/src/components/github/review-state-presentation.ts",
+        "palette": 26,
+        "hex": 0,
+        "shadow": 0,
+        "total": 26
+      },
+      {
+        "file": "src/renderer/src/components/task-page/github/listing/task-page-github-work-item-status.ts",
+        "palette": 26,
+        "hex": 0,
+        "shadow": 0,
+        "total": 26
+      },
+      {
+        "file": "src/renderer/src/components/sidebar/workspace-card/metadata/WorktreeCardMetadataStatusBadges.tsx",
+        "palette": 24,
+        "hex": 0,
+        "shadow": 0,
+        "total": 24
+      },
+      {
+        "file": "src/renderer/src/components/bots/bot-access-confirm.tsx",
+        "palette": 16,
+        "hex": 0,
+        "shadow": 0,
+        "total": 16
+      },
+      {
+        "file": "src/renderer/src/components/settings/repository/hooks/RepositoryHookScriptSetting.tsx",
+        "palette": 14,
+        "hex": 0,
+        "shadow": 0,
+        "total": 14
+      },
+      {
+        "file": "src/renderer/src/components/browser-pane/assemble-chrome/find/BrowserFind.tsx",
+        "palette": 12,
+        "hex": 0,
+        "shadow": 0,
+        "total": 12
+      },
+      {
+        "file": "src/renderer/src/components/dashboard/board/AgentKanbanCard.tsx",
+        "palette": 12,
+        "hex": 0,
+        "shadow": 0,
+        "total": 12
+      },
+      {
+        "file": "src/renderer/src/components/editor/pdf/PdfFind.tsx",
+        "palette": 12,
+        "hex": 0,
+        "shadow": 0,
+        "total": 12
+      },
+      {
+        "file": "src/renderer/src/components/github/github-pr-merge-state.ts",
+        "palette": 12,
+        "hex": 0,
+        "shadow": 0,
+        "total": 12
+      },
+      {
+        "file": "src/renderer/src/components/right-sidebar/checks-panel/presentation/check-presentation.tsx",
+        "palette": 12,
+        "hex": 0,
+        "shadow": 0,
+        "total": 12
+      },
+      {
+        "file": "src/renderer/src/components/task-page/task-page-checks-pill.ts",
+        "palette": 12,
+        "hex": 0,
+        "shadow": 0,
+        "total": 12
+      },
+      {
+        "file": "src/renderer/src/components/github-project/auth-errors/GhAuthErrorHelp.tsx",
+        "palette": 11,
+        "hex": 0,
+        "shadow": 0,
+        "total": 11
+      },
+      {
+        "file": "src/renderer/src/components/integrations/presentation/integration-status-pill.tsx",
+        "palette": 10,
+        "hex": 0,
+        "shadow": 0,
+        "total": 10
+      },
+      {
+        "file": "src/renderer/src/components/status-bar/resources/popover/resource-usage-popover-summary.tsx",
+        "palette": 10,
+        "hex": 0,
+        "shadow": 0,
+        "total": 10
+      },
+      {
+        "file": "src/renderer/src/components/github-project/picker/ProjectPickerPanels.tsx",
+        "palette": 9,
+        "hex": 0,
+        "shadow": 0,
+        "total": 9
+      },
+      {
+        "file": "src/renderer/src/components/automations/hosts/AutomationOwnerConflictNotice.tsx",
+        "palette": 8,
+        "hex": 0,
+        "shadow": 0,
+        "total": 8
+      },
+      {
+        "file": "src/renderer/src/components/automations/hosts/AutomationHostFilterNotice.tsx",
+        "palette": 7,
+        "hex": 0,
+        "shadow": 0,
+        "total": 7
+      },
+      {
+        "file": "src/renderer/src/components/settings/computer-use/ComputerUsePane.tsx",
+        "palette": 7,
+        "hex": 0,
+        "shadow": 0,
+        "total": 7
+      },
+      {
+        "file": "src/renderer/src/components/settings/repository/hooks/RepositoryHooksYamlStatus.tsx",
+        "palette": 7,
+        "hex": 0,
+        "shadow": 0,
+        "total": 7
+      },
+      {
+        "file": "src/renderer/src/components/browser-pane/annotate/grab/browser-page-grab-toast.tsx",
+        "palette": 6,
+        "hex": 0,
+        "shadow": 0,
+        "total": 6
+      },
+      {
+        "file": "src/renderer/src/components/contextual-tours/ContextualTourControl.tsx",
+        "palette": 6,
+        "hex": 0,
+        "shadow": 0,
+        "total": 6
+      },
+      {
+        "file": "src/renderer/src/components/native-chat/tools/pull-requests/NativeChatOpenedPullRequestCard.tsx",
+        "palette": 6,
+        "hex": 0,
+        "shadow": 0,
+        "total": 6
+      },
+      {
+        "file": "src/renderer/src/components/settings/cli/install/CliSection.tsx",
+        "palette": 6,
+        "hex": 0,
+        "shadow": 0,
+        "total": 6
+      },
+      {
+        "file": "src/renderer/src/components/sidebar/workspace-card/identity/worktree-card-header-items.tsx",
+        "palette": 6,
+        "hex": 0,
+        "shadow": 0,
+        "total": 6
+      },
+      {
+        "file": "src/renderer/src/components/bots/slack/BotSlackPostAs.tsx",
+        "palette": 0,
+        "hex": 5,
+        "shadow": 0,
+        "total": 5
+      },
+      {
+        "file": "src/renderer/src/components/right-sidebar/hosted-review/provider-actions/HostedReviewActions.tsx",
+        "palette": 5,
+        "hex": 0,
+        "shadow": 0,
+        "total": 5
+      },
+      {
+        "file": "src/renderer/src/components/skills/installation/SkillInstallRiskNotice.tsx",
+        "palette": 5,
+        "hex": 0,
+        "shadow": 0,
+        "total": 5
+      },
+      {
+        "file": "src/renderer/src/components/ui/popover.tsx",
+        "palette": 0,
+        "hex": 1,
+        "shadow": 4,
+        "total": 5
+      },
+      {
+        "file": "src/renderer/src/components/agent/status/AgentStateDot.tsx",
+        "palette": 4,
+        "hex": 0,
+        "shadow": 0,
+        "total": 4
+      },
+      {
+        "file": "src/renderer/src/components/bots/slack/SlackTryItPreview.tsx",
+        "palette": 0,
+        "hex": 4,
+        "shadow": 0,
+        "total": 4
+      },
+      {
+        "file": "src/renderer/src/components/editor/conflict-review/ConflictComponents.tsx",
+        "palette": 4,
+        "hex": 0,
+        "shadow": 0,
+        "total": 4
+      },
+      {
+        "file": "src/renderer/src/components/editor/external-changes/ExternalFileChangeBanner.tsx",
+        "palette": 4,
+        "hex": 0,
+        "shadow": 0,
+        "total": 4
+      },
+      {
+        "file": "src/renderer/src/components/file-actions/quick-open/quick-open-install-rg-guidance.tsx",
+        "palette": 4,
+        "hex": 0,
+        "shadow": 0,
+        "total": 4
+      },
+      {
+        "file": "src/renderer/src/components/github-project/ProjectGroupHeader.tsx",
+        "palette": 4,
+        "hex": 0,
+        "shadow": 0,
+        "total": 4
+      },
+      {
+        "file": "src/renderer/src/components/github/github-rate-limit-display.tsx",
+        "palette": 4,
+        "hex": 0,
+        "shadow": 0,
+        "total": 4
+      },
+      {
+        "file": "src/renderer/src/components/github/work-item-state-badge.tsx",
+        "palette": 4,
+        "hex": 0,
+        "shadow": 0,
+        "total": 4
+      },
+      {
+        "file": "src/renderer/src/components/integrations/presentation/integration-card-shell.tsx",
+        "palette": 4,
+        "hex": 0,
+        "shadow": 0,
+        "total": 4
+      },
+      {
+        "file": "src/renderer/src/components/pull-request-page/presentation/state-badge.tsx",
+        "palette": 4,
+        "hex": 0,
+        "shadow": 0,
+        "total": 4
+      },
+      {
+        "file": "src/renderer/src/components/right-sidebar/source-control/listing/conflict-status-cards.tsx",
+        "palette": 4,
+        "hex": 0,
+        "shadow": 0,
+        "total": 4
+      }
+    ]
+  },
+  "motionReduce": {
+    "totals": {
+      "unguarded": 101,
+      "guarded": 68,
+      "transitionFiles": 156,
+      "cssFilesWithMotion": 6,
+      "cssFilesWithoutReducedMotion": 2
+    },
+    "offenders": [
+      {
+        "file": "src/renderer/src/components/automations/authoring/AutomationSetupDecisionField.tsx",
+        "guarded": 0,
+        "unguarded": 2
+      },
+      {
+        "file": "src/renderer/src/components/right-sidebar/checks-panel/presentation/checks-list.tsx",
+        "guarded": 0,
+        "unguarded": 2
+      },
+      {
+        "file": "src/renderer/src/components/right-sidebar/ports/ssh-ports-panel.tsx",
+        "guarded": 0,
+        "unguarded": 2
+      },
+      {
+        "file": "src/renderer/src/components/settings/repository/identity/RepositoryIconColorSection.tsx",
+        "guarded": 0,
+        "unguarded": 2
+      },
+      {
+        "file": "src/renderer/src/components/settings/section-layout/SettingsGroupDisclosure.tsx",
+        "guarded": 0,
+        "unguarded": 2
+      },
+      {
+        "file": "src/renderer/src/components/settings/terminal/appearance/TerminalWindowSection.tsx",
+        "guarded": 0,
+        "unguarded": 2
+      },
+      {
+        "file": "src/renderer/src/components/sidebar/worktree-list/rows/HostSectionHeader.tsx",
+        "guarded": 0,
+        "unguarded": 2
+      },
+      {
+        "file": "src/renderer/src/components/sidebar/worktree-list/rows/virtual-row-dispatch.tsx",
+        "guarded": 0,
+        "unguarded": 2
+      },
+      {
+        "file": "src/renderer/src/components/task-page/linear/issues/IssueTable.tsx",
+        "guarded": 0,
+        "unguarded": 2
+      },
+      {
+        "file": "src/renderer/src/app-shell/chrome/HistorySwipeIndicator.tsx",
+        "guarded": 0,
+        "unguarded": 1
+      },
+      {
+        "file": "src/renderer/src/app-shell/chrome/ZoomOverlay.tsx",
+        "guarded": 0,
+        "unguarded": 1
+      },
+      {
+        "file": "src/renderer/src/components/activity/thread-list/activity-thread-controls.tsx",
+        "guarded": 0,
+        "unguarded": 1
+      },
+      {
+        "file": "src/renderer/src/components/activity/thread-list/activity-thread-list-toolbar.tsx",
+        "guarded": 0,
+        "unguarded": 1
+      },
+      {
+        "file": "src/renderer/src/components/agent/AgentPickerLegacyModelsToggle.tsx",
+        "guarded": 0,
+        "unguarded": 1
+      },
+      {
+        "file": "src/renderer/src/components/agent/launch-settings/AgentChoiceMenu.tsx",
+        "guarded": 0,
+        "unguarded": 1
+      },
+      {
+        "file": "src/renderer/src/components/bots/apps/BotAppUrlVariableForm.tsx",
+        "guarded": 0,
+        "unguarded": 1
+      },
+      {
+        "file": "src/renderer/src/components/bots/BotAccessReach.tsx",
+        "guarded": 0,
+        "unguarded": 1
+      },
+      {
+        "file": "src/renderer/src/components/bots/BotRow.tsx",
+        "guarded": 0,
+        "unguarded": 1
+      },
+      {
+        "file": "src/renderer/src/components/bots/BotSidebarEntry.tsx",
+        "guarded": 0,
+        "unguarded": 1
+      },
+      {
+        "file": "src/renderer/src/components/bots/BotToolEditor.tsx",
+        "guarded": 0,
+        "unguarded": 1
+      },
+      {
+        "file": "src/renderer/src/components/bots/github/github-repository-groups.tsx",
+        "guarded": 0,
+        "unguarded": 1
+      },
+      {
+        "file": "src/renderer/src/components/bots/items/BotItemClampedText.tsx",
+        "guarded": 0,
+        "unguarded": 1
+      },
+      {
+        "file": "src/renderer/src/components/bots/webhooks/WebhookHookRow.tsx",
+        "guarded": 0,
+        "unguarded": 1
+      },
+      {
+        "file": "src/renderer/src/components/browser-pane/assemble-chrome/profile-routing/ssh-routed-browser-page-gate.tsx",
+        "guarded": 0,
+        "unguarded": 1
+      },
+      {
+        "file": "src/renderer/src/components/contextual-tours/ContextualTourProgressDots.tsx",
+        "guarded": 0,
+        "unguarded": 1
+      },
+      {
+        "file": "src/renderer/src/components/dashboard/board/AgentKanbanCard.tsx",
+        "guarded": 0,
+        "unguarded": 1
+      },
+      {
+        "file": "src/renderer/src/components/dashboard/rows/DashboardAgentChildDisclosure.tsx",
+        "guarded": 0,
+        "unguarded": 1
+      },
+      {
+        "file": "src/renderer/src/components/dashboard/rows/DashboardAgentRowTrailingControls.tsx",
+        "guarded": 0,
+        "unguarded": 1
+      },
+      {
+        "file": "src/renderer/src/components/editor/combined-diff/browse-files/combined-diff-file-tree-row.tsx",
+        "guarded": 0,
+        "unguarded": 1
+      },
+      {
+        "file": "src/renderer/src/components/editor/conflict-review/ConflictReviewFileTree.tsx",
+        "guarded": 0,
+        "unguarded": 1
+      },
+      {
+        "file": "src/renderer/src/components/editor/diff/sections/DiffSectionHeader.tsx",
+        "guarded": 0,
+        "unguarded": 1
+      },
+      {
+        "file": "src/renderer/src/components/editor/markdown/navigation/MarkdownTableOfContentsRow.tsx",
+        "guarded": 0,
+        "unguarded": 1
+      },
+      {
+        "file": "src/renderer/src/components/feature-tips/FeatureTipKeycaps.tsx",
+        "guarded": 0,
+        "unguarded": 1
+      },
+      {
+        "file": "src/renderer/src/components/github-item-dialog/inspect-pull-request/checks-tab-check-row.tsx",
+        "guarded": 0,
+        "unguarded": 1
+      },
+      {
+        "file": "src/renderer/src/components/mobile/MobileHeroPairingStep.tsx",
+        "guarded": 0,
+        "unguarded": 1
+      },
+      {
+        "file": "src/renderer/src/components/native-chat/automation-run/NativeChatWebhookSetupCard.tsx",
+        "guarded": 0,
+        "unguarded": 1
+      },
+      {
+        "file": "src/renderer/src/components/native-chat/files/NativeChatUploadProgressRing.tsx",
+        "guarded": 0,
+        "unguarded": 1
+      },
+      {
+        "file": "src/renderer/src/components/native-chat/messages/events/NativeChatEventRow.tsx",
+        "guarded": 1,
+        "unguarded": 1
+      },
+      {
+        "file": "src/renderer/src/components/native-chat/messages/rows/NativeChatAgentMessageRow.tsx",
+        "guarded": 0,
+        "unguarded": 1
+      },
+      {
+        "file": "src/renderer/src/components/native-chat/messages/rows/NativeChatFoldedMailCard.tsx",
+        "guarded": 0,
+        "unguarded": 1
+      }
+    ]
+  }
+}

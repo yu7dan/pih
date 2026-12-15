@@ -1,0 +1,77 @@
+{
+  "description": "Path exclusions for token-palette-scan.mjs. Fixtures, illustrations, brand-logo tiles and terminal/editor theme palettes are exempt; component UI chrome is not.",
+  "pathExcludes": [
+    {
+      "pattern": "(^|/)(__tests__|__fixtures__|test-fixtures|testing)(/|$)",
+      "reason": "Test fixtures"
+    },
+    {
+      "pattern": "\\.(test|spec|fixture|performance\\.test)\\.[cm]?[jt]sx?$",
+      "reason": "Test and fixture files"
+    },
+    {
+      "pattern": "(^|/)component-fixtures/",
+      "reason": "Fixture renderer"
+    },
+    {
+      "pattern": "fixtures?\\.tsx?$|test-fixtures\\.tsx?$|fixture-[^/]+\\.tsx?$",
+      "reason": "Fixture data modules"
+    }
+  ],
+  "hexPathAllowlist": [
+    {
+      "pattern": "^src/renderer/src/components/terminal-pane/",
+      "reason": "Terminal theme palettes and xterm color parsing"
+    },
+    {
+      "pattern": "^src/renderer/src/components/terminal/shells/ShellIcon\\.tsx$",
+      "reason": "Third-party shell brand marks"
+    },
+    {
+      "pattern": "^src/renderer/src/components/bots/apps/brand-logo-tiles\\.ts$",
+      "reason": "Third-party app brand marks"
+    },
+    {
+      "pattern": "^src/renderer/src/components/bots/BotPictureLook\\.tsx$",
+      "reason": "Bot avatar illustration palettes"
+    },
+    {
+      "pattern": "^src/renderer/src/components/editor/markdown/export/export-css\\.ts$",
+      "reason": "Exported document stylesheet palette"
+    },
+    {
+      "pattern": "^src/renderer/src/lib/editor/appearance/",
+      "reason": "Monaco editor theme palettes"
+    },
+    {
+      "pattern": "^src/renderer/src/components/onboarding/onboarding-theme-looks\\.ts$",
+      "reason": "Theme preview palette snapshots"
+    },
+    {
+      "pattern": "^src/renderer/src/components/tab-bar/terminal-tabs/TabColorPickerRow\\.tsx$",
+      "reason": "User-selectable tab color swatches"
+    },
+    {
+      "pattern": "^src/renderer/src/components/github-project/cells/project-cell-chip-colors\\.ts$",
+      "reason": "GitHub project label palette"
+    },
+    {
+      "pattern": "^src/renderer/src/components/browser-pane/annotate/drawing/markup-drawing-model\\.ts$",
+      "reason": "Annotation drawing pen palette"
+    },
+    {
+      "pattern": "^src/renderer/src/components/feature-tips/BotsTip(Mascots|WindowTabs)\\.tsx$",
+      "reason": "Feature-tip illustration palette"
+    },
+    {
+      "pattern": "^src/renderer/src/components/mobile/slides/",
+      "reason": "Mobile onboarding slide illustrations"
+    },
+    {
+      "pattern": "^src/renderer/src/components/agent/launch-settings/AgentDefaultSurfacePreviews\\.tsx$",
+      "reason": "Agent surface preview illustration palette (Wave 3 bots-d owned)"
+    }
+  ],
+  "palettePathAllowlist": [],
+  "shadowPathAllowlist": []
+}

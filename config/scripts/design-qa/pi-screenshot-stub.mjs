@@ -1,0 +1,250 @@
+#!/usr/bin/env node
+// Minimal Pi RPC stub for design-QA screenshots: deterministic model, thinking levels,
+// session tree and a short assistant turn. No network, no real Pi binary.
+import fs from 'node:fs'
+import path from 'node:path'
+import readline from 'node:readline'
+
+const [logFile, sessionDir] = process.argv.slice(2)
+const args = process.argv.slice(4)
+const append = (event) => {
+  if (logFile && logFile !== '-') {
+    fs.appendFileSync(logFile, `${JSON.stringify({ pid: process.pid, ...event })}\n`)
+  }
+}
+if (args.includes('--version') || args.includes('-v')) {
+  process.stdout.write('1.8.0\n')
+  process.exit(0)
+}
+const sessionFlag = args.indexOf('--session')
+const sessionFile =
+  sessionFlag !== -1 && args[sessionFlag + 1]
+    ? args[sessionFlag + 1]
+    : path.join(sessionDir || process.cwd(), `pi-design-qa-${process.pid}.jsonl`)
+fs.mkdirSync(path.dirname(sessionFile), { recursive: true })
+if (!fs.existsSync(sessionFile)) {
+  fs.writeFileSync(
+    sessionFile,
+    `${JSON.stringify({ type: 'session', version: 3, id: `pi-${process.pid}`, cwd: process.cwd() })}\n`
+  )
+}
+append({ event: 'start', sessionFile })
+
+const write = (frame) => process.stdout.write(`${JSON.stringify(frame)}\n`)
+const model = {
+  provider: 'openai',
+  id: 'gpt-6',
+  name: 'GPT-6',
+  reasoning: true,
+  contextWindow: 200000,
+  input: ['text', 'image'],
+  thinkingLevelMap: {
+    off: null,
+    minimal: 'low',
+    low: 'low',
+    medium: 'medium',
+    high: 'high',
+    xhigh: 'xhigh',
+    max: 'max'
+  }
+}
+let isStreaming = false
+let messageTimestamp = 0
+const reply = (req, data) => {
+  write({
+    ...(req.id ? { id: req.id } : {}),
+    type: 'response',
+    command: req.type,
+    success: true,
+    data
+  })
+}
+const assistantMessage = (text, thinking) => ({
+  role: 'assistant',
+  content: [
+    ...(thinking ? [{ type: 'thinking', thinking }] : []),
+    ...(text ? [{ type: 'text', text }] : [])
+  ],
+  model: 'gpt-6',
+  provider: 'openai',
+  timestamp: messageTimestamp
+})
+
+const tree = [
+  {
+    entry: {
+      id: 'entry-1',
+      parentId: null,
+      type: 'message',
+      timestamp: '2026-01-01T10:00:00.000Z',
+      message: {
+        role: 'user',
+        content: [{ type: 'text', text: 'Polish the Pih shell surfaces for Wave 4.' }]
+      }
+    },
+    children: [
+      {
+        entry: {
+          id: 'entry-2',
+          parentId: 'entry-1',
+          type: 'message',
+          timestamp: '2026-01-01T10:00:08.000Z',
+          message: {
+            role: 'assistant',
+            model: 'gpt-6',
+            content: [
+              {
+                type: 'text',
+                text: 'Updated the sidebar status tokens and added the motion primitives.'
+              }
+            ],
+            usage: { totalTokens: 418, cost: { total: 0.004 } }
+          }
+        },
+        children: [
+          {
+            entry: {
+              id: 'entry-3',
+              parentId: 'entry-2',
+              type: 'message',
+              timestamp: '2026-01-01T10:01:00.000Z',
+              message: {
+                role: 'user',
+                content: [{ type: 'text', text: 'Try a softer spring on the sliding indicators.' }]
+              }
+            },
+            label: 'Softer spring',
+            children: []
+          },
+          {
+            entry: {
+              id: 'entry-4',
+              parentId: 'entry-2',
+              type: 'message',
+              timestamp: '2026-01-01T10:02:00.000Z',
+              message: {
+                role: 'assistant',
+                model: 'gpt-6',
+                content: [
+                  {
+                    type: 'text',
+                    text: 'Tuned the sliding indicator easing to the soft spring token.'
+                  }
+                ],
+                usage: { totalTokens: 512, cost: { total: 0.006 } }
+              }
+            },
+            children: []
+          }
+        ]
+      }
+    ]
+  }
+]
+
+const promptTurn = () => {
+  isStreaming = true
+  messageTimestamp = Date.now()
+  write({ type: 'agent_start' })
+  write({ type: 'message_start', message: assistantMessage('', '') })
+  const thinking = 'Checking the composer, thinking control, and session tree layout.'
+  write({
+    type: 'message_update',
+    assistantMessageEvent: {
+      type: 'thinking_delta',
+      contentIndex: 0,
+      delta: thinking
+    },
+    message: assistantMessage('', thinking)
+  })
+  const toolArgs = { path: 'src/renderer/src/App.tsx', offset: 1, limit: 80 }
+  write({
+    type: 'tool_execution_start',
+    toolCallId: 'tool-design-qa-1',
+    toolName: 'read',
+    args: toolArgs
+  })
+  write({
+    type: 'tool_execution_end',
+    toolCallId: 'tool-design-qa-1',
+    toolName: 'read',
+    result: {
+      content: [{ type: 'text', text: 'export function App() { return <main /> }' }]
+    },
+    isError: false
+  })
+  const text = [
+    'Pih shell surfaces look good in this pass.',
+    '',
+    '```ts',
+    'const easing = "var(--motion-ease-spring-soft)"',
+    '```',
+    '',
+    'The composer keeps its model and thinking controls visible.'
+  ].join('\n')
+  write({
+    type: 'message_update',
+    assistantMessageEvent: { type: 'text_delta', contentIndex: 1, delta: text },
+    message: assistantMessage(text, thinking)
+  })
+  write({
+    type: 'message_end',
+    message: assistantMessage(text, thinking)
+  })
+  write({ type: 'agent_end' })
+  write({ type: 'agent_settled' })
+  isStreaming = false
+}
+
+readline.createInterface({ input: process.stdin, crlfDelay: Infinity }).on('line', (line) => {
+  let request
+  try {
+    request = JSON.parse(line)
+  } catch {
+    return
+  }
+  const state = {
+    sessionFile,
+    sessionId: `pi-design-qa-${process.pid}`,
+    sessionName: 'Pih shell polish',
+    model,
+    thinkingLevel: 'medium',
+    isStreaming,
+    isCompacting: false,
+    autoCompactionEnabled: true,
+    messageCount: 2,
+    pendingMessageCount: 0
+  }
+  if (request.type === 'get_state') {
+    reply(request, state)
+  } else if (request.type === 'get_available_models') {
+    reply(request, { models: [model] })
+  } else if (request.type === 'get_available_thinking_levels') {
+    reply(request, { levels: ['off', 'minimal', 'low', 'medium', 'high'] })
+  } else if (request.type === 'get_commands') {
+    reply(request, {
+      commands: [
+        { name: 'review', description: 'Review the current diff', source: 'prompt' },
+        { name: 'tree', description: 'Navigate the session tree', source: 'prompt' }
+      ]
+    })
+  } else if (request.type === 'get_session_stats') {
+    reply(request, {
+      tokens: { input: 1200, output: 480, cacheRead: 0, cacheWrite: 0, total: 1680 },
+      cost: { total: 0.012 }
+    })
+  } else if (request.type === 'get_tree') {
+    reply(request, { tree, leafId: 'entry-4' })
+  } else if (request.type === 'prompt') {
+    append({ event: 'prompt', message: request.message ?? '' })
+    reply(request, {})
+    promptTurn()
+  } else {
+    reply(request, {})
+    if (request.type === 'abort' && isStreaming) {
+      isStreaming = false
+      write({ type: 'agent_end' })
+      write({ type: 'agent_settled' })
+    }
+  }
+})
