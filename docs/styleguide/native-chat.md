@@ -1,6 +1,14 @@
-# Native chat typography and color
+# Pi conversation (native chat) typography and color
 
 Read before changing anything under `src/renderer/src/components/native-chat/`. Core rules: [`docs/STYLEGUIDE.md`](../STYLEGUIDE.md). `pnpm lint` enforces the type scale, softened-foreground, and focus-ring rules below (`config/ast-grep/rules/native-chat-*.yml`).
+
+## Pi-first surface rules
+
+- **The conversation is the protagonist.** One main Pi conversation owns the surface: turns, reasoning/thinking, tool calls, structured shell command cards, approvals, errors/retry. Artifacts/diff/files live beside it or in a split — never in place of the transcript.
+- **Copy says Pi.** The agent is Pi; the product is Pih. No generic "agent" where Pi is meant, no removed-agent names, no "Chat or Terminal" fork, no default-agent picker. Pending work uses neutral process language; result verbs only with real result data.
+- **Composer:** slash commands, `!` shell mode (Shell pill), thinking/effort, model picker, attachments, steer/queue follow-ups, and Extension UI are Pi surfaces. Thinking keeps Pi's 7 levels; shell results are structured cards with Open/Switch-to-terminal actions, not raw terminal output dumped into chat.
+- **Session tree:** branches, fork, rewind, labels; active leaf clear, side branches calm and secondary. Keep the tree usable with keyboard focus and without competing with the transcript.
+- **Optical layers (Phase 2):** P1 `--pih-*` glass/light-edge/cut tokens are landed; P2 stream ink fade and P3 context vial / effort cut-crystal / smooth caret compose here after their branches merge. Use tokens and the shared card primitive; never fork per-theme styles or port host selectors.
 
 ## Chat type scale
 
@@ -28,3 +36,4 @@ The chat root (`.native-chat-appearance`) redefines these steps from the Text si
 - **Theme overrides:** plugin themes can set `--chat-bold-foreground`, `--chat-muted-foreground`, `--chat-inline-code`, `--chat-inline-code-foreground`, `--chat-code-block`, `--chat-selection` and `--chat-selection-foreground`. They feed `text-chat-foreground-faint`, `bg-chat-inline-code-surface`, `bg-chat-code-surface` and the chat root's `::selection`, so use those rather than reading the theme tokens directly.
 - **Selection** inside the chat is the link hue mixed into the canvas (close to the system highlight), with selected text in the full foreground so every role stays 4.5:1. Don't add per-component `selection:` colors in transcript text.
 - **State colours:** warnings use `text-chat-warning`; diff lines use `text-chat-diff-added` / `text-chat-diff-removed`; what the reader has not seen yet uses `text-chat-unread`. They are mixed toward the foreground so they pass text contrast in light and dark. Don't use raw palette colours (`text-yellow-500`) or the git decoration tokens for text on a tinted row.
+- **Theme presets:** the five Pih themes (Monochrome + four Prism-derived presets) map the semantic and `--chat-*` tokens; contrast settings and plugin themes still win. Check the chat canvas, inline code, code blocks, selection, and diff text in all presets.
