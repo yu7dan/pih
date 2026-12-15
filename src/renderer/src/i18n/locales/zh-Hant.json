@@ -2271,15 +2271,15 @@
       "releasesTitle": "版本發佈"
     },
     "companions": {
-      "attribution": "像素夥伴素材改編自 Obsidian Prism（GPL-3.0-only，RMvdesi）。預設關閉。",
-      "description": "角落裡可選的像素夥伴。預設關閉。",
+      "attribution": "像素夥伴素材改編自 Obsidian Prism（GPL-3.0-only，RMvdesi）。",
+      "description": "角落裡的像素夥伴。預設開啟，可隨時隱藏。",
       "enable": "顯示夥伴",
-      "enableDescription": "在狀態列上方的角落新增一個小像素夥伴。它可穿透點擊、在螢幕外暫停，並遵循減少動態效果設定。",
+      "enableDescription": "在狀態列上方的角落新增一個小像素夥伴。預設開啟，可關閉隱藏。它可穿透點擊、在螢幕外暫停，並遵循減少動態效果設定。",
       "keywordCompanions": "夥伴",
       "keywordEasterEgg": "彩蛋",
       "keywordMascot": "吉祥物",
       "keywordPixel": "像素畫",
-      "speciesDescription": "選擇夥伴開啟時來訪的像素物種。",
+      "speciesDescription": "選擇夥伴顯示時的像素物種。",
       "speciesLabel": "夥伴物種",
       "speciesTitle": "夥伴",
       "title": "夥伴"

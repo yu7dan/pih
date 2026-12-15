@@ -17,7 +17,7 @@ function Pane({ theme }: { theme?: { id: PihThemeId; dark: boolean } }): React.J
       <SettingsSection
         id="companions"
         title="Companions"
-        description="Optional pixel companions in the corner. Off by default."
+        description="Pixel companions in the corner. On by default; hide them any time."
         forceVisible
       >
         {ready ? <CompanionsSettingsPane /> : null}
@@ -34,21 +34,21 @@ function Pane({ theme }: { theme?: { id: PihThemeId; dark: boolean } }): React.J
   )
 }
 
-export const defaultOff = defineFixture({
+export const defaultOn = defineFixture({
+  width: 760,
+  interact: async () => {
+    await i18n.changeLanguage('en')
+  },
+  setup: () => window.localStorage.removeItem('pih.companions.enabled'),
+  render: () => <Pane />
+})
+
+export const disabled = defineFixture({
   width: 760,
   interact: async () => {
     await i18n.changeLanguage('en')
   },
   setup: () => window.localStorage.setItem('pih.companions.enabled', '0'),
-  render: () => <Pane />
-})
-
-export const enabled = defineFixture({
-  width: 760,
-  interact: async () => {
-    await i18n.changeLanguage('en')
-  },
-  setup: () => window.localStorage.setItem('pih.companions.enabled', '1'),
   render: () => <Pane />
 })
 
@@ -57,7 +57,7 @@ export const obsidianDark = defineFixture({
   interact: async () => {
     await i18n.changeLanguage('en')
   },
-  setup: () => window.localStorage.setItem('pih.companions.enabled', '0'),
+  setup: () => window.localStorage.removeItem('pih.companions.enabled'),
   render: () => <Pane theme={{ id: 'obsidian-dark', dark: true }} />
 })
 
@@ -66,6 +66,6 @@ export const daylightCrystal = defineFixture({
   interact: async () => {
     await i18n.changeLanguage('en')
   },
-  setup: () => window.localStorage.setItem('pih.companions.enabled', '0'),
+  setup: () => window.localStorage.removeItem('pih.companions.enabled'),
   render: () => <Pane theme={{ id: 'daylight-crystal', dark: false }} />
 })

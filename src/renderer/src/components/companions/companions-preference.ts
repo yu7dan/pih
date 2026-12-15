@@ -6,6 +6,7 @@ export const COMPANION_SPECIES_STORAGE_KEY = 'pih.companions.species'
 const COMPANIONS_PREFERENCE_EVENT = 'pih:companions-preference'
 
 const DEFAULT_SPECIES: CompanionSpecies = 'crab'
+const DEFAULT_COMPANIONS_ENABLED = true
 
 function notify(): void {
   if (typeof window !== 'undefined') {
@@ -15,9 +16,10 @@ function notify(): void {
 
 export function readCompanionsEnabled(): boolean {
   try {
-    return window.localStorage.getItem(COMPANIONS_ENABLED_STORAGE_KEY) === '1'
+    const stored = window.localStorage.getItem(COMPANIONS_ENABLED_STORAGE_KEY)
+    return stored === null ? DEFAULT_COMPANIONS_ENABLED : stored !== '0'
   } catch {
-    return false
+    return DEFAULT_COMPANIONS_ENABLED
   }
 }
 
@@ -74,7 +76,11 @@ export function subscribeCompanionsPreference(listener: () => void): () => void 
 }
 
 export function useCompanionsEnabled(): boolean {
-  return useSyncExternalStore(subscribeCompanionsPreference, readCompanionsEnabled, () => false)
+  return useSyncExternalStore(
+    subscribeCompanionsPreference,
+    readCompanionsEnabled,
+    () => DEFAULT_COMPANIONS_ENABLED
+  )
 }
 
 export function useCompanionSpecies(): CompanionSpecies {

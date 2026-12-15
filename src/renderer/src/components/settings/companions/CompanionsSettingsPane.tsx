@@ -11,7 +11,7 @@ import { SettingsSwitchRow } from '../form-controls/SettingsFormControls'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { CompanionSprite } from '@/components/companions/CompanionSprite'
 
-/** Opt-in pixel companions easter egg. Defaults to off and stays click-through. */
+/** Pixel companions are on by default and stay click-through. */
 export function CompanionsSettingsPane(): React.JSX.Element {
   const t = useTranslate()
   const enabled = useCompanionsEnabled()
@@ -24,7 +24,7 @@ export function CompanionsSettingsPane(): React.JSX.Element {
           label={t('settings.companions.enable', 'Show companions')}
           description={t(
             'settings.companions.enableDescription',
-            'Adds a small pixel companion in the corner above the status bar. It is click-through, pauses offscreen, and respects reduced motion.'
+            'Adds a small pixel companion in the corner above the status bar. On by default; turn it off to hide it. It is click-through, pauses offscreen, and respects reduced motion.'
           )}
           checked={enabled}
           onChange={() => setCompanionsEnabled(!enabled)}
@@ -34,7 +34,7 @@ export function CompanionsSettingsPane(): React.JSX.Element {
         title={t('settings.companions.speciesTitle', 'Companion')}
         description={t(
           'settings.companions.speciesDescription',
-          'Pick the pixel species that visits when companions are on.'
+          'Pick the pixel species that appears with companions.'
         )}
         bodyClassName="space-y-4 py-4"
       >
@@ -61,7 +61,7 @@ export function CompanionsSettingsPane(): React.JSX.Element {
         <p className="text-xs leading-relaxed text-muted-foreground">
           {t(
             'settings.companions.attribution',
-            'Pixel companion art adapted from Obsidian Prism (GPL-3.0-only, RMvdesi). Off by default.'
+            'Pixel companion art adapted from Obsidian Prism (GPL-3.0-only, RMvdesi).'
           )}
         </p>
       </SettingsGroup>

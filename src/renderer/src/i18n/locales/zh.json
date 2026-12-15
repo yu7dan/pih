@@ -1555,15 +1555,15 @@
       "releasesTitle": "版本发布"
     },
     "companions": {
-      "attribution": "像素伙伴素材改编自 Obsidian Prism（GPL-3.0-only，RMvdesi）。默认关闭。",
-      "description": "角落里可选的像素伙伴。默认关闭。",
+      "attribution": "像素伙伴素材改编自 Obsidian Prism（GPL-3.0-only，RMvdesi）。",
+      "description": "角落里的像素伙伴。默认开启，可随时隐藏。",
       "enable": "显示伙伴",
-      "enableDescription": "在状态栏上方的角落添加一个小像素伙伴。它可穿透点击、在屏幕外暂停，并遵循减少动态效果设置。",
+      "enableDescription": "在状态栏上方的角落添加一个小像素伙伴。默认开启，可关闭隐藏。它可穿透点击、在屏幕外暂停，并遵循减少动态效果设置。",
       "keywordCompanions": "伙伴",
       "keywordEasterEgg": "彩蛋",
       "keywordMascot": "吉祥物",
       "keywordPixel": "像素画",
-      "speciesDescription": "选择伙伴开启时来访的像素物种。",
+      "speciesDescription": "选择伙伴显示时的像素物种。",
       "speciesLabel": "伙伴物种",
       "speciesTitle": "伙伴",
       "title": "伙伴"

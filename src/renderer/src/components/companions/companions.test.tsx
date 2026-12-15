@@ -63,19 +63,21 @@ afterEach(() => {
 })
 
 describe('companions preference', () => {
-  it('defaults off, persists opt-in, and toggles the mounted corner overlay', () => {
-    expect(readCompanionsEnabled()).toBe(false)
+  it('defaults on, persists opt-out, and toggles the mounted corner overlay', () => {
+    expect(readCompanionsEnabled()).toBe(true)
     const restore = stubReducedMotion(false)
     try {
       const { container } = render(<CompanionsCorner />)
+      expect(container.querySelector('[data-companions-overlay]')).not.toBeNull()
+
+      act(() => setCompanionsEnabled(false))
+      expect(window.localStorage.getItem(COMPANIONS_ENABLED_STORAGE_KEY)).toBe('0')
+      expect(readCompanionsEnabled()).toBe(false)
       expect(container.querySelector('[data-companions-overlay]')).toBeNull()
 
       act(() => setCompanionsEnabled(true))
       expect(window.localStorage.getItem(COMPANIONS_ENABLED_STORAGE_KEY)).toBe('1')
       expect(container.querySelector('[data-companions-overlay]')).not.toBeNull()
-
-      act(() => setCompanionsEnabled(false))
-      expect(container.querySelector('[data-companions-overlay]')).toBeNull()
     } finally {
       restore()
     }
@@ -83,7 +85,6 @@ describe('companions preference', () => {
 
   it('cleans up timers, observers and canvas backing size on unmount', () => {
     const restore = stubReducedMotion(false)
-    setCompanionsEnabled(true)
     const setIntervalSpy = vi.spyOn(window, 'setInterval')
     const clearIntervalSpy = vi.spyOn(window, 'clearInterval')
     try {
@@ -104,15 +105,23 @@ describe('companions preference', () => {
     }
   })
 
-  it('does not start an interval under reduced motion', () => {
+  it('does not start an interval under reduced motion or reduced effects', () => {
     const restore = stubReducedMotion(true)
-    setCompanionsEnabled(true)
     const setIntervalSpy = vi.spyOn(window, 'setInterval')
     try {
       render(<CompanionsCorner />)
       expect(setIntervalSpy).not.toHaveBeenCalled()
     } finally {
       restore()
+    }
+    cleanup()
+    setIntervalSpy.mockClear()
+    document.documentElement.setAttribute('data-reduce-effects', '')
+    try {
+      render(<CompanionsCorner />)
+      expect(setIntervalSpy).not.toHaveBeenCalled()
+    } finally {
+      document.documentElement.removeAttribute('data-reduce-effects')
     }
   })
 })

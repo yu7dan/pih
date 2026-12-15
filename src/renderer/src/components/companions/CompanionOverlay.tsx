@@ -14,7 +14,8 @@ const COMPANION_TICK_MS = 160
 export function CompanionOverlay({ species }: { species: CompanionSpecies }): React.JSX.Element {
   const containerRef = useRef<HTMLDivElement | null>(null)
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
-  const { reducedMotion } = useMotionPreferences()
+  const { reducedMotion, reduceEffects } = useMotionPreferences()
+  const still = reducedMotion || reduceEffects
 
   useEffect(() => {
     const container = containerRef.current
@@ -29,7 +30,7 @@ export function CompanionOverlay({ species }: { species: CompanionSpecies }): Re
     let onScreen = true
 
     const paint = (): void => {
-      drawCompanionFrame(canvas, species, tick, reducedMotion)
+      drawCompanionFrame(canvas, species, tick, still)
     }
     const stop = (): void => {
       if (intervalId !== null) {
@@ -37,7 +38,7 @@ export function CompanionOverlay({ species }: { species: CompanionSpecies }): Re
         intervalId = null
       }
     }
-    const shouldRun = (): boolean => !reducedMotion && pageVisible && onScreen
+    const shouldRun = (): boolean => !still && pageVisible && onScreen
     const start = (): void => {
       if (intervalId !== null || !shouldRun()) {
         return
@@ -81,7 +82,7 @@ export function CompanionOverlay({ species }: { species: CompanionSpecies }): Re
       observer?.disconnect()
       resetCompanionCanvas(canvas)
     }
-  }, [species, reducedMotion])
+  }, [species, still])
 
   return (
     <div
@@ -103,7 +104,7 @@ export function CompanionOverlay({ species }: { species: CompanionSpecies }): Re
   )
 }
 
-/** Mounted from the status bar; renders nothing while the opt-in preference is off. */
+/** Mounted from the status bar; on by default, renders nothing once the preference is turned off. */
 export function CompanionsCorner(): React.JSX.Element | null {
   const enabled = useCompanionsEnabled()
   const species = useCompanionSpecies()
