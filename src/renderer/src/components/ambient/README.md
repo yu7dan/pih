@@ -22,7 +22,7 @@ selectors, no wallpaper/omni/mascot host code, zero new dependencies.
   release/restore, static final frame for reduced motion / reduced effects, tier change refresh.
 - `AmbientCanvas.tsx` — React host (`data-slot="ambient-canvas"`, `data-motion="ambient"`), mounts
   lazily in an effect, disposes on unmount. Defaults: `tier` resolved from `<html data-ambient-tier>`
-  then `standard`, `palette="mono"`, `interactive={false}` (ripple opt-in).
+  then `ultra`, `palette="prism"` with theme-derived colors, `interactive` pointer ripple on.
 
 ## Exported APIs (`./index.ts`)
 
@@ -40,12 +40,12 @@ selectors, no wallpaper/omni/mascot host code, zero new dependencies.
 
 ## Tier / performance contract
 
-| Tier                 | Intensity | Max FPS | Min frame gap | Max DPR | Max cells |
-| -------------------- | --------- | ------- | ------------- | ------- | --------- |
-| `off`                | 0         | 0       | —             | 1       | 0         |
-| `subtle`             | 0.18      | 15      | 66 ms         | 1       | 2400      |
-| `standard` (default) | 0.32      | 30      | 33 ms         | 1.5     | 4200      |
-| `ultra` (opt-in)     | 0.62      | 60      | 16 ms         | 2       | 6000      |
+| Tier              | Intensity | Max FPS | Min frame gap | Max DPR | Max cells |
+| ----------------- | --------- | ------- | ------------- | ------- | --------- |
+| `off`             | 0         | 0       | —             | 1       | 0         |
+| `subtle`          | 0.18      | 15      | 66 ms         | 1       | 2400      |
+| `standard`        | 0.32      | 30      | 33 ms         | 1.5     | 4200      |
+| `ultra` (default) | 0.62      | 60      | 16 ms         | 2       | 6000      |
 
 `off` / reduced motion / reduced effects render no animation loop: reduced motion draws one static
 final frame (`state: 'still'`), reduced effects draws a still low-cost frame. Hidden tabs, offscreen

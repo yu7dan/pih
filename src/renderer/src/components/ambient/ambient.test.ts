@@ -222,6 +222,27 @@ describe('aura phase machine and optics', () => {
 })
 
 describe('ambient controller lifecycle', () => {
+  it('runs the full Prism ambient tier with pointer interaction on by default', () => {
+    const canvas = createCanvas()
+    const scheduler = createScheduler()
+    const controller = createAmbientController({
+      canvas,
+      sessionState: 'working',
+      observeIntersection: false,
+      pauseOnBlur: false,
+      now: () => 0,
+      requestFrame: scheduler.requestFrame,
+      cancelFrame: scheduler.cancelFrame
+    })
+    controller.resize(320, 200, 1)
+    controller.refresh()
+    expect(controller.getStats().state).toBe('running')
+    expect(controller.getStats().tier).toBe('ultra')
+    expect(controller.getStats().maxFps).toBe(60)
+    expect(controller.getStats().interactive).toBe(true)
+    controller.dispose()
+  })
+
   it('runs with tier frame caps, pauses on hidden tabs, and resumes', () => {
     const canvas = createCanvas()
     const scheduler = createScheduler()

@@ -96,7 +96,7 @@ export function createAmbientEngine(options: AmbientEngineOptions): AmbientEngin
   if (!context) {
     return noopEngine()
   }
-  const palette = options.palette ?? 'mono'
+  const palette = options.palette ?? 'prism'
   const fontFamily = options.fontFamily ?? 'ui-monospace, Consolas, monospace'
   const darkness = options.dark === true
   const defaults = darkness ? DARK_COLORS : LIGHT_COLORS

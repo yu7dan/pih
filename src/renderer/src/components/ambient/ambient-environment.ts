@@ -35,13 +35,24 @@ export function bindAmbientEnvironment(options: AmbientEnvironmentOptions): () =
   const onVisibility = (): void => handlers.onVisibility(Boolean(doc?.hidden))
   const onBlur = (): void => handlers.onBlur()
   const onFocus = (): void => handlers.onFocus()
+  const surface = host ?? canvas
+  const pointInside = (event: PointerEvent): { x: number; y: number } | null => {
+    const rect = surface.getBoundingClientRect()
+    const x = event.clientX - rect.left
+    const y = event.clientY - rect.top
+    return x >= 0 && y >= 0 && x <= rect.width && y <= rect.height ? { x, y } : null
+  }
   const onPointerMove = (event: PointerEvent): void => {
-    const rect = canvas.getBoundingClientRect()
-    handlers.onPointerMove(event.clientX - rect.left, event.clientY - rect.top)
+    const point = pointInside(event)
+    if (point) {
+      handlers.onPointerMove(point.x, point.y)
+    }
   }
   const onPointerDown = (event: PointerEvent): void => {
-    const rect = canvas.getBoundingClientRect()
-    handlers.onPointerDown(event.clientX - rect.left, event.clientY - rect.top)
+    const point = pointInside(event)
+    if (point) {
+      handlers.onPointerDown(point.x, point.y)
+    }
   }
   let intersectionObserver: IntersectionObserver | null = null
   let resizeObserver: ResizeObserver | null = null
@@ -62,9 +73,10 @@ export function bindAmbientEnvironment(options: AmbientEnvironmentOptions): () =
     win?.addEventListener('blur', onBlur)
     win?.addEventListener('focus', onFocus)
   }
+  // The ambient layer is click-through, so pointer ripple listens on the window and filters to its bounds.
   if (interactive) {
-    canvas.addEventListener('pointermove', onPointerMove, { passive: true })
-    canvas.addEventListener('pointerdown', onPointerDown, { passive: true })
+    win?.addEventListener('pointermove', onPointerMove, { passive: true })
+    win?.addEventListener('pointerdown', onPointerDown, { passive: true })
   }
   if (options.observeIntersection && typeof IntersectionObserver === 'function' && target) {
     intersectionObserver = new IntersectionObserver((entries) => {
@@ -92,8 +104,8 @@ export function bindAmbientEnvironment(options: AmbientEnvironmentOptions): () =
       win?.removeEventListener('focus', onFocus)
     }
     if (interactive) {
-      canvas.removeEventListener('pointermove', onPointerMove)
-      canvas.removeEventListener('pointerdown', onPointerDown)
+      win?.removeEventListener('pointermove', onPointerMove)
+      win?.removeEventListener('pointerdown', onPointerDown)
     }
     media?.removeEventListener?.('change', onPreferencesChange)
     mutationObserver?.disconnect()

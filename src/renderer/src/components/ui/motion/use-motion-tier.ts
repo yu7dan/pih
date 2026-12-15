@@ -16,7 +16,7 @@ import type { AmbientTier, MotionTier } from '@/lib/motion/tiers'
 export type MotionPreferences = {
   /** Effective tier after reduced-motion wins; `off` means commit final state. */
   motionTier: MotionTier
-  /** Effective ambient tier; default `standard` (subtle field), ripple/companions opt-in. */
+  /** Effective ambient tier; defaults to the full Prism ambient (`ultra`); reduced motion maps to `off`. */
   ambientTier: AmbientTier
   reducedMotion: boolean
   reduceEffects: boolean
