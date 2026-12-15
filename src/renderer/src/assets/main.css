@@ -241,7 +241,15 @@
   --color-git-graph-lane-5: var(--git-graph-lane-5);
   --color-annotation-highlight: var(--annotation-highlight);
   --color-search-match: var(--markdown-search-match);
+  --color-overlay-scrim: var(--overlay-scrim);
+  --color-overlay-scrim-strong: var(--overlay-scrim-strong);
+  --color-status-strong-foreground: var(--status-strong-foreground);
   --shadow-floating: 0 10px 24px rgb(0 0 0 / 0.18);
+  --shadow-floating-glass: var(--floating-shadow-glass);
+  --shadow-dialog: var(--dialog-shadow);
+  --shadow-menu: var(--menu-shadow);
+  --shadow-palette: var(--palette-shadow);
+  --shadow-inset-top: inset 0 1px 0 rgb(255 255 255 / 0.04);
   --shadow-notice: var(--notice-shadow);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -304,6 +312,14 @@
   --shell-card-inset: 6px;
   --app-font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-sans: var(--app-font-family);
+  /* Shared motion scale: subtle, springy, compositor-only. */
+  --motion-duration-fast: 120ms;
+  --motion-duration-base: 180ms;
+  --motion-duration-slow: 280ms;
+  --motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --motion-ease-spring-soft: linear(0, 0.36 12%, 0.78 28%, 1.03 44%, 1.03 52%, 0.99 70%, 1);
+  --motion-ease-spring-pop: linear(0, 0.52 14%, 0.97 34%, 1.06 46%, 1.02 60%, 0.995 78%, 1);
   --font-mono:
     'SF Mono', SFMono-Regular, ui-monospace, 'Cascadia Code', Menlo, Consolas, 'Liberation Mono',
     monospace;
@@ -366,6 +382,13 @@
   --floating-border-default: rgb(0 0 0 / 0.14);
   --menu-border-default: rgb(0 0 0 / 0.07);
   --menu-separator-default: rgb(0 0 0 / 0.07);
+  --overlay-scrim: rgb(0 0 0 / 0.55);
+  --overlay-scrim-strong: rgb(0 0 0 / 0.8);
+  --status-strong-foreground: #fff;
+  --floating-shadow-glass: 0 16px 36px rgb(0 0 0 / 0.24), inset 0 1px 0 rgb(255 255 255 / 0.14);
+  --dialog-shadow: 0 20px 60px rgb(0 0 0 / 0.28), inset 0 1px 0 rgb(255 255 255 / 0.08);
+  --menu-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.08);
+  --palette-shadow: 0 26px 84px rgb(0 0 0 / 0.32);
   --primary: #171717;
   --primary-foreground: #fafafa;
   --secondary: #f5f5f5;
@@ -555,6 +578,10 @@
   --floating-border-default: rgb(255 255 255 / 0.14);
   --menu-border-default: rgb(255 255 255 / 0.09);
   --menu-separator-default: rgb(255 255 255 / 0.1);
+  --floating-shadow-glass: 0 20px 44px rgb(0 0 0 / 0.42), inset 0 1px 0 rgb(255 255 255 / 0.04);
+  --dialog-shadow: 0 24px 72px rgb(0 0 0 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.06);
+  --menu-shadow: 0 12px 32px rgb(0 0 0 / 0.45);
+  --palette-shadow: 0 26px 84px rgb(0 0 0 / 0.32);
   --primary: #e5e5e5;
   --primary-foreground: #171717;
   --secondary: #262626;
@@ -3584,8 +3611,21 @@ html.native-shell .app-layout {
 /* Virtual-list rows outside the viewport (overscan included) pause only endless loops; finite animations still finish. */
 [data-row-offscreen] .animate-spin,
 [data-row-offscreen] .animate-pulse,
-[data-row-offscreen] .shimmer:not(.shimmer-once) {
+[data-row-offscreen] .shimmer:not(.shimmer-once),
+[data-row-offscreen] .motion-skeleton::after,
+[data-animation-offscreen] .motion-skeleton::after,
+.motion-skeleton[data-animation-offscreen]::after {
   animation-play-state: paused;
+}
+
+/* Safety net for motion primitives: reduced motion lands on the final state, not a stalled transition. */
+@media (prefers-reduced-motion: reduce) {
+  [data-motion] {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
 }
 
 /* Generic spinners and pulses hold still under reduced motion even where a caller forgot motion-reduce:. */
@@ -4000,11 +4040,11 @@ html.native-shell .app-layout {
 }
 
 .collapsible-height-content[data-state='open'] {
-  animation: collapsible-down 200ms ease-out;
+  animation: collapsible-down var(--motion-duration-base) var(--motion-ease-spring-soft);
 }
 
 .collapsible-height-content[data-state='closed'] {
-  animation: collapsible-up 180ms ease-out;
+  animation: collapsible-up var(--motion-duration-base) var(--motion-ease-out);
 }
 
 /* Kept-mounted vertical collapse: animates grid-rows + opacity, applies [hidden] once settled closed. */
@@ -4021,12 +4061,12 @@ html.native-shell .app-layout {
 
 .orca-collapse-mounted[data-animated='true'] {
   transition:
-    grid-template-rows 200ms ease-out,
-    opacity 180ms ease-out;
+    grid-template-rows var(--motion-duration-base) var(--motion-ease-spring-soft),
+    opacity var(--motion-duration-fast) var(--motion-ease-out);
 }
 
 .orca-collapse-mounted[data-animated='true'][data-state='closed'] {
-  transition-duration: 180ms;
+  transition-duration: var(--motion-duration-base);
 }
 
 @starting-style {
@@ -4050,12 +4090,12 @@ html.native-shell .app-layout {
 
 .orca-collapse-x[data-animated='true'] {
   transition:
-    grid-template-columns 200ms cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 160ms ease-out;
+    grid-template-columns var(--motion-duration-base) var(--motion-ease-spring-soft),
+    opacity var(--motion-duration-fast) var(--motion-ease-out);
 }
 
 .orca-collapse-x[data-animated='true'][data-state='closed'] {
-  transition-duration: 180ms;
+  transition-duration: var(--motion-duration-base);
 }
 
 @starting-style {
@@ -4098,6 +4138,18 @@ details[open]::details-content {
   animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Element-scoped View Transitions for drag/keyboard reorder lists. */
+[data-list-reorder-viewport]:active-view-transition-type(list-reorder)::view-transition-group(*) {
+  animation-duration: var(--motion-duration-slow);
+  animation-timing-function: var(--motion-ease-spring-soft);
+}
+
+[data-list-reorder-viewport]:active-view-transition-type(list-reorder)::view-transition-old(root),
+[data-list-reorder-viewport]:active-view-transition-type(list-reorder)::view-transition-new(root) {
+  animation-duration: var(--motion-duration-base);
+  animation-timing-function: var(--motion-ease-out);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .collapsible-height-content[data-state='open'],
   .collapsible-height-content[data-state='closed'] {
@@ -4114,7 +4166,10 @@ details[open]::details-content {
 
   [data-list-fold-viewport]::view-transition-group(*),
   [data-list-fold-viewport]::view-transition-old(*),
-  [data-list-fold-viewport]::view-transition-new(*) {
+  [data-list-fold-viewport]::view-transition-new(*),
+  [data-list-reorder-viewport]::view-transition-group(*),
+  [data-list-reorder-viewport]::view-transition-old(*),
+  [data-list-reorder-viewport]::view-transition-new(*) {
     animation: none;
   }
 }
