@@ -16,7 +16,7 @@ export const CORE_COMMAND_SPECS: CommandSpec[] = [
     usage: 'pih open [--json]',
     allowedFlags: [...GLOBAL_FLAGS],
     notes: [
-      'Starts Pih without taking the foreground and does nothing when an Pih window is already open. Agents should run it only when the user asks or `pih status --json` reports Pih is not running or still cannot connect after about 30 seconds of retries, never to retry a failed command.'
+      'Starts Pih without taking the foreground and does nothing when a Pih window is already open. Agents should run it only when the user asks or `pih status --json` reports Pih is not running or still cannot connect after about 30 seconds of retries, never to retry a failed command.'
     ],
     examples: ['pih open', 'pih open --json']
   },
@@ -27,7 +27,7 @@ export const CORE_COMMAND_SPECS: CommandSpec[] = [
     usage: 'pih status [--json]',
     allowedFlags: [...GLOBAL_FLAGS],
     notes: [
-      "caller.orcaSessionId is this agent's Pih session ID, as Pih resolved it, when the agent runs as an Pih session; otherwise caller is omitted."
+      "caller.orcaSessionId is this agent's Pih session ID, as Pih resolved it, when the agent runs as a Pih session; otherwise caller is omitted."
     ],
     examples: ['pih status', 'pih status --json']
   },
@@ -177,7 +177,7 @@ export const CORE_COMMAND_SPECS: CommandSpec[] = [
       'This creates a terminal and runs --command in it. To start an agent, use `pih agent launch` (or `pih worktree create --agent` for a new checkout), which follows your Chat | CLI choice.',
       'Run from an orchestration worker, the terminal closes when that worker closes; pass --keep-open to keep it.',
       '--shell picks the shell the terminal IS on a Windows host (cmd.exe, powershell.exe, pwsh.exe, wsl.exe, bash.exe, git-bash); --command is typed into whatever shell the host started, so `--command cmd.exe` leaves a cmd running INSIDE the default shell and exiting it drops back to that shell.',
-      'A host that cannot apply --shell refuses the create rather than quietly spawning its default shell: macOS and Linux execution hosts spawn the login shell, terminals routed over SSH resolve their shell on the SSH host, a --shell that contradicts the project execution runtime (WSL vs Windows host) is refused, and an Pih host older than --shell is refused by the CLI.'
+      'A host that cannot apply --shell refuses the create rather than quietly spawning its default shell: macOS and Linux execution hosts spawn the login shell, terminals routed over SSH resolve their shell on the SSH host, a --shell that contradicts the project execution runtime (WSL vs Windows host) is refused, and a Pih host older than --shell is refused by the CLI.'
     ],
     examples: [
       'pih terminal create --json',
@@ -195,7 +195,7 @@ export const CORE_COMMAND_SPECS: CommandSpec[] = [
     usage: 'pih terminal switch [--terminal <handle>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'terminal'],
     notes: [
-      'It asks an Pih window to show the terminal; agents should run it only when the user asked to switch.',
+      'It asks a Pih window to show the terminal; agents should run it only when the user asked to switch.',
       "With --environment, Pih asks that server's window first, then this machine's desktop app if the server succeeds without confirming."
     ],
     examples: ['pih terminal switch --terminal term_abc123']

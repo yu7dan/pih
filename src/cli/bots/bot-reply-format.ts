@@ -24,7 +24,7 @@ export function formatCard(card: BotReplyCardResult): string {
   const status =
     card.status === 'posted'
       ? `Posted the card to ${card.place}.`
-      : `Sent the card; Orca Cloud will post it to ${card.place}.${card.unconfirmed ? " Orca couldn't confirm it posted; read the thread before sending it again." : ''}`
+      : `Sent the card; Pih Cloud will post it to ${card.place}.${card.unconfirmed ? " Pih couldn't confirm it posted; read the thread before sending it again." : ''}`
   return [status, ...(card.url ? [card.url] : []), ...(card.notices ?? [])].join('\n')
 }
 
@@ -37,7 +37,7 @@ export function formatOffered(offered: NonNullable<BotReplyResult['offered']>): 
   }
   return [
     offered.queued
-      ? `Sent with ${buttons}; Orca Cloud will post it to ${place}.${offered.unconfirmed ? " Orca couldn't confirm it posted; read the thread before sending it again." : ''}`
+      ? `Sent with ${buttons}; Pih Cloud will post it to ${place}.${offered.unconfirmed ? " Pih couldn't confirm it posted; read the thread before sending it again." : ''}`
       : `Posted to ${place} with ${buttons}.`,
     // The agent waits on this, so it should know what a press looks like when it comes.
     "A press comes back to you as that person's next message in this thread, with the button's label as its text.",
@@ -48,9 +48,7 @@ export function formatOffered(offered: NonNullable<BotReplyResult['offered']>): 
 export function formatReply(reply: ConnectorReply): string {
   const place = reply.place ?? 'the thread'
   return [
-    reply.status === 'posted'
-      ? `Posted to ${place}.`
-      : `Sent; Orca Cloud will post it to ${place}.`,
+    reply.status === 'posted' ? `Posted to ${place}.` : `Sent; Pih Cloud will post it to ${place}.`,
     ...(reply.notices ?? [])
   ].join('\n')
 }
@@ -63,11 +61,11 @@ export function formatAttached(attached: NonNullable<BotReplyResult['attached']>
       ? `${attached.files} files, one message each,`
       : `${attached.files} files`
   const place = attached.place ?? attached.target?.label ?? 'the thread'
-  const queued = `${what} went to Orca Cloud, which posts ${one ? 'it' : 'them'} to ${place} shortly.`
+  const queued = `${what} went to Pih Cloud, which posts ${one ? 'it' : 'them'} to ${place} shortly.`
   const status = !attached.queued
     ? `${what} posted to ${place}.`
     : attached.unconfirmed
-      ? `${queued} Orca couldn't confirm ${one ? 'it' : 'they'} posted; read the thread before sending ${one ? 'it' : 'them'} again.`
+      ? `${queued} Pih couldn't confirm ${one ? 'it' : 'they'} posted; read the thread before sending ${one ? 'it' : 'them'} again.`
       : queued
   return [status, ...(attached.notices ?? [])].join('\n')
 }

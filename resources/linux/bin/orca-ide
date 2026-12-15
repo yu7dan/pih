@@ -12,14 +12,14 @@ function real_file() {
 	done
 	echo "$(cd -P "$(dirname "$source")" >/dev/null 2>&1 && pwd)/$(basename "$source")"
 }
-SESSION_CLI="${ORCA_CLI_COMMAND:-}"
-if [[ $SESSION_CLI == /* ]] && [ "${ORCA_CLI_HANDOFF:-}" != "$SESSION_CLI" ] &&
+SESSION_CLI="${PIH_CLI_COMMAND:-${ORCA_CLI_COMMAND:-}}"
+if [[ $SESSION_CLI == /* ]] && [ "${PIH_CLI_HANDOFF:-${ORCA_CLI_HANDOFF:-}}" != "$SESSION_CLI" ] &&
 	[ -f "$SESSION_CLI" ] && [ -x "$SESSION_CLI" ] &&
 	[ "$(real_file "$SESSION_CLI")" != "$(real_file "${BASH_SOURCE[0]}")" ]; then
-	export ORCA_CLI_HANDOFF="$SESSION_CLI"
+	export PIH_CLI_HANDOFF="$SESSION_CLI"
 	exec "$SESSION_CLI" "$@"
 fi
-unset ORCA_CLI_HANDOFF
+unset PIH_CLI_HANDOFF ORCA_CLI_HANDOFF
 
 # Installed commands are symlinks; locate resources relative to their target.
 SOURCE="${BASH_SOURCE[0]}"
@@ -32,9 +32,9 @@ SCRIPT_DIR="$(cd "$(dirname "$SOURCE")" >/dev/null 2>&1 && pwd)"
 RESOURCES_DIR="$(cd "$SCRIPT_DIR/.." >/dev/null 2>&1 && pwd)"
 APP_DIR="$(cd "$RESOURCES_DIR/.." >/dev/null 2>&1 && pwd)"
 
-# orca-ide avoids the GNOME Orca name; -f excludes executable directories.
+# Pih does not collide with the GNOME Orca name; -f excludes executable directories.
 ELECTRON=""
-for candidate in orca-ide orca Orca; do
+for candidate in pih orca-ide orca Orca; do
 	if [ -f "$APP_DIR/$candidate" ] && [ -x "$APP_DIR/$candidate" ]; then
 		ELECTRON="$APP_DIR/$candidate"
 		break
@@ -42,7 +42,7 @@ for candidate in orca-ide orca Orca; do
 done
 
 if [ -z "$ELECTRON" ]; then
-	echo "Unable to locate the Orca executable next to $RESOURCES_DIR" >&2
+	echo "Unable to locate the Pih executable next to $RESOURCES_DIR" >&2
 	exit 1
 fi
 

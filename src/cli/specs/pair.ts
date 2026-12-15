@@ -19,7 +19,7 @@ export const PAIR_COMMAND_SPECS: CommandSpec[] = [
       'Asks the Pih running for this profile (desktop app, `pih serve`, or its service) for a pairing offer. Nothing restarts and existing clients stay connected.',
       'Without --mobile it prints an access link for another Pih (Settings → Remote Pih Servers → Add Server). --mobile prints a QR code and link for Pih Mobile.',
       '--address is the host or IP the client should dial, such as a Tailscale address. Without it Pih picks this machine’s default LAN address.',
-      'The first network pairing makes a loopback-only Pih listen on every interface, as pairing from the desktop app does. An Pih started on a fixed address (`pih serve --bind`, or an SSH-managed server) keeps it; on loopback, phones pair only through --relay or an --address that forwards to it.',
+      'The first network pairing makes a loopback-only Pih listen on every interface, as pairing from the desktop app does. A Pih started on a fixed address (`pih serve --bind`, or an SSH-managed server) keeps it; on loopback, phones pair only through --relay or an --address that forwards to it.',
       'Mobile pairing is LAN-only (same network or tailnet) unless --relay is given; Relay needs this host’s Pih signed in (`pih auth login`).',
       'An unused offer is reused until --rotate replaces it. After Pih restarts it can’t be printed again, so a new one is made and the earlier link keeps working until --rotate. Clients that already paired keep their access.',
       'Use `pih pair devices` to find the device ID and `pih pair revoke <id>` to remove access.',

@@ -49,7 +49,7 @@ export async function assertReferenceWritesSupported(client: RuntimeClient): Pro
   if (!status.result.capabilities?.includes(WORKTREE_LINKED_ITEMS_DELTA_RUNTIME_CAPABILITY)) {
     throw new RuntimeClientError(
       'incompatible_runtime',
-      'This Orca host cannot merge reference changes safely. Update Orca on the execution host.'
+      'This Pih host cannot merge reference changes safely. Update Pih on the execution host.'
     )
   }
 }
@@ -71,7 +71,10 @@ export function getCreateReferenceInputs(
   }
   const urls = getRepeatedStringFlag(flags, 'reference')
   if (urls.length === 0) {
-    throw new RuntimeClientError('invalid_argument', '--reference requires a full issue or review URL.')
+    throw new RuntimeClientError(
+      'invalid_argument',
+      '--reference requires a full issue or review URL.'
+    )
   }
   return parseReferenceInputs(urls)
 }

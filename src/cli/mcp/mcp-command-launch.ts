@@ -169,7 +169,7 @@ export async function runMcpCommandBridge(
     })
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error)
-    process.stderr.write(`orca mcp connect: couldn't start ${connection.command}: ${message}\n`)
+    process.stderr.write(`pih mcp connect: couldn't start ${connection.command}: ${message}\n`)
     return 1
   }
   const normalize = options.normalizeArrayItems === true
@@ -219,7 +219,7 @@ export async function runMcpCommandBridge(
       }
       child.once('error', (error) => {
         process.stderr.write(
-          `orca mcp connect: couldn't start ${connection.command}: ${error.message}\n`
+          `pih mcp connect: couldn't start ${connection.command}: ${error.message}\n`
         )
         settle(1)
       })

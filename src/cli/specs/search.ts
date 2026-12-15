@@ -26,7 +26,7 @@ export const SEARCH_COMMAND_SPECS: CommandSpec[] = [
     positionalArgs: ['query'],
     notes: [
       'Searches one host: this machine, or the paired Pih server named by --environment / --pairing-code. There is no all-computers search.',
-      'In an Pih SSH terminal, the forwarded CLI searches the controlling Pih runtime by default. Use --environment / --pairing-code to select a paired server; --path only filters results on the selected runtime.',
+      'In a Pih SSH terminal, the forwarded CLI searches the controlling Pih runtime by default. Use --environment / --pairing-code to select a paired server; --path only filters results on the selected runtime.',
       'Quote a multi-word query, or pass it as --query "<text>"; unquoted words are read as command names.',
       '--scope conversation and --scope all (the default) search user and assistant turns; tool output is excluded.',
       '--fresh waits up to five seconds for the host to reconcile its index before searching, then searches anyway.',

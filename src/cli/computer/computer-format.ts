@@ -171,7 +171,7 @@ function formatComputerFollowUpCommand(
   target: ComputerActionFollowUpTarget
 ): string {
   const args = [
-    'orca',
+    'pih',
     'computer',
     'get-app-state',
     '--app',

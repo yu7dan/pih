@@ -31,7 +31,7 @@ export const PLUGIN_INSTALL_COMMAND_SPECS: CommandSpec[] = [
     ],
     examples: [
       'pih plugin install acme.dusk-theme',
-      'pih plugin install acme/orca-dusk-theme',
+      'pih plugin install acme/pih-dusk-theme',
       'pih plugin install acme/notes-panel@v1.4.0 --json',
       'pih plugin install https://github.com/acme/notes-panel/releases/tag/v1.4.0',
       'pih plugin install git@github.com:acme/private-panel.git --approve ap1-…'
@@ -88,7 +88,7 @@ export const PLUGIN_INSTALL_COMMAND_SPECS: CommandSpec[] = [
       EXIT_CODES_NOTE
     ],
     examples: [
-      'pih plugin catalog add acme/orca-catalog',
+      'pih plugin catalog add acme/pih-catalog',
       'pih plugin catalog add git@gitlab.com:acme/catalog.git --approve cat1-…'
     ]
   },
