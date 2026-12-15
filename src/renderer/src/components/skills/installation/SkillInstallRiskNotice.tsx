@@ -52,7 +52,7 @@ export function SkillInstallRiskNotice({
       className={cn(
         'space-y-1.5 rounded-lg border p-3',
         summary.requiresAcknowledgement
-          ? 'border-amber-500/30 bg-amber-500/5 text-foreground'
+          ? 'border-status-warning-border bg-status-warning-background text-foreground'
           : 'border-border/50 bg-muted/20 text-muted-foreground'
       )}
       role="note"
@@ -60,11 +60,11 @@ export function SkillInstallRiskNotice({
       <div
         className={cn(
           'flex items-center gap-2 text-xs font-medium',
-          summary.requiresAcknowledgement ? 'text-amber-600 dark:text-amber-400' : 'text-foreground'
+          summary.requiresAcknowledgement ? 'text-status-warning-text' : 'text-foreground'
         )}
       >
         {summary.requiresAcknowledgement ? (
-          <ShieldAlert className="size-4 shrink-0 text-amber-500" />
+          <ShieldAlert className="size-4 shrink-0 text-status-warning" />
         ) : (
           <Info className="size-4 shrink-0 text-muted-foreground" />
         )}

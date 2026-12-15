@@ -59,7 +59,7 @@ function RunHeadline({ run }: { run: SkillUpdateRun }): React.JSX.Element | null
   if (run.state === 'done') {
     return (
       <div className="flex items-center gap-2 text-sm font-medium text-foreground">
-        <AlertTriangle className="size-4 text-amber-600 dark:text-amber-400" />
+        <AlertTriangle className="size-4 text-status-warning" />
         {run.summary.ok
           ? t('auto.components.skills.skillPlanOpCopy.needsAttention', 'Needs attention')
           : t(

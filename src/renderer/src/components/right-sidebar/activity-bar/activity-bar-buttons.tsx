@@ -54,9 +54,9 @@ export type ActivityBarItem = {
 }
 
 export const ACTIVITY_BAR_STATUS_DOT_COLOR: Record<CheckStatus, string> = {
-  success: 'bg-emerald-500',
-  failure: 'bg-rose-500',
-  pending: 'bg-amber-500',
+  success: 'bg-status-success',
+  failure: 'bg-destructive',
+  pending: 'bg-status-warning',
   neutral: 'bg-muted-foreground',
   cancelled: 'bg-muted-foreground'
 }

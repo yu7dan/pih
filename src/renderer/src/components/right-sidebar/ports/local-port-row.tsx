@@ -16,10 +16,10 @@ import type { WorkspacePort } from '../../../../../shared/workspace/ports/worksp
 import { useTranslate } from '@/i18n/use-translate'
 
 const LOCAL_PORT_MENU_CONTENT_CLASS =
-  '!rounded-md !border-border/60 !bg-popover !text-popover-foreground !shadow-[0_10px_24px_rgba(0,0,0,0.18)] !backdrop-blur-none'
+  '!rounded-md !border-border/60 !bg-popover !text-popover-foreground !shadow-floating !backdrop-blur-none'
 const LOCAL_PORT_MENU_ITEM_CLASS =
   'rounded-md focus:bg-accent focus:text-accent-foreground dark:focus:bg-accent'
-const LOCAL_PORT_MENU_LABEL_CLASS = 'px-2 py-1 text-[11px] font-semibold text-muted-foreground'
+const LOCAL_PORT_MENU_LABEL_CLASS = 'px-2 py-1 text-2xs font-semibold text-muted-foreground'
 
 export function LocalPortRow({
   port,

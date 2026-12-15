@@ -57,7 +57,7 @@ export default function ClientHostedBrowserTab({
           }}
         >
           <PageIcon
-            className={`mr-1 size-3 shrink-0 ${loading ? 'motion-safe:animate-spin' : ''} ${row.hostAbsent ? 'text-muted-foreground' : 'text-blue-500'}`}
+            className={`mr-1 size-3 shrink-0 ${loading ? 'motion-safe:animate-spin' : ''} ${row.hostAbsent ? 'text-muted-foreground' : 'text-unread'}`}
             aria-hidden
           />
           <span className={`${TAB_LABEL_WIDTH_CLASSES} mr-1`}>{label}</span>

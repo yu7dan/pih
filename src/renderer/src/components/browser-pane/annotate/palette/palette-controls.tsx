@@ -204,7 +204,7 @@ export function PaletteHintPill({
       ref={hintRef}
       data-browser-annotate-hint=""
       className={cn(
-        'pointer-events-none absolute z-40 rounded-md break-words border border-floating-border bg-floating-surface px-2 py-0.5 text-2xs shadow-[0_1px_2px_rgba(0,0,0,0.12)] backdrop-blur-[14px]',
+        'pointer-events-none absolute z-40 rounded-md break-words border border-floating-border bg-floating-surface px-2 py-0.5 text-2xs shadow-floating backdrop-blur-[14px]',
         'transition-opacity duration-100',
         seeThrough && 'opacity-15',
         hintIsError ? 'text-destructive' : 'text-popover-foreground/80'

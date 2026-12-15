@@ -90,7 +90,7 @@ export function TabLeadingIcon({
           <BrowserFavicon
             faviconUrl={spec.faviconUrl}
             className="size-3 opacity-30"
-            fallbackClassName="text-blue-500"
+            fallbackClassName="text-unread"
           />
           <AgentCursorGlyph className="pointer-events-none absolute inset-0 size-3" />
         </span>
@@ -101,7 +101,7 @@ export function TabLeadingIcon({
         faviconUrl={spec.faviconUrl}
         loading={spec.loading}
         className="mr-1 size-3"
-        fallbackClassName="text-blue-500"
+        fallbackClassName="text-unread"
       />
     )
   }

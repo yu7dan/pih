@@ -59,7 +59,7 @@ export function BrowserTabContextMenu({
     <ContextMenuContent
       animation="none"
       className={cn(
-        'rounded-[11px] border-border/80 p-1 shadow-[0_16px_36px_rgba(0,0,0,0.24)]',
+        'rounded-lg border-border/80 p-1 shadow-floating',
         'min-w-[13rem] max-w-[calc(100vw-1rem)] whitespace-nowrap'
       )}
     >
