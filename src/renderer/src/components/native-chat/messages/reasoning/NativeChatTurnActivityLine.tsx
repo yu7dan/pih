@@ -10,6 +10,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
+import { cn } from '@/lib/class-names'
 import type { AgentSessionTurnRetryActivity } from '../../../../../../shared/agent-session/agent-session-wire'
 import type { NativeChatLiveLine } from '../../../../../../shared/native-chat/transcript/row-content/native-chat-live-line'
 import { nativeChatReasoningDisclosureKey } from '../../../../../../shared/native-chat/transcript/row-content/native-chat-reasoning-row'
@@ -145,10 +146,12 @@ export function NativeChatTurnActivityLine({
       </div>
     )
   }
-  const labelClassName =
-    resolved.source === 'retry'
-      ? 'min-w-0 truncate tabular-nums text-chat-foreground'
-      : 'min-w-0 truncate text-chat-foreground'
+  const live = resolved.source === 'activity' || resolved.source === 'status'
+  const labelClassName = cn(
+    'min-w-0 truncate text-chat-foreground',
+    resolved.source === 'retry' && 'tabular-nums',
+    live && 'shimmer motion-reduce:animate-none'
+  )
   return (
     <Collapsible open={open} onOpenChange={disclosure.setOpen}>
       {/* Keep one live region so label changes announce; overlay its trigger and place reasoning outside it. */}
@@ -170,6 +173,7 @@ export function NativeChatTurnActivityLine({
                 <span id={labelId} className={labelClassName}>
                   {label}
                 </span>
+                {live ? <StreamingCaret /> : null}
               </span>
             </TooltipTrigger>
             <TooltipContent side="right" sideOffset={8} className="max-w-sm break-words">
@@ -182,6 +186,7 @@ export function NativeChatTurnActivityLine({
             <span id={labelId} className={labelClassName}>
               {label}
             </span>
+            {live ? <StreamingCaret /> : null}
           </>
         )}
         {reasoning ? (
@@ -214,5 +219,14 @@ export function NativeChatTurnActivityLine({
         </CollapsibleContent>
       ) : null}
     </Collapsible>
+  )
+}
+
+function StreamingCaret(): React.JSX.Element {
+  return (
+    <span
+      aria-hidden="true"
+      className="inline-block h-3.5 w-px shrink-0 rounded-full bg-chat-foreground-faint/70 motion-safe:animate-pulse motion-reduce:animate-none"
+    />
   )
 }

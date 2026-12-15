@@ -203,7 +203,7 @@ export function TabBarCreateRow({
               <span className="flex h-7 shrink-0 items-center self-start pl-1" aria-hidden="true">
                 <span
                   className={cn(
-                    'flex size-7 items-center justify-center rounded-[7px] text-muted-foreground/70 hover:bg-black/8 hover:text-foreground dark:hover:bg-white/14',
+                    'flex size-7 items-center justify-center rounded-md text-muted-foreground/70 hover:bg-black/8 hover:text-foreground dark:hover:bg-white/14',
                     'group-data-[state=open]/create-row:bg-black/8 group-data-[state=open]/create-row:text-foreground dark:group-data-[state=open]/create-row:bg-white/14',
                     keyboardActive && active === customizeIndex && CREATE_ROW_HIGHLIGHT_CLASS
                   )}

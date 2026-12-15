@@ -186,7 +186,7 @@ export function SkillInstallAgentPicker({
                     key={provider.id}
                     className="inline-flex items-center gap-1 rounded-md border border-border/70 bg-background/90 px-2 py-0.5 text-xs font-medium text-foreground shadow-xs"
                   >
-                    <Check className="size-3 shrink-0 text-emerald-500" />
+                    <Check className="size-3 shrink-0 text-status-success" />
                     {provider.displayName}
                   </span>
                 ))}

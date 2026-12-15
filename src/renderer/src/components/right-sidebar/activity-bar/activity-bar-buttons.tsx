@@ -15,6 +15,7 @@ import { keepPaneFocusPressProps } from '@/lib/overlay-interaction/focus-keeping
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
 import { activityItemAriaLabel, activityItemTooltip } from './activity-bar-item-names'
+import { ShellRollingCount } from '@/app-shell/motion/shell-rolling-count'
 
 const LazyTopActivityOverflowMenuContent = lazyWithRetry(
   () =>
@@ -54,9 +55,9 @@ export type ActivityBarItem = {
 }
 
 export const ACTIVITY_BAR_STATUS_DOT_COLOR: Record<CheckStatus, string> = {
-  success: 'bg-emerald-500',
-  failure: 'bg-rose-500',
-  pending: 'bg-amber-500',
+  success: 'bg-status-success',
+  failure: 'bg-destructive',
+  pending: 'bg-status-warning',
   neutral: 'bg-muted-foreground',
   cancelled: 'bg-muted-foreground'
 }
@@ -186,9 +187,9 @@ function ActivityCount({ count }: { count: number }): React.JSX.Element {
   return (
     <span
       aria-hidden="true"
-      className="flex h-4 min-w-4 shrink-0 items-center justify-center rounded-full bg-foreground px-1 text-3xs font-semibold leading-none text-background tabular-nums"
+      className="flex h-4 min-w-4 shrink-0 items-center justify-center rounded-full bg-foreground px-1 text-3xs font-semibold leading-none text-background"
     >
-      {count}
+      <ShellRollingCount value={count} />
     </span>
   )
 }
@@ -233,7 +234,7 @@ export function ActivityBarButton({
         openKeyboardContextMenu(event)
       }}
       className={cn(
-        'relative flex items-center justify-center transition-colors',
+        'relative flex items-center justify-center transition-colors motion-safe:transition-[color,background-color,transform] motion-safe:duration-150 motion-safe:ease-out motion-safe:active:scale-[0.96] motion-reduce:transition-none',
         RIGHT_SIDEBAR_HEADER_NO_DRAG_CLASS_NAME,
         isPill
           ? cn(
@@ -302,12 +303,12 @@ export function ActivityBarButton({
         <span
           aria-hidden="true"
           className={cn(
-            'absolute flex h-3.5 min-w-3.5 items-center justify-center rounded-full border border-border bg-background px-0.5 text-3xs leading-none text-foreground tabular-nums',
+            'absolute flex h-3.5 min-w-3.5 items-center justify-center rounded-full border border-border bg-background px-0.5 text-3xs leading-none text-foreground',
             // Inside the pill's height and 2px gap, so the badge never depends on the strip's clip.
             isPill ? '-right-0.5 top-0' : 'right-0.5 top-1.5'
           )}
         >
-          {item.count}
+          <ShellRollingCount value={item.count} />
         </span>
       ) : null}
     </button>

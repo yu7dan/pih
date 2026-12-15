@@ -115,7 +115,7 @@ export function NativeChatWorkingStatus({
     <>
       {identity}
       {bot?.showName ? <span className="mr-1 text-chat-foreground">{bot.name}</span> : null}
-      <span>{label}</span>
+      <span className={cn(active && 'shimmer motion-reduce:animate-none')}>{label}</span>
       {caret}
     </>
   )

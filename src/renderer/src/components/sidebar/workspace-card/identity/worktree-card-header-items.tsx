@@ -180,7 +180,7 @@ export function WorktreeCardPrimaryStar(): React.JSX.Element {
           className="shrink-0 inline-flex items-center"
           aria-label={t('auto.components.sidebar.WorktreeCard.0d224eff10', 'Primary worktree')}
         >
-          <Star className="size-3 fill-amber-400 text-amber-400" />
+          <Star className="size-3 fill-status-warning text-status-warning" />
         </span>
       </TooltipTrigger>
       <TooltipContent side="right" sideOffset={8}>
@@ -210,7 +210,7 @@ export function WorktreeCardSparseBadge({
         ) : (
           <Badge
             variant="outline"
-            className="h-[16px] px-1.5 text-[10px] font-medium rounded shrink-0 leading-none text-amber-700 dark:text-amber-300 border-amber-500/30 bg-amber-500/5"
+            className="h-[16px] px-1.5 text-[10px] font-medium rounded shrink-0 leading-none text-status-warning-text border-status-warning-border bg-status-warning-background"
           >
             {t('auto.components.sidebar.WorktreeCard.4f964d5e8c', 'sparse')}
           </Badge>

@@ -182,7 +182,7 @@ export function DiffCommentPopover({
   return (
     <div
       ref={popoverRef}
-      className="orca-diff-comment-popover"
+      className="orca-diff-comment-popover motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-top-1 motion-safe:duration-150 motion-reduce:animate-none"
       style={{ top: `${resolvedTop}px`, ...(left == null ? {} : { left: `${left}px` }) }}
       role="dialog"
       aria-modal="true"

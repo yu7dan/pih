@@ -71,7 +71,7 @@ export function TabBarQuickCommandItem({
       data-value={entry.key}
       onPointerMove={onHighlight}
       onClick={onRun}
-      className="group/qc mx-1 my-0.5 flex cursor-pointer items-center gap-2 rounded-[7px] px-2 py-1.5 text-[12px] leading-5 data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground"
+      className="group/qc mx-1 my-0.5 flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-xs leading-5 data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground"
     >
       {isTerminalAgentQuickCommand(command) ? (
         <span className="shrink-0 text-muted-foreground">
@@ -90,10 +90,10 @@ export function TabBarQuickCommandItem({
             {command.label}
           </span>
           {showHostLabel ? (
-            <span className="shrink-0 text-[11px] text-muted-foreground">{entry.hostLabel}</span>
+            <span className="shrink-0 text-2xs text-muted-foreground">{entry.hostLabel}</span>
           ) : null}
         </span>
-        <span className="block truncate font-mono text-[11px] text-muted-foreground">
+        <span className="block truncate font-mono text-2xs text-muted-foreground">
           {isTerminalAgentQuickCommand(command)
             ? `${getAgentLabel(command.agent)}: ${command.prompt}`
             : command.command}

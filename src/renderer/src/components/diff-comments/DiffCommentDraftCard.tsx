@@ -224,7 +224,7 @@ export function DiffCommentDraftCard({
   return (
     <div
       ref={cardRef}
-      className="orca-diff-comment-popover orca-diff-comment-draft-card"
+      className="orca-diff-comment-popover orca-diff-comment-draft-card motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-top-1 motion-safe:duration-150 motion-reduce:animate-none"
       role="region"
       aria-labelledby={labelId}
       onMouseDown={(ev) => ev.stopPropagation()}

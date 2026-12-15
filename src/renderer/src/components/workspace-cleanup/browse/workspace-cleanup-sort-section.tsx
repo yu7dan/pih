@@ -32,7 +32,7 @@ export function WorkspaceCleanupSortSection({
   const DirectionIcon = sort.direction === 'asc' ? ArrowUp : ArrowDown
   return (
     <div className="border-b border-border px-3 py-2.5">
-      <p className="mb-1.5 text-[11px] font-medium text-muted-foreground">
+      <p className="mb-1.5 text-2xs font-medium text-muted-foreground">
         {t('components.workspace.cleanup.browse.sortBy', 'Sort by')}
       </p>
       <div className="flex flex-wrap gap-1">

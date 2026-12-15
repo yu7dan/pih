@@ -19,10 +19,10 @@ export type WorktreeTaskState = {
 type TaskStateKind = 'open' | 'backlog' | 'active' | 'done' | 'cancelled'
 
 const TONES: Record<TaskStateKind, string> = {
-  open: 'text-emerald-500/80',
+  open: 'text-status-success/80',
   backlog: 'text-muted-foreground/60',
-  active: 'text-amber-500/85',
-  done: 'text-purple-600/70 dark:text-purple-400/70',
+  active: 'text-status-warning/85',
+  done: 'text-status-success/70',
   cancelled: 'text-muted-foreground/60'
 }
 

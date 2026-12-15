@@ -178,7 +178,7 @@ export function ActivityInboxBotItemPopoverFrame({
             event.preventDefault()
           }
         }}
-        className="flex h-[var(--radix-popover-content-available-height,calc(100vh-24px))] w-[min(460px,var(--radix-popover-content-available-width,460px))] min-w-[280px] flex-col [--bot-item-gutter:16px] [--bot-item-surface:#ffffff] dark:[--bot-item-surface:rgb(31,31,35)]"
+        className="flex h-[var(--radix-popover-content-available-height,calc(100vh-24px))] w-[min(460px,var(--radix-popover-content-available-width,460px))] min-w-[280px] flex-col [--bot-item-gutter:16px] [--bot-item-surface:var(--popover)]"
       >
         <ActivityInboxBotItemPopoverPane
           bot={bot}
@@ -239,12 +239,12 @@ function ActivityInboxBotItemPopoverPane({
       }}
     >
       <div className="flex shrink-0 items-center gap-2 border-b border-border/60 px-4 py-2">
-        <BotAvatar bot={bot} className="size-4 shrink-0 rounded-full text-[9px]" />
+        <BotAvatar bot={bot} className="size-4 shrink-0 rounded-full text-3xs" />
         <span className="min-w-0 flex-1 truncate text-xs font-semibold text-foreground">
           {bot.name}
         </span>
         {offline ? (
-          <span className="shrink-0 rounded-sm border border-border px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
+          <span className="shrink-0 rounded-sm border border-border px-1.5 py-0.5 text-3xs font-medium text-muted-foreground">
             {t('bots.offline', 'Offline')}
           </span>
         ) : null}

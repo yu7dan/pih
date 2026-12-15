@@ -34,7 +34,7 @@ export function OptionChoiceSubmenu<Id extends string>({
       <DropdownMenuSubTrigger>
         <span className="flex flex-1 items-center justify-between">
           <span>{label}</span>
-          <span className="text-[11px] font-medium text-muted-foreground">{valueLabel}</span>
+          <span className="text-2xs font-medium text-muted-foreground">{valueLabel}</span>
         </span>
       </DropdownMenuSubTrigger>
       <DropdownMenuSubContent

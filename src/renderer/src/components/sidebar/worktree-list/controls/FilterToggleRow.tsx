@@ -30,7 +30,7 @@ export function FilterToggleRow({
       onClick={() => onChange(!checked)}
       className={cn(
         // Avoid px-* because Tailwind v4 padding-inline outranks physical pl-* indentation.
-        'flex w-full items-start justify-between gap-2 rounded-[5px] py-1.5 pr-2 text-left text-[12px] font-medium hover:bg-muted focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring',
+        'flex w-full items-start justify-between gap-2 rounded-sm py-1.5 pr-2 text-left text-xs font-medium hover:bg-muted focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring',
         indented ? 'pl-7' : 'pl-2'
       )}
     >

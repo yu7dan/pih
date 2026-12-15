@@ -200,7 +200,7 @@ export function SectionHeading({ section }: { section: WorkspaceViewSection }): 
     case 'filters':
       return (
         <div className="flex items-center justify-between px-2 py-1">
-          <span className="text-[11px] font-semibold text-muted-foreground">
+          <span className="text-2xs font-semibold text-muted-foreground">
             {t('auto.components.sidebar.SidebarWorkspaceFilterSection.82594419ba', 'Filters')}
           </span>
         </div>

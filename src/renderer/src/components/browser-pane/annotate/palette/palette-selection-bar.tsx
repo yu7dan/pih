@@ -37,7 +37,7 @@ export function BrowserAnnotateSelectionBar({
       role="region"
       aria-label={t('browser.annotateSelection.label', 'Selected elements')}
       className={cn(
-        'pointer-events-auto absolute top-3 left-1/2 z-40 flex max-w-[calc(100%-1.5rem)] -translate-x-1/2 items-center gap-1.5 rounded-xl border border-floating-border bg-floating-surface px-2 py-1 text-xs text-popover-foreground shadow-[0_10px_27px_rgba(0,0,0,0.22),0_1px_2px_rgba(0,0,0,0.12)] backdrop-blur-[14px] backdrop-saturate-[1.4]'
+        'pointer-events-auto absolute top-3 left-1/2 z-40 flex max-w-[calc(100%-1.5rem)] -translate-x-1/2 items-center gap-1.5 rounded-xl border border-floating-border bg-floating-surface px-2 py-1 text-xs text-popover-foreground shadow-floating backdrop-blur-[14px] backdrop-saturate-[1.4]'
       )}
     >
       <div className="scrollbar-sleek flex max-w-[36rem] min-w-0 items-center gap-1 overflow-x-auto py-0.5">

@@ -254,7 +254,8 @@ function MarkBadgeGlyph({ badge }: { badge: Exclude<MarkBadgeKind, null> }): Rea
       data-agent-mark-badge={badge}
       className={cn(
         'pointer-events-none absolute -right-0.5 -bottom-0.5 block size-1.5 rounded-full',
-        badge === 'working' && 'bg-agent-working animate-pulse',
+        badge === 'working' &&
+          'bg-agent-working motion-safe:animate-pulse motion-reduce:animate-none',
         badge === 'needs' && 'bg-agent-question',
         badge === 'failed' && 'bg-destructive'
       )}

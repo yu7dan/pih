@@ -18,6 +18,7 @@ import {
 import { useTranslate } from '@/i18n/use-translate'
 import type { ActivityInboxStatusFilter } from './activity-inbox-filters'
 import { BulkIconButton, PresetItem, StatusFilterItem } from './ActivityInboxToolbarParts'
+import { ShellRollingCount } from '@/app-shell/motion/shell-rolling-count'
 
 export type ActivityInboxBulkAction = 'read' | 'unread' | 'clear'
 export type ActivityInboxPickPreset = 'all' | 'none' | 'read' | 'unread'
@@ -156,8 +157,14 @@ export function ActivityInboxToolbar({
 
         {pickedCount > 0 ? (
           <>
-            <span className="min-w-0 flex-1 truncate text-xs font-medium text-foreground">
-              {t('activityInbox.pickedCount', '{{count}} selected', { count: pickedCount })}
+            <span className="flex min-w-0 flex-1 items-baseline gap-1 truncate text-xs font-medium text-foreground motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-left-1 motion-safe:duration-150 motion-reduce:animate-none">
+              <span className="sr-only">
+                {t('activityInbox.pickedCount', '{{count}} selected', { count: pickedCount })}
+              </span>
+              <span aria-hidden="true" className="inline-flex items-baseline gap-1">
+                <ShellRollingCount value={pickedCount} />
+                <span>{t('activityInbox.pickedCountSuffix', 'selected')}</span>
+              </span>
             </span>
             <BulkIconButton
               label={t('activityInbox.markRead', 'Mark as read')}

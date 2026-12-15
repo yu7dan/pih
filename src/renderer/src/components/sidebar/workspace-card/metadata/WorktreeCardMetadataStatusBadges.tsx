@@ -51,7 +51,7 @@ export function ReviewStateBadge({
     return (
       <MetadataStatusBadge
         label={reviewStateLabel(state, label, t)}
-        className="border-purple-500/25 bg-purple-500/5 text-purple-600 dark:text-purple-300"
+        className="border-border bg-muted/40 text-foreground/75"
       >
         <GitMerge />
       </MetadataStatusBadge>
@@ -62,7 +62,7 @@ export function ReviewStateBadge({
     return (
       <MetadataStatusBadge
         label={reviewStateLabel(state, label, t)}
-        className="border-rose-500/25 bg-rose-500/5 text-rose-600 dark:text-rose-300"
+        className="border-destructive/25 bg-destructive/5 text-destructive"
       >
         <CircleX />
       </MetadataStatusBadge>
@@ -83,7 +83,7 @@ export function ReviewStateBadge({
   return (
     <MetadataStatusBadge
       label={reviewStateLabel(state, label, t)}
-      className="border-emerald-500/25 bg-emerald-500/5 text-emerald-600 dark:text-emerald-300"
+      className="border-status-success-border bg-status-success-background text-status-success"
     >
       {label === 'MR' ? <GitMerge /> : <PullRequestIcon />}
     </MetadataStatusBadge>
@@ -125,7 +125,7 @@ export function ReviewChecksBadge({
     return (
       <MetadataStatusBadge
         label={label}
-        className="border-emerald-500/25 bg-emerald-500/5 text-emerald-600 dark:text-emerald-300"
+        className="border-status-success-border bg-status-success-background text-status-success"
       >
         <CircleCheck />
       </MetadataStatusBadge>
@@ -136,7 +136,7 @@ export function ReviewChecksBadge({
     return (
       <MetadataStatusBadge
         label={label}
-        className="border-rose-500/25 bg-rose-500/5 text-rose-600 dark:text-rose-300"
+        className="border-destructive/25 bg-destructive/5 text-destructive"
       >
         <CircleX />
       </MetadataStatusBadge>
@@ -146,7 +146,7 @@ export function ReviewChecksBadge({
   return (
     <MetadataStatusBadge
       label={label}
-      className="border-amber-500/25 bg-amber-500/5 text-amber-600 dark:text-amber-300"
+      className="border-status-warning-border bg-status-warning-background text-status-warning-text"
     >
       <Clock />
     </MetadataStatusBadge>

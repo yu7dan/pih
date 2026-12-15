@@ -145,7 +145,7 @@ export function SkillPlanStatusPill({
           size="xs"
           className={cn(
             'gap-1 px-1.5 text-[11px]',
-            needsAttention && 'text-amber-500 hover:text-amber-500'
+            needsAttention && 'text-status-warning hover:text-status-warning'
           )}
           onClick={() => requestSkillFreshnessUpdateDialog(target)}
         >

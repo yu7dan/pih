@@ -105,7 +105,7 @@ const SidebarRepositoryFilterSection = React.memo(function SidebarRepositoryFilt
           <span>
             {t('auto.components.sidebar.SidebarRepositoryFilterSection.7679f0c268', 'Projects')}
           </span>
-          <span className="min-w-0 truncate text-[11px] font-medium text-muted-foreground">
+          <span className="min-w-0 truncate text-2xs font-medium text-muted-foreground">
             {visibilityLabel}
           </span>
         </span>
@@ -115,7 +115,7 @@ const SidebarRepositoryFilterSection = React.memo(function SidebarRepositoryFilt
         data-workspace-board-preserve-open={preserveWorkspaceBoardOpen ? '' : undefined}
       >
         <div className="flex items-center justify-between px-2 py-1">
-          <span className="text-[11px] font-semibold text-muted-foreground">
+          <span className="text-2xs font-semibold text-muted-foreground">
             {t('auto.components.sidebar.SidebarRepositoryFilterSection.7679f0c268', 'Projects')}
             {hasRepoFilter && (
               <span className="ml-1.5 font-medium text-foreground">· {selectedCount}</span>
@@ -124,7 +124,7 @@ const SidebarRepositoryFilterSection = React.memo(function SidebarRepositoryFilt
           <button
             type="button"
             onClick={clearRepos}
-            className="rounded-full px-2 py-0.5 text-[11px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-40 disabled:hover:bg-transparent"
+            className="rounded-full px-2 py-0.5 text-2xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-40 disabled:hover:bg-transparent"
             disabled={!hasRepoFilter}
           >
             {t('auto.components.sidebar.SidebarRepositoryFilterSection.d3a9c4cea1', 'Clear')}

@@ -43,10 +43,10 @@ const OPEN_PULL_REQUEST_REFRESH_MS = 60_000
 const MAX_REFRESH_MS = 15 * 60_000
 
 const STATE_TEXT_TONE: Record<GitHubWorkItem['state'], string> = {
-  open: 'text-emerald-600 dark:text-emerald-300',
+  open: 'text-status-success',
   draft: 'text-chat-foreground-faint',
-  merged: 'text-purple-600 dark:text-purple-300',
-  closed: 'text-rose-600 dark:text-rose-300'
+  merged: 'text-muted-foreground',
+  closed: 'text-destructive'
 }
 
 /** `orca#3`, or `owner/other#5` for another repo than the chat's own, which the card can't read. */

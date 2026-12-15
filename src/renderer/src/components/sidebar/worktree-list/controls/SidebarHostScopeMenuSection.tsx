@@ -123,7 +123,7 @@ export function SidebarHostScopeMenuSection({
       <DropdownMenuSubTrigger>
         <span className="flex flex-1 items-center justify-between gap-3">
           <span>{t('auto.components.sidebar.SidebarWorkspaceOptionsMenu.hosts', 'Hosts')}</span>
-          <span className="min-w-0 truncate text-[11px] font-medium text-muted-foreground">
+          <span className="min-w-0 truncate text-2xs font-medium text-muted-foreground">
             {hostVisibilityLabel}
           </span>
         </span>
@@ -142,7 +142,7 @@ export function SidebarHostScopeMenuSection({
             <span className="truncate">
               {t('auto.components.sidebar.sidebarHostOptions.3e102f111c', 'All hosts')}
             </span>
-            <span className="truncate text-[11px] font-normal text-muted-foreground">
+            <span className="truncate text-2xs font-normal text-muted-foreground">
               {t(
                 'auto.components.sidebar.SidebarWorkspaceOptionsMenu.allHostsDetail',
                 'Show every host'
@@ -166,7 +166,7 @@ export function SidebarHostScopeMenuSection({
             >
               <span className="flex min-w-0 flex-col gap-0.5">
                 <span className="truncate">{translateHostDisplayLabel(host, t)}</span>
-                <span className="text-[11px] font-normal text-muted-foreground">
+                <span className="text-2xs font-normal text-muted-foreground">
                   {getHostMetadata(host, t)}
                 </span>
               </span>

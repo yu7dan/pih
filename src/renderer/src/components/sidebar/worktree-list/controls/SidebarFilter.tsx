@@ -230,7 +230,7 @@ const SidebarFilter = React.memo(function SidebarFilter({
           <>
             <DropdownMenuSeparator />
             <div className="flex items-center justify-between px-2 py-1">
-              <span className="text-[11px] font-semibold tracking-wide uppercase text-muted-foreground">
+              <span className="text-2xs font-semibold tracking-wide uppercase text-muted-foreground">
                 {t('auto.components.sidebar.SidebarFilter.5f7085a077', 'Projects')}
                 {hasRepoFilter && (
                   <span className="ml-1.5 normal-case tracking-normal font-medium text-foreground">
@@ -242,7 +242,7 @@ const SidebarFilter = React.memo(function SidebarFilter({
                 <button
                   type="button"
                   onClick={selectAllRepos}
-                  className="rounded-full px-2 py-0.5 text-[11px] text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-40 disabled:hover:bg-transparent"
+                  className="rounded-full px-2 py-0.5 text-2xs text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-40 disabled:hover:bg-transparent"
                   disabled={allSelected}
                 >
                   {t('auto.components.sidebar.SidebarFilter.139877b384', 'Select all')}
@@ -250,7 +250,7 @@ const SidebarFilter = React.memo(function SidebarFilter({
                 <button
                   type="button"
                   onClick={clearRepos}
-                  className="rounded-full px-2 py-0.5 text-[11px] text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-40 disabled:hover:bg-transparent"
+                  className="rounded-full px-2 py-0.5 text-2xs text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-40 disabled:hover:bg-transparent"
                   disabled={!hasRepoFilter}
                 >
                   {t('auto.components.sidebar.SidebarFilter.779b7ba05d', 'Clear')}
@@ -278,11 +278,11 @@ const SidebarFilter = React.memo(function SidebarFilter({
                 }}
                 onKeyDown={(event) => event.stopPropagation()}
                 className="h-8 py-2 text-xs"
-                wrapperClassName="mx-1 rounded-[7px] border border-border/70 px-2"
+                wrapperClassName="mx-1 rounded-md border border-border/70 px-2"
                 iconClassName="h-3.5 w-3.5"
               />
               <CommandList className="max-h-64 py-1">
-                <CommandEmpty className="py-4 text-[11px]">
+                <CommandEmpty className="py-4 text-2xs">
                   {t('auto.components.sidebar.SidebarFilter.b9e8802e73', 'No projects match')}
                 </CommandEmpty>
                 {filteredRepos.map((r) => {
@@ -292,7 +292,7 @@ const SidebarFilter = React.memo(function SidebarFilter({
                       key={r.id}
                       value={r.id}
                       onSelect={() => handleToggleRepo(r.id)}
-                      className="mx-1 my-0.5 items-center gap-2 rounded-[7px] px-2 py-1 text-[12px] leading-5 font-medium data-[selected=true]:bg-black/8 dark:data-[selected=true]:bg-white/14"
+                      className="mx-1 my-0.5 items-center gap-2 rounded-md px-2 py-1 text-xs leading-5 font-medium data-[selected=true]:bg-black/8 dark:data-[selected=true]:bg-white/14"
                     >
                       <span className="inline-flex min-w-0 flex-1 items-center gap-1.5">
                         <RepoBadgeLabel
@@ -302,7 +302,7 @@ const SidebarFilter = React.memo(function SidebarFilter({
                           className="max-w-full"
                         />
                         {r.connectionId && (
-                          <span className="shrink-0 inline-flex items-center gap-0.5 rounded bg-muted px-1 py-0.5 text-[9px] font-medium leading-none text-muted-foreground">
+                          <span className="shrink-0 inline-flex items-center gap-0.5 rounded bg-muted px-1 py-0.5 text-3xs font-medium leading-none text-muted-foreground">
                             <Server className="size-2.5" />
                             {t('auto.components.sidebar.SidebarFilter.81ded53722', 'SSH')}
                           </span>
@@ -326,7 +326,7 @@ const SidebarFilter = React.memo(function SidebarFilter({
             <button
               type="button"
               onClick={clearSidebarFiltersKeepingActiveRow}
-              className="rounded-[5px] px-2 py-1 text-[11px] text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+              className="rounded-sm px-2 py-1 text-2xs text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
             >
               {t('auto.components.sidebar.SidebarFilter.92a23e6d07', 'Reset filters')}
             </button>
@@ -336,7 +336,7 @@ const SidebarFilter = React.memo(function SidebarFilter({
           <button
             type="button"
             onClick={() => addRepo()}
-            className="inline-flex items-center gap-1.5 rounded-[5px] px-2 py-1 text-[11px] text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+            className="inline-flex items-center gap-1.5 rounded-sm px-2 py-1 text-2xs text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
           >
             <FolderPlus className="size-3.5" />
             {t('auto.components.sidebar.SidebarFilter.e3b3898218', 'Add project')}

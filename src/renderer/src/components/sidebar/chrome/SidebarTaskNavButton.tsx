@@ -11,7 +11,10 @@ import {
 import { PER_REPO_FETCH_LIMIT } from '../../../../../shared/work-items/work-item-pagination'
 import { getLocalPreflightContext } from '@/runtime/hosts/preflight/local-preflight-context'
 import { cn } from '@/lib/class-names'
-import { SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME } from './sidebar-nav-controls'
+import {
+  SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME,
+  SIDEBAR_NAV_PRESSABLE_CLASS_NAME
+} from './sidebar-nav-controls'
 import { useAppStore } from '@/store/index'
 import { useRepoMap } from '@/store/repos/use-repository-catalog'
 import { useTranslate } from '@/i18n/use-translate'
@@ -160,7 +163,7 @@ export function SidebarTaskNavButton(): React.JSX.Element | null {
             aria-current={tasksActive ? 'page' : undefined}
             data-contextual-tour-target="sidebar-tasks"
             className={cn(
-              'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] font-medium tracking-tight transition-colors',
+              `flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs font-medium tracking-tight transition-colors ${SIDEBAR_NAV_PRESSABLE_CLASS_NAME}`,
               tasksActive
                 ? 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground'
                 : 'text-worktree-sidebar-foreground/60 group-hover:bg-worktree-sidebar-foreground/8'
