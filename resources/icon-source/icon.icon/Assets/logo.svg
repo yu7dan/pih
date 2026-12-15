@@ -1,9 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="320" height="320">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
   <title>Pih</title>
-  <g transform="translate(-204 -204) scale(1.338)">
-    <g fill="none" stroke="#ffffff" stroke-width="112" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M 300 770 V 292 H 566 C 698 292 770 358 770 460 C 770 562 698 628 566 628 H 300" />
-    </g>
-    <circle cx="742" cy="770" r="64" fill="#ffffff" />
+  <g transform="translate(-24 -24) scale(1.34)">
+    <path fill="#ffffff" fill-rule="evenodd" d="M165.29 165.29 H517.36 V400 H400 V517.36 H282.65 V634.72 H165.29 Z M282.65 282.65 V400 H400 V282.65 Z" />
+  <path fill="#ffffff" d="M517.36 400 H634.72 V634.72 H517.36 Z" />
   </g>
 </svg>

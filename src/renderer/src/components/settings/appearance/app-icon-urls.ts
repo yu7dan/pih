@@ -1,6 +1,6 @@
 import classicIconUrl from '../../../../../../resources/icon.png?url'
-import watercolorIconUrl from '../../../assets/app-icons/pih-watercolor-preview.webp?url'
-import blueIconUrl from '../../../assets/app-icons/pih-blue-preview.webp?url'
+import watercolorIconUrl from '../../../assets/app-icons/pih-watercolor-preview.png?url'
+import blueIconUrl from '../../../assets/app-icons/pih-blue-preview.png?url'
 import {
   CUSTOM_APP_ICON_ID,
   DEFAULT_APP_ICON_ID,
