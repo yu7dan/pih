@@ -41,7 +41,7 @@ export function probeNotificationDelivery(): Promise<NotificationDeliveryProbeRe
     title: translateMain('notifications.test.title', 'Pih notifications are on'),
     body: translateMain(
       'notifications.permissionProbe.body',
-      'Pih will alert you when agents finish or terminals need attention.'
+      'Pih will alert you when Pi finishes or a terminal needs attention.'
     ),
     silent: true
   })

@@ -4,22 +4,22 @@ import { CLI_GLOBAL_FLAGS as GLOBAL_FLAGS } from '../../shared/cli/cli-argument-
 export const AGENT_CONVERSATION_COMMAND_SPECS: CommandSpec[] = [
   {
     path: ['agent', 'list'],
-    summary: 'List agents, chats and terminals, with their Pih session IDs',
+    summary: 'List Pi sessions, chats and terminals, with their Pih session IDs',
     usage: 'pih agent list [--worktree <selector>] [--state <state>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'worktree', 'state'],
     notes: [
-      "Lists agents in this Pih host's workspaces: chats and terminal agents alike, each with its `orca_session_id:` ID. A terminal agent shows no ID until it first reports to Pih.",
+      "Lists Pi sessions in this Pih host's workspaces: chats and terminal Pi sessions alike, each with its `orca_session_id:` ID. A terminal session shows no ID until it first reports to Pih.",
       'A chat keeps its ID across /clear; a terminal agent gets a new one when /clear starts a new conversation.',
-      '--state keeps agents in one state: working, blocked, waiting or done. blocked and waiting both mean the agent needs a person; which one appears depends on the agent, so check both.',
-      'To see which agent CLIs are installed and can be launched, use `pih agent installed`.',
-      'Agents on other hosts are not listed here; the output names those hosts and the `--environment` that lists them.',
+      '--state keeps sessions in one state: working, blocked, waiting or done. blocked and waiting both mean Pi needs a person, so check both.',
+      'To see which Pi CLI is installed and can be launched, use `pih agent installed`.',
+      'Pi sessions on other hosts are not listed here; the output names those hosts and the `--environment` that lists them.',
       'A finished terminal agent stays listed as done while asleep, even after Pih restarts, unless it was reopened and slept again before doing anything new. An agent put to sleep mid-turn is not listed. After reopening, a terminal agent reappears only once it reports to Pih (for Pi, on its next turn). `pih agent read <id>` still reads it, except a sleeping WSL agent on Windows.'
     ],
     examples: ['pih agent list --json', 'pih agent list --worktree active --state working']
   },
   {
     path: ['agent', 'show'],
-    summary: 'Show where an agent is, by its Pih session ID',
+    summary: 'Show where a Pi session is open, by its Pih session ID',
     usage: 'pih agent show <id> [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'id'],
     positionalArgs: ['id'],
@@ -31,7 +31,7 @@ export const AGENT_CONVERSATION_COMMAND_SPECS: CommandSpec[] = [
   },
   {
     path: ['agent', 'read'],
-    summary: 'Read what an agent said, by its Pih session ID',
+    summary: 'Read what Pi said, by its Pih session ID',
     usage: 'pih agent read <id> [--limit <n>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'id', 'limit'],
     positionalArgs: ['id'],
@@ -48,7 +48,7 @@ export const AGENT_CONVERSATION_COMMAND_SPECS: CommandSpec[] = [
   },
   {
     path: ['agent', 'send'],
-    summary: 'Send a message to a chat agent, by its Pih session ID',
+    summary: 'Send a message to a Pi chat, by its Pih session ID',
     usage: 'pih agent send <id> <text> [--now] [--retry-request <id>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'id', 'text', 'now', 'retry-request'],
     booleanFlags: ['now'],
@@ -65,7 +65,7 @@ export const AGENT_CONVERSATION_COMMAND_SPECS: CommandSpec[] = [
   },
   {
     path: ['agent', 'wait'],
-    summary: 'Wait for the turn that took an `agent send` message to end',
+    summary: 'Wait for the turn that took a `pih agent send` message to end',
     usage: 'pih agent wait <request-id> [--timeout <seconds>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'request-id', 'timeout'],
     positionalArgs: ['request-id'],

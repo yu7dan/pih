@@ -1384,6 +1384,9 @@
           "showMoreAgents": "Show {{value0}} more agents →",
           "showMoreAgents_one": "Show {{count}} more agent →",
           "showMoreAgents_other": "Show {{count}} more agents →"
+        },
+        "OnboardingFlow": {
+          "198b148b3c": "Start with Pi"
         }
       },
       "prCheckCounts": {
@@ -1982,11 +1985,16 @@
           "coordinatorApprovalsKeywordApprove": "approve",
           "coordinatorApprovalsKeywordPermission": "permission",
           "workerAutoReleaseKeywordClose": "close",
-          "workerAutoReleaseKeywordRelease": "release"
+          "workerAutoReleaseKeywordRelease": "release",
+          "52e0634e2c": "Ask a Pi coordinator to split work across Pi subtasks, hand off worktrees, and run sequential or parallel subtasks.",
+          "9bedd2a6e5": "Enables Pi coordinators and subtasks to hand off context and coordinate work through Pih.",
+          "07641b9768": "Multi-task collaboration skill",
+          "2aacdb0517": "Coordinate Pi subtasks across handoffs, worktree handovers, and child tasks.",
+          "8a94078d05": "Pi multi-task collaboration"
         },
         "OrchestrationSetupCard": {
-          "2777ff0fdc": "Orchestration skill",
-          "e7d2a5146c": "Enables agents to hand off context and coordinate work through Pih."
+          "2777ff0fdc": "Multi-task collaboration skill",
+          "e7d2a5146c": "Enables Pi coordinators and subtasks to hand off context and coordinate work through Pih."
         },
         "OrchestrationSkillAgentCoverage": {
           "fullCoverage_one": "All 1 detected agent has the skill.",
@@ -3339,7 +3347,9 @@
         "d72a58b5b9": "Stats & Usage",
         "f70ac54d38": "AI Provider Accounts",
         "shareSkillsDescription": "Share your skills with an unlisted link. Anyone who has it can install them.",
-        "shareSkillsTitle": "Share Skills"
+        "shareSkillsTitle": "Share Skills",
+        "cd50cec5d7": "Split work across Pi subtasks and bring results back.",
+        "58a868e8e4": "Multi-task collaboration"
       }
     },
     "lib": {
@@ -3577,6 +3587,17 @@
           "localBaseRefSyncTooltip_other": "Move {{count}} commits to a new branch, then match {{value0}}",
           "localBaseRefSyncedMoved_one": "New branch {{value0}} has your {{count}} commit",
           "localBaseRefSyncedMoved_other": "New branch {{value0}} has your {{count}} commits"
+        }
+      }
+    },
+    "main": {
+      "window": {
+        "dashboard": {
+          "popout": {
+            "window": {
+              "title": "Pih Dashboard"
+            }
+          }
         }
       }
     }
@@ -4462,13 +4483,19 @@
     },
     "options": {
       "activeFilters_one": "Bot options ({{count}} filter active)",
-      "activeFilters_other": "Bot options ({{count}} filters active)"
+      "activeFilters_other": "Bot options ({{count}} filters active)",
+      "title": "Assistant options"
     },
     "palette": {
       "scopedStatus_one": "Showing only bots. {{count}} result found.",
       "scopedStatus_other": "Showing only bots. {{count}} results found.",
       "upNext_one": "{{count}} new suggestion",
-      "upNext_other": "{{count}} new suggestions"
+      "upNext_other": "{{count}} new suggestions",
+      "section": "Assistants",
+      "description": "Search assistants, chats, terminals, workspaces, tasks, settings and actions",
+      "chip": "Assistants",
+      "chipLabel": "Assistants, showing all",
+      "footerBots": "Assistants"
     },
     "panel": {
       "needYou_one": "{{count}} needs you",
@@ -4498,7 +4525,9 @@
       "memoryFiles_one": "{{count}} file",
       "memoryFiles_other": "{{count}} files",
       "youAndOthers_one": "You and {{count}} other",
-      "youAndOthers_other": "You and {{count}} others"
+      "youAndOthers_other": "You and {{count}} others",
+      "backToBots": "Back to Assistants",
+      "crumb": "Assistant settings"
     },
     "share": {
       "ownersComputer": "{{name}}’s computer",
@@ -4925,7 +4954,8 @@
           }
         },
         "watches": "Your Pih workspaces and their pull requests"
-      }
+      },
+      "title": "Assistant templates"
     },
     "upNext": {
       "newSuggestions": "{{count}} new suggestions · click to see",
@@ -4958,6 +4988,13 @@
       "moreAgents": "{{count}} more agents",
       "moreAgents_one": "{{count}} more agent",
       "moreAgents_other": "{{count}} more agents"
+    },
+    "section": {
+      "title": "Assistants",
+      "expand": "Expand Assistants",
+      "collapse": "Collapse Assistants",
+      "expandAll": "Expand all assistants",
+      "collapseAll": "Collapse all assistants"
     }
   },
   "browser": {
@@ -5952,22 +5989,26 @@
       "workerDock": {
         "backgroundCommandCount_one": "{{count}} background command",
         "backgroundCommandCount_other": "{{count}} background commands",
-        "clearAllLabel_one": "Clear failed worker",
-        "clearAllLabel_other": "Clear all {{count}} failed workers",
+        "clearAllLabel_one": "Clear failed Pi subtask",
+        "clearAllLabel_other": "Clear all {{count}} failed Pi subtasks",
         "commandCount_one": "{{count}} command",
         "commandCount_other": "{{count}} commands",
-        "elsewhereRowStatic_one": "{{chat}}, {{count}} worker running",
-        "elsewhereRowStatic_other": "{{chat}}, {{count}} workers running",
-        "elsewhereRow_one": "{{chat}}, {{count}} worker running, opens chat",
-        "elsewhereRow_other": "{{chat}}, {{count}} workers running, opens chat",
-        "elsewhereSpoken_one": "{{count}} worker running in other chats",
-        "elsewhereSpoken_other": "{{count}} workers running in other chats",
-        "newQuestions_one": "{{count}} new worker question waiting on you",
-        "newQuestions_other": "{{count}} new worker questions waiting on you",
+        "elsewhereRowStatic_one": "{{chat}}, {{count}} Pi subtask running",
+        "elsewhereRowStatic_other": "{{chat}}, {{count}} Pi subtasks running",
+        "elsewhereRow_one": "{{chat}}, {{count}} Pi subtask running, opens chat",
+        "elsewhereRow_other": "{{chat}}, {{count}} Pi subtasks running, opens chat",
+        "elsewhereSpoken_one": "{{count}} Pi subtask running in other chats",
+        "elsewhereSpoken_other": "{{count}} Pi subtasks running in other chats",
+        "newQuestions_one": "{{count}} new Pi subtask question waiting on you",
+        "newQuestions_other": "{{count}} new Pi subtask questions waiting on you",
         "subagentCount_one": "{{count}} subagent",
         "subagentCount_other": "{{count}} subagents",
-        "workerCount_one": "{{count}} worker",
-        "workerCount_other": "{{count}} workers"
+        "workerCount_one": "{{count}} Pi subtask",
+        "workerCount_other": "{{count}} Pi subtasks",
+        "loadingWorker": "Loading Pi subtask…",
+        "resultUnavailable": "Pi subtask result unavailable",
+        "workersRegion": "Pi subtasks",
+        "worker": "Pi subtask"
       },
       "writeNotice": {
         "agentRefused": "The agent turned this down.",
@@ -6076,6 +6117,19 @@
           "managePullRequests": "Read, comment on, and merge pull requests without leaving Pih",
           "reviewStatus": "See issue state, review status, and CI checks on every worktree",
           "startWorkspaceFromIssue": "Start a workspace from any GitHub issue or pull request, prefilled with its title and context"
+        }
+      },
+      "flow": {
+        "stepTooltip": {
+          "agent": "Pi",
+          "agentSurface": "Pi"
+        },
+        "agentSurface": {
+          "title": "Start with Pi",
+          "pickWhereAgentsOpen": "Pi is ready in every new workspace."
+        },
+        "agentChat": {
+          "subtitle": "Pi opens as your main conversation."
         }
       }
     },
@@ -6223,6 +6277,15 @@
           "line_other": "Unsaved edits in {{count}} files will be discarded: {{files}}"
         }
       }
+    },
+    "tabGroup": {
+      "splitPaneLanding": {
+        "agents": "Pi sessions",
+        "chooseAgent": "Choose a Pi session",
+        "newAgent": "Start with Pi",
+        "newNamedAgent": "New {{agent}} session",
+        "searchAgentsAndFiles": "Search Pi sessions and files"
+      }
     }
   },
   "dashboard": {
@@ -6321,8 +6384,8 @@
         "subtitle": "Notes & diffs"
       },
       "orchestration": {
-        "description": "Enable agents to manage and coordinate Pih workspaces to execute larger tasks.",
-        "name": "Orchestration"
+        "description": "Split work across Pi subtasks and bring results back in Pih.",
+        "name": "Multi-task collaboration"
       },
       "prView": {
         "description": "See PR status in the Checks tab.",
@@ -6349,7 +6412,7 @@
     },
     "tiles": {
       "tile01": {
-        "title": "Parallel workspace orchestration"
+        "title": "Multi-task collaboration"
       },
       "tile02": {
         "title": "Ghostty-class terminal"
@@ -6751,7 +6814,9 @@
         "moved_other": "Moved {{count}} old lines to memory/archive.md",
         "readChats_one": "read {{count}} chat",
         "readChats_other": "read {{count}} chats"
-      }
+      },
+      "title": "Assistants",
+      "description": "Pi assistants with a name, memory and automations."
     },
     "browser": {
       "passwords": {
@@ -6999,7 +7064,7 @@
     "shortcuts": {
       "actions": {
         "tab": {
-          "newAgent": "New agent tab (default agent)"
+          "newAgent": "New Pi tab"
         }
       },
       "diagnostics": {
@@ -7012,8 +7077,8 @@
         "unknownPlatform": "Unknown platform \"{{platform}}\" was ignored."
       },
       "groups": {
-        "agents": "Agents",
-        "bots": "Bots",
+        "agents": "Pi",
+        "bots": "Assistants",
         "browser": "Browser",
         "chat": "Chat",
         "editors": "Editors",
@@ -7054,6 +7119,29 @@
         "passphraseRequired": "Cannot parse privateKey: Encrypted private OpenSSH key detected, but no passphrase given",
         "permissionDenied": "Permission denied",
         "permissionDeniedPublickey": "Permission denied (publickey)"
+      }
+    },
+    "appearance": {
+      "prismThemes": {
+        "title": "Theme presets",
+        "description": "Optional optical palettes and materials, or the default Pih Monochrome.",
+        "monochrome": "Pih Monochrome",
+        "monochromeDescription": "Neutral monochrome foundation; follows light and dark.",
+        "obsidianDark": "Obsidian Dark",
+        "obsidianDarkDescription": "Cool near-black glass with a blue light edge.",
+        "warmCharcoal": "Warm Charcoal",
+        "warmCharcoalDescription": "Warm graphite surfaces with an amber light edge.",
+        "daylightCrystal": "Daylight Crystal",
+        "daylightCrystalDescription": "Cool daylight glass with a blue light edge.",
+        "warmAlabaster": "Warm Alabaster",
+        "warmAlabasterDescription": "Warm paper light with a terracotta light edge.",
+        "attribution": "Theme presets adapted from Obsidian Prism (GPL-3.0-only, RMvdesi)."
+      }
+    },
+    "chat": {
+      "launch": {
+        "chatDescription": "New Pi sessions will launch in chat mode by default.",
+        "cliDescription": "New Pi sessions will launch as CLI by default."
       }
     }
   },
@@ -7442,6 +7530,31 @@
     "filter": {
       "ariaActiveCount_one": "Filter: {{count}} active.",
       "ariaActiveCount_other": "Filter: {{count}} active."
+    }
+  },
+  "notifications": {
+    "taskComplete": {
+      "body": "Pi finished working."
+    },
+    "permissionProbe": {
+      "body": "Pih will alert you when Pi finishes or a terminal needs attention."
+    },
+    "startupRegistration": {
+      "body": "Allow notifications so Pih can alert you when Pi finishes or a terminal needs attention."
+    }
+  },
+  "keybindings": {
+    "title": {
+      "tabNewAgent": "New Pi tab"
+    },
+    "group": {
+      "agents": "Pi",
+      "bots": "Assistants"
+    }
+  },
+  "native": {
+    "dialog": {
+      "dashboardTitle": "Pih Dashboard"
     }
   }
 }

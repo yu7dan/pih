@@ -15,7 +15,7 @@ export const MCP_COMMAND_SPECS: CommandSpec[] = [
   },
   {
     path: ['mcp', 'connect'],
-    summary: "Run one of this host's MCP servers over stdio for an agent's own MCP config",
+    summary: "Run one of this host's MCP servers over stdio for Pi's own MCP config",
     usage: 'pih mcp connect <id> --agent <agent> [--workspace <id> | --outside-workspace]',
     allowedFlags: [...LOCAL_COMMAND_FLAGS, 'id', 'agent', 'workspace', 'outside-workspace'],
     booleanFlags: ['outside-workspace'],

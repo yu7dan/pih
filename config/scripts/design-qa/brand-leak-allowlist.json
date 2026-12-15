@@ -20,6 +20,18 @@
     {
       "pattern": "\\.test-fixture\\.[cm]?[jt]sx?$",
       "reason": "Test fixture modules are not user-facing copy"
+    },
+    {
+      "pattern": "^(LICENSE|NOTICE|THIRD_PARTY_NOTICES\\.md)$",
+      "reason": "Legal notices must quote upstream names and licenses"
+    },
+    {
+      "pattern": "^docs/PRISM_ORIGIN\\.md$",
+      "reason": "Prism origin manifest must quote upstream attribution and modification headers"
+    },
+    {
+      "pattern": "^resources/licenses/",
+      "reason": "Bundled third-party license texts must quote upstream copyright names"
     }
   ],
   "pathAllowlist": [
@@ -66,6 +78,10 @@
     {
       "pattern": "^src/main/skills/bundled-skill-install/",
       "reason": "Bundled agent skill markdown copied verbatim from skills/"
+    },
+    {
+      "pattern": "^src/shared/legal/",
+      "reason": "Required upstream MIT/GPL attribution text — legal module, not product copy"
     }
   ],
   "stringPatterns": [
@@ -111,7 +127,7 @@
     },
     {
       "pattern": "\\bOrca \\(MIT\\)",
-      "reason": "Third-party attribution"
+      "reason": "Required upstream MIT attribution text in legal/About surfaces only"
     },
     {
       "pattern": "\\bGNOME Orca\\b",

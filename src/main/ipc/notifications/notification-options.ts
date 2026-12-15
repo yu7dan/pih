@@ -311,8 +311,7 @@ function buildAgentTaskCompleteFallbackBody(
 ): string {
   return args.repoLabel
     ? `${args.repoLabel}${args.terminalTitle ? ` · ${args.terminalTitle}` : ''}`
-    : (args.terminalTitle ??
-        translate('notifications.taskComplete.body', 'A coding agent finished working.'))
+    : (args.terminalTitle ?? translate('notifications.taskComplete.body', 'Pi finished working.'))
 }
 
 function formatNotificationAgentLabel(agentType: string | null | undefined): string {

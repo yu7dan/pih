@@ -21,7 +21,7 @@ export function triggerStartupNotificationRegistration(store: Store): void {
     title: translateMain('notifications.startupRegistration.title', 'Pih is ready to notify you'),
     body: translateMain(
       'notifications.startupRegistration.body',
-      'Allow notifications so Pih can alert you when agents finish or terminals need attention.'
+      'Allow notifications so Pih can alert you when Pi finishes or a terminal needs attention.'
     )
   })
 
