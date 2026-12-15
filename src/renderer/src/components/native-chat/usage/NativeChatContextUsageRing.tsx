@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input'
 import { useNativeChatCompactControl } from '../composer/controls/native-chat-compact-context'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
+import { RollingCount } from '@/components/agent/motion/rolling-count'
 import {
   contextUsageRingReadout,
   formatContextTokenCount,
@@ -165,7 +166,7 @@ export function NativeChatContextUsageRing({
             data-native-chat-context-usage={usage.percentage}
             data-native-chat-context-usage-estimated={usage.estimated ? 'true' : undefined}
             className={cn(
-              'flex size-7 items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:size-11',
+              'flex size-7 items-center justify-center rounded-md text-muted-foreground outline-none transition-[color,background-color,transform] duration-[var(--motion-duration-base,180ms)] ease-[var(--motion-ease-spring-soft,cubic-bezier(0.22,1,0.36,1))] hover:bg-accent hover:text-accent-foreground motion-safe:active:scale-90 motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:size-11',
               critical && 'text-destructive'
             )}
             // A read-only readout: clicking it must not pull focus out of the composer.
@@ -202,6 +203,7 @@ export function NativeChatContextUsageRing({
                 strokeLinecap="round"
                 strokeDasharray={RING_CIRCUMFERENCE}
                 strokeDashoffset={RING_CIRCUMFERENCE * (1 - filled / 100)}
+                className="transition-[stroke-dashoffset,color] duration-[var(--motion-duration-slow,280ms)] ease-[var(--motion-ease-spring-soft,cubic-bezier(0.22,1,0.36,1))] motion-reduce:transition-none"
               />
             </svg>
           </button>
@@ -221,8 +223,15 @@ export function NativeChatContextUsageRing({
               <span className="font-medium text-foreground">
                 {t('components.native-chat.contextUsage.title', 'Context')}
               </span>
-              <span className="tabular-nums text-muted-foreground">
-                {tokens ? `${tokens.used}/${tokens.window}` : `${percent}%`}
+              <span className="text-muted-foreground">
+                {tokens && usage.usedTokens !== null ? (
+                  <>
+                    <RollingCount value={usage.usedTokens} format={formatContextTokenCount} />/
+                    {tokens.window}
+                  </>
+                ) : (
+                  <RollingCount value={usage.percentage} format={(value) => `${value}%`} />
+                )}
               </span>
             </div>
             <Progress value={filled} aria-label={label} className="mt-2 h-1.5" />

@@ -169,14 +169,17 @@ export function SettingsProjectNavRow({
               })}
             >
               <ChevronRight
-                className={cn('transition-transform duration-150', open && 'rotate-90')}
+                className={cn(
+                  'transition-transform duration-[var(--motion-duration-base,180ms)] ease-[var(--motion-ease-spring-soft,cubic-bezier(0.22,1,0.36,1))] motion-reduce:transition-none',
+                  open && 'rotate-90'
+                )}
               />
             </Button>
           </CollapsibleTrigger>
         ) : null}
       </div>
-      {expandable && open ? (
-        <CollapsibleContent className="mt-1">
+      {expandable ? (
+        <CollapsibleContent animation="height" className="mt-1">
           {groupSettingsCheckoutsByHost(project.setups).flatMap((group) =>
             group.map((setup) => {
               const checkoutActive = active && setup === (activeCheckout ?? section.activeCheckout)

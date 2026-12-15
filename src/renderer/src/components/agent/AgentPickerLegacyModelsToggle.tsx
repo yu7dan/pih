@@ -35,7 +35,7 @@ export function AgentPickerLegacyModelsToggle({
         : t('agentPicker.moreModelsWithCount', 'More models ({{total}})', { total })}
       <ChevronRight
         className={cn(
-          'ml-auto size-3.5 text-muted-foreground transition-transform',
+          'ml-auto size-3.5 text-muted-foreground transition-transform duration-[var(--motion-duration-base,180ms)] ease-[var(--motion-ease-spring-soft,cubic-bezier(0.22,1,0.36,1))] motion-reduce:transition-none',
           expanded && 'rotate-90'
         )}
       />

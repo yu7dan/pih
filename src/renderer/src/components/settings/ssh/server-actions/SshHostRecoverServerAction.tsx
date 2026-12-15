@@ -13,6 +13,7 @@ import { formatUiRelativeTime } from '@/i18n/relative-time-format'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { Button } from '../../../ui/button'
 import { Checkbox } from '../../../ui/checkbox'
+import { TOGGLE_PRESS_CLASS } from '@/components/agent/motion/motion-tokens'
 import {
   Dialog,
   DialogContent,
@@ -183,7 +184,7 @@ function OpenRecoverServerDialog({
           <div className="flex items-start gap-2">
             <Checkbox
               id="ssh-host-recover-server-confirm"
-              className="mt-0.5"
+              className={`mt-0.5 ${TOGGLE_PRESS_CLASS}`}
               checked={confirmed}
               disabled={busy}
               onCheckedChange={(next) => setConfirmed(next === true)}

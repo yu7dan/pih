@@ -35,6 +35,7 @@ import { botItemGroupName } from '../../../../../shared/bots/bot-item-status-nam
 import { botItemsByBot, setBotItemsStatus } from './use-bot-items'
 import { useBotItemSnoozing, type BotItemSnoozing } from './BotItemSnooze'
 import { BotItemRowsWindow } from './BotItemRowsWindow'
+import { RollingCount } from '@/components/agent/motion/rolling-count'
 import { useBotItemGroupBack } from './use-bot-item-group-back'
 import {
   BOT_ITEMS_SCROLLER_ATTR,
@@ -328,7 +329,7 @@ function BotItemGroup({
         summary={
           open ? null : (
             <>
-              {count}
+              <RollingCount value={count} />
               {fresh.length > 0 ? (
                 <span className="text-foreground">
                   {' · '}

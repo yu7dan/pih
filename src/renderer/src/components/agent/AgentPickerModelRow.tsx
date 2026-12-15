@@ -1,5 +1,6 @@
 import { Check } from 'lucide-react'
 import { CommandItem } from '@/components/ui/command'
+import { PRESSABLE_SUBTLE_CLASS } from './motion/motion-tokens'
 
 /**
  * One model row in the agent picker, for every agent: the live chat's own list and every other
@@ -29,6 +30,7 @@ export function AgentPickerModelRow({
       disabled={disabled}
       data-current={current}
       aria-current={current || undefined}
+      className={`${PRESSABLE_SUBTLE_CLASS} motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-[var(--motion-duration-fast,120ms)] motion-reduce:animate-none`}
       onSelect={onSelect}
       // Keep focus in search; a pick that leaves the picker open keeps typing and Shift+Tab working.
       onMouseDown={(event) => event.preventDefault()}

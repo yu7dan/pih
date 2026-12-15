@@ -17,6 +17,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import { resolveLeftSidebarStyleVariables } from '@/app-shell/appearance/left-sidebar-appearance'
 import { useAppStore } from '@/store/index'
 import { BotAvatar } from '../../bots/BotAvatar'
+import { SlidingIndicator } from '@/components/agent/motion/sliding-indicator'
 import type { Bot } from '../../../../../shared/bot-types'
 import {
   rankSettingsSearchResults,
@@ -101,6 +102,7 @@ export function SettingsSidebar({
   const searchQuery = useAppStore((state) => state.settingsSearchInputQuery)
   const setSearchQuery = useAppStore((state) => state.setSettingsSearchQuery)
   const navScrollRef = useRef<HTMLDivElement>(null)
+  const navContentRef = useRef<HTMLDivElement>(null)
   const listboxId = useId()
   // Ranking follows the deferred query so a large catalog never blocks typing.
   const deferredSearchQuery = useDeferredValue(searchQuery)
@@ -198,11 +200,12 @@ export function SettingsSidebar({
   ])
   const navItemClassName = (isActive: boolean): string =>
     cn(
-      'flex w-full items-center gap-2 rounded-lg px-3 py-1.5 text-left text-[13px] outline-none transition-[color,background-color,transform] duration-[var(--motion-duration-fast,120ms)] ease-[var(--motion-ease-out,cubic-bezier(0.22,1,0.36,1))] motion-safe:active:scale-[0.99] motion-reduce:transition-none focus-visible:ring-[3px] focus-visible:ring-worktree-sidebar-ring/50',
+      'relative flex w-full items-center gap-2 rounded-lg px-3 py-1.5 text-left text-[13px] outline-none transition-[color,background-color,transform] duration-[var(--motion-duration-fast,120ms)] ease-[var(--motion-ease-out,cubic-bezier(0.22,1,0.36,1))] motion-safe:active:scale-[0.99] motion-reduce:transition-none focus-visible:ring-[3px] focus-visible:ring-worktree-sidebar-ring/50',
       isActive
-        ? 'bg-worktree-sidebar-accent font-medium text-worktree-sidebar-accent-foreground ring-1 ring-worktree-sidebar-ring/25'
+        ? 'font-medium text-worktree-sidebar-accent-foreground'
         : 'text-worktree-sidebar-foreground/60 hover:bg-worktree-sidebar-accent/60 hover:text-worktree-sidebar-foreground'
     )
+  const navIndicatorKey = `${activeSectionId}:${resolvedActiveCheckout?.id ?? ''}:${resolvedActiveCheckout?.hostId ?? ''}`
   const installStatusLabel = (status: VisibleInstallStatus): string => {
     switch (status) {
       case 'update-available':
@@ -281,7 +284,13 @@ export function SettingsSidebar({
           ref={navScrollRef}
           className="min-h-0 flex-1 overflow-y-auto scrollbar-sleek px-3 pt-1 pb-4"
         >
-          <div className="space-y-5">
+          <div ref={navContentRef} className="relative isolate space-y-5">
+            <SlidingIndicator
+              containerRef={navContentRef}
+              activeKey={navIndicatorKey}
+              activeAttribute="data-current"
+              className="rounded-lg bg-worktree-sidebar-accent ring-1 ring-worktree-sidebar-ring/25"
+            />
             {generalGroups.map((group) => (
               <div key={group.id} className="space-y-2">
                 <p className="px-3 text-2xs font-medium uppercase tracking-[0.18em] text-muted-foreground">

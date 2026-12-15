@@ -210,13 +210,18 @@ export const NativeChatComposerActions = memo(function NativeChatComposerActions
       onClick={handleCriticalAction}
       variant={stops ? 'composer-secondary' : 'composer-primary'}
     >
-      {stops ? (
-        <Square className="size-3.5 fill-current" />
-      ) : sendPending ? (
-        <Loader2 className="size-4 animate-spin" />
-      ) : (
-        <ArrowUp className="size-4" />
-      )}
+      <span
+        key={stops ? 'stop' : sendPending ? 'sending' : 'send'}
+        className="inline-flex animate-in fade-in-0 zoom-in-90 duration-[var(--motion-duration-base,180ms)] motion-reduce:animate-none"
+      >
+        {stops ? (
+          <Square className="size-3.5 fill-current" />
+        ) : sendPending ? (
+          <Loader2 className="size-4 animate-spin" />
+        ) : (
+          <ArrowUp className="size-4" />
+        )}
+      </span>
     </NativeChatComposerPrimaryButton>
   )
 
@@ -342,13 +347,18 @@ export const NativeChatComposerActions = memo(function NativeChatComposerActions
               }
             }}
           >
-            {steerPreview === 'queue' ? (
-              <ListEnd className="size-4" />
-            ) : interruptsPreview ? (
-              <CircleStop className="size-4" />
-            ) : (
-              <CornerDownRight className="size-4" />
-            )}
+            <span
+              key={steerPreview}
+              className="inline-flex animate-in fade-in-0 zoom-in-90 duration-[var(--motion-duration-base,180ms)] motion-reduce:animate-none"
+            >
+              {steerPreview === 'queue' ? (
+                <ListEnd className="size-4" />
+              ) : interruptsPreview ? (
+                <CircleStop className="size-4" />
+              ) : (
+                <CornerDownRight className="size-4" />
+              )}
+            </span>
           </NativeChatComposerPrimaryButton>
         ) : sendHint ? (
           <Tooltip>

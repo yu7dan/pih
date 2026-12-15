@@ -2,6 +2,7 @@
 import { useId } from 'react'
 import { ChevronLeft, ChevronRight, Eye, TriangleAlert } from 'lucide-react'
 import { Checkbox } from '@/components/ui/checkbox'
+import { TOGGLE_PRESS_CLASS } from '@/components/agent/motion/motion-tokens'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -134,6 +135,7 @@ export function BotShareMemoryRow({
       )}
     >
       <Checkbox
+        className={TOGGLE_PRESS_CLASS}
         checked={checked}
         disabled={disabled}
         aria-label={name}

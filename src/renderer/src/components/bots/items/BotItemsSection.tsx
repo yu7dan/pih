@@ -165,7 +165,7 @@ export function BotItemsSection({
 function FilteredEmpty({ onClear }: { onClear: () => void }): React.JSX.Element {
   const t = useTranslate()
   return (
-    <div className="flex flex-col items-center gap-2 px-6 py-10 text-center text-xs text-muted-foreground">
+    <div className="flex flex-col items-center gap-2 px-6 py-10 text-center text-xs text-muted-foreground motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-[var(--motion-duration-base,180ms)] motion-reduce:animate-none">
       {t('bots.items.empty.needsYou', 'Nothing needs you.')}
       <Button variant="outline" size="xs" onClick={onClear}>
         {t('bots.items.filter.clearAll', 'Clear filters')}

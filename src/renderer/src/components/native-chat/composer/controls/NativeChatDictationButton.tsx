@@ -2,6 +2,7 @@ import { Mic, Square } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
+import { PRESSABLE_SPRING_CLASS } from '@/components/agent/motion/motion-tokens'
 
 /** The composer's mic: a tap toggles dictation, or in hold mode it records while pressed. */
 export function NativeChatDictationButton({
@@ -56,9 +57,18 @@ export function NativeChatDictationButton({
               onHoldEnd()
             }
           }}
-          className="pointer-coarse:size-11"
+          className={`pointer-coarse:size-11 ${PRESSABLE_SPRING_CLASS}`}
         >
-          {isDictating ? <Square className="size-3.5 fill-current" /> : <Mic className="size-4" />}
+          <span
+            key={isDictating ? 'stop' : 'start'}
+            className="inline-flex animate-in fade-in-0 zoom-in-90 duration-[var(--motion-duration-base,180ms)] motion-reduce:animate-none"
+          >
+            {isDictating ? (
+              <Square className="size-3.5 fill-current" />
+            ) : (
+              <Mic className="size-4" />
+            )}
+          </span>
         </Button>
       </TooltipTrigger>
       <TooltipContent side="top" sideOffset={4}>

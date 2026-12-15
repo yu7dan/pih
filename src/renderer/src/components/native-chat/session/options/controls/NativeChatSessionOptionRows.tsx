@@ -25,6 +25,7 @@ import { NativeChatSessionOptionWriteGroup } from './NativeChatSessionOptionWrit
 import { NativeChatSessionSpeedButton } from './NativeChatSessionSpeedButton'
 import { speedButtonTiers } from '../../../../../../../shared/native-chat/input/session-options/native-chat-session-speed-tiers'
 import { NativeChatEffortControl, NativeChatNoEffortSlider } from './NativeChatEffortControl'
+import { TOGGLE_PRESS_CLASS } from '@/components/agent/motion/motion-tokens'
 
 type NativeChatSessionOptionRowsProps = {
   /** The current model's options, in display order. */
@@ -178,6 +179,7 @@ function OptionRow(props: {
         <Switch
           checked={!gone && descriptor.kind.currentValue}
           disabled={off}
+          className={TOGGLE_PRESS_CLASS}
           onCheckedChange={onSet}
         />
       </label>
