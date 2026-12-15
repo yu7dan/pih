@@ -15,14 +15,14 @@ Owner confirmed the Phase 1 planning docs (`BRAND_MAP.md`, `PI_FIRST_DESIGN_LANG
 - Terminal policy: desktop-first structured command cards; terminal is NOT a primary entry, but **remains available on demand** ("Open in terminal / Switch to terminal" from command palette, pane menu, shortcut, and shell cards). Existing terminal tabs restore as-is. Internal PTY stays for Bots/Workers.
 - Labels: Bots shown as **「Pi 助手 / Assistants」** (internal paths/Bots terminology kept); Orchestration/Workers shown as **「多任务协作 / Pi 子任务」** (advanced layer); structured command cards as **「Shell / 命令执行」**; the real terminal keeps the label 「终端」.
 - Terminal entry points: command palette + pane menu + keyboard shortcut + shell-card action; no terminal CTA on the landing page.
-- Ambient motion default: `standard` (subtle ambient), ripple/companions opt-in.
+- Ambient motion default: `ultra` (full Prism palette ripple), companions on by default (opt-out) — superseded by Phase 2.1; originally proposed `standard`/opt-in.
 
 ## Themes & Prism reuse
 
 - Default theme: **Pih Monochrome** (neutral monochrome baseline). Prism's four themes (**Obsidian Dark**, **Warm Charcoal**, **Daylight Crystal**, **Warm Alabaster**) are selectable skins with original descriptive names and attribution.
 - Direct reuse of Obsidian Prism (GPL-3.0-only): combined Pih distribution is **GPL-3.0-only**; keep Orca MIT attribution in `THIRD_PARTY_NOTICES.md`; preserve Prism `LICENSE`/`NOTICE`; per-file `Ported from Obsidian Prism … Modified for Pih on 2026-12-15` headers + `docs/PRISM_ORIGIN.md` origin manifest.
-- Phase 2 Prism scope: core optical details (512K context vial, effort slider / cut-crystal, glass/frost & light-edge textures), four themes, damped-spring/ripple/stream choreography/smooth caret, pixel companions (default-off). Prism's Antigravity-specific/extra modules (wallpaper studio, thought translator, Omni viewer/loopback gateway, 3D periodic picker, prompt enhancer/suggester, context guard, custom CSS/fonts, side stage, codex flow, side panel vertical tabs) are **deferred / out of Phase 2 scope**; revisit later only on explicit approval.
-- Pixel companions: port Prism's existing art after provenance/trademark audit; if any asset is problematic, replace with Pih-original art.
+- Phase 2 Prism scope: core optical details (context vial, effort slider / cut-crystal, glass/frost & light-edge textures), four themes plus default Monochrome, damped-spring/ripple/stream choreography/smooth caret, pixel companions (on by default, opt-out per Phase 2.1). Prism's Antigravity-specific/extra modules (wallpaper studio, thought translator, Omni viewer/loopback gateway, 3D periodic picker, prompt enhancer/suggester, context guard, custom CSS/fonts, side stage, codex flow, side panel vertical tabs) are **deferred / out of Phase 2 scope**; revisit later only on explicit approval.
+- Pixel companions: port Prism's existing art after provenance/trademark audit; if any asset is problematic, replace with Pih-original art. (Audit complete; on by default with opt-out.)
 - Mobile (if reusing Prism-derived code) is GPL-3.0-only with public source and a store-compliance/legal check before release. Schedule a legal review of the combined GPL-3.0-only distribution/notices before the first Prism-containing public release.
 
 ## Brand housekeeping

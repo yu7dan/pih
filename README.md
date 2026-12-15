@@ -40,7 +40,7 @@ Pih is a native desktop workbench for [Pi](https://github.com/earendil-works/pi)
 - **Assistants, Items, Automations.** Pi assistants (the Bots surface), their items and inbox, and scheduled or triggered automations that run Pi tasks on a repo or workspace.
 - **Multi-task collaboration.** Pi subtasks with a coordinator, supervised workers, messages, and approvals, driven from the app or `pih orchestration`.
 - **Pi Ecosystem and Providers.** Providers and auth, skills, extensions, prompts, and themes live in one first-class Settings home. The `pih` CLI drives the running app and headless hosts.
-- **Themes, optics, and motion.** Pih Monochrome is the default. Obsidian Dark, Warm Charcoal, Daylight Crystal, and Warm Alabaster are selectable presets ported from Obsidian Prism. The optical token layer (glass, light edge, smoked, cut crystal), motion tiers/springs and the opt-in ambient ripple on landing/onboarding are in place. The composer carries the context vial with ring fallback, the cut-crystal thinking/effort slider, model picker material, frosted card rim, and optional smooth caret. Pixel companions are a default-off easter egg in Settings → Companions.
+- **Themes, optics, and motion.** Pih Monochrome is the default. Obsidian Dark, Warm Charcoal, Daylight Crystal, and Warm Alabaster are selectable presets ported from Obsidian Prism. The optical token layer (glass, light edge, smoked, cut crystal) and Prism optics are always on across shell, sidebar, tabs, cards, chat, composer, settings, palette and dialogs, with the full Prism palette ambient ripple and on-by-default pixel companions at the ultra/vivid strength. Motion tiers/springs, the composer context vial with ring fallback, the inline cut-crystal thinking/effort slider, model picker material, frosted card rim, and default-on smooth caret ship in every theme; companions and ambient can be turned off in Settings, and reduced motion always wins.
 - **Shell and terminal.** Shell commands appear as structured command cards (command, exit code, duration, expandable log, copy, cancel) in the composer and chat timeline. The real terminal stays available on demand through explicit **Open in terminal / Switch to terminal** actions in the card, pane/tab menus, command palette, sidebar Advanced, and landing/new-tab menu, while new tabs and landing lead with Pi. Existing terminal panes and features keep working.
 - **Later: Pih Mobile.** Mobile becomes its own Pih app in a later phase. The current `mobile/` code is not yet rebranded and is not part of this release's desktop story.
 
@@ -87,7 +87,7 @@ Shell execution is a desktop-native object powered by Pi's RPC bash tool and the
 </p>
 
 <p align="center">
-  <img src="docs/assets/pih-settings-companions.png" alt="Settings Companions (off by default) in the Warm Alabaster light theme" width="816" />
+  <img src="docs/assets/pih-settings-companions.png" alt="Settings Companions (on by default) with the always-on Prism look" width="816" />
 </p>
 
 The UI images on this page are **seeded demo screenshots** in `docs/assets/`, captured from hidden Electron CDP runs against a disposable demo profile (never real user data) across Pih Monochrome light/dark and the four Prism-derived theme presets. The architecture graphic remains a diagram (`pih-architecture.svg`); docs site diagrams live in `docs/site/public/docs/`.
@@ -133,7 +133,7 @@ Pih is an Electron app with a React 19 renderer and a main process that supervis
 - **Shared runtime and CLI** — profile and session state under `~/.pih`, the internal PTY host, and the `pih` command (`pih serve` for headless hosts). `pih orchestration`, `pih worktree`, `pih automations`, and the rest of the CLI talk to the running runtime.
 - **Compute** — local workspaces by default; SSH hosts and Remote Pih Servers for other machines; folder workspaces for non-git projects.
 
-Phase 2 packets P0–P6 are merged on `main`: legal/brand foundation and Pi-first copy (P0), Pih Monochrome plus four Prism theme presets and optical tokens (P1), motion/ambient primitives (P2), composer optics and structured shell cards (P3), chat stream/artifacts/session-tree polish (P4), secondary layer and opt-in companions (P5), and Pi-first shell hierarchy, onboarding, command palette and terminal on demand (P6). P7 docs and seeded screenshots ship with this pass; the version stays `0.0.1`.
+Phase 2 packets P0–P6 are merged on `main`: legal/brand foundation and Pi-first copy (P0), Pih Monochrome plus four Prism theme presets and optical tokens (P1), motion/ambient primitives (P2), composer optics and structured shell cards (P3), chat stream/artifacts/session-tree polish (P4), secondary layer and companions (P5), Pi-first shell hierarchy, onboarding, command palette and terminal on demand (P6), and Phase 2.1 always-on Prism optics, on-by-default companions and full Prism ambient/motion. P7 docs and seeded screenshots ship with this pass; the version stays `0.0.1`.
 
 ## Attribution & License
 

@@ -133,11 +133,11 @@ Springy but restrained; everything is CSS or a tiny compositor-only primitive, n
 
 P2 ports Obsidian Prism's damped-spring physics and motion tiers as pure Pih modules (GPL-3.0-only; see `docs/PRISM_ORIGIN.md`). They are the default motion contract on `main` and replace ad-hoc springs/timing in components.
 
-- **Tiers (`lib/motion/tiers.ts`):** `off`, `subtle`, `standard` (default), `ultra`. `standard` allows named-surface springs and switches; `subtle` keeps state transitions only; `ultra` is opt-in for ambient/ripple/stream/caret; `off` keeps final states and color-only transitions. Reduced motion always resolves to `off` for movement.
+- **Tiers (`lib/motion/tiers.ts`):** `off`, `subtle`, `standard`, `ultra` (default for motion and ambient). `ultra` runs the full Prism ambient/ripple/stream/caret and springs; `standard` allows named-surface springs and switches; `subtle` keeps state transitions only; `off` keeps final states and color-only transitions. Reduced motion always resolves to `off` for movement.
 - **Springs (`lib/motion/spring.ts`, `animate.ts`, `glide.ts`):** presets `snappy`, `micro`, `indicator`, `default`, `gentle`, `bouncy` with stiffness/damping/mass; `springLinear()`, `animateSpring()`, `staggerSpring()`, `glideIndicator()`. CSS `linear()`/WAAPI only — never a new runtime animation dependency.
 - **React helpers (`components/ui/motion/use-motion-tier.ts`):** read/set tiers; `Pressable`, `SlidingIndicator`, `RollingCount`, `SpringCollapse`, `useListReorderTransition` consume the tier instead of hardcoded timing. Keep `data-motion` and explicit `motion-reduce:` paths.
-- **Ambient (`components/ambient/**`):** lazy canvas ripple/aura host for the home/conversation backdrop. Default ambient tier is `standard` rendered subtly; ripple/companions stay opt-in. Pauses offscreen/hidden, releases backing stores, exposes dispose, and is disabled under reduced motion/reduce effects.
-- **Stream fade & smooth caret (`lib/motion/stream-fade*.ts`, `smooth-caret*.ts`):** progressive ink fade for streaming Pi turns (never animate the whole transcript; reduced motion = instant text) and an optional composer caret controller (IME-safe, device-pixel snapped). Wired into P3 composer and P4 streaming text.
+- **Ambient (`components/ambient/**`):** lazy canvas ripple/aura host for the home/conversation backdrop. Ambient defaults to `ultra` with the full Prism palette and stays on in every theme (opt-out tiers). Pauses offscreen/hidden, releases backing stores, exposes dispose, and is disabled under reduced motion/reduce effects.
+- **Stream fade & smooth caret (`lib/motion/stream-fade*.ts`, `smooth-caret*.ts`):** progressive ink fade for streaming Pi turns (never animate the whole transcript; reduced motion = instant text) and a default-on composer caret controller (IME-safe, device-pixel snapped). Wired into P3 composer and P4 streaming text.
 
 ## Shell command cards (P3 contract, landed)
 
@@ -152,7 +152,7 @@ Structured shell command cards are the primary shell surface. `components/native
 
 - **Context vial:** replace/augment `NativeChatContextUsageRing` with a vial whose fill reflects actual Pi context usage and the real model context window (never hardcoded 512K). Keep an accessible ring/percent fallback; pause when hidden/reduced motion; 2D fallback preferred.
 - **Thinking / effort cut-crystal:** keep Pi's 7 thinking levels, keyboard cycle and width-stable labels; the cut-crystal/starfield is a material layer (use `--pih-cut-*`/`.pih-cut-crystal*`). Reduced motion shows the final state.
-- **Glass/light-edge composer:** use `.pih-glass*` + `.pih-light-edge` on the composer card only; blur never spreads to rows/lists. Optional smooth caret respects IME and reduced motion.
+- **Glass/light-edge composer:** use `.pih-glass*` + `.pih-light-edge` on the composer card only; blur never spreads to rows/lists. Default-on smooth caret respects IME and reduced motion.
 
 ## Pih themes & optical materials (P1)
 
