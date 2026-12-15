@@ -21,6 +21,7 @@ import { AgentCliUpdateFailedDialogHost } from '../components/agent-cli-update/A
 import { OrcaYamlTrustDialogHost } from '../components/sidebar/workspace-creation/hook-trust/OrcaYamlTrustDialogHost'
 import { MacosUpdateRequirementHost } from '../components/macos-update-requirement/MacosUpdateRequirementHost'
 import { shouldRenderPetOverlay } from '../components/pet/pet-overlay-visibility'
+import { CompanionsCorner } from '../components/companions/CompanionOverlay'
 import { useAppStore } from '../store/index'
 import { shouldMountUpdateCardForStatus } from './root-surfaces/update-notification-visibility'
 import { useLazyModalMounts } from './root-surfaces/use-lazy-modal-mounts'
@@ -221,6 +222,8 @@ export const AppRootSurfaces = memo(function AppRootSurfaces(props: {
           <ContextualTourOverlay />
         </Suspense>
       )}
+      {/* Companions are default-on and live at the root so they remain visible when the status bar is hidden. */}
+      <CompanionsCorner />
       {/* Wait for UI hydration so default visibility cannot flash a saved-hidden pet. */}
       {shouldRenderPetOverlay({ persistedUIReady, petEnabled, petVisible }) ? (
         <Suspense fallback={null}>
