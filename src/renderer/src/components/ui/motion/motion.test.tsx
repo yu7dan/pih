@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 
 import { RollingCount } from './rolling-count'
 import { SlidingIndicator } from './sliding-indicator'
+import { readMotionPreferences } from './use-motion-tier'
 
 afterEach(cleanup)
 
@@ -103,6 +104,39 @@ describe('SlidingIndicator', () => {
       if (originalWindowResizeObserver) {
         Object.defineProperty(window, 'ResizeObserver', originalWindowResizeObserver)
       }
+    }
+  })
+})
+
+describe('readMotionPreferences', () => {
+  it('maps Pih document tiers and reduced motion to effective motion/ambient defaults', () => {
+    document.documentElement.setAttribute('data-motion-tier', 'standard')
+    document.documentElement.setAttribute('data-ambient-tier', 'standard')
+    document.documentElement.removeAttribute('data-reduce-effects')
+    try {
+      const defaults = readMotionPreferences(document)
+      expect(defaults.motionTier).toBe('standard')
+      expect(defaults.ambientTier).toBe('standard')
+      expect(defaults.reducedMotion).toBe(false)
+      expect(defaults.reduceEffects).toBe(false)
+
+      document.documentElement.setAttribute('data-motion-tier', 'off')
+      const reduced = readMotionPreferences(document)
+      expect(reduced.motionTier).toBe('off')
+      expect(reduced.ambientTier).toBe('off')
+      expect(reduced.reducedMotion).toBe(true)
+
+      document.documentElement.setAttribute('data-motion-tier', 'ultra')
+      document.documentElement.setAttribute('data-ambient-tier', 'subtle')
+      document.documentElement.setAttribute('data-reduce-effects', '')
+      const custom = readMotionPreferences(document)
+      expect(custom.motionTier).toBe('ultra')
+      expect(custom.ambientTier).toBe('subtle')
+      expect(custom.reduceEffects).toBe(true)
+    } finally {
+      document.documentElement.removeAttribute('data-motion-tier')
+      document.documentElement.removeAttribute('data-ambient-tier')
+      document.documentElement.removeAttribute('data-reduce-effects')
     }
   })
 })
