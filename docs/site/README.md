@@ -42,7 +42,7 @@ The Pih docs are organized Pi-first:
 - **Ecosystem & Compute:** overview, Pi Ecosystem and providers, Settings, Pih CLI, Remote hosts and servers, Mobile (later).
 - **Help:** Troubleshooting/FAQ, Attribution and license.
 
-The Orca-era pages for removed agents (Claude Code, Codex, Cursor CLI, Antigravity, etc.), cloud VMs, the Orca CLI, Orca Bots, and the old terminal-first onboarding model were removed in this rewrite. The old pages remain available in git history; nothing links to them.
+The Orca-era pages for removed agents (Claude Code, Codex, Cursor CLI, Antigravity, etc.), cloud VMs, the Orca CLI, Orca Bots, and the old terminal-first onboarding model were removed in this rewrite. The old pages remain available in git history; nothing links to them, and `next.config.ts` redirects the main legacy paths (`/docs/agents/*`, `/docs/bots/*`, `/docs/cli/*`, `/docs/model/*`, `/docs/ways-to-run`, `/docs/remote-servers`, `/docs/mobile`, etc.) to their Pi-first Pih equivalents.
 
 Third-party font notice for the docs site (Geist, SIL OFL 1.1) lives in [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md). Pih's project-wide license and notices live at the repository root: `LICENSE`, `NOTICE`, `THIRD_PARTY_NOTICES.md`, and `docs/PRISM_ORIGIN.md`.
 
