@@ -1,0 +1,77 @@
+{
+  "description": "Allowlist for brand-leak-scan.mjs. Only internal identities, real legacy data-format identifiers and test/fixture paths belong here; user-facing copy must be fixed in source.",
+  "pathExcludes": [
+    {
+      "pattern": "(^|/)(__tests__|__fixtures__|__mocks__|fixtures|testing|test-fixtures|electron-fixtures|scanner-fixtures|bot-orchestration-eval|bot-automation-eval)/",
+      "reason": "Test and eval fixtures are not user-facing copy"
+    },
+    {
+      "pattern": "\\.(test|spec|fixture|performance\\.test)\\.[cm]?[jt]sx?$",
+      "reason": "Test and fixture files"
+    },
+    {
+      "pattern": "^src/cli/skills/bundled-skill-guides\\.ts$",
+      "reason": "Generated bundle of skill-guide markdown; regenerate from source guides instead of editing"
+    },
+    {
+      "pattern": "^src/main/isolation/",
+      "reason": "Isolation tests guard legacy identifiers explicitly"
+    }
+  ],
+  "pathAllowlist": [
+    {
+      "pattern": "^src/main/providers/local-pty/local-pty-spawn-environment\\.ts$",
+      "reason": "TERM_PROGRAM integration identifier used by terminal programs"
+    },
+    {
+      "pattern": "^src/main/daemon/pty-subprocess/spawn-environment\\.ts$",
+      "reason": "TERM_PROGRAM integration identifier used by terminal programs"
+    },
+    {
+      "pattern": "^src/main/native-chat/checkpoints/git-checkpoint-env\\.ts$",
+      "reason": "Git checkpoint author identity"
+    },
+    {
+      "pattern": "^src/main/observability/logs-directory\\.ts$",
+      "reason": "Legacy OS log-directory path read for existing installs"
+    },
+    {
+      "pattern": "^src/main/speech/model-cache-path\\.ts$",
+      "reason": "Legacy OS cache-directory path read for existing installs"
+    },
+    {
+      "pattern": "^src/main/daemon/executable-host/windows/daemon-host-relocation\\.ts$",
+      "reason": "Legacy Windows install-directory lookup"
+    },
+    {
+      "pattern": "^src/main/uninstall/orca-install-identity\\.ts$",
+      "reason": "Legacy install/uninstall path detection for existing Orca installs"
+    },
+    {
+      "pattern": "^src/main/orcad/browser-providers/orcad-browser-provider\\.ts$",
+      "reason": "Legacy installed-app path lookup"
+    },
+    {
+      "pattern": "^src/main/bots/tool-oauth/",
+      "reason": "OAuth client name kept compatible with legacy tokens"
+    },
+    {
+      "pattern": "^src/main/agent-hooks/installation/scripts/",
+      "reason": "Generated hook scripts and curl configs use legacy header names for compatibility"
+    },
+    {
+      "pattern": "^src/main/skills/bundled-skill-install/",
+      "reason": "Bundled agent skill markdown copied verbatim from skills/"
+    }
+  ],
+  "stringPatterns": [
+    { "pattern": "orca-plugin\\.json", "reason": "Real plugin manifest filename" },
+    { "pattern": "orca-catalog\\.json", "reason": "Real plugin catalog filename" },
+    { "pattern": "github\\.com/stablyai/orca", "reason": "Upstream attribution URL" },
+    { "pattern": "stablyai/orca", "reason": "Upstream attribution URL" },
+    {
+      "pattern": "~/\\.orca-remote/",
+      "reason": "Path literal inside an allowlisted internal-identity file"
+    }
+  ]
+}
