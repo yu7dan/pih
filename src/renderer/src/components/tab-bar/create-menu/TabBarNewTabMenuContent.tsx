@@ -1,6 +1,5 @@
 import React from 'react'
 import { DropdownMenuSeparator } from '@/components/ui/dropdown-menu'
-import { ProjectedAgentMenuItems } from '../../agent/launch-menu/AgentMenuItems'
 import { OpenAgentSettingsMenuItem } from '../../agent/launch-menu/OpenAgentSettingsMenuItem'
 import { TabBarAgentPickerEntry } from '../create-entry/TabBarAgentPickerEntry'
 import type { TabBarProps } from '../tab-bar-props'
@@ -137,7 +136,6 @@ const TabBarNewTabMenuBody = React.memo(function TabBarNewTabMenuBody({
   const {
     agentMenu,
     agentPickerInventory,
-    selectPickerAgent,
     launchAgentRow,
     setCreateMenuQuery,
     createMenuOptions,
@@ -145,10 +143,12 @@ const TabBarNewTabMenuBody = React.memo(function TabBarNewTabMenuBody({
     shellLaunchTarget,
     handleSelectCreateMenuOption,
     launchAgentFromNewTabEntry,
+    launchPiChat,
     showStaticCreateMenuItems
   } = createMenu
   const staticCreateMenuActions: TabBarStaticCreateMenuActions = {
     newTabMenuSurface,
+    onNewPiChat: launchPiChat,
     onNewTerminalTab,
     onNewTerminalWithShell,
     onNewBrowserTab,
@@ -177,10 +177,7 @@ const TabBarNewTabMenuBody = React.memo(function TabBarNewTabMenuBody({
             hideAgents={botGroup !== null}
             botHome={bot && botOffers && !terminalOnly ? { bot, agents: botOffers.agents } : null}
             onLaunchAgentOption={launchAgentFromNewTabEntry}
-            onOpenDefaultTerminal={() => {
-              queueNewActiveTerminalFocusAfterNewTabMenuClose()
-              onNewTerminalTab()
-            }}
+            onOpenDefaultTerminal={launchPiChat}
             onOpenEntry={onOpenEntry}
             onQueryChange={setCreateMenuQuery}
             onQueueSwitchFocus={queueFocusAfterNewTabMenuClose}
@@ -226,17 +223,7 @@ const TabBarNewTabMenuBody = React.memo(function TabBarNewTabMenuBody({
       {showStaticCreateMenuItems && showAgentLaunchItems && !botGroup && workspaceTabs === 'all' ? (
         <>
           <DropdownMenuSeparator />
-          {bot ? (
-            <OpenAgentSettingsMenuItem variant="create" />
-          ) : (
-            <ProjectedAgentMenuItems
-              model={agentMenu}
-              pickerInventory={agentPickerInventory}
-              onSelectPickerAgent={selectPickerAgent}
-              hidePickerSearch={!terminalOnly && Boolean(onOpenEntry)}
-              runLaunch={launchAgentRow}
-            />
-          )}
+          <OpenAgentSettingsMenuItem variant="create" />
         </>
       ) : null}
     </>

@@ -20,5 +20,7 @@ export type TabBarCreateMenuController = {
   shellLaunchTarget: (shell: BuiltInWindowsTerminalShell) => string
   handleSelectCreateMenuOption: (option: TabCreateMenuOption) => void
   launchAgentFromNewTabEntry: (option: TabAgentLaunchOption) => boolean | Promise<boolean>
+  /** Pi-first primary create action (also the empty omnibox submit). */
+  launchPiChat: () => void
   showStaticCreateMenuItems: boolean
 }

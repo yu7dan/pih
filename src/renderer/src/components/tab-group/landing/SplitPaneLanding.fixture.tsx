@@ -1,12 +1,13 @@
 import { X } from 'lucide-react'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
+import { applyPihTheme } from '@/app-shell/appearance/pih-theme'
 import { useAppStore } from '@/store/index'
 import { Button } from '@/components/ui/button'
 import { ConfirmationDialogProvider } from '../../dismiss/confirmation/confirmation-dialog'
 import TabGroupSplitLayout from '../TabGroupSplitLayout'
 import { SplitPaneLanding } from './SplitPaneLanding'
 
-function Pane({ height = 440 }: { height?: number }): React.JSX.Element {
+function Pane({ height = 520 }: { height?: number }): React.JSX.Element {
   return (
     <div className="relative" style={{ height }}>
       <SplitPaneLanding worktreeId="wt" groupId="g" autoFocus onClosePane={() => undefined} />
@@ -187,4 +188,18 @@ function TerminalReferenceComparison(): React.JSX.Element {
 export const terminalReference = defineFixture({
   width: 920,
   render: () => <TerminalReferenceComparison />
+})
+
+export const piFirstMonochrome = open
+
+export const piFirstPrismObsidian = defineFixture({
+  width: 560,
+  setup: () => applyPihTheme('obsidian-dark', { dark: true }),
+  render: () => <Pane />
+})
+
+export const piFirstPrismDaylight = defineFixture({
+  width: 560,
+  setup: () => applyPihTheme('daylight-crystal', { dark: false }),
+  render: () => <Pane />
 })

@@ -8,6 +8,7 @@ export type TabCreateMenuOptionKind =
   | 'go-to-simulator'
   | 'new-browser'
   | 'new-markdown'
+  | 'new-pi-chat'
   | 'new-simulator'
   | 'new-terminal'
   | 'new-terminal-shell'
@@ -37,6 +38,8 @@ export type TabCreateMenuOption = {
 export type TabCreateMenuOptionsContext = {
   hasNewBrowser: boolean
   hasNewMarkdown: boolean
+  /** Pi is the single default engine: its chat row leads the create menu. */
+  hasNewPiChat?: boolean
   hasOpenMarkdown: boolean
   hasSimulator: boolean
   simulatorIsGoTo: boolean
@@ -82,34 +85,17 @@ export function buildTabCreateMenuOptions(
 
   const options: TabCreateMenuOption[] = []
 
-  if (context.windowsShellEntries && context.windowsShellEntries.length > 0) {
-    for (const entry of context.windowsShellEntries) {
-      const label = `${t('auto.components.tab.bar.TabBar.7c1313d237', 'New Terminal:')} ${entry.label}`
-      options.push({
-        id: `new-terminal-shell:${entry.shell}`,
-        kind: 'new-terminal-shell',
-        label,
-        shell: entry.shell,
-        keywords: [
-          t('auto.components.tab.bar.tab.create.menu.options.5501c2fb7a', 'terminal'),
-          t('auto.components.tab.bar.tab.create.menu.options.9630dd5494', 'shell'),
-          t('auto.components.tab.bar.tab.create.menu.options.a094576900', 'new terminal'),
-          entry.label,
-          label
-        ]
-      })
-    }
-  } else {
-    const label = t('auto.components.tab.bar.TabBar.d364f3c8d4', 'New Terminal')
+  if (context.hasNewPiChat !== false) {
     options.push({
-      id: 'new-terminal',
-      kind: 'new-terminal',
-      label,
+      id: 'new-pi-chat',
+      kind: 'new-pi-chat',
+      label: t('components.tab.bar.newPiChat', 'New Pi chat'),
       keywords: [
-        t('auto.components.tab.bar.tab.create.menu.options.5501c2fb7a', 'terminal'),
-        t('auto.components.tab.bar.tab.create.menu.options.9630dd5494', 'shell'),
-        t('auto.components.tab.bar.tab.create.menu.options.a094576900', 'new terminal'),
-        t('auto.components.tab.bar.tab.create.menu.options.4f23f4d01d', 'new shell')
+        t('components.tab.bar.tab.create.menu.options.pi', 'pi'),
+        t('components.tab.bar.tab.create.menu.options.newPiChat', 'new pi chat'),
+        t('components.tab.bar.tab.create.menu.options.chat', 'chat'),
+        t('components.tab.bar.tab.create.menu.options.newChat', 'new chat'),
+        t('components.tab.bar.tab.create.menu.options.agent', 'agent')
       ]
     })
   }
@@ -176,6 +162,39 @@ export function buildTabCreateMenuOptions(
         t('auto.components.tab.bar.tab.create.menu.options.8a580f88cf', 'iphone'),
         t('auto.components.tab.bar.tab.create.menu.options.7ecdc5ef08', 'ipad'),
         t('auto.components.tab.bar.tab.create.menu.options.14965cc123', 'mobile')
+      ]
+    })
+  }
+
+  if (context.windowsShellEntries && context.windowsShellEntries.length > 0) {
+    for (const entry of context.windowsShellEntries) {
+      const label = `${t('components.tab.bar.openTerminal', 'Open terminal')}: ${entry.label}`
+      options.push({
+        id: `new-terminal-shell:${entry.shell}`,
+        kind: 'new-terminal-shell',
+        label,
+        shell: entry.shell,
+        keywords: [
+          t('auto.components.tab.bar.tab.create.menu.options.5501c2fb7a', 'terminal'),
+          t('auto.components.tab.bar.tab.create.menu.options.9630dd5494', 'shell'),
+          t('auto.components.tab.bar.tab.create.menu.options.a094576900', 'new terminal'),
+          entry.label,
+          label
+        ]
+      })
+    }
+  } else {
+    const label = t('components.tab.bar.openTerminal', 'Open terminal')
+    options.push({
+      id: 'new-terminal',
+      kind: 'new-terminal',
+      label,
+      keywords: [
+        t('auto.components.tab.bar.tab.create.menu.options.5501c2fb7a', 'terminal'),
+        t('auto.components.tab.bar.tab.create.menu.options.9630dd5494', 'shell'),
+        t('auto.components.tab.bar.tab.create.menu.options.a094576900', 'new terminal'),
+        t('auto.components.tab.bar.tab.create.menu.options.4f23f4d01d', 'new shell'),
+        t('components.tab.bar.openTerminal', 'open terminal')
       ]
     })
   }

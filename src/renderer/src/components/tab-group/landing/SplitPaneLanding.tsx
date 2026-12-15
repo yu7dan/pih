@@ -30,10 +30,12 @@ import {
   CommandItem,
   CommandList
 } from '@/components/ui/command'
-import { LandingAgentResults, LandingDefaultAgentItem } from './split-pane-landing-agents'
+import { LandingAgentResults, LandingStartPiItem } from './split-pane-landing-agents'
+import { isSecondaryLandingAction, orderLandingActions } from './split-pane-landing-order'
 import { LandingFileResults } from './split-pane-landing-files'
 import { LandingItemShortcut, landingQueryMatches } from './split-pane-landing-item'
 import { PaneCard } from '../panel/PaneCard'
+import { AppAmbientBackdrop } from '@/app-shell/root-surfaces/AppAmbientBackdrop'
 import { keepFocusPressProps } from '@/lib/overlay-interaction/focus-keeping-press'
 
 /** Fills an empty split pane so the user picks what opens there; each action creates into this group. */
@@ -51,9 +53,8 @@ export function SplitPaneLanding({
 }): React.JSX.Element {
   const t = useTranslate()
   const listRef = useRef<HTMLDivElement>(null)
-  const [selected, setSelected] = useState('default-agent')
+  const [selected, setSelected] = useState('pi')
   const selectionDuringGestureRef = useRef(selected)
-  const [agentPickerOpen, setAgentPickerOpen] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
   const [query, setQuery] = useState('')
   // Why: a highlight the user moved since the last query is their choice; late results must not take it back.
@@ -112,46 +113,49 @@ export function SplitPaneLanding({
     )
   }
 
-  const actions: LandingAction[] = [
-    {
-      id: 'terminal',
-      icon: TerminalSquare,
-      label: t('components.tabGroup.splitPaneLanding.terminal', 'Terminal'),
-      shortcut: terminalShortcut,
-      onSelect: openTerminal
-    },
-    browserEnabled
-      ? {
-          id: 'browser',
-          icon: Globe,
-          label: t('components.tabGroup.splitPaneLanding.browser', 'Browser'),
-          shortcut: browserShortcut,
-          onSelect: openBrowser
-        }
-      : null,
-    {
-      id: 'markdown',
-      icon: FilePlus,
-      label: t('components.tabGroup.splitPaneLanding.markdown', 'Markdown'),
-      shortcut: markdownShortcut,
-      onSelect: openMarkdown
-    },
-    emulatorEnabled
-      ? {
-          id: 'emulator',
-          icon: Smartphone,
-          label: t('components.tabGroup.splitPaneLanding.mobileEmulator', 'Mobile emulator'),
-          shortcut: emulatorShortcut,
-          onSelect: openEmulator
-        }
-      : null
-  ].filter(
-    (action): action is LandingAction => action !== null && landingQueryMatches(action.label, query)
+  const allActions = orderLandingActions<LandingAction>(
+    [
+      browserEnabled
+        ? {
+            id: 'browser',
+            icon: Globe,
+            label: t('components.tabGroup.splitPaneLanding.browser', 'Browser'),
+            shortcut: browserShortcut,
+            onSelect: openBrowser
+          }
+        : null,
+      {
+        id: 'markdown',
+        icon: FilePlus,
+        label: t('components.tabGroup.splitPaneLanding.markdown', 'Markdown'),
+        shortcut: markdownShortcut,
+        onSelect: openMarkdown
+      },
+      emulatorEnabled
+        ? {
+            id: 'emulator',
+            icon: Smartphone,
+            label: t('components.tabGroup.splitPaneLanding.mobileEmulator', 'Mobile emulator'),
+            shortcut: emulatorShortcut,
+            onSelect: openEmulator
+          }
+        : null,
+      {
+        id: 'terminal',
+        icon: TerminalSquare,
+        label: t('components.tabGroup.splitPaneLanding.openTerminal', 'Open terminal'),
+        shortcut: terminalShortcut,
+        onSelect: openTerminal
+      }
+    ].filter((action): action is LandingAction => action !== null)
   )
+  const actions = allActions.filter((action) => landingQueryMatches(action.label, query))
+  const primaryActions = actions.filter((action) => !isSecondaryLandingAction(action.id))
+  const secondaryActions = actions.filter((action) => isSecondaryLandingAction(action.id))
   const searching = query.trim() !== ''
   const searchLabel = t(
-    'components.tabGroup.splitPaneLanding.searchAgentsAndFiles',
-    'Search agents and files'
+    'components.tabGroup.splitPaneLanding.searchPiAndFiles',
+    'Search Pi, commands, and files'
   )
   const closePaneLabel = t('components.tabGroup.splitPaneLanding.closePane', 'Close pane')
 
@@ -189,10 +193,7 @@ export function SplitPaneLanding({
   }
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>): void => {
-    if (event.key === 'ArrowRight' && query === '' && selected === 'default-agent') {
-      event.preventDefault()
-      setAgentPickerOpen(true)
-    } else if (event.key === 'Escape' && query !== '') {
+    if (event.key === 'Escape' && query !== '') {
       event.preventDefault()
       changeQuery('')
     } else if (movesLandingHighlight(event)) {
@@ -203,7 +204,7 @@ export function SplitPaneLanding({
   return (
     <PaneCard
       className="absolute inset-0"
-      surfaceClassName="bg-background"
+      surfaceClassName="bg-background isolate"
       cardProps={{
         onKeyDown: (event) => {
           // cmdk changes selection after the Command key handler, before this event bubbles here.
@@ -217,6 +218,7 @@ export function SplitPaneLanding({
         }
       }}
     >
+      <AppAmbientBackdrop />
       <div className="order-2 min-h-0 flex-1 overflow-auto scrollbar-sleek">
         <div
           className={
@@ -266,33 +268,33 @@ export function SplitPaneLanding({
                   />
                 ) : null}
                 {!searching || actions.length > 0 ? (
-                  <CommandGroup
-                    heading={
-                      searching ? t('components.tabGroup.splitPaneLanding.new', 'New') : undefined
-                    }
-                  >
-                    {searching ? null : (
-                      <LandingDefaultAgentItem
-                        worktreeId={worktreeId}
-                        groupId={groupId}
-                        pickerOpen={agentPickerOpen}
-                        onPickerOpenChange={setAgentPickerOpen}
-                        onPickerClosed={() => inputRef.current?.focus()}
-                      />
-                    )}
-                    {actions.map((action) => (
-                      <CommandItem
-                        key={action.id}
-                        value={action.id}
-                        selection="palette"
-                        onSelect={action.onSelect}
+                  <>
+                    <CommandGroup
+                      heading={
+                        searching ? t('components.tabGroup.splitPaneLanding.new', 'New') : undefined
+                      }
+                    >
+                      {searching ? null : (
+                        <LandingStartPiItem worktreeId={worktreeId} groupId={groupId} />
+                      )}
+                      {primaryActions.map((action) => (
+                        <LandingActionCommandItem key={action.id} action={action} />
+                      ))}
+                    </CommandGroup>
+                    {secondaryActions.length > 0 ? (
+                      <CommandGroup
+                        heading={
+                          searching
+                            ? undefined
+                            : t('components.tabGroup.splitPaneLanding.more', 'More')
+                        }
                       >
-                        <action.icon className="text-muted-foreground" />
-                        <span className="min-w-0 flex-1 truncate">{action.label}</span>
-                        <LandingItemShortcut label={action.shortcut} />
-                      </CommandItem>
-                    ))}
-                  </CommandGroup>
+                        {secondaryActions.map((action) => (
+                          <LandingActionCommandItem key={action.id} action={action} />
+                        ))}
+                      </CommandGroup>
+                    ) : null}
+                  </>
                 ) : null}
                 {worktreePath ? (
                   <LandingFileResults
@@ -356,6 +358,16 @@ type LandingAction = {
   label: string
   shortcut: string | null
   onSelect: () => void
+}
+
+function LandingActionCommandItem({ action }: { action: LandingAction }): React.JSX.Element {
+  return (
+    <CommandItem value={action.id} selection="palette" onSelect={action.onSelect}>
+      <action.icon className="text-muted-foreground" />
+      <span className="min-w-0 flex-1 truncate">{action.label}</span>
+      <LandingItemShortcut label={action.shortcut} />
+    </CommandItem>
+  )
 }
 
 function listHasRow(list: HTMLElement | null, value: string): boolean {

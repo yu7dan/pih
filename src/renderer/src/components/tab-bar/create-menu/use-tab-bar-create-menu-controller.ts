@@ -21,6 +21,7 @@ import type {
 import type { TabBarCreateMenuController } from './tab-bar-create-menu-contract'
 import type { TabBarCreateMenuShell } from './use-tab-bar-create-menu-shell'
 import { usePluginNewFileMenuOptions } from './use-plugin-new-file-menu-options'
+import { launchPiChatInGroup } from '../pi-first/launch-pi-chat'
 
 export function useTabBarCreateMenuController({
   worktreeId,
@@ -165,8 +166,20 @@ export function useTabBarCreateMenuController({
           defaultWindowsPowerShellImplementation,
           windowsTerminalCapabilities.pwshAvailable
         )
+  const launchPiChat = () => {
+    launchPiChatInGroup({
+      worktreeId,
+      groupId: resolvedGroupId,
+      onFocusChat: (tabId) => {
+        queueFocusAfterNewTabMenuClose(() => requestNativeChatComposerFocus(tabId), true)
+      }
+    })
+  }
   const handleBaseSelectCreateMenuOption = (option: TabCreateMenuOption): void => {
     switch (option.kind) {
+      case 'new-pi-chat':
+        launchPiChat()
+        break
       case 'new-terminal':
         queueNewActiveTerminalFocusAfterNewTabMenuClose()
         onNewTerminalTab()
@@ -228,6 +241,7 @@ export function useTabBarCreateMenuController({
     shellLaunchTarget,
     handleSelectCreateMenuOption: pluginCreateMenu.onSelectMenuOption,
     launchAgentFromNewTabEntry,
+    launchPiChat,
     showStaticCreateMenuItems: !createMenuHasQuery
   }
 }
