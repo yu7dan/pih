@@ -91,7 +91,7 @@ export async function refuseRemovalFromOwnTerminal(
     }
     throw new RuntimeClientError(
       'caller_terminal_in_target_workspace',
-      `orca worktree rm would stop the terminal running it (${terminal.handle}): that terminal belongs to the workspace being removed, ${target.path ?? target.id}. Nothing was removed.`,
+      `pih worktree rm would stop the terminal running it (${terminal.handle}): that terminal belongs to the workspace being removed, ${target.path ?? target.id}. Nothing was removed.`,
       {
         callerTerminal: terminal.handle,
         worktreeId: target.id,
@@ -105,7 +105,7 @@ export async function refuseRemovalFromOwnTerminal(
   }
   throw new RuntimeClientError(
     'caller_session_in_target_workspace',
-    `orca worktree rm would stop the agent session running it (${session.address}): that session belongs to the workspace being removed, ${target.path ?? target.id}. Nothing was removed.`,
+    `pih worktree rm would stop the agent session running it (${session.address}): that session belongs to the workspace being removed, ${target.path ?? target.id}. Nothing was removed.`,
     {
       callerSession: session.address,
       worktreeId: target.id,

@@ -45,7 +45,7 @@ export const VM_HANDLERS: Record<string, CommandHandler> = {
 }
 
 function doctorRecipe(repoPath: string, recipeId: string): DoctorResult {
-  const yamlPath = join(repoPath, 'orca.yaml')
+  const yamlPath = join(repoPath, 'pih.yaml')
   if (!existsSync(yamlPath)) {
     return {
       recipeId,
@@ -55,8 +55,8 @@ function doctorRecipe(repoPath: string, recipeId: string): DoctorResult {
         {
           id: 'orca_yaml.exists',
           status: 'fail',
-          message: `No orca.yaml found at ${yamlPath}`,
-          remediation: 'Add environmentRecipes to the repo orca.yaml.'
+          message: `No pih.yaml found at ${yamlPath}`,
+          remediation: 'Add environmentRecipes to the repo pih.yaml.'
         }
       ]
     }
@@ -66,8 +66,8 @@ function doctorRecipe(repoPath: string, recipeId: string): DoctorResult {
   const parseCheck: EphemeralVmRecipeDoctorCheck = {
     id: 'orca_yaml.parse',
     status: hooks ? 'pass' : 'fail',
-    message: hooks ? 'orca.yaml parsed successfully.' : 'orca.yaml has no supported Orca config.',
-    ...(hooks ? {} : { remediation: 'Add an environmentRecipes entry to orca.yaml.' })
+    message: hooks ? 'pih.yaml parsed successfully.' : 'pih.yaml has no supported Pih config.',
+    ...(hooks ? {} : { remediation: 'Add an environmentRecipes entry to pih.yaml.' })
   }
   const result = doctorEphemeralVmRecipe({
     repoPath,
@@ -257,7 +257,7 @@ function buildProvisionFailureRemediation(stderr: string, stdout: string): strin
 }
 
 function loadRecipe(repoPath: string, recipeId: string): OrcaVmRecipe | null {
-  const hooks = parseOrcaYaml(readTextFile(join(repoPath, 'orca.yaml')))
+  const hooks = parseOrcaYaml(readTextFile(join(repoPath, 'pih.yaml')))
   return hooks?.environmentRecipes?.find((entry) => entry.id === recipeId) ?? null
 }
 

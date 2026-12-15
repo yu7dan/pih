@@ -165,7 +165,7 @@ export function selectEnclosingWorktreeSelectionOnHost(
           : '--worktree'
     throw new RuntimeClientError(
       'selector_ambiguous',
-      `${action}More than one Orca workspace matched the current directory. Choose an exact ${purpose === 'parent' ? 'parent workspace' : 'workspace'}.`,
+      `${action}More than one Pih workspace matched the current directory. Choose an exact ${purpose === 'parent' ? 'parent workspace' : 'workspace'}.`,
       {
         workspaces: owners.map((row, index) => ({
           kind: isFolderRow(row) ? 'folder workspace' : 'worktree',
@@ -179,10 +179,10 @@ export function selectEnclosingWorktreeSelectionOnHost(
           purpose === 'orchestration-caller'
             ? [
                 'This command needs your own caller identity; selecting a target workspace cannot supply it.',
-                'Run the command in your own live Orca terminal with ORCA_TERMINAL_HANDLE preserved.'
+                'Run the command in your own live Pih terminal with ORCA_TERMINAL_HANDLE preserved.'
               ]
             : [
-                'Inspect a chosen workspace with `orca worktree show --worktree <selector> --json`.',
+                'Inspect a chosen workspace with `pih worktree show --worktree <selector> --json`.',
                 purpose === 'current'
                   ? 'Use the intended action’s target flag to select that workspace; current has no replacement target flag.'
                   : `Pass ${flag} <selector> on your original invocation${purpose === 'ports' ? '; native folders require --all for a host-wide scan' : ''}.`,
@@ -228,11 +228,11 @@ export function selectEnclosingRepoOnHost(
       .sort((left, right) => JSON.stringify(left).localeCompare(JSON.stringify(right)))
     throw new RuntimeClientError(
       'selector_ambiguous',
-      `More than one Orca project contains the current directory: ${currentPath}. Choose the project with --repo or --project.`,
+      `More than one Pih project contains the current directory: ${currentPath}. Choose the project with --repo or --project.`,
       {
         projects,
         nextSteps: [
-          'Run `orca repo list --json` or `orca project list --json`, then pass the intended --repo or --project selector.'
+          'Run `pih repo list --json` or `pih project list --json`, then pass the intended --repo or --project selector.'
         ]
       }
     )
@@ -294,7 +294,7 @@ export function selectCallerTerminalWorkspace(
     if (!scoped) {
       throw new RuntimeClientError(
         'selector_not_found',
-        `This terminal's workspace ${worktreeId} is not listed by Orca on this host. Run the command from a workspace directory or pass --worktree <selector> (or all) where the command accepts it.`
+        `This terminal's workspace ${worktreeId} is not listed by Pih on this host. Run the command from a workspace directory or pass --worktree <selector> (or all) where the command accepts it.`
       )
     }
     return scoped

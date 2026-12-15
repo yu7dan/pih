@@ -9,16 +9,16 @@ export function runtimeAccessDeniedError(
     return null
   }
   const [blocked, target] = metadataPath
-    ? [`reading Orca runtime metadata at ${metadataPath}`, 'read']
-    : ['connecting to Orca', 'connection']
-  const message = `Permission denied ${blocked} (${systemCode}). Orca may be running normally; this command's sandbox or OS permissions block the ${target}.`
+    ? [`reading Pih runtime metadata at ${metadataPath}`, 'read']
+    : ['connecting to Pih', 'connection']
+  const message = `Permission denied ${blocked} (${systemCode}). Pih may be running normally; this command's sandbox or OS permissions block the ${target}.`
   const retryStep =
-    'Re-run this command outside its sandbox, or as a user allowed to reach the Orca runtime.'
+    'Re-run this command outside its sandbox, or as a user allowed to reach the Pih runtime.'
   return new RuntimeClientError('runtime_access_denied', message, {
     systemCode,
     nextSteps: [
       retryStep,
-      "Do not restart Orca or run 'orca open'; a restart cannot grant this command access."
+      "Do not restart Pih or run 'pih open'; a restart cannot grant this command access."
     ]
   })
 }

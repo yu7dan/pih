@@ -51,7 +51,7 @@ export const AGENT_LAUNCH_COMMAND_SPECS: CommandSpec[] = [
     allowedFlags: [...GLOBAL_FLAGS, 'agent', 'worktree'],
     notes: [
       'Use a listed model ID with --model in `pih agent launch` or `pih orchestration worker-start`. Find agent IDs with `pih agent installed`.',
-      'Pass --worktree to read the catalog where that workspace runs agents. An Pih terminal uses its caller workspace by default. Other shells and explicitly selected remote servers use the connected host catalog.',
+      'Pass --worktree to read the catalog where that workspace runs agents. A Pih terminal uses its caller workspace by default. Other shells and explicitly selected remote servers use the connected host catalog.',
       'On the first query, Pih waits for the provider to list models. Some providers open a temporary discovery session. JSON includes result.models[].id, the catalog origin and its timestamp.'
     ],
     examples: [

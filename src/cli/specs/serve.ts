@@ -4,7 +4,7 @@ import { LOCAL_COMMAND_FLAGS } from '../arguments/args'
 export const SERVE_COMMAND_SPECS: CommandSpec[] = [
   {
     path: ['serve'],
-    summary: 'Start an Pih runtime server without opening a desktop window',
+    summary: 'Start a Pih runtime server without opening a desktop window',
     usage:
       'pih serve [--port <port>] [--bind <ip>] [--pairing-address <host>] [--allow-public | --refuse-public] [--mobile-pairing] [--no-pairing] [--grant-desktop-control] [--project-root <path>] [--recipe-json] [--supervise] [--force] [--reclaim-stale-lock [--data-root <dir>] [--yes]] [--json]',
     allowedFlags: [
@@ -38,7 +38,7 @@ export const SERVE_COMMAND_SPECS: CommandSpec[] = [
       "Without --grant-desktop-control, Pih won't drive this machine's desktop (pih computer) for a paired client. Anything with a terminal here can, and a paired client can open terminals.",
       'When the web client bundle is available, the server also prints a browser URL with the pairing data embedded.',
       'Exits with code 3, without starting anything, when another Pih already serves this profile or cannot be shown to have stopped.',
-      "--reclaim-stale-lock starts nothing. When a start refuses because this profile's lock may belong to an Pih on another machine sharing this home (for example after a reboot, on a network home), it checks that the lock was written on a host with this name in an earlier boot, was last written or refreshed at least 5 minutes ago, and that nothing answers on this machine at its holder's endpoints. Those checks cannot rule out another machine with the same host name, so it then only prints what it found (exit 2); add --yes, once you are sure no other machine sharing this home runs Pih for this profile, to clear it (exit 0). It exits 1 when a check fails and 4 when there is no lock. --data-root names the data root the refusal printed. --json prints the status (none, eligible, refused or reclaimed). Linux only.",
+      "--reclaim-stale-lock starts nothing. When a start refuses because this profile's lock may belong to a Pih on another machine sharing this home (for example after a reboot, on a network home), it checks that the lock was written on a host with this name in an earlier boot, was last written or refreshed at least 5 minutes ago, and that nothing answers on this machine at its holder's endpoints. Those checks cannot rule out another machine with the same host name, so it then only prints what it found (exit 2); add --yes, once you are sure no other machine sharing this home runs Pih for this profile, to clear it (exit 0). It exits 1 when a check fails and 4 when there is no lock. --data-root names the data root the refusal printed. --json prints the status (none, eligible, refused or reclaimed). Linux only.",
       'On macOS, after Pih serve aborts at startup (it could not register with Launch Services), later runs from the same environment refuse for 30 minutes with exit code 78. Use --force to try anyway.',
       '--supervise is for service managers (launchd, systemd). Pih serve then restarts the server itself with growing delays instead of exiting when it stops, waits while an update replaces the app, and waits while another Pih serves this profile. On the orcad runtime (the default), a supervised server does not start without its terminal daemon, because terminals outside it would not survive a restart; that counts as a failure. After 6 failures in 15 minutes it gives up and exits with code 0 so the manager stops too, and later supervised runs refuse until a new build is installed or --force is passed. Not available on Windows yet.',
       "Copies of a machine image share the server's pairing identity. Set ORCA_INSTANCE_ID to a value unique to each instance, or run `pih serve reset-identity` on each copy.",
@@ -98,7 +98,7 @@ export const SERVE_COMMAND_SPECS: CommandSpec[] = [
       'The service never prints a pairing link to its log. Pair clients with `pih pair` while it runs, or from the desktop app.',
       'On Linux the service stops at logout unless lingering is on (`loginctl enable-linger`); install reports it.',
       "Reinstalling replaces the unit and clears a previous give-up. --command defaults to the installed Pih app's `pih` command on PATH and must not be a launcher tied to one Pih version. --dry-run prints the unit without installing it.",
-      "Needs the Pih app installed on this machine. The `pih` command in an Pih terminal on an SSH host belongs to that connection's server and cannot install a service.",
+      "Needs the Pih app installed on this machine. The `pih` command in a Pih terminal on an SSH host belongs to that connection's server and cannot install a service.",
       'Not available on Windows yet.'
     ],
     examples: [

@@ -113,8 +113,8 @@ function formatSkillSelectionHelp(verb: SkillMutationVerb, skillNames: string[])
     `Choose one or more skills to ${verb}:`,
     ...skillNames.map((name) => `  ${name}`),
     '',
-    `Usage: orca skills ${verb} --skill <name> [--skill <name> ...]`,
-    `   or: orca skills ${verb} --all`
+    `Usage: pih skills ${verb} --skill <name> [--skill <name> ...]`,
+    `   or: pih skills ${verb} --all`
   ].join('\n')
 }
 
@@ -134,10 +134,10 @@ function rejectNonlocalSkillMutationFlags(
   }
   rejectRemoteSelectionFlags(
     nonlocalFlags,
-    `orca skills ${verb}; it writes on the machine that runs it`,
+    `pih skills ${verb}; it writes on the machine that runs it`,
     {
       nextSteps: [
-        `Run \`orca skills ${verb}\` on the machine whose agents need the skills.`,
+        `Run \`pih skills ${verb}\` on the machine whose agents need the skills.`,
         'Drop the flag to write on this machine.'
       ]
     }
@@ -163,8 +163,8 @@ export function createSkillMutationHandler(verb: SkillMutationVerb): CommandHand
     if (process.env.PIH_CLI_CWD ?? process.env.ORCA_CLI_CWD) {
       throw new RuntimeClientError(
         'invalid_environment',
-        `orca skills ${verb} writes to the machine that runs it, but this shell forwards ` +
-          `orca to the Orca host. Run the same orca skills ${verb} command on the machine ` +
+        `pih skills ${verb} writes to the machine that runs it, but this shell forwards ` +
+          `pih to the Pih host. Run the same pih skills ${verb} command on the machine ` +
           "you want it on, where it can detect that host's agents."
       )
     }
@@ -195,7 +195,7 @@ export function createSkillMutationHandler(verb: SkillMutationVerb): CommandHand
         : []
     const notInstalledLines = notInstalled.map(
       (name) =>
-        `${name}: not installed, so skipped. Install it with: orca skills install --skill ${name}`
+        `${name}: not installed, so skipped. Install it with: pih skills install --skill ${name}`
     )
     // Why the home's own separator: path.join would mix them for a home from another OS.
     const backupFolder = collapseHomePath(
@@ -206,7 +206,7 @@ export function createSkillMutationHandler(verb: SkillMutationVerb): CommandHand
       ? [
           '',
           'Rerun with --force to replace skipped copies where possible. ' +
-            `Orca moves each copy it replaces, including any extra files, to ${backupFolder} first.`
+            `Pih moves each copy it replaces, including any extra files, to ${backupFolder} first.`
         ]
       : []
 
@@ -269,7 +269,7 @@ export function createSkillMutationHandler(verb: SkillMutationVerb): CommandHand
       )
     ])
     if (lines.length === 0 && notInstalledLines.length === 0) {
-      lines.push('No Orca skills are installed here, so there is nothing to update.')
+      lines.push('No Pih skills are installed here, so there is nothing to update.')
     }
     writeStdoutLine([...lines, ...notInstalledLines, ...forceHint].join('\n'))
   }

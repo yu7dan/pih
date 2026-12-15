@@ -84,7 +84,7 @@ async function readRequiredSharedProviderSession(
   if (!sessionId || !SESSION_ID_RE.test(sessionId)) {
     throw new RuntimeClientError(
       'session_tool_caller_missing',
-      'Orca could not identify which shared chat session ran this command (missing session id), so it ran nothing.'
+      'Pih could not identify which shared chat session ran this command (missing session id), so it ran nothing.'
     )
   }
   const path = join(home, place.dir, `${sessionId}.json`)
@@ -96,19 +96,19 @@ async function readRequiredSharedProviderSession(
     if (code === 'EPERM' || code === 'EACCES') {
       throw new RuntimeClientError(
         'session_tool_caller_unreadable',
-        `Orca could not read this session's caller identity file (${code}, likely blocked by the agent sandbox), so it ran nothing. Re-run with BypassSandbox: true or outside the sandbox.`
+        `Pih could not read this session's caller identity file (${code}, likely blocked by the agent sandbox), so it ran nothing. Re-run with BypassSandbox: true or outside the sandbox.`
       )
     }
     throw new RuntimeClientError(
       'session_tool_caller_missing',
-      'This command ran inside a shared Orca chat without a readable session identity file (the chat may have ended), so it ran nothing. Start a new chat and try again.'
+      'This command ran inside a shared Pih chat without a readable session identity file (the chat may have ended), so it ran nothing. Start a new chat and try again.'
     )
   }
   const published = safeJson(raw)
   if (!isRecord(published)) {
     throw new RuntimeClientError(
       'session_tool_caller_missing',
-      "This command's Orca session identity file was unreadable, so it ran nothing. Start a new chat and try again."
+      "This command's Pih session identity file was unreadable, so it ran nothing. Start a new chat and try again."
     )
   }
   const fileToken = readNonEmptyString(
@@ -119,8 +119,8 @@ async function readRequiredSharedProviderSession(
     throw new RuntimeClientError(
       'session_tool_caller_missing',
       published[SHARED_TOOL_PROCESS_BOT_FIELD] === '1'
-        ? "This bot's tool ran without its Orca identity (its chat closed, or Orca's plugin stopped serving it), so it ran nothing. Start a new chat with the bot."
-        : "This command's shared chat session has ended in Orca, so it ran nothing. Start a new chat and try again."
+        ? "This bot's tool ran without its Pih identity (its chat closed, or Pih's plugin stopped serving it), so it ran nothing. Start a new chat with the bot."
+        : "This command's shared chat session has ended in Pih, so it ran nothing. Start a new chat and try again."
     )
   }
   return { token: fileToken, record: published }
@@ -196,7 +196,7 @@ export async function adoptSessionToolCaller(
     if (entries.some((entry) => entry.record[SHARED_TOOL_PROCESS_BOT_FIELD] === '1')) {
       throw new RuntimeClientError(
         'session_tool_caller_missing',
-        "This bot's tool ran without its Orca identity (its chat closed, or Orca's plugin stopped serving it), so it ran nothing. Start a new chat with the bot."
+        "This bot's tool ran without its Pih identity (its chat closed, or Pih's plugin stopped serving it), so it ran nothing. Start a new chat with the bot."
       )
     }
     return
@@ -219,14 +219,14 @@ export async function adoptSessionToolCaller(
   const answer = await trade(token).catch((error: unknown) => {
     throw new RuntimeClientError(
       'session_tool_caller_unavailable',
-      `Orca could not confirm which chat ran this command, so it ran nothing: ${error instanceof Error ? error.message : String(error)}`
+      `Pih could not confirm which chat ran this command, so it ran nothing: ${error instanceof Error ? error.message : String(error)}`
     )
   })
   const caller = isRecord(answer) && isRecord(answer.env) ? answer.env : null
   if (!caller) {
     throw new RuntimeClientError(
       'session_tool_caller_ended',
-      "This command's chat process has ended in Orca (the chat closed or restarted, or Orca did), so it ran nothing. Run it again from the chat."
+      "This command's chat process has ended in Pih (the chat closed or restarted, or Pih did), so it ran nothing. Run it again from the chat."
     )
   }
   for (const key of CALLER_IDENTITY_ENV) {

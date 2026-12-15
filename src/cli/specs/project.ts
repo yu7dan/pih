@@ -23,7 +23,7 @@ export const PROJECT_COMMAND_SPECS: CommandSpec[] = [
     ],
     examples: [
       'pih project setups',
-      'pih project setups --project github:stablyai/orca',
+      'pih project setups --project github:yu7dan/pih',
       'pih project setups --host local',
       'pih project setups --host runtime:03ef704c-b180-4b10-998d-e28fbd5de9a3'
     ]
@@ -41,8 +41,8 @@ export const PROJECT_COMMAND_SPECS: CommandSpec[] = [
       "--project takes a project id or an existing project's name. A remote-backed Git folder's project id usually comes from its remote: github:owner/repo, github:<host>/owner/repo for GitHub Enterprise, or git:<host>/<path> for other remotes."
     ],
     examples: [
-      'pih project setup-existing-folder --project github:stablyai/orca --host local --path ~/pih',
-      'pih project setup-existing-folder --project github:stablyai/orca --host runtime:03ef704c-b180-4b10-998d-e28fbd5de9a3 --path /home/me/pih --kind git --json'
+      'pih project setup-existing-folder --project github:yu7dan/pih --host local --path ~/pih',
+      'pih project setup-existing-folder --project github:yu7dan/pih --host runtime:03ef704c-b180-4b10-998d-e28fbd5de9a3 --path /home/me/pih --kind git --json'
     ]
   },
   {
@@ -66,8 +66,8 @@ export const PROJECT_COMMAND_SPECS: CommandSpec[] = [
       'SSH targets are cloned through the desktop UI because the desktop client owns SSH connections.'
     ],
     examples: [
-      'pih project setup-clone --project github:stablyai/orca --host local --url https://github.com/stablyai/orca.git --destination ~/src',
-      'pih project setup-clone --project github:stablyai/orca --host runtime:03ef704c-b180-4b10-998d-e28fbd5de9a3 --url https://github.com/stablyai/orca.git --destination /srv --json'
+      'pih project setup-clone --project github:yu7dan/pih --host local --url https://github.com/yu7dan/pih.git --destination ~/src',
+      'pih project setup-clone --project github:yu7dan/pih --host runtime:03ef704c-b180-4b10-998d-e28fbd5de9a3 --url https://github.com/yu7dan/pih.git --destination /srv --json'
     ]
   },
   {
@@ -94,7 +94,7 @@ export const PROJECT_COMMAND_SPECS: CommandSpec[] = [
       'Use setup-existing-folder when Pih should import and manage an actual checkout path now.'
     ],
     examples: [
-      'pih project setup-create --project github:stablyai/orca --host runtime:03ef704c-b180-4b10-998d-e28fbd5de9a3 --state setting-up --method provisioned --json'
+      'pih project setup-create --project github:yu7dan/pih --host runtime:03ef704c-b180-4b10-998d-e28fbd5de9a3 --state setting-up --method provisioned --json'
     ]
   },
   {
@@ -120,8 +120,8 @@ export const PROJECT_COMMAND_SPECS: CommandSpec[] = [
       'Path and availability state changes are only supported for independent setup records.'
     ],
     examples: [
-      'pih project setup-update --setup github:stablyai/orca::gpu --display-name "GPU VM"',
-      'pih project setup-update --setup github:stablyai/orca::gpu --path /srv/pih --state ready --json'
+      'pih project setup-update --setup github:yu7dan/pih::gpu --display-name "GPU VM"',
+      'pih project setup-update --setup github:yu7dan/pih::gpu --path /srv/pih --state ready --json'
     ]
   },
   {
@@ -135,6 +135,6 @@ export const PROJECT_COMMAND_SPECS: CommandSpec[] = [
       'Repo-backed setups remove the registered repo compatibility record.',
       'Refuses while the project has open terminals or saved workspace details; --force removes it anyway.'
     ],
-    examples: ['pih project setup-delete --setup github:stablyai/orca::gpu --json']
+    examples: ['pih project setup-delete --setup github:yu7dan/pih::gpu --json']
   }
 ]

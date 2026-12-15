@@ -95,7 +95,7 @@ function createOffer(
         if (!status.success) {
           throw new RuntimeClientError(
             'invalid_runtime_response',
-            'The Orca host returned an invalid status response.'
+            'The Pih host returned an invalid status response.'
           )
         }
         if (
@@ -104,7 +104,7 @@ function createOffer(
         ) {
           throw new RuntimeClientError(
             'incompatible_runtime',
-            'The Orca running this chat can’t put a server on a bot offer yet. Update Orca there before using --on.'
+            'The Pih running this chat can’t put a server on a bot offer yet. Update Pih there before using --on.'
           )
         }
         if (
@@ -113,7 +113,7 @@ function createOffer(
         ) {
           throw new RuntimeClientError(
             'incompatible_runtime',
-            'This Orca can’t put an agent on a card yet. Update Orca, or leave out --agent.'
+            'This Pih can’t put an agent on a card yet. Update Pih, or leave out --agent.'
           )
         }
         return params

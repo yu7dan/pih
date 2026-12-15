@@ -119,13 +119,13 @@ export const AUTOMATION_COMMAND_SPECS: CommandSpec[] = [
       'The name defaults to "PR <owner/repo#n>". Without --prompt, the run reads the pull request and says what it needs next.'
     ],
     examples: [
-      'pih automations watch-pr stablyai/orca#482 --bot ranger --prompt "Fix what fails, then say when it is ready to merge"',
-      'pih automations watch-pr https://github.com/stablyai/orca/pull/482 --bot ranger --for 45m'
+      'pih automations watch-pr yu7dan/pih#482 --bot ranger --prompt "Fix what fails, then say when it is ready to merge"',
+      'pih automations watch-pr https://github.com/yu7dan/pih/pull/482 --bot ranger --for 45m'
     ]
   },
   {
     path: ['automations', 'edit'],
-    summary: 'Edit an Pih automation',
+    summary: 'Edit a Pih automation',
     usage:
       'pih automations edit <id> [--name <name>] [--trigger <preset|cron|rrule|none>] [--on "<source>.<event> ..."|none]... [--setup run|skip] [--agent <agent>|bot] [--model <id>] [--effort <level>] [--runs-in new|chat|chat:<id>] [--results-to chat|thread|none|channel:<channel>|linear:<issue>] [--once [--by <time>]] [--json]',
     allowedFlags: [
@@ -183,7 +183,7 @@ export const AUTOMATION_COMMAND_SPECS: CommandSpec[] = [
     path: ['automations', 'remove'],
     aliases: [['automations', 'delete']],
     destructive: true,
-    summary: 'Remove an Pih automation and its run history',
+    summary: 'Remove a Pih automation and its run history',
     usage: 'pih automations remove <id> [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'id'],
     positionalArgs: ['id'],
@@ -191,7 +191,7 @@ export const AUTOMATION_COMMAND_SPECS: CommandSpec[] = [
   },
   {
     path: ['automations', 'run'],
-    summary: 'Run an Pih automation now',
+    summary: 'Run a Pih automation now',
     usage: 'pih automations run <id> [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'id'],
     positionalArgs: ['id'],
@@ -212,7 +212,7 @@ export const AUTOMATION_COMMAND_SPECS: CommandSpec[] = [
     allowedFlags: [...GLOBAL_FLAGS, 'id', 'run'],
     positionalArgs: ['id'],
     notes: [
-      'Marks a started (dispatched) run as failed so it no longer counts as running, for example one an Pih restart left stuck. A run still starting is refused until it has started. It does not stop an agent that is still working; close its chat or terminal for that.',
+      'Marks a started (dispatched) run as failed so it no longer counts as running, for example one a Pih restart left stuck. A run still starting is refused until it has started. It does not stop an agent that is still working; close its chat or terminal for that.',
       'A run that already finished is left as it is.'
     ],
     examples: ['pih automations cancel-run 2f9e... --run 8c1d... --json']
