@@ -104,9 +104,13 @@ export function BotsSettingsPane({
       ) : null}
       {enabled ? (
         <div className="space-y-6">
-          {accounts.map((account) => (
-            <BotAccountGroup key={account.email ?? ''} account={account} />
-          ))}
+          {/* Cloud-account connectors (Slack/Linear/GitHub/Discord) need a signed-in account;
+              Pih ships without the hosted cloud, so an unsigned account group is only a dead end. */}
+          {accounts
+            .filter((account) => account.email)
+            .map((account) => (
+              <BotAccountGroup key={account.email ?? ''} account={account} />
+            ))}
           {computers.map((computer) => (
             <BotComputerGroup key={computer.hostId} computer={computer} />
           ))}

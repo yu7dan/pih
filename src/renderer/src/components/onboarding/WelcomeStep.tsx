@@ -1,8 +1,31 @@
-import { FolderPlus, MessageSquare } from 'lucide-react'
+import { FolderPlus, GitCompare, MessageSquare, SquareTerminal } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 
-/** Pi-first welcome: one Pi engine, no multi-agent picker, and one primary workspace action. */
+function WelcomeValueRow({
+  icon: Icon,
+  title,
+  body
+}: {
+  icon: LucideIcon
+  title: string
+  body: string
+}): React.JSX.Element {
+  return (
+    <li className="flex items-start gap-3 px-4 py-3.5">
+      <span className="pih-light-edge relative mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg border border-border bg-muted/40">
+        <Icon className="size-4 text-foreground/80" aria-hidden="true" />
+      </span>
+      <div className="min-w-0 space-y-0.5">
+        <p className="text-sm font-medium text-foreground">{title}</p>
+        <p className="text-xs leading-relaxed text-muted-foreground">{body}</p>
+      </div>
+    </li>
+  )
+}
+
+/** Pi-first welcome: what working with Pi feels like, then one primary workspace action. */
 export function WelcomeStep({
   hasSelectedWorkspace,
   workspaceName,
@@ -14,25 +37,33 @@ export function WelcomeStep({
 }): React.JSX.Element {
   const t = useTranslate()
   return (
-    <div className="space-y-5">
-      <div className="rounded-xl border border-border bg-card p-4">
-        <div className="flex items-start gap-3">
-          <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg border border-border bg-muted/50">
-            <MessageSquare className="size-4 text-muted-foreground" aria-hidden="true" />
-          </span>
-          <div className="min-w-0 space-y-1">
-            <p className="text-sm font-medium text-foreground">
-              {t('components.onboarding.welcome.engineTitle', 'One conversation with Pi')}
-            </p>
-            <p className="text-xs leading-relaxed text-muted-foreground">
-              {t(
-                'components.onboarding.welcome.engineBody',
-                'Pi is the default engine. Your workspace, artifacts, and shell command cards live beside one main Pi conversation. A real terminal stays available on demand.'
-              )}
-            </p>
-          </div>
-        </div>
-      </div>
+    <div className="space-y-6">
+      <ul className="pih-rim relative divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
+        <WelcomeValueRow
+          icon={MessageSquare}
+          title={t('components.onboarding.welcome.engineTitle', 'Talk to Pi')}
+          body={t(
+            'components.onboarding.welcome.engineBody',
+            'Ask, steer mid-run, or queue a follow-up. Pi reads and edits your workspace.'
+          )}
+        />
+        <WelcomeValueRow
+          icon={GitCompare}
+          title={t('components.onboarding.welcome.reviewTitle', 'Review every change')}
+          body={t(
+            'components.onboarding.welcome.reviewBody',
+            'Diffs, files, and the session tree sit beside the chat. Fork or rewind any turn.'
+          )}
+        />
+        <WelcomeValueRow
+          icon={SquareTerminal}
+          title={t('components.onboarding.welcome.shellTitle', 'Commands as cards')}
+          body={t(
+            'components.onboarding.welcome.shellBody',
+            'Shell runs show output and exit codes inline. A real terminal is one shortcut away.'
+          )}
+        />
+      </ul>
 
       <section className="space-y-2.5">
         <h2 className="text-sm font-medium text-foreground">

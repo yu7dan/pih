@@ -30,12 +30,14 @@ type DefaultChatHost = { target: AgentDetectionTarget; preferences: AgentLaunchP
 /** Share the host between wait/open; undefined means the workspace opens a shell regardless of agent inventory. */
 function defaultChatHost(state: AppState, worktreeId: string): DefaultChatHost | undefined {
   // Why the owner's copy: a paired host keeps its own default agent.
-  const preferences = readAgentLaunchPreferencesForWorktree(state, worktreeId)
-  const chosen = preferences.defaultTuiAgent
-  // Why: only a saved agent asks for a chat here; Auto must not turn catalog order into a launch (#36594).
-  if (!chosen || chosen === 'blank' || !newAgentLaunchesMayOpenChats(state.settings)) {
+  const saved = readAgentLaunchPreferencesForWorktree(state, worktreeId)
+  // Why: Pih is Pi-first — Pi is the only engine, so Auto (null) opens a Pi chat rather than a
+  // shell. Only an explicit 'blank' choice keeps the old shell-first empty workspace.
+  const chosen = saved.defaultTuiAgent ?? 'pi'
+  if (chosen === 'blank' || !newAgentLaunchesMayOpenChats(state.settings)) {
     return undefined
   }
+  const preferences = { ...saved, defaultTuiAgent: chosen }
   // Why: an unresolved owner is an unknown host, not the local machine.
   const target = parseAgentDetectionTargetKey(
     getContextualAgentDetectionTargetKeyForWorktree(state, worktreeId)

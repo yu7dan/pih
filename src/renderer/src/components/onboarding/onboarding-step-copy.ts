@@ -8,7 +8,7 @@ export const stepCopy = {
     get subtitle() {
       return translate(
         'components.onboarding.flow.welcome.subtitle',
-        'Pih starts with one main Pi conversation. Your workspace, artifacts, and shell commands stay beside it — no agent picker, no Chat-vs-Terminal fork.'
+        'Work with Pi in one calm conversation. Its edits, commands, and results land right beside it.'
       )
     }
   },

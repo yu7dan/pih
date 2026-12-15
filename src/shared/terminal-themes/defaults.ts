@@ -1,6 +1,33 @@
 import type { TerminalThemeMap } from './types'
 
 export const DEFAULT_TERMINAL_THEMES: TerminalThemeMap = {
+  // Pih's default dark terminal: the app's own near-black canvas, so an opened terminal reads as
+  // part of the desktop instead of a slate-blue window. ANSI colors follow Ghostty's palette.
+  'Pih Monochrome Dark': {
+    background: '#0a0a0a',
+    foreground: '#ededed',
+    cursor: '#ededed',
+    cursorAccent: '#0a0a0a',
+    selectionBackground: '#3d3d3d',
+    selectionForeground: '#ffffff',
+    black: '#1d1f21',
+    red: '#cc6666',
+    green: '#b5bd68',
+    yellow: '#f0c674',
+    blue: '#81a2be',
+    magenta: '#b294bb',
+    cyan: '#8abeb7',
+    white: '#c5c8c6',
+    brightBlack: '#666666',
+    brightRed: '#d54e53',
+    brightGreen: '#b9ca4a',
+    brightYellow: '#e7c547',
+    brightBlue: '#7aa6da',
+    brightMagenta: '#c397d8',
+    brightCyan: '#70c0b1',
+    brightWhite: '#eaeaea'
+  },
+
   // Most colors come from Ghostty. Orca raises dark selection contrast because Ghostty's
   // original #3e4451 blends into Codex-style gray instruction blocks.
   'Ghostty Default Style Dark': {
