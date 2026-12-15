@@ -1,13 +1,5 @@
 {
-  "title": "Reviewing & Shipping Code",
+  "title": "Review",
   "defaultOpen": true,
-  "pages": [
-    "diff-viewer",
-    "annotate-ai-diff",
-    "attribution",
-    "commit-push",
-    "github",
-    "linear",
-    "jira"
-  ]
+  "pages": ["index", "diff", "annotate", "commit-push"]
 }

@@ -1,0 +1,53 @@
+---
+title: Assistants and items
+description: 'Pi assistants (the Bots surface) carry a name, purpose, memory, items, and automations. They run on Pi, can be reached from chat or connectors, and stay a secondary layer.'
+---
+
+import { Callout } from '@/components/docs/prose'
+
+**Assistants** (the Bots surface; internal paths keep the `bots` name) are Pi companions with a name, a purpose, a memory, and automations. They run on Pi — the same single engine as the main conversation — and live in the sidebar's expandable Assistants section, not at the center of the app.
+
+## Create an assistant
+
+1. In the sidebar's **Assistants** section, choose **+** → **New assistant** (or start from a template).
+2. Give it a name and a picture.
+3. Describe what it is for in a sentence. You can also tell it in its first chat.
+4. Confirm the host that runs it. An assistant stays on the computer or host you pick, and uses Pi on that host.
+5. Choose **Create**.
+
+Each assistant lives in a folder on its host with its own memory in Markdown files you can read and edit.
+
+## Talk to an assistant
+
+- Select the assistant in the sidebar to open its chat and ask anything.
+- In any Pi chat, type `@` to mention an assistant and bring it into the conversation.
+- When it needs a decision, sign-in, or approval, the request waits under **Needs you** on the assistant's Home until you answer.
+- Working assistants can keep running through a Pih restart on supported macOS/Linux setups; chats on Windows or remote hosts end with the app.
+
+## Items
+
+**Items** are the assistant's tracked work: bugs, follow-ups, tasks, or anything waiting on a person or process. An item carries its links, comments, status, and assignee.
+
+- Items appear in the assistant's Home and in the Activity inbox.
+- Reassign an item to yourself or another assistant on the same host. Reassigning to an assistant wakes it with the handoff; assigning to yourself does not wake an assistant.
+- Items waiting on CI, review, or a deploy show **Waiting** with the reason instead of pretending to be active.
+
+## Assistants work with Pi
+
+When a task needs code changes, an assistant hands the work to Pi in its own workspace (a git worktree), so changes stay out of your checkout. Subtasks appear under the assistant or in the multi-task collaboration view, and pull requests come back to the assistant. See [Multi-task collaboration](/docs/assistants/collaboration).
+
+## Connectors and schedules
+
+Assistants can be reached from chat, schedules, and connectors you configure (for example Slack, GitHub, Linear). Connector availability depends on the host and your sign-in. Automations created by an assistant run Pi on a schedule or event; see [Automations](/docs/assistants/automations).
+
+## Where settings live
+
+Assistant settings (enable/disable, memory, connectors) are in Settings → Assistants. P5 is reframing the Bots/Assistants, Items, and automation surfaces as a calmer secondary layer with Pi wording; the features above exist on `main` today under the Bots implementation.
+
+<Callout title="Phase 2 status">
+  User-facing labels already say **Assistants / Pi 助手** in primary surfaces. Some internal routes,
+  fixture names, and persisted paths remain `bots` by design so existing assistant folders and data
+  keep working.
+</Callout>
+
+Next: [Automations](/docs/assistants/automations), [Multi-task collaboration](/docs/assistants/collaboration).

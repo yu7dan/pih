@@ -1,0 +1,46 @@
+---
+title: Workspaces overview
+description: 'Understand Pih’s workspace model: projects hold workspaces, git workspaces use real worktrees, folder workspaces skip git, and every workspace keeps its own tabs and Pi sessions.'
+---
+
+import { Callout } from '@/components/docs/prose'
+
+A **workspace** is one place to work: a checkout on disk, a set of tabs and split panes, and its Pi sessions. Workspaces belong to a **project** (a repository or folder). Pih never assumes every project is a git repository.
+
+## Projects and workspaces
+
+- **Git project:** Pih reads the repository's base ref (usually `origin/main`). New workspaces are real `git worktree` checkouts on their own branch. The primary checkout is also available as a workspace.
+- **Folder project:** a plain folder without git. Workspaces open directly in that folder; git-only features (worktree creation, branches, diffs against a base ref) stay hidden or explain why they are unavailable.
+- **Multi-repo project groups:** group related projects so one workspace card can span them when you need to work across repos.
+
+## What a workspace owns
+
+- **Tabs and panes:** Pi conversation tabs, editors, diffs, browsers, and real terminals in one saved layout.
+- **Pi sessions:** structured session transcripts and session-tree branches stored by Pi.
+- **Files and git state:** the file explorer, Source Control, and open buffers for that checkout.
+- **Quick commands and shared paths:** saved commands scoped globally or to the project; shared directories and files carried into new worktrees.
+
+## Sidebar
+
+The left sidebar keeps projects and workspaces quiet and scannable:
+
+- Workspaces show their branch, status glyphs (working, needs input, done, failed), and linked issue or review state.
+- Pin the workspaces you live in so they stay visible.
+- **Assistants** and **Automations** live as an expandable secondary section below projects.
+- Card style can switch between minimal and review-focused cards.
+
+## Remote workspaces
+
+A workspace can live on another machine:
+
+- **SSH host:** Pih manages a server on the SSH host on first connect; repos and folders live there while the UI stays local.
+- **Remote Pih Server:** Pih desktop or `pih serve` runs on a machine you control; clients (desktop, browser, phone) pair to it. Projects, worktrees, terminals, and agents keep running when your laptop sleeps.
+
+See [Remote hosts and servers](/docs/ecosystem/remote).
+
+## Related
+
+- [Worktrees](/docs/workspaces/worktrees) — isolation, shared paths, and cleanup.
+- [Tabs, panes, and splits](/docs/workspaces/tabs) — arranging the workspace.
+- [Files, editor, and source control](/docs/workspaces/files) — explorer, Monaco, git.
+- [Artifacts, diffs, and previews](/docs/workspaces/artifacts) — the results beside the conversation.

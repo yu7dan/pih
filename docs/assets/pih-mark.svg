@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <title>Pih</title>
+  <rect width="128" height="128" rx="28" fill="#0b0c0e" />
+  <svg x="16" y="16" width="96" height="96" viewBox="200 200 672 672" preserveAspectRatio="xMidYMid meet">
+    <g fill="none" stroke="#ffffff" stroke-width="112" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 300 770 V 292 H 566 C 698 292 770 358 770 460 C 770 562 698 628 566 628 H 300" />
+    </g>
+    <circle cx="742" cy="770" r="64" fill="#ffffff" />
+  </svg>
+</svg>

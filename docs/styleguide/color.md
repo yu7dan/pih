@@ -1,6 +1,6 @@
 # Color roles in detail
 
-Deep reference for [`docs/STYLEGUIDE.md`](../STYLEGUIDE.md#color). Values live in `src/renderer/src/assets/main.css` (`:root`, `.dark`); this file documents roles only.
+Deep reference for [`docs/STYLEGUIDE.md`](../STYLEGUIDE.md#color). Values live in `src/renderer/src/assets/main.css` (`:root`, `.dark`); theme presets live in `src/renderer/src/assets/themes/prism-palettes.css`; optical material tokens live in `src/renderer/src/assets/themes/prism-optics.css`. This file documents roles only.
 
 ## Role table
 
@@ -43,6 +43,16 @@ A common point of drift. Use these conventions for any list-style row (worktrees
 - **Keyboard-selected (cmdk highlight):** do **not** rely on flat `bg-accent` alone on light popover/dialog surfaces — light `--accent` is nearly identical to `--background`, so the cursor vanishes. Use the jump-palette recipe in `main.css` (`.jump-palette-item[data-selected='true']`): `color-mix` foreground into background plus an inset ring. Expose the mix as `--jump-palette-selection-surface` when nested cutouts (status pips) must match. The `data-selected` attribute is set by `cmdk` automatically.
 - **Persistent "current" / "active" row** (e.g. the worktree the user is viewing): also `bg-accent`, _plus_ a `data-current="true"` attribute so CSS or future styling can distinguish it from the cmdk highlight.
 - **Don't:** hardcode `bg-[#ededed]` / `bg-[#333333]` or invent a "selected" color. Mix from existing tokens (`foreground`/`background`/`accent`) so light/dark stay aligned.
+
+## Themes and the optical layer (P1, landed)
+
+Pih ships five selectable themes: **Pih Monochrome** (default) plus **Obsidian Dark**, **Warm Charcoal**, **Daylight Crystal**, and **Warm Alabaster** (adapted from Obsidian Prism, GPL-3.0-only, RMvdesi). A preset applies through `data-pih-theme` on the root and only paints while the document scheme matches its polarity; otherwise the renderer resolves to `monochrome`.
+
+- **Same roles, different values.** Presets override the semantic roles in this table (`--background`, `--card`, `--popover`, `--primary`, `--accent`, `--border`, `--ring`, sidebar/worktree/sidebar tokens, status and diff colors). Components never branch on theme id and never read `--pih-*` material tokens as a color source.
+- **Material tokens are separate.** Glass/frost, light edge, smoked surface, rim, and cut crystal use the `--pih-*` L2 tokens (`--pih-glass-*`, `--pih-light-edge*`, `--pih-smoked-*`, `--pih-rim-*`, `--pih-cut-*`, `--pih-focus-glow`) and the `.pih-*` utilities. They compose with semantic roles, not instead of them. See [components.md → Pih themes & optical materials](./components.md#pih-themes--optical-materials-p1).
+- **Contrast in every theme.** Check focus rings, selection, destructive, muted text, diff tints, and git decorations in all five presets, light and dark. Color is never the only signal.
+- **Accessibility fallbacks.** `prefers-reduced-transparency: reduce`, `:root[data-reduce-effects]`, and `:root[data-pih-reduced-transparency]` make glass surfaces solid (`var(--popover)`) and drop sheen, rims, and backdrop filters. Rims are single-hue gradients; no rainbow chrome.
+- **Plugin themes** keep working on top of the same semantic roles; a plugin app theme owns its own `--tab-bar`/`--popover` values and must still meet the contrast rules.
 
 ## Color mixing
 

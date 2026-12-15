@@ -1,48 +1,45 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import { RootProvider } from 'fumadocs-ui/provider/next'
+import { SITE_URL, SOURCE_REPO } from '@/lib/site'
 import './globals.css'
 
-const siteUrl = 'https://orca.dev'
-
 export const metadata: Metadata = {
-  title: 'Orca Docs — Agent Development Environment Documentation',
+  title: 'Pih Docs — Pi’s native desktop',
   description:
-    'Product documentation for Orca — the open-source Agent Development Environment (ADE) for running Claude Code, Codex, Gemini CLI, Cursor CLI, and other AI coding agents across isolated git worktrees.',
-  metadataBase: new URL(siteUrl),
-  applicationName: 'Orca',
-  authors: [{ name: 'Lovecast Inc. d/b/a Stably AI', url: 'https://stably.ai' }],
-  creator: 'Lovecast Inc. d/b/a Stably AI',
-  publisher: 'Lovecast Inc. d/b/a Stably AI',
+    'Documentation for Pih, the Pi-only native desktop workbench: Pi conversation, session tree, shell command cards, worktrees, artifacts, assistants, automations, multi-task collaboration, and themes.',
+  metadataBase: new URL(SITE_URL),
+  applicationName: 'Pih',
+  authors: [{ name: 'Pih Contributors', url: SOURCE_REPO }],
+  creator: 'Pih Contributors',
+  publisher: 'Pih Contributors',
   category: 'Developer Tools',
   icons: {
-    icon: '/docs/favicon.ico',
-    shortcut: '/docs/favicon.ico'
+    icon: '/docs/logo.svg',
+    shortcut: '/docs/logo.svg'
   },
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: `${siteUrl}/docs`,
-    siteName: 'Orca',
-    title: 'Orca Docs',
+    url: `${SITE_URL}/docs`,
+    siteName: 'Pih',
+    title: 'Pih Docs',
     description:
-      'Product documentation for Orca — the open-source Agent Development Environment (ADE) for AI coding agents.',
+      'Documentation for Pih, the Pi-only native desktop workbench built around one main Pi conversation and its artifacts.',
     images: [
       {
         url: '/docs/og',
         width: 1200,
         height: 630,
-        alt: 'Orca Docs'
+        alt: 'Pih Docs'
       }
     ]
   },
   twitter: {
     card: 'summary_large_image',
-    site: '@orca_build',
-    creator: '@orca_build',
-    title: 'Orca Docs',
+    title: 'Pih Docs',
     description:
-      'Product documentation for Orca — the open-source Agent Development Environment (ADE) for AI coding agents.',
+      'Documentation for Pih, the Pi-only native desktop workbench built around one main Pi conversation and its artifacts.',
     images: ['/docs/og']
   },
   robots: {
@@ -57,7 +54,7 @@ export const metadata: Metadata = {
     }
   },
   alternates: {
-    canonical: `${siteUrl}/docs`
+    canonical: `${SITE_URL}/docs`
   }
 }
 

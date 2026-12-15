@@ -1,0 +1,45 @@
+---
+title: Pi in Pih
+description: 'Pi is the single upstream coding agent Pih hosts over RPC. Learn how Pih runs Pi sessions, what it stores, and where Pi ends and Pih begins.'
+---
+
+import { Callout } from '@/components/docs/prose'
+
+Pih hosts [Pi](https://github.com/earendil-works/pi) 1.7.0 or later as its only agent engine. Pi runs as an upstream process; Pih talks to it over Pi's RPC protocol for structured sessions, and over the internal PTY for terminal-backed sessions and bots.
+
+## What Pi owns
+
+- The agent loop, model providers, and credentials you configure for Pi.
+- Tools (read, edit, bash, and Pi extensions), slash commands, and extension APIs.
+- Session files, branches, and the session tree (`set_leaf` / `set_label` on Pi 1.7.0+).
+- Context accounting: token usage, context window size, and thinking levels.
+
+## What Pih owns
+
+- The desktop shell: windows, menus, tray, notifications, and the command line (`pih`).
+- The structured conversation surface (Native Chat): transcript rendering, composer, steer/queue, approvals, Extension UI, inline visuals.
+- Workspaces: projects, git worktrees, folder workspaces, tabs, splits, session restore.
+- Artifacts: Monaco, `@pierre/diffs`, file explorer, Source Control, previews, diff annotations.
+- The secondary layer: assistants, items, automations, multi-task collaboration, remote hosts.
+- Themes, optical tokens, motion, and the Pi Ecosystem settings home.
+
+## Session lifecycle
+
+1. **Start** — Pi is launched in the workspace's directory, either as a structured RPC session or in a terminal-backed session.
+2. **Work** — Pi streams turns, tool calls, thinking, and shell results into the session.
+3. **Settle** — the session records a final state (done, needs input, failed, cancelled). Status comes from real Pi data, never inferred from silence.
+4. **Restore** — Pih restores the conversation and tab on restart; working chats resume automatically on new installs.
+
+## Compatibility
+
+- Pih requires Pi 1.7.0 or later. Session-tree actions (fork, rewind, labels) use the 1.7.0 tree RPC; older Pi builds keep a basic session without those actions.
+- Provider setup, model selection, skills, extensions, and prompts live under [Pi Ecosystem](/docs/ecosystem/pi-ecosystem).
+- Pi's own license and documentation apply to Pi itself. Pih does not claim ownership of Pi.
+
+<Callout title="Phase 2 status">
+  P2 motion primitives (stream ink-fade, spring tiers) and P3 composer optics (context vial, effort
+  cut-crystal, smooth caret) are landing on Phase 2 branches. The conversation and session features
+  described here exist on `main` today.
+</Callout>
+
+Next: [Pi conversation](/docs/pi/conversation), [Shell command cards](/docs/pi/shell), [Session tree](/docs/pi/session-tree).

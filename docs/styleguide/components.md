@@ -1,4 +1,4 @@
-# Component specs
+# Pih component specs
 
 Per-primitive detail behind [`docs/STYLEGUIDE.md`](../STYLEGUIDE.md#components). Read the section for the primitive you are adding or changing.
 
@@ -73,7 +73,7 @@ Tooltips exist to _name_ a control whose meaning isn't obvious from its appearan
 
 ## Icons
 
-Icons come from **`lucide-react`**. Don't import a second icon library.
+Icons come from **`lucide-react`**. Don't import a second icon library and don't port third-party brand artwork (including Google/Gemini/Anthropic/Claude art from Prism) into Pih UI. Pih's own mark lives at `resources/logo.svg` (app/tray art in `resources/`) and `docs/assets/pih-mark.svg` (docs).
 
 - **Default size:** `size-4`. `Button` auto-applies this to any `<svg>` it contains via `[&_svg:not([class*='size-'])]:size-4`, so most call sites don't need to set a size on the icon.
 - **`size-3` / `size-3.5`:** for metadata, captions, and dense list rows where `size-4` is too loud.
@@ -128,6 +128,31 @@ Springy but restrained; everything is CSS or a tiny compositor-only primitive, n
 - **Primitives (`src/renderer/src/components/ui/motion/`):** `SlidingIndicator` (active pill that tracks the active item with transform geometry), `Pressable` / `pressableClasses` (tactile press + spring release, composed into `Button`), `RollingCount` (per-digit odometer), `Skeleton` (shimmer placeholder), `SelectionBar` (batch-selection pill with rolling count), `SpringCollapse` (spring-eased `Collapse`), `useListReorderTransition` (View Transitions for drag/keyboard reorders).
 - **Rules:** animate `transform`/`opacity` only, keep controls under 320ms, never animate keyboard highlighters, and pause or drop endless loops offscreen (`data-animation-offscreen`, `data-row-offscreen`). Every motion primitive carries `data-motion` and an explicit `motion-reduce:` path; under reduced motion `RollingCount` renders plain final text and indicators snap to their final geometry.
 - **Shadows:** use the documented tokens — `shadow-floating`, `shadow-floating-glass`, `shadow-dialog`, `shadow-menu`, `shadow-palette` — instead of arbitrary `shadow-[…]` recipes.
+
+### P2 motion primitives (landing from `yu7dan/pih-phase2-p2`)
+
+P2 ports Obsidian Prism's damped-spring physics and motion tiers as pure Pih modules (GPL-3.0-only; see `docs/PRISM_ORIGIN.md`). Until the P2 branch merges, these live on that branch; after merge they are the default motion contract and replace ad-hoc springs/timing in components.
+
+- **Tiers (`lib/motion/tiers.ts`):** `off`, `subtle`, `standard` (default), `ultra`. `standard` allows named-surface springs and switches; `subtle` keeps state transitions only; `ultra` is opt-in for ambient/ripple/stream/caret; `off` keeps final states and color-only transitions. Reduced motion always resolves to `off` for movement.
+- **Springs (`lib/motion/spring.ts`, `animate.ts`, `glide.ts`):** presets `snappy`, `micro`, `indicator`, `default`, `gentle`, `bouncy` with stiffness/damping/mass; `springLinear()`, `animateSpring()`, `staggerSpring()`, `glideIndicator()`. CSS `linear()`/WAAPI only — never a new runtime animation dependency.
+- **React helpers (`components/ui/motion/use-motion-tier.ts`):** read/set tiers; `Pressable`, `SlidingIndicator`, `RollingCount`, `SpringCollapse`, `useListReorderTransition` consume the tier instead of hardcoded timing. Keep `data-motion` and explicit `motion-reduce:` paths.
+- **Ambient (`components/ambient/**`):** lazy canvas ripple/aura host for the home/conversation backdrop. Default ambient tier is `standard` rendered subtly; ripple/companions stay opt-in. Pauses offscreen/hidden, releases backing stores, exposes dispose, and is disabled under reduced motion/reduce effects.
+- **Stream fade & smooth caret (`lib/motion/stream-fade*.ts`, `smooth-caret*.ts`):** progressive ink fade for streaming Pi turns (never animate the whole transcript; reduced motion = instant text) and an optional composer caret controller (IME-safe, device-pixel snapped). Integration lands in P3/P4 surfaces.
+
+## Shell command cards (P3 contract, landing)
+
+Structured shell command cards are the primary shell surface. `NativeChatShellResultRow` / `NativeChatShellSurfaces` is the current baseline; P3 owns the shared card primitive and P4 renders timeline occurrences through it.
+
+- **Anatomy:** command line (monospace) → status pill (running / exit code / failed) → duration and summary → output body (streamed then final, stderr distinct, long logs clamped with expand/collapse) → actions: copy, cancel while running, dismiss, **Open in terminal / Switch to terminal**.
+- **Truthfulness:** status comes only from real exit code/output data; running state is neutral, failure names what failed. Never infer success from silence.
+- **Composer link:** `!` shell mode and the Shell pill author the same card. Composer-side shell controls live under `components/native-chat/composer/controls/`.
+- **Terminal policy:** the card's Open/Switch action is one of the documented entry points for the real terminal (also pane/session menu, command palette, shortcut, Settings → Terminal). The terminal itself keeps every PTY feature and is not a primary new-tab/onboarding entry.
+
+### Composer optics (P3, landing)
+
+- **Context vial:** replace/augment `NativeChatContextUsageRing` with a vial whose fill reflects actual Pi context usage and the real model context window (never hardcoded 512K). Keep an accessible ring/percent fallback; pause when hidden/reduced motion; 2D fallback preferred.
+- **Thinking / effort cut-crystal:** keep Pi's 7 thinking levels, keyboard cycle and width-stable labels; the cut-crystal/starfield is a material layer (use `--pih-cut-*`/`.pih-cut-crystal*`). Reduced motion shows the final state.
+- **Glass/light-edge composer:** use `.pih-glass*` + `.pih-light-edge` on the composer card only; blur never spreads to rows/lists. Optional smooth caret respects IME and reduced motion.
 
 ## Pih themes & optical materials (P1)
 

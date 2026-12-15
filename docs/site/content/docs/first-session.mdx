@@ -1,63 +1,48 @@
 ---
-title: Your first 3-agent session
-description: Go from an empty Orca window to three coding agents running in parallel across isolated git worktrees, reviewed and shipped in under five minutes.
+title: Start with Pi
+description: 'From an empty Pih window to a first Pi session: add a project, open a workspace, ask Pi to change something, review the diff, and ship it.'
 ---
 
-import { Callout, ImagePlaceholder } from '@/components/docs/prose'
+import { Callout } from '@/components/docs/prose'
 
-This is the single most important page in the docs. By the end you'll have three agents running in parallel on three different approaches to the same task, with one PR shipped.
+Pih is built around one main Pi conversation. This page walks from an empty window to a reviewed change in that conversation.
 
-<ImagePlaceholder
-  src="/docs/videos/orca-split-screen.mp4"
-  caption="Hero walkthrough — split pane with three agents, one per worktree"
-/>
+## 1. Add a project
 
-## 1. Add a repository
+Choose **Add project** in the sidebar and point Pih at a local git repository or a folder. Pih reads the repository's git state and picks its default branch as the **base ref** for new worktrees. Folder projects skip git worktrees and open as folder workspaces.
 
-Click **Add Repo** on the sidebar and point Orca at a local checkout. Orca reads the repo's git state and picks up your default branch as its **base ref** — the ref every new worktree branches from.
+## 2. Open a workspace
 
-You can change the base ref later under the repo's settings.
+Create a workspace for a task. Pih can create a git worktree on its managed branch, or you can open the project's primary checkout. The workspace opens with **Start with Pi**: a new Pi session in that workspace.
 
-## 2. Create a worktree
+- If you came from an issue or pull request, link it while creating the workspace so its status appears on the card.
+- Pick a **start-from** ref when you want to branch off something other than the base ref.
+- Existing workspaces restore their tabs, including real terminal tabs you opened earlier.
 
-Click the **+** next to the repo name. Type a task name ("fix-login-race" is fine — if you leave it blank, Orca names it after a marine creature).
+## 3. Ask Pi
 
-<ImagePlaceholder
-  src="/docs/videos/default-agent-opening.mp4"
-  caption="One-click workspace launcher — pick an agent or open an empty terminal. Customize the default in Settings."
-/>
+Type into the composer and send. Pi reads the workspace, edits files, runs commands through its shell tool, and streams the result into the transcript. While Pi works:
 
-The launcher opens with your **default agent** preselected (configurable under [Settings → Agents](/docs/settings)) or an empty terminal if you'd rather start cold. Pinned worktrees stand out in the sidebar so the ones you actually live in stay visible.
+- **Thinking** shows the reasoning level Pi is using (7 levels, from off to max). Cycle it from the composer or pick a level explicitly.
+- **Steer** injects a message into the running turn; **queue** saves a follow-up for when the turn ends. `Cmd/Ctrl+Enter` sends into the running turn.
+- Type `/` for Pi slash commands, `@` to reference files and folders, and `!` to run a shell command as a structured command card.
+- Approvals and questions from Pi or its extensions appear inline; Extension UI dialogs and widgets render inside the session.
 
-Pick a **start-from** ref. Most of the time this is your base ref (`origin/main`), but you can start from any branch or commit.
+## 4. Read the result
 
-Orca creates a real git worktree under its managed directory, checks out the branch, and opens it.
+When Pi finishes, its edits land beside the conversation:
 
-## 3. Pick an agent
+- **Diff** shows the change against the workspace's start-from ref with `@pierre/diffs`. Leave inline comments and send the batch back to Pi when something needs another pass.
+- **Files** opens the file explorer and Monaco editor; **Source Control** stages, commits, and pushes.
+- **Session tree** shows branches, fork, rewind, and labels when you want to explore an alternative without losing the main thread.
 
-Choose an agent in the workspace launcher, or open a terminal and use its **agent combobox**. Pick Claude Code, Codex, Cursor CLI, or any of the [supported agents](/docs/agents/supported). Orca launches the agent in the worktree with the correct working directory and forwards your subscription credentials; supported agents can also use [Chat UI](/docs/agents/native-chat) when you choose Chat during setup or in Settings.
+## 5. Ship it
 
-## 4. Race three agents on the same task
+Commit from Source Control, draft a pull request message from the diff, and send failing checks or review comments back to Pi in the same conversation. When the change is done, archive or delete the workspace; its worktree and branch are cleaned up with confirmation.
 
-Now repeat steps 2–3 twice more. You now have three worktrees:
-
-- `fix-login-race` → Claude Code
-- `fix-login-race-2` → Codex
-- `fix-login-race-3` → Cursor CLI
-
-Paste the same prompt into each. Three branches. Three diffs. Same prompt. Let them work.
-
-## 5. Watch all three agents
-
-Each worktree keeps its own pane layout, so switching worktrees swaps the whole view. Watch the sidebar's [status indicators](/docs/model/agents-sessions#state-indicators) to see which agent is working, done, or waiting on you, then jump to it from the sidebar or with `Cmd-J` (macOS) / `Ctrl-Shift-J` (Windows / Linux). Inside a worktree, drag a tab to a pane edge to split it — see [Tabs, panes & split layouts](/docs/model/tabs-panes-splits).
-
-## 6. Pick a winner, review the diff, ship it
-
-Once agents settle, open each worktree's diff view. Use [Annotate AI Diff](/docs/review/annotate-ai-diff) to leave inline comments and send them back to whichever agent got closest.
-
-Commit and push directly from Orca — see [Commit & push from Orca](/docs/review/commit-push). The other two worktrees can be deleted with one click; their branches go with them.
-
-<Callout title="That's it">
-  This flow — add → worktree → agent → watch → diff → ship — is the whole of Orca. Every other page
-  in these docs is a deeper look at one of those steps.
+<Callout title="That's the loop">
+  Open workspace → ask Pi → read the result beside the conversation → review and ship. Everything
+  else in Pih supports that loop, one layer down.
 </Callout>
+
+Next: [Pi conversation](/docs/pi/conversation), [Shell command cards](/docs/pi/shell), [Worktrees and workspaces](/docs/workspaces/worktrees), [Review a diff](/docs/review/diff).

@@ -3,28 +3,26 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
-import { Blocks, ChevronRight, Download, Menu, X } from 'lucide-react'
-import { DiscordIcon, GithubIcon, XIcon } from '@/components/icons/BrandIcons'
-import { cn } from '@/lib/class-names'
-import pluginsLinkStyles from './plugins-link.module.css'
+import { BookOpen, ChevronRight, Menu, X } from 'lucide-react'
+import { GithubIcon } from '@/components/icons/BrandIcons'
+import siteChrome from './site-chrome.json'
 
-const SITE_ORIGIN = 'https://orca.dev'
-const GITHUB_URL = 'https://github.com/stablyai/orca'
+const GITHUB_URL = siteChrome.header.social.github
+const PI_URL = siteChrome.header.social.pi
 
 const primaryLinks = [
-  { href: `${SITE_ORIGIN}/bots`, label: 'Bots', internal: false },
   { href: '/docs', label: 'Docs', internal: true },
-  { href: `${SITE_ORIGIN}/changelog`, label: 'Changelog', internal: false },
-  { href: `${SITE_ORIGIN}/enterprise`, label: 'Enterprise', internal: false }
+  { href: '/docs/install', label: 'Install', internal: true },
+  { href: '/docs/first-session', label: 'Start with Pi', internal: true },
+  { href: '/docs/pi/shell', label: 'Shell', internal: true }
 ] as const
 
-const socials = [
-  { href: 'https://discord.gg/fzjDKHxv8Q', label: 'Discord', Icon: DiscordIcon },
-  { href: 'https://x.com/orca_build', label: 'Follow on X', Icon: XIcon },
-  { href: GITHUB_URL, label: 'Star on GitHub', Icon: GithubIcon }
+const externalLinks = [
+  { href: GITHUB_URL, label: 'Pih on GitHub', kind: 'github' as const },
+  { href: PI_URL, label: 'Pi upstream', kind: 'pi' as const }
 ] as const
 
-export function DocsMobileSiteMenu({ formattedStars }: { formattedStars?: string }) {
+export function DocsMobileSiteMenu() {
   const [open, setOpen] = useState(false)
   const close = () => setOpen(false)
 
@@ -92,51 +90,17 @@ export function DocsMobileSiteMenu({ formattedStars }: { formattedStars?: string
                 </div>
 
                 <div className="flex-1 overflow-y-auto px-3 py-4">
-                  <div className="grid grid-cols-2 gap-2 px-1">
-                    <a
-                      href={`${SITE_ORIGIN}/plugins`}
-                      onClick={close}
-                      className={cn(
-                        pluginsLinkStyles.link,
-                        'inline-flex h-11 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-md bg-white/[0.04] px-3 text-[14px] font-medium tracking-[-0.005em] text-white/85 transition-colors hover:bg-white/[0.07] hover:text-white'
-                      )}
-                    >
-                      <Blocks className="size-3.5 shrink-0" aria-hidden="true" />
-                      Plugins
-                    </a>
-                    <a
-                      href={`${SITE_ORIGIN}/download`}
-                      onClick={close}
-                      className="inline-flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-md bg-primary px-3 text-[14px] font-medium tracking-[-0.005em] text-primary-foreground transition-colors hover:bg-white/90"
-                    >
-                      <Download className="size-4 shrink-0" aria-hidden="true" />
-                      Download
-                    </a>
-                  </div>
-
-                  <ul className="mt-4 space-y-0.5">
-                    {primaryLinks.map(({ href, label, internal }) => (
+                  <ul className="space-y-0.5">
+                    {primaryLinks.map(({ href, label }) => (
                       <li key={href}>
-                        {internal ? (
-                          <Link
-                            href={href}
-                            aria-current="page"
-                            onClick={close}
-                            className="flex min-h-12 items-center justify-between rounded-lg bg-white/[0.08] px-3 text-[15px] font-medium text-white"
-                          >
-                            {label}
-                            <ChevronRight className="size-4 text-white/30" aria-hidden="true" />
-                          </Link>
-                        ) : (
-                          <a
-                            href={href}
-                            onClick={close}
-                            className="flex min-h-12 items-center justify-between rounded-lg px-3 text-[15px] font-medium text-white/80 transition-colors hover:bg-white/[0.05] hover:text-white"
-                          >
-                            {label}
-                            <ChevronRight className="size-4 text-white/30" aria-hidden="true" />
-                          </a>
-                        )}
+                        <Link
+                          href={href}
+                          onClick={close}
+                          className="flex min-h-12 items-center justify-between rounded-lg px-3 text-[15px] font-medium text-white/80 transition-colors hover:bg-white/[0.05] hover:text-white"
+                        >
+                          {label}
+                          <ChevronRight className="size-4 text-white/30" aria-hidden="true" />
+                        </Link>
                       </li>
                     ))}
                   </ul>
@@ -144,7 +108,7 @@ export function DocsMobileSiteMenu({ formattedStars }: { formattedStars?: string
                   <div className="my-3 h-px bg-white/[0.08]" />
 
                   <ul className="space-y-0.5">
-                    {socials.map(({ href, label, Icon }) => (
+                    {externalLinks.map(({ href, label, kind }) => (
                       <li key={href}>
                         <a
                           href={href}
@@ -153,13 +117,12 @@ export function DocsMobileSiteMenu({ formattedStars }: { formattedStars?: string
                           onClick={close}
                           className="flex min-h-11 items-center gap-3 rounded-lg px-3 text-[14px] text-white/70 transition-colors hover:bg-white/[0.05] hover:text-white"
                         >
-                          <Icon className="size-4 shrink-0" />
+                          {kind === 'github' ? (
+                            <GithubIcon className="size-4 shrink-0" />
+                          ) : (
+                            <BookOpen className="size-4 shrink-0" />
+                          )}
                           {label}
-                          {href === GITHUB_URL && formattedStars ? (
-                            <span className="ms-auto text-[12px] tabular-nums text-white/60">
-                              {formattedStars}
-                            </span>
-                          ) : null}
                         </a>
                       </li>
                     ))}

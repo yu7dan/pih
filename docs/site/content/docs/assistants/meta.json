@@ -1,0 +1,5 @@
+{
+  "title": "Assistants & Automation",
+  "defaultOpen": true,
+  "pages": ["index", "automations", "collaboration"]
+}

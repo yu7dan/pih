@@ -1,0 +1,46 @@
+---
+title: Files, editor, and source control
+description: 'Browse workspaces with the file explorer, edit in Monaco with autosave and git blame, search files and contents, and stage, commit, and push from Source Control.'
+---
+
+import { Callout } from '@/components/docs/prose'
+
+The right sidebar holds the workspace tools that sit beside the Pi conversation: **Files**, **Source Control**, and **Session tree**.
+
+## File explorer
+
+- **Live tree:** external changes (for example from Pi) appear instantly. Directories sort first, then natural name order (`9`, `99`, `100`).
+- **Git status colors:** untracked, modified, staged, and ignored files use the git decoration tokens.
+- **Drag and drop:** drop files from Finder/Explorer into the tree or onto the conversation to add them to a prompt. SSH workspaces upload the file before completing the drop.
+- **Search:** filter names in the explorer, or open search for file names and contents. Scope a search to a folder with **Find in Folder**.
+- **Remote files:** right-click a remote file or folder to download it; reveal local files in Finder/Explorer.
+- **Sparse checkouts:** the tree is scoped to the checkout's directories.
+
+## Monaco editor
+
+Pih's code editor is Monaco — the same editor VS Code uses.
+
+- **Autosave:** files save on blur and after a short idle period. Before saving, Pih checks whether the file changed on disk; if it did, the changed-on-disk banner lets you compare, reload, keep your edits, or overwrite.
+- **Line endings and final newline:** new files follow the workspace host (LF on Linux/macOS/WSL, CRLF on Windows); override under Settings → General → Editor. Insert Final Newline is off by default.
+- **Format on save:** optional per-project formatter command; reads stdin and writes stdout. Formatters do not run on SSH-hosted files yet.
+- **Git blame:** inline blame annotations toggle under Settings → Editor; the status item opens the commit for the current line.
+- **Multi-cursor and navigation:** `Cmd/Ctrl+D` selects the next occurrence; `Cmd/Ctrl+Click` goes to definition where the language extension supports it; find/replace behaves like VS Code.
+- **Rich previews:** Markdown has a rich editor mode, images/PDFs/videos open in viewers, and HTML files can open a preview beside the editor.
+
+## Source Control
+
+- Changed files are grouped by staged/unstaged/untracked and feed the combined diff.
+- Stage, unstage, discard, and commit from the Source Control panel.
+- Commit signing and default base ref resolution live under Settings → Git.
+- Push and draft a pull request from the workspace; failing checks and review comments can be sent back to Pi as a prompt.
+
+## Search and previews
+
+- File name and content search run across the workspace, including remote workspaces.
+- Click a path in the Pi transcript or a terminal link to open it in the editor; if it is already open in a sibling tab, Pih activates that tab.
+
+## Related
+
+- [Artifacts, diffs, and previews](/docs/workspaces/artifacts)
+- [Review a diff](/docs/review/diff)
+- [Commit and push](/docs/review/commit-push)

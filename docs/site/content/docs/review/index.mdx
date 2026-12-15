@@ -1,0 +1,35 @@
+---
+title: Review overview
+description: 'Review Pi-generated changes seriously: read the combined diff, annotate exact lines, send one focused batch back to Pi, then commit, push, and open a pull request.'
+---
+
+import { Callout } from '@/components/docs/prose'
+
+Pih assumes you read diffs and care about commits. Review is a loop around the Pi conversation, not an afterthought.
+
+## The review loop
+
+1. **Read the diff** against the workspace's start-from ref. Switch the comparison base when a change sits on top of another branch.
+2. **Annotate exact lines** in the diff — single lines or ranges — and send the whole batch back to Pi as one line-anchored prompt.
+3. **Resolve and re-review.** Comments stay pinned across edits; unresolved notes roll into the next batch.
+4. **Commit and push** from Source Control, then draft a pull request from the diff. Send failing checks or review comments back to Pi in the same conversation.
+
+## Where review lives
+
+- **Diff tab / right sidebar:** combined and per-file diffs, file tree, image diffs, HTML preview, merge-conflict UI, whitespace markers, word wrap, collapsed unchanged regions.
+- **Session timeline:** Pi's changes, shell command cards, and result links sit in the turn that produced them.
+- **Source Control:** stage, unstage, discard, commit, and branch status.
+- **Session tree:** explore alternative branches without losing the reviewed thread.
+
+## Ground rules
+
+- **No overclaiming.** Review surfaces show what the diff actually contains; shell results show real exit codes; checks show real states.
+- **Calm material.** Diff and review surfaces use hairline cards and light-edge tokens only; no blur on scrolling rows, no motion on keyboard highlighters.
+- **Works on remote workspaces.** Diffs, annotations, commits, and pushes work on SSH and Remote Pih Server workspaces, not only local checkouts.
+
+## Related
+
+- [Diff viewer](/docs/review/diff)
+- [Annotate a diff](/docs/review/annotate)
+- [Commit, push, and pull requests](/docs/review/commit-push)
+- [Artifacts, diffs, and previews](/docs/workspaces/artifacts)

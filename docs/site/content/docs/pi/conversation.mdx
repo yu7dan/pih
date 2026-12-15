@@ -1,0 +1,60 @@
+---
+title: Pi conversation
+description: 'Use Pih’s structured Pi conversation: streaming turns, thinking levels, steer and queued follow-ups, slash commands, shell mode, Extension UI, approvals, and restore.'
+---
+
+import { Callout } from '@/components/docs/prose'
+
+The Pi conversation (internally, Native Chat) is Pih's primary surface. It talks to Pi over RPC, so the transcript is structured rather than a terminal screen: turns, reasoning, tool calls, shell cards, approvals, and extension UI are first-class objects.
+
+## Composer
+
+- **Send / stop:** Enter sends. While Pi is working, the same control stops the turn.
+- **Queue and steer:** with **Queue follow-ups** on (default), Enter queues a message above the composer for the end of the turn. Press `Cmd/Ctrl+Enter` to steer it into the running turn, or edit, delete, and reorder queued cards. Turn off **Queue follow-ups** under Settings → Chat to reverse the default. Failed turns hold the queue until you resume.
+- **Thinking:** Pi supports 7 thinking levels (off, minimal, low, medium, high, xhigh, max). Pick a level from the composer, or cycle with the keyboard. Labels stay width-stable so the controls do not jump.
+- **Slash commands:** type `/` to open Pi's slash menu — commands, skills, and session actions such as `/fork` on supported sessions.
+- **Shell mode:** start a prompt with `!` to run a shell command. Pih shows the Shell pill and renders the result as a [structured command card](/docs/pi/shell) instead of sending it to the model.
+- **Files and images:** type `@` to reference workspace files and folders, drag files from the explorer or desktop into the composer, or paste images. Attachments show as removable pills. Open an image to annotate it with numbered pins and notes before sending.
+- **Dictation:** press the dictation shortcut to speak the prompt. See [Settings](/docs/ecosystem/settings).
+- **Context:** the context control shows actual usage against the model's real context window. On P3, this becomes the optical context vial with an accessible ring/percent fallback; today the context ring and popover breakdown provide the same data.
+
+## Transcript
+
+- Streaming turns render progressively with tool calls, thinking rows, and markdown. Code blocks, Mermaid diagrams, and inline visuals follow the chat appearance settings.
+- Inline visuals let Pi draw charts, diagrams, and mockups inside a reply; open one in its own tab when you need room.
+- Select text in the transcript and choose **Add to chat** to quote it into the draft. Reply to a specific delivered message with **Reply**; the composer shows a reply strip.
+- `Cmd/Ctrl+F` searches stored chat history. Up/Down in an empty draft recalls prompts you sent.
+- Hover the last reply in a finished turn and choose **Fork from this response** to open a new chat beside the original with the conversation through that turn.
+
+## Approvals and questions
+
+Pi asks for permission or input through structured cards: approve once, approve for the session, or deny; answer a question with suggested replies or free text. Extension UI can also present dialogs and widgets:
+
+- **Extension UI status rail** shows non-modal extension notices and widget strips.
+- **Modal extension dialogs** appear as blocking approvals only when the extension asks for a decision.
+- **Composer prefill** lets an extension propose a draft you can edit before sending.
+
+Pih never approves on its own unless the current permission mode allows it. The existing permission mode stays with a chat when settings change.
+
+## Shell results in the timeline
+
+Pi's bash tool output appears as a structured command card in the turn: command, status/exit code, duration, output body, and actions. When you need an interactive shell, choose **Open in terminal** to hand the workspace to a real PTY pane. See [Shell command cards](/docs/pi/shell).
+
+## Session restore and resume
+
+- Closed tabs stay closed; working chats resume automatically after a restart on new installs. Existing profiles keep their choice under Settings → Chat → Behavior.
+- If automatic resume is off, Pih offers to resume interrupted structured chats when you reconnect; the status bar shows a **chats to resume** item.
+- Unsent drafts and attachments stay with the pane across disconnect/reconnect when the host can restore them.
+- Deleting a chat stops it; workers it started keep running (see [Multi-task collaboration](/docs/assistants/collaboration)).
+
+## Appearance
+
+Chat font, text size, code size, line height, width, and contrast live under Settings → Chat → Appearance. Turn on **Match terminal interface** to follow your terminal font and colors. The five Pih themes (Monochrome + four Prism-derived presets) map the chat tokens too.
+
+<Callout title="Phase 2 status">
+  P2 stream ink-fade and P3 smooth caret / context vial / effort cut-crystal compose into this
+  surface after their branches merge. Until then the baseline transcript, ring, and effort slider
+  remain fully usable.
+</Callout>
+
+Next: [Shell command cards](/docs/pi/shell), [Session tree](/docs/pi/session-tree), [Settings](/docs/ecosystem/settings).

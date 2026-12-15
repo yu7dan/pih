@@ -1,0 +1,48 @@
+---
+title: Remote hosts and servers
+description: 'Run Pih workspaces beyond your laptop: connect SSH hosts for repos and folders, or pair clients to a Remote Pih Server running on a machine you control.'
+---
+
+import { Callout } from '@/components/docs/prose'
+
+Pih is local-first, but workspaces can live on other machines you control. There are two remote modes; both use the same Pih UI, Pi engine, and CLI surface.
+
+## At a glance
+
+| Mode                  | Where files and Pi run                       | Best for                                                                        |
+| --------------------- | -------------------------------------------- | ------------------------------------------------------------------------------- |
+| **Local**             | Your desktop                                 | Day-to-day work                                                                 |
+| **SSH host**          | A machine you reach over SSH                 | Dev boxes, GPU hosts, always-on VPS                                             |
+| **Remote Pih Server** | A machine running Pih desktop or `pih serve` | Persistent runtime, paired browser/phone clients, jobs that outlive your laptop |
+
+Pih does not sell managed hosting or provision cloud VMs. Remote modes always use machines you control.
+
+## SSH hosts
+
+1. Add the host under Settings → SSH.
+2. Test the connection. Git must be available on the host for git worktrees; folder workspaces work without it.
+3. Create a workspace and pick the host under **Run on**.
+
+On first connect, Pih sets up its managed server on the host so a missing Node version or build tool does not block the connection. Agents, git, and terminals run on the remote host; the editor, diff, and conversation UI stay on your laptop. SSH workspaces keep terminal parity: shells, splits, search, links, and quick commands behave like local ones. Browser traffic can be routed through the SSH host when the workspace's browse setting says so.
+
+## Remote Pih Servers
+
+A Remote Pih Server is Pih running on a machine you control — an old laptop, a Mac mini, a home server, or a VPS. The server owns projects, worktrees, terminals, and Pi processes; clients are the UI.
+
+- Start it from the Pih desktop app on that machine, or headlessly with `pih serve [--port <port>] [--bind <ip>] [--project-root <path>]`.
+- Pair a laptop, browser client, or phone under Settings → Remote Pih Servers → Share this computer / Add Remote Pih Server.
+- The server keeps working when your laptop sleeps; reconnect from any paired client.
+- Workspaces on a paired server show server state and history from the host that runs them.
+- On Windows hosts, WSL distributions can run the Pih server when you enable that in Settings → Remote Pih servers.
+
+## Security and trust
+
+- Pairing establishes persistent access to the selected host; treat a pairing link like a credential and revoke devices you no longer use.
+- The paired desktop/server remains the source of truth for sessions, files, and credentials. Provider credentials stay on the host that runs Pi.
+- Pih never escalates privileges for you; headless `pih serve` runs as the user you start it with.
+
+## Related
+
+- [Workspaces overview](/docs/workspaces)
+- [Pih CLI](/docs/ecosystem/cli)
+- [Settings](/docs/ecosystem/settings)

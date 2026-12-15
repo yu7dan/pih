@@ -1,0 +1,71 @@
+---
+title: Automations
+description: 'Schedule Pi tasks with cron or RRULE triggers, watch events like pull requests, add prechecks, and inspect run history from the app or the pih CLI.'
+---
+
+import { Callout } from '@/components/docs/prose'
+
+Automations run a Pi prompt on a schedule or event so recurring triage, review, and maintenance start without opening a workspace by hand. Author them in the app or from the `pih automations` CLI.
+
+## Triggers
+
+- **Schedule presets:** hourly, daily, weekdays, weekly.
+- **Cron:** standard 5-field expressions.
+- **RRULE:** hourly/daily/weekly rules built from `FREQ`, `BYDAY` (weekly only), `BYHOUR` (daily/weekly), and `BYMINUTE`. Other parts such as `INTERVAL` or `COUNT` are refused.
+- **Timezone:** optional IANA timezone; otherwise the runtime default.
+- **Events:** watch a pull request or repository event where a connector or watcher supports it (for example `pih automations watch-pr`).
+
+## Target
+
+An automation runs in one of two targets:
+
+- **Repository:** each run creates or selects a workspace in the repository.
+- **Existing workspace:** run inside an active worktree or folder workspace, including `active` for the current shell directory.
+
+Omitting both resolves the enclosing workspace from the shell directory when possible.
+
+## Prechecks
+
+Add a precheck command to decide whether a scheduled run should happen at all:
+
+```bash
+pih automations create \
+  --name "Weekday triage" \
+  --trigger weekdays \
+  --time 09:00 \
+  --precheck "gh pr list --json number -q .[0].number" \
+  --prompt "Triage open PRs and summarize blockers" \
+  --provider pi \
+  --repo my-repo \
+  --disabled \
+  --json
+```
+
+Exit code `0` continues; any other exit, error, or timeout skips the run. Set the limit with `--precheck-timeout` (default 60 seconds). Skipped runs appear in run history with status `skipped_precheck`.
+
+## Create with the CLI
+
+```bash
+pih automations create \
+  --name "Nightly status" \
+  --trigger "0 18 * * 1-5" \
+  --prompt "Summarize today's changes" \
+  --provider pi \
+  --workspace active \
+  --disabled
+```
+
+Start with `--disabled` while you tune the prompt and target, then enable it from the app or CLI. Use `pih automations runs --id <automationId> --json` to inspect runs.
+
+## Run history and control
+
+- The Automations page lists scheduled and triggered automations, their next run, and history.
+- Pause or resume an automation from the app or CLI.
+- Run history records status, start/end time, target workspace, and output location.
+- Runs on a remote Pih Server keep running on that server; the app shows the same history.
+
+## Related
+
+- [Assistants](/docs/assistants)
+- [Multi-task collaboration](/docs/assistants/collaboration)
+- [CLI](/docs/ecosystem/cli)

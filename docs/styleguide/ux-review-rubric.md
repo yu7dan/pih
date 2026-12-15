@@ -1,6 +1,6 @@
 # Screen UX review rubric
 
-Use this rubric when reviewing any Orca IDE screen, screenshot, or prototype, and when polishing a whole screen or flow. Core rules: [`docs/STYLEGUIDE.md`](../STYLEGUIDE.md#ux-rules). A good review names the highest-impact friction first, then gives concrete changes the implementer can make.
+Use this rubric when reviewing any Pih screen, screenshot, or prototype, and when polishing a whole screen or flow. Core rules: [`docs/STYLEGUIDE.md`](../STYLEGUIDE.md#ux-rules) and the [Pi-first hierarchy](../STYLEGUIDE.md#pi-first-hierarchy). A good review names the highest-impact friction first, then gives concrete changes the implementer can make.
 
 ## Review output format
 
@@ -12,6 +12,9 @@ Use this rubric when reviewing any Orca IDE screen, screenshot, or prototype, an
 
 ## What to judge
 
+- **Pi-first hierarchy:** does one main Pi conversation plus its artifacts own the screen? Are assistants, automations, multi-task collaboration, and settings clearly secondary/expandable? Does home/landing lead with **Start with Pi** instead of a terminal, agent picker, or Chat/Terminal fork? Are shell results structured command cards with an explicit, secondary **Open in terminal** path?
+- **Voice and terminology:** Pi is the agent, Pih is the product, Shell is the command surface, Terminal is the on-demand PTY. No Orca product copy, no removed-agent names, no banned hype words, no overclaiming pending work as done.
+- **Theme and optics:** does the screen hold up in Pih Monochrome and the four Prism-derived presets (light/dark parity, contrast, focus rings)? Are glass/rims/cut-crystal confined to floating surfaces and the composer, with solid fallbacks under reduced transparency/motion?
 - **Progressive disclosure:** keep high-frequency actions visible and prominent. Move low-frequency actions out of the common pointer path into menus, overflow controls, detail drawers, or advanced sections. Do not make menus so long that the user has to scan unrelated actions; group or split them when they grow.
 - **Action hierarchy:** the primary action must be obvious through placement, size, and `default` button styling. Put high-frequency actions at the top of menus and in the most reachable toolbar positions. Secondary and rare actions should not compete with the primary action.
 - **Click count:** remove unnecessary intermediate steps. Common workflows should complete in 1-2 actions when the app already has enough information to proceed.

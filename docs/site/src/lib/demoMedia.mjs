@@ -1,8 +1,8 @@
 /**
- * Demo animations resolve from Cloudflare R2 (https://media.orca.dev/docs by default,
- * overridable via NEXT_PUBLIC_DOCS_MEDIA_BASE) so heavy video binaries stay out of git.
+ * Demo animations resolve from NEXT_PUBLIC_DOCS_MEDIA_BASE when configured so heavy video
+ * binaries stay out of git; otherwise the clip path is used as-is.
  */
-const DEFAULT_DEMO_MEDIA_BASE = 'https://media.orca.dev/docs'
+const DEFAULT_DEMO_MEDIA_BASE = ''
 
 function getMediaBase() {
   const configured = process.env.NEXT_PUBLIC_DOCS_MEDIA_BASE?.trim()
@@ -17,9 +17,11 @@ function getClipBasename(src) {
 }
 
 export function posterFor(src) {
-  return `${getMediaBase()}/posters/${getClipBasename(src)}.jpg`
+  const base = getMediaBase()
+  return base ? `${base}/posters/${getClipBasename(src)}.jpg` : src
 }
 
 export function videoFor(src) {
-  return `${getMediaBase()}/videos/${getClipBasename(src)}.mp4`
+  const base = getMediaBase()
+  return base ? `${base}/videos/${getClipBasename(src)}.mp4` : src
 }

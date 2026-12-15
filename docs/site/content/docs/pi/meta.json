@@ -1,0 +1,5 @@
+{
+  "title": "Pi",
+  "defaultOpen": true,
+  "pages": ["index", "conversation", "shell", "session-tree"]
+}

@@ -1,0 +1,44 @@
+---
+title: Artifacts, diffs, and previews
+description: 'Results live beside the Pi conversation: diffs with @pierre/diffs, Monaco previews, file and image viewers, session documents, and shareable artifacts.'
+---
+
+import { Callout } from '@/components/docs/prose'
+
+Conversation and artifacts are the two halves of the primary surface. When Pi changes code, the result should land next to the conversation that produced it — a diff, a file, a preview, or a published artifact.
+
+## Diffs
+
+- **Diff viewer:** `@pierre/diffs` renders changes against the workspace's start-from ref with combined and per-file views.
+- **Features:** line numbers for both sides, image diffs (side-by-side, swipe, onion skin), HTML preview for web files, merge-conflict resolution UI, whitespace markers, word wrap, and collapsible unchanged regions.
+- **Scoping:** compare against the start-from ref, another branch, or a specific commit from the diff toolbar.
+- **File tree:** combined diffs can show a resizable file tree beside the hunks.
+
+## Previews
+
+- Open Markdown, images, PDFs, audio/video, and HTML files in viewers beside the editor.
+- HTML files can open a preview to the side, including over SSH and paired remote hosts where supported.
+- Inline visuals from Pi (charts, diagrams, mockups) open in a tab or in the transcript.
+
+## Artifacts
+
+Published HTML or Markdown artifacts appear in the Artifacts page with their source workspace and share links. Publishing follows Settings → Artifacts → **Allow publishing public artifact links** (on by default for new profiles). Sign-in via the Pih CLI account flow is required to publish; old links stay until deleted.
+
+## Session documents and notes
+
+- Notes, session documents, and checkpoints live with the workspace so they restore with it.
+- File previews and pinned artifacts stay linked back to the producing turn or workspace.
+
+## Performance rules
+
+Diff and artifact surfaces are deliberately calm: no heavy motion, no blur on scrolling rows, and light-edge material only on cards. Reduced motion and reduced transparency keep them static and readable.
+
+## Phase 2
+
+P4 polishes artifact and diff surfaces with the P1 lighting/material tokens and P2 motion primitives (spring collapse, focus rings) after those branches merge. The diff viewer, previews, and artifacts page described here exist on `main` today.
+
+## Related
+
+- [Files, editor, and source control](/docs/workspaces/files)
+- [Review a diff](/docs/review/diff)
+- [Annotate a diff](/docs/review/annotate)
