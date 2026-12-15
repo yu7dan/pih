@@ -21,6 +21,7 @@ import type {
 } from './native-chat-transcript-scroll-types'
 import type { NativeChatAlignEdge } from '../virtualization/use-native-chat-viewport-align'
 import { nextKeyedTranscriptState } from '../keyed-transcript-state'
+import { useNativeChatFollowGlide } from './native-chat-follow-glide'
 
 export function useNativeChatTranscriptScroll({
   scrollRef,
@@ -60,6 +61,7 @@ export function useNativeChatTranscriptScroll({
   const isVisibleRef = useRef(isVisible)
   const previousIsVisibleRef = useRef(isVisible)
   const previousDistanceFromEndRef = useRef(Number.POSITIVE_INFINITY)
+  const followGlide = useNativeChatFollowGlide(contentRef, scrollRef, transcriptKey)
 
   const syncScrollState = useCallback((): ScrollGeometry | null => {
     const element = scrollRef.current
@@ -125,6 +127,7 @@ export function useNativeChatTranscriptScroll({
       }
       const previous = previousGeometryRef.current
       const programmatic = consumeProgrammaticScroll(event.nativeEvent, previous)
+      followGlide.observe(geometry, followingRef.current)
       observeForwardedMovement(geometry, programmatic)
       const wasFollowing = followingRef.current
       const settling = isAlignPending()
@@ -159,6 +162,7 @@ export function useNativeChatTranscriptScroll({
     [
       clearForwardedScroll,
       consumeProgrammaticScroll,
+      followGlide,
       isAlignPending,
       observeForwardedMovement,
       onLeaveEnd,
