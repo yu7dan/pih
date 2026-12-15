@@ -22,6 +22,12 @@ export function NativeChatShellResult(): React.JSX.Element | null {
       result={shell.result}
       running={shell.running}
       onDismiss={shell.dismiss}
+      {...(shell.cancel ? { onCancel: shell.cancel } : {})}
+      {...(shell.openTerminal ? { onOpenTerminal: shell.openTerminal } : {})}
+      {...(shell.terminalAction ? { terminalAction: shell.terminalAction } : {})}
+      startedAt={shell.startedAt ?? null}
+      finishedAt={shell.finishedAt ?? null}
+      cancelled={shell.cancelled}
     />
   )
 }

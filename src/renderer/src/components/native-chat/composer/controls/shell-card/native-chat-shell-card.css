@@ -1,0 +1,44 @@
+/* Ported from Obsidian Prism (https://github.com/RMvdesi/obsidian-prism)
+ * Copyright (C) 2026 RMvdesi — GPL-3.0-only.
+ * Modified for Pih on 2026-12-15: shell command card material uses Pih's P1 smoked/light-edge
+ * tokens; Prism host selectors and brand marks dropped.
+ * Source: style.css (smoked panel and light-edge recipes).
+ */
+
+.nc-shell-card {
+  background-image: var(--pih-smoked-sheen, none);
+}
+
+.nc-shell-card[data-shell-status='running'] .nc-shell-card-log {
+  position: relative;
+}
+
+.nc-shell-card[data-shell-status='running'] .nc-shell-card-live-dot {
+  animation: nc-shell-card-pulse 1.1s ease-in-out infinite;
+}
+
+@keyframes nc-shell-card-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nc-shell-card[data-shell-status='running'] .nc-shell-card-live-dot {
+    animation: none;
+  }
+}
+
+:root[data-motion-tier='off'] .nc-shell-card .nc-shell-card-live-dot {
+  animation: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .nc-shell-card {
+    background-image: none;
+  }
+}
