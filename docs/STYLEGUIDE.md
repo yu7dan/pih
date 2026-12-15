@@ -117,10 +117,17 @@ Springy but restrained; everything is CSS or a tiny compositor-only primitive, n
 
 - **Tokens (on `main`):** `--motion-duration-fast` (120ms), `--motion-duration-base` (180ms), `--motion-duration-slow` (280ms); `--motion-ease-out`, `--motion-ease-in-out`, `--motion-ease-spring-soft`, `--motion-ease-spring-pop`.
 - **Primitives (on `main`):** `SlidingIndicator`, `Pressable` / `pressableClasses`, `RollingCount`, `Skeleton`, `SelectionBar`, `SpringCollapse`, `useListReorderTransition` under `components/ui/motion/`.
-- **P2 motion contract (landed on `main`; full Prism defaults in 2.1):** damped-spring solver and presets (`snappy`, `micro`, `indicator`, `default`, `gentle`, `bouncy`) in `lib/motion/spring.ts`; motion and ambient tiers `off` / `subtle` / `standard` / `ultra` with document attributes and `useMotionTier`; ambient ripple/aura engine in `components/ambient/` (default `ultra` with the full Prism palette, opt-out tiers); stream ink-fade controller for streaming Pi turns; default-on smooth caret; all reduced-motion, reduce-effects, offscreen-pause and dispose aware. Prefer the P2 helpers for springs, ambient, stream fade, and caret instead of writing local copies. No `framer-motion` or other new dependency.
+- **P2 motion contract (landed on `main`; full Prism defaults in 2.1):** damped-spring solver and presets (`snappy`, `micro`, `indicator`, `default`, `gentle`, `bouncy`) in `lib/motion/spring.ts`; motion and ambient tiers `off` / `subtle` / `standard` / `ultra` with document attributes and `useMotionTier`; ambient ripple/aura engine in `components/ambient/` (default `ultra` with the full Prism palette, opt-out tiers); stream-fade primitive (not used for transcripts — see Streaming below); default-on smooth caret; all reduced-motion, reduce-effects, offscreen-pause and dispose aware. Prefer the P2 helpers for springs, ambient, stream fade, and caret instead of writing local copies. No `framer-motion` or other new dependency.
 - **Rules:** animate `transform`/`opacity` only, keep controls under 320ms, never animate keyboard highlighters, no hover bounce on list rows, no persistent rainbow chrome. Every animation carries `motion-reduce:`; under reduced motion the final state is shown and movement is off. Ambient canvases pause offscreen/hidden and release backing stores.
 - **Pixel companions (on by default):** Pi's companion perches on the top edge of the chat dock (`CompanionPerchAnchor`), at 2px cells — where you work with Pi, not floating over app chrome. Opt out in Settings → Companions; click-through; respects reduced motion. Only Pih-original or provenance-audited art may ship (Prism-derived pixel rig recorded in `PRISM_ORIGIN.md`).
 - **Ambient glyph field:** lives on landing, onboarding and empty split-pane landings — the moments with nothing to read. Never mount it behind working surfaces (chat transcript, settings, workspace chrome).
+
+### Streaming replies
+
+- The reveal steps on every frame the clock allows (block-by-block rendering keeps a step cheap; the clock backs off by measured cost). Never batch text on the 60 ms arrival cadence — that reads as stutter.
+- New words fade through their own spans with a continuous color transition. Never fade text in discrete opacity buckets, and never re-fade text that is already on screen when markdown changes shape.
+- A following transcript pins the scroll to the end and glides the drawn content into place (`native-chat-follow-glide.ts`); reduced motion pins without the glide.
+- Measure changes with `node config/scripts/design-qa/cdp-hidden-screenshots.mjs --only stream-probe,stream-probe-bot` (frame gaps, per-frame growth, re-created text, visual jumps).
 
 ### Material hierarchy (where Prism optics go)
 
