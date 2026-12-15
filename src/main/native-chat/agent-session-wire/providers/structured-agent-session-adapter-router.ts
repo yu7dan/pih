@@ -4,6 +4,7 @@ import type { AgentChatPermissionChoice } from '../../../../shared/agent-launch/
 import type { AgentSessionJournalIdentity } from '../../../../shared/agent-session/journal/agent-session-journal-identity'
 import type { AgentSessionExecutionLocation } from '../../../../shared/agent-session/lifecycle/agent-session-record'
 import type { StructuredAgentSessionAdapter as Adapter } from './structured-agent-session-adapter'
+import { routerShellMethods } from './structured-agent-session-router-shell'
 import type { StructuredAgentSessionAcquisitionReceipt } from '../startup/structured-agent-session-startup-attempt-contract'
 import type {
   StructuredAgentRegistration,
@@ -213,6 +214,11 @@ export class StructuredAgentSessionAdapterRouter implements Adapter {
   sessionTree: NonNullable<Adapter['sessionTree']> = (input) =>
     this.liveOwnerOrNull(input.sessionId)?.sessionTree?.(input) ??
     Promise.resolve({ ok: false, reason: 'not-live' })
+
+  private readonly shell = routerShellMethods((sessionId) => this.liveOwnerOrNull(sessionId))
+  runShell = this.shell.runShell
+  abortShell = this.shell.abortShell
+  shellStatus = this.shell.shellStatus
 
   readCommands: NonNullable<Adapter['readCommands']> = (sessionId) =>
     this.liveOwnerOrNull(sessionId)?.readCommands?.(sessionId)
