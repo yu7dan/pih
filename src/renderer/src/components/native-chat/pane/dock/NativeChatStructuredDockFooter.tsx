@@ -5,6 +5,7 @@ import { NativeChatComposer } from '../../composer/NativeChatComposer'
 import type { NativeChatComposerHandle } from '../../composer/native-chat-composer-types'
 import { NativeChatInstallSlot } from '../../host-access/NativeChatInstallSlot'
 import type { NativeChatStructuredViewProps } from '../../native-chat-view-types'
+import { useNativeChatShellTerminalActionForWorkspace } from '../../composer/controls/shell-card/use-native-chat-shell-terminal-action'
 import { NativeChatDockStandaloneJoinedCardSlot } from './native-chat-dock-joined-card'
 import { NativeChatExtensionUiStatusRail } from '../../extension-ui/NativeChatExtensionUiStatusRail'
 import { NativeChatExtensionUiWidgetStrip } from '../../extension-ui/NativeChatExtensionUiWidgetStrip'
@@ -47,6 +48,7 @@ export function NativeChatStructuredDockFooter({
   notices: ComposerProps['notices']
   messages: NonNullable<ComposerProps['recallSource']>['messages']
 }): React.JSX.Element {
+  const shellTerminal = useNativeChatShellTerminalActionForWorkspace(pane.worktreeId, pane.groupId)
   const extensionUi = useNativeChatExtensionUi({
     sessionId: pane.sessionId,
     composerRef,
@@ -79,6 +81,12 @@ export function NativeChatStructuredDockFooter({
           steerHead={steerHead}
           structuredTransport={transport}
           notices={notices}
+          {...(shellTerminal
+            ? {
+                onSwitchToTerminal: shellTerminal.onOpenTerminal,
+                shellTerminalAction: shellTerminal.terminalAction
+              }
+            : {})}
           recallSource={{ messages, withoutImageMarkers: true }}
         />
       ) : null}

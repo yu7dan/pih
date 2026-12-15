@@ -27,6 +27,7 @@ export type NativeChatBridgeViewProps = {
 export type NativeChatStructuredViewProps = {
   mode: 'structured'
   tabId: string
+  worktreeId?: string
   groupId?: string
   sessionId: string
   target: RuntimeClientTarget

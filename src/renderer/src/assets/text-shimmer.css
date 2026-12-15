@@ -157,19 +157,19 @@
 }
 
 /* Pih motion primitives: streaming ink fade (CSS highlights, zero wrapper nodes). */
-:root::highlight(pih-stream-f0) {
+[data-native-chat-root] ::highlight(pih-stream-f0) {
   color: color-mix(in srgb, var(--foreground, currentColor) 18%, transparent);
 }
-:root::highlight(pih-stream-f1) {
+[data-native-chat-root] ::highlight(pih-stream-f1) {
   color: color-mix(in srgb, var(--foreground, currentColor) 42%, transparent);
 }
-:root::highlight(pih-stream-f2) {
+[data-native-chat-root] ::highlight(pih-stream-f2) {
   color: color-mix(in srgb, var(--foreground, currentColor) 66%, transparent);
 }
-:root::highlight(pih-stream-f3) {
+[data-native-chat-root] ::highlight(pih-stream-f3) {
   color: color-mix(in srgb, var(--foreground, currentColor) 85%, transparent);
 }
-:root::highlight(pih-stream-f4) {
+[data-native-chat-root] ::highlight(pih-stream-f4) {
   color: color-mix(in srgb, var(--foreground, currentColor) 94%, transparent);
 }
 
@@ -239,11 +239,11 @@
     animation: none !important;
     transition: none !important;
   }
-  :root::highlight(pih-stream-f0),
-  :root::highlight(pih-stream-f1),
-  :root::highlight(pih-stream-f2),
-  :root::highlight(pih-stream-f3),
-  :root::highlight(pih-stream-f4) {
+  [data-native-chat-root] ::highlight(pih-stream-f0),
+  [data-native-chat-root] ::highlight(pih-stream-f1),
+  [data-native-chat-root] ::highlight(pih-stream-f2),
+  [data-native-chat-root] ::highlight(pih-stream-f3),
+  [data-native-chat-root] ::highlight(pih-stream-f4) {
     color: inherit;
   }
 }

@@ -31,6 +31,9 @@ import {
 import { NativeChatExpandable } from '../../messages/disclosure/NativeChatExpandable'
 import { useNativeChatDisclosure } from '../../messages/disclosure/native-chat-disclosure-store'
 import { NativeChatToolOutput } from './NativeChatToolOutput'
+import { NativeChatShellCard } from '../../composer/controls/shell-card'
+import { useNativeChatShellTerminalAction } from '../../composer/controls/shell-card/native-chat-shell-terminal-context'
+import { agentJournalToolCallLifecycle } from '../../../../../../shared/agent-session/journal/agent-journal-tool-call-lifecycle'
 
 const TARGET_CLASS =
   'min-w-0 truncate text-chat-foreground transition-colors group-hover/tool-line:text-chat-foreground-strong'
@@ -88,6 +91,7 @@ export function NativeChatToolLine({
   disclosureKey?: string
 }): React.JSX.Element | null {
   const t = useTranslate()
+  const shellTerminal = useNativeChatShellTerminalAction()
   const { open: expanded, setOpen: setExpanded } = useNativeChatDisclosure(disclosureKey, false)
 
   const view = useMemo(
@@ -115,6 +119,10 @@ export function NativeChatToolLine({
   // A call opens to its output; its arguments are the row's own words, bar a shortened command.
   const fullCommand = label?.commandDetail ?? null
   const commandAlone = label?.command === true && label.verb !== null && label.target.length > 0
+  const shellCommand = commandRow
+    ? (label?.fullCommand ?? fullCommand ?? label?.target ?? null)
+    : null
+  const callLifecycle = isCall ? agentJournalToolCallLifecycle(block) : null
 
   return (
     <div>
@@ -180,15 +188,33 @@ export function NativeChatToolLine({
       </button>
       {hasDetail ? (
         <NativeChatExpandable open={expanded}>
-          {/* Timeline seam: when P3 publishes the shared shell command card, command rows render it
-              here in place of this detail body; the row's disclosure and verbs stay ours. */}
-          <ToolLineDetail
-            block={block}
-            body={body}
-            fullCommand={fullCommand}
-            commandLanguage={label?.commandLanguage ?? null}
-            results={results}
-          />
+          {commandRow && shellCommand ? (
+            <div className="ml-5 py-1">
+              <NativeChatShellCard
+                command={shellCommand}
+                output={body?.output ?? ''}
+                exitCode={isCall && Number.isSafeInteger(block.exitCode) ? block.exitCode : null}
+                ok={!failed}
+                running={callLifecycle === 'running'}
+                cancelled={callLifecycle === 'interrupted'}
+                durationMs={isCall ? (block.durationMs ?? null) : null}
+                {...(shellTerminal
+                  ? {
+                      onOpenTerminal: shellTerminal.onOpenTerminal,
+                      terminalAction: shellTerminal.terminalAction
+                    }
+                  : {})}
+              />
+            </div>
+          ) : (
+            <ToolLineDetail
+              block={block}
+              body={body}
+              fullCommand={fullCommand}
+              commandLanguage={label?.commandLanguage ?? null}
+              results={results}
+            />
+          )}
         </NativeChatExpandable>
       ) : null}
     </div>

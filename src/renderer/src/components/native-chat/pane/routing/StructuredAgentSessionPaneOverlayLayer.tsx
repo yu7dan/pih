@@ -16,6 +16,7 @@ import { NativeChatHostOutageOwner } from '../../host-access/native-chat-host-ou
 import { NativeChatPaneLifetime } from '../ownership/native-chat-pane-lifetime'
 import { isStructuredTab } from '../../../../../../shared/agent-session/view/structured-agent-session-tab'
 import { NativeChatViewTabContext } from '../ownership/native-chat-view-memory'
+import { NativeChatShellTerminalProvider } from '../../composer/controls/shell-card/native-chat-shell-terminal-provider'
 import { forgetChatLayer, reportChatLayerTabs } from './native-chat-closed-tab-release'
 
 const NativeChatView = lazy(() => import('../../NativeChatView'))
@@ -76,28 +77,31 @@ const StructuredAgentSessionOverlaySlot = memo(function StructuredAgentSessionOv
     >
       <PaneCard>
         <NativeChatViewTabContext value={viewTab}>
-          <NativeChatPaneLifetime key={`${owner}:${tab.entityId}`} isVisible={effectsConnected}>
-            <NativeChatHostOutageOwner target={target}>
-              <NativeChatComposerEditorOwner>
-                <ActivityPortalContainer visible={isActive}>
-                  <Activity mode={effectsConnected ? 'visible' : 'hidden'}>
-                    <Suspense fallback={null}>
-                      <NativeChatView
-                        mode="structured"
-                        tabId={tab.id}
-                        groupId={groupId}
-                        sessionId={tab.entityId}
-                        agent={tab.agentSessionAgent}
-                        isVisible={isActive}
-                        isFocusedGroup={isFocusedGroup}
-                        target={target}
-                      />
-                    </Suspense>
-                  </Activity>
-                </ActivityPortalContainer>
-              </NativeChatComposerEditorOwner>
-            </NativeChatHostOutageOwner>
-          </NativeChatPaneLifetime>
+          <NativeChatShellTerminalProvider pane={{ worktreeId: tab.worktreeId, groupId }}>
+            <NativeChatPaneLifetime key={`${owner}:${tab.entityId}`} isVisible={effectsConnected}>
+              <NativeChatHostOutageOwner target={target}>
+                <NativeChatComposerEditorOwner>
+                  <ActivityPortalContainer visible={isActive}>
+                    <Activity mode={effectsConnected ? 'visible' : 'hidden'}>
+                      <Suspense fallback={null}>
+                        <NativeChatView
+                          mode="structured"
+                          tabId={tab.id}
+                          worktreeId={tab.worktreeId}
+                          groupId={groupId}
+                          sessionId={tab.entityId}
+                          agent={tab.agentSessionAgent}
+                          isVisible={isActive}
+                          isFocusedGroup={isFocusedGroup}
+                          target={target}
+                        />
+                      </Suspense>
+                    </Activity>
+                  </ActivityPortalContainer>
+                </NativeChatComposerEditorOwner>
+              </NativeChatHostOutageOwner>
+            </NativeChatPaneLifetime>
+          </NativeChatShellTerminalProvider>
         </NativeChatViewTabContext>
       </PaneCard>
     </RetainedPaneHost>
