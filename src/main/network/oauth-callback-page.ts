@@ -1,4 +1,5 @@
 import type { ConnectCurrentOrcaProfileResult } from '../../shared/orca-profiles/orca-profiles'
+import { PIH_APP_NAME } from '../../shared/pih-identity'
 
 export const ORCA_CLOUD_CALLBACK_RESPONSE_HEADERS = {
   'cache-control': 'no-store',
@@ -124,9 +125,9 @@ export function orcaCallbackSuccessPage(
  * once the work it waits on is done, which hides the first part (no script runs on these pages).
  */
 export const orcaCallbackReceivedPage = (): string =>
-  `${pageStart('Orca')}${pageMain('Finishing sign-in…', null, 'waiting', 'received')}`
+  `${pageStart(PIH_APP_NAME)}${pageMain('Finishing sign-in…', null, 'waiting', 'received')}`
 
-/** `ok: null` is no outcome yet, e.g. the tab stopped waiting while Orca still finishes. */
+/** `ok: null` is no outcome yet, e.g. the tab stopped waiting while Pih still finishes. */
 export function orcaCallbackOutcome(outcome: {
   ok: boolean | null
   heading: string
@@ -152,25 +153,25 @@ export function orcaCloudCallbackOutcomeOf(
   return { status: result.auth.state === 'connected' ? 'connected' : 'cancelled' }
 }
 
-/** How an Orca sign-in tab ends once the app has exchanged (or failed to exchange) its code. */
+/** How a Pih sign-in tab ends once the app has exchanged (or failed to exchange) its code. */
 export function orcaCloudCallbackOutcome(outcome: OrcaCloudCallbackOutcome): string {
   if (outcome.status === 'connected') {
     return orcaCallbackOutcome({
       ok: true,
-      heading: 'Signed in to Orca',
+      heading: `Signed in to ${PIH_APP_NAME}`,
       line: 'You can close this tab and return to the app.'
     })
   }
   if (outcome.status === 'cancelled') {
     return orcaCallbackOutcome({
       ok: null,
-      heading: 'Orca sign-in was cancelled',
-      line: 'Orca stopped waiting for this sign-in. Return to Orca to sign in again.'
+      heading: `${PIH_APP_NAME} sign-in was cancelled`,
+      line: `${PIH_APP_NAME} stopped waiting for this sign-in. Return to ${PIH_APP_NAME} to sign in again.`
     })
   }
   return orcaCallbackOutcome({
     ok: false,
-    heading: 'Orca could not finish signing in',
-    line: `Return to Orca and try again. (${outcome.error})`
+    heading: `${PIH_APP_NAME} could not finish signing in`,
+    line: `Return to ${PIH_APP_NAME} and try again. (${outcome.error})`
   })
 }

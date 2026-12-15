@@ -21665,7 +21665,7 @@
           "subtitle": "Pick a Chat UI agent. Agents without chat support open in a terminal instead."
         },
         "agentTerminal": {
-          "subtitle": "Pih works with every CLI agent. Choose the one you'll reach for most."
+          "subtitle": "Pih runs Pi as your coding agent. Pi opens in every new workspace."
         }
       },
       "skipConfirmation": {
