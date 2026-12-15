@@ -138,7 +138,7 @@ function HarnessSwitcherBody({
       if (hostOutdated) {
         return t(
           'components.native-chat.harnessSwitch.updateHostToSwitch',
-          'Update Orca on {{host}} to switch to {{agent}}',
+          'Update Pih on {{host}} to switch to {{agent}}',
           { host, agent: entry.label }
         )
       }

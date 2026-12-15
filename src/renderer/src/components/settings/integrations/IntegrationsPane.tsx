@@ -48,7 +48,7 @@ export function IntegrationsPane({
           title={t('auto.components.settings.IntegrationsPane.70e885705b', 'Task providers')}
           description={t(
             'auto.components.settings.IntegrationsPane.3ba07f933b',
-            'Connect issue trackers Orca can use to browse tasks and start workspaces with linked context.'
+            'Connect issue trackers Pih can use to browse tasks and start workspaces with linked context.'
           )}
         >
           <ProviderRow>
