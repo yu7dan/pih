@@ -14,6 +14,7 @@ import {
 import { NativeChatSessionHistoryScopeContext } from './native-chat-session-history-scope'
 import { NativeChatLinkProviders } from './links/actions/NativeChatLinkProviders'
 import type { NativeChatSurfaceState } from './use-native-chat-surface'
+import { AppAmbientBackdrop } from '@/app-shell/root-surfaces/AppAmbientBackdrop'
 
 /** Every chat screen's root: the surface's handlers, appearance, context menu, link popover, and
  *  the link handler its rows read, and the Session History its composer's `/resume` opens. */
@@ -54,12 +55,13 @@ export function NativeChatSurface({
       className={cn(
         NATIVE_CHAT_APPEARANCE_ROOT_CLASS,
         // Static: focus:outline-none toggles a variable on this ::selection owner, restyling the whole transcript.
-        'flex h-full min-h-0 w-full flex-col outline-none',
+        'relative isolate flex h-full min-h-0 w-full flex-col outline-none',
         className
       )}
       style={appearance}
       data-native-chat-scheme={appearance.colorScheme}
     >
+      <AppAmbientBackdrop />
       <SyntaxColorSchemeContext.Provider value={syntaxColorScheme}>
         <NativeChatLinkProviders links={{ onLinkClick, openFile }}>
           <NativeChatSessionHistoryScopeContext.Provider value={sessionHistory}>

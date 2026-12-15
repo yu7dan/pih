@@ -8,14 +8,14 @@ no React required, no Prism/Antigravity selectors.
 
 ## Tiers and defaults
 
-| Setting                      | Values                                                       | Default    | Meaning                                                                                 |
-| ---------------------------- | ------------------------------------------------------------ | ---------- | --------------------------------------------------------------------------------------- |
-| `data-motion-tier`           | `off` / `subtle` / `standard` / `ultra`                      | `standard` | `off` = final state only; `subtle` = short tweens; `standard`/`ultra` = sampled springs |
-| `data-ambient-tier`          | `off` / `subtle` / `standard` / `ultra`                      | `standard` | `standard` renders the subtle default field; `ultra` is opt-in                          |
-| OS / explicit reduced motion | `prefers-reduced-motion: reduce` or `data-motion-tier="off"` | —          | Always maps to `off`; spring animators commit the final keyframe                        |
-| Verify effects               | `data-reduce-effects`                                        | off        | Drops blur/heavy effects; ambient layer falls back to a static frame                    |
+| Setting                      | Values                                                       | Default | Meaning                                                                                 |
+| ---------------------------- | ------------------------------------------------------------ | ------- | --------------------------------------------------------------------------------------- |
+| `data-motion-tier`           | `off` / `subtle` / `standard` / `ultra`                      | `ultra` | `off` = final state only; `subtle` = short tweens; `standard`/`ultra` = sampled springs |
+| `data-ambient-tier`          | `off` / `subtle` / `standard` / `ultra`                      | `ultra` | `ultra` is the full default Prism ambient; lower tiers quiet it                         |
+| OS / explicit reduced motion | `prefers-reduced-motion: reduce` or `data-motion-tier="off"` | —       | Always maps to `off`; spring animators commit the final keyframe                        |
+| Verify effects               | `data-reduce-effects`                                        | off     | Drops blur/heavy effects; ambient layer falls back to a static frame                    |
 
-Ripple pointer interaction and companions are opt-in separately (`AmbientCanvas interactive={false}` by default).
+Ripple pointer interaction is on by default (`AmbientCanvas interactive={true}`), and companions default on; both remain opt-out.
 
 ## Exported APIs
 

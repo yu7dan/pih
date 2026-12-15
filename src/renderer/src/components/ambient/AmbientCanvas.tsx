@@ -11,10 +11,10 @@ import type { AuraSessionState, AuraStyle } from './aura'
 import type { AmbientColors, AmbientPalette } from './ambient-paint'
 
 type AmbientCanvasProps = Omit<React.ComponentProps<'div'>, 'children'> & {
-  /** Ambient tier; default resolves from `<html data-ambient-tier>` then `standard`. */
+  /** Ambient tier; default resolves from `<html data-ambient-tier>` then the full `ultra` tier. */
   tier?: AmbientTier
   enabled?: boolean
-  /** Pointer ripple is opt-in; off by default to keep ambient quiet. */
+  /** Pointer ripple is on by default; pass `false` to keep the layer non-interactive. */
   interactive?: boolean
   sessionState?: AuraSessionState
   auraStyle?: AuraStyle
@@ -35,15 +35,15 @@ type AmbientCanvasProps = Omit<React.ComponentProps<'div'>, 'children'> & {
 function AmbientCanvas({
   tier,
   enabled = true,
-  interactive = false,
+  interactive = true,
   sessionState = 'idle',
-  auraStyle = 'subtle',
+  auraStyle = 'vivid',
   reducedMotion,
   still = false,
   observeIntersection = true,
   pauseOnBlur = true,
   dark = false,
-  palette = 'mono',
+  palette = 'prism',
   colors,
   className,
   ...props

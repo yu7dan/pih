@@ -63,39 +63,40 @@ afterEach(() => {
 })
 
 describe('companions preference', () => {
-  it('defaults off, persists opt-in, and toggles the mounted corner overlay', () => {
-    expect(readCompanionsEnabled()).toBe(false)
+  it('defaults on, persists opt-out, and toggles the mounted corner overlay', () => {
+    expect(readCompanionsEnabled()).toBe(true)
     const restore = stubReducedMotion(false)
     try {
       const { container } = render(<CompanionsCorner />)
+      expect(container.querySelector('[data-companions-overlay]')).not.toBeNull()
+
+      act(() => setCompanionsEnabled(false))
+      expect(window.localStorage.getItem(COMPANIONS_ENABLED_STORAGE_KEY)).toBe('0')
+      expect(readCompanionsEnabled()).toBe(false)
       expect(container.querySelector('[data-companions-overlay]')).toBeNull()
 
       act(() => setCompanionsEnabled(true))
       expect(window.localStorage.getItem(COMPANIONS_ENABLED_STORAGE_KEY)).toBe('1')
       expect(container.querySelector('[data-companions-overlay]')).not.toBeNull()
-
-      act(() => setCompanionsEnabled(false))
-      expect(container.querySelector('[data-companions-overlay]')).toBeNull()
     } finally {
       restore()
     }
   })
 
-  it('cleans up timers, observers and canvas backing size on unmount', () => {
+  it('cleans up animation frames, observers and canvas backing size on unmount', () => {
     const restore = stubReducedMotion(false)
-    setCompanionsEnabled(true)
-    const setIntervalSpy = vi.spyOn(window, 'setInterval')
-    const clearIntervalSpy = vi.spyOn(window, 'clearInterval')
+    const requestFrameSpy = vi.spyOn(window, 'requestAnimationFrame').mockImplementation(() => 1)
+    const cancelFrameSpy = vi.spyOn(window, 'cancelAnimationFrame')
     try {
       const { container, unmount } = render(<CompanionsCorner />)
       const canvas = container.querySelector<HTMLCanvasElement>('[data-companions-canvas]')
       expect(canvas).not.toBeNull()
       expect(canvas?.width).toBeGreaterThan(0)
       expect(FakeIntersectionObserver.instances).toHaveLength(1)
-      expect(setIntervalSpy).toHaveBeenCalled()
+      expect(requestFrameSpy).toHaveBeenCalled()
 
       unmount()
-      expect(clearIntervalSpy).toHaveBeenCalled()
+      expect(cancelFrameSpy).toHaveBeenCalledWith(1)
       expect(FakeIntersectionObserver.instances[0]?.disconnect).toHaveBeenCalled()
       expect(canvas?.width).toBe(0)
       expect(canvas?.height).toBe(0)
@@ -104,15 +105,23 @@ describe('companions preference', () => {
     }
   })
 
-  it('does not start an interval under reduced motion', () => {
+  it('does not schedule animation frames under reduced motion or reduced effects', () => {
     const restore = stubReducedMotion(true)
-    setCompanionsEnabled(true)
-    const setIntervalSpy = vi.spyOn(window, 'setInterval')
+    const requestFrameSpy = vi.spyOn(window, 'requestAnimationFrame')
     try {
       render(<CompanionsCorner />)
-      expect(setIntervalSpy).not.toHaveBeenCalled()
+      expect(requestFrameSpy).not.toHaveBeenCalled()
     } finally {
       restore()
+    }
+    cleanup()
+    requestFrameSpy.mockClear()
+    document.documentElement.setAttribute('data-reduce-effects', '')
+    try {
+      render(<CompanionsCorner />)
+      expect(requestFrameSpy).not.toHaveBeenCalled()
+    } finally {
+      document.documentElement.removeAttribute('data-reduce-effects')
     }
   })
 })

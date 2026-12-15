@@ -22,14 +22,14 @@ const popoverToneVariants = cva('', {
   variants: {
     tone: {
       default:
-        'pih-glass pih-rim overflow-hidden rounded-md border border-floating-border text-popover-foreground shadow-floating-glass',
+        'pih-glass pih-rim pih-light-edge overflow-hidden rounded-md border border-floating-border text-popover-foreground shadow-floating-glass',
       // The callout arrow sits outside the box.
       inverted:
         'overflow-visible rounded-lg bg-foreground p-2.5 text-xs text-background shadow-floating',
       menu: cn('overflow-hidden', MENU_SURFACE_CLASS),
       // Opaque floating panel with solid lift and no inner padding, for rich content with sticky headers and scroll fades.
       panel:
-        'overflow-hidden rounded-lg border border-floating-border bg-popover p-0 text-popover-foreground shadow-dialog'
+        'pih-smoked pih-rim pih-light-edge overflow-hidden rounded-lg border border-floating-border bg-popover p-0 text-popover-foreground shadow-dialog'
     }
   }
 })

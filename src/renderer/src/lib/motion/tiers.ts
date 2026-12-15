@@ -8,9 +8,9 @@ export const AMBIENT_TIERS = MOTION_TIERS
 export type AmbientTier = MotionTier
 const MOTION_TIER_SET = new Set<string>(MOTION_TIERS)
 
-export const DEFAULT_MOTION_TIER: MotionTier = 'standard'
-/** Owner decision: ambient default is `standard`, rendered as a subtle field; ripple/companions stay opt-in. */
-export const DEFAULT_AMBIENT_TIER: AmbientTier = 'standard'
+export const DEFAULT_MOTION_TIER: MotionTier = 'ultra'
+/** Prism's full ambient experience is always-on by default; themes only change tone, never effects. */
+export const DEFAULT_AMBIENT_TIER: AmbientTier = 'ultra'
 
 export type AmbientProfile = {
   intensity: number

@@ -27,7 +27,7 @@ export type AmbientControllerOptions = {
   window?: Window | null
   tier?: AmbientTier
   enabled?: boolean
-  /** Opt-in pointer ripple; default false so ambient stays quiet. */
+  /** Pointer ripple; on by default unless explicitly disabled. */
   interactive?: boolean
   sessionState?: AuraSessionState
   auraStyle?: AuraStyle

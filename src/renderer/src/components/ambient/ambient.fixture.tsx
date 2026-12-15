@@ -2,6 +2,15 @@
 import { defineFixture } from '../../component-fixtures/component-fixture'
 import { AmbientCanvas } from './AmbientCanvas'
 
+export const defaultPrism = defineFixture({
+  width: 640,
+  render: () => (
+    <div className="relative h-64 overflow-hidden rounded-xl border border-border bg-card">
+      <AmbientCanvas still sessionState="idle" />
+    </div>
+  )
+})
+
 export const standardMono = defineFixture({
   width: 640,
   render: () => (

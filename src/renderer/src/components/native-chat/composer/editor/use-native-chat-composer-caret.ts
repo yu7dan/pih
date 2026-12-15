@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react'
+import { useNativeChatSmoothCaret } from './use-native-chat-smooth-caret'
 
 /** Keeps composer caret and active autocomplete suggestion scoped to the current draft key. */
 export function useNativeChatComposerCaret(
@@ -10,6 +11,7 @@ export function useNativeChatComposerCaret(
   activeSuggestion: number
   setActiveSuggestion: (next: number | ((previous: number) => number)) => void
 } {
+  useNativeChatSmoothCaret()
   const [scoped, setScoped] = useState({ scope: scopeKey, caret: draftLength, suggestion: 0 })
   const caret = scoped.scope === scopeKey ? scoped.caret : draftLength
   const activeSuggestion = scoped.scope === scopeKey ? scoped.suggestion : 0

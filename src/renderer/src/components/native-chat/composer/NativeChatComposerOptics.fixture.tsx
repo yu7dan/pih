@@ -1,5 +1,9 @@
 import { defineFixture } from '../../../component-fixtures/component-fixture'
 import { summarizeContextUsage } from '../../../../../shared/native-chat/native-chat-context-usage-summary'
+import type {
+  SessionOptionDescriptor,
+  SessionOptionsSurface
+} from '../../../../../shared/native-chat/input/native-chat-session-options'
 import { NativeChatComposerField } from './editor/NativeChatComposerField'
 import {
   OpticalFixtureFrame,
@@ -9,6 +13,51 @@ import {
 
 const noop = () => {}
 const ime = { isComposing: () => false, ownsKeyDown: () => false, reset: noop, setComposing: noop }
+const PI_EFFORTS = [
+  { value: 'off', label: 'Off' },
+  { value: 'minimal', label: 'Minimal' },
+  { value: 'low', label: 'Low' },
+  { value: 'medium', label: 'Medium' },
+  { value: 'high', label: 'High' },
+  { value: 'xhigh', label: 'Extra high' },
+  { value: 'max', label: 'Max' }
+]
+
+const SESSION_OPTIONS: SessionOptionDescriptor[] = [
+  {
+    id: 'model',
+    label: 'Model',
+    category: 'model',
+    transport: 'agent-session',
+    settable: true,
+    valueSource: 'applied',
+    kind: {
+      type: 'select',
+      currentValue: 'openai/gpt-5.5',
+      choices: [
+        { value: 'openai/gpt-5.5', label: 'OpenAI · GPT-5.5' },
+        { value: 'google/gemini-2.5-pro', label: 'Google · Gemini 2.5 Pro' }
+      ]
+    }
+  },
+  {
+    id: 'effort',
+    label: 'Thinking',
+    category: 'thought_level',
+    transport: 'agent-session',
+    settable: true,
+    valueSource: 'applied',
+    kind: { type: 'select', currentValue: 'high', choices: PI_EFFORTS }
+  }
+]
+
+const SESSION_OPTIONS_SURFACE: SessionOptionsSurface = {
+  getSnapshot: () => SESSION_OPTIONS,
+  subscribe: () => () => {},
+  setOption: async () => ({ snapshot: SESSION_OPTIONS }),
+  invokeAction: async () => ({ snapshot: SESSION_OPTIONS })
+}
+
 const contextUsage = summarizeContextUsage({
   usedTokens: 607_700,
   windowTokens: 1_000_000,
@@ -60,8 +109,8 @@ function ComposerOpticsScene({ theme }: { theme: OpticalFixtureTheme }): React.J
           onDictationHoldStart={noop}
           onDictationHoldEnd={noop}
           onSend={noop}
-          sessionOptionsSurface={null}
-          sessionOptionsSnapshot={[]}
+          sessionOptionsSurface={SESSION_OPTIONS_SURFACE}
+          sessionOptionsSnapshot={SESSION_OPTIONS}
           contextUsage={contextUsage}
         />
       </div>

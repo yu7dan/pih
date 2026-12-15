@@ -17,7 +17,7 @@ export function RightSidebarPanelCard({
       data-right-sidebar-panel-card=""
       data-activity-bar-position={activityBarPosition}
       className={cn(
-        'pih-inner-light pih-light-edge relative flex min-h-0 flex-1 flex-col overflow-hidden bg-sidebar',
+        'pih-inner-light pih-rim pih-light-edge relative flex min-h-0 flex-1 flex-col overflow-hidden bg-sidebar',
         activityBarPosition === 'side' && 'border-r border-sidebar-border'
       )}
     >

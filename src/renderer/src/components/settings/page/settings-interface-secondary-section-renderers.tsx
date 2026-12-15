@@ -150,7 +150,7 @@ export function renderCompanionsSettingsSection(
       title={t('settings.companions.title', 'Companions')}
       description={t(
         'settings.companions.description',
-        'Optional pixel companions in the corner. Off by default.'
+        'Pixel companions in the corner. On by default; hide them any time.'
       )}
       searchEntries={navigation.getSectionSearchEntries('companions')}
     >

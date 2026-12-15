@@ -14,7 +14,8 @@ const COMPANION_TICK_MS = 160
 export function CompanionOverlay({ species }: { species: CompanionSpecies }): React.JSX.Element {
   const containerRef = useRef<HTMLDivElement | null>(null)
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
-  const { reducedMotion } = useMotionPreferences()
+  const { reducedMotion, reduceEffects } = useMotionPreferences()
+  const still = reducedMotion || reduceEffects
 
   useEffect(() => {
     const container = containerRef.current
@@ -23,29 +24,39 @@ export function CompanionOverlay({ species }: { species: CompanionSpecies }): Re
       return
     }
     let tick = 0
-    let intervalId: number | null = null
+    let frameId: number | null = null
+    let lastPaintAt = 0
     let pageVisible =
       typeof document === 'undefined' ? true : document.visibilityState === 'visible'
     let onScreen = true
 
     const paint = (): void => {
-      drawCompanionFrame(canvas, species, tick, reducedMotion)
+      drawCompanionFrame(canvas, species, tick, still)
     }
     const stop = (): void => {
-      if (intervalId !== null) {
-        window.clearInterval(intervalId)
-        intervalId = null
+      if (frameId !== null) {
+        window.cancelAnimationFrame(frameId)
+        frameId = null
       }
     }
-    const shouldRun = (): boolean => !reducedMotion && pageVisible && onScreen
-    const start = (): void => {
-      if (intervalId !== null || !shouldRun()) {
+    const shouldRun = (): boolean => !still && pageVisible && onScreen
+    const onFrame = (now: number): void => {
+      frameId = null
+      if (!shouldRun()) {
         return
       }
-      intervalId = window.setInterval(() => {
+      if (now - lastPaintAt >= COMPANION_TICK_MS) {
+        lastPaintAt = now
         tick += 1
         paint()
-      }, COMPANION_TICK_MS)
+      }
+      start()
+    }
+    const start = (): void => {
+      if (frameId !== null || !shouldRun()) {
+        return
+      }
+      frameId = window.requestAnimationFrame(onFrame)
     }
     const sync = (): void => {
       stop()
@@ -81,7 +92,7 @@ export function CompanionOverlay({ species }: { species: CompanionSpecies }): Re
       observer?.disconnect()
       resetCompanionCanvas(canvas)
     }
-  }, [species, reducedMotion])
+  }, [species, still])
 
   return (
     <div
@@ -103,7 +114,7 @@ export function CompanionOverlay({ species }: { species: CompanionSpecies }): Re
   )
 }
 
-/** Mounted from the status bar; renders nothing while the opt-in preference is off. */
+/** Mounted from the status bar; on by default, renders nothing once the preference is turned off. */
 export function CompanionsCorner(): React.JSX.Element | null {
   const enabled = useCompanionsEnabled()
   const species = useCompanionSpecies()

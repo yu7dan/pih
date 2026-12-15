@@ -33,6 +33,7 @@ export function AppRailFrame({
       {autoHide ? <AppRailEdgeLip active={!peeking} handlers={lipHandlers} /> : null}
       <nav
         ref={navRef}
+        data-app-rail=""
         aria-label={label}
         // A peeking rail can overlap a browser pane whose docked DevTools, a native view, would paint over it; this
         // makes the dock swap to a snapshot while they overlap. Off-screen when hidden, so it covers nothing then.

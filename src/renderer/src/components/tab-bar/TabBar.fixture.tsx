@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { DndContext } from '@dnd-kit/core'
 import { defineFixture } from '../../component-fixtures/component-fixture'
+import { applyPihTheme, type PihThemeId } from '@/app-shell/appearance/pih-theme'
+import { applyDocumentTheme } from '@/app-shell/appearance/document-theme'
 import type { TerminalTab } from '../../../../shared/workspace-layout/terminal-tab-types'
 import TabBar from './TabBar'
 import type { TabBarProps } from './tab-bar-props'
@@ -348,3 +350,35 @@ export const dragInsertion = defineFixture({
     />
   )
 })
+
+type TabOpticalTheme =
+  | 'monochrome-light'
+  | 'monochrome-dark'
+  | 'obsidian-dark'
+  | 'daylight-crystal'
+  | 'warm-alabaster'
+
+function tabOpticalFixture(theme: TabOpticalTheme) {
+  const dark = theme === 'monochrome-dark' || theme === 'obsidian-dark'
+  const id: PihThemeId =
+    theme === 'monochrome-light' || theme === 'monochrome-dark' ? 'monochrome' : theme
+  return defineFixture({
+    width: 900,
+    setup: () => {
+      applyDocumentTheme(dark ? 'dark' : 'light')
+      applyPihTheme(id, { dark })
+    },
+    render: () => (
+      <TabWidthFixture
+        count={2}
+        titles={['Council Branch Review: Zero Regressions', 'Terminal 1']}
+      />
+    )
+  })
+}
+
+export const opticsMonochromeLight = tabOpticalFixture('monochrome-light')
+export const opticsMonochromeDark = tabOpticalFixture('monochrome-dark')
+export const opticsObsidianDark = tabOpticalFixture('obsidian-dark')
+export const opticsDaylightCrystal = tabOpticalFixture('daylight-crystal')
+export const opticsWarmAlabaster = tabOpticalFixture('warm-alabaster')

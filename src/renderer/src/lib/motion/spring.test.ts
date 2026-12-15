@@ -63,11 +63,11 @@ describe('springLinear', () => {
 })
 
 describe('motion tiers', () => {
-  it('defaults motion and ambient layers to standard', () => {
-    expect(DEFAULT_MOTION_TIER).toBe('standard')
-    expect(DEFAULT_AMBIENT_TIER).toBe('standard')
-    expect(resolveMotionTier(undefined, false)).toBe('standard')
-    expect(resolveAmbientTier('ultra', false)).toBe('ultra')
+  it('defaults motion and ambient layers to the full Prism tier', () => {
+    expect(DEFAULT_MOTION_TIER).toBe('ultra')
+    expect(DEFAULT_AMBIENT_TIER).toBe('ultra')
+    expect(resolveMotionTier(undefined, false)).toBe('ultra')
+    expect(resolveAmbientTier(undefined, false)).toBe('ultra')
   })
 
   it('reduced motion always resolves to off', () => {
@@ -76,12 +76,12 @@ describe('motion tiers', () => {
     expect(ambientProfile('off').maxFps).toBe(0)
   })
 
-  it('ambient profiles cap fps/cells by tier while standard stays subtle', () => {
+  it('ambient profiles cap fps/cells by tier while the default ultra stays full', () => {
     const subtle = ambientProfile('subtle')
     const standard = ambientProfile('standard')
     const ultra = ambientProfile('ultra')
     expect(standard.intensity).toBeLessThan(ultra.intensity)
-    expect(standard.intensity).toBeLessThan(0.5)
+    expect(ambientProfile(DEFAULT_AMBIENT_TIER).maxFps).toBe(ultra.maxFps)
     expect(standard.maxFps).toBeLessThan(ultra.maxFps)
     expect(standard.maxCells).toBeLessThan(ultra.maxCells)
     expect(subtle.maxDpr).toBeLessThanOrEqual(standard.maxDpr)

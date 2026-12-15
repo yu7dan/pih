@@ -110,15 +110,21 @@ describe('SlidingIndicator', () => {
 
 describe('readMotionPreferences', () => {
   it('maps Pih document tiers and reduced motion to effective motion/ambient defaults', () => {
-    document.documentElement.setAttribute('data-motion-tier', 'standard')
-    document.documentElement.setAttribute('data-ambient-tier', 'standard')
+    document.documentElement.removeAttribute('data-motion-tier')
+    document.documentElement.removeAttribute('data-ambient-tier')
     document.documentElement.removeAttribute('data-reduce-effects')
     try {
       const defaults = readMotionPreferences(document)
-      expect(defaults.motionTier).toBe('standard')
-      expect(defaults.ambientTier).toBe('standard')
+      expect(defaults.motionTier).toBe('ultra')
+      expect(defaults.ambientTier).toBe('ultra')
       expect(defaults.reducedMotion).toBe(false)
       expect(defaults.reduceEffects).toBe(false)
+
+      document.documentElement.setAttribute('data-motion-tier', 'standard')
+      document.documentElement.setAttribute('data-ambient-tier', 'standard')
+      const standard = readMotionPreferences(document)
+      expect(standard.motionTier).toBe('standard')
+      expect(standard.ambientTier).toBe('standard')
 
       document.documentElement.setAttribute('data-motion-tier', 'off')
       const reduced = readMotionPreferences(document)

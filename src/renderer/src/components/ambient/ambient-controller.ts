@@ -47,8 +47,8 @@ export function createAmbientController(options: AmbientControllerOptions): Ambi
     palette: options.palette,
     colors: options.colors
   })
-  const interactive = options.interactive === true
-  const auraStyle = options.auraStyle ?? 'subtle'
+  const interactive = options.interactive !== false
+  const auraStyle = options.auraStyle ?? 'vivid'
   let enabled = options.enabled !== false
   let tierOverride = options.tier
   let sessionState: AuraSessionState = options.sessionState ?? 'idle'

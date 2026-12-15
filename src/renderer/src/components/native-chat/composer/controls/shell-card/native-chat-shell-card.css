@@ -2,11 +2,26 @@
  * Copyright (C) 2026 RMvdesi — GPL-3.0-only.
  * Modified for Pih on 2026-12-15: shell command card material uses Pih's P1 smoked/light-edge
  * tokens; Prism host selectors and brand marks dropped.
+ * Modified for Pih on 2026-12-16 (Phase 2.1): glass panel with light edge, crystal facets and
+ * quiet glow at rest in every palette (Monochrome included).
  * Source: style.css (smoked panel and light-edge recipes).
  */
 
 .native-chat-shell-card {
-  background-image: var(--pih-smoked-sheen, none);
+  border-color: var(--pih-smoked-border);
+  background-image:
+    var(--pih-edge-line-image), var(--pih-smoked-sheen),
+    linear-gradient(
+      315deg,
+      color-mix(in srgb, var(--pih-cut-facet-2) 22%, transparent),
+      transparent 46%
+    ),
+    var(--pih-inner-light-image);
+  background-repeat: no-repeat;
+  box-shadow:
+    inset 0 1px 0 var(--pih-light-edge-soft),
+    0 8px 26px -22px color-mix(in srgb, var(--foreground) 60%, transparent),
+    0 0 20px -14px var(--pih-cut-glow);
 }
 
 .native-chat-shell-card[data-shell-status='running'] .native-chat-shell-card-log {
@@ -39,6 +54,11 @@
 
 @media (prefers-reduced-transparency: reduce) {
   .native-chat-shell-card {
-    background-image: none;
+    background-image: var(--pih-edge-line-image);
   }
+}
+
+:root[data-reduce-effects] .native-chat-shell-card {
+  background-image: none;
+  box-shadow: none;
 }

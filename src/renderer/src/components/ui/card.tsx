@@ -4,7 +4,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/class-names'
 
 const cardVariants = cva(
-  'pih-card pih-rim relative flex flex-col rounded-xl border border-border/50 bg-card text-card-foreground shadow-sm',
+  'pih-card pih-rim pih-light-edge pih-faceted relative flex flex-col rounded-xl border border-border/50 bg-card text-card-foreground shadow-sm',
   {
     variants: {
       size: {

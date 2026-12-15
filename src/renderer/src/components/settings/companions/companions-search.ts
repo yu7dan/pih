@@ -7,7 +7,7 @@ export const getCompanionsSettingsSearchEntries = (): SettingsSearchEntry[] => [
     title: translate('settings.companions.title', 'Companions'),
     description: translate(
       'settings.companions.description',
-      'Optional pixel companions in the corner. Off by default.'
+      'Pixel companions in the corner. On by default; hide them any time.'
     ),
     keywords: [
       ...translateSearchKeyword('settings.companions.keywordCompanions', 'companions'),
