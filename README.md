@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/stablyai/orca"><img src="https://img.shields.io/github/stars/stablyai/orca?style=flat&amp;label=%E2%98%85&amp;color=08C" alt="GitHub stars" /></a>
   <a href="https://github.com/stablyai/orca/releases"><img src="docs/assets/readme-downloads.svg" alt="Total downloads across all releases" /></a>
-  <img src="https://img.shields.io/badge/license-MIT-08C?style=flat" alt="License: MIT" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-08C?style=flat" alt="License: GPL-3.0-only" /></a>
   <a href="https://discord.gg/fzjDKHxv8Q"><img src="https://img.shields.io/badge/Discord-5865F2?logo=discord&logoColor=white" alt="Join the Orca Discord" /></a>
   <a href="https://x.com/orca_build"><img src="https://img.shields.io/badge/X-000000?logo=x&logoColor=white" alt="Follow Orca on X" /></a>
   <img src="https://img.shields.io/badge/macOS%20%7C%20Windows%20%7C%20Linux-4493F8?style=flat-square" alt="Supported platforms: macOS, Windows, and Linux" />
@@ -335,6 +335,6 @@ Want to contribute or run locally? See our [CONTRIBUTING.md](.github/CONTRIBUTIN
 
 Windows code signing sponsored/provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org).
 
-## License
+## Attribution & License
 
-Orca is free and open source under the [MIT License](LICENSE).
+Pih is licensed as a combined work under **GPL-3.0-only** ([LICENSE](LICENSE)) and is built on **Orca (MIT)** (https://github.com/stablyai/orca, Copyright (c) 2026 Lovecast Inc.). Optical UI, theme, motion, and companion components are adapted from **Obsidian Prism (GPL-3.0-only)** by **RMvdesi** (https://github.com/RMvdesi/obsidian-prism). Pi is a separate upstream project (https://github.com/earendil-works/pi). See [LICENSE](LICENSE), [NOTICE](NOTICE), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), and the public source repository at https://github.com/yu7dan/pih. Pih is not an official Obsidian Prism release and is not endorsed by RMvdesi.

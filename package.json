@@ -1,7 +1,8 @@
 {
   "name": "pih",
   "version": "0.0.1",
-  "description": "Pih — Pi-native parallel agentic desktop IDE",
+  "license": "GPL-3.0-only",
+  "description": "Pih — Pi's native desktop",
   "homepage": "https://github.com/yu7dan/pih",
   "author": "yu7dan",
   "bin": {
