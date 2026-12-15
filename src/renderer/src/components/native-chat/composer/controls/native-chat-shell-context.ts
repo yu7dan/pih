@@ -8,6 +8,14 @@ export type NativeChatShellControl = {
   result: NativeChatShellExecution | null
   run: (command: string) => Promise<boolean>
   dismiss: () => void
+  /** Present while the host exposes abortShell (Pi RPC); the card hides cancel otherwise. */
+  cancel?: () => void
+  /** Seam for P6's Open/Switch to terminal entry point. */
+  openTerminal?: () => void
+  terminalAction?: 'open' | 'switch'
+  startedAt?: number | null
+  finishedAt?: number | null
+  cancelled?: boolean
 }
 
 const EMPTY: NativeChatShellControl = {

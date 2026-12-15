@@ -1,8 +1,14 @@
+// Ported from Obsidian Prism (https://github.com/RMvdesi/obsidian-prism)
+// Copyright (C) 2026 RMvdesi — GPL-3.0-only.
+// Modified for Pih on 2026-12-15: the context ring now hosts the Prism-style glass vial,
+// with the ring kept as the reduced-transparency fallback and an aria progress readout.
+
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Progress } from '@/components/ui/progress'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { NativeChatContextVial } from './NativeChatContextVial'
 import { useNativeChatCompactControl } from '../composer/controls/native-chat-compact-context'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -13,11 +19,7 @@ import {
   keyContextUsageRows,
   type NativeChatContextUsageSummary
 } from '../../../../../shared/native-chat/native-chat-context-usage-summary'
-
-const RING_SIZE = 16
-const RING_STROKE = 2
-const RING_RADIUS = (RING_SIZE - RING_STROKE) / 2
-const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS
+import { contextVialReadout } from './native-chat-context-vial-model'
 /** Long enough that a pointer crossing the ring toward dictation doesn't flash the card. */
 const HOVER_OPEN_DELAY_MS = 150
 /** Long enough for the pointer to cross the gap between the ring and the card. */
@@ -104,6 +106,7 @@ export function NativeChatContextUsageRing({
 }): React.JSX.Element {
   const t = useTranslate()
   const { filled, critical, tokens } = contextUsageRingReadout(usage)
+  const vial = contextVialReadout(usage)
   const percent = String(usage.percentage)
   const label = tokens
     ? t(
@@ -144,6 +147,7 @@ export function NativeChatContextUsageRing({
   return (
     <div
       className="flex"
+      data-native-chat-context-surface={vial.critical ? 'critical' : 'normal'}
       // Only mouse hover drives delays; touch leaves before click, and portal entry must cancel pending close.
       onPointerEnter={(event) => {
         if (event.pointerType === 'mouse') {
@@ -157,6 +161,16 @@ export function NativeChatContextUsageRing({
       }}
       onContextMenu={() => setOpen(false)}
     >
+      <span
+        role="progressbar"
+        aria-label={label}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(vial.filledPercent)}
+        aria-valuetext={label}
+        data-native-chat-context-progress=""
+        className="sr-only"
+      />
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
           <button
@@ -177,35 +191,7 @@ export function NativeChatContextUsageRing({
               setOpen(true)
             }}
           >
-            <svg
-              width={RING_SIZE}
-              height={RING_SIZE}
-              viewBox={`0 0 ${RING_SIZE} ${RING_SIZE}`}
-              aria-hidden="true"
-              className="-rotate-90"
-            >
-              <circle
-                cx={RING_SIZE / 2}
-                cy={RING_SIZE / 2}
-                r={RING_RADIUS}
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={RING_STROKE}
-                className="opacity-25"
-              />
-              <circle
-                cx={RING_SIZE / 2}
-                cy={RING_SIZE / 2}
-                r={RING_RADIUS}
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={RING_STROKE}
-                strokeLinecap="round"
-                strokeDasharray={RING_CIRCUMFERENCE}
-                strokeDashoffset={RING_CIRCUMFERENCE * (1 - filled / 100)}
-                className="transition-[stroke-dashoffset,color] duration-[var(--motion-duration-slow)] ease-[var(--motion-ease-spring-soft)] motion-reduce:transition-none"
-              />
-            </svg>
+            <NativeChatContextVial usage={usage} readout={vial} label={label} />
           </button>
         </PopoverTrigger>
         <PopoverContent
@@ -219,22 +205,29 @@ export function NativeChatContextUsageRing({
           onCloseAutoFocus={(event) => event.preventDefault()}
         >
           <div className="p-4">
-            <div className="flex items-baseline justify-between gap-3 text-sm">
-              <span className="font-medium text-foreground">
-                {t('components.native-chat.contextUsage.title', 'Context')}
+            <div className="flex items-start gap-3">
+              <span className="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-md border border-border bg-muted/40">
+                <NativeChatContextVial usage={usage} readout={vial} label={label} />
               </span>
-              <span className="text-muted-foreground">
-                {tokens && usage.usedTokens !== null ? (
-                  <>
-                    <RollingCount value={usage.usedTokens} format={formatContextTokenCount} />/
-                    {tokens.window}
-                  </>
-                ) : (
-                  <RollingCount value={usage.percentage} format={(value) => `${value}%`} />
-                )}
-              </span>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-baseline justify-between gap-3 text-sm">
+                  <span className="font-medium text-foreground">
+                    {t('components.native-chat.contextUsage.title', 'Context')}
+                  </span>
+                  <span className="text-muted-foreground">
+                    {tokens && usage.usedTokens !== null ? (
+                      <>
+                        <RollingCount value={usage.usedTokens} format={formatContextTokenCount} />/
+                        {tokens.window}
+                      </>
+                    ) : (
+                      <RollingCount value={usage.percentage} format={(value) => `${value}%`} />
+                    )}
+                  </span>
+                </div>
+                <Progress value={filled} aria-label={label} className="mt-2 h-1.5" />
+              </div>
             </div>
-            <Progress value={filled} aria-label={label} className="mt-2 h-1.5" />
             {counted.length > 0 ? <ContextUsageRowList rows={counted} className="mt-3" /> : null}
             {deferred.length > 0 ? (
               <div className="mt-3 border-t border-border pt-3">
@@ -285,7 +278,7 @@ export function NativeChatContextUsageRing({
                     'components.native-chat.contextUsage.compactInstructions',
                     'Optional focus for the summary'
                   )}
-                  className="mt-2 h-7 text-xs"
+                  className="mt-2 h-7"
                 />
                 {compactFailed ? (
                   <p role="alert" className="mt-1.5 text-2xs text-destructive">

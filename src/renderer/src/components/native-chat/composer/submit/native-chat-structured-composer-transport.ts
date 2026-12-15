@@ -73,6 +73,10 @@ export type NativeChatStructuredComposerTransport = {
   compact?: (instructions?: string) => Promise<boolean>
   /** Host bridge for Pi RPC `bash` (`!command`): returns output/exit and never sends a model prompt. */
   runShell?: (command: string) => Promise<NativeChatShellExecution>
+  /** Abort the running `!command` through Pi RPC `abortShell`; absent hosts hide cancel. */
+  abortShell?: () => Promise<void>
+  /** Poll a running `!command`'s live output; absent hosts show final output only. */
+  shellStatus?: () => Promise<{ running: boolean; output: string }>
   /** Present only where the host manages this agent's MCP servers; `/mcp` opens Orca's MCP tray. */
   mcpPanel?: NativeChatMcpTrayState & { agent: string; agentLabel: string }
   /** Present only where this chat can fork; `run` answers with a notice when it didn't fork. */

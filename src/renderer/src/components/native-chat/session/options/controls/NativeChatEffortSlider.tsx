@@ -1,5 +1,12 @@
+// Ported from Obsidian Prism (https://github.com/RMvdesi/obsidian-prism)
+// Copyright (C) 2026 RMvdesi — GPL-3.0-only.
+// Modified for Pih on 2026-12-15: added the cut-crystal thumb facets, track sheen and
+// starfield detents while preserving Pi's 7-level keyboard/pointer behavior.
 import { useRef, useState } from 'react'
 import { cn } from '@/lib/class-names'
+import { useOpticalMotion } from '../../../composer/optical/use-optical-motion'
+import { EFFORT_STARFIELD, effortStarOpacity } from './native-chat-effort-optics'
+import './native-chat-effort-optics.css'
 
 /** `label` is the compact text beside the track; `name`, when given, is what assistive tech announces. */
 export type NativeChatEffortStop = { value: string; label: string; name?: string }
@@ -62,6 +69,7 @@ export function NativeChatEffortSlider({
   className
 }: NativeChatEffortSliderProps): React.JSX.Element {
   const track = useRef<HTMLDivElement>(null)
+  const opticalMotion = useOpticalMotion(track)
   const [drag, setDrag] = useState<{
     pointerId: number
     value: string | undefined
@@ -93,6 +101,8 @@ export function NativeChatEffortSlider({
   // Why hide rather than rest at the start: a thumb on the first stop reads as that level chosen.
   const unplaced = !empty && index < 0
   const glide = { transform: `translateX(${f * 100}%)` }
+  const energy = empty || index < 0 ? 0 : fractionOf(index)
+  const atMax = energy >= 1
 
   const commit = (next: number): void => {
     const stop = stops[next]
@@ -113,7 +123,12 @@ export function NativeChatEffortSlider({
   }
 
   return (
-    <div className={cn('flex min-w-0 flex-1 items-center gap-2', className)}>
+    <div
+      className={cn('native-chat-effort-slider flex min-w-0 flex-1 items-center gap-2', className)}
+      data-effort-energy={energy.toFixed(2)}
+      data-effort-max={atMax ? 'true' : undefined}
+      data-effort-motion={opticalMotion ? 'active' : 'still'}
+    >
       <span aria-hidden className="relative grid shrink-0 text-xs font-medium">
         {labelSizers.map((label, sizer) => (
           <span key={sizer} className="invisible col-start-1 row-start-1 whitespace-nowrap">
@@ -260,6 +275,7 @@ export function NativeChatEffortSlider({
           aria-hidden
           className={cn(
             'absolute inset-x-0 top-1.5 h-4 overflow-hidden rounded-full bg-primary/20 transition-colors duration-[var(--motion-duration-fast)] ease-[var(--motion-ease-out)] motion-reduce:transition-none',
+            'native-chat-effort-track-facet',
             !off && 'group-hover/effort:bg-primary/28',
             // With no thumb to carry the focus ring, the track carries the same one.
             unplaced &&
@@ -271,6 +287,21 @@ export function NativeChatEffortSlider({
             {/* Ends under the thumb's centre; the track clips its far-left overhang. */}
             <span className="absolute inset-y-0 right-[calc(100%-11px)] w-[1000%] rounded-full bg-primary" />
           </span>
+        </span>
+        <span aria-hidden className="native-chat-effort-starfield">
+          {EFFORT_STARFIELD.map((star) => (
+            <span
+              key={star.id}
+              className="native-chat-effort-star"
+              data-effort-star={star.id}
+              style={{
+                left: `${(star.phase * 100).toFixed(2)}%`,
+                top: `${((1 - star.y / 100) * 100).toFixed(2)}%`,
+                opacity: effortStarOpacity(star, energy),
+                animationDelay: `${(-star.phase * 2.4).toFixed(2)}s`
+              }}
+            />
+          ))}
         </span>
         {stops.map((stop, stopIndex) => (
           <span
@@ -291,7 +322,12 @@ export function NativeChatEffortSlider({
               !off &&
                 'group-hover/effort:shadow-md group-hover/effort:ring-primary/65 group-data-[dragging]/effort:shadow-md group-data-[dragging]/effort:ring-primary/65 group-focus-visible/effort:outline-3 group-focus-visible/effort:ring-primary/65'
             )}
-          />
+          >
+            <span
+              aria-hidden
+              className="native-chat-effort-thumb-facet pointer-events-none absolute inset-0 rounded-full"
+            />
+          </span>
         </span>
       </div>
     </div>
