@@ -1,14 +1,14 @@
 import { useState } from 'react'
-import { Files, GitBranch, Search, Settings } from 'lucide-react'
+import { Files, GitBranch, ListTree, Search } from 'lucide-react'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
 import { ActivityBarSideRail } from './activity-bar-side-indicator'
 import { ActivityBarButton, type ActivityBarItem } from './activity-bar-buttons'
 
 const ITEMS: ActivityBarItem[] = [
   { id: 'explorer', icon: Files, title: 'Explorer', shortcut: '', statusIndicator: 'failure' },
-  { id: 'search', icon: Search, title: 'Search', shortcut: '' },
+  { id: 'vault', icon: Search, title: 'Vault', shortcut: '' },
   { id: 'source-control', icon: GitBranch, title: 'Source Control', shortcut: '' },
-  { id: 'settings', icon: Settings, title: 'Settings', shortcut: '', count: 3 }
+  { id: 'session-tree', icon: ListTree, title: 'Session tree', shortcut: '', count: 3 }
 ]
 
 function Rail({ initial = 'explorer' }: { initial?: string }): React.JSX.Element {
