@@ -26,9 +26,11 @@ For CSS use `/* ... */`; for JSON, images, or other binary-adjacent assets add a
 
 ## Ported files
 
-| Pih file | Prism upstream path | Upstream commit | Modification date | Summary of changes |
-| --- | --- | --- | --- | --- |
-| _(none yet — P0 does not vendor Prism source)_ | — | `41c40706f41fc8d17abb132ff6c3e167800d33c9` | — | First entries land with P1 (themes/tokens) and P2 (motion/ambient). |
+| Pih file                                                  | Prism upstream path                                                                                                                        | Upstream commit                            | Modification date | Summary of changes                                                                                                        |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------ | ----------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `src/renderer/src/assets/themes/prism-palettes.css`       | `style.css` (four palette blocks) + `src/theme/prism-theme-tokens.css` (L1 semantic values)                                                | `41c40706f41fc8d17abb132ff6c3e167800d33c9` | 2026-12-15        | Adapted four palettes to Pih semantic tokens; contrast-safe primaries/status and single-hue rims; host selectors dropped. |
+| `src/renderer/src/assets/themes/prism-optics.css`         | `style.css` (glass/frost, light-edge/sheen, smoked/faceted, rim/specular recipes) + `src/theme/prism-theme-tokens.css` (shadow/rim tokens) | `41c40706f41fc8d17abb132ff6c3e167800d33c9` | 2026-12-15        | Rewrote as Pih-namespaced `--pih-*` L2 material tokens and `.pih-*` utilities; reduced-transparency fallbacks.            |
+| `src/renderer/src/assets/themes/prism-theme-previews.css` | `style.css` (four palette preview values)                                                                                                  | `41c40706f41fc8d17abb132ff6c3e167800d33c9` | 2026-12-15        | Adapted palette preview swatches for the Pih settings picker.                                                             |
 
 ## Rules
 

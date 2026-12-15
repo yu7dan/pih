@@ -7055,6 +7055,23 @@
         "permissionDenied": "Permission denied",
         "permissionDeniedPublickey": "Permission denied (publickey)"
       }
+    },
+    "appearance": {
+      "prismThemes": {
+        "title": "Theme presets",
+        "description": "Optional optical palettes and materials, or the default Pih Monochrome.",
+        "monochrome": "Pih Monochrome",
+        "monochromeDescription": "Neutral monochrome foundation; follows light and dark.",
+        "obsidianDark": "Obsidian Dark",
+        "obsidianDarkDescription": "Cool near-black glass with a blue light edge.",
+        "warmCharcoal": "Warm Charcoal",
+        "warmCharcoalDescription": "Warm graphite surfaces with an amber light edge.",
+        "daylightCrystal": "Daylight Crystal",
+        "daylightCrystalDescription": "Cool daylight glass with a blue light edge.",
+        "warmAlabaster": "Warm Alabaster",
+        "warmAlabasterDescription": "Warm paper light with a terracotta light edge.",
+        "attribution": "Theme presets adapted from Obsidian Prism (GPL-3.0-only, RMvdesi)."
+      }
     }
   },
   "sidebar": {

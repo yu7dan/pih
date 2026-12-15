@@ -988,6 +988,21 @@
       "uiZoom": {
         "zoomOut": "縮小",
         "zoomIn": "放大"
+      },
+      "prismThemes": {
+        "title": "主題預設",
+        "description": "可選的光學配色與材質，或預設的 Pih 單色主題。",
+        "monochrome": "Pih 單色",
+        "monochromeDescription": "中性單色基礎；跟隨淺色與深色模式。",
+        "obsidianDark": "Obsidian Dark",
+        "obsidianDarkDescription": "冷調近黑玻璃質感，帶藍色光邊。",
+        "warmCharcoal": "Warm Charcoal",
+        "warmCharcoalDescription": "暖調石墨表面，帶琥珀色光邊。",
+        "daylightCrystal": "Daylight Crystal",
+        "daylightCrystalDescription": "清冷日光玻璃質感，帶藍色光邊。",
+        "warmAlabaster": "Warm Alabaster",
+        "warmAlabasterDescription": "暖調紙感淺色，帶陶土色光邊。",
+        "attribution": "主題預設改編自 Obsidian Prism（GPL-3.0-only，RMvdesi）。"
       }
     },
     "browser": {

@@ -275,6 +275,21 @@
       "worktreeCardStyle": {
         "prFocused": "PR 优先",
         "minimal": "极简"
+      },
+      "prismThemes": {
+        "title": "主题预设",
+        "description": "可选的光学配色与材质，或默认的 Pih 单色主题。",
+        "monochrome": "Pih 单色",
+        "monochromeDescription": "中性单色基础；跟随浅色与深色模式。",
+        "obsidianDark": "Obsidian Dark",
+        "obsidianDarkDescription": "冷调近黑玻璃质感，带蓝色光边。",
+        "warmCharcoal": "Warm Charcoal",
+        "warmCharcoalDescription": "暖调石墨表面，带琥珀色光边。",
+        "daylightCrystal": "Daylight Crystal",
+        "daylightCrystalDescription": "清冷日光玻璃质感，带蓝色光边。",
+        "warmAlabaster": "Warm Alabaster",
+        "warmAlabasterDescription": "暖调纸感浅色，带陶土色光边。",
+        "attribution": "主题预设改编自 Obsidian Prism（GPL-3.0-only，RMvdesi）。"
       }
     },
     "browser": {
