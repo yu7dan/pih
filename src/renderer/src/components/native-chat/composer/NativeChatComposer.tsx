@@ -122,7 +122,9 @@ export const NativeChatComposer = forwardRef<NativeChatComposerHandle, NativeCha
         run: runShellCommand,
         dismiss: dismissShellResult,
         ...(abortShell ? { cancel: cancelShellCommand } : {}),
-        ...(openTerminal ? { openTerminal, terminalAction: 'open' as const } : {}),
+        ...(openTerminal
+          ? { openTerminal, terminalAction: props.shellTerminalAction ?? ('open' as const) }
+          : {}),
         startedAt: shellStartedAt,
         finishedAt: shellFinishedAt,
         cancelled: shellCancelled
@@ -136,6 +138,7 @@ export const NativeChatComposer = forwardRef<NativeChatComposerHandle, NativeCha
         abortShell,
         cancelShellCommand,
         openTerminal,
+        props.shellTerminalAction,
         shellStartedAt,
         shellFinishedAt,
         shellCancelled
