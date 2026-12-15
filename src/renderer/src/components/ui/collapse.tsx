@@ -31,6 +31,7 @@ type CollapseProps = {
   overflowVisibleWhenOpen?: boolean
   /** Preserve focus-ring room around inner controls when open (6px clip margin). */
   allowFocusRingOverflow?: boolean
+  'data-motion'?: string
   children: React.ReactNode
 }
 
@@ -49,6 +50,7 @@ function Collapse({
   flexColumn = false,
   overflowVisibleWhenOpen = false,
   allowFocusRingOverflow = true,
+  'data-motion': dataMotion = 'collapse',
   children
 }: CollapseProps): React.JSX.Element {
   const rootRef = useRef<HTMLDivElement>(null)
@@ -93,6 +95,7 @@ function Collapse({
         id={id}
         role={role}
         data-slot="collapse"
+        data-motion={dataMotion}
         data-state={open ? 'open' : 'closed'}
         data-animated={animated ? 'true' : undefined}
         hidden={settledHidden}
@@ -128,7 +131,13 @@ function Collapse({
 
   return (
     <Collapsible open={open} className={className}>
-      <CollapsibleContent id={id} role={role} animation="height" inert={!open}>
+      <CollapsibleContent
+        id={id}
+        role={role}
+        animation="height"
+        data-motion={dataMotion}
+        inert={!open}
+      >
         {children}
       </CollapsibleContent>
     </Collapsible>
