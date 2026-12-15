@@ -1,0 +1,64 @@
+export {
+  SPRING_PRESETS,
+  springDurationMs,
+  springLinear,
+  springPresetConfig,
+  type SpringConfig,
+  type SpringLinearOptions,
+  type SpringLinearResult,
+  type SpringPresetName
+} from './spring'
+export {
+  AMBIENT_PROFILES,
+  AMBIENT_TIERS,
+  DEFAULT_AMBIENT_TIER,
+  DEFAULT_MOTION_TIER,
+  MOTION_TIERS,
+  ambientProfile,
+  isAmbientTier,
+  isMotionTier,
+  motionAllowsAmbient,
+  motionAllowsSprings,
+  motionAllowsTween,
+  normalizeAmbientIntensity,
+  normalizeAmbientTier,
+  normalizeMotionTier,
+  resolveAmbientTier,
+  resolveMotionTier,
+  type AmbientProfile,
+  type AmbientTier,
+  type MotionTier
+} from './tiers'
+export {
+  AMBIENT_TIER_ATTRIBUTE,
+  MOTION_TIER_ATTRIBUTE,
+  OFFSCREEN_MOTION_SELECTOR,
+  REDUCED_MOTION_QUERY,
+  REDUCE_EFFECTS_ATTRIBUTE,
+  isDocumentHidden,
+  isMotionOffscreen,
+  readAmbientTier,
+  readDocumentAmbientTier,
+  readDocumentMotionTier,
+  readMotionTier,
+  readPrefersReducedMotion,
+  readReduceEffects,
+  subscribeMotionPreferences,
+  supportsLinearCss,
+  type AmbientReadOptions,
+  type MotionReadOptions
+} from './environment'
+export {
+  animateSpring,
+  commitFinalSpringStyles,
+  noopSpringHandle,
+  resolveAnimateTier,
+  staggerSpring,
+  type SpringAnimateOptions,
+  type SpringHandle,
+  type SpringKeyframe,
+  type SpringKeyframes,
+  type StaggerGroup,
+  type StaggerOptions
+} from './animate'
+export { glideIndicator, type RectInput, type RectLike } from './glide'
