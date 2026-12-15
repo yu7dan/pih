@@ -30,9 +30,10 @@ export const PIH_THEMES: readonly PihThemeDefinition[] = [
 ]
 
 const THEME_BY_ID = new Map(PIH_THEMES.map((theme) => [theme.id, theme]))
+const THEME_ID_SET: ReadonlySet<string> = new Set(PIH_THEME_IDS)
 
 export function isPihThemeId(value: unknown): value is PihThemeId {
-  return typeof value === 'string' && THEME_BY_ID.has(value as PihThemeId)
+  return typeof value === 'string' && THEME_ID_SET.has(value)
 }
 
 export function resolvePihThemeId(value: unknown): PihThemeId {

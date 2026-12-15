@@ -24,7 +24,7 @@ function MaterialSample(): React.JSX.Element {
       </div>
       <Card>
         <CardHeader>
-          <CardTitle className="text-sm">Pi session</CardTitle>
+          <CardTitle>Pi session</CardTitle>
           <CardDescription>Card surface and text tokens in this palette.</CardDescription>
         </CardHeader>
         <CardContent>
@@ -34,8 +34,10 @@ function MaterialSample(): React.JSX.Element {
               <TabsTrigger value="files">Files</TabsTrigger>
               <TabsTrigger value="diff">Diff</TabsTrigger>
             </TabsList>
-            <TabsContent value="chat" className="text-xs text-muted-foreground">
-              Tabs track, active pill, and content inherit the theme tokens.
+            <TabsContent value="chat">
+              <p className="text-xs text-muted-foreground">
+                Tabs track, active pill, and content inherit the theme tokens.
+              </p>
             </TabsContent>
           </Tabs>
         </CardContent>
