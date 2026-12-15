@@ -48,7 +48,7 @@ export function DiffSectionHeader({
   return (
     <div
       {...combinedDiffHeaderAttributes}
-      className="@container sticky top-0 z-10 bg-background flex items-center w-full px-3 py-1.5 text-left text-xs hover:bg-accent transition-colors group cursor-pointer"
+      className="@container pih-light-edge sticky top-0 z-10 bg-background flex items-center w-full px-3 py-1.5 text-left text-xs hover:bg-accent transition-colors motion-reduce:transition-none group cursor-pointer"
       onClick={onToggle}
     >
       <span className="flex min-w-0 flex-1 items-center text-muted-foreground">
@@ -144,7 +144,10 @@ export function DiffSectionHeader({
         >
           <ChevronDown
             aria-hidden
-            className={cn('size-3.5 shrink-0 transition-transform', collapsed && '-rotate-90')}
+            className={cn(
+              'size-3.5 shrink-0 transition-transform duration-[var(--motion-duration-base)] ease-[var(--motion-ease-spring-soft)] motion-reduce:transition-none',
+              collapsed && '-rotate-90'
+            )}
           />
         </button>
       </div>

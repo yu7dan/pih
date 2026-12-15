@@ -2,6 +2,8 @@ import { ImeTextarea } from '@/lib/text-input/ime/ime-text-field'
 import { CornerDownLeft, Pencil, Trash } from 'lucide-react'
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
+import { useMotionTier } from '@/components/ui/motion'
+import { cn } from '@/lib/class-names'
 import { getDiffCommentLineMetaLabel } from './diff-comment-line-meta-label'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { useTranslate } from '@/i18n/use-translate'
@@ -54,6 +56,7 @@ export function DiffCommentCard({
   const t = useTranslate()
   // Zone cards live in separate React roots, so subscribe directly to language changes.
   useUiLanguageRevision()
+  const motionOn = useMotionTier() !== 'off'
   const [editing, setEditing] = useState(false)
   const [draft, setDraft] = useState(body)
   const [submitting, setSubmitting] = useState(false)
@@ -171,7 +174,7 @@ export function DiffCommentCard({
   }
 
   return (
-    <div ref={cardRef} className="orca-diff-comment-card">
+    <div ref={cardRef} className="orca-diff-comment-card pih-light-edge">
       <div className="orca-diff-comment-content-col">
         {/* Header Row */}
         <div className="orca-diff-comment-header">
@@ -271,7 +274,13 @@ export function DiffCommentCard({
 
         {/* Body or Edit Mode */}
         {editing ? (
-          <div className="flex flex-col gap-2 mt-1 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-top-1 motion-safe:duration-150 motion-reduce:animate-none">
+          <div
+            className={cn(
+              'flex flex-col gap-2 mt-1',
+              motionOn &&
+                'motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-top-1 motion-safe:duration-[var(--motion-duration-base)] motion-safe:ease-[var(--motion-ease-spring-pop)] motion-reduce:animate-none'
+            )}
+          >
             <ImeTextarea
               ref={textareaRef}
               className="orca-diff-comment-popover-textarea"

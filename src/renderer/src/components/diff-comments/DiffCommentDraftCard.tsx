@@ -5,6 +5,8 @@ import { ImeTextarea } from '@/lib/text-input/ime/ime-text-field'
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { CornerDownLeft } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { useMotionTier } from '@/components/ui/motion'
+import { cn } from '@/lib/class-names'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { useTranslate } from '@/i18n/use-translate'
 import {
@@ -49,6 +51,7 @@ export function DiffCommentDraftCard({
   onBodyChange
 }: DiffCommentDraftCardProps): React.JSX.Element {
   const t = useTranslate()
+  const motionOn = useMotionTier() !== 'off'
   const [body, setBody] = useState(initialBody)
   const bodyRef = useRef(body)
   const [submitting, setSubmitting] = useState(false)
@@ -224,7 +227,11 @@ export function DiffCommentDraftCard({
   return (
     <div
       ref={cardRef}
-      className="orca-diff-comment-popover orca-diff-comment-draft-card motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-top-1 motion-safe:duration-150 motion-reduce:animate-none"
+      className={cn(
+        'orca-diff-comment-popover orca-diff-comment-draft-card',
+        motionOn &&
+          'motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-top-1 motion-safe:duration-[var(--motion-duration-base)] motion-safe:ease-[var(--motion-ease-spring-pop)] motion-reduce:animate-none'
+      )}
       role="region"
       aria-labelledby={labelId}
       onMouseDown={(ev) => ev.stopPropagation()}

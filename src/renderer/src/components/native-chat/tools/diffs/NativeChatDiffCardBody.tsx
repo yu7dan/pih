@@ -96,7 +96,7 @@ export default function NativeChatDiffCardBody({
   }
   if (highlighterFailed) {
     return (
-      <div className="ml-6 mt-1 max-h-72 overflow-auto scrollbar-sleek">
+      <div className="pih-light-edge relative ml-6 mt-1 max-h-72 overflow-auto scrollbar-sleek">
         <NativeChatDiffView
           lines={file.lines.map((line) =>
             line.kind === 'gap' ? { kind: 'meta', text: '⋯' } : { kind: line.kind, text: line.text }
@@ -110,7 +110,7 @@ export default function NativeChatDiffCardBody({
     <div
       data-native-chat-code-content
       tabIndex={0}
-      className="ml-6 mt-1 max-h-72 overflow-auto rounded-lg border border-chat-code-border bg-chat-code-surface py-1 scrollbar-sleek focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+      className="pih-light-edge relative ml-6 mt-1 max-h-72 overflow-auto rounded-lg border border-chat-code-border bg-chat-code-surface py-1 scrollbar-sleek focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
     >
       <WorkerPoolContext value={pool}>
         <FileDiff fileDiff={converted.diff} options={options} style={DIFF_STYLE} />
