@@ -6,7 +6,7 @@ const awaited: NativeChatLiveLine = {
   thinking: false,
   stopping: false,
   activityText: null,
-  waitingFor: 'Claude',
+  waitingFor: 'Pi',
   reasoning: null
 }
 

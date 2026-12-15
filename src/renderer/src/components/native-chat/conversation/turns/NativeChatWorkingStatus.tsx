@@ -10,6 +10,7 @@ import {
   NATIVE_CHAT_TURN_STATUS_COPY
 } from '../../../../../../shared/native-chat/transcript/turns/native-chat-turn-status'
 import type { AgentTurnOutcome } from '../../../../../../shared/agent-status/lifecycle/agent-turn-outcome'
+import { useMotionTier } from '@/components/ui/motion'
 import { useNativeChatElapsedSeconds } from './use-native-chat-elapsed-seconds'
 
 // Literal keys with literal fallbacks: a dynamic key registers no catalog reference.
@@ -70,6 +71,7 @@ export function NativeChatWorkingStatus({
   joinsBelow?: boolean
 }): React.JSX.Element {
   const t = useTranslate()
+  const motionOn = useMotionTier() !== 'off'
   const elapsedSeconds = useNativeChatElapsedSeconds(
     startedAt,
     workedSeconds == null && !pendingLabel
@@ -115,7 +117,9 @@ export function NativeChatWorkingStatus({
     <>
       {identity}
       {bot?.showName ? <span className="mr-1 text-chat-foreground">{bot.name}</span> : null}
-      <span className={cn(active && 'shimmer motion-reduce:animate-none')}>{label}</span>
+      <span className={cn(active && motionOn && 'shimmer motion-reduce:animate-none')}>
+        {label}
+      </span>
       {caret}
     </>
   )

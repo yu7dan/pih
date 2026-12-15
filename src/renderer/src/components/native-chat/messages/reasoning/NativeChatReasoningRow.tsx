@@ -1,4 +1,5 @@
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
+import { Collapsible, CollapsibleTrigger } from '@/components/ui/collapsible'
+import { SpringCollapse, useMotionTier } from '@/components/ui/motion'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -47,6 +48,7 @@ export function NativeChatReasoningRow({
   turnIsWorking?: boolean
 }): React.JSX.Element | null {
   const t = useTranslate()
+  const motionOn = useMotionTier() !== 'off'
   // Keyed like the live line, so a block opened while it streamed lands open, and windowing keeps it.
   const disclosureKey = nativeChatReasoningDisclosureKey(message.id)
   const disclosure = useNativeChatDisclosure(disclosureKey, false)
@@ -74,7 +76,7 @@ export function NativeChatReasoningRow({
             <span
               className={cn(
                 'min-w-0 truncate text-sm leading-relaxed text-chat-foreground-faint transition-colors group-hover/reasoning:text-chat-foreground',
-                turnIsWorking && 'shimmer motion-reduce:animate-none'
+                turnIsWorking && motionOn && 'shimmer motion-reduce:animate-none'
               )}
             >
               {headline}
@@ -82,7 +84,7 @@ export function NativeChatReasoningRow({
             <NativeChatReasoningChevron />
           </button>
         </CollapsibleTrigger>
-        <CollapsibleContent animation="height">
+        <SpringCollapse open={disclosure.open}>
           <NativeChatReplyRevealsContext.Provider value={heldReveals}>
             <NativeChatReasoningBody
               rowKey={disclosureKey}
@@ -91,7 +93,7 @@ export function NativeChatReasoningRow({
               savedRevision={message.journalRevision}
             />
           </NativeChatReplyRevealsContext.Provider>
-        </CollapsibleContent>
+        </SpringCollapse>
       </Collapsible>
     </div>
   )

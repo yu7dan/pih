@@ -1,4 +1,4 @@
-import { Collapsible, CollapsibleContent } from '@/components/ui/collapsible'
+import { SpringCollapse } from '@/components/ui/motion'
 
 /** Mount children only while open or closing; keep open-only work inside a child component. */
 export function NativeChatExpandable({
@@ -8,9 +8,5 @@ export function NativeChatExpandable({
   open: boolean
   children: React.ReactNode
 }): React.JSX.Element {
-  return (
-    <Collapsible open={open}>
-      <CollapsibleContent animation="height">{children}</CollapsibleContent>
-    </Collapsible>
-  )
+  return <SpringCollapse open={open}>{children}</SpringCollapse>
 }
