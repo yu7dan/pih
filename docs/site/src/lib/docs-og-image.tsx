@@ -91,6 +91,8 @@ export async function createDocsOgImage({ title, url }: { title: string; url: st
             background: '#000000'
           }}
         >
+          {/* next/og renders Satori, which does not support next/image. */}
+          {/* oxlint-disable-next-line nextjs/no-img-element */}
           <img src={logoSrc} width={30} height={30} alt="" />
         </div>
 
