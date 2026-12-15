@@ -22,6 +22,7 @@ import type { NativeChatHarnessSwitchControl } from '../../session/options/struc
 import { NativeChatComposerPermissionPicker } from '../../session/options/controls/NativeChatPermissionModePicker'
 import { NativeChatComposerGoalChip } from './NativeChatComposerGoalChip'
 import { NativeChatComposerPrimaryButton } from './NativeChatComposerPrimaryButton'
+import '../optical/native-chat-composer-optics.css'
 import { NativeChatAttachButton } from './NativeChatAttachButton'
 import { NativeChatDictationButton } from './NativeChatDictationButton'
 import { NativeChatContextUsageRing } from '../../usage/NativeChatContextUsageRing'
@@ -197,6 +198,7 @@ export const NativeChatComposerActions = memo(function NativeChatComposerActions
   ) : (
     <NativeChatComposerPrimaryButton
       data-native-chat-critical-action={stops ? 'stop' : undefined}
+      data-composer-primary-phase={stops ? 'stop' : sendPending ? 'sending' : 'send'}
       data-mid-turn-delivery={stops ? undefined : midTurnDelivery}
       focusComposer={focusComposer}
       aria-label={
@@ -339,6 +341,7 @@ export const NativeChatComposerActions = memo(function NativeChatComposerActions
         steerPreview && !editSession && (steerPreview === 'steer-queued' || !sendDisabled) ? (
           <NativeChatComposerPrimaryButton
             data-native-chat-steer-preview={steerPreview}
+            data-composer-primary-phase="steer"
             aria-label={steerPreviewLabel}
             onClick={(event) => {
               // As Send: the action can change between a double-click's presses (Steer, then Steer queued).

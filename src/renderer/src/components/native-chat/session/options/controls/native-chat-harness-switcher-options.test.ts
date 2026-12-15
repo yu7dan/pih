@@ -120,14 +120,11 @@ describe('buildHarnessSwitcherChatEntries', () => {
       catalogRead: 'settled'
     }
 
-    const result = buildHarnessSwitcherChatEntries(
-      [launcherEntry],
-      'pi',
-      'pi',
-      'high',
-      liveModel,
-      [liveEffort, liveFastMode, liveServiceTier]
-    )
+    const result = buildHarnessSwitcherChatEntries([launcherEntry], 'pi', 'pi', 'high', liveModel, [
+      liveEffort,
+      liveFastMode,
+      liveServiceTier
+    ])
     const active = result[0]
     expect(active?.catalog).toBe(launcherEntry.catalog)
   })

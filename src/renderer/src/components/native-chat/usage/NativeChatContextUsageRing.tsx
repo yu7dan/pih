@@ -278,7 +278,7 @@ export function NativeChatContextUsageRing({
                     'components.native-chat.contextUsage.compactInstructions',
                     'Optional focus for the summary'
                   )}
-                  className="mt-2 h-7 text-xs"
+                  className="mt-2 h-7"
                 />
                 {compactFailed ? (
                   <p role="alert" className="mt-1.5 text-2xs text-destructive">

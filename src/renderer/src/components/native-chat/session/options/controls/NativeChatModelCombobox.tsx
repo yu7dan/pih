@@ -115,61 +115,66 @@ export function NativeChatModelCombobox({
     )
   }
   return (
-    <Command
-      surface="inline"
-      density="model"
-      className="nc-model-picker relative"
-      data-native-chat-model-picker="smoked"
-      // The agent picker's flat surface, so this list matches every other agent's.
-      data-agent-launch-setup=""
-      label={searchLabel}
-      filter={modelChoiceFilter}
-      defaultValue={currentValue}
-    >
-      <CommandInput ref={search} placeholder={searchLabel} value={query} onValueChange={setQuery} />
-      {readOnly && readOnlyReason ? (
-        <div className="px-3 py-1.5 text-xs text-muted-foreground">{readOnlyReason}</div>
-      ) : null}
-      <CommandList
-        animateHeight
-        className="max-h-[min(233px,60vh)] h-[min(var(--cmdk-list-height),233px,60vh)]"
-        // cmdk rows override inherited aria-disabled, so announce pending writes on the list too.
-        aria-busy={busy}
-        // Keep focus in search; model changes can remove or disable the clicked option.
-        onMouseDown={(event) => {
-          event.preventDefault()
-          search.current?.focus()
-        }}
+    <div className="nc-model-picker relative" data-native-chat-model-picker="smoked">
+      <Command
+        surface="inline"
+        density="model"
+        // The agent picker's flat surface, so this list matches every other agent's.
+        data-agent-launch-setup=""
+        label={searchLabel}
+        filter={modelChoiceFilter}
+        defaultValue={currentValue}
       >
-        <CommandEmpty>
-          {t('components.native-chat.composer.noModelsMatch', 'No models match your search.')}
-        </CommandEmpty>
-        <NativeChatSessionOptionWriteGroup busy={busy}>
-          <CommandGroup>
-            {/* One keyed array, so a row moving between sections keeps its highlight. */}
-            {[
-              ...(cliUpdate
-                ? needsUpdate.map((model) => (
-                    <NativeChatModelNeedsCliUpdateRow
-                      key={`cli-update:${model.id}`}
-                      model={model}
-                      update={cliUpdate}
-                    />
-                  ))
-                : []),
-              ...listed.filter((choice) => !folded(choice)).map(renderChoice),
-              ...(legacyExpanded ? legacyChoices.map(renderChoice) : []),
-              <AgentPickerLegacyModelsToggle
-                key="legacy-toggle"
-                total={legacyChoices.length}
-                expanded={legacyExpanded}
-                selection="palette"
-                onToggle={toggleLegacy}
-              />
-            ]}
-          </CommandGroup>
-        </NativeChatSessionOptionWriteGroup>
-      </CommandList>
-    </Command>
+        <CommandInput
+          ref={search}
+          placeholder={searchLabel}
+          value={query}
+          onValueChange={setQuery}
+        />
+        {readOnly && readOnlyReason ? (
+          <div className="px-3 py-1.5 text-xs text-muted-foreground">{readOnlyReason}</div>
+        ) : null}
+        <CommandList
+          animateHeight
+          className="max-h-[min(233px,60vh)] h-[min(var(--cmdk-list-height),233px,60vh)]"
+          // cmdk rows override inherited aria-disabled, so announce pending writes on the list too.
+          aria-busy={busy}
+          // Keep focus in search; model changes can remove or disable the clicked option.
+          onMouseDown={(event) => {
+            event.preventDefault()
+            search.current?.focus()
+          }}
+        >
+          <CommandEmpty>
+            {t('components.native-chat.composer.noModelsMatch', 'No models match your search.')}
+          </CommandEmpty>
+          <NativeChatSessionOptionWriteGroup busy={busy}>
+            <CommandGroup>
+              {/* One keyed array, so a row moving between sections keeps its highlight. */}
+              {[
+                ...(cliUpdate
+                  ? needsUpdate.map((model) => (
+                      <NativeChatModelNeedsCliUpdateRow
+                        key={`cli-update:${model.id}`}
+                        model={model}
+                        update={cliUpdate}
+                      />
+                    ))
+                  : []),
+                ...listed.filter((choice) => !folded(choice)).map(renderChoice),
+                ...(legacyExpanded ? legacyChoices.map(renderChoice) : []),
+                <AgentPickerLegacyModelsToggle
+                  key="legacy-toggle"
+                  total={legacyChoices.length}
+                  expanded={legacyExpanded}
+                  selection="palette"
+                  onToggle={toggleLegacy}
+                />
+              ]}
+            </CommandGroup>
+          </NativeChatSessionOptionWriteGroup>
+        </CommandList>
+      </Command>
+    </div>
   )
 }

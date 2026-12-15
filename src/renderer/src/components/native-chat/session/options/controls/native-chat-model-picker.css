@@ -27,10 +27,6 @@
     inset 0 0 0 1px color-mix(in srgb, var(--pih-cut-glow) 26%, transparent);
 }
 
-.nc-model-picker-trigger .nc-model-trigger-glyph {
-  color: color-mix(in srgb, var(--pih-cut-glow) 55%, currentColor);
-}
-
 @media (prefers-reduced-transparency: reduce) {
   .nc-model-picker,
   .nc-model-picker [cmdk-group] {

@@ -1,3 +1,5 @@
+// Ported from Obsidian Prism (https://github.com/RMvdesi/obsidian-prism) — Copyright (C) 2026 RMvdesi — GPL-3.0-only.
+// Modified for Pih on 2026-12-15: frosted composer card, light-edge rim and quiet focus glow.
 import { NativeChatPromptEditor } from './NativeChatPromptEditor'
 import { notifyNativeChatComposerState } from '../focus/native-chat-composer-mount'
 import type { NativeChatComposerInput } from './native-chat-composer-input'
@@ -280,7 +282,8 @@ export function NativeChatComposerField({
             data-native-chat-dock-pinned={launch ? undefined : ''}
             className={cn(
               // Use a constant container border so focus changes cannot flash it.
-              'group/composer border p-1.5 shadow-xs',
+              'group/composer relative border p-1.5 shadow-xs',
+              !launch && 'nc-composer-card pih-rim pih-light-edge',
               // Inside the queue card, no rounder than the card around it.
               editSession ? 'rounded-lg' : 'rounded-xl',
               // A joined card above makes the two one shape.

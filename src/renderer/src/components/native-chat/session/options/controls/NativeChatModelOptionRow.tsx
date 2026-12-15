@@ -6,7 +6,6 @@
 
 import { Check } from 'lucide-react'
 import { CommandItem } from '@/components/ui/command'
-import { pressableSubtleClasses } from '@/components/ui/motion'
 import { splitNativeChatModelLabel } from './native-chat-model-label'
 
 /** One model row: provider reads as quiet meta, model name as the pickable label. */
@@ -35,7 +34,6 @@ export function NativeChatModelOptionRow({
       data-current={current}
       data-model-provider={provider}
       aria-current={current || undefined}
-      className={`${pressableSubtleClasses} motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-[var(--motion-duration-fast)] motion-reduce:animate-none`}
       onSelect={onSelect}
       // Keep focus in search; a pick that leaves the picker open keeps typing and Shift+Tab working.
       onMouseDown={(event) => event.preventDefault()}
