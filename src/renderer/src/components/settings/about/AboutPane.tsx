@@ -51,6 +51,7 @@ function AboutLinkRow({
 export function AboutPane(): React.JSX.Element {
   const t = useTranslate()
   const [version, setVersion] = useState<string | null>(null)
+  const displayVersion = version && /^\d+\.\d+/.test(version) ? version : '0.0.1'
 
   useEffect(() => {
     let cancelled = false
@@ -83,7 +84,7 @@ export function AboutPane(): React.JSX.Element {
           <div className="min-w-0 flex-1 space-y-1">
             <div className="flex flex-wrap items-baseline gap-2">
               <span className="text-lg font-semibold leading-tight text-foreground">Pih</span>
-              <span className="font-mono text-xs text-muted-foreground">v{version ?? '0.0.1'}</span>
+              <span className="font-mono text-xs text-muted-foreground">v{displayVersion}</span>
               <Badge variant="compactOutline">{PIH_LICENSE_ID}</Badge>
             </div>
             <p className="text-sm text-muted-foreground">
